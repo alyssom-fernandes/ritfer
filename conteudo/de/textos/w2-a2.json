@@ -1,18 +1,2768 @@
 [
-  {"id":"fim-de-semana-a2-01","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"dialogo","titulo":"Ein Klavier zu Besuch","titulo_pt":"Um piano de visita","lugar":"Köln","nomes":["Petra","Dominik"],"vozes":{"Petra":"f","Dominik":"m"},"paragrafos":[{"q":"Petra","f":[["Morgen, Dominik!","Bom dia, Dominik!"],["Wie war dein Wochenende?","Como foi o seu fim de semana?"]]},{"q":"Dominik","f":[["Ach, ganz ruhig.","Ah, bem tranquilo."],["Ich habe nur meiner Nachbarin geholfen.","Só ajudei a minha vizinha."]]},{"q":"Petra","f":[["Womit denn?","Ajudou em quê?"]]},{"q":"Dominik","f":[["Sie wollte ihr Klavier aus dem dritten Stock holen.","Ela queria tirar o piano dela do terceiro andar."]]},{"q":"Petra","f":[["Ihr Klavier!","O piano!"],["Und das nennst du ruhig?","E você chama isso de tranquilo?"]]},{"q":"Dominik","f":[["Wir waren zu viert, und es hat nur fünf Stunden gedauert.","Éramos quatro e só levou cinco horas."],["Im zweiten Stock hat es nicht mehr um die Ecke gepasst.","No segundo andar ele não passou mais na curva."]]},{"q":"Petra","f":[["Und dann?","E aí?"]]},{"q":"Dominik","f":[["Ich wohne im zweiten Stock.","Eu moro no segundo andar."]]},{"q":"Petra","f":[["Nein!","Não!"]]},{"q":"Dominik","f":[["Jetzt steht es in meinem Wohnzimmer.","Agora ele está na minha sala."],["Die Nachbarin kommt jeden Abend zum Üben.","A vizinha vem toda noite ensaiar."]]},{"q":"Petra","f":[["Spielt sie wenigstens gut?","Pelo menos ela toca bem?"]]},{"q":"Dominik","f":[["Sie hat am Samstag angefangen.","Ela começou no sábado."]]}],"palavras":[{"t":"Klavier","pt":"piano"},{"t":"Stock","pt":"andar"},{"t":"Ecke","pt":"curva"},{"t":"gedauert","pt":"levou"},{"t":"wenigstens","pt":"pelo menos"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que os dois conversam?","o":["Sobre a nova casa de Petra","Sobre o fim de semana de Dominik","Sobre um concerto no sábado"],"c":1,"onde":1},{"tipo":"detalhe","q":"Onde o piano deixou de passar?","o":["No terceiro andar","Na porta do prédio","No segundo andar"],"c":2,"onde":9},{"tipo":"conclusao","q":"Por que o fim de semana não foi nada tranquilo para Dominik daqui em diante?","o":["Terá em casa uma iniciante ensaiando","Vai precisar mudar para o terceiro andar","Precisa aprender a tocar até sábado"],"c":0,"onde":16}]},
-  {"id":"fim-de-semana-a2-02","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"dialogo","titulo":"Zwischen zwei Stockwerken","titulo_pt":"Entre dois andares","lugar":"Nürnberg","nomes":[],"vozes":{"chefin":"f","mitarbeiter":"m"},"paragrafos":[{"f":[["Am Freitagabend bleibt der Aufzug stehen.","Na sexta à noite o elevador para."],["Ein Mitarbeiter ist allein mit seiner Chefin.","Um funcionário está sozinho com a chefe."]]},{"q":"chefin","f":[["Na, haben Sie am Wochenende etwas vor?","E então, o senhor tem planos para o fim de semana?"]]},{"q":"mitarbeiter","f":[["Nichts Besonderes.","Nada de especial."],["Und Sie?","E a senhora?"]]},{"q":"chefin","f":[["Ich gehe zum Karaoke.","Eu vou ao karaokê."],["Aber sagen Sie das bitte keinem.","Mas, por favor, não conte a ninguém."]]},{"q":"mitarbeiter","f":[["Wirklich?","Sério?"],["Ich singe seit zehn Jahren in einem Chor.","Eu canto num coral há dez anos."]]},{"q":"chefin","f":[["Was singen Sie da?","O que o senhor canta lá?"]]},{"q":"mitarbeiter","f":[["Meistens Kirchenlieder.","Em geral, hinos de igreja."],["Aber in der Dusche singe ich Schlager.","Mas no chuveiro eu canto música brega."]]},{"q":"chefin","f":[["Dann zeigen Sie mal!","Então me mostre!"]]},{"f":[["Er singt, und sie singt die zweite Stimme.","Ele canta, e ela faz a segunda voz."],["Nach zwanzig Minuten fährt der Aufzug wieder.","Depois de vinte minutos o elevador volta a andar."],["Die Tür geht im Erdgeschoss auf.","A porta se abre no térreo."],["Unten wartet der Hausmeister.","Lá embaixo o zelador está esperando."],["Die beiden sehen sich kurz an.","Os dois se olham por um instante."],["Dann drückt die Chefin auf die Fünf.","Então a chefe aperta o cinco."]]},{"q":"chefin","f":[["Der Refrain fehlt noch.","Ainda falta o refrão."]]}],"palavras":[{"t":"Aufzug","pt":"elevador"},{"t":"Kirchenlieder","pt":"hinos de igreja"},{"t":"Chor","pt":"coral"},{"t":"Erdgeschoss","pt":"térreo"},{"t":"Hausmeister","pt":"zelador"}],"perguntas":[{"tipo":"assunto","q":"Onde a conversa acontece?","o":["Num bar de karaokê","Num ensaio de coral","Num elevador parado"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que o funcionário faz há dez anos?","o":["Canta num coral","Canta em karaokês","Trabalha como zelador"],"c":0,"onde":8},{"tipo":"conclusao","q":"Por que a chefe aperta o botão de novo?","o":["Ela esqueceu algo no escritório","Ela quer terminar a música","Ela não quer pagar o zelador"],"c":1,"onde":19}]},
-  {"id":"fim-de-semana-a2-03","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"dialogo","titulo":"Warm anziehen","titulo_pt":"Agasalhe-se","lugar":"Rostock","nomes":["Irene","Benedikt"],"vozes":{"Irene":"f","Benedikt":"m"},"paragrafos":[{"q":"Benedikt","f":[["Was machst du am Sonntag?","O que você vai fazer no domingo?"]]},{"q":"Irene","f":[["Ich gehe mit ein paar Leuten baden.","Vou tomar banho com um pessoal."],["Komm doch mit!","Vem junto!"],["Danach gibt es heißen Tee.","Depois tem chá quente."]]},{"q":"Benedikt","f":[["Baden, Tee, Wärme.","Banho, chá, calorzinho."],["Das klingt nach Sauna.","Parece sauna."],["Ich bin dabei!","Tô dentro!"]]},{"q":"Irene","f":[["Super!","Ótimo!"],["Wir treffen uns um neun in Warnemünde am Leuchtturm.","A gente se encontra às nove em Warnemünde, no farol."]]},{"q":"Benedikt","f":[["Am Leuchtturm?","No farol?"],["Ist die Sauna am Strand?","A sauna fica na praia?"]]},{"q":"Irene","f":[["Welche Sauna?","Que sauna?"],["Wir gehen in die Ostsee.","A gente entra no mar Báltico."]]},{"q":"Benedikt","f":[["Im Dezember?","Em dezembro?"]]},{"q":"Irene","f":[["Das Wasser hat fünf Grad.","A água está a cinco graus."],["Du bleibst nur eine Minute drin.","Você fica só um minuto lá dentro."]]},{"q":"Benedikt","f":[["Und wenn ich nicht will?","E se eu não quiser?"]]},{"q":"Irene","f":[["Du hast schon Ja gesagt.","Você já disse que sim."],["Ich habe es allen geschrieben.","Eu já escrevi para todo mundo."]]},{"q":"Benedikt","f":[["Gibt es wenigstens Neoprenanzüge?","Tem pelo menos roupa de neoprene?"]]},{"q":"Irene","f":[["Badehose und Mütze.","Calção de banho e gorro."],["Die Mütze ist wichtig.","O gorro é importante."]]}],"palavras":[{"t":"Leuchtturm","pt":"farol"},{"t":"Ostsee","pt":"mar Báltico"},{"t":"Badehose","pt":"calção de banho"},{"t":"baden","pt":"tomar banho"},{"t":"dabei","pt":"dentro"}],"perguntas":[{"tipo":"assunto","q":"Para o que Irene convida Benedikt?","o":["Para entrar no mar gelado","Para ir a uma sauna","Para subir num farol"],"c":0,"onde":1},{"tipo":"detalhe","q":"Qual é a temperatura da água?","o":["Nove graus","Cinco graus","Um grau"],"c":1,"onde":14},{"tipo":"conclusao","q":"Por que Benedikt aceitou tão depressa?","o":["Ele adora nadar no inverno","Ele queria conhecer o farol","Ele pensou que era uma sauna"],"c":2,"onde":5}]},
-  {"id":"fim-de-semana-a2-04","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"cena","titulo":"Und am Wochenende?","titulo_pt":"E no fim de semana?","lugar":"Bamberg","nomes":["Fabian"],"vozes":{"Fabian":"m","friseurin":"f"},"paragrafos":[{"f":[["Fabian sitzt beim Friseur und hat nasse Haare.","Fabian está no cabeleireiro, de cabelo molhado."]]},{"q":"friseurin","f":[["Und, was haben Sie am Wochenende gemacht?","E então, o que o senhor fez no fim de semana?"]]},{"f":[["Er will nicht langweilig sein.","Ele não quer parecer sem graça."]]},{"q":"Fabian","f":[["Ich war mit Freunden auf einem Boot.","Estive num barco com uns amigos."],["Wir sind auf der Regnitz gefahren.","Passeamos pelo rio Regnitz."]]},{"q":"friseurin","f":[["Bei dem Regen?","Com aquela chuva?"]]},{"q":"Fabian","f":[["Am Nachmittag war es kurz schön.","De tarde o tempo abriu um pouco."]]},{"q":"friseurin","f":[["War es das rote Boot vom Kanuverleih?","Era o barco vermelho do aluguel de canoas?"]]},{"q":"Fabian","f":[["Ja, genau das.","Sim, esse mesmo."]]},{"q":"friseurin","f":[["Komisch.","Estranho."],["Meine Schwester arbeitet dort.","Minha irmã trabalha lá."],["Sie sagt, am Wochenende war wegen Hochwasser alles zu.","Ela disse que estava tudo fechado por causa da enchente."]]},{"f":[["Die Schere macht klick, klick, klick.","A tesoura faz clique, clique, clique."]]},{"q":"Fabian","f":[["Ich habe bis Sonntagmittag geschlafen.","Eu dormi até o meio-dia de domingo."],["Dann habe ich eine Serie gesehen.","Depois vi uma série."]]},{"q":"friseurin","f":[["Sehr gut!","Muito bem!"],["Welche Serie?","Que série?"],["Das will ich alles wissen.","Quero saber tudo."]]}],"palavras":[{"t":"nasse","pt":"molhados"},{"t":"Schere","pt":"tesoura"},{"t":"Hochwasser","pt":"enchente"},{"t":"Kanuverleih","pt":"aluguel de canoas"},{"t":"langweilig","pt":"sem graça"}],"perguntas":[{"tipo":"assunto","q":"O que a cabeleireira pergunta a Fabian?","o":["Sobre o corte que ele quer","Sobre o fim de semana dele","Sobre a irmã dele"],"c":1,"onde":1},{"tipo":"detalhe","q":"Onde a irmã dela trabalha?","o":["No salão de cabeleireiro","Num cinema da cidade","No aluguel de canoas"],"c":2,"onde":10},{"tipo":"conclusao","q":"Por que Fabian muda a história?","o":["A mentira foi descoberta","Ele se lembrou de outro passeio","A cabeleireira não gosta de barcos"],"c":0,"onde":11}]},
-  {"id":"fim-de-semana-a2-05","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"relato","titulo":"Die alte Lampe","titulo_pt":"A luminária velha","lugar":"Trier","nomes":["Annika"],"vozes":{},"paragrafos":[{"f":[["Am Samstag hat Annika auf dem Flohmarkt ihre Sachen verkauft.","No sábado Annika vendeu as coisas dela na feira de usados."],["Sie ist um sechs aufgestanden.","Ela se levantou às seis."],["Es war kalt, und sie hatte keine Handschuhe.","Fazia frio, e ela estava sem luvas."],["Am besten ist die alte Lampe weggegangen.","O que saiu melhor foi a luminária velha."],["Ein junger Mann hat zwanzig Euro dafür bezahlt.","Um rapaz pagou vinte euros por ela."],["Annika war froh, denn die Lampe war wirklich hässlich.","Annika ficou contente, porque a luminária era mesmo feia."],["Sie hatte grüne Fransen und einen dicken Porzellanfrosch.","Ela tinha franjas verdes e um sapo gordo de porcelana."],["Am Sonntag war Annika bei ihrer Freundin zum Kaffee.","No domingo Annika foi tomar café na casa de uma amiga."],["Die Freundin hat die Tür aufgemacht und gestrahlt.","A amiga abriu a porta radiante."],["„Komm, ich muss dir etwas zeigen!“","“Vem, preciso te mostrar uma coisa!”"],["„Mein neuer Freund hat mir ein Geschenk gemacht.“","“Meu namorado novo me deu um presente.”"],["Auf dem Tisch hat der Frosch gesessen.","Na mesa estava sentado o sapo."],["Die Fransen waren frisch gekämmt.","As franjas estavam penteadinhas."],["„Und, wie findest du sie?“","“E aí, o que você acha dela?”"],["Annika hat lange auf die Lampe geschaut.","Annika olhou demoradamente para a luminária."],["„So etwas habe ich noch nie gesehen“, hat sie gesagt.","“Nunca vi nada igual”, ela disse."]]}],"palavras":[{"t":"Flohmarkt","pt":"feira de usados"},{"t":"hässlich","pt":"feia"},{"t":"Frosch","pt":"sapo"},{"t":"Fransen","pt":"franjas"},{"t":"Handschuhe","pt":"luvas"}],"perguntas":[{"tipo":"assunto","q":"O que Annika fez no sábado?","o":["Comprou um presente para a amiga","Tomou café com um rapaz","Vendeu coisas na feira de usados"],"c":2,"onde":0},{"tipo":"detalhe","q":"Quanto o rapaz pagou pela luminária?","o":["Vinte euros","Seis euros","Dez euros"],"c":0,"onde":4},{"tipo":"conclusao","q":"Quem é o rapaz que comprou a luminária?","o":["O irmão de Annika","O namorado novo da amiga","O vizinho da amiga"],"c":1,"onde":10}]},
-  {"id":"fim-de-semana-a2-06","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"mensagem","titulo":"Königin für ein Jahr","titulo_pt":"Rainha por um ano","lugar":"Oldenburg","nomes":["Selma"],"vozes":{},"paragrafos":[{"f":[["Hallo Schwesterherz, du hast nach meinem Wochenende gefragt.","Oi, maninha, você perguntou do meu fim de semana."],["Ich war mit den Kollegen auf Kohlfahrt.","Fui com o pessoal do trabalho à caminhada da couve."],["Wir sind drei Stunden durch die Kälte gelaufen.","Andamos três horas no frio."],["Vorne hat einer einen Bollerwagen mit Musik gezogen.","Na frente alguém puxava um carrinho com música."],["Unterwegs haben wir Spiele gemacht, zum Beispiel Stiefel werfen.","No caminho fizemos jogos, por exemplo arremesso de bota."],["Danach hat es im Gasthof Grünkohl mit Pinkel gegeben.","Depois teve couve com pinkel na hospedaria."],["Pinkel ist eine Wurst, lach nicht.","Pinkel é uma linguiça, não ri."],["Ich habe drei Teller gegessen, weil ich so gefroren habe.","Comi três pratos porque estava congelando."],["Am Ende haben alle geklatscht.","No fim todo mundo bateu palmas."],["Ich bin die neue Kohlkönigin!","Sou a nova rainha da couve!"],["Ich habe sogar eine Kette mit einem Schweineknochen bekommen.","Ganhei até um colar com um osso de porco."],["Jetzt kommt das Problem.","Agora vem o problema."],["Die Königin muss nächstes Jahr alles organisieren.","A rainha tem de organizar tudo no ano que vem."],["Also den Gasthof, die Spiele und vierzig Würste.","Ou seja, a hospedaria, os jogos e quarenta linguiças."],["Hast du im Januar Zeit?","Você tem tempo em janeiro?"],["Deine Majestät Selma","Sua majestade, Selma"]]}],"palavras":[{"t":"Kohlfahrt","pt":"caminhada da couve"},{"t":"Bollerwagen","pt":"carrinho de puxar"},{"t":"Gasthof","pt":"hospedaria"},{"t":"Schweineknochen","pt":"osso de porco"},{"t":"geklatscht","pt":"bateram palmas"}],"perguntas":[{"tipo":"assunto","q":"Onde Selma esteve no fim de semana?","o":["Num passeio de inverno com colegas","Num jantar na casa da irmã","Numa festa de casamento"],"c":0,"onde":1},{"tipo":"detalhe","q":"Por que ela comeu três pratos?","o":["Porque queria ser rainha","Porque tinha passado muito frio","Porque a linguiça era de graça"],"c":1,"onde":7},{"tipo":"conclusao","q":"Por que ela pergunta se a irmã tem tempo em janeiro?","o":["Quer mostrar o colar que ganhou","Quer convidar a irmã para uma viagem","Quer ajuda para organizar o próximo passeio"],"c":2,"onde":12}]},
-  {"id":"fim-de-semana-a2-07","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"aviso","titulo":"Die Montagsrunde","titulo_pt":"A roda de segunda","lugar":"Celle","nomes":["Ursula"],"vozes":{},"paragrafos":[{"f":[["Liebes Team, ab nächster Woche gibt es die Montagsrunde.","Querida equipe, a partir da semana que vem teremos a roda de segunda."],["Um neun Uhr trinken wir zusammen Kaffee.","Às nove tomamos café juntos."],["Jede Person erzählt eine Sache vom Wochenende.","Cada pessoa conta uma coisa do fim de semana."],["Nur eine.","Só uma."],["Wer nichts erlebt hat, darf auch „nichts“ sagen.","Quem não viveu nada pode dizer “nada”."],["„Nichts“ ist eine gute Antwort, und niemand fragt nach.","“Nada” é uma boa resposta, e ninguém insiste."],["Fragen sind erlaubt, zum Beispiel: „Wie war das Konzert?“","Perguntas são permitidas, por exemplo: “Como foi o show?”"],["Ratschläge sind nicht erlaubt, auch nicht für kaputte Fahrräder.","Conselhos não são permitidos, nem para bicicletas quebradas."],["Fotos vom Urlaub könnt ihr später in der Küche zeigen.","As fotos das férias vocês podem mostrar depois, na copa."],["Jede Person hat fünf Minuten.","Cada pessoa tem cinco minutos."],["Unser Chef hat nur zwei Minuten.","O nosso chefe só tem dois."],["Letzten Montag hat er nämlich vierzig Minuten über seinen Rasenmäher gesprochen.","É que na segunda passada ele falou quarenta minutos sobre o cortador de grama."],["Er hat diese Regel selbst unterschrieben.","Ele mesmo assinou esta regra."],["Die Eieruhr steht neben der Kaffeemaschine.","O marcador de tempo está ao lado da cafeteira."],["Bis Montag, Ursula","Até segunda, Ursula"]]}],"palavras":[{"t":"Ratschläge","pt":"conselhos"},{"t":"Rasenmäher","pt":"cortador de grama"},{"t":"Eieruhr","pt":"marcador de tempo"},{"t":"unterschrieben","pt":"assinou"},{"t":"erlebt","pt":"viveu"}],"perguntas":[{"tipo":"assunto","q":"Para que serve o aviso?","o":["Para marcar um passeio no domingo","Para combinar uma conversa às segundas","Para avisar sobre as férias do chefe"],"c":1,"onde":1},{"tipo":"detalhe","q":"O que ninguém pode fazer na roda?","o":["Fazer perguntas","Responder “nada”","Dar conselhos"],"c":2,"onde":7},{"tipo":"conclusao","q":"Por que o chefe tem menos tempo que os outros?","o":["Ele costuma falar demais","Ele chega sempre atrasado","Ele não gosta de café"],"c":0,"onde":11}]},
-  {"id":"fim-de-semana-a2-08","nivel":"A2","tema":"gente","capacidade":"fim-de-semana","genero":"diario","titulo":"Sieben zu null","titulo_pt":"Sete a zero","lugar":"Verden","nomes":[],"vozes":{},"paragrafos":[{"f":[["Sonntagabend.","Domingo à noite."],["Mein Enkel ist gerade nach Hause gefahren.","Meu neto acabou de ir para casa."],["Am Samstag hat er gefragt: „Opa, spielst du mit?“","No sábado ele perguntou: “Vô, joga comigo?”"],["Ich habe gedacht, er meint Mühle.","Eu pensei que ele falava de trilha, o jogo de tabuleiro."],["Er hat ein Videospiel aus dem Rucksack geholt.","Ele tirou um videogame da mochila."],["Man muss mit kleinen Autos fahren.","A gente tem de dirigir uns carrinhos."],["Mein Auto ist dauernd rückwärts gefahren.","Meu carro andava de ré o tempo todo."],["Ich habe siebenmal verloren.","Perdi sete vezes."],["Beim achten Mal hat er mich gewinnen lassen.","Na oitava ele me deixou ganhar."],["Ich habe es gemerkt, weil er auf die Uhr geschaut hat.","Percebi porque ele ficou olhando o relógio."],["Das war das Schlimmste.","Isso foi o pior."],["Seine Mutter hat angerufen und nach dem Wochenende gefragt.","A mãe dele ligou e perguntou do fim de semana."],["„Opa war lustig“, hat er gesagt.","“O vô foi engraçado”, ele disse."],["Lustig!","Engraçado!"],["Er hat das Spiel hier vergessen.","Ele esqueceu o jogo aqui."],["Ich habe es nicht erwähnt.","Eu não falei nada."],["Bis Ostern übe ich jeden Abend.","Até a Páscoa vou treinar toda noite."]]}],"palavras":[{"t":"Enkel","pt":"neto"},{"t":"Mühle","pt":"trilha"},{"t":"rückwärts","pt":"de ré"},{"t":"gemerkt","pt":"percebi"},{"t":"erwähnt","pt":"mencionei"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que Ernst escreve?","o":["Sobre uma viagem na Páscoa","Sobre o conserto de um carro","Sobre o fim de semana com o neto"],"c":2,"onde":1},{"tipo":"detalhe","q":"Qual era o problema do carro dele no jogo?","o":["Andava sempre de ré","Não ligava nunca","Era pequeno demais"],"c":0,"onde":6},{"tipo":"conclusao","q":"Por que ele não avisa que o jogo ficou na casa?","o":["Quer vender o aparelho","Quer treinar escondido","Quer jogar trilha com ele"],"c":1,"onde":16}]},
-  {"id":"ontem-a2-01","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"dialogo","titulo":"Nichts Besonderes","titulo_pt":"Nada de mais","lugar":"Köln","nomes":["Cem"],"vozes":{"Cem":"m","mutter":"f"},"paragrafos":[{"q":"mutter","f":[["Na, was hast du gestern gemacht?","E aí, o que você fez ontem?"]]},{"q":"Cem","f":[["Nichts.","Nada."]]},{"q":"mutter","f":[["Den ganzen Tag nichts?","O dia inteiro, nada?"]]},{"q":"Cem","f":[["Schule, essen, schlafen.","Escola, comer, dormir."]]},{"q":"mutter","f":[["Und nach der Schule?","E depois da escola?"]]},{"q":"Cem","f":[["Ich war in der Bibliothek.","Fui à biblioteca."],["Dann bin ich mit der Bahn nach Hause gefahren.","Depois voltei de bonde para casa."]]},{"q":"mutter","f":[["Ist auf dem Weg etwas passiert?","Aconteceu alguma coisa no caminho?"]]},{"q":"Cem","f":[["Was soll passieren?","O que ia acontecer?"]]},{"q":"mutter","f":[["Die Frau vom Kiosk hat mir ein Video geschickt.","A moça da banca me mandou um vídeo."]]},{"q":"Cem","f":[["Oh nein.","Ah, não."]]},{"q":"mutter","f":[["Auf dem Neumarkt spielt ein Mann Akkordeon.","Na praça Neumarkt um homem toca acordeão."],["Und daneben tanzt ein Junge mit einer alten Dame Walzer.","E ao lado um rapaz dança valsa com uma senhora de idade."]]},{"q":"Cem","f":[["Sie hat mich gefragt!","Foi ela que me pediu!"],["Ich konnte nicht Nein sagen.","Eu não podia dizer não."]]},{"q":"mutter","f":[["Du tanzt wunderbar.","Você dança que é uma beleza."],["Wo hast du das gelernt?","Onde aprendeu isso?"]]},{"q":"Cem","f":[["In der Bibliothek.","Na biblioteca."],["Es gibt da ein Buch.","Tem um livro lá."]]}],"palavras":[{"t":"gestern","pt":"ontem"},{"t":"geschickt","pt":"mandou"},{"t":"Walzer","pt":"valsa"},{"t":"Junge","pt":"rapaz"},{"t":"wunderbar","pt":"uma beleza"}],"perguntas":[{"tipo":"assunto","q":"O que a mãe quer saber?","o":["Onde o filho vai estudar","O que o filho fez ontem","Por que o filho não come"],"c":1,"onde":0},{"tipo":"detalhe","q":"Quem mandou o vídeo?","o":["Uma professora da escola","O homem do acordeão","Uma conhecida da família"],"c":2,"onde":9},{"tipo":"conclusao","q":"O que o filho não queria contar?","o":["Que dançou na rua","Que faltou à escola","Que perdeu o bonde"],"c":0,"onde":12}]},
-  {"id":"ontem-a2-02","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"dialogo","titulo":"Drei Stunden Balkon","titulo_pt":"Três horas de varanda","lugar":"Rostock","nomes":[],"vozes":{"freundin":"f","mieterin":"f"},"paragrafos":[{"q":"freundin","f":[["Warum hast du gestern nicht geantwortet?","Por que você não respondeu ontem?"]]},{"q":"mieterin","f":[["Ich war auf dem Balkon eingesperrt.","Fiquei trancada na varanda."],["Die Tür ist hinter mir zugefallen.","A porta bateu atrás de mim."]]},{"q":"freundin","f":[["Und dein Handy?","E o celular?"]]},{"q":"mieterin","f":[["Auf dem Sofa.","No sofá."],["Ich konnte es durch das Fenster sehen.","Eu conseguia ver pelo vidro."],["Es hat die ganze Zeit geleuchtet.","Ele ficou acendendo o tempo todo."]]},{"q":"freundin","f":[["Und dann?","E aí?"]]},{"q":"mieterin","f":[["Dann hat die Nachbarin von nebenan ihre Wäsche aufgehängt.","Aí a vizinha do lado foi estender roupa."],["Sie hat mir Kaffee über das Geländer gegeben.","Ela me passou um café por cima do parapeito."],["Und Butterkuchen.","E bolo de manteiga."]]},{"q":"freundin","f":[["Drei Stunden lang?","Durante três horas?"]]},{"q":"mieterin","f":[["Sie weiß alles über das Haus.","Ela sabe tudo sobre o prédio."],["Wer spät kommt, wer Trompete übt, wer wen liebt.","Quem chega tarde, quem estuda trompete, quem gosta de quem."]]},{"q":"freundin","f":[["Hat jemand die Tür aufgemacht?","Alguém abriu a porta?"]]},{"q":"mieterin","f":[["Ihr Mann, um sieben.","O marido dela, às sete."],["Er hatte einen Schlüssel von früher.","Ele tinha uma chave antiga."],["Er hatte ihn die ganze Zeit in der Hosentasche.","Ele estava com ela no bolso o tempo todo."],["Die Nachbarin hat das gewusst.","A vizinha sabia disso."]]},{"q":"freundin","f":[["Und du bist nicht sauer?","E você não está brava?"]]},{"q":"mieterin","f":[["Nein.","Não."],["Am Freitag sperre ich mich wieder aus.","Na sexta eu me tranco para fora de novo."]]}],"palavras":[{"t":"eingesperrt","pt":"trancada"},{"t":"Geländer","pt":"parapeito"},{"t":"Wäsche","pt":"roupa"},{"t":"Schlüssel","pt":"chave"},{"t":"sauer","pt":"brava"}],"perguntas":[{"tipo":"assunto","q":"Por que a mulher não respondeu ontem?","o":["Estava dormindo no sofá","Estava sem bateria no celular","Estava presa na varanda"],"c":2,"onde":1},{"tipo":"detalhe","q":"O que a vizinha deu a ela?","o":["Café e bolo","Uma chave e um celular","Uma escada e um casaco"],"c":0,"onde":9},{"tipo":"conclusao","q":"Por que ela quer se trancar de novo?","o":["Quer ficar longe do celular","Gostou de conversar com a vizinha","Precisa secar roupa lá fora"],"c":1,"onde":12}]},
-  {"id":"ontem-a2-03","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"dialogo","titulo":"Wer war am Kühlschrank?","titulo_pt":"Quem abriu a geladeira?","lugar":"Nürnberg","nomes":["Rafael","Natascha"],"vozes":{"Rafael":"m","Natascha":"f"},"paragrafos":[{"q":"Rafael","f":[["Mein Käsekuchen ist weg!","Meu bolo de queijo sumiu!"],["Gestern Abend war er noch da.","Ontem à noite ele ainda estava aqui."],["Was hast du gestern gemacht?","O que você fez ontem?"]]},{"q":"Natascha","f":[["Ich habe gearbeitet und bin um elf gekommen.","Trabalhei e cheguei às onze."],["Dann habe ich geduscht.","Depois tomei banho."]]},{"q":"Rafael","f":[["Und danach?","E depois?"]]},{"q":"Natascha","f":[["Ich habe mir ein Brot mit Käse gemacht.","Fiz um pão com queijo para mim."]]},{"q":"Rafael","f":[["Käse!","Queijo!"]]},{"q":"Natascha","f":[["Käse, nicht Kuchen.","Queijo, não bolo."],["Und du?","E você?"]]},{"q":"Rafael","f":[["Ich bin um zehn ins Bett gegangen.","Fui dormir às dez."],["Ich habe tief geschlafen.","Dormi pesado."]]},{"q":"Natascha","f":[["Bist du sicher?","Tem certeza?"]]},{"q":"Rafael","f":[["Ganz sicher.","Certeza absoluta."]]},{"q":"Natascha","f":[["Um halb eins habe ich Licht in der Küche gesehen.","À meia-noite e meia vi luz na cozinha."],["Ich habe ein Foto.","Tenho uma foto."]]},{"f":[["Auf dem Foto steht Rafael im Schlafanzug am Kühlschrank.","Na foto, Rafael está de pijama na frente da geladeira."],["Seine Augen sind zu.","De olhos fechados."],["In der Hand hat er eine Gabel.","Na mão, um garfo."]]},{"q":"Rafael","f":[["War er wenigstens lecker?","Pelo menos estava gostoso?"]]},{"q":"Natascha","f":[["Du hast „mhm“ gesagt.","Você disse “hummm”."]]}],"palavras":[{"t":"Käsekuchen","pt":"bolo de queijo"},{"t":"Kühlschrank","pt":"geladeira"},{"t":"Schlafanzug","pt":"pijama"},{"t":"Gabel","pt":"garfo"},{"t":"weg","pt":"sumiu"}],"perguntas":[{"tipo":"assunto","q":"O que Rafael está procurando?","o":["Quem comeu o bolo dele","Onde está o garfo dele","Quem deixou a luz acesa"],"c":0,"onde":0},{"tipo":"detalhe","q":"A que horas Rafael diz que foi dormir?","o":["Às onze","Às dez","À meia-noite e meia"],"c":1,"onde":10},{"tipo":"conclusao","q":"Quem comeu o bolo?","o":["Natascha, depois do trabalho","Um visitante, à meia-noite","O próprio Rafael, dormindo"],"c":2,"onde":16}]},
-  {"id":"ontem-a2-04","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"relato","titulo":"Endstation","titulo_pt":"Fim da linha","lugar":"Bamberg","nomes":[],"vozes":{},"paragrafos":[{"f":[["Gestern bin ich im Zug eingeschlafen.","Ontem eu dormi no trem."],["Ich wollte nach der Arbeit nur nach Bamberg fahren.","Depois do trabalho eu só queria ir para Bamberg."],["Als ich die Augen aufgemacht habe, war der Zug leer.","Quando abri os olhos, o trem estava vazio."],["Draußen habe ich „Coburg“ gelesen.","Lá fora li “Coburg”."],["Der nächste Zug zurück ist erst zwei Stunden später gefahren.","O próximo trem de volta só saía duas horas depois."],["Zuerst habe ich mich sehr geärgert.","Primeiro fiquei muito irritada."],["Dann bin ich einfach losgegangen.","Depois simplesmente saí andando."],["Ich habe auf dem Markt eine lange Bratwurst gegessen.","Comi na praça uma salsicha bem comprida."],["Ich habe ein großes Schloss gesehen und Enten gefüttert.","Vi um castelo enorme e dei comida aos patos."],["In einem Laden habe ich mit einer alten Buchhändlerin geredet.","Numa loja conversei com uma velha livreira."],["Sie hat mir ein Buch empfohlen.","Ela me recomendou um livro."],["Im Zug nach Hause habe ich sofort angefangen zu lesen.","No trem de volta comecei logo a ler."],["Diesmal habe ich nicht geschlafen.","Dessa vez não dormi."],["Mein Mann hat gefragt, wo ich so lange war.","Meu marido perguntou onde eu estive esse tempo todo."],["„Im Urlaub“, habe ich gesagt.","“De férias”, eu disse."],["Am Samstag fahren wir zusammen wieder hin.","No sábado vamos voltar lá juntos."]]}],"palavras":[{"t":"eingeschlafen","pt":"adormeci"},{"t":"geärgert","pt":"irritei"},{"t":"Enten","pt":"patos"},{"t":"empfohlen","pt":"recomendou"},{"t":"Laden","pt":"loja"}],"perguntas":[{"tipo":"assunto","q":"O que aconteceu com a pessoa ontem?","o":["Perdeu o trem para o trabalho","Passou da estação dormindo","Entrou no ônibus errado"],"c":1,"onde":0},{"tipo":"detalhe","q":"Quanto ela esperou pelo trem de volta?","o":["Meia hora","A noite toda","Duas horas"],"c":2,"onde":4},{"tipo":"conclusao","q":"O que mostra que ela gostou do engano?","o":["Vai voltar à cidade com o marido","Dormiu de novo na volta","Ficou irritada o resto do dia"],"c":0,"onde":15}]},
-  {"id":"ontem-a2-05","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"relato","titulo":"Ein Römer im Bus","titulo_pt":"Um romano no ônibus","lugar":"Trier","nomes":["Uwe"],"vozes":{},"paragrafos":[{"f":[["Gestern hatte Uwe seinen ersten Tag als Römer.","Ontem Uwe teve o primeiro dia como romano."],["Er führt jetzt Touristen durch Trier.","Agora ele guia turistas por Trier."],["Dafür trägt er Sandalen, einen Helm und ein kurzes Gewand.","Para isso usa sandálias, um elmo e uma túnica curta."],["Am Morgen hat es geregnet.","De manhã choveu."],["Die Gruppe ist aus Japan gekommen und hat viel fotografiert.","O grupo veio do Japão e tirou muitas fotos."],["Uwe hat drei Stunden vom alten Rom erzählt.","Uwe falou da Roma antiga durante três horas."],["Zweimal hat er ein Datum vergessen.","Duas vezes esqueceu uma data."],["Dann hat er eins erfunden.","Aí inventou uma."],["Niemand hat es gemerkt.","Ninguém percebeu."],["Am Abend war seine normale Kleidung noch im Büro.","À noite, a roupa normal dele ainda estava no escritório."],["Das Büro war schon zu.","O escritório já estava fechado."],["Also ist er im Kostüm in den Bus gestiegen.","Então ele entrou no ônibus fantasiado."],["Er hatte nasse Füße und blaue Knie.","Estava com os pés molhados e os joelhos roxos de frio."],["Eine alte Dame hat ihn lange angeschaut.","Uma senhora idosa olhou para ele por um bom tempo."],["Dann ist sie aufgestanden.","Então ela se levantou."],["„Setzen Sie sich“, hat sie gesagt, „Sie sind ja viel älter als ich.“","“Sente-se”, ela disse, “o senhor é muito mais velho do que eu.”"]]}],"palavras":[{"t":"Römer","pt":"romano"},{"t":"Gewand","pt":"túnica"},{"t":"erfunden","pt":"inventou"},{"t":"Knie","pt":"joelhos"},{"t":"führt","pt":"guia"}],"perguntas":[{"tipo":"assunto","q":"Qual é o novo trabalho de Uwe?","o":["Dirigir um ônibus de turismo","Vender fantasias no centro","Guiar turistas vestido de romano"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que ele fez quando esqueceu uma data?","o":["Inventou outra","Pediu desculpas","Olhou no celular"],"c":0,"onde":7},{"tipo":"conclusao","q":"Por que a senhora ofereceu o lugar?","o":["Ela ia descer no próximo ponto","Brincou que um romano seria muito velho","Uwe pediu para se sentar"],"c":1,"onde":15}]},
-  {"id":"ontem-a2-06","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"mensagem","titulo":"Das große Essen","titulo_pt":"O grande jantar","lugar":"Oldenburg","nomes":["Lucia","Moritz"],"vozes":{},"paragrafos":[{"f":[["Hallo Mama, du wolltest wissen, wie es gestern war.","Oi, mãe, você queria saber como foi ontem."],["Die Eltern von Moritz waren zum ersten Mal bei uns.","Os pais do Moritz vieram à nossa casa pela primeira vez."],["Ich habe schon am Vormittag angefangen zu kochen.","Comecei a cozinhar ainda de manhã."],["Ich habe dein Rezept für den Braten genommen.","Usei a sua receita de carne assada."],["Dann habe ich geduscht und die Wohnung geputzt.","Depois tomei banho e limpei o apartamento."],["Den Ofen habe ich leider vergessen.","Infelizmente esqueci o forno."],["Als sie geklingelt haben, hat der Rauchmelder gepiept.","Quando tocaram a campainha, o alarme de fumaça estava apitando."],["Der Vater von Moritz hat ihn mit dem Besen ausgemacht.","O pai do Moritz desligou o alarme com a vassoura."],["Ich habe fast geweint, aber Moritz hat Pizza bestellt.","Quase chorei, mas o Moritz pediu pizza."],["Wir haben auf dem Boden gegessen, weil der Tisch voller Ruß war.","Comemos no chão porque a mesa estava cheia de fuligem."],["Seine Mutter hat ihre Schuhe ausgezogen und Witze erzählt.","A mãe dele tirou os sapatos e contou piadas."],["Sie sind bis Mitternacht geblieben.","Ficaram até a meia-noite."],["Beim Abschied hat der Vater gesagt: „Nächsten Sonntag wieder Pizza?“","Na despedida o pai disse: “Pizza de novo no domingo que vem?”"],["Den Braten hat niemand mehr erwähnt.","Ninguém mais falou da carne."],["Kuss, Lucia","Beijo, Lucia"]]}],"palavras":[{"t":"Braten","pt":"carne assada"},{"t":"Ofen","pt":"forno"},{"t":"Rauchmelder","pt":"alarme de fumaça"},{"t":"Besen","pt":"vassoura"},{"t":"Ruß","pt":"fuligem"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que Lucia escreve à mãe?","o":["Sobre uma receita que deu certo","Sobre o jantar com os pais do Moritz","Sobre a mudança para uma casa"],"c":1,"onde":1},{"tipo":"detalhe","q":"O que ela esqueceu?","o":["A pizza","A campainha","O forno"],"c":2,"onde":5},{"tipo":"conclusao","q":"Como terminou a noite?","o":["Os sogros gostaram e querem voltar","Os sogros foram embora irritados","Moritz teve de cozinhar outra carne"],"c":0,"onde":12}]},
-  {"id":"ontem-a2-07","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"aviso","titulo":"Elf Pakete und eine Katze","titulo_pt":"Onze pacotes e uma gata","lugar":"Köln","nomes":["Constanze"],"vozes":{},"paragrafos":[{"f":[["Liebe Leute im Haus Nummer 8!","Queridos moradores do número 8!"],["Gestern habe ich zu Hause gearbeitet und war den ganzen Tag da.","Ontem trabalhei em casa e fiquei o dia todo."],["Das hat der Paketbote sofort verstanden.","O entregador entendeu isso na hora."],["Bis zum Abend habe ich elf Pakete angenommen.","Até a noite recebi onze pacotes."],["Eins ist sehr schwer und riecht nach Fisch.","Um é muito pesado e cheira a peixe."],["Eins hat in der Nacht zweimal „Guten Morgen“ gesagt.","Um disse “bom dia” duas vezes durante a noite."],["Lieber Nachbar von oben, ich glaube, das ist Ihr Wecker.","Vizinho de cima, acho que é o seu despertador."],["Ein sehr großes steht im Flur, weil es nicht durch meine Tür passt.","Um enorme está no corredor porque não passa pela minha porta."],["Meine Katze wohnt schon darin.","Minha gata já mora dentro dele."],["Bitte holt alles heute zwischen sechs und acht Uhr ab.","Por favor, busquem tudo hoje entre seis e oito."],["Die Katze bleibt hier.","A gata fica."],["Morgen arbeite ich auch zu Hause.","Amanhã também trabalho em casa."],["Aber ich mache niemandem die Tür auf.","Mas não vou abrir a porta para ninguém."],["Ich bin ab jetzt offiziell nicht da.","A partir de agora, oficialmente não estou."],["Liebe Grüße, Constanze, Erdgeschoss links","Um abraço, Constanze, térreo à esquerda"]]}],"palavras":[{"t":"Paketbote","pt":"entregador"},{"t":"angenommen","pt":"recebi"},{"t":"Wecker","pt":"despertador"},{"t":"riecht","pt":"cheira"},{"t":"Flur","pt":"corredor"}],"perguntas":[{"tipo":"assunto","q":"Por que Constanze escreveu o aviso?","o":["Para procurar a gata dela","Para reclamar de um despertador","Para pedir que busquem os pacotes"],"c":2,"onde":9},{"tipo":"detalhe","q":"O que há com o pacote muito grande?","o":["Não passa pela porta","Cheira muito a peixe","Fala durante a noite"],"c":0,"onde":7},{"tipo":"conclusao","q":"Por que ela diz que amanhã não estará?","o":["Vai trabalhar no escritório","Não quer receber mais pacotes","Vai viajar com a gata"],"c":1,"onde":12}]},
-  {"id":"ontem-a2-08","nivel":"A2","tema":"gente","capacidade":"ontem","genero":"diario","titulo":"Nur bergab","titulo_pt":"Só descida","lugar":"Zürich","nomes":[],"vozes":{},"paragrafos":[{"f":[["Gestern bin ich zum ersten Mal mit dem Velo zur Arbeit gefahren.","Ontem fui de bicicleta para o trabalho pela primeira vez."],["Ich habe neue Handschuhe und einen Helm gekauft.","Comprei luvas novas e um capacete."],["Um sieben bin ich losgefahren.","Saí às sete."],["Es war wunderbar.","Foi uma maravilha."],["Ich musste fast nicht treten.","Quase não precisei pedalar."],["Unten am See habe ich sogar gesungen.","Lá embaixo, no lago, até cantei."],["Nach zwölf Minuten war ich im Büro.","Em doze minutos estava no escritório."],["Ich habe allen erzählt, wie sportlich ich jetzt bin.","Contei para todo mundo como agora sou esportista."],["Am Abend habe ich den Berg gesehen.","No fim do dia vi o morro."],["Er war am Morgen offenbar auch schon da.","Pelo visto de manhã ele já estava lá."],["Ich habe es zehn Minuten lang probiert.","Tentei durante dez minutos."],["Eine Frau mit zwei Einkaufstaschen hat mich zu Fuss überholt.","Uma mulher com duas sacolas me ultrapassou a pé."],["Dann habe ich das Tram genommen, mit dem Velo.","Aí peguei o bonde, com a bicicleta."],["Das Billett für das Velo hat auch noch gekostet.","A passagem da bicicleta ainda custou dinheiro."],["Heute bin ich wieder heruntergefahren.","Hoje desci de novo."],["Nur herunter.","Só descer."],["Das ist jetzt mein Sport.","Agora esse é o meu esporte."]]}],"palavras":[{"t":"Velo","pt":"bicicleta"},{"t":"treten","pt":"pedalar"},{"t":"überholt","pt":"ultrapassou"},{"t":"Billett","pt":"passagem"},{"t":"Berg","pt":"morro"}],"perguntas":[{"tipo":"assunto","q":"O que Viktoria fez ontem pela primeira vez?","o":["Foi trabalhar de bicicleta","Subiu um morro a pé","Comprou um bilhete de bonde"],"c":0,"onde":0},{"tipo":"detalhe","q":"Quem a ultrapassou?","o":["Um colega de carro","Uma mulher a pé","Um menino de bicicleta"],"c":1,"onde":11},{"tipo":"conclusao","q":"Qual é agora o “esporte” dela?","o":["Subir o morro toda manhã","Caminhar com sacolas pesadas","Só fazer a parte da descida"],"c":2,"onde":15}]}
+ {
+  "id": "fim-de-semana-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Ein Klavier zu Besuch",
+  "titulo_pt": "Um piano de visita",
+  "lugar": "Köln",
+  "nomes": [
+   "Petra",
+   "Dominik"
+  ],
+  "vozes": {
+   "Petra": "f",
+   "Dominik": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Morgen, Dominik!",
+      "Bom dia, Dominik!"
+     ],
+     [
+      "Wie war dein Wochenende?",
+      "Como foi o seu fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Ach, ganz ruhig.",
+      "Ah, bem tranquilo."
+     ],
+     [
+      "Ich habe nur meiner Nachbarin geholfen.",
+      "Só ajudei a minha vizinha."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Womit denn?",
+      "Ajudou em quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Sie wollte ihr Klavier aus dem dritten Stock holen.",
+      "Ela queria tirar o piano dela do terceiro andar."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Ihr Klavier!",
+      "O piano!"
+     ],
+     [
+      "Und das nennst du ruhig?",
+      "E você chama isso de tranquilo?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Wir waren zu viert, und es hat nur fünf Stunden gedauert.",
+      "Éramos quatro e só levou cinco horas."
+     ],
+     [
+      "Im zweiten Stock hat es nicht mehr um die Ecke gepasst.",
+      "No segundo andar ele não passou mais na curva."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Und dann?",
+      "E aí?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Ich wohne im zweiten Stock.",
+      "Eu moro no segundo andar."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Nein!",
+      "Não!"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Jetzt steht es in meinem Wohnzimmer.",
+      "Agora ele está na minha sala."
+     ],
+     [
+      "Die Nachbarin kommt jeden Abend zum Üben.",
+      "A vizinha vem toda noite ensaiar."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Spielt sie wenigstens gut?",
+      "Pelo menos ela toca bem?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominik",
+    "f": [
+     [
+      "Sie hat am Samstag angefangen.",
+      "Ela começou no sábado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Klavier",
+    "pt": "piano"
+   },
+   {
+    "t": "Stock",
+    "pt": "andar"
+   },
+   {
+    "t": "Ecke",
+    "pt": "curva"
+   },
+   {
+    "t": "gedauert",
+    "pt": "levou"
+   },
+   {
+    "t": "wenigstens",
+    "pt": "pelo menos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os dois conversam?",
+    "o": [
+     "Sobre a nova casa de Petra",
+     "Sobre o fim de semana de Dominik",
+     "Sobre um concerto no sábado"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o piano deixou de passar?",
+    "o": [
+     "No terceiro andar",
+     "Na porta do prédio",
+     "No segundo andar"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que espera Dominik daqui em diante?",
+    "o": [
+     "Uma iniciante tocando na sala dele toda noite",
+     "Uma mudança para o terceiro andar do prédio",
+     "Uma aula de piano com a vizinha no sábado"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Zwischen zwei Stockwerken",
+  "titulo_pt": "Entre dois andares",
+  "lugar": "Nürnberg",
+  "nomes": [],
+  "vozes": {
+   "chefin": "f",
+   "mitarbeiter": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Freitagabend bleibt der Aufzug stehen.",
+      "Na sexta à noite o elevador para."
+     ],
+     [
+      "Ein Mitarbeiter ist allein mit seiner Chefin.",
+      "Um funcionário está sozinho com a chefe."
+     ]
+    ]
+   },
+   {
+    "q": "chefin",
+    "f": [
+     [
+      "Na, haben Sie am Wochenende etwas vor?",
+      "E então, o senhor tem planos para o fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "mitarbeiter",
+    "f": [
+     [
+      "Nichts Besonderes.",
+      "Nada de especial."
+     ],
+     [
+      "Und Sie?",
+      "E a senhora?"
+     ]
+    ]
+   },
+   {
+    "q": "chefin",
+    "f": [
+     [
+      "Ich gehe zum Karaoke.",
+      "Eu vou ao karaokê."
+     ],
+     [
+      "Aber sagen Sie das bitte keinem.",
+      "Mas, por favor, não conte a ninguém."
+     ]
+    ]
+   },
+   {
+    "q": "mitarbeiter",
+    "f": [
+     [
+      "Wirklich?",
+      "Sério?"
+     ],
+     [
+      "Ich singe seit zehn Jahren in einem Chor.",
+      "Eu canto num coral há dez anos."
+     ]
+    ]
+   },
+   {
+    "q": "chefin",
+    "f": [
+     [
+      "Was singen Sie da?",
+      "O que o senhor canta lá?"
+     ]
+    ]
+   },
+   {
+    "q": "mitarbeiter",
+    "f": [
+     [
+      "Meistens Kirchenlieder.",
+      "Em geral, hinos de igreja."
+     ],
+     [
+      "Aber in der Dusche singe ich Schlager.",
+      "Mas no chuveiro eu canto música brega."
+     ]
+    ]
+   },
+   {
+    "q": "chefin",
+    "f": [
+     [
+      "Dann zeigen Sie mal!",
+      "Então me mostre!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er singt, und sie singt die zweite Stimme.",
+      "Ele canta, e ela faz a segunda voz."
+     ],
+     [
+      "Nach zwanzig Minuten fährt der Aufzug wieder.",
+      "Depois de vinte minutos o elevador volta a andar."
+     ],
+     [
+      "Die Tür geht im Erdgeschoss auf.",
+      "A porta se abre no térreo."
+     ],
+     [
+      "Unten wartet der Hausmeister.",
+      "Lá embaixo o zelador está esperando."
+     ],
+     [
+      "Die beiden sehen sich kurz an.",
+      "Os dois se olham por um instante."
+     ],
+     [
+      "Dann drückt die Chefin auf die Fünf.",
+      "Então a chefe aperta o cinco."
+     ]
+    ]
+   },
+   {
+    "q": "chefin",
+    "f": [
+     [
+      "Der Refrain fehlt noch.",
+      "Ainda falta o refrão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Aufzug",
+    "pt": "elevador"
+   },
+   {
+    "t": "Kirchenlieder",
+    "pt": "hinos de igreja"
+   },
+   {
+    "t": "Chor",
+    "pt": "coral"
+   },
+   {
+    "t": "Erdgeschoss",
+    "pt": "térreo"
+   },
+   {
+    "t": "Hausmeister",
+    "pt": "zelador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a conversa acontece?",
+    "o": [
+     "Num bar de karaokê",
+     "Num ensaio de coral",
+     "Num elevador parado"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o funcionário faz há dez anos?",
+    "o": [
+     "Canta num coral",
+     "Canta em karaokês",
+     "Trabalha como zelador"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a chefe aperta o botão de novo?",
+    "o": [
+     "Ela esqueceu algo no escritório",
+     "Ela quer terminar a música",
+     "Ela não quer pagar o zelador"
+    ],
+    "c": 1,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Warm anziehen",
+  "titulo_pt": "Agasalhe-se",
+  "lugar": "Rostock",
+  "nomes": [
+   "Irene",
+   "Benedikt"
+  ],
+  "vozes": {
+   "Irene": "f",
+   "Benedikt": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Was machst du am Sonntag?",
+      "O que você vai fazer no domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Ich gehe mit ein paar Leuten baden.",
+      "Vou tomar banho com um pessoal."
+     ],
+     [
+      "Komm doch mit!",
+      "Vem junto!"
+     ],
+     [
+      "Danach gibt es heißen Tee.",
+      "Depois tem chá quente."
+     ]
+    ]
+   },
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Baden, Tee, Wärme.",
+      "Banho, chá, calorzinho."
+     ],
+     [
+      "Das klingt nach Sauna.",
+      "Parece sauna."
+     ],
+     [
+      "Ich bin dabei!",
+      "Tô dentro!"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Super!",
+      "Ótimo!"
+     ],
+     [
+      "Wir treffen uns um neun in Warnemünde am Leuchtturm.",
+      "A gente se encontra às nove em Warnemünde, no farol."
+     ]
+    ]
+   },
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Am Leuchtturm?",
+      "No farol?"
+     ],
+     [
+      "Ist die Sauna am Strand?",
+      "A sauna fica na praia?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Welche Sauna?",
+      "Que sauna?"
+     ],
+     [
+      "Wir gehen in die Ostsee.",
+      "A gente entra no mar Báltico."
+     ]
+    ]
+   },
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Im Dezember?",
+      "Em dezembro?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Das Wasser hat fünf Grad.",
+      "A água está a cinco graus."
+     ],
+     [
+      "Du bleibst nur eine Minute drin.",
+      "Você fica só um minuto lá dentro."
+     ]
+    ]
+   },
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Und wenn ich nicht will?",
+      "E se eu não quiser?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Du hast schon Ja gesagt.",
+      "Você já disse que sim."
+     ],
+     [
+      "Ich habe es allen geschrieben.",
+      "Eu já escrevi para todo mundo."
+     ]
+    ]
+   },
+   {
+    "q": "Benedikt",
+    "f": [
+     [
+      "Gibt es wenigstens Neoprenanzüge?",
+      "Tem pelo menos roupa de neoprene?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Badehose und Mütze.",
+      "Calção de banho e gorro."
+     ],
+     [
+      "Die Mütze ist wichtig.",
+      "O gorro é importante."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Leuchtturm",
+    "pt": "farol"
+   },
+   {
+    "t": "Ostsee",
+    "pt": "mar Báltico"
+   },
+   {
+    "t": "Badehose",
+    "pt": "calção de banho"
+   },
+   {
+    "t": "baden",
+    "pt": "tomar banho"
+   },
+   {
+    "t": "dabei",
+    "pt": "dentro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para o que Irene convida Benedikt?",
+    "o": [
+     "Para entrar no mar gelado",
+     "Para ir a uma sauna",
+     "Para subir num farol"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a temperatura da água?",
+    "o": [
+     "Nove graus",
+     "Cinco graus",
+     "Um grau"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Benedikt aceitou tão depressa?",
+    "o": [
+     "Ele adora nadar no inverno",
+     "Ele queria conhecer o farol",
+     "Ele pensou que era uma sauna"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "cena",
+  "titulo": "Und am Wochenende?",
+  "titulo_pt": "E no fim de semana?",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Fabian"
+  ],
+  "vozes": {
+   "Fabian": "m",
+   "friseurin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Fabian sitzt beim Friseur und hat nasse Haare.",
+      "Fabian está no cabeleireiro, de cabelo molhado."
+     ]
+    ]
+   },
+   {
+    "q": "friseurin",
+    "f": [
+     [
+      "Und, was haben Sie am Wochenende gemacht?",
+      "E então, o que o senhor fez no fim de semana?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er will nicht langweilig sein.",
+      "Ele não quer parecer sem graça."
+     ]
+    ]
+   },
+   {
+    "q": "Fabian",
+    "f": [
+     [
+      "Ich war mit Freunden auf einem Boot.",
+      "Estive num barco com uns amigos."
+     ],
+     [
+      "Wir sind auf der Regnitz gefahren.",
+      "Passeamos pelo rio Regnitz."
+     ]
+    ]
+   },
+   {
+    "q": "friseurin",
+    "f": [
+     [
+      "Bei dem Regen?",
+      "Com aquela chuva?"
+     ]
+    ]
+   },
+   {
+    "q": "Fabian",
+    "f": [
+     [
+      "Am Nachmittag war es kurz schön.",
+      "De tarde o tempo abriu um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "friseurin",
+    "f": [
+     [
+      "War es das rote Boot vom Kanuverleih?",
+      "Era o barco vermelho do aluguel de canoas?"
+     ]
+    ]
+   },
+   {
+    "q": "Fabian",
+    "f": [
+     [
+      "Ja, genau das.",
+      "Sim, esse mesmo."
+     ]
+    ]
+   },
+   {
+    "q": "friseurin",
+    "f": [
+     [
+      "Komisch.",
+      "Estranho."
+     ],
+     [
+      "Meine Schwester arbeitet dort.",
+      "Minha irmã trabalha lá."
+     ],
+     [
+      "Sie sagt, am Wochenende war wegen Hochwasser alles zu.",
+      "Ela disse que estava tudo fechado por causa da enchente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Schere macht klick, klick, klick.",
+      "A tesoura faz clique, clique, clique."
+     ]
+    ]
+   },
+   {
+    "q": "Fabian",
+    "f": [
+     [
+      "Ich habe bis Sonntagmittag geschlafen.",
+      "Eu dormi até o meio-dia de domingo."
+     ],
+     [
+      "Dann habe ich eine Serie gesehen.",
+      "Depois vi uma série."
+     ]
+    ]
+   },
+   {
+    "q": "friseurin",
+    "f": [
+     [
+      "Sehr gut!",
+      "Muito bem!"
+     ],
+     [
+      "Welche Serie?",
+      "Que série?"
+     ],
+     [
+      "Das will ich alles wissen.",
+      "Quero saber tudo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "nasse",
+    "pt": "molhado"
+   },
+   {
+    "t": "Schere",
+    "pt": "tesoura"
+   },
+   {
+    "t": "Hochwasser",
+    "pt": "enchente"
+   },
+   {
+    "t": "Kanuverleih",
+    "pt": "aluguel de canoas"
+   },
+   {
+    "t": "langweilig",
+    "pt": "sem graça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a cabeleireira pergunta a Fabian?",
+    "o": [
+     "Sobre o corte que ele quer",
+     "Sobre o fim de semana dele",
+     "Sobre a irmã dele"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde a irmã dela trabalha?",
+    "o": [
+     "No salão de cabeleireiro",
+     "Num cinema da cidade",
+     "No aluguel de canoas"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Fabian muda a história?",
+    "o": [
+     "A mentira foi descoberta",
+     "Ele se lembrou de outro passeio",
+     "A cabeleireira não gosta de barcos"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "relato",
+  "titulo": "Die alte Lampe",
+  "titulo_pt": "A luminária velha",
+  "lugar": "Trier",
+  "nomes": [
+   "Annika"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Samstag hat Annika auf dem Flohmarkt ihre Sachen verkauft.",
+      "No sábado Annika vendeu as coisas dela na feira de usados."
+     ],
+     [
+      "Sie ist um sechs aufgestanden.",
+      "Ela se levantou às seis."
+     ],
+     [
+      "Es war kalt, und sie hatte keine Handschuhe.",
+      "Fazia frio, e ela estava sem luvas."
+     ],
+     [
+      "Am besten ist die alte Lampe weggegangen.",
+      "O que saiu melhor foi a luminária velha."
+     ],
+     [
+      "Ein junger Mann hat zwanzig Euro dafür bezahlt.",
+      "Um rapaz pagou vinte euros por ela."
+     ],
+     [
+      "Annika war froh, denn die Lampe war wirklich hässlich.",
+      "Annika ficou contente, porque a luminária era mesmo feia."
+     ],
+     [
+      "Sie hatte grüne Fransen und einen dicken Porzellanfrosch.",
+      "Ela tinha franjas verdes e um sapo gordo de porcelana."
+     ],
+     [
+      "Am Sonntag war Annika bei ihrer Freundin zum Kaffee.",
+      "No domingo Annika foi tomar café na casa de uma amiga."
+     ],
+     [
+      "Die Freundin hat die Tür aufgemacht und gestrahlt.",
+      "A amiga abriu a porta radiante."
+     ],
+     [
+      "„Komm, ich muss dir etwas zeigen!",
+      "“Vem, preciso te mostrar uma coisa!"
+     ],
+     [
+      "Mein neuer Freund hat mir ein Geschenk gemacht.“",
+      "Meu namorado novo me deu um presente.”"
+     ],
+     [
+      "Und auf dem Tisch: der Frosch.",
+      "E, em cima da mesa: o sapo."
+     ],
+     [
+      "Die Fransen waren frisch gekämmt.",
+      "As franjas estavam penteadinhas."
+     ],
+     [
+      "„Und, wie findest du sie?“",
+      "“E aí, o que você acha dela?”"
+     ],
+     [
+      "Annika hat lange auf die Lampe geschaut.",
+      "Annika olhou demoradamente para a luminária."
+     ],
+     [
+      "„So etwas habe ich noch nie gesehen“, hat sie gesagt.",
+      "“Nunca vi nada igual”, ela disse."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Flohmarkt",
+    "pt": "feira de usados"
+   },
+   {
+    "t": "hässlich",
+    "pt": "feia"
+   },
+   {
+    "t": "Frosch",
+    "pt": "sapo"
+   },
+   {
+    "t": "Fransen",
+    "pt": "franjas"
+   },
+   {
+    "t": "Handschuhe",
+    "pt": "luvas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Annika fez no sábado?",
+    "o": [
+     "Comprou um presente para a amiga",
+     "Tomou café com um rapaz",
+     "Vendeu coisas na feira de usados"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto o rapaz pagou pela luminária?",
+    "o": [
+     "Vinte euros",
+     "Seis euros",
+     "Dez euros"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o rapaz que comprou a luminária?",
+    "o": [
+     "O irmão de Annika",
+     "O namorado novo da amiga",
+     "O vizinho da amiga"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "mensagem",
+  "titulo": "Königin für ein Jahr",
+  "titulo_pt": "Rainha por um ano",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Selma"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo Schwesterherz, du hast nach meinem Wochenende gefragt.",
+      "Oi, maninha, você perguntou do meu fim de semana."
+     ],
+     [
+      "Ich war mit den Kollegen auf Kohlfahrt.",
+      "Fui com o pessoal do trabalho à caminhada da couve."
+     ],
+     [
+      "Wir sind drei Stunden durch die Kälte gelaufen.",
+      "Andamos três horas no frio."
+     ],
+     [
+      "Vorne hat einer einen Bollerwagen mit Musik gezogen.",
+      "Na frente alguém puxava um carrinho com música."
+     ],
+     [
+      "Unterwegs haben wir Spiele gemacht, zum Beispiel Stiefel werfen.",
+      "No caminho fizemos jogos, por exemplo arremesso de bota."
+     ],
+     [
+      "Danach hat es im Gasthof Grünkohl mit Pinkel gegeben.",
+      "Depois teve couve com pinkel na hospedaria."
+     ],
+     [
+      "Pinkel ist eine Wurst, lach nicht.",
+      "Pinkel é uma linguiça, não ri."
+     ],
+     [
+      "Ich habe drei Teller gegessen, weil ich so gefroren habe.",
+      "Comi três pratos porque estava congelando."
+     ],
+     [
+      "Am Ende haben alle geklatscht.",
+      "No fim todo mundo bateu palmas."
+     ],
+     [
+      "Ich bin die neue Kohlkönigin!",
+      "Sou a nova rainha da couve!"
+     ],
+     [
+      "Ich habe sogar eine Kette mit einem Schweineknochen bekommen.",
+      "Ganhei até um colar com um osso de porco."
+     ],
+     [
+      "Jetzt kommt das Problem.",
+      "Agora vem o problema."
+     ],
+     [
+      "Die Königin muss nächstes Jahr alles organisieren.",
+      "A rainha tem de organizar tudo no ano que vem."
+     ],
+     [
+      "Also den Gasthof, die Spiele und vierzig Würste.",
+      "Ou seja, a hospedaria, os jogos e quarenta linguiças."
+     ],
+     [
+      "Hast du im Januar Zeit?",
+      "Você tem tempo em janeiro?"
+     ],
+     [
+      "Deine Majestät Selma",
+      "Sua majestade, Selma"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kohlfahrt",
+    "pt": "caminhada da couve"
+   },
+   {
+    "t": "Bollerwagen",
+    "pt": "carrinho de puxar"
+   },
+   {
+    "t": "Gasthof",
+    "pt": "hospedaria"
+   },
+   {
+    "t": "Schweineknochen",
+    "pt": "osso de porco"
+   },
+   {
+    "t": "geklatscht",
+    "pt": "bateram palmas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Selma esteve no fim de semana?",
+    "o": [
+     "Num passeio de inverno com colegas",
+     "Num jantar na casa da irmã",
+     "Numa festa de casamento"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela comeu três pratos?",
+    "o": [
+     "Porque queria ser rainha",
+     "Porque tinha passado muito frio",
+     "Porque a linguiça era de graça"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela pergunta se a irmã tem tempo em janeiro?",
+    "o": [
+     "Quer mostrar o colar que ganhou",
+     "Quer convidar a irmã para uma viagem",
+     "Quer ajuda para organizar o próximo passeio"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "aviso",
+  "titulo": "Die Montagsrunde",
+  "titulo_pt": "A roda de segunda",
+  "lugar": "Celle",
+  "nomes": [
+   "Ursula"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebes Team, ab nächster Woche gibt es die Montagsrunde.",
+      "Querida equipe, a partir da semana que vem teremos a roda de segunda."
+     ],
+     [
+      "Um neun Uhr trinken wir zusammen Kaffee.",
+      "Às nove tomamos café juntos."
+     ],
+     [
+      "Jede Person erzählt eine Sache vom Wochenende.",
+      "Cada pessoa conta uma coisa do fim de semana."
+     ],
+     [
+      "Nur eine.",
+      "Só uma."
+     ],
+     [
+      "Wer nichts erlebt hat, darf auch „nichts“ sagen.",
+      "Quem não fez nada de especial também pode dizer “nada”."
+     ],
+     [
+      "„Nichts“ ist eine gute Antwort, und niemand fragt nach.",
+      "“Nada” é uma boa resposta, e ninguém insiste."
+     ],
+     [
+      "Fragen sind erlaubt, zum Beispiel: „Wie war das Konzert?“",
+      "Perguntas são permitidas, por exemplo: “Como foi o show?”"
+     ],
+     [
+      "Ratschläge sind nicht erlaubt, auch nicht für kaputte Fahrräder.",
+      "Conselhos não são permitidos, nem para bicicletas quebradas."
+     ],
+     [
+      "Fotos vom Urlaub könnt ihr später in der Küche zeigen.",
+      "As fotos das férias vocês podem mostrar depois, na copa."
+     ],
+     [
+      "Jede Person hat fünf Minuten.",
+      "Cada pessoa tem cinco minutos."
+     ],
+     [
+      "Unser Chef hat nur zwei Minuten.",
+      "O nosso chefe só tem dois."
+     ],
+     [
+      "Letzten Montag hat er nämlich vierzig Minuten über seinen Rasenmäher gesprochen.",
+      "É que na segunda passada ele falou quarenta minutos sobre o cortador de grama."
+     ],
+     [
+      "Er hat diese Regel selbst unterschrieben.",
+      "Ele mesmo assinou esta regra."
+     ],
+     [
+      "Die Eieruhr steht neben der Kaffeemaschine.",
+      "O marcador de tempo está ao lado da cafeteira."
+     ],
+     [
+      "Bis Montag, Ursula",
+      "Até segunda, Ursula"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Ratschläge",
+    "pt": "conselhos"
+   },
+   {
+    "t": "Rasenmäher",
+    "pt": "cortador de grama"
+   },
+   {
+    "t": "Eieruhr",
+    "pt": "marcador de tempo"
+   },
+   {
+    "t": "unterschrieben",
+    "pt": "assinou"
+   },
+   {
+    "t": "erlebt",
+    "pt": "viveu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o aviso?",
+    "o": [
+     "Para marcar um passeio no domingo",
+     "Para combinar uma conversa às segundas",
+     "Para avisar sobre as férias do chefe"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ninguém pode fazer na roda?",
+    "o": [
+     "Fazer perguntas",
+     "Responder “nada”",
+     "Dar conselhos"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o chefe tem menos tempo que os outros?",
+    "o": [
+     "Ele costuma falar demais",
+     "Ele chega sempre atrasado",
+     "Ele não gosta de café"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "diario",
+  "titulo": "Sieben zu null",
+  "titulo_pt": "Sete a zero",
+  "lugar": "Verden",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sonntagabend.",
+      "Domingo à noite."
+     ],
+     [
+      "Mein Enkel ist gerade nach Hause gefahren.",
+      "Meu neto acabou de ir para casa."
+     ],
+     [
+      "Am Samstag hat er gefragt: „Opa, spielst du mit?“",
+      "No sábado ele perguntou: “Vô, joga comigo?”"
+     ],
+     [
+      "Ich habe gedacht, er meint Mühle.",
+      "Eu pensei que ele falava de trilha, o jogo de tabuleiro."
+     ],
+     [
+      "Er hat ein Videospiel aus dem Rucksack geholt.",
+      "Ele tirou um videogame da mochila."
+     ],
+     [
+      "Man muss mit kleinen Autos Rennen fahren.",
+      "A gente tem de apostar corrida com uns carrinhos."
+     ],
+     [
+      "Mein Auto ist dauernd rückwärts gefahren.",
+      "Meu carro andava de ré o tempo todo."
+     ],
+     [
+      "Ich habe siebenmal verloren.",
+      "Perdi sete vezes."
+     ],
+     [
+      "Beim achten Mal hat er mich gewinnen lassen.",
+      "Na oitava ele me deixou ganhar."
+     ],
+     [
+      "Ich habe es gemerkt, weil er auf die Uhr geschaut hat.",
+      "Percebi porque ele ficou olhando o relógio."
+     ],
+     [
+      "Das war das Schlimmste.",
+      "Isso foi o pior."
+     ],
+     [
+      "Seine Mutter hat angerufen und nach dem Wochenende gefragt.",
+      "A mãe dele ligou e perguntou do fim de semana."
+     ],
+     [
+      "„Opa war lustig“, hat er gesagt.",
+      "“O vô foi engraçado”, ele disse."
+     ],
+     [
+      "Lustig!",
+      "Engraçado!"
+     ],
+     [
+      "Er hat das Spiel hier vergessen.",
+      "Ele esqueceu o jogo aqui."
+     ],
+     [
+      "Ich habe es nicht erwähnt.",
+      "Eu não falei nada."
+     ],
+     [
+      "Bis Ostern übe ich jeden Abend.",
+      "Até a Páscoa vou treinar toda noite."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Enkel",
+    "pt": "neto"
+   },
+   {
+    "t": "Mühle",
+    "pt": "trilha"
+   },
+   {
+    "t": "rückwärts",
+    "pt": "de ré"
+   },
+   {
+    "t": "gemerkt",
+    "pt": "percebi"
+   },
+   {
+    "t": "erwähnt",
+    "pt": "mencionei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que o avô escreve?",
+    "o": [
+     "Sobre uma viagem na Páscoa",
+     "Sobre o conserto de um carro",
+     "Sobre o fim de semana com o neto"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual era o problema do carro dele no jogo?",
+    "o": [
+     "Andava sempre de ré",
+     "Não ligava nunca",
+     "Era pequeno demais"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não avisa que o jogo ficou na casa?",
+    "o": [
+     "Quer vender o aparelho",
+     "Quer treinar escondido",
+     "Quer jogar trilha com ele"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Nichts Besonderes",
+  "titulo_pt": "Nada de mais",
+  "lugar": "Köln",
+  "nomes": [
+   "Cem"
+  ],
+  "vozes": {
+   "Cem": "m",
+   "mutter": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Na, was hast du gestern gemacht?",
+      "E aí, o que você fez ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Nichts.",
+      "Nada."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Den ganzen Tag nichts?",
+      "O dia inteiro, nada?"
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Schule, essen, schlafen.",
+      "Escola, comer, dormir."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Und nach der Schule?",
+      "E depois da escola?"
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Ich war in der Bibliothek.",
+      "Fui à biblioteca."
+     ],
+     [
+      "Dann bin ich mit der Bahn nach Hause gefahren.",
+      "Depois voltei de bonde para casa."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Ist auf dem Weg etwas passiert?",
+      "Aconteceu alguma coisa no caminho?"
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Was soll denn passiert sein?",
+      "Aconteceu o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Die Frau vom Kiosk hat mir ein Video geschickt.",
+      "A moça da banca me mandou um vídeo."
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Oh nein.",
+      "Ah, não."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Auf dem Neumarkt spielt ein Mann Akkordeon.",
+      "Na praça Neumarkt um homem toca acordeão."
+     ],
+     [
+      "Und daneben tanzt ein Junge mit einer alten Dame Walzer.",
+      "E ao lado um rapaz dança valsa com uma senhora de idade."
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "Sie hat mich gefragt!",
+      "Foi ela que me pediu!"
+     ],
+     [
+      "Ich konnte nicht Nein sagen.",
+      "Eu não podia dizer não."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Du tanzt wunderbar.",
+      "Você dança que é uma beleza."
+     ],
+     [
+      "Wo hast du das gelernt?",
+      "Onde aprendeu isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Cem",
+    "f": [
+     [
+      "In der Bibliothek.",
+      "Na biblioteca."
+     ],
+     [
+      "Es gibt da ein Buch.",
+      "Tem um livro lá."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gestern",
+    "pt": "ontem"
+   },
+   {
+    "t": "geschickt",
+    "pt": "mandou"
+   },
+   {
+    "t": "Walzer",
+    "pt": "valsa"
+   },
+   {
+    "t": "Junge",
+    "pt": "rapaz"
+   },
+   {
+    "t": "wunderbar",
+    "pt": "uma beleza"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a mãe quer saber?",
+    "o": [
+     "Onde o filho vai estudar",
+     "O que o filho fez ontem",
+     "Por que o filho não come"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem mandou o vídeo?",
+    "o": [
+     "Uma professora da escola",
+     "O homem do acordeão",
+     "Uma conhecida da família"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o filho não queria contar?",
+    "o": [
+     "Que dançou na rua",
+     "Que faltou à escola",
+     "Que perdeu o bonde"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Drei Stunden Balkon",
+  "titulo_pt": "Três horas de varanda",
+  "lugar": "Rostock",
+  "nomes": [],
+  "vozes": {
+   "freundin": "f",
+   "mieterin": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Warum hast du gestern nicht geantwortet?",
+      "Por que você não respondeu ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Ich war auf dem Balkon eingesperrt.",
+      "Fiquei trancada na varanda."
+     ],
+     [
+      "Die Tür ist hinter mir zugefallen.",
+      "A porta bateu atrás de mim."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Und dein Handy?",
+      "E o celular?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Auf dem Sofa.",
+      "No sofá."
+     ],
+     [
+      "Ich konnte es durch das Fenster sehen.",
+      "Eu conseguia ver pelo vidro."
+     ],
+     [
+      "Es hat die ganze Zeit geleuchtet.",
+      "Ele ficou acendendo o tempo todo."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Und dann?",
+      "E aí?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Dann hat die Nachbarin von nebenan ihre Wäsche aufgehängt.",
+      "Aí a vizinha do lado foi estender roupa."
+     ],
+     [
+      "Sie hat mir Kaffee über das Geländer gegeben.",
+      "Ela me passou um café por cima do parapeito."
+     ],
+     [
+      "Und Butterkuchen.",
+      "E bolo de manteiga."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Drei Stunden lang?",
+      "Durante três horas?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Sie weiß alles über das Haus.",
+      "Ela sabe tudo sobre o prédio."
+     ],
+     [
+      "Wer spät kommt, wer Trompete übt, wer wen liebt.",
+      "Quem chega tarde, quem estuda trompete, quem gosta de quem."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Hat jemand die Tür aufgemacht?",
+      "Alguém abriu a porta?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Ihr Mann, um sieben.",
+      "O marido dela, às sete."
+     ],
+     [
+      "Er hatte einen Schlüssel von früher.",
+      "Ele tinha uma chave antiga."
+     ],
+     [
+      "Er hatte ihn die ganze Zeit in der Hosentasche.",
+      "Ele estava com ela no bolso o tempo todo."
+     ],
+     [
+      "Die Nachbarin hat das gewusst.",
+      "A vizinha sabia disso."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Und du bist nicht sauer?",
+      "E você não está brava?"
+     ]
+    ]
+   },
+   {
+    "q": "mieterin",
+    "f": [
+     [
+      "Nein.",
+      "Não."
+     ],
+     [
+      "Am Freitag sperre ich mich wieder aus.",
+      "Na sexta eu me tranco para fora de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "eingesperrt",
+    "pt": "trancada"
+   },
+   {
+    "t": "Geländer",
+    "pt": "parapeito"
+   },
+   {
+    "t": "Wäsche",
+    "pt": "roupa"
+   },
+   {
+    "t": "Schlüssel",
+    "pt": "chave"
+   },
+   {
+    "t": "sauer",
+    "pt": "brava"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a mulher não respondeu ontem?",
+    "o": [
+     "Estava dormindo no sofá",
+     "Estava sem bateria no celular",
+     "Estava presa na varanda"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a vizinha deu a ela?",
+    "o": [
+     "Café e bolo",
+     "Uma chave e um celular",
+     "Uma escada e um casaco"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela quer se trancar de novo?",
+    "o": [
+     "Quer ficar longe do celular",
+     "Gostou de conversar com a vizinha",
+     "Precisa secar roupa lá fora"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Wer war am Kühlschrank?",
+  "titulo_pt": "Quem abriu a geladeira?",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Rafael",
+   "Natascha"
+  ],
+  "vozes": {
+   "Rafael": "m",
+   "Natascha": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Mein Käsekuchen ist weg!",
+      "Meu bolo de queijo sumiu!"
+     ],
+     [
+      "Gestern Abend war er noch da.",
+      "Ontem à noite ele ainda estava aqui."
+     ],
+     [
+      "Was hast du gestern gemacht?",
+      "O que você fez ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Ich habe gearbeitet und bin um elf gekommen.",
+      "Trabalhei e cheguei às onze."
+     ],
+     [
+      "Dann habe ich geduscht.",
+      "Depois tomei banho."
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Und danach?",
+      "E depois?"
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Ich habe mir ein Brot mit Käse gemacht.",
+      "Fiz um pão com queijo para mim."
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Käse!",
+      "Queijo!"
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Käse, nicht Kuchen.",
+      "Queijo, não bolo."
+     ],
+     [
+      "Und du?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Ich bin um zehn ins Bett gegangen.",
+      "Fui dormir às dez."
+     ],
+     [
+      "Ich habe tief geschlafen.",
+      "Dormi pesado."
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Bist du sicher?",
+      "Tem certeza?"
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Ganz sicher.",
+      "Certeza absoluta."
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Um halb eins habe ich Licht in der Küche gesehen.",
+      "À meia-noite e meia vi luz na cozinha."
+     ],
+     [
+      "Ich habe ein Foto.",
+      "Tenho uma foto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Auf dem Foto steht Rafael im Schlafanzug am Kühlschrank.",
+      "Na foto, Rafael está de pijama na frente da geladeira."
+     ],
+     [
+      "Seine Augen sind zu.",
+      "De olhos fechados."
+     ],
+     [
+      "In der Hand hat er eine Gabel.",
+      "Na mão, um garfo."
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "War er wenigstens lecker?",
+      "Pelo menos estava gostoso?"
+     ]
+    ]
+   },
+   {
+    "q": "Natascha",
+    "f": [
+     [
+      "Du hast „mhm“ gesagt.",
+      "Você disse “hummm”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Käsekuchen",
+    "pt": "bolo de queijo"
+   },
+   {
+    "t": "Kühlschrank",
+    "pt": "geladeira"
+   },
+   {
+    "t": "Schlafanzug",
+    "pt": "pijama"
+   },
+   {
+    "t": "Gabel",
+    "pt": "garfo"
+   },
+   {
+    "t": "weg",
+    "pt": "sumiu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Rafael está procurando?",
+    "o": [
+     "Quem comeu o bolo dele",
+     "Onde está o garfo dele",
+     "Quem deixou a luz acesa"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Rafael diz que foi dormir?",
+    "o": [
+     "Às onze",
+     "Às dez",
+     "À meia-noite e meia"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem comeu o bolo?",
+    "o": [
+     "Natascha, depois do trabalho",
+     "Um visitante, à meia-noite",
+     "O próprio Rafael, dormindo"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "Endstation",
+  "titulo_pt": "Fim da linha",
+  "lugar": "Bamberg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gestern bin ich im Zug eingeschlafen.",
+      "Ontem eu dormi no trem."
+     ],
+     [
+      "Ich wollte nach der Arbeit nur nach Bamberg fahren.",
+      "Depois do trabalho eu só queria ir para Bamberg."
+     ],
+     [
+      "Als ich die Augen aufgemacht habe, war der Zug leer.",
+      "Quando abri os olhos, o trem estava vazio."
+     ],
+     [
+      "Draußen habe ich „Coburg“ gelesen.",
+      "Lá fora li “Coburg”."
+     ],
+     [
+      "Der nächste Zug zurück ist erst zwei Stunden später gefahren.",
+      "O próximo trem de volta só saía duas horas depois."
+     ],
+     [
+      "Zuerst habe ich mich sehr geärgert.",
+      "Primeiro fiquei muito irritada."
+     ],
+     [
+      "Dann bin ich einfach losgegangen.",
+      "Depois simplesmente saí andando."
+     ],
+     [
+      "Ich habe auf dem Markt eine lange Bratwurst gegessen.",
+      "Comi na praça uma salsicha bem comprida."
+     ],
+     [
+      "Ich habe ein großes Schloss gesehen und Enten gefüttert.",
+      "Vi um castelo enorme e dei comida aos patos."
+     ],
+     [
+      "In einem Laden habe ich mit einer alten Buchhändlerin geredet.",
+      "Numa loja conversei com uma velha livreira."
+     ],
+     [
+      "Sie hat mir ein Buch empfohlen.",
+      "Ela me recomendou um livro."
+     ],
+     [
+      "Im Zug nach Hause habe ich sofort angefangen zu lesen.",
+      "No trem de volta comecei logo a ler."
+     ],
+     [
+      "Diesmal habe ich nicht geschlafen.",
+      "Dessa vez não dormi."
+     ],
+     [
+      "Mein Mann hat gefragt, wo ich so lange war.",
+      "Meu marido perguntou onde eu estive esse tempo todo."
+     ],
+     [
+      "„Im Urlaub“, habe ich gesagt.",
+      "“De férias”, eu disse."
+     ],
+     [
+      "Am Samstag fahren wir zusammen wieder hin.",
+      "No sábado vamos voltar lá juntos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "eingeschlafen",
+    "pt": "adormeci"
+   },
+   {
+    "t": "geärgert",
+    "pt": "irritei"
+   },
+   {
+    "t": "Enten",
+    "pt": "patos"
+   },
+   {
+    "t": "empfohlen",
+    "pt": "recomendou"
+   },
+   {
+    "t": "Laden",
+    "pt": "loja"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com a pessoa ontem?",
+    "o": [
+     "Perdeu o trem para o trabalho",
+     "Passou da estação dormindo",
+     "Entrou no ônibus errado"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto ela esperou pelo trem de volta?",
+    "o": [
+     "Meia hora",
+     "A noite toda",
+     "Duas horas"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra que ela gostou do engano?",
+    "o": [
+     "Vai voltar à cidade com o marido",
+     "Dormiu de novo na volta",
+     "Ficou irritada o resto do dia"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "Ein Römer im Bus",
+  "titulo_pt": "Um romano no ônibus",
+  "lugar": "Trier",
+  "nomes": [
+   "Uwe"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gestern hatte Uwe seinen ersten Tag als Römer.",
+      "Ontem Uwe teve o primeiro dia como romano."
+     ],
+     [
+      "Er führt jetzt Touristen durch Trier.",
+      "Agora ele guia turistas por Trier."
+     ],
+     [
+      "Dafür trägt er Sandalen, einen Helm und ein kurzes Gewand.",
+      "Para isso usa sandálias, um elmo e uma túnica curta."
+     ],
+     [
+      "Am Morgen hat es geregnet.",
+      "De manhã choveu."
+     ],
+     [
+      "Die Gruppe ist aus Japan gekommen und hat viel fotografiert.",
+      "O grupo veio do Japão e tirou muitas fotos."
+     ],
+     [
+      "Uwe hat drei Stunden vom alten Rom erzählt.",
+      "Uwe falou da Roma antiga durante três horas."
+     ],
+     [
+      "Zweimal hat er ein Datum vergessen.",
+      "Duas vezes esqueceu uma data."
+     ],
+     [
+      "Dann hat er eins erfunden.",
+      "Aí inventou uma."
+     ],
+     [
+      "Niemand hat es gemerkt.",
+      "Ninguém percebeu."
+     ],
+     [
+      "Am Abend war seine normale Kleidung noch im Büro.",
+      "À noite, a roupa normal dele ainda estava no escritório."
+     ],
+     [
+      "Das Büro war schon zu.",
+      "O escritório já estava fechado."
+     ],
+     [
+      "Also ist er im Kostüm in den Bus gestiegen.",
+      "Então ele entrou no ônibus fantasiado."
+     ],
+     [
+      "Er hatte nasse Füße und blaue Knie.",
+      "Estava com os pés molhados e os joelhos roxos de frio."
+     ],
+     [
+      "Eine alte Dame hat ihn lange angeschaut.",
+      "Uma senhora idosa olhou para ele por um bom tempo."
+     ],
+     [
+      "Dann ist sie aufgestanden.",
+      "Então ela se levantou."
+     ],
+     [
+      "„Setzen Sie sich“, hat sie gesagt, „Sie sind ja viel älter als ich.“",
+      "“Sente-se”, ela disse, “o senhor é muito mais velho do que eu.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Römer",
+    "pt": "romano"
+   },
+   {
+    "t": "Gewand",
+    "pt": "túnica"
+   },
+   {
+    "t": "erfunden",
+    "pt": "inventou"
+   },
+   {
+    "t": "Knie",
+    "pt": "joelhos"
+   },
+   {
+    "t": "führt",
+    "pt": "guia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o novo trabalho de Uwe?",
+    "o": [
+     "Dirigir um ônibus de turismo",
+     "Vender fantasias no centro",
+     "Guiar turistas vestido de romano"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele fez quando esqueceu uma data?",
+    "o": [
+     "Inventou outra",
+     "Pediu desculpas",
+     "Olhou no celular"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a senhora ofereceu o lugar?",
+    "o": [
+     "Ela ia descer no próximo ponto",
+     "Brincou que um romano seria muito velho",
+     "Uwe pediu para se sentar"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "mensagem",
+  "titulo": "Das große Essen",
+  "titulo_pt": "O grande jantar",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Lucia",
+   "Moritz"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo Mama, du wolltest wissen, wie es gestern war.",
+      "Oi, mãe, você queria saber como foi ontem."
+     ],
+     [
+      "Die Eltern von Moritz waren zum ersten Mal bei uns.",
+      "Os pais do Moritz vieram à nossa casa pela primeira vez."
+     ],
+     [
+      "Ich habe schon am Vormittag angefangen zu kochen.",
+      "Comecei a cozinhar ainda de manhã."
+     ],
+     [
+      "Ich habe dein Rezept für den Braten genommen.",
+      "Usei a sua receita de carne assada."
+     ],
+     [
+      "Dann habe ich geduscht und die Wohnung geputzt.",
+      "Depois tomei banho e limpei o apartamento."
+     ],
+     [
+      "Den Ofen habe ich leider vergessen.",
+      "Infelizmente esqueci o forno."
+     ],
+     [
+      "Als sie geklingelt haben, hat der Rauchmelder gepiept.",
+      "Quando tocaram a campainha, o alarme de fumaça estava apitando."
+     ],
+     [
+      "Der Vater von Moritz hat ihn mit dem Besen ausgemacht.",
+      "O pai do Moritz desligou o alarme com a vassoura."
+     ],
+     [
+      "Ich habe fast geweint, aber Moritz hat Pizza bestellt.",
+      "Quase chorei, mas o Moritz pediu pizza."
+     ],
+     [
+      "Wir haben auf dem Boden gegessen, weil der Tisch voller Ruß war.",
+      "Comemos no chão porque a mesa estava cheia de fuligem."
+     ],
+     [
+      "Seine Mutter hat ihre Schuhe ausgezogen und Witze erzählt.",
+      "A mãe dele tirou os sapatos e contou piadas."
+     ],
+     [
+      "Sie sind bis Mitternacht geblieben.",
+      "Ficaram até a meia-noite."
+     ],
+     [
+      "Beim Abschied hat der Vater gesagt: „Nächsten Sonntag wieder Pizza?“",
+      "Na despedida o pai disse: “Pizza de novo no domingo que vem?”"
+     ],
+     [
+      "Den Braten hat niemand mehr erwähnt.",
+      "Ninguém mais falou da carne."
+     ],
+     [
+      "Kuss, Lucia",
+      "Beijo, Lucia"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Braten",
+    "pt": "carne assada"
+   },
+   {
+    "t": "Ofen",
+    "pt": "forno"
+   },
+   {
+    "t": "Rauchmelder",
+    "pt": "alarme de fumaça"
+   },
+   {
+    "t": "Besen",
+    "pt": "vassoura"
+   },
+   {
+    "t": "Ruß",
+    "pt": "fuligem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que Lucia escreve à mãe?",
+    "o": [
+     "Sobre uma receita que deu certo",
+     "Sobre o jantar com os pais do Moritz",
+     "Sobre a mudança para uma casa"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela esqueceu?",
+    "o": [
+     "A pizza",
+     "A campainha",
+     "O forno"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como terminou a noite?",
+    "o": [
+     "Os sogros gostaram e querem voltar",
+     "Os sogros foram embora irritados",
+     "Moritz teve de cozinhar outra carne"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "aviso",
+  "titulo": "Elf Pakete und eine Katze",
+  "titulo_pt": "Onze pacotes e uma gata",
+  "lugar": "Köln",
+  "nomes": [
+   "Constanze"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Leute im Haus Nummer 8!",
+      "Queridos moradores do número 8!"
+     ],
+     [
+      "Gestern habe ich zu Hause gearbeitet und war den ganzen Tag da.",
+      "Ontem trabalhei em casa e fiquei o dia todo."
+     ],
+     [
+      "Das hat der Paketbote sofort verstanden.",
+      "O entregador entendeu isso na hora."
+     ],
+     [
+      "Bis zum Abend habe ich elf Pakete angenommen.",
+      "Até a noite recebi onze pacotes."
+     ],
+     [
+      "Eins ist sehr schwer und riecht nach Fisch.",
+      "Um é muito pesado e cheira a peixe."
+     ],
+     [
+      "Eins hat in der Nacht zweimal „Guten Morgen“ gesagt.",
+      "Um disse “bom dia” duas vezes durante a noite."
+     ],
+     [
+      "Lieber Nachbar von oben, ich glaube, das ist Ihr Wecker.",
+      "Vizinho de cima, acho que é o seu despertador."
+     ],
+     [
+      "Ein sehr großes steht im Flur, weil es nicht durch meine Tür passt.",
+      "Um enorme está no corredor porque não passa pela minha porta."
+     ],
+     [
+      "Meine Katze wohnt schon darin.",
+      "Minha gata já mora dentro dele."
+     ],
+     [
+      "Bitte holt alles heute zwischen sechs und acht Uhr ab.",
+      "Por favor, busquem tudo hoje entre seis e oito."
+     ],
+     [
+      "Die Katze bleibt hier.",
+      "A gata fica."
+     ],
+     [
+      "Morgen arbeite ich auch zu Hause.",
+      "Amanhã também trabalho em casa."
+     ],
+     [
+      "Aber ich mache niemandem die Tür auf.",
+      "Mas não vou abrir a porta para ninguém."
+     ],
+     [
+      "Ich bin ab jetzt offiziell nicht da.",
+      "A partir de agora, oficialmente não estou."
+     ],
+     [
+      "Liebe Grüße, Constanze, Erdgeschoss links",
+      "Um abraço, Constanze, térreo à esquerda"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Paketbote",
+    "pt": "entregador"
+   },
+   {
+    "t": "angenommen",
+    "pt": "recebi"
+   },
+   {
+    "t": "Wecker",
+    "pt": "despertador"
+   },
+   {
+    "t": "riecht",
+    "pt": "cheira"
+   },
+   {
+    "t": "Flur",
+    "pt": "corredor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Constanze escreveu o aviso?",
+    "o": [
+     "Para procurar a gata dela",
+     "Para reclamar de um despertador",
+     "Para pedir que busquem os pacotes"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há com o pacote muito grande?",
+    "o": [
+     "Não passa pela porta",
+     "Cheira muito a peixe",
+     "Fala durante a noite"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela diz que amanhã não estará?",
+    "o": [
+     "Vai trabalhar no escritório",
+     "Não quer receber mais pacotes",
+     "Vai viajar com a gata"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "diario",
+  "titulo": "Nur bergab",
+  "titulo_pt": "Só descida",
+  "lugar": "Zürich",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gestern bin ich zum ersten Mal mit dem Velo zur Arbeit gefahren.",
+      "Ontem fui de bicicleta para o trabalho pela primeira vez."
+     ],
+     [
+      "Ich habe neue Handschuhe und einen Helm gekauft.",
+      "Comprei luvas novas e um capacete."
+     ],
+     [
+      "Um sieben bin ich losgefahren.",
+      "Saí às sete."
+     ],
+     [
+      "Es war wunderbar.",
+      "Foi uma maravilha."
+     ],
+     [
+      "Ich musste fast nicht treten.",
+      "Quase não precisei pedalar."
+     ],
+     [
+      "Unten am See habe ich sogar gesungen.",
+      "Lá embaixo, no lago, até cantei."
+     ],
+     [
+      "Nach zwölf Minuten war ich im Büro.",
+      "Em doze minutos estava no escritório."
+     ],
+     [
+      "Ich habe allen erzählt, wie sportlich ich jetzt bin.",
+      "Contei para todo mundo como agora sou esportista."
+     ],
+     [
+      "Am Abend habe ich den Berg gesehen.",
+      "No fim do dia vi o morro."
+     ],
+     [
+      "Er war am Morgen offenbar auch schon da.",
+      "Pelo visto de manhã ele já estava lá."
+     ],
+     [
+      "Ich habe es zehn Minuten lang probiert.",
+      "Tentei durante dez minutos."
+     ],
+     [
+      "Eine Frau mit zwei Einkaufstaschen hat mich zu Fuss überholt.",
+      "Uma mulher com duas sacolas me ultrapassou a pé."
+     ],
+     [
+      "Dann habe ich das Tram genommen, mit dem Velo.",
+      "Aí peguei o bonde, com a bicicleta."
+     ],
+     [
+      "Das Billett für das Velo hat auch noch gekostet.",
+      "A passagem da bicicleta ainda custou dinheiro."
+     ],
+     [
+      "Heute bin ich wieder hinuntergefahren.",
+      "Hoje desci de novo."
+     ],
+     [
+      "Nur hinunter.",
+      "Só descer."
+     ],
+     [
+      "Das ist jetzt mein Sport.",
+      "Agora esse é o meu esporte."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Velo",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "treten",
+    "pt": "pedalar"
+   },
+   {
+    "t": "überholt",
+    "pt": "ultrapassou"
+   },
+   {
+    "t": "Billett",
+    "pt": "passagem"
+   },
+   {
+    "t": "Berg",
+    "pt": "morro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a pessoa fez ontem pela primeira vez?",
+    "o": [
+     "Foi trabalhar de bicicleta",
+     "Subiu um morro a pé",
+     "Comprou um bilhete de bonde"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem passou na frente dela na subida?",
+    "o": [
+     "Um colega de carro",
+     "Uma mulher a pé",
+     "Um menino de bicicleta"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é agora o “esporte” dela?",
+    "o": [
+     "Subir o morro toda manhã",
+     "Caminhar com sacolas pesadas",
+     "Só fazer a parte da descida"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ }
 ]

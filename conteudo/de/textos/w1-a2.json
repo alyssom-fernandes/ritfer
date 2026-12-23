@@ -137,7 +137,7 @@
      ],
      [
       "Frau Lehmann ist längst beim Friseur.",
-      "A dona Lehmann já foi há tempos para o cabeleireiro."
+      "A dona Lehmann já está há um tempão no cabeleireiro."
      ]
     ]
    }
@@ -374,7 +374,7 @@
      "A máquina de lavar não escoa a água"
     ],
     "c": 2,
-    "onde": 1
+    "onde": 0
    },
    {
     "tipo": "detalhe",
@@ -627,12 +627,12 @@
    {
     "f": [
      [
-      "Am Telefon sagt der Tischler, er hat erst in drei Wochen Zeit.",
+      "Am Telefon sagt der Tischler, dass er erst in drei Wochen Zeit hat.",
       "No telefone, o marceneiro diz que só tem horário daqui a três semanas."
      ],
      [
-      "Rosemarie sagt, dass das kein Problem ist.",
-      "Rosemarie diz que não tem problema."
+      "Rosemarie findet das nicht schlimm.",
+      "Rosemarie não vê problema nisso."
      ],
      [
       "Der Gürtel hält, die Küche ist trocken, und sie ist zufrieden.",
@@ -648,7 +648,7 @@
     "q": "Rosemarie",
     "f": [
      [
-      "Können Sie doch früher kommen?",
+      "Können Sie nicht doch früher kommen?",
       "O senhor não consegue vir antes, não?"
      ]
     ]
@@ -1017,7 +1017,7 @@
      ],
      [
       "Von acht bis siebzehn Uhr tauschen wir den Boiler im Keller.",
-      "Das oito às dezessete vamos trocar o boiler no porão."
+      "Das oito às dezessete horas vamos trocar o boiler no porão."
      ],
      [
       "Die Techniker brauchen Zugang zu allen Kellerräumen.",
@@ -1028,12 +1028,12 @@
       "Tirem bicicletas e caixas do corredor, por favor."
      ],
      [
-      "Wer nicht zu Hause ist, gibt den Schlüssel bitte Frau Berta im Erdgeschoss.",
-      "Quem não estiver em casa deixe a chave com a dona Berta, no térreo."
+      "Wer nicht zu Hause ist, gibt den Schlüssel bitte Berta Krause im Erdgeschoss.",
+      "Quem não estiver em casa deixe a chave com a Berta Krause, no térreo."
      ],
      [
-      "Frau Berta möchte an dem Tag Wasser für alle kochen, die sich waschen müssen.",
-      "Nesse dia a dona Berta quer ferver água para todos que precisarem se lavar."
+      "Frau Krause möchte an dem Tag Wasser für alle kochen, die sich waschen müssen.",
+      "Nesse dia a dona Krause quer ferver água para todos que precisarem se lavar."
      ],
      [
       "Bringen Sie bitte einen eigenen Topf mit.",
@@ -1057,7 +1057,7 @@
   "palavras": [
    {
     "t": "Mieterinnen",
-    "pt": "moradoras"
+    "pt": "inquilinas"
    },
    {
     "t": "Zugang",
@@ -1105,7 +1105,7 @@
     "o": [
      "A administradora vai distribuir comida depois do serviço",
      "Os técnicos precisam de panelas para recolher a água",
-     "A dona Berta vai esquentar água para os vizinhos, mas tem poucas"
+     "A dona Krause vai esquentar água para os vizinhos, mas tem poucas"
     ],
     "c": 2,
     "onde": 5
@@ -1213,7 +1213,7 @@
      "Para quem vai cuidar do apartamento"
     ],
     "c": 2,
-    "onde": 2
+    "onde": 0
    },
    {
     "tipo": "detalhe",
@@ -1500,7 +1500,7 @@
      ],
      [
       "Dann holt er seine Brille aus der Tasche und setzt sie wieder nicht auf.",
-      "Depois tira os óculos do bolso e acaba não colocando."
+      "Depois tira os óculos do bolso e, de novo, não põe."
      ]
     ]
    },
@@ -1710,7 +1710,7 @@
      ],
      [
       "Sie können mir doch helfen.",
-      "A senhorita pode me ajudar, sim."
+      "Você pode me ajudar, sim."
      ],
      [
       "Der Automat im Laden nimmt meine Flaschen nie.",
@@ -1739,7 +1739,7 @@
      ],
      [
       "Den Bon behalten Sie, ich kaufe heute sowieso nichts.",
-      "O cupom fica com a senhorita, hoje eu não vou comprar nada mesmo."
+      "O cupom fica com você, hoje eu não vou comprar nada mesmo."
      ]
     ]
    }
@@ -1877,8 +1877,8 @@
     "q": "Ottilie",
     "f": [
      [
-      "Sie haben aber kaum Wasser genommen.",
-      "Mas elas quase não beberam água."
+      "Sie haben aber kaum Wasser gebraucht.",
+      "Mas elas quase não precisaram de água."
      ]
     ]
    },
@@ -1922,8 +1922,8 @@
     "pt": "encantado"
    },
    {
-    "t": "Kaktus",
-    "pt": "cacto"
+    "t": "Blätter",
+    "pt": "folhas"
    },
    {
     "t": "echt",
@@ -1940,7 +1940,7 @@
      "Receber uma entrega de vasos novos"
     ],
     "c": 0,
-    "onde": 1
+    "onde": 2
    },
    {
     "tipo": "detalhe",
@@ -2007,7 +2007,7 @@
    {
     "f": [
      [
-      "Im Dezember hat Marlene zwei Wochen Urlaub gehabt.",
+      "Im Dezember hatte Marlene zwei Wochen Urlaub.",
       "Em dezembro, Marlene tirou duas semanas de férias."
      ],
      [
@@ -2027,7 +2027,7 @@
       "Ninguém vem buscar."
      ],
      [
-      "Alle warten, dass Marlene sie bringt, mit Suppe.",
+      "Alle warten darauf, dass Marlene sie bringt, mit Suppe.",
       "Todos estão esperando que Marlene leve, com sopa."
      ]
     ]
@@ -2389,7 +2389,7 @@
      ],
      [
       "Ein älterer Herr musste vorher unbedingt noch das Ende lesen.",
-      "Um senhor de idade precisou ler o final antes."
+      "Um senhor de idade fez questão de ler o final antes."
      ]
     ]
    }
@@ -2448,7 +2448,7 @@
      "Um ajudante levou para terminar de ler"
     ],
     "c": 2,
-    "onde": 7
+    "onde": 8
    }
   ]
  }

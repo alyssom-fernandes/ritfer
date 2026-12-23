@@ -1,268 +1,2413 @@
 [
-  {
-    "id": "opiniao-b1-01", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "dialogo",
-    "titulo": "Die halbe Burg", "titulo_pt": "O castelo pela metade", "lugar": "Heidelberg", "nomes": ["Nicole", "Ludwig"],
-    "vozes": { "Nicole": "f", "Ludwig": "m" },
-    "paragrafos": [
-      { "f": [["Nicole und Ludwig stehen im Schlosshof vor einer Mauer, hinter der nur Himmel ist.", "Nicole e Ludwig estão no pátio do castelo, diante de um muro que só tem céu atrás."]] },
-      { "q": "Nicole", "f": [["Ich verstehe nicht, warum man das nicht wieder aufbaut.", "Não entendo por que não reconstroem isso."], ["Es wäre doch so ein schönes Schloss.", "Ia ficar um castelo tão bonito."]] },
-      { "q": "Ludwig", "f": [["Da bin ich ganz anderer Meinung.", "Eu penso completamente diferente."], ["Gerade die Ruine ist das Besondere.", "O especial é justamente a ruína."]] },
-      { "q": "Nicole", "f": [["Aber es regnet überall hinein, und im Saal wachsen Büsche.", "Mas chove lá dentro por todo lado, e tem mato crescendo no salão."]] },
-      { "q": "Ludwig", "f": [["Ein neues Schloss sieht aus wie ein Hotel.", "Um castelo novo fica com cara de hotel."], ["Die Leute wollen sehen, dass hier etwas passiert ist.", "O povo quer ver que aconteceu alguma coisa aqui."]] },
-      { "q": "Nicole", "f": [["Ich finde, die Leute wollen vor allem eine Toilette und ein Dach.", "Eu acho que o povo quer, acima de tudo, um banheiro e um telhado."], ["Außerdem haben die Bauherren das Schloss ja nicht als Ruine geplant.", "Além disso, quem construiu o castelo não planejou uma ruína."]] },
-      { "q": "Ludwig", "f": [["Da hast du recht, das muss ich zugeben.", "Nisso você tem razão, tenho que admitir."], ["Trotzdem würde ich keinen Stein bewegen.", "Mesmo assim, eu não mexeria numa pedra."]] },
-      { "q": "Nicole", "f": [["Du bist ja richtig streng.", "Nossa, como você é radical."], ["Warum ist dir das so wichtig?", "Por que isso é tão importante para você?"]] },
-      { "f": [["Ludwig klappt seine große Mappe auf.", "Ludwig abre a sua pasta grande."], ["Darin liegen vierzig Zeichnungen von genau dieser Mauer, die er unten an der Brücke verkauft.", "Dentro há quarenta desenhos exatamente deste muro, que ele vende lá embaixo, na ponte."]] },
-      { "q": "Ludwig", "f": [["Ein fertiges Schloss kauft mir niemand ab.", "Castelo pronto ninguém compra de mim."]] }
-    ],
-    "palavras": [{ "t": "aufbaut", "pt": "reconstroem" }, { "t": "Meinung", "pt": "opinião" }, { "t": "Büsche", "pt": "arbustos" }, { "t": "zugeben", "pt": "admitir" }, { "t": "Mappe", "pt": "pasta" }, { "t": "Zeichnungen", "pt": "desenhos" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worüber streiten Nicole und Ludwig?", "o": ["Ob man die Ruine reparieren sollte", "Ob der Eintritt zu teuer ist", "Ob man im Schloss übernachten kann"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "In welchem Punkt gibt Ludwig Nicole recht?", "o": ["Es gibt zu wenige Toiletten", "Die Ruine war nie so geplant", "Die Büsche stören die Besucher"], "c": 1, "onde": 9 },
-      { "tipo": "conclusao", "q": "Warum ist Ludwig die Ruine so wichtig?", "o": ["Er hat früher im Schloss gewohnt", "Er führt dort jeden Tag Gruppen", "Er lebt davon, sie zu zeichnen"], "c": 2, "onde": 15 }
-    ]
+ {
+  "id": "opiniao-b1-01",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "dialogo",
+  "titulo": "Die halbe Burg",
+  "titulo_pt": "O castelo pela metade",
+  "lugar": "Heidelberg",
+  "nomes": [
+   "Nicole",
+   "Ludwig"
+  ],
+  "vozes": {
+   "Nicole": "f",
+   "Ludwig": "m"
   },
-  {
-    "id": "opiniao-b1-02", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "dialogo",
-    "titulo": "App oder Mensch", "titulo_pt": "Aplicativo ou gente", "lugar": "Konstanz", "nomes": ["Doris", "Daniel"],
-    "vozes": { "Daniel": "m", "Doris": "f", "Führerin": "f" },
-    "paragrafos": [
-      { "f": [["Vor dem Münster warten Doris und Daniel auf die Führung um drei.", "Na frente da catedral, Doris e Daniel esperam a visita guiada das três."]] },
-      { "q": "Daniel", "f": [["Ehrlich gesagt hätte ich lieber die App genommen.", "Para falar a verdade, eu preferia ter ficado com o aplicativo."], ["Da kann ich stehen bleiben, wo ich will.", "Com ele eu posso parar onde quiser."]] },
-      { "q": "Doris", "f": [["Ich sehe das anders.", "Eu vejo de outro jeito."], ["Eine App merkt nicht, wenn du dich langweilst.", "Um aplicativo não percebe quando você está entediado."]] },
-      { "q": "Daniel", "f": [["Dafür erzählt sie mir nicht zehn Minuten lang von ihrem Studium.", "Em compensação, não passa dez minutos falando da própria faculdade."]] },
-      { "q": "Doris", "f": [["Das ist unfair.", "Isso é injusto."], ["Eine gute Führerin kann auf Fragen antworten, die niemand programmiert hat.", "Uma boa guia responde perguntas que ninguém programou."]] },
-      { "q": "Daniel", "f": [["Und wenn sie sich irrt?", "E se ela errar?"], ["Meine App sagt, dass das Konzil 1414 begonnen hat.", "Meu aplicativo diz que o concílio começou em 1414."], ["Im Prospekt von der Führung steht 1415.", "No folheto da visita está 1415."]] },
-      { "q": "Doris", "f": [["Dann fragen wir sie, anstatt uns hier zu streiten.", "Então vamos perguntar a ela, em vez de brigar aqui."]] },
-      { "f": [["Hinter ihnen räuspert sich eine junge Frau mit einem roten Schal.", "Atrás deles, uma moça de cachecol vermelho limpa a garganta."], ["Sie hat schon die ganze Zeit auf der Bank gesessen.", "Ela estava sentada no banco o tempo todo."]] },
-      { "q": "Führerin", "f": [["Ihre App hat recht, der Prospekt hat einen Druckfehler.", "O seu aplicativo tem razão, o folheto saiu com erro de impressão."], ["Über mein Studium rede ich übrigens nur acht Minuten.", "E, aliás, da minha faculdade eu só falo por oito minutos."]] },
-      { "f": [["Daniel wird rot und kauft zwei Karten.", "Daniel fica vermelho e compra dois ingressos."], ["Die App bleibt für den Rest des Nachmittags in der Tasche.", "O aplicativo fica no bolso pelo resto da tarde."]] }
-    ],
-    "palavras": [{ "t": "Führung", "pt": "visita guiada" }, { "t": "irrt", "pt": "errar" }, { "t": "räuspert", "pt": "pigarreia" }, { "t": "Schal", "pt": "cachecol" }, { "t": "Druckfehler", "pt": "erro de impressão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worum geht die Diskussion?", "o": ["Um den Preis der Eintrittskarten", "Um den Weg zum Münster", "Um die beste Art, etwas besichtigt zu bekommen"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Was spricht laut Doris für eine Führerin?", "o": ["Sie kann auch unerwartete Fragen beantworten", "Sie kostet weniger als eine App", "Sie macht nie Fehler bei Jahreszahlen"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Warum wird Daniel rot?", "o": ["Weil seine App die falsche Zahl nennt", "Weil die Führerin alles gehört hat", "Weil er die Karten vergessen hat"], "c": 1, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nicole und Ludwig stehen im Schlosshof vor einer Mauer, hinter der nur Himmel ist.",
+      "Nicole e Ludwig estão no pátio do castelo, diante de um muro que só tem céu atrás."
+     ]
     ]
+   },
+   {
+    "q": "Nicole",
+    "f": [
+     [
+      "Ich verstehe nicht, warum man das nicht wieder aufbaut.",
+      "Não entendo por que não reconstroem isso."
+     ],
+     [
+      "Es wäre doch so ein schönes Schloss.",
+      "Ia ficar um castelo tão bonito."
+     ]
+    ]
+   },
+   {
+    "q": "Ludwig",
+    "f": [
+     [
+      "Da bin ich ganz anderer Meinung.",
+      "Eu penso completamente diferente."
+     ],
+     [
+      "Gerade die Ruine ist das Besondere.",
+      "O especial é justamente a ruína."
+     ]
+    ]
+   },
+   {
+    "q": "Nicole",
+    "f": [
+     [
+      "Aber es regnet überall hinein, und im Saal wachsen Büsche.",
+      "Mas chove lá dentro por todo lado, e tem mato crescendo no salão."
+     ]
+    ]
+   },
+   {
+    "q": "Ludwig",
+    "f": [
+     [
+      "Ein neues Schloss sieht aus wie ein Hotel.",
+      "Um castelo novo fica com cara de hotel."
+     ],
+     [
+      "Die Leute wollen sehen, dass hier etwas passiert ist.",
+      "O povo quer ver que aconteceu alguma coisa aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Nicole",
+    "f": [
+     [
+      "Ich finde, die Leute wollen vor allem eine Toilette und ein Dach.",
+      "Eu acho que o povo quer, acima de tudo, um banheiro e um telhado."
+     ],
+     [
+      "Außerdem haben die Bauherren das Schloss ja nicht als Ruine geplant.",
+      "Além disso, quem construiu o castelo não planejou uma ruína."
+     ]
+    ]
+   },
+   {
+    "q": "Ludwig",
+    "f": [
+     [
+      "Da hast du recht, das muss ich zugeben.",
+      "Nisso você tem razão, tenho que admitir."
+     ],
+     [
+      "Trotzdem würde ich keinen Stein bewegen.",
+      "Mesmo assim, eu não mexeria numa pedra."
+     ]
+    ]
+   },
+   {
+    "q": "Nicole",
+    "f": [
+     [
+      "Du bist ja richtig streng.",
+      "Nossa, como você é radical."
+     ],
+     [
+      "Warum ist dir das so wichtig?",
+      "Por que isso é tão importante para você?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ludwig klappt seine große Mappe auf.",
+      "Ludwig abre a sua pasta grande."
+     ],
+     [
+      "Darin liegen vierzig Zeichnungen von genau dieser Mauer, die er unten an der Brücke verkauft.",
+      "Dentro há quarenta desenhos exatamente deste muro, que ele vende lá embaixo, na ponte."
+     ]
+    ]
+   },
+   {
+    "q": "Ludwig",
+    "f": [
+     [
+      "Ein fertiges Schloss kauft mir niemand ab.",
+      "Castelo pronto ninguém compra de mim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "aufbaut",
+    "pt": "reconstroem"
+   },
+   {
+    "t": "Meinung",
+    "pt": "opinião"
+   },
+   {
+    "t": "Büsche",
+    "pt": "arbustos"
+   },
+   {
+    "t": "zugeben",
+    "pt": "admitir"
+   },
+   {
+    "t": "Mappe",
+    "pt": "pasta"
+   },
+   {
+    "t": "Zeichnungen",
+    "pt": "desenhos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber streiten Nicole und Ludwig?",
+    "o": [
+     "Ob man die Ruine reparieren sollte",
+     "Ob der Eintritt zu teuer ist",
+     "Ob man im Schloss übernachten kann"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "In welchem Punkt gibt Ludwig Nicole recht?",
+    "o": [
+     "Es gibt zu wenige Toiletten",
+     "Die Ruine war nie so geplant",
+     "Die Büsche stören die Besucher"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist Ludwig die Ruine so wichtig?",
+    "o": [
+     "Er hat früher im Schloss gewohnt",
+     "Er führt dort jeden Tag Gruppen",
+     "Er lebt davon, sie zu zeichnen"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-02",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "dialogo",
+  "titulo": "App oder Mensch",
+  "titulo_pt": "Aplicativo ou gente",
+  "lugar": "Konstanz",
+  "nomes": [
+   "Doris",
+   "Daniel"
+  ],
+  "vozes": {
+   "Daniel": "m",
+   "Doris": "f",
+   "Führerin": "f"
   },
-  {
-    "id": "opiniao-b1-03", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "relato",
-    "titulo": "Ein Lied zu wenig", "titulo_pt": "Uma música a menos", "lugar": "Erfurt", "nomes": ["Sandra"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Seit April steht jeden Nachmittag ein junger Mann mit Akkordeon neben der Krämerbrücke.", "Desde abril, toda tarde um rapaz com uma sanfona fica ao lado da Krämerbrücke."], ["Sandra führt dort einen kleinen Laden für Seife und Kerzen.", "Sandra tem ali uma lojinha de sabonetes e velas."], ["Die Touristen finden die Musik romantisch.", "Os turistas acham a música romântica."], ["Sandra findet das nach sechs Wochen nicht mehr.", "Sandra, depois de seis semanas, já não acha."], ["Er spielt nämlich immer dasselbe Stück, ungefähr vierzigmal am Tag.", "É que ele toca sempre a mesma música, umas quarenta vezes por dia."]] },
-      { "f": [["Ihr Nachbar meint, man sollte Straßenmusik ganz verbieten.", "O vizinho dela acha que deviam proibir música de rua de vez."], ["Das hält Sandra für falsch.", "Isso Sandra considera um erro."], ["Ohne Musik, findet sie, wäre die Brücke nur noch eine Straße mit Häusern.", "Sem música, na opinião dela, a ponte seria só uma rua com casas."], ["Man sollte mit dem Mann reden, bevor man die Stadt anruft.", "É melhor falar com o rapaz antes de ligar para a prefeitura."]] },
-      { "f": [["Also geht sie hinaus und bittet ihn um ein anderes Lied.", "Então ela sai e pede outra música."], ["Er wird verlegen und sagt, dass er nur dieses eine kann.", "Ele fica sem graça e diz que só sabe aquela."], ["Das Akkordeon hat er erst im März von seinem Onkel bekommen.", "Só em março tinha ganhado a sanfona do tio."], ["Sandra zögert kurz und nimmt ihm dann das Instrument ab.", "Sandra hesita um pouco e depois pega o instrumento da mão dele."], ["Sie hat als Kind sieben Jahre lang gespielt und es seitdem niemandem erzählt.", "Quando criança, ela tocou por sete anos, e desde então não contou a ninguém."], ["Jetzt üben sie montags nach Ladenschluss.", "Agora eles ensaiam às segundas, depois que a loja fecha."], ["Der Mann kann inzwischen zwei Lieder.", "O rapaz já sabe duas músicas."], ["Der Nachbar beschwert sich jetzt über beide.", "Agora o vizinho reclama das duas."]] }
-    ],
-    "palavras": [{ "t": "Kerzen", "pt": "velas" }, { "t": "verbieten", "pt": "proibir" }, { "t": "verlegen", "pt": "sem graça" }, { "t": "zögert", "pt": "hesita" }, { "t": "Ladenschluss", "pt": "fim do expediente" }, { "t": "beschwert", "pt": "reclama" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was stört Sandra an dem Musiker?", "o": ["Er steht direkt vor ihrer Tür", "Er wiederholt immer nur ein Stück", "Er bittet ihre Kunden um Geld"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "Was hält Sandra von einem Verbot?", "o": ["Sie will es sofort beantragen", "Es ist ihr völlig egal", "Sie ist dagegen und will zuerst reden"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Wie kann der Mann ein neues Lied lernen?", "o": ["Sandra, die früher gespielt hat, übt mit ihm", "Sein Onkel kommt jeden Montag vorbei", "Der Nachbar bezahlt ihm einen Kurs"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vor dem Münster warten Doris und Daniel auf die Führung um drei.",
+      "Na frente da catedral, Doris e Daniel esperam a visita guiada das três."
+     ]
     ]
+   },
+   {
+    "q": "Daniel",
+    "f": [
+     [
+      "Ehrlich gesagt hätte ich lieber die App genommen.",
+      "Para falar a verdade, eu preferia ter ficado com o aplicativo."
+     ],
+     [
+      "Da kann ich stehen bleiben, wo ich will.",
+      "Com ele eu posso parar onde quiser."
+     ]
+    ]
+   },
+   {
+    "q": "Doris",
+    "f": [
+     [
+      "Ich sehe das anders.",
+      "Eu vejo de outro jeito."
+     ],
+     [
+      "Eine App merkt nicht, wenn du dich langweilst.",
+      "Um aplicativo não percebe quando você está entediado."
+     ]
+    ]
+   },
+   {
+    "q": "Daniel",
+    "f": [
+     [
+      "Dafür erzählt sie mir nicht zehn Minuten lang von ihrem Studium.",
+      "Em compensação, não passa dez minutos falando da própria faculdade."
+     ]
+    ]
+   },
+   {
+    "q": "Doris",
+    "f": [
+     [
+      "Das ist unfair.",
+      "Isso é injusto."
+     ],
+     [
+      "Eine gute Führerin kann auf Fragen antworten, die niemand programmiert hat.",
+      "Uma boa guia responde perguntas que ninguém programou."
+     ]
+    ]
+   },
+   {
+    "q": "Daniel",
+    "f": [
+     [
+      "Und wenn sie sich irrt?",
+      "E se ela errar?"
+     ],
+     [
+      "Meine App sagt, dass das Konzil 1414 begonnen hat.",
+      "Meu aplicativo diz que o concílio começou em 1414."
+     ],
+     [
+      "Im Prospekt von der Führung steht 1415.",
+      "No folheto da visita está 1415."
+     ]
+    ]
+   },
+   {
+    "q": "Doris",
+    "f": [
+     [
+      "Dann fragen wir sie, anstatt uns hier zu streiten.",
+      "Então vamos perguntar a ela, em vez de brigar aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hinter ihnen räuspert sich eine junge Frau mit einem roten Schal.",
+      "Atrás deles, uma moça de cachecol vermelho limpa a garganta."
+     ],
+     [
+      "Sie hat schon die ganze Zeit auf der Bank gesessen.",
+      "Ela estava sentada no banco o tempo todo."
+     ]
+    ]
+   },
+   {
+    "q": "Führerin",
+    "f": [
+     [
+      "Ihre App hat recht, der Prospekt hat einen Druckfehler.",
+      "O seu aplicativo tem razão, o folheto saiu com erro de impressão."
+     ],
+     [
+      "Über mein Studium rede ich übrigens nur acht Minuten.",
+      "E, aliás, da minha faculdade eu só falo por oito minutos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Daniel wird rot und kauft zwei Karten.",
+      "Daniel fica vermelho e compra dois ingressos."
+     ],
+     [
+      "Die App bleibt für den Rest des Nachmittags in der Tasche.",
+      "O aplicativo fica no bolso pelo resto da tarde."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Führung",
+    "pt": "visita guiada"
+   },
+   {
+    "t": "irrt",
+    "pt": "errar"
+   },
+   {
+    "t": "räuspert",
+    "pt": "pigarreia"
+   },
+   {
+    "t": "Schal",
+    "pt": "cachecol"
+   },
+   {
+    "t": "Druckfehler",
+    "pt": "erro de impressão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht die Diskussion?",
+    "o": [
+     "Um den Preis der Eintrittskarten",
+     "Um den Weg zum Münster",
+     "Um die beste Art, etwas besichtigt zu bekommen"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was spricht laut Doris für eine Führerin?",
+    "o": [
+     "Sie kann auch unerwartete Fragen beantworten",
+     "Sie kostet weniger als eine App",
+     "Sie macht nie Fehler bei Jahreszahlen"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum wird Daniel rot?",
+    "o": [
+     "Weil seine App die falsche Zahl nennt",
+     "Weil die Führerin alles gehört hat",
+     "Weil er die Karten vergessen hat"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-03",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "relato",
+  "titulo": "Ein Lied zu wenig",
+  "titulo_pt": "Uma música a menos",
+  "lugar": "Erfurt",
+  "nomes": [
+   "Sandra"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit April steht jeden Nachmittag ein junger Mann mit Akkordeon neben der Krämerbrücke.",
+      "Desde abril, toda tarde um rapaz com uma sanfona fica ao lado da Krämerbrücke."
+     ],
+     [
+      "Sandra führt dort einen kleinen Laden für Seife und Kerzen.",
+      "Sandra tem ali uma lojinha de sabonetes e velas."
+     ],
+     [
+      "Die Touristen finden die Musik romantisch.",
+      "Os turistas acham a música romântica."
+     ],
+     [
+      "Sandra findet das nach sechs Wochen nicht mehr.",
+      "Sandra, depois de seis semanas, já não acha."
+     ],
+     [
+      "Er spielt nämlich immer dasselbe Stück, ungefähr vierzigmal am Tag.",
+      "É que ele toca sempre a mesma música, umas quarenta vezes por dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ihr Nachbar meint, man sollte Straßenmusik ganz verbieten.",
+      "O vizinho dela acha que deviam proibir música de rua de vez."
+     ],
+     [
+      "Das hält Sandra für falsch.",
+      "Isso Sandra considera um erro."
+     ],
+     [
+      "Ohne Musik, findet sie, wäre die Brücke nur noch eine Straße mit Häusern.",
+      "Sem música, na opinião dela, a ponte seria só uma rua com casas."
+     ],
+     [
+      "Man sollte mit dem Mann reden, bevor man die Stadt anruft.",
+      "É melhor falar com o rapaz antes de ligar para a prefeitura."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Also geht sie hinaus und bittet ihn um ein anderes Lied.",
+      "Então ela sai e pede outra música."
+     ],
+     [
+      "Er wird verlegen und sagt, dass er nur dieses eine kann.",
+      "Ele fica sem graça e diz que só sabe aquela."
+     ],
+     [
+      "Das Akkordeon hat er erst im März von seinem Onkel bekommen.",
+      "Só em março tinha ganhado a sanfona do tio."
+     ],
+     [
+      "Sandra zögert kurz und nimmt ihm dann das Instrument ab.",
+      "Sandra hesita um pouco e depois pega o instrumento da mão dele."
+     ],
+     [
+      "Sie hat als Kind sieben Jahre lang gespielt und es seitdem niemandem erzählt.",
+      "Quando criança, ela tocou por sete anos, e desde então não contou a ninguém."
+     ],
+     [
+      "Jetzt üben sie montags nach Ladenschluss.",
+      "Agora eles ensaiam às segundas, depois que a loja fecha."
+     ],
+     [
+      "Der Mann kann inzwischen zwei Lieder.",
+      "O rapaz já sabe duas músicas."
+     ],
+     [
+      "Der Nachbar beschwert sich jetzt über beide.",
+      "Agora o vizinho reclama das duas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kerzen",
+    "pt": "velas"
+   },
+   {
+    "t": "verbieten",
+    "pt": "proibir"
+   },
+   {
+    "t": "verlegen",
+    "pt": "sem graça"
+   },
+   {
+    "t": "zögert",
+    "pt": "hesita"
+   },
+   {
+    "t": "Ladenschluss",
+    "pt": "fim do expediente"
+   },
+   {
+    "t": "beschwert",
+    "pt": "reclama"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was stört Sandra an dem Musiker?",
+    "o": [
+     "Er steht direkt vor ihrer Tür",
+     "Er wiederholt immer nur ein Stück",
+     "Er bittet ihre Kunden um Geld"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was hält Sandra von einem Verbot?",
+    "o": [
+     "Sie will es sofort beantragen",
+     "Es ist ihr völlig egal",
+     "Sie ist dagegen und will zuerst reden"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie kann der Mann ein neues Lied lernen?",
+    "o": [
+     "Sandra, die früher gespielt hat, übt mit ihm",
+     "Sein Onkel kommt jeden Montag vorbei",
+     "Der Nachbar bezahlt ihm einen Kurs"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-04",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "relato",
+  "titulo": "Das Schild am Fenster",
+  "titulo_pt": "A placa na janela",
+  "lugar": "Lübeck",
+  "nomes": [
+   "Rosa"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Rosa wohnt in einem der engen Höfe, die in jedem Reiseführer stehen.",
+      "Rosa mora num daqueles pátios apertados que aparecem em todo guia de viagem."
+     ],
+     [
+      "Die Häuser sind winzig, die Rosen wunderschön und ihr Küchenfenster genau auf Augenhöhe.",
+      "As casas são minúsculas, as rosas, lindas, e a janela da cozinha dela fica bem na altura dos olhos."
+     ],
+     [
+      "Im Sommer schauen täglich Dutzende Menschen hinein, während sie frühstückt.",
+      "No verão, dezenas de pessoas por dia olham para dentro enquanto ela toma café."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ihre Schwester ist der Meinung, dass man das Tor einfach abschließen sollte.",
+      "A irmã dela é da opinião de que deviam simplesmente trancar o portão."
+     ],
+     [
+      "Rosa ist dagegen.",
+      "Rosa é contra."
+     ],
+     [
+      "Sie findet, dass schöne Orte nicht nur denen gehören, die dort die Miete bezahlen.",
+      "Ela acha que lugares bonitos não pertencem só a quem paga aluguel ali."
+     ],
+     [
+      "Andererseits möchte sie ihr Müsli nicht vor Publikum essen.",
+      "Por outro lado, não quer comer sua granola com plateia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Also hängt sie ein Schild ins Fenster.",
+      "Então ela pendura uma placa na janela."
+     ],
+     [
+      "Darauf steht: „Gucken kostet einmal Abwaschen.“",
+      "Nela está escrito: “Espiar custa uma louça lavada.”"
+     ],
+     [
+      "Die Idee funktioniert sofort.",
+      "A ideia funciona na hora."
+     ],
+     [
+      "Die Leute lesen, lachen und gehen rasch weiter.",
+      "As pessoas leem, riem e seguem depressa."
+     ],
+     [
+      "Eine Woche lang hat Rosa die schönste Ruhe.",
+      "Por uma semana, Rosa tem a maior paz."
+     ],
+     [
+      "Dann klopft es an einem Samstagmorgen.",
+      "Aí, num sábado de manhã, batem à porta."
+     ],
+     [
+      "Ein älterer Herr mit Rucksack fragt höflich nach einer Schürze.",
+      "Um senhor de idade, de mochila, pede educadamente um avental."
+     ],
+     [
+      "Zu Hause hat er seit dem Tod seiner Frau niemanden mehr, für den er spülen kann.",
+      "Desde a morte da mulher, ele não tem mais ninguém em casa por quem lavar louça."
+     ],
+     [
+      "Rosa stellt noch eine Tasse auf den Tisch.",
+      "Rosa põe mais uma xícara na mesa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "winzig",
+    "pt": "minúsculas"
+   },
+   {
+    "t": "abschließen",
+    "pt": "trancar"
+   },
+   {
+    "t": "Schild",
+    "pt": "placa"
+   },
+   {
+    "t": "Abwaschen",
+    "pt": "lavar louça"
+   },
+   {
+    "t": "Schürze",
+    "pt": "avental"
+   },
+   {
+    "t": "spülen",
+    "pt": "lavar louça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Welches Problem hat Rosa?",
+    "o": [
+     "Ihr Haus ist zu klein für Besuch",
+     "Fremde schauen ihr in die Küche",
+     "Ihre Schwester will bei ihr einziehen"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was schlägt die Schwester vor?",
+    "o": [
+     "Vorhänge aufzuhängen",
+     "Eintritt zu verlangen",
+     "Das Tor zu verschließen"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum will der Herr wirklich spülen?",
+    "o": [
+     "Er fühlt sich zu Hause allein",
+     "Er kann sein Frühstück nicht bezahlen",
+     "Er arbeitet gern in Restaurants"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-05",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "mensagem",
+  "titulo": "Mit dem Fluss nach Hause",
+  "titulo_pt": "Para casa pelo rio",
+  "lugar": "Bern",
+  "nomes": [
+   "Angelika"
+  ],
+  "vozes": {
+   "Angelika": "f"
   },
-  {
-    "id": "opiniao-b1-04", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "relato",
-    "titulo": "Das Schild am Fenster", "titulo_pt": "A placa na janela", "lugar": "Lübeck", "nomes": ["Rosa"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Rosa wohnt in einem der engen Höfe, die in jedem Reiseführer stehen.", "Rosa mora num daqueles pátios apertados que aparecem em todo guia de viagem."], ["Die Häuser sind winzig, die Rosen wunderschön und ihr Küchenfenster genau auf Augenhöhe.", "As casas são minúsculas, as rosas, lindas, e a janela da cozinha dela fica bem na altura dos olhos."], ["Im Sommer schauen täglich Dutzende Menschen hinein, während sie frühstückt.", "No verão, dezenas de pessoas por dia olham para dentro enquanto ela toma café."]] },
-      { "f": [["Ihre Schwester ist der Meinung, dass man das Tor einfach abschließen sollte.", "A irmã dela é da opinião de que deviam simplesmente trancar o portão."], ["Rosa ist dagegen.", "Rosa é contra."], ["Sie findet, dass schöne Orte nicht nur denen gehören, die dort die Miete bezahlen.", "Ela acha que lugares bonitos não pertencem só a quem paga aluguel ali."], ["Andererseits möchte sie ihr Müsli nicht vor Publikum essen.", "Por outro lado, não quer comer sua granola com plateia."]] },
-      { "f": [["Also hängt sie ein Schild ins Fenster.", "Então ela pendura uma placa na janela."], ["Darauf steht: „Gucken kostet einmal Abwaschen.“", "Nela está escrito: “Espiar custa uma louça lavada.”"], ["Die Idee funktioniert sofort.", "A ideia funciona na hora."], ["Die Leute lesen, lachen und gehen rasch weiter.", "As pessoas leem, riem e seguem depressa."], ["Eine Woche lang hat Rosa die schönste Ruhe.", "Por uma semana, Rosa tem a maior paz."], ["Dann klopft es an einem Samstagmorgen.", "Aí, num sábado de manhã, batem à porta."], ["Ein älterer Herr mit Rucksack fragt höflich nach einer Schürze.", "Um senhor de idade, de mochila, pede educadamente um avental."], ["Zu Hause hat er seit dem Tod seiner Frau niemanden mehr, für den er spülen kann.", "Desde a morte da mulher, ele não tem mais ninguém em casa por quem lavar louça."], ["Rosa stellt noch eine Tasse auf den Tisch.", "Rosa põe mais uma xícara na mesa."]] }
-    ],
-    "palavras": [{ "t": "winzig", "pt": "minúsculas" }, { "t": "abschließen", "pt": "trancar" }, { "t": "Schild", "pt": "placa" }, { "t": "Abwaschen", "pt": "lavar louça" }, { "t": "Schürze", "pt": "avental" }, { "t": "spülen", "pt": "lavar louça" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Welches Problem hat Rosa?", "o": ["Ihr Haus ist zu klein für Besuch", "Fremde schauen ihr in die Küche", "Ihre Schwester will bei ihr einziehen"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Was schlägt die Schwester vor?", "o": ["Vorhänge aufzuhängen", "Eintritt zu verlangen", "Das Tor zu verschließen"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "Warum will der Herr wirklich spülen?", "o": ["Er fühlt sich zu Hause allein", "Er kann sein Frühstück nicht bezahlen", "Er arbeitet gern in Restaurants"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Liebe Mama,",
+      "Querida mãe,"
+     ],
+     [
+      "du hast gefragt, wie ich die Berner finde.",
+      "você perguntou o que eu acho do povo de Berna."
+     ],
+     [
+      "Ehrlich gesagt halte ich sie seit gestern für ein bisschen verrückt.",
+      "Para ser sincera, desde ontem acho essa gente meio maluca."
+     ],
+     [
+      "Nach der Arbeit steigen viele nicht ins Tram, sondern in die Aare.",
+      "Depois do trabalho, muitos não pegam o bonde: entram no Aare."
+     ],
+     [
+      "Ihre Kleider stecken sie in einen wasserdichten Sack und lassen sich nach Hause treiben.",
+      "Enfiam a roupa num saco à prova d’água e vão boiando para casa."
+     ],
+     [
+      "Ich habe meiner Kollegin erklärt, dass ich das gefährlich und albern finde.",
+      "Expliquei à minha colega que acho isso perigoso e bobo."
+     ],
+     [
+      "Sie hat geantwortet, dass man es nur tun soll, wenn man sehr gut schwimmt.",
+      "Ela respondeu que só deve fazer isso quem nada muito bem."
+     ],
+     [
+      "Ausserdem muss man die Ausstiege kennen, denn der Fluss wartet nicht.",
+      "Além disso, é preciso conhecer os pontos de saída, porque o rio não espera."
+     ],
+     [
+      "Gegen Albernheit hat sie nichts gesagt.",
+      "Contra a parte do bobo ela não disse nada."
+     ]
     ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Heute Abend bin ich mitgegangen, nur um zuzuschauen.",
+      "Hoje à noite fui junto, só para assistir."
+     ],
+     [
+      "Du kennst mich, zuschauen kann ich schlecht.",
+      "Você me conhece, não sei ficar só olhando."
+     ],
+     [
+      "Das Wasser war grün, eiskalt und unglaublich schnell.",
+      "A água estava verde, gelada e incrivelmente rápida."
+     ],
+     [
+      "Unter Wasser hört man die Steine rollen, es klingt wie Regen.",
+      "Debaixo d’água dá para ouvir as pedras rolando, parece chuva."
+     ],
+     [
+      "Meine Meinung hat sich nach ungefähr vierzig Sekunden geändert.",
+      "Minha opinião mudou depois de uns quarenta segundos."
+     ],
+     [
+      "Ich habe mir schon einen Sack gekauft, für dreissig Franken.",
+      "Já comprei um saco, por trinta francos."
+     ],
+     [
+      "Morgen komme ich also auch nass nach Hause.",
+      "Então amanhã também chego molhada em casa."
+     ]
+    ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Kuss, Angelika",
+      "Beijo, Angelika"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "verrückt",
+    "pt": "maluca"
+   },
+   {
+    "t": "wasserdichten",
+    "pt": "à prova d’água"
+   },
+   {
+    "t": "treiben",
+    "pt": "boiar"
+   },
+   {
+    "t": "albern",
+    "pt": "bobo"
+   },
+   {
+    "t": "Ausstiege",
+    "pt": "saídas"
+   },
+   {
+    "t": "nass",
+    "pt": "molhada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wovon berichtet Angelika?",
+    "o": [
+     "Vom Verkehr in der Stadt",
+     "Von ihrem neuen Büro",
+     "Vom Schwimmen im Fluss nach der Arbeit"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Welche Warnung gibt die Kollegin?",
+    "o": [
+     "Man muss gut schwimmen und die Ausstiege kennen",
+     "Man darf nur am Wochenende schwimmen",
+     "Man soll die Kleider am Ufer lassen"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was zeigt, dass Angelika ihre Meinung geändert hat?",
+    "o": [
+     "Sie will nur noch Tram fahren",
+     "Sie hat sich die Ausrüstung dafür besorgt",
+     "Sie bittet ihre Mutter um Geld"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-06",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "anuncio",
+  "titulo": "Streitabend in der Bibliothek",
+  "titulo_pt": "Noite de debate na biblioteca",
+  "lugar": "Potsdam",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Darf man im Museum alles fotografieren?",
+      "Pode fotografar tudo no museu?"
+     ],
+     [
+      "Die einen sagen: Ein Bild, das ich mitnehme, gehört zu meiner Erinnerung.",
+      "Uns dizem: uma imagem que levo comigo faz parte da minha lembrança."
+     ],
+     [
+      "Die anderen meinen, dass niemand mehr richtig hinschaut, weil alle nur knipsen.",
+      "Outros acham que ninguém mais olha direito, porque todo mundo só fica clicando."
+     ],
+     [
+      "Was denken Sie?",
+      "E você, o que pensa?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Kommen Sie am Freitag um 19 Uhr in die Stadtteilbibliothek.",
+      "Venha sexta às 19h à biblioteca do bairro."
+     ],
+     [
+      "Der Eintritt ist frei, Saft und Salzstangen gibt es auch.",
+      "A entrada é grátis, e tem suco e palitinhos salgados."
+     ],
+     [
+      "Zwei Gäste beginnen: eine Museumswärterin und ein Student, der jeden Tag Fotos ins Netz stellt.",
+      "Dois convidados começam: uma guarda de museu e um estudante que posta fotos todo dia."
+     ],
+     [
+      "Danach sind Sie an der Reihe.",
+      "Depois é a sua vez."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Damit es ein gutes Gespräch wird, gelten drei Regeln.",
+      "Para a conversa render, valem três regras."
+     ],
+     [
+      "Erstens: Jede Meinung braucht einen Grund, sonst zählt sie nur halb.",
+      "Primeira: toda opinião precisa de um motivo, senão vale só metade."
+     ],
+     [
+      "Zweitens: Bevor Sie widersprechen, wiederholen Sie kurz, was Ihr Nachbar gesagt hat.",
+      "Segunda: antes de discordar, repita rapidamente o que seu vizinho disse."
+     ],
+     [
+      "Drittens: Wer seine Meinung ändert, bekommt Applaus und darf zuerst an das Buffet.",
+      "Terceira: quem mudar de opinião ganha palmas e se serve primeiro no bufê."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Beim letzten Streitabend ist das leider nur einmal passiert.",
+      "No último debate, infelizmente, isso só aconteceu uma vez."
+     ],
+     [
+      "Es war unser Hausmeister, und er hatte großen Hunger.",
+      "Foi o nosso zelador, e ele estava com muita fome."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Noch ein Hinweis: Während der Diskussion ist das Fotografieren verboten.",
+      "Mais um aviso: durante a discussão, é proibido fotografar."
+     ],
+     [
+      "Wir haben darüber nicht abgestimmt.",
+      "Sobre isso não houve votação."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "knipsen",
+    "pt": "clicar fotos"
+   },
+   {
+    "t": "Museumswärterin",
+    "pt": "guarda de museu"
+   },
+   {
+    "t": "widersprechen",
+    "pt": "discordar"
+   },
+   {
+    "t": "Hausmeister",
+    "pt": "zelador"
+   },
+   {
+    "t": "abgestimmt",
+    "pt": "votado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wozu lädt die Anzeige ein?",
+    "o": [
+     "Zu einer Ausstellung mit Fotos",
+     "Zu einer Diskussion über Fotos im Museum",
+     "Zu einem Kurs für Fotografie"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was soll man tun, bevor man widerspricht?",
+    "o": [
+     "Die Hand heben und warten",
+     "Ein Beispiel aus dem Netz zeigen",
+     "Das Gesagte kurz wiederholen"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum hat der Hausmeister wohl seine Meinung geändert?",
+    "o": [
+     "Er wollte schnell etwas essen",
+     "Die Wärterin hat ihn überzeugt",
+     "Er musste den Saal abschließen"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-07",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "entrevista",
+  "titulo": "Ist das Kitsch?",
+  "titulo_pt": "Isso é brega?",
+  "lugar": "Heidelberg",
+  "nomes": [
+   "Ayşe"
+  ],
+  "vozes": {
+   "Reporter": "m",
+   "Ayşe": "f"
   },
-  {
-    "id": "opiniao-b1-05", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "mensagem",
-    "titulo": "Mit dem Fluss nach Hause", "titulo_pt": "Para casa pelo rio", "lugar": "Bern", "nomes": ["Angelika"],
-    "vozes": { "Angelika": "f" },
-    "paragrafos": [
-      { "q": "Angelika", "f": [["Liebe Mama,", "Querida mãe,"], ["du hast gefragt, wie ich die Berner finde.", "você perguntou o que eu acho do povo de Berna."], ["Ehrlich gesagt halte ich sie seit gestern für ein bisschen verrückt.", "Para ser sincera, desde ontem acho essa gente meio maluca."], ["Nach der Arbeit steigen viele nicht ins Tram, sondern in die Aare.", "Depois do trabalho, muitos não pegam o bonde: entram no Aare."], ["Ihre Kleider stecken sie in einen wasserdichten Sack und lassen sich nach Hause treiben.", "Enfiam a roupa num saco à prova d’água e vão boiando para casa."], ["Ich habe meiner Kollegin erklärt, dass ich das gefährlich und albern finde.", "Expliquei à minha colega que acho isso perigoso e bobo."], ["Sie hat geantwortet, dass man es nur tun soll, wenn man sehr gut schwimmt.", "Ela respondeu que só deve fazer isso quem nada muito bem."], ["Ausserdem muss man die Ausstiege kennen, denn der Fluss wartet nicht.", "Além disso, é preciso conhecer os pontos de saída, porque o rio não espera."], ["Gegen Albernheit hat sie nichts gesagt.", "Contra a parte do bobo ela não disse nada."]] },
-      { "q": "Angelika", "f": [["Heute Abend bin ich mitgegangen, nur um zuzuschauen.", "Hoje à noite fui junto, só para assistir."], ["Du kennst mich, zuschauen kann ich schlecht.", "Você me conhece, não sei ficar só olhando."], ["Das Wasser war grün, eiskalt und unglaublich schnell.", "A água estava verde, gelada e incrivelmente rápida."], ["Unter Wasser hört man die Steine rollen, es klingt wie Regen.", "Debaixo d’água dá para ouvir as pedras rolando, parece chuva."], ["Meine Meinung hat sich nach ungefähr vierzig Sekunden geändert.", "Minha opinião mudou depois de uns quarenta segundos."], ["Ich habe mir schon einen Sack gekauft, für dreissig Franken.", "Já comprei um saco, por trinta francos."], ["Morgen komme ich also auch nass nach Hause.", "Então amanhã também chego molhada em casa."]] },
-      { "q": "Angelika", "f": [["Kuss, Angelika", "Beijo, Angelika"]] }
-    ],
-    "palavras": [{ "t": "verrückt", "pt": "maluca" }, { "t": "wasserdichten", "pt": "à prova d’água" }, { "t": "treiben", "pt": "boiar" }, { "t": "albern", "pt": "bobo" }, { "t": "Ausstiege", "pt": "saídas" }, { "t": "nass", "pt": "molhada" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wovon berichtet Angelika?", "o": ["Vom Verkehr in der Stadt", "Von ihrem neuen Büro", "Vom Schwimmen im Fluss nach der Arbeit"], "c": 2, "onde": 3 },
-      { "tipo": "detalhe", "q": "Welche Warnung gibt die Kollegin?", "o": ["Man muss gut schwimmen und die Ausstiege kennen", "Man darf nur am Wochenende schwimmen", "Man soll die Kleider am Ufer lassen"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "Was zeigt, dass Angelika ihre Meinung geändert hat?", "o": ["Sie will nur noch Tram fahren", "Sie hat sich die Ausrüstung dafür besorgt", "Sie bittet ihre Mutter um Geld"], "c": 1, "onde": 14 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Für die Schülerzeitung hat ein junger Reporter die Besitzerin eines Andenkenladens befragt.",
+      "Para o jornal da escola, um jovem repórter entrevistou a dona de uma loja de lembrancinhas."
+     ]
     ]
+   },
+   {
+    "q": "Reporter",
+    "f": [
+     [
+      "Ayşe, viele Leute finden Andenken kitschig.",
+      "Ayşe, muita gente acha lembrancinha uma coisa brega."
+     ],
+     [
+      "Was sagen Sie dazu?",
+      "O que a senhora diz disso?"
+     ]
+    ]
+   },
+   {
+    "q": "Ayşe",
+    "f": [
+     [
+      "Meiner Meinung nach kommt es nicht auf die Sache an, sondern auf den Käufer.",
+      "Na minha opinião, não depende do objeto, e sim de quem compra."
+     ],
+     [
+      "Ein Bierkrug aus Plastik ist hässlich, da gebe ich jedem recht.",
+      "Uma caneca de chope de plástico é feia, nisso dou razão a qualquer um."
+     ],
+     [
+      "Aber wenn ihn jemand seinem Vater mitbringt, steht er zwanzig Jahre im Regal.",
+      "Mas, se alguém leva uma para o pai, ela fica vinte anos na estante."
+     ]
+    ]
+   },
+   {
+    "q": "Reporter",
+    "f": [
+     [
+      "Verkaufen Sie auch Dinge, die Sie selbst nicht mögen?",
+      "A senhora também vende coisas de que não gosta?"
+     ]
+    ]
+   },
+   {
+    "q": "Ayşe",
+    "f": [
+     [
+      "Natürlich, sonst könnte ich die Miete nicht zahlen.",
+      "Claro, senão eu não conseguiria pagar o aluguel."
+     ],
+     [
+      "Die Kuckucksuhren zum Beispiel kommen nicht einmal aus dieser Gegend.",
+      "Os relógios de cuco, por exemplo, nem são daqui."
+     ],
+     [
+      "Das sage ich den Kunden auch, und sie kaufen sie trotzdem.",
+      "Eu aviso os clientes, e eles compram mesmo assim."
+     ]
+    ]
+   },
+   {
+    "q": "Reporter",
+    "f": [
+     [
+      "Und was würden Sie als Touristin kaufen?",
+      "E a senhora, como turista, compraria o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Ayşe",
+    "f": [
+     [
+      "Nichts.",
+      "Nada."
+     ],
+     [
+      "Ich finde, man sollte lieber gut essen und die Erinnerung im Kopf behalten.",
+      "Acho que é melhor comer bem e guardar a lembrança na cabeça."
+     ]
+    ]
+   },
+   {
+    "q": "Reporter",
+    "f": [
+     [
+      "Und was ist das dort neben der Kasse?",
+      "E aquilo ali, do lado do caixa, o que é?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Neben der Kasse steht eine Schneekugel mit dem Eiffelturm.",
+      "Ao lado do caixa há um globo de neve com a Torre Eiffel."
+     ],
+     [
+      "Der Turm ist schief, und der Schnee ist schon gelb.",
+      "A torre está torta, e a neve já amarelou."
+     ]
+    ]
+   },
+   {
+    "q": "Ayşe",
+    "f": [
+     [
+      "Das ist kein Andenken, das ist von meiner ersten Reise allein.",
+      "Isso não é lembrancinha, é da minha primeira viagem sozinha."
+     ],
+     [
+      "Fass sie bitte nicht an.",
+      "Não encosta nela, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Andenken",
+    "pt": "lembrancinhas"
+   },
+   {
+    "t": "kitschig",
+    "pt": "brega"
+   },
+   {
+    "t": "Regal",
+    "pt": "estante"
+   },
+   {
+    "t": "Gegend",
+    "pt": "região"
+   },
+   {
+    "t": "Schneekugel",
+    "pt": "globo de neve"
+   },
+   {
+    "t": "schief",
+    "pt": "torta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber wird Ayşe befragt?",
+    "o": [
+     "Über den Wert von Souvenirs",
+     "Über die Mieten in der Altstadt",
+     "Über eine Reise nach Frankreich"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was sagt sie über die Kuckucksuhren?",
+    "o": [
+     "Sie werden in ihrem Laden gebaut",
+     "Sie stammen nicht aus der Region",
+     "Niemand will sie haben"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was verrät die Schneekugel über Ayşe?",
+    "o": [
+     "Sie will sie so bald wie möglich verkaufen",
+     "Sie hat sie von einem Kunden bekommen",
+     "Auch sie hängt an einem Andenken"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-01",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "noticia",
+  "titulo": "Schwan sperrt Radweg",
+  "titulo_pt": "Cisne fecha ciclovia",
+  "lugar": "Potsdam",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ein ausgewachsener Schwan hat am Dienstag einen Radweg an der Havel für sechs Stunden blockiert.",
+      "Um cisne adulto bloqueou por seis horas, na terça, uma ciclovia à beira do rio Havel."
+     ],
+     [
+      "Wie eine Sprecherin der Parkverwaltung mitteilte, setzte sich das Tier gegen elf Uhr mitten auf den Asphalt.",
+      "Segundo uma porta-voz da administração do parque, o animal se sentou no meio do asfalto por volta das onze."
+     ],
+     [
+      "Radfahrer, die vorbeifahren wollten, wurden angezischt.",
+      "Os ciclistas que tentavam passar eram recebidos com chiados."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zwei Mitarbeiter versuchten zunächst, den Schwan mit einem Besen zum Wasser zu lenken.",
+      "Dois funcionários primeiro tentaram guiar o cisne até a água com uma vassoura."
+     ],
+     [
+      "Der Vogel nahm den Besen und behielt ihn.",
+      "A ave pegou a vassoura e ficou com ela."
+     ],
+     [
+      "Danach stellte man ein Schild auf und leitete die Räder über die Wiese um.",
+      "Depois colocaram uma placa e desviaram as bicicletas pelo gramado."
+     ],
+     [
+      "Eine Gruppe aus Spanien, die eine Führung gebucht hatte, blieb lieber stehen und machte Fotos.",
+      "Um grupo da Espanha, que tinha reservado um passeio guiado, preferiu ficar parado tirando fotos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Verletzt wurde niemand.",
+      "Ninguém se feriu."
+     ],
+     [
+      "Warum sich der Schwan ausgerechnet diese Stelle ausgesucht hat, ist unklar.",
+      "Não se sabe por que o cisne escolheu justo aquele lugar."
+     ],
+     [
+      "Ein Nest gibt es dort nach Angaben der Sprecherin nicht.",
+      "De acordo com a porta-voz, ali não há ninho."
+     ],
+     [
+      "Ein Anwohner vermutet allerdings einen Zusammenhang mit dem Eiswagen, der an dieser Ecke steht.",
+      "Um morador, porém, suspeita que tenha a ver com o carrinho de sorvete que fica naquela esquina."
+     ],
+     [
+      "Er hat mehrmals gesehen, wie Kinder dem Tier Waffelreste zugeworfen haben.",
+      "Ele viu várias vezes crianças jogando restos de casquinha para o bicho."
+     ],
+     [
+      "Tatsächlich stand der Schwan erst um 17 Uhr auf, als der Eisverkäufer Feierabend machte.",
+      "De fato, o cisne só se levantou às 17h, quando o sorveteiro encerrou o expediente."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schwan",
+    "pt": "cisne"
+   },
+   {
+    "t": "angezischt",
+    "pt": "recebidos com chiados"
+   },
+   {
+    "t": "Besen",
+    "pt": "vassoura"
+   },
+   {
+    "t": "Anwohner",
+    "pt": "morador"
+   },
+   {
+    "t": "Waffelreste",
+    "pt": "restos de casquinha"
+   },
+   {
+    "t": "Feierabend",
+    "pt": "fim do expediente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist am Dienstag passiert?",
+    "o": [
+     "Ein Radfahrer ist ins Wasser gefallen",
+     "Ein Vogel hat einen Weg besetzt",
+     "Ein Park wurde für Touristen geschlossen"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Von wem stammt die Information, dass es kein Nest gibt?",
+    "o": [
+     "Von einem Anwohner",
+     "Vom Eisverkäufer",
+     "Von der Sprecherin der Parkverwaltung"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was spricht für die Vermutung des Anwohners?",
+    "o": [
+     "Der Schwan ging, als es kein Eis mehr gab",
+     "Der Schwan hat den Eiswagen angegriffen",
+     "Die Spanier haben dem Schwan Eis gekauft"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-02",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "dialogo",
+  "titulo": "Schlechte Nachricht zum Frühstück",
+  "titulo_pt": "Má notícia no café da manhã",
+  "lugar": "Heidelberg",
+  "nomes": [
+   "Clara",
+   "Rainer"
+  ],
+  "vozes": {
+   "Clara": "f",
+   "Rainer": "m"
   },
-  {
-    "id": "opiniao-b1-06", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "anuncio",
-    "titulo": "Streitabend in der Bibliothek", "titulo_pt": "Noite de debate na biblioteca", "lugar": "Potsdam", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Darf man im Museum alles fotografieren?", "Pode fotografar tudo no museu?"], ["Die einen sagen: Ein Bild, das ich mitnehme, gehört zu meiner Erinnerung.", "Uns dizem: uma imagem que levo comigo faz parte da minha lembrança."], ["Die anderen meinen, dass niemand mehr richtig hinschaut, weil alle nur knipsen.", "Outros acham que ninguém mais olha direito, porque todo mundo só fica clicando."], ["Was denken Sie?", "E você, o que pensa?"]] },
-      { "f": [["Kommen Sie am Freitag um 19 Uhr in die Stadtteilbibliothek.", "Venha sexta às 19h à biblioteca do bairro."], ["Der Eintritt ist frei, Saft und Salzstangen gibt es auch.", "A entrada é grátis, e tem suco e palitinhos salgados."], ["Zwei Gäste beginnen: eine Museumswärterin und ein Student, der jeden Tag Fotos ins Netz stellt.", "Dois convidados começam: uma guarda de museu e um estudante que posta fotos todo dia."], ["Danach sind Sie an der Reihe.", "Depois é a sua vez."]] },
-      { "f": [["Damit es ein gutes Gespräch wird, gelten drei Regeln.", "Para a conversa render, valem três regras."], ["Erstens: Jede Meinung braucht einen Grund, sonst zählt sie nur halb.", "Primeira: toda opinião precisa de um motivo, senão vale só metade."], ["Zweitens: Bevor Sie widersprechen, wiederholen Sie kurz, was Ihr Nachbar gesagt hat.", "Segunda: antes de discordar, repita rapidamente o que seu vizinho disse."], ["Drittens: Wer seine Meinung ändert, bekommt Applaus und darf zuerst an das Buffet.", "Terceira: quem mudar de opinião ganha palmas e se serve primeiro no bufê."]] },
-      { "f": [["Beim letzten Streitabend ist das leider nur einmal passiert.", "No último debate, infelizmente, isso só aconteceu uma vez."], ["Es war unser Hausmeister, und er hatte großen Hunger.", "Foi o nosso zelador, e ele estava com muita fome."]] },
-      { "f": [["Noch ein Hinweis: Während der Diskussion ist das Fotografieren verboten.", "Mais um aviso: durante a discussão, é proibido fotografar."], ["Wir haben darüber nicht abgestimmt.", "Sobre isso não houve votação."]] }
-    ],
-    "palavras": [{ "t": "knipsen", "pt": "clicar fotos" }, { "t": "Museumswärterin", "pt": "guarda de museu" }, { "t": "widersprechen", "pt": "discordar" }, { "t": "Hausmeister", "pt": "zelador" }, { "t": "abgestimmt", "pt": "votado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wozu lädt die Anzeige ein?", "o": ["Zu einer Ausstellung mit Fotos", "Zu einer Diskussion über Fotos im Museum", "Zu einem Kurs für Fotografie"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Was soll man tun, bevor man widerspricht?", "o": ["Die Hand heben und warten", "Ein Beispiel aus dem Netz zeigen", "Das Gesagte kurz wiederholen"], "c": 2, "onde": 10 },
-      { "tipo": "conclusao", "q": "Warum hat der Hausmeister wohl seine Meinung geändert?", "o": ["Er wollte schnell etwas essen", "Die Wärterin hat ihn überzeugt", "Er musste den Saal abschließen"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Rainer, hör mal, was hier in der Zeitung steht.",
+      "Rainer, escuta o que está no jornal."
+     ],
+     [
+      "Die Bergbahn zum Schloss fährt ab Montag zwei Wochen lang nicht.",
+      "O funicular do castelo vai ficar duas semanas sem funcionar a partir de segunda."
+     ]
     ]
+   },
+   {
+    "q": "Rainer",
+    "f": [
+     [
+      "Wie bitte?",
+      "Como é?"
+     ],
+     [
+      "Am Dienstag kommen doch meine Eltern!",
+      "Na terça os meus pais chegam!"
+     ],
+     [
+      "Mein Vater redet seit Weihnachten von nichts anderem als von dieser Bahn.",
+      "Meu pai não fala de outra coisa desde o Natal."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Die Seile werden ausgetauscht, sagt ein Sprecher der Stadtwerke.",
+      "Os cabos vão ser trocados, diz um porta-voz da companhia municipal."
+     ],
+     [
+      "Die Arbeiten waren eigentlich für den Winter geplant, aber ein Teil kam zu spät.",
+      "A obra estava prevista para o inverno, mas uma peça chegou atrasada."
+     ]
+    ]
+   },
+   {
+    "q": "Rainer",
+    "f": [
+     [
+      "Mit seiner Hüfte schafft er die Stufen nie.",
+      "Com o quadril do jeito que está, ele não sobe aquela escada."
+     ],
+     [
+      "Wir müssen ihnen absagen.",
+      "Vamos ter que desmarcar."
+     ],
+     [
+      "Oder wir sagen, das Schloss ist geschlossen.",
+      "Ou então a gente fala que o castelo está fechado."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Du willst deinen eigenen Vater belügen?",
+      "Você quer mentir para o próprio pai?"
+     ]
+    ]
+   },
+   {
+    "q": "Rainer",
+    "f": [
+     [
+      "Nur zwei Wochen lang.",
+      "Só por duas semanas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Rainer greift schon zum Telefon und tippt die Nummer.",
+      "Rainer já pega o telefone e digita o número."
+     ],
+     [
+      "Clara liest in Ruhe weiter und nimmt sich noch ein Brötchen.",
+      "Clara continua lendo com calma e pega mais um pãozinho."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Leg auf.",
+      "Desliga."
+     ],
+     [
+      "Im letzten Absatz steht, dass während der Arbeiten ein Kleinbus fährt.",
+      "No último parágrafo diz que, durante a obra, vai circular um micro-ônibus."
+     ],
+     [
+      "Er hält direkt am Eingang und kostet nichts extra.",
+      "Ele para bem na entrada e não custa nada a mais."
+     ]
+    ]
+   },
+   {
+    "q": "Rainer",
+    "f": [
+     [
+      "Warum steht so etwas immer ganz unten?",
+      "Por que esse tipo de coisa sempre vem lá no fim?"
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Damit Leute wie du etwas lernen.",
+      "Para gente como você aprender."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bergbahn",
+    "pt": "funicular"
+   },
+   {
+    "t": "Seile",
+    "pt": "cabos"
+   },
+   {
+    "t": "Hüfte",
+    "pt": "quadril"
+   },
+   {
+    "t": "absagen",
+    "pt": "desmarcar"
+   },
+   {
+    "t": "Absatz",
+    "pt": "parágrafo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Welche Nachricht liest Clara vor?",
+    "o": [
+     "Die Bahn zum Schloss fällt vorübergehend aus",
+     "Das Schloss wird für zwei Wochen geschlossen",
+     "Die Fahrkarten werden teurer"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum wird nicht im Winter gearbeitet?",
+    "o": [
+     "Der Schnee lag zu hoch",
+     "Ein Teil ist zu spät angekommen",
+     "Die Stadtwerke hatten kein Geld"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum muss Rainer die Eltern nicht anrufen?",
+    "o": [
+     "Der Vater kann die Stufen doch gehen",
+     "Die Eltern haben die Zeitung schon gelesen",
+     "Es gibt einen Ersatz für die Bahn"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-03",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "dialogo",
+  "titulo": "Das Tor aus Marzipan",
+  "titulo_pt": "O portão de marzipã",
+  "lugar": "Lübeck",
+  "nomes": [
+   "Bastian",
+   "Eva"
+  ],
+  "vozes": {
+   "Bastian": "m",
+   "Eva": "f"
   },
-  {
-    "id": "opiniao-b1-07", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "entrevista",
-    "titulo": "Ist das Kitsch?", "titulo_pt": "Isso é brega?", "lugar": "Heidelberg", "nomes": ["Ayşe"],
-    "vozes": { "Reporter": "m", "Ayşe": "f" },
-    "paragrafos": [
-      { "f": [["Für die Schülerzeitung hat ein junger Reporter die Besitzerin eines Andenkenladens befragt.", "Para o jornal da escola, um jovem repórter entrevistou a dona de uma loja de lembrancinhas."]] },
-      { "q": "Reporter", "f": [["Ayşe, viele Leute finden Andenken kitschig.", "Ayşe, muita gente acha lembrancinha uma coisa brega."], ["Was sagst du dazu?", "O que você diz disso?"]] },
-      { "q": "Ayşe", "f": [["Meiner Meinung nach kommt es nicht auf die Sache an, sondern auf den Käufer.", "Na minha opinião, não depende do objeto, e sim de quem compra."], ["Ein Bierkrug aus Plastik ist hässlich, da gebe ich jedem recht.", "Uma caneca de chope de plástico é feia, nisso dou razão a qualquer um."], ["Aber wenn ihn jemand seinem Vater mitbringt, steht er zwanzig Jahre im Regal.", "Mas, se alguém leva uma para o pai, ela fica vinte anos na estante."]] },
-      { "q": "Reporter", "f": [["Verkaufst du auch Dinge, die du selbst nicht magst?", "Você também vende coisas de que não gosta?"]] },
-      { "q": "Ayşe", "f": [["Natürlich, sonst könnte ich die Miete nicht zahlen.", "Claro, senão eu não conseguiria pagar o aluguel."], ["Die Kuckucksuhren zum Beispiel kommen nicht einmal aus dieser Gegend.", "Os relógios de cuco, por exemplo, nem são daqui."], ["Das sage ich den Kunden auch, und sie kaufen sie trotzdem.", "Eu aviso os clientes, e eles compram mesmo assim."]] },
-      { "q": "Reporter", "f": [["Und was würdest du als Touristin kaufen?", "E você, como turista, compraria o quê?"]] },
-      { "q": "Ayşe", "f": [["Nichts.", "Nada."], ["Ich finde, man sollte lieber gut essen und die Erinnerung im Kopf behalten.", "Acho que é melhor comer bem e guardar a lembrança na cabeça."]] },
-      { "q": "Reporter", "f": [["Und was ist das dort neben der Kasse?", "E aquilo ali, do lado do caixa, o que é?"]] },
-      { "f": [["Neben der Kasse steht eine Schneekugel mit dem Eiffelturm.", "Ao lado do caixa há um globo de neve com a Torre Eiffel."], ["Der Turm ist schief, und der Schnee ist schon gelb.", "A torre está torta, e a neve já amarelou."]] },
-      { "q": "Ayşe", "f": [["Das ist kein Andenken, das ist von meiner ersten Reise allein.", "Isso não é lembrancinha, é da minha primeira viagem sozinha."], ["Fass sie bitte nicht an.", "Não encosta nela, por favor."]] }
-    ],
-    "palavras": [{ "t": "Andenken", "pt": "lembrancinhas" }, { "t": "kitschig", "pt": "brega" }, { "t": "Regal", "pt": "estante" }, { "t": "Gegend", "pt": "região" }, { "t": "Schneekugel", "pt": "globo de neve" }, { "t": "schief", "pt": "torta" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worüber wird Ayşe befragt?", "o": ["Über den Wert von Souvenirs", "Über die Mieten in der Altstadt", "Über eine Reise nach Frankreich"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Was sagt sie über die Kuckucksuhren?", "o": ["Sie werden in ihrem Laden gebaut", "Sie stammen nicht aus der Region", "Niemand will sie haben"], "c": 1, "onde": 8 },
-      { "tipo": "conclusao", "q": "Was verrät die Schneekugel über Ayşe?", "o": ["Sie will sie so bald wie möglich verkaufen", "Sie hat sie von einem Kunden bekommen", "Auch sie hängt an einem Andenken"], "c": 2, "onde": 17 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In der Mittagspause sitzen Bastian und Eva an der Trave.",
+      "No intervalo do almoço, Bastian e Eva estão sentados à beira do Trave."
+     ]
     ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Hast du schon von dem Riesentor gehört?",
+      "Você já ouviu falar do portão gigante?"
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Nein, welches Tor?",
+      "Não, que portão?"
+     ]
+    ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Also, da haben Leute das Holstentor nachgebaut, komplett aus Marzipan.",
+      "Então, um pessoal fez uma réplica do Holstentor, todinha de marzipã."
+     ],
+     [
+      "Fast zwei Meter breit!",
+      "Quase dois metros de largura!"
+     ],
+     [
+      "Die Türme sind sogar ein bisschen schief, wie beim echten.",
+      "As torres são até meio tortas, como no de verdade."
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Wer macht denn so etwas?",
+      "E quem faz uma coisa dessas?"
+     ]
+    ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Die Auszubildenden von der Konditorschule, zu zwölft.",
+      "Os aprendizes da escola de confeitaria, doze ao todo."
+     ],
+     [
+      "Sie haben drei Wochen daran gearbeitet, meistens nach dem Unterricht.",
+      "Passaram três semanas nisso, quase sempre depois da aula."
+     ],
+     [
+      "Im Radio hat eine Lehrerin gesagt, das Schwerste war das Dach.",
+      "No rádio, uma professora disse que o mais difícil foi o telhado."
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Und wo kann man es sehen?",
+      "E onde dá para ver?"
+     ]
+    ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Im Foyer vom Rathaus, aber nur bis Sonntag.",
+      "No saguão da prefeitura, mas só até domingo."
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Und danach?",
+      "E depois?"
+     ],
+     [
+      "Kommt es ins Museum?",
+      "Vai para o museu?"
+     ]
+    ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Das ist das Beste.",
+      "Essa é a melhor parte."
+     ],
+     [
+      "Am Sonntag um zwölf wird es zerlegt und an die Besucher verteilt.",
+      "Domingo ao meio-dia ele é desmontado e distribuído aos visitantes."
+     ],
+     [
+      "Wer kommt, bekommt ein Stück, solange etwas da ist.",
+      "Quem for ganha um pedaço, enquanto tiver."
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Moment: Sonntag, zwölf Uhr, Rathaus, kostenlos?",
+      "Peraí: domingo, meio-dia, prefeitura, de graça?"
+     ],
+     [
+      "Und bist du sicher, dass das nicht nur ein Gerücht ist?",
+      "E você tem certeza de que não é só boato?"
+     ]
+    ]
+   },
+   {
+    "q": "Bastian",
+    "f": [
+     [
+      "Es steht auch auf der Seite der Stadt.",
+      "Está no site da cidade também."
+     ]
+    ]
+   },
+   {
+    "q": "Eva",
+    "f": [
+     [
+      "Gut.",
+      "Ótimo."
+     ],
+     [
+      "Dann erzählst du es bitte keinem anderen mehr.",
+      "Então, por favor, não conte para mais ninguém."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "nachgebaut",
+    "pt": "replicaram"
+   },
+   {
+    "t": "Auszubildenden",
+    "pt": "aprendizes"
+   },
+   {
+    "t": "Rathaus",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "zerlegt",
+    "pt": "desmontado"
+   },
+   {
+    "t": "verteilt",
+    "pt": "distribuído"
+   },
+   {
+    "t": "Gerücht",
+    "pt": "boato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wovon erzählt Bastian?",
+    "o": [
+     "Von einer Reparatur am Stadttor",
+     "Von einem großen Bauwerk aus Süßem",
+     "Von einer neuen Konditorei"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was war beim Bauen am schwierigsten?",
+    "o": [
+     "Die schiefen Türme",
+     "Der Transport zum Rathaus",
+     "Das Dach"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum soll Bastian es niemandem mehr erzählen?",
+    "o": [
+     "Eva will möglichst viel abbekommen",
+     "Die Nachricht ist wahrscheinlich falsch",
+     "Die Schule will eine Überraschung"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-04",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "relato",
+  "titulo": "Ein Tourist mit Brot",
+  "titulo_pt": "Um turista com pão",
+  "lugar": "Erfurt",
+  "nomes": [
+   "Mehmet"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Samstag schlägt Mehmet die Lokalzeitung auf und sieht sich selbst.",
+      "No sábado, Mehmet abre o jornal local e dá de cara consigo mesmo."
+     ],
+     [
+      "Das Foto ist riesig.",
+      "A foto é enorme."
+     ],
+     [
+      "Er steht auf der Krämerbrücke, den Kopf im Nacken, den Mund leicht offen.",
+      "Ele está na Krämerbrücke, com a cabeça jogada para trás e a boca meio aberta."
+     ],
+     [
+      "Darunter steht: „Ein Besucher aus Fernost bewundert die alten Fassaden.“",
+      "Embaixo está escrito: “Um visitante do Extremo Oriente admira as fachadas antigas.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Im Artikel geht es darum, dass in diesem Sommer so viele Gäste nach Erfurt kommen wie lange nicht.",
+      "A matéria diz que fazia muito tempo que Erfurt não recebia tantos visitantes como neste verão."
+     ],
+     [
+      "Mehmet ist in Erfurt geboren und wohnt zweihundert Meter von der Brücke entfernt.",
+      "Mehmet nasceu em Erfurt e mora a duzentos metros da ponte."
+     ],
+     [
+      "An jenem Morgen wollte er Brot holen.",
+      "Naquela manhã ele ia comprar pão."
+     ],
+     [
+      "Nach oben geschaut hat er, weil es aus einer Dachrinne auf ihn tropfte.",
+      "Só olhou para cima porque uma calha estava pingando nele."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Noch vor dem Frühstück rufen drei Cousins und seine alte Lehrerin an.",
+      "Antes mesmo do café, ligam três primos e sua antiga professora."
+     ],
+     [
+      "Alle wünschen ihm einen schönen Urlaub.",
+      "Todos lhe desejam boas férias."
+     ],
+     [
+      "Am Montag ruft Mehmet in der Redaktion an und bittet freundlich um eine Korrektur.",
+      "Na segunda, Mehmet liga para a redação e pede, com educação, uma correção."
+     ],
+     [
+      "Die Redakteurin entschuldigt sich sehr und verspricht, die Sache richtigzustellen.",
+      "A redatora pede mil desculpas e promete consertar."
+     ],
+     [
+      "Zwei Tage später steht auf Seite sieben ein kleiner Kasten.",
+      "Dois dias depois, sai na página sete um quadrinho."
+     ],
+     [
+      "„Der Mann auf unserem Foto ist kein Tourist.",
+      "“O homem da nossa foto não é turista."
+     ],
+     [
+      "Er ist aus Erfurt und hat die Fassaden auch nicht bewundert.“",
+      "Ele é de Erfurt e tampouco estava admirando as fachadas.”"
+     ],
+     [
+      "Seitdem grüßen ihn die Nachbarn als den Mann, dem seine Stadt nicht gefällt.",
+      "Desde então, os vizinhos o cumprimentam como o homem que não gosta da própria cidade."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Nacken",
+    "pt": "nuca"
+   },
+   {
+    "t": "bewundert",
+    "pt": "admira"
+   },
+   {
+    "t": "Dachrinne",
+    "pt": "calha"
+   },
+   {
+    "t": "Redaktion",
+    "pt": "redação"
+   },
+   {
+    "t": "richtigzustellen",
+    "pt": "retificar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist mit Mehmet passiert?",
+    "o": [
+     "Er hat einen Artikel über Touristen geschrieben",
+     "Er hat beim Bäcker ein Foto gewonnen",
+     "Die Zeitung hat ihn für einen Besucher gehalten"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum hat er nach oben geschaut?",
+    "o": [
+     "Weil Wasser auf ihn fiel",
+     "Weil jemand seinen Namen rief",
+     "Weil er ein Fenster suchte"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Welche Wirkung hat die Korrektur?",
+    "o": [
+     "Niemand liest sie, weil sie so klein ist",
+     "Sie schafft ein neues Missverständnis über ihn",
+     "Die Verwandten laden ihn in den Urlaub ein"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-05",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "relato",
+  "titulo": "Die Falschmeldung",
+  "titulo_pt": "A notícia falsa",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Viola",
+   "Heinrich"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jeden Morgen liest Viola ihrem Nachbarn Heinrich die Zeitung vor, weil seine Augen schwach geworden sind.",
+      "Toda manhã, Viola lê o jornal para o vizinho Heinrich, porque a vista dele ficou fraca."
+     ],
+     [
+      "Er will nie den ganzen Artikel hören.",
+      "Ele nunca quer ouvir a matéria inteira."
+     ],
+     [
+      "„Wer, was, wo“, sagt er immer, „und dann die nächste Seite.“",
+      "“Quem, o quê, onde”, ele sempre diz, “e depois a próxima página.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Freitag stößt sie auf eine Meldung aus dem eigenen Ort.",
+      "Na sexta, ela topa com uma nota sobre o próprio povoado."
+     ],
+     [
+      "Sie fasst zusammen: Der Kapitän der kleinen Fähre geht in Rente.",
+      "Ela resume: o capitão da pequena balsa vai se aposentar."
+     ],
+     [
+      "Er hat siebenunddreißig Jahre lang Leute über den Fluss gebracht.",
+      "Levou gente de um lado ao outro do rio por trinta e sete anos."
+     ],
+     [
+      "Am Sonntag gibt es am Anleger ein Fest, das die Gemeinde organisiert.",
+      "No domingo haverá uma festa no atracadouro, organizada pela prefeitura."
+     ],
+     [
+      "Heinrich rührt in seinem Kaffee und sagt nichts.",
+      "Heinrich mexe o café e não diz nada."
+     ],
+     [
+      "Viola weiß natürlich, von wem die Rede ist, denn sie sitzt ihm gegenüber.",
+      "Viola sabe muito bem de quem se trata, pois está sentada em frente a ele."
+     ],
+     [
+      "Trotzdem liest sie weiter, als wäre es irgendein Fremder.",
+      "Mesmo assim, continua lendo como se fosse um estranho qualquer."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Bürgermeisterin lobt den Kapitän als geduldig und freundlich.",
+      "A prefeita elogia o capitão como paciente e gentil."
+     ],
+     [
+      "Eine Frau erzählt, dass er einmal nachts für ein krankes Kalb gefahren ist.",
+      "Uma mulher conta que uma vez ele fez a travessia de madrugada por causa de um bezerro doente."
+     ],
+     [
+      "„Es war eine Kuh“, brummt Heinrich.",
+      "“Era uma vaca”, resmunga Heinrich."
+     ],
+     [
+      "Am Ende heißt es: „In all den Jahren kam er nicht ein einziges Mal zu spät.“",
+      "No final está escrito: “Em todos esses anos, não se atrasou uma única vez.”"
+     ],
+     [
+      "Lange hört man nur die Küchenuhr.",
+      "Por um bom tempo, só se ouve o relógio da cozinha."
+     ],
+     [
+      "„Das ist eine Falschmeldung“, sagt Heinrich dann und putzt sich sehr laut die Nase.",
+      "“Isso é notícia falsa”, diz então Heinrich, e assoa o nariz bem alto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Meldung",
+    "pt": "nota"
+   },
+   {
+    "t": "Fähre",
+    "pt": "balsa"
+   },
+   {
+    "t": "Rente",
+    "pt": "aposentadoria"
+   },
+   {
+    "t": "Anleger",
+    "pt": "atracadouro"
+   },
+   {
+    "t": "brummt",
+    "pt": "resmunga"
+   },
+   {
+    "t": "Kalb",
+    "pt": "bezerro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in der Meldung?",
+    "o": [
+     "Um den Abschied eines Fährmanns",
+     "Um eine neue Brücke über den Fluss",
+     "Um ein Unglück mit einem Schiff"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was korrigiert Heinrich an der Geschichte der Frau?",
+    "o": [
+     "Es war am Tag, nicht in der Nacht",
+     "Es ging um eine Kuh",
+     "Das Tier war nicht krank"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wer ist der Kapitän aus der Zeitung?",
+    "o": [
+     "Violas Vater",
+     "Der Mann der Bürgermeisterin",
+     "Heinrich selbst"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-06",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "mensagem",
+  "titulo": "Rolltreppe zum Dom",
+  "titulo_pt": "Escada rolante até a catedral",
+  "lugar": "Erfurt",
+  "nomes": [
+   "Martha"
+  ],
+  "vozes": {
+   "Martha": "f"
   },
-  {
-    "id": "noticias-b1-01", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "noticia",
-    "titulo": "Schwan sperrt Radweg", "titulo_pt": "Cisne fecha ciclovia", "lugar": "Potsdam", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Ein ausgewachsener Schwan hat am Dienstag einen Radweg an der Havel für sechs Stunden blockiert.", "Um cisne adulto bloqueou por seis horas, na terça, uma ciclovia à beira do rio Havel."], ["Wie eine Sprecherin der Parkverwaltung mitteilte, setzte sich das Tier gegen elf Uhr mitten auf den Asphalt.", "Segundo uma porta-voz da administração do parque, o animal se sentou no meio do asfalto por volta das onze."], ["Radfahrer, die vorbeifahren wollten, wurden angezischt.", "Os ciclistas que tentavam passar levaram uma chiada."]] },
-      { "f": [["Zwei Mitarbeiter versuchten zunächst, den Schwan mit einem Besen zum Wasser zu lenken.", "Dois funcionários primeiro tentaram guiar o cisne até a água com uma vassoura."], ["Der Vogel nahm den Besen und behielt ihn.", "A ave pegou a vassoura e ficou com ela."], ["Danach stellte man ein Schild auf und leitete die Räder über die Wiese um.", "Depois colocaram uma placa e desviaram as bicicletas pelo gramado."], ["Eine Gruppe aus Spanien, die eine Führung gebucht hatte, blieb lieber stehen und machte Fotos.", "Um grupo da Espanha, que tinha reservado um passeio guiado, preferiu ficar parado tirando fotos."]] },
-      { "f": [["Verletzt wurde niemand.", "Ninguém se feriu."], ["Warum sich der Schwan ausgerechnet diese Stelle ausgesucht hat, ist unklar.", "Não se sabe por que o cisne escolheu justo aquele lugar."], ["Ein Nest gibt es dort nach Angaben der Sprecherin nicht.", "De acordo com a porta-voz, ali não há ninho."], ["Ein Anwohner vermutet allerdings einen Zusammenhang mit dem Eiswagen, der an dieser Ecke steht.", "Um morador, porém, suspeita que tenha a ver com o carrinho de sorvete que fica naquela esquina."], ["Er hat mehrmals gesehen, wie Kinder dem Tier Waffelreste zugeworfen haben.", "Ele viu várias vezes crianças jogando restos de casquinha para o bicho."], ["Tatsächlich stand der Schwan erst um 17 Uhr auf, als der Eisverkäufer Feierabend machte.", "De fato, o cisne só se levantou às 17h, quando o sorveteiro encerrou o expediente."]] }
-    ],
-    "palavras": [{ "t": "Schwan", "pt": "cisne" }, { "t": "angezischt", "pt": "chiados" }, { "t": "Besen", "pt": "vassoura" }, { "t": "Anwohner", "pt": "morador" }, { "t": "Waffelreste", "pt": "restos de casquinha" }, { "t": "Feierabend", "pt": "fim do expediente" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was ist am Dienstag passiert?", "o": ["Ein Radfahrer ist ins Wasser gefallen", "Ein Vogel hat einen Weg besetzt", "Ein Park wurde für Touristen geschlossen"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Von wem stammt die Information, dass es kein Nest gibt?", "o": ["Von einem Anwohner", "Vom Eisverkäufer", "Von der Sprecherin der Parkverwaltung"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "Was spricht für die Vermutung des Anwohners?", "o": ["Der Schwan ging, als es kein Eis mehr gab", "Der Schwan hat den Eiswagen angegriffen", "Die Spanier haben dem Schwan Eis gekauft"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Ihr Lieben, habt ihr das gelesen?",
+      "Gente querida, vocês leram isso?"
+     ],
+     [
+      "Laut Zeitung bekommen die Domstufen eine Rolltreppe!",
+      "Segundo o jornal, a escadaria da catedral vai ganhar uma escada rolante!"
+     ],
+     [
+      "Die Stadt will damit älteren Besuchern den Weg nach oben erleichtern.",
+      "A prefeitura quer com isso facilitar a subida dos visitantes mais velhos."
+     ],
+     [
+      "Gebaut wird angeblich schon ab Juni, mitten auf der Treppe.",
+      "Dizem que a obra começa já em junho, bem no meio da escadaria."
+     ],
+     [
+      "Ich bin selbst fast siebzig, aber so etwas brauche ich nicht.",
+      "Eu mesma tenho quase setenta, mas não preciso de uma coisa dessas."
+     ],
+     [
+      "Ich habe sofort einen Brief an die Redaktion geschrieben, zwei Seiten lang.",
+      "Escrevi na hora uma carta para a redação, de duas páginas."
+     ],
+     [
+      "Darin steht auch das Wort „Schande“, und zwar dreimal.",
+      "Nela aparece também a palavra “vergonha”, três vezes, por sinal."
+     ]
     ]
-  },
-  {
-    "id": "noticias-b1-02", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "dialogo",
-    "titulo": "Schlechte Nachricht zum Frühstück", "titulo_pt": "Má notícia no café da manhã", "lugar": "Heidelberg", "nomes": ["Clara", "Rainer"],
-    "vozes": { "Clara": "f", "Rainer": "m" },
-    "paragrafos": [
-      { "q": "Clara", "f": [["Rainer, hör mal, was hier in der Zeitung steht.", "Rainer, escuta o que está no jornal."], ["Die Bergbahn zum Schloss fährt ab Montag zwei Wochen lang nicht.", "O funicular do castelo vai ficar duas semanas sem funcionar a partir de segunda."]] },
-      { "q": "Rainer", "f": [["Wie bitte?", "Como é?"], ["Am Dienstag kommen doch meine Eltern!", "Na terça os meus pais chegam!"], ["Mein Vater redet seit Weihnachten von nichts anderem als von dieser Bahn.", "Meu pai não fala de outra coisa desde o Natal."]] },
-      { "q": "Clara", "f": [["Die Seile werden ausgetauscht, sagt ein Sprecher der Stadtwerke.", "Os cabos vão ser trocados, diz um porta-voz da companhia municipal."], ["Die Arbeiten waren eigentlich für den Winter geplant, aber ein Teil kam zu spät.", "A obra estava prevista para o inverno, mas uma peça chegou atrasada."]] },
-      { "q": "Rainer", "f": [["Mit seiner Hüfte schafft er die Stufen nie.", "Com o quadril do jeito que está, ele não sobe aquela escada."], ["Wir müssen ihnen absagen.", "Vamos ter que desmarcar."], ["Oder wir sagen, das Schloss ist geschlossen.", "Ou então a gente fala que o castelo está fechado."]] },
-      { "q": "Clara", "f": [["Du willst deinen eigenen Vater belügen?", "Você quer mentir para o próprio pai?"]] },
-      { "q": "Rainer", "f": [["Nur zwei Wochen lang.", "Só por duas semanas."]] },
-      { "f": [["Rainer greift schon zum Telefon und tippt die Nummer.", "Rainer já pega o telefone e digita o número."], ["Clara liest in Ruhe weiter und nimmt sich noch ein Brötchen.", "Clara continua lendo com calma e pega mais um pãozinho."]] },
-      { "q": "Clara", "f": [["Leg auf.", "Desliga."], ["Im letzten Absatz steht, dass während der Arbeiten ein Kleinbus fährt.", "No último parágrafo diz que, durante a obra, vai circular um micro-ônibus."], ["Er hält direkt am Eingang und kostet nichts extra.", "Ele para bem na entrada e não custa nada a mais."]] },
-      { "q": "Rainer", "f": [["Warum steht so etwas immer ganz unten?", "Por que esse tipo de coisa sempre vem lá no fim?"]] },
-      { "q": "Clara", "f": [["Damit Leute wie du etwas lernen.", "Para gente como você aprender."]] }
-    ],
-    "palavras": [{ "t": "Bergbahn", "pt": "funicular" }, { "t": "Seile", "pt": "cabos" }, { "t": "Hüfte", "pt": "quadril" }, { "t": "absagen", "pt": "desmarcar" }, { "t": "Absatz", "pt": "parágrafo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Welche Nachricht liest Clara vor?", "o": ["Die Bahn zum Schloss fällt vorübergehend aus", "Das Schloss wird für zwei Wochen geschlossen", "Die Fahrkarten werden teurer"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Warum wird nicht im Winter gearbeitet?", "o": ["Der Schnee lag zu hoch", "Ein Teil ist zu spät angekommen", "Die Stadtwerke hatten kein Geld"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "Warum muss Rainer die Eltern nicht anrufen?", "o": ["Der Vater kann die Stufen doch gehen", "Die Eltern haben die Zeitung schon gelesen", "Es gibt einen Ersatz für die Bahn"], "c": 2, "onde": 15 }
+   },
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Nachtrag, eine Stunde später.",
+      "Adendo, uma hora depois."
+     ],
+     [
+      "Mein Enkel hat mir gerade das Datum der Zeitung gezeigt.",
+      "Meu neto acabou de me mostrar a data do jornal."
+     ],
+     [
+      "Es ist der erste April.",
+      "É primeiro de abril."
+     ]
     ]
-  },
-  {
-    "id": "noticias-b1-03", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "dialogo",
-    "titulo": "Das Tor aus Marzipan", "titulo_pt": "O portão de marzipã", "lugar": "Lübeck", "nomes": ["Bastian", "Eva"],
-    "vozes": { "Bastian": "m", "Eva": "f" },
-    "paragrafos": [
-      { "f": [["In der Mittagspause sitzen Bastian und Eva an der Trave.", "No intervalo do almoço, Bastian e Eva estão sentados à beira do Trave."]] },
-      { "q": "Bastian", "f": [["Hast du schon von dem Riesentor gehört?", "Você já ouviu falar do portão gigante?"]] },
-      { "q": "Eva", "f": [["Nein, welches Tor?", "Não, que portão?"]] },
-      { "q": "Bastian", "f": [["Also, da haben Leute das Holstentor nachgebaut, komplett aus Marzipan.", "Então, um pessoal fez uma réplica do Holstentor, todinha de marzipã."], ["Fast zwei Meter breit!", "Quase dois metros de largura!"], ["Die Türme sind sogar ein bisschen schief, wie beim echten.", "As torres são até meio tortas, como no de verdade."]] },
-      { "q": "Eva", "f": [["Wer macht denn so etwas?", "E quem faz uma coisa dessas?"]] },
-      { "q": "Bastian", "f": [["Die Auszubildenden von der Konditorschule, zu zwölft.", "Os aprendizes da escola de confeitaria, doze ao todo."], ["Sie haben drei Wochen daran gearbeitet, meistens nach dem Unterricht.", "Passaram três semanas nisso, quase sempre depois da aula."], ["Im Radio hat eine Lehrerin gesagt, das Schwerste war das Dach.", "No rádio, uma professora disse que o mais difícil foi o telhado."]] },
-      { "q": "Eva", "f": [["Und wo kann man es sehen?", "E onde dá para ver?"]] },
-      { "q": "Bastian", "f": [["Im Foyer vom Rathaus, aber nur bis Sonntag.", "No saguão da prefeitura, mas só até domingo."]] },
-      { "q": "Eva", "f": [["Und danach?", "E depois?"], ["Kommt es ins Museum?", "Vai para o museu?"]] },
-      { "q": "Bastian", "f": [["Das ist das Beste.", "Essa é a melhor parte."], ["Am Sonntag um zwölf wird es zerlegt und an die Besucher verteilt.", "Domingo ao meio-dia ele é desmontado e distribuído aos visitantes."], ["Wer kommt, bekommt ein Stück, solange etwas da ist.", "Quem for ganha um pedaço, enquanto tiver."]] },
-      { "q": "Eva", "f": [["Moment: Sonntag, zwölf Uhr, Rathaus, kostenlos?", "Peraí: domingo, meio-dia, prefeitura, de graça?"], ["Und bist du sicher, dass das nicht nur ein Gerücht ist?", "E você tem certeza de que não é só boato?"]] },
-      { "q": "Bastian", "f": [["Es steht auch auf der Seite der Stadt.", "Está no site da cidade também."]] },
-      { "q": "Eva", "f": [["Gut.", "Ótimo."], ["Dann erzählst du es bitte keinem anderen mehr.", "Então, por favor, não conte para mais ninguém."]] }
-    ],
-    "palavras": [{ "t": "nachgebaut", "pt": "replicaram" }, { "t": "Auszubildenden", "pt": "aprendizes" }, { "t": "Rathaus", "pt": "prefeitura" }, { "t": "zerlegt", "pt": "desmontado" }, { "t": "verteilt", "pt": "distribuído" }, { "t": "Gerücht", "pt": "boato" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wovon erzählt Bastian?", "o": ["Von einer Reparatur am Stadttor", "Von einem großen Bauwerk aus Süßem", "Von einer neuen Konditorei"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "Was war beim Bauen am schwierigsten?", "o": ["Die schiefen Türme", "Der Transport zum Rathaus", "Das Dach"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "Warum soll Bastian es niemandem mehr erzählen?", "o": ["Eva will möglichst viel abbekommen", "Die Nachricht ist wahrscheinlich falsch", "Die Schule will eine Überraschung"], "c": 0, "onde": 17 }
+   },
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Nachtrag, eine Woche später.",
+      "Adendo, uma semana depois."
+     ],
+     [
+      "Die Zeitung hat meinen Brief gedruckt.",
+      "O jornal publicou a minha carta."
+     ],
+     [
+      "Er steht unter der Überschrift „Unsere schönsten Reaktionen“, mit Foto.",
+      "Saiu sob o título “Nossas melhores reações”, com foto."
+     ],
+     [
+      "Die Frau in der Bäckerei hat mich um ein Autogramm gebeten.",
+      "A moça da padaria me pediu um autógrafo."
+     ],
+     [
+      "Inzwischen hängt er sogar gerahmt in meinem Flur.",
+      "Agora ela está até emoldurada no meu corredor."
+     ],
+     [
+      "Falls jemand fragt: Ich habe den Scherz selbstverständlich sofort erkannt.",
+      "Se alguém perguntar: é óbvio que percebi a brincadeira na hora."
+     ]
     ]
-  },
-  {
-    "id": "noticias-b1-04", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "relato",
-    "titulo": "Ein Tourist mit Brot", "titulo_pt": "Um turista com pão", "lugar": "Erfurt", "nomes": ["Mehmet"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Am Samstag schlägt Mehmet die Lokalzeitung auf und sieht sich selbst.", "No sábado, Mehmet abre o jornal local e dá de cara consigo mesmo."], ["Das Foto ist riesig.", "A foto é enorme."], ["Er steht auf der Krämerbrücke, den Kopf im Nacken, den Mund leicht offen.", "Ele está na Krämerbrücke, com a cabeça jogada para trás e a boca meio aberta."], ["Darunter steht: „Ein Besucher aus Fernost bewundert die alten Fassaden.“", "Embaixo está escrito: “Um visitante do Extremo Oriente admira as fachadas antigas.”"]] },
-      { "f": [["Im Artikel geht es darum, dass in diesem Sommer so viele Gäste nach Erfurt kommen wie lange nicht.", "A matéria diz que neste verão há muito tempo não vinham tantos visitantes a Erfurt."], ["Mehmet ist in Erfurt geboren und wohnt zweihundert Meter von der Brücke entfernt.", "Mehmet nasceu em Erfurt e mora a duzentos metros da ponte."], ["An jenem Morgen wollte er Brot holen.", "Naquela manhã ele ia comprar pão."], ["Nach oben geschaut hat er, weil es aus einer Dachrinne auf ihn tropfte.", "Só olhou para cima porque uma calha estava pingando nele."]] },
-      { "f": [["Noch vor dem Frühstück rufen drei Cousins und seine alte Lehrerin an.", "Antes mesmo do café, ligam três primos e sua antiga professora."], ["Alle wünschen ihm einen schönen Urlaub.", "Todos lhe desejam boas férias."], ["Am Montag ruft Mehmet in der Redaktion an und bittet freundlich um eine Korrektur.", "Na segunda, Mehmet liga para a redação e pede, com educação, uma correção."], ["Die Redakteurin entschuldigt sich sehr und verspricht, die Sache richtigzustellen.", "A redatora pede mil desculpas e promete consertar."], ["Zwei Tage später steht auf Seite sieben ein kleiner Kasten.", "Dois dias depois, sai na página sete um quadrinho."], ["„Der Mann auf unserem Foto ist kein Tourist.", "“O homem da nossa foto não é turista."], ["Er ist aus Erfurt und hat die Fassaden auch nicht bewundert.“", "Ele é de Erfurt e tampouco estava admirando as fachadas.”"], ["Seitdem grüßen ihn die Nachbarn als den Mann, dem seine Stadt nicht gefällt.", "Desde então, os vizinhos o cumprimentam como o homem que não gosta da própria cidade."]] }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Rolltreppe",
+    "pt": "escada rolante"
+   },
+   {
+    "t": "angeblich",
+    "pt": "supostamente"
+   },
+   {
+    "t": "Schande",
+    "pt": "vergonha"
+   },
+   {
+    "t": "Nachtrag",
+    "pt": "adendo"
+   },
+   {
+    "t": "Scherz",
+    "pt": "brincadeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Welche Meldung hat Martha aufgeregt?",
+    "o": [
+     "Der Dom soll für Touristen schließen",
+     "Die Treppe vor dem Dom soll eine Maschine bekommen",
+     "Die Zeitung soll teurer werden"
     ],
-    "palavras": [{ "t": "Nacken", "pt": "nuca" }, { "t": "bewundert", "pt": "admira" }, { "t": "Dachrinne", "pt": "calha" }, { "t": "Redaktion", "pt": "redação" }, { "t": "richtigzustellen", "pt": "retificar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was ist mit Mehmet passiert?", "o": ["Er hat einen Artikel über Touristen geschrieben", "Er hat beim Bäcker ein Foto gewonnen", "Die Zeitung hat ihn für einen Besucher gehalten"], "c": 2, "onde": 3 },
-      { "tipo": "detalhe", "q": "Warum hat er nach oben geschaut?", "o": ["Weil Wasser auf ihn fiel", "Weil jemand seinen Namen rief", "Weil er ein Fenster suchte"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Welche Wirkung hat die Korrektur?", "o": ["Niemand liest sie, weil sie so klein ist", "Sie schafft ein neues Missverständnis über ihn", "Die Verwandten laden ihn in den Urlaub ein"], "c": 1, "onde": 15 }
-    ]
-  },
-  {
-    "id": "noticias-b1-05", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "relato",
-    "titulo": "Die Falschmeldung", "titulo_pt": "A notícia falsa", "lugar": "cidade pequena", "nomes": ["Viola", "Heinrich"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Jeden Morgen liest Viola ihrem Nachbarn Heinrich die Zeitung vor, weil seine Augen schwach geworden sind.", "Toda manhã, Viola lê o jornal para o vizinho Heinrich, porque a vista dele ficou fraca."], ["Er will nie den ganzen Artikel hören.", "Ele nunca quer ouvir a matéria inteira."], ["„Wer, was, wo“, sagt er immer, „und dann die nächste Seite.“", "“Quem, o quê, onde”, ele sempre diz, “e depois a próxima página.”"]] },
-      { "f": [["Am Freitag stößt sie auf eine Meldung aus dem eigenen Ort.", "Na sexta, ela topa com uma nota sobre o próprio povoado."], ["Sie fasst zusammen: Der Kapitän der kleinen Fähre geht in Rente.", "Ela resume: o capitão da pequena balsa vai se aposentar."], ["Er hat siebenunddreißig Jahre lang Leute über den Fluss gebracht.", "Levou gente de um lado ao outro do rio por trinta e sete anos."], ["Am Sonntag gibt es am Anleger ein Fest, das die Gemeinde organisiert.", "No domingo haverá uma festa no atracadouro, organizada pela prefeitura."], ["Heinrich rührt in seinem Kaffee und sagt nichts.", "Heinrich mexe o café e não diz nada."], ["Viola weiß natürlich, von wem die Rede ist, denn sie sitzt ihm gegenüber.", "Viola sabe muito bem de quem se trata, pois está sentada em frente a ele."], ["Trotzdem liest sie weiter, als wäre es irgendein Fremder.", "Mesmo assim, continua lendo como se fosse um estranho qualquer."]] },
-      { "f": [["Die Bürgermeisterin lobt den Kapitän als geduldig und freundlich.", "A prefeita elogia o capitão como paciente e gentil."], ["Eine Frau erzählt, dass er einmal nachts für ein krankes Kalb gefahren ist.", "Uma mulher conta que uma vez ele fez a travessia de madrugada por causa de um bezerro doente."], ["„Es war eine Kuh“, brummt Heinrich.", "“Era uma vaca”, resmunga Heinrich."], ["Am Ende heißt es: „In all den Jahren kam er nicht ein einziges Mal zu spät.“", "No final está escrito: “Em todos esses anos, não se atrasou uma única vez.”"], ["Lange hört man nur die Küchenuhr.", "Por um bom tempo, só se ouve o relógio da cozinha."], ["„Das ist eine Falschmeldung“, sagt Heinrich dann und putzt sich sehr laut die Nase.", "“Isso é notícia falsa”, diz então Heinrich, e assoa o nariz bem alto."]] }
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wer bemerkt, dass etwas nicht stimmt?",
+    "o": [
+     "Die Frau in der Bäckerei",
+     "Die Redaktion",
+     "Ihr Enkel"
     ],
-    "palavras": [{ "t": "Meldung", "pt": "nota" }, { "t": "Fähre", "pt": "balsa" }, { "t": "Rente", "pt": "aposentadoria" }, { "t": "Anleger", "pt": "atracadouro" }, { "t": "brummt", "pt": "resmunga" }, { "t": "Kalb", "pt": "bezerro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worum geht es in der Meldung?", "o": ["Um den Abschied eines Fährmanns", "Um eine neue Brücke über den Fluss", "Um ein Unglück mit einem Schiff"], "c": 0, "onde": 4 },
-      { "tipo": "detalhe", "q": "Was korrigiert Heinrich an der Geschichte der Frau?", "o": ["Es war am Tag, nicht in der Nacht", "Es ging um eine Kuh", "Das Tier war nicht krank"], "c": 1, "onde": 12 },
-      { "tipo": "conclusao", "q": "Wer ist der Kapitän aus der Zeitung?", "o": ["Violas Vater", "Der Mann der Bürgermeisterin", "Heinrich selbst"], "c": 2, "onde": 8 }
-    ]
-  },
-  {
-    "id": "noticias-b1-06", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "mensagem",
-    "titulo": "Rolltreppe zum Dom", "titulo_pt": "Escada rolante até a catedral", "lugar": "Erfurt", "nomes": ["Martha"],
-    "vozes": { "Martha": "f" },
-    "paragrafos": [
-      { "q": "Martha", "f": [["Ihr Lieben, habt ihr das gelesen?", "Gente querida, vocês leram isso?"], ["Laut Zeitung bekommen die Domstufen eine Rolltreppe!", "Segundo o jornal, a escadaria da catedral vai ganhar uma escada rolante!"], ["Die Stadt will damit älteren Besuchern den Weg nach oben erleichtern.", "A prefeitura quer com isso facilitar a subida dos visitantes mais velhos."], ["Gebaut wird angeblich schon ab Juni, mitten auf der Treppe.", "Dizem que a obra começa já em junho, bem no meio da escadaria."], ["Ich bin selbst fast siebzig, aber so etwas brauche ich nicht.", "Eu mesma tenho quase setenta, mas não preciso de uma coisa dessas."], ["Ich habe sofort einen Brief an die Redaktion geschrieben, zwei Seiten lang.", "Escrevi na hora uma carta para a redação, de duas páginas."], ["Darin steht auch das Wort „Schande“, und zwar dreimal.", "Nela aparece também a palavra “vergonha”, três vezes, por sinal."]] },
-      { "q": "Martha", "f": [["Nachtrag, eine Stunde später.", "Adendo, uma hora depois."], ["Mein Enkel hat mir gerade das Datum der Zeitung gezeigt.", "Meu neto acabou de me mostrar a data do jornal."], ["Es ist der erste April.", "É primeiro de abril."]] },
-      { "q": "Martha", "f": [["Nachtrag, eine Woche später.", "Adendo, uma semana depois."], ["Die Zeitung hat meinen Brief gedruckt.", "O jornal publicou a minha carta."], ["Er steht unter der Überschrift „Unsere schönsten Reaktionen“, mit Foto.", "Saiu sob o título “Nossas melhores reações”, com foto."], ["Die Frau in der Bäckerei hat mich um ein Autogramm gebeten.", "A moça da padaria me pediu um autógrafo."], ["Inzwischen hängt er sogar gerahmt in meinem Flur.", "Agora ela está até emoldurada no meu corredor."], ["Falls jemand fragt: Ich habe den Scherz selbstverständlich sofort erkannt.", "Se alguém perguntar: é óbvio que percebi a brincadeira na hora."]] }
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist der letzte Satz komisch?",
+    "o": [
+     "Ihr gedruckter Brief beweist das Gegenteil",
+     "Sie hat den Brief nie abgeschickt",
+     "Niemand kennt sie in der Stadt"
     ],
-    "palavras": [{ "t": "Rolltreppe", "pt": "escada rolante" }, { "t": "angeblich", "pt": "supostamente" }, { "t": "Schande", "pt": "vergonha" }, { "t": "Nachtrag", "pt": "adendo" }, { "t": "Scherz", "pt": "brincadeira" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Welche Meldung hat Martha aufgeregt?", "o": ["Der Dom soll für Touristen schließen", "Die Treppe vor dem Dom soll eine Maschine bekommen", "Die Zeitung soll teurer werden"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Wer bemerkt, dass etwas nicht stimmt?", "o": ["Die Frau in der Bäckerei", "Die Redaktion", "Ihr Enkel"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Warum ist der letzte Satz komisch?", "o": ["Ihr gedruckter Brief beweist das Gegenteil", "Sie hat den Brief nie abgeschickt", "Niemand kennt sie in der Stadt"], "c": 0, "onde": 14 }
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-07",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "aviso",
+  "titulo": "Unser Morgenblatt",
+  "titulo_pt": "O nosso boletim da manhã",
+  "lugar": "Lübeck",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Guten Morgen, liebe Gäste!",
+      "Bom dia, queridos hóspedes!"
+     ],
+     [
+      "Damit Sie beim Frühstück nicht aufs Handy schauen müssen, haben wir das Wichtigste für Sie zusammengefasst.",
+      "Para vocês não precisarem olhar o celular no café, resumimos o que importa."
+     ]
     ]
-  },
-  {
-    "id": "noticias-b1-07", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "aviso",
-    "titulo": "Unser Morgenblatt", "titulo_pt": "O nosso boletim da manhã", "lugar": "Lübeck", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Guten Morgen, liebe Gäste!", "Bom dia, queridos hóspedes!"], ["Damit Sie beim Frühstück nicht aufs Handy schauen müssen, haben wir das Wichtigste für Sie zusammengefasst.", "Para vocês não precisarem olhar o celular no café, resumimos o que importa."]] },
-      { "f": [["Wetter: Am Vormittag trocken, ab 15 Uhr kräftiger Regen an der ganzen Küste.", "Tempo: seco de manhã, chuva forte em todo o litoral a partir das 15h."], ["Quelle: der Wetterdienst.", "Fonte: o serviço de meteorologia."]] },
-      { "f": [["Verkehr: Die Brücke am Hafen ist bis Freitag für Autos gesperrt.", "Trânsito: a ponte do porto está fechada para carros até sexta."], ["Fußgänger kommen wie gewohnt hinüber.", "Pedestres passam normalmente."], ["Quelle: die Stadtverwaltung.", "Fonte: a prefeitura."]] },
-      { "f": [["Kultur: In der Kirche nebenan probt heute Abend ein Chor aus Estland, und man darf zuhören.", "Cultura: hoje à noite, na igreja ao lado, um coral da Estônia ensaia, e é permitido ouvir."], ["Der Eintritt ist frei, um eine Spende wird gebeten.", "A entrada é franca, e pede-se uma contribuição."], ["Quelle: der Aushang an der Kirchentür.", "Fonte: o cartaz na porta da igreja."]] },
-      { "f": [["Und noch eine Eilmeldung, die erst vor zehn Minuten bei uns eingetroffen ist.", "E mais uma notícia urgente, que chegou há apenas dez minutos."], ["Auf dem Markt soll es heute die letzten Matjesbrötchen zum halben Preis geben, aber nur bis Mittag.", "Parece que hoje, na feira, os últimos sanduíches de arenque saem pela metade do preço, mas só até o meio-dia."], ["Diese Nachricht konnten wir noch nicht offiziell bestätigen.", "Essa informação ainda não foi confirmada oficialmente."], ["Quelle: der Schwager unserer Köchin, der den Stand betreibt.", "Fonte: o cunhado da nossa cozinheira, que é o dono da barraca."], ["Unsere Rezeptionistin ist zur Überprüfung bereits unterwegs.", "A nossa recepcionista já saiu para conferir."], ["Bitte haben Sie an der Rezeption etwas Geduld.", "Pedimos um pouco de paciência na recepção."]] }
+   },
+   {
+    "f": [
+     [
+      "Wetter: Am Vormittag trocken, ab 15 Uhr kräftiger Regen an der ganzen Küste.",
+      "Tempo: seco de manhã, chuva forte em todo o litoral a partir das 15h."
+     ],
+     [
+      "Quelle: der Wetterdienst.",
+      "Fonte: o serviço de meteorologia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Verkehr: Die Brücke am Hafen ist bis Freitag für Autos gesperrt.",
+      "Trânsito: a ponte do porto está fechada para carros até sexta."
+     ],
+     [
+      "Fußgänger kommen wie gewohnt hinüber.",
+      "Pedestres passam normalmente."
+     ],
+     [
+      "Quelle: die Stadtverwaltung.",
+      "Fonte: a prefeitura."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Kultur: In der Kirche nebenan probt heute Abend ein Chor aus Estland, und man darf zuhören.",
+      "Cultura: hoje à noite, na igreja ao lado, um coral da Estônia ensaia, e é permitido ouvir."
+     ],
+     [
+      "Der Eintritt ist frei, um eine Spende wird gebeten.",
+      "A entrada é franca, e pede-se uma contribuição."
+     ],
+     [
+      "Quelle: der Aushang an der Kirchentür.",
+      "Fonte: o cartaz na porta da igreja."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Und noch eine Eilmeldung, die erst vor zehn Minuten bei uns eingetroffen ist.",
+      "E mais uma notícia urgente, que chegou há apenas dez minutos."
+     ],
+     [
+      "Auf dem Markt soll es heute die letzten Matjesbrötchen zum halben Preis geben, aber nur bis Mittag.",
+      "Parece que hoje, na feira, os últimos sanduíches de arenque saem pela metade do preço, mas só até o meio-dia."
+     ],
+     [
+      "Diese Nachricht konnten wir noch nicht offiziell bestätigen.",
+      "Essa informação ainda não foi confirmada oficialmente."
+     ],
+     [
+      "Quelle: der Schwager unserer Köchin, der den Stand betreibt.",
+      "Fonte: o cunhado da nossa cozinheira, que é o dono da barraca."
+     ],
+     [
+      "Unsere Rezeptionistin ist zur Überprüfung bereits unterwegs.",
+      "A nossa recepcionista já saiu para conferir."
+     ],
+     [
+      "Bitte haben Sie an der Rezeption etwas Geduld.",
+      "Pedimos um pouco de paciência na recepção."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gesperrt",
+    "pt": "fechada"
+   },
+   {
+    "t": "Spende",
+    "pt": "contribuição"
+   },
+   {
+    "t": "Eilmeldung",
+    "pt": "notícia urgente"
+   },
+   {
+    "t": "bestätigen",
+    "pt": "confirmar"
+   },
+   {
+    "t": "Schwager",
+    "pt": "cunhado"
+   },
+   {
+    "t": "Aushang",
+    "pt": "cartaz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist dieses Blatt?",
+    "o": [
+     "Eine Speisekarte für das Frühstück",
+     "Eine Werbung für eine Kirche",
+     "Eine Zusammenfassung von Nachrichten für Gäste"
     ],
-    "palavras": [{ "t": "gesperrt", "pt": "fechada" }, { "t": "Spende", "pt": "contribuição" }, { "t": "Eilmeldung", "pt": "notícia urgente" }, { "t": "bestätigen", "pt": "confirmar" }, { "t": "Schwager", "pt": "cunhado" }, { "t": "Aushang", "pt": "cartaz" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was ist dieses Blatt?", "o": ["Eine Speisekarte für das Frühstück", "Eine Werbung für eine Kirche", "Eine Zusammenfassung von Nachrichten für Gäste"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Wer darf über die Brücke am Hafen?", "o": ["Fußgänger", "Autos bis 15 Uhr", "Nur die Busse"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Warum braucht man an der Rezeption Geduld?", "o": ["Der Chor probt dort", "Die Mitarbeiterin ist zum Markt gegangen", "Alle Gäste wollen gleichzeitig abreisen"], "c": 1, "onde": 14 }
-    ]
-  }
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wer darf über die Brücke am Hafen?",
+    "o": [
+     "Fußgänger",
+     "Autos bis 15 Uhr",
+     "Nur die Busse"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum braucht man an der Rezeption Geduld?",
+    "o": [
+     "Der Chor probt dort",
+     "Die Mitarbeiterin ist zum Markt gegangen",
+     "Alle Gäste wollen gleichzeitig abreisen"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ }
 ]

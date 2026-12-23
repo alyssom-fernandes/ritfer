@@ -1,295 +1,2601 @@
 [
-  {
-    "id": "viagem-a2-01", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
-    "titulo": "Ein Monat zu früh", "titulo_pt": "Um mês antes", "lugar": "Lübeck", "nomes": ["Angelika"],
-    "vozes": { "Angelika": "f", "Rezeptionist": "m" },
-    "paragrafos": [
-      { "f": [["Angelika stellt ihren Koffer vor die Rezeption.", "Angelika põe a mala na frente da recepção."], ["Sie ist seit sechs Uhr unterwegs.", "Ela está na estrada desde as seis."]] },
-      { "q": "Angelika", "f": [["Guten Abend, ich habe ein Zimmer reserviert.", "Boa noite, eu reservei um quarto."], ["Auf den Namen Brandt, für drei Nächte.", "No nome de Brandt, para três noites."]] },
-      { "q": "Rezeptionist", "f": [["Brandt, Brandt … Ich habe Sie gefunden.", "Brandt, Brandt… Achei a senhora."], ["Aber Sie haben für den zwölften Juli gebucht.", "Mas a senhora reservou para o dia doze de julho."], ["Heute ist der zwölfte Juni.", "Hoje é doze de junho."]] },
-      { "q": "Angelika", "f": [["Oh nein, dann habe ich falsch geklickt.", "Ah, não, então eu cliquei errado."], ["Haben Sie noch etwas frei?", "Vocês ainda têm alguma coisa livre?"]] },
-      { "q": "Rezeptionist", "f": [["Nur das Zimmer unter dem Dach.", "Só o quarto do sótão."], ["Es ist klein, und es gibt keinen Aufzug.", "É pequeno, e não tem elevador."]] },
-      { "q": "Angelika", "f": [["Was kostet es?", "Quanto custa?"]] },
-      { "q": "Rezeptionist", "f": [["Nur siebzig Euro, weil die Dusche alt ist.", "Só setenta euros, porque o chuveiro é velho."]] },
-      { "f": [["Angelika trägt den Koffer vier Treppen hoch.", "Angelika sobe quatro lances de escada com a mala."], ["Oben macht sie das Fenster auf.", "Lá em cima ela abre a janela."], ["Vor ihr stehen die grünen Türme der Kirchen.", "Na frente dela estão as torres verdes das igrejas."]] },
-      { "q": "Angelika", "f": [["Im Juli nehme ich genau dieses Zimmer.", "Em julho eu vou querer exatamente este quarto."]] }
-    ],
-    "palavras": [{ "t": "Koffer", "pt": "mala" }, { "t": "gebucht", "pt": "reservou" }, { "t": "Dach", "pt": "telhado" }, { "t": "Aufzug", "pt": "elevador" }, { "t": "Treppen", "pt": "lances" }, { "t": "Türme", "pt": "torres" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde acontece a conversa?", "o": ["Na estação de trem", "Na recepção de um hotel", "Numa agência de viagens"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Qual foi o erro de Angelika?", "o": ["Deu o nome de outra pessoa", "Pediu só uma noite", "Reservou o mês errado"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que ela acha do quarto que sobrou?", "o": ["Gostou tanto que quer o mesmo na outra vez", "Achou caro demais por causa da escada", "Preferia ir para outro hotel"], "c": 0, "onde": 16 }
-    ]
+ {
+  "id": "viagem-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "Ein Monat zu früh",
+  "titulo_pt": "Um mês antes",
+  "lugar": "Lübeck",
+  "nomes": [
+   "Angelika"
+  ],
+  "vozes": {
+   "Angelika": "f",
+   "Rezeptionist": "m"
   },
-  {
-    "id": "viagem-a2-02", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
-    "titulo": "Kuchen an der Grenze", "titulo_pt": "Bolo na fronteira", "lugar": "Konstanz", "nomes": ["Mehmet"],
-    "vozes": { "Beamtin": "f", "Mehmet": "m" },
-    "paragrafos": [
-      { "f": [["Von Konstanz kann man zu Fuß in die Schweiz gehen.", "De Konstanz dá para ir a pé até a Suíça."], ["Mehmet will seine Tante in Kreuzlingen besuchen.", "Mehmet quer visitar a tia em Kreuzlingen."]] },
-      { "q": "Beamtin", "f": [["Guten Tag, haben Sie etwas zu verzollen?", "Bom dia, o senhor tem algo a declarar?"]] },
-      { "q": "Mehmet", "f": [["Nur einen Kuchen.", "Só um bolo."], ["Ich habe ihn selbst gebacken.", "Fui eu mesmo que fiz."]] },
-      { "q": "Beamtin", "f": [["Der riecht gut.", "Está cheiroso."], ["Kann ich bitte Ihren Ausweis sehen?", "Posso ver o seu documento, por favor?"]] },
-      { "q": "Mehmet", "f": [["Mein Ausweis … der liegt im Hotel.", "Meu documento… ficou no hotel."], ["Ich habe nur meine Karte von der Bibliothek.", "Só estou com a carteirinha da biblioteca."]] },
-      { "q": "Beamtin", "f": [["Damit dürfen Sie Bücher holen, aber nicht in die Schweiz.", "Com ela o senhor pode pegar livros, mas não entrar na Suíça."]] },
-      { "f": [["Mehmet ruft seine Tante an.", "Mehmet liga para a tia."], ["Zehn Minuten später kommt sie mit zwei Gabeln.", "Dez minutos depois ela chega com dois garfos."], ["Sie setzen sich auf eine Bank, direkt an der Grenze.", "Os dois se sentam num banco, bem na fronteira."]] },
-      { "q": "Beamtin", "f": [["Und für mich gibt es nichts?", "E para mim não sobra nada?"]] },
-      { "q": "Mehmet", "f": [["Doch, aber zuerst möchte ich Ihren Ausweis sehen.", "Sobra, mas primeiro quero ver o seu documento."]] }
-    ],
-    "palavras": [{ "t": "Grenze", "pt": "fronteira" }, { "t": "verzollen", "pt": "declarar" }, { "t": "Ausweis", "pt": "documento" }, { "t": "Gabeln", "pt": "garfos" }, { "t": "Bank", "pt": "banco" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Mehmet está tentando fazer?", "o": ["Vender um bolo na rua", "Pegar um livro emprestado", "Atravessar a fronteira a pé"], "c": 2, "onde": 0 },
-      { "tipo": "detalhe", "q": "Onde está o documento dele?", "o": ["No hotel", "Na casa da tia", "Na biblioteca"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Como ele resolve a visita?", "o": ["Volta ao hotel e atravessa depois", "Come o bolo com a tia ali mesmo", "Deixa o bolo com a funcionária"], "c": 1, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Angelika stellt ihren Koffer vor die Rezeption.",
+      "Angelika põe a mala na frente da recepção."
+     ],
+     [
+      "Sie ist seit sechs Uhr unterwegs.",
+      "Ela está na estrada desde as seis."
+     ]
     ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Guten Abend, ich habe ein Zimmer reserviert.",
+      "Boa noite, eu reservei um quarto."
+     ],
+     [
+      "Auf den Namen Brandt, für drei Nächte.",
+      "No nome de Brandt, para três noites."
+     ]
+    ]
+   },
+   {
+    "q": "Rezeptionist",
+    "f": [
+     [
+      "Brandt, Brandt … Ich habe Sie gefunden.",
+      "Brandt, Brandt… Achei a senhora."
+     ],
+     [
+      "Aber Sie haben für den zwölften Juli gebucht.",
+      "Mas a senhora reservou para o dia doze de julho."
+     ],
+     [
+      "Heute ist der zwölfte Juni.",
+      "Hoje é doze de junho."
+     ]
+    ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Oh nein, dann habe ich falsch geklickt.",
+      "Ah, não, então eu cliquei errado."
+     ],
+     [
+      "Haben Sie noch etwas frei?",
+      "Vocês ainda têm alguma coisa livre?"
+     ]
+    ]
+   },
+   {
+    "q": "Rezeptionist",
+    "f": [
+     [
+      "Nur das Zimmer unter dem Dach.",
+      "Só o quarto do sótão."
+     ],
+     [
+      "Es ist klein, und es gibt keinen Aufzug.",
+      "É pequeno, e não tem elevador."
+     ]
+    ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Was kostet es?",
+      "Quanto custa?"
+     ]
+    ]
+   },
+   {
+    "q": "Rezeptionist",
+    "f": [
+     [
+      "Nur siebzig Euro, weil die Dusche alt ist.",
+      "Só setenta euros, porque o chuveiro é velho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Angelika trägt den Koffer vier Treppen hoch.",
+      "Angelika sobe quatro lances de escada com a mala."
+     ],
+     [
+      "Oben macht sie das Fenster auf.",
+      "Lá em cima ela abre a janela."
+     ],
+     [
+      "Vor ihr stehen die grünen Türme der Kirchen.",
+      "Na frente dela estão as torres verdes das igrejas."
+     ]
+    ]
+   },
+   {
+    "q": "Angelika",
+    "f": [
+     [
+      "Im Juli nehme ich genau dieses Zimmer.",
+      "Em julho eu vou querer exatamente este quarto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Koffer",
+    "pt": "mala"
+   },
+   {
+    "t": "gebucht",
+    "pt": "reservou"
+   },
+   {
+    "t": "Dach",
+    "pt": "telhado"
+   },
+   {
+    "t": "Aufzug",
+    "pt": "elevador"
+   },
+   {
+    "t": "Treppen",
+    "pt": "lances"
+   },
+   {
+    "t": "Türme",
+    "pt": "torres"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde acontece a conversa?",
+    "o": [
+     "Na estação de trem",
+     "Na recepção de um hotel",
+     "Numa agência de viagens"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual foi o erro de Angelika?",
+    "o": [
+     "Deu o nome de outra pessoa",
+     "Pediu só uma noite",
+     "Reservou o mês errado"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela acha do quarto que sobrou?",
+    "o": [
+     "Gostou tanto que quer o mesmo na outra vez",
+     "Achou caro demais por causa da escada",
+     "Preferia ir para outro hotel"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "Kuchen an der Grenze",
+  "titulo_pt": "Bolo na fronteira",
+  "lugar": "Konstanz",
+  "nomes": [
+   "Mehmet"
+  ],
+  "vozes": {
+   "Beamtin": "f",
+   "Mehmet": "m"
   },
-  {
-    "id": "viagem-a2-03", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
-    "titulo": "Eine Station zu viel", "titulo_pt": "Uma estação a mais", "lugar": "Potsdam", "nomes": ["Tobias"],
-    "vozes": { "Kontrolleurin": "f", "Tobias": "m" },
-    "paragrafos": [
-      { "f": [["Tobias sitzt in der S-Bahn von Berlin nach Potsdam.", "Tobias está no trem urbano de Berlim para Potsdam."], ["Er sieht aus dem Fenster auf den See.", "Ele olha o lago pela janela."]] },
-      { "q": "Kontrolleurin", "f": [["Die Fahrkarten, bitte.", "As passagens, por favor."]] },
-      { "q": "Tobias", "f": [["Hier, ich habe sie heute Morgen gekauft.", "Aqui está, comprei hoje de manhã."]] },
-      { "q": "Kontrolleurin", "f": [["Das ist eine Karte für die Zonen A und B.", "Essa é uma passagem para as zonas A e B."], ["Potsdam ist in Zone C.", "Potsdam fica na zona C."]] },
-      { "q": "Tobias", "f": [["Das habe ich nicht gewusst.", "Eu não sabia disso."], ["Muss ich jetzt eine Strafe bezahlen?", "Vou ter que pagar multa?"]] },
-      { "q": "Kontrolleurin", "f": [["Wir sind noch in Wannsee, also noch in Zone B.", "A gente ainda está em Wannsee, ou seja, na zona B."], ["Steigen Sie hier aus und kaufen Sie eine Anschlusskarte.", "Desça aqui e compre uma passagem complementar."], ["Aber schnell!", "Mas rápido!"]] },
-      { "f": [["Tobias läuft zum Automaten.", "Tobias corre até a máquina."], ["Vor ihm wählt eine Frau sehr lange.", "Na frente dele, uma mulher demora muito para escolher."], ["Als er fertig ist, fährt der Zug gerade ab.", "Quando ele termina, o trem está justamente saindo."], ["Die nächste S-Bahn kommt in zehn Minuten.", "O próximo trem vem em dez minutos."], ["Tobias wartet und hält seine zwei Karten fest.", "Tobias espera, segurando firme as duas passagens."], ["So legal ist er noch nie gefahren.", "Ele nunca viajou tão dentro da lei."]] }
-    ],
-    "palavras": [{ "t": "Fahrkarten", "pt": "passagens" }, { "t": "Strafe", "pt": "multa" }, { "t": "Anschlusskarte", "pt": "passagem complementar" }, { "t": "Automaten", "pt": "máquina" }, { "t": "Zug", "pt": "trem" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o problema de Tobias?", "o": ["O trem está indo para o lado errado", "A passagem não vale até o destino", "Ele perdeu a passagem no vagão"], "c": 1, "onde": 5 },
-      { "tipo": "detalhe", "q": "Onde ele desce para comprar a outra passagem?", "o": ["Em Potsdam", "No centro de Berlim", "Em Wannsee"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "O que Tobias ganha e o que ele perde?", "o": ["Fica em dia, mas perde aquele trem", "Escapa da multa e não perde tempo", "Paga a multa e segue no mesmo trem"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Von Konstanz kann man zu Fuß in die Schweiz gehen.",
+      "De Konstanz dá para ir a pé até a Suíça."
+     ],
+     [
+      "Mehmet will seine Tante in Kreuzlingen besuchen.",
+      "Mehmet quer visitar a tia em Kreuzlingen."
+     ]
     ]
+   },
+   {
+    "q": "Beamtin",
+    "f": [
+     [
+      "Guten Tag, haben Sie etwas zu verzollen?",
+      "Bom dia, o senhor tem algo a declarar?"
+     ]
+    ]
+   },
+   {
+    "q": "Mehmet",
+    "f": [
+     [
+      "Nur einen Kuchen.",
+      "Só um bolo."
+     ],
+     [
+      "Ich habe ihn selbst gebacken.",
+      "Fui eu mesmo que fiz."
+     ]
+    ]
+   },
+   {
+    "q": "Beamtin",
+    "f": [
+     [
+      "Der riecht gut.",
+      "Está cheiroso."
+     ],
+     [
+      "Kann ich bitte Ihren Ausweis sehen?",
+      "Posso ver o seu documento, por favor?"
+     ]
+    ]
+   },
+   {
+    "q": "Mehmet",
+    "f": [
+     [
+      "Mein Ausweis … der liegt im Hotel.",
+      "Meu documento… ficou no hotel."
+     ],
+     [
+      "Ich habe nur meine Karte von der Bibliothek.",
+      "Só estou com a carteirinha da biblioteca."
+     ]
+    ]
+   },
+   {
+    "q": "Beamtin",
+    "f": [
+     [
+      "Damit dürfen Sie Bücher holen, aber nicht in die Schweiz.",
+      "Com ela o senhor pode pegar livros, mas não entrar na Suíça."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mehmet ruft seine Tante an.",
+      "Mehmet liga para a tia."
+     ],
+     [
+      "Zehn Minuten später kommt sie mit zwei Gabeln.",
+      "Dez minutos depois ela chega com dois garfos."
+     ],
+     [
+      "Sie setzen sich auf eine Bank, direkt an der Grenze.",
+      "Os dois se sentam num banco, bem na fronteira."
+     ]
+    ]
+   },
+   {
+    "q": "Beamtin",
+    "f": [
+     [
+      "Und für mich gibt es nichts?",
+      "E para mim não sobra nada?"
+     ]
+    ]
+   },
+   {
+    "q": "Mehmet",
+    "f": [
+     [
+      "Doch, aber zuerst möchte ich Ihren Ausweis sehen.",
+      "Sobra, mas primeiro quero ver o seu documento."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Grenze",
+    "pt": "fronteira"
+   },
+   {
+    "t": "verzollen",
+    "pt": "declarar"
+   },
+   {
+    "t": "Ausweis",
+    "pt": "documento"
+   },
+   {
+    "t": "Gabeln",
+    "pt": "garfos"
+   },
+   {
+    "t": "Bank",
+    "pt": "banco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Mehmet está tentando fazer?",
+    "o": [
+     "Vender um bolo na rua",
+     "Pegar um livro emprestado",
+     "Atravessar a fronteira a pé"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está o documento dele?",
+    "o": [
+     "No hotel",
+     "Na casa da tia",
+     "Na biblioteca"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ele resolve a visita?",
+    "o": [
+     "Volta ao hotel e atravessa depois",
+     "Come o bolo com a tia ali mesmo",
+     "Deixa o bolo com a funcionária"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "Eine Station zu viel",
+  "titulo_pt": "Uma estação a mais",
+  "lugar": "Potsdam",
+  "nomes": [
+   "Tobias"
+  ],
+  "vozes": {
+   "Kontrolleurin": "f",
+   "Tobias": "m"
   },
-  {
-    "id": "viagem-a2-04", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "cena",
-    "titulo": "Zwei Prozent", "titulo_pt": "Dois por cento", "lugar": "Erfurt", "nomes": ["Isolde"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Isolde kommt erst um halb zwölf in Erfurt an.", "Isolde só chega a Erfurt às onze e meia da noite."], ["Die Rezeption der Pension ist seit zehn Uhr zu.", "A recepção da pousada está fechada desde as dez."], ["Neben der Tür hängt ein kleiner Kasten mit Tasten.", "Ao lado da porta há uma caixinha com teclas."], ["Darin liegt ihr Schlüssel.", "Dentro dela está a chave."], ["Den Code hat die Pension per E-Mail geschickt.", "A pousada mandou o código por e-mail."]] },
-      { "f": [["Isolde nimmt ihr Handy.", "Isolde pega o celular."], ["Der Akku hat noch zwei Prozent.", "A bateria está com dois por cento."], ["Sie sucht die E-Mail, aber es gibt viel Werbung.", "Ela procura o e-mail, mas tem muita propaganda."], ["Endlich findet sie die richtige Nachricht.", "Finalmente acha a mensagem certa."], ["Sie hat kein Papier, aber einen Stift.", "Ela não tem papel, mas tem uma caneta."], ["Also schreibt sie die sechs Zahlen auf ihre Hand.", "Então anota os seis números na mão."], ["Bei der letzten Zahl wird das Handy schwarz.", "No último número, o celular apaga."], ["Isolde tippt den Code ein, und der Kasten geht auf.", "Isolde digita o código, e a caixa se abre."]] },
-      { "f": [["Am Morgen sieht sie beim Waschen die Zahlen.", "De manhã, na hora de se lavar, ela vê os números."], ["Sie bleiben trotz Seife sehr gut lesbar.", "Mesmo com sabonete, continuam bem legíveis."], ["Beim Frühstück fragt die Wirtin nach ihrer Zimmernummer.", "No café da manhã, a dona da pousada pergunta o número do quarto."], ["Isolde zeigt ihr aus Versehen den Code.", "Isolde, sem querer, mostra o código."]] }
-    ],
-    "palavras": [{ "t": "Kasten", "pt": "caixa" }, { "t": "Schlüssel", "pt": "chave" }, { "t": "Akku", "pt": "bateria" }, { "t": "Werbung", "pt": "propaganda" }, { "t": "Stift", "pt": "caneta" }, { "t": "aus Versehen", "pt": "sem querer" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o desafio de Isolde ao chegar?", "o": ["Achar um táxi de madrugada", "Encontrar um quarto livre", "Entrar com a recepção fechada"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde ela anota o código?", "o": ["Na própria mão", "Num guardanapo", "Na porta do quarto"], "c": 0, "onde": 10 },
-      { "tipo": "conclusao", "q": "Por que anotar foi uma boa ideia?", "o": ["A dona da pousada tinha esquecido o código", "O celular desligou antes de ela chegar à caixa", "O e-mail era apagado depois de lido"], "c": 1, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tobias sitzt in der S-Bahn von Berlin nach Potsdam.",
+      "Tobias está no trem urbano de Berlim para Potsdam."
+     ],
+     [
+      "Er sieht aus dem Fenster auf den See.",
+      "Ele olha o lago pela janela."
+     ]
     ]
+   },
+   {
+    "q": "Kontrolleurin",
+    "f": [
+     [
+      "Die Fahrkarten, bitte.",
+      "As passagens, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Tobias",
+    "f": [
+     [
+      "Hier, ich habe sie heute Morgen gekauft.",
+      "Aqui está, comprei hoje de manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Kontrolleurin",
+    "f": [
+     [
+      "Das ist eine Karte für die Zonen A und B.",
+      "Essa é uma passagem para as zonas A e B."
+     ],
+     [
+      "Potsdam ist in Zone C.",
+      "Potsdam fica na zona C."
+     ]
+    ]
+   },
+   {
+    "q": "Tobias",
+    "f": [
+     [
+      "Das habe ich nicht gewusst.",
+      "Eu não sabia disso."
+     ],
+     [
+      "Muss ich jetzt eine Strafe bezahlen?",
+      "Vou ter que pagar multa?"
+     ]
+    ]
+   },
+   {
+    "q": "Kontrolleurin",
+    "f": [
+     [
+      "Wir sind noch in Wannsee, also noch in Zone B.",
+      "A gente ainda está em Wannsee, ou seja, na zona B."
+     ],
+     [
+      "Steigen Sie hier aus und kaufen Sie ein Anschlussticket.",
+      "Desça aqui e compre uma passagem complementar."
+     ],
+     [
+      "Aber schnell!",
+      "Mas rápido!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Tobias läuft zum Automaten.",
+      "Tobias corre até a máquina."
+     ],
+     [
+      "Vor ihm wählt eine Frau sehr lange.",
+      "Na frente dele, uma mulher demora muito para escolher."
+     ],
+     [
+      "Als er fertig ist, fährt der Zug gerade ab.",
+      "Quando ele termina, o trem está justamente saindo."
+     ],
+     [
+      "Die nächste S-Bahn kommt in zehn Minuten.",
+      "O próximo trem vem em dez minutos."
+     ],
+     [
+      "Tobias wartet und hält seine zwei Karten fest.",
+      "Tobias espera, segurando firme as duas passagens."
+     ],
+     [
+      "So legal ist er noch nie gefahren.",
+      "Ele nunca viajou tão dentro da lei."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Fahrkarten",
+    "pt": "passagens"
+   },
+   {
+    "t": "Strafe",
+    "pt": "multa"
+   },
+   {
+    "t": "Anschlussticket",
+    "pt": "passagem complementar"
+   },
+   {
+    "t": "Automaten",
+    "pt": "máquina"
+   },
+   {
+    "t": "Zug",
+    "pt": "trem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Tobias?",
+    "o": [
+     "O trem está indo para o lado errado",
+     "A passagem não vale até o destino",
+     "Ele perdeu a passagem no vagão"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde ele desce para comprar a outra passagem?",
+    "o": [
+     "Em Potsdam",
+     "No centro de Berlim",
+     "Em Wannsee"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Tobias ganha e o que ele perde?",
+    "o": [
+     "Fica em dia, mas perde aquele trem",
+     "Escapa da multa e não perde tempo",
+     "Paga a multa e segue no mesmo trem"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "cena",
+  "titulo": "Zwei Prozent",
+  "titulo_pt": "Dois por cento",
+  "lugar": "Erfurt",
+  "nomes": [
+   "Isolde"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Isolde kommt erst um halb zwölf in Erfurt an.",
+      "Isolde só chega a Erfurt às onze e meia da noite."
+     ],
+     [
+      "Die Rezeption der Pension ist seit zehn Uhr zu.",
+      "A recepção da pousada está fechada desde as dez."
+     ],
+     [
+      "Neben der Tür hängt ein kleiner Kasten mit Tasten.",
+      "Ao lado da porta há uma caixinha com teclas."
+     ],
+     [
+      "Darin liegt ihr Schlüssel.",
+      "Dentro dela está a chave."
+     ],
+     [
+      "Den Code hat die Pension per E-Mail geschickt.",
+      "A pousada mandou o código por e-mail."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Isolde nimmt ihr Handy.",
+      "Isolde pega o celular."
+     ],
+     [
+      "Der Akku hat noch zwei Prozent.",
+      "A bateria está com dois por cento."
+     ],
+     [
+      "Sie sucht die E-Mail, aber es gibt viel Werbung.",
+      "Ela procura o e-mail, mas tem muita propaganda."
+     ],
+     [
+      "Endlich findet sie die richtige Nachricht.",
+      "Finalmente acha a mensagem certa."
+     ],
+     [
+      "Sie hat kein Papier, aber einen Stift.",
+      "Ela não tem papel, mas tem uma caneta."
+     ],
+     [
+      "Also schreibt sie die sechs Zahlen auf ihre Hand.",
+      "Então anota os seis números na mão."
+     ],
+     [
+      "Bei der letzten Zahl wird das Handy schwarz.",
+      "No último número, o celular apaga."
+     ],
+     [
+      "Isolde tippt den Code ein, und der Kasten geht auf.",
+      "Isolde digita o código, e a caixa se abre."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Morgen sieht sie beim Waschen die Zahlen.",
+      "De manhã, na hora de se lavar, ela vê os números."
+     ],
+     [
+      "Sie bleiben trotz Seife sehr gut lesbar.",
+      "Mesmo com sabonete, continuam bem legíveis."
+     ],
+     [
+      "Beim Frühstück fragt die Wirtin nach ihrer Zimmernummer.",
+      "No café da manhã, a dona da pousada pergunta o número do quarto."
+     ],
+     [
+      "Isolde zeigt ihr aus Versehen den Code.",
+      "Isolde, sem querer, mostra o código."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kasten",
+    "pt": "caixa"
+   },
+   {
+    "t": "Schlüssel",
+    "pt": "chave"
+   },
+   {
+    "t": "Akku",
+    "pt": "bateria"
+   },
+   {
+    "t": "Werbung",
+    "pt": "propaganda"
+   },
+   {
+    "t": "Stift",
+    "pt": "caneta"
+   },
+   {
+    "t": "aus Versehen",
+    "pt": "sem querer"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o desafio de Isolde ao chegar?",
+    "o": [
+     "Achar um táxi de madrugada",
+     "Encontrar um quarto livre",
+     "Entrar com a recepção fechada"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde ela anota o código?",
+    "o": [
+     "Na própria mão",
+     "Num guardanapo",
+     "Na porta do quarto"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que anotar foi uma boa ideia?",
+    "o": [
+     "A dona da pousada tinha esquecido o código",
+     "O celular desligou antes de ela chegar à caixa",
+     "O e-mail era apagado depois de lido"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "relato",
+  "titulo": "Zimmer mit Blick",
+  "titulo_pt": "Quarto com vista",
+  "lugar": "Heidelberg",
+  "nomes": [
+   "Rainer"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Rainer hat in Heidelberg ein Zimmer mit Blick auf das Schloss gebucht.",
+      "Rainer reservou em Heidelberg um quarto com vista para o castelo."
+     ],
+     [
+      "So stand es im Internet.",
+      "Era o que dizia na internet."
+     ],
+     [
+      "Er war sehr stolz, weil es nur fünfzig Euro gekostet hat.",
+      "Ele estava todo orgulhoso, porque custou só cinquenta euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aus dem Fenster sieht er aber nur eine Wand und drei Mülltonnen.",
+      "Mas da janela ele só vê uma parede e três latões de lixo."
+     ],
+     [
+      "Er geht sofort nach unten.",
+      "Ele desce na mesma hora."
+     ],
+     [
+      "„Entschuldigen Sie, wo ist mein Blick?“, fragt er.",
+      "“Com licença, cadê a minha vista?”, pergunta."
+     ],
+     [
+      "Die junge Frau an der Rezeption bleibt ganz ruhig.",
+      "A moça da recepção continua bem calma."
+     ],
+     [
+      "„Im Bad“, sagt sie.",
+      "“No banheiro”, diz ela."
+     ],
+     [
+      "„Sie müssen nur auf den Stuhl steigen.“",
+      "“É só o senhor subir na cadeira.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Rainer steigt auf den Stuhl und hält sich an der Wand fest.",
+      "Rainer sobe na cadeira e se segura na parede."
+     ],
+     [
+      "Durch das kleine Fenster sieht er wirklich das Schloss.",
+      "Pela janelinha, ele vê mesmo o castelo."
+     ],
+     [
+      "Es ist rot und groß, und die Sonne geht gerade unter.",
+      "É vermelho e grande, e o sol está se pondo."
+     ],
+     [
+      "Er wollte sich beschweren, aber er bleibt lange so stehen.",
+      "Ele queria reclamar, mas fica muito tempo ali em pé."
+     ],
+     [
+      "Seit drei Tagen trinkt er nun jeden Morgen seinen Kaffee im Badezimmer.",
+      "Faz três dias que toma o café toda manhã no banheiro."
+     ],
+     [
+      "Natürlich auf dem Stuhl.",
+      "Em cima da cadeira, claro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Blick",
+    "pt": "vista"
+   },
+   {
+    "t": "Wand",
+    "pt": "parede"
+   },
+   {
+    "t": "Mülltonnen",
+    "pt": "latões de lixo"
+   },
+   {
+    "t": "steigen",
+    "pt": "subir"
+   },
+   {
+    "t": "beschweren",
+    "pt": "reclamar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a história?",
+    "o": [
+     "Uma vista prometida que é difícil de achar",
+     "Uma reserva que o hotel cancelou",
+     "Um passeio dentro de um castelo"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aparece na janela do quarto?",
+    "o": [
+     "O rio e uma ponte",
+     "Uma parede e latões de lixo",
+     "Um estacionamento cheio"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Rainer fica no fim?",
+    "o": [
+     "Muda de quarto e paga mais caro",
+     "Vai embora sem tomar café",
+     "Acaba aproveitando a vista do jeito que dá"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "carta",
+  "titulo": "Der Schlüssel beim Bäcker",
+  "titulo_pt": "A chave na padaria",
+  "lugar": "Lübeck",
+  "nomes": [
+   "Martha"
+  ],
+  "vozes": {
+   "Martha": "f"
   },
-  {
-    "id": "viagem-a2-05", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "relato",
-    "titulo": "Zimmer mit Blick", "titulo_pt": "Quarto com vista", "lugar": "Heidelberg", "nomes": ["Rainer"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Rainer hat in Heidelberg ein Zimmer mit Blick auf das Schloss gebucht.", "Rainer reservou em Heidelberg um quarto com vista para o castelo."], ["So stand es im Internet.", "Era o que dizia na internet."], ["Er war sehr stolz, weil es nur fünfzig Euro gekostet hat.", "Ele estava todo orgulhoso, porque custou só cinquenta euros."]] },
-      { "f": [["Aus dem Fenster sieht er aber nur eine Wand und drei Mülltonnen.", "Mas da janela ele só vê uma parede e três latões de lixo."], ["Er geht sofort nach unten.", "Ele desce na mesma hora."], ["„Entschuldigen Sie, wo ist mein Blick?“, fragt er.", "“Com licença, cadê a minha vista?”, pergunta."], ["Die junge Frau an der Rezeption bleibt ganz ruhig.", "A moça da recepção continua bem calma."], ["„Im Bad“, sagt sie.", "“No banheiro”, diz ela."], ["„Sie müssen nur auf den Stuhl steigen.“", "“É só o senhor subir na cadeira.”"]] },
-      { "f": [["Rainer steigt auf den Stuhl und hält sich an der Wand fest.", "Rainer sobe na cadeira e se segura na parede."], ["Durch das kleine Fenster sieht er wirklich das Schloss.", "Pela janelinha, ele vê mesmo o castelo."], ["Es ist rot und groß, und die Sonne geht gerade unter.", "É vermelho e grande, e o sol está se pondo."], ["Er wollte sich beschweren, aber er bleibt lange so stehen.", "Ele queria reclamar, mas fica muito tempo ali em pé."], ["Seit drei Tagen trinkt er nun jeden Morgen seinen Kaffee im Badezimmer.", "Faz três dias que toma o café toda manhã no banheiro."], ["Natürlich auf dem Stuhl.", "Em cima da cadeira, claro."]] }
-    ],
-    "palavras": [{ "t": "Blick", "pt": "vista" }, { "t": "Wand", "pt": "parede" }, { "t": "Mülltonnen", "pt": "latões de lixo" }, { "t": "steigen", "pt": "subir" }, { "t": "beschweren", "pt": "reclamar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que é a história?", "o": ["Uma vista prometida que é difícil de achar", "Uma reserva que o hotel cancelou", "Um passeio dentro de um castelo"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que aparece na janela do quarto?", "o": ["O rio e uma ponte", "Uma parede e latões de lixo", "Um estacionamento cheio"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Como Rainer fica no fim?", "o": ["Muda de quarto e paga mais caro", "Vai embora sem tomar café", "Acaba aproveitando a vista do jeito que dá"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Liebe Frau Petersen,",
+      "Cara senhora Petersen,"
+     ],
+     [
+      "vielen Dank für Ihre Buchung.",
+      "muito obrigada pela reserva."
+     ],
+     [
+      "Am Freitag arbeite ich bis spät, deshalb kann ich Sie nicht abholen.",
+      "Na sexta trabalho até tarde, por isso não posso ir buscá-la."
+     ],
+     [
+      "Vom Bahnhof nehmen Sie den Bus bis zum Koberg.",
+      "Da estação, pegue o ônibus até o Koberg."
+     ],
+     [
+      "Ihr Schlüssel liegt in der Bäckerei an der Ecke.",
+      "A sua chave está na padaria da esquina."
+     ],
+     [
+      "Sagen Sie einfach, dass Sie mein Gast sind.",
+      "É só dizer que é minha hóspede."
+     ],
+     [
+      "Das Haus ist im zweiten Hof, hinter einer niedrigen Tür.",
+      "A casa fica no segundo pátio, atrás de uma porta baixa."
+     ],
+     [
+      "Passen Sie auf Ihren Kopf auf!",
+      "Cuidado com a cabeça!"
+     ],
+     [
+      "Die Treppe ist alt und steil, aber das Bett ist neu.",
+      "A escada é antiga e íngreme, mas a cama é nova."
+     ]
     ]
+   },
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Eine Sache ist noch wichtig.",
+      "Mais uma coisa importante."
+     ],
+     [
+      "Die Bäckerin fragt Sie sicher, ob Sie Rosinen mögen.",
+      "Com certeza a padeira vai perguntar se a senhora gosta de uva-passa."
+     ],
+     [
+      "Bitte sagen Sie Ja.",
+      "Por favor, diga que sim."
+     ],
+     [
+      "Sie hat schon gestern von Ihnen erzählt und will für Sie backen.",
+      "Ontem ela já andou falando da senhora e quer fazer uma fornada para a sua chegada."
+     ]
+    ]
+   },
+   {
+    "q": "Martha",
+    "f": [
+     [
+      "Herzliche Grüße",
+      "Um abraço"
+     ],
+     [
+      "Martha Lind",
+      "Martha Lind"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Buchung",
+    "pt": "reserva"
+   },
+   {
+    "t": "abholen",
+    "pt": "buscar"
+   },
+   {
+    "t": "Ecke",
+    "pt": "esquina"
+   },
+   {
+    "t": "Hof",
+    "pt": "pátio"
+   },
+   {
+    "t": "steil",
+    "pt": "íngreme"
+   },
+   {
+    "t": "Rosinen",
+    "pt": "uvas-passas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Martha escreve?",
+    "o": [
+     "Para cancelar uma reserva",
+     "Para explicar como chegar e entrar",
+     "Para pedir o pagamento do quarto"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde a hóspede pega a chave?",
+    "o": [
+     "No trabalho de Martha",
+     "Na estação de trem",
+     "Numa padaria"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é bom a hóspede dizer que gosta de passas?",
+    "o": [
+     "A padeira quer preparar algo especial para ela",
+     "Sem isso a padeira não entrega a chave",
+     "Martha só cozinha com passas"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "aviso",
+  "titulo": "Willkommen in der Jugendherberge",
+  "titulo_pt": "Bem-vindos ao albergue",
+  "lugar": "Konstanz",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Gäste, willkommen in Konstanz!",
+      "Caros hóspedes, bem-vindos a Konstanz!"
+     ],
+     [
+      "Sie können ab fünfzehn Uhr in Ihr Zimmer.",
+      "Vocês podem entrar no quarto a partir das quinze horas."
+     ],
+     [
+      "Am Abreisetag müssen Sie bis zehn Uhr auschecken.",
+      "No dia da saída, o check-out é até as dez."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "An der Rezeption bekommen Sie Ihre Gästekarte.",
+      "Na recepção vocês recebem o cartão de hóspede."
+     ],
+     [
+      "Mit der Karte fahren Sie kostenlos mit dem Bus.",
+      "Com ele, o ônibus é de graça."
+     ],
+     [
+      "Für das Schiff gilt sie leider nicht.",
+      "Para o barco, infelizmente, não vale."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Kommt Ihr Zug erst in der Nacht an?",
+      "O seu trem só chega de madrugada?"
+     ],
+     [
+      "Dann rufen Sie uns bitte vorher an.",
+      "Então ligue para nós antes, por favor."
+     ],
+     [
+      "Wir legen den Schlüssel in ein Fach neben der Tür.",
+      "A gente deixa a chave num escaninho ao lado da porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bitte klingeln Sie nachts auf keinen Fall bei Zimmer 1.",
+      "De noite, não toquem a campainha do quarto 1 de jeito nenhum."
+     ],
+     [
+      "Dort wohnt unser Koch.",
+      "É onde mora o nosso cozinheiro."
+     ],
+     [
+      "Er steht um fünf Uhr auf und macht Ihr Frühstück.",
+      "Ele se levanta às cinco e prepara o café de vocês."
+     ],
+     [
+      "Wenn er schlecht geschlafen hat, gibt es keine Pfannkuchen.",
+      "Se ele dormir mal, não tem panqueca."
+     ],
+     [
+      "Das ist in diesem Jahr schon zweimal passiert.",
+      "Este ano isso já aconteceu duas vezes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Abreisetag",
+    "pt": "dia da saída"
+   },
+   {
+    "t": "kostenlos",
+    "pt": "de graça"
+   },
+   {
+    "t": "gilt",
+    "pt": "vale"
+   },
+   {
+    "t": "Fach",
+    "pt": "escaninho"
+   },
+   {
+    "t": "klingeln",
+    "pt": "tocar campainha"
+   },
+   {
+    "t": "Pfannkuchen",
+    "pt": "panquecas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "A quem este aviso se dirige?",
+    "o": [
+     "Aos funcionários da cozinha",
+     "Aos hóspedes de um albergue",
+     "Aos motoristas de ônibus"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o cartão de hóspede não cobre?",
+    "o": [
+     "O ônibus",
+     "O quarto",
+     "O barco"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ninguém deve tocar no quarto 1 à noite?",
+    "o": [
+     "Para o café da manhã não sair prejudicado",
+     "Porque lá ficam as chaves dos hóspedes",
+     "Porque a campainha está quebrada"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "diario",
+  "titulo": "Am Flughafen mit Clara",
+  "titulo_pt": "No aeroporto com a Clara",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Clara"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dienstag, zehn Uhr abends.",
+      "Terça, dez da noite."
+     ],
+     [
+      "Heute habe ich Clara vom Flughafen abgeholt.",
+      "Hoje fui buscar a Clara no aeroporto."
+     ],
+     [
+      "Ich habe eine Stunde hinter der Glastür gewartet.",
+      "Esperei uma hora atrás da porta de vidro."
+     ],
+     [
+      "Sie ist aus Brasilien gekommen und wollte drei Wochen bleiben.",
+      "Ela veio do Brasil e ia ficar três semanas."
+     ],
+     [
+      "Bei der Einreise hat alles lange gedauert.",
+      "Na imigração, tudo demorou muito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Beamte hat gefragt, wo sie wohnt.",
+      "O funcionário perguntou onde ela ia ficar."
+     ],
+     [
+      "„Bei meinem Freund“, hat sie geantwortet.",
+      "“Na casa do meu namorado”, ela respondeu."
+     ],
+     [
+      "Dann wollte er ihr Ticket für den Rückflug sehen.",
+      "Depois ele quis ver a passagem de volta."
+     ],
+     [
+      "Sie hat es ihm gezeigt, und er hat es zweimal gelesen.",
+      "Ela mostrou, e ele leu duas vezes."
+     ],
+     [
+      "Auf dem Ticket steht der richtige Tag, aber das falsche Jahr.",
+      "Na passagem está o dia certo, mas o ano errado."
+     ],
+     [
+      "„Sie bleiben also ein Jahr und drei Wochen?“",
+      "“Então a senhora vai ficar um ano e três semanas?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Clara ist ganz blass geworden.",
+      "A Clara ficou branca."
+     ],
+     [
+      "Sie hat sofort die Fluglinie angerufen und das Datum geändert.",
+      "Ligou na hora para a companhia aérea e mudou a data."
+     ],
+     [
+      "Das hat achtzig Euro gekostet.",
+      "Isso custou oitenta euros."
+     ],
+     [
+      "Ich habe nichts gesagt, weil sie sich so geärgert hat.",
+      "Eu não falei nada, porque ela estava muito irritada."
+     ],
+     [
+      "Aber ich habe sehr breit gelächelt.",
+      "Mas dei um sorrisão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Einreise",
+    "pt": "imigração"
+   },
+   {
+    "t": "Rückflug",
+    "pt": "voo de volta"
+   },
+   {
+    "t": "blass",
+    "pt": "branca"
+   },
+   {
+    "t": "geärgert",
+    "pt": "irritada"
+   },
+   {
+    "t": "gelächelt",
+    "pt": "sorri"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o diário conta?",
+    "o": [
+     "A despedida de Clara no aeroporto",
+     "A primeira viagem dele ao Brasil",
+     "A chegada de Clara e um susto na imigração"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que estava errado na passagem?",
+    "o": [
+     "O ano",
+     "O nome",
+     "A cidade"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele sorri no fim?",
+    "o": [
+     "Porque o voo novo saiu de graça",
+     "Porque gostou de imaginar Clara ficando um ano",
+     "Porque o funcionário era um amigo dele"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Nur auf der linken Seite",
+  "titulo_pt": "Só do lado esquerdo",
+  "lugar": "Heidelberg",
+  "nomes": [
+   "Finn"
+  ],
+  "vozes": {
+   "Apothekerin": "f",
+   "Finn": "m"
   },
-  {
-    "id": "viagem-a2-06", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "carta",
-    "titulo": "Der Schlüssel beim Bäcker", "titulo_pt": "A chave na padaria", "lugar": "Lübeck", "nomes": ["Martha"],
-    "vozes": { "Martha": "f" },
-    "paragrafos": [
-      { "q": "Martha", "f": [["Liebe Frau Petersen,", "Cara senhora Petersen,"], ["vielen Dank für Ihre Buchung.", "muito obrigada pela reserva."], ["Am Freitag arbeite ich bis spät, deshalb kann ich Sie nicht abholen.", "Na sexta trabalho até tarde, por isso não posso ir buscá-la."], ["Vom Bahnhof nehmen Sie den Bus bis zum Koberg.", "Da estação, pegue o ônibus até o Koberg."], ["Ihr Schlüssel liegt in der Bäckerei an der Ecke.", "A sua chave está na padaria da esquina."], ["Sagen Sie einfach, dass Sie mein Gast sind.", "É só dizer que é minha hóspede."], ["Das Haus ist im zweiten Hof, hinter einer niedrigen Tür.", "A casa fica no segundo pátio, atrás de uma porta baixa."], ["Passen Sie auf Ihren Kopf auf!", "Cuidado com a cabeça!"], ["Die Treppe ist alt und steil, aber das Bett ist neu.", "A escada é antiga e íngreme, mas a cama é nova."]] },
-      { "q": "Martha", "f": [["Eine Sache ist noch wichtig.", "Mais uma coisa importante."], ["Die Bäckerin fragt Sie sicher, ob Sie Rosinen mögen.", "Com certeza a padeira vai perguntar se a senhora gosta de uva-passa."], ["Bitte sagen Sie Ja.", "Por favor, diga que sim."], ["Sie hat schon gestern von Ihnen erzählt und will für Sie backen.", "Ontem ela já andou falando da senhora e quer fazer uma fornada para a sua chegada."]] },
-      { "q": "Martha", "f": [["Herzliche Grüße", "Um abraço"], ["Martha Lind", "Martha Lind"]] }
-    ],
-    "palavras": [{ "t": "Buchung", "pt": "reserva" }, { "t": "abholen", "pt": "buscar" }, { "t": "Ecke", "pt": "esquina" }, { "t": "Hof", "pt": "pátio" }, { "t": "steil", "pt": "íngreme" }, { "t": "Rosinen", "pt": "uvas-passas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que Martha escreve?", "o": ["Para cancelar uma reserva", "Para explicar como chegar e entrar", "Para pedir o pagamento do quarto"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "Onde a hóspede pega a chave?", "o": ["No trabalho de Martha", "Na estação de trem", "Numa padaria"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que é bom a hóspede dizer que gosta de passas?", "o": ["A padeira quer preparar algo especial para ela", "Sem isso a padeira não entrega a chave", "Martha só cozinha com passas"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Finn kommt in die Apotheke in der Hauptstraße.",
+      "Finn entra na farmácia da Hauptstraße."
+     ],
+     [
+      "Die linke Hälfte von seinem Gesicht ist rot wie eine Tomate.",
+      "A metade esquerda do rosto dele está vermelha como um tomate."
+     ]
     ]
+   },
+   {
+    "q": "Apothekerin",
+    "f": [
+     [
+      "Oh je, was ist denn passiert?",
+      "Nossa, o que foi que aconteceu?"
+     ]
+    ]
+   },
+   {
+    "q": "Finn",
+    "f": [
+     [
+      "Ich habe auf der Wiese am Neckar geschlafen.",
+      "Dormi no gramado na beira do Neckar."
+     ],
+     [
+      "Drei Stunden, auf der rechten Seite.",
+      "Três horas, deitado do lado direito."
+     ]
+    ]
+   },
+   {
+    "q": "Apothekerin",
+    "f": [
+     [
+      "Tut es sehr weh?",
+      "Está doendo muito?"
+     ]
+    ]
+   },
+   {
+    "q": "Finn",
+    "f": [
+     [
+      "Ja, und seit einer Stunde habe ich Kopfschmerzen.",
+      "Está, e faz uma hora que estou com dor de cabeça."
+     ],
+     [
+      "Mir ist auch ein bisschen schlecht.",
+      "E também estou um pouco enjoado."
+     ]
+    ]
+   },
+   {
+    "q": "Apothekerin",
+    "f": [
+     [
+      "Haben Sie genug getrunken?",
+      "O senhor bebeu bastante água?"
+     ]
+    ]
+   },
+   {
+    "q": "Finn",
+    "f": [
+     [
+      "Nur einen Kaffee heute Morgen.",
+      "Só um café hoje de manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Apothekerin",
+    "f": [
+     [
+      "Dann trinken Sie jetzt ein großes Glas Wasser.",
+      "Então beba agora um copo grande de água."
+     ],
+     [
+      "Diese Creme kommt zweimal am Tag auf die Haut.",
+      "Este creme é para passar na pele duas vezes por dia."
+     ],
+     [
+      "Wenn Sie Fieber bekommen, gehen Sie zum Arzt.",
+      "Se der febre, procure um médico."
+     ]
+    ]
+   },
+   {
+    "q": "Finn",
+    "f": [
+     [
+      "Und morgen lege ich mich auf die andere Seite.",
+      "E amanhã eu deito do outro lado."
+     ],
+     [
+      "Dann bin ich auf beiden Seiten gleich.",
+      "Aí eu fico igual dos dois lados."
+     ]
+    ]
+   },
+   {
+    "q": "Apothekerin",
+    "f": [
+     [
+      "Morgen bleiben Sie im Schatten!",
+      "Amanhã o senhor fica na sombra!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Apotheke",
+    "pt": "farmácia"
+   },
+   {
+    "t": "Wiese",
+    "pt": "gramado"
+   },
+   {
+    "t": "Kopfschmerzen",
+    "pt": "dor de cabeça"
+   },
+   {
+    "t": "Haut",
+    "pt": "pele"
+   },
+   {
+    "t": "Schatten",
+    "pt": "sombra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Finn vai à farmácia?",
+    "o": [
+     "Queimou o rosto no sol",
+     "Caiu de bicicleta no rio",
+     "Comeu um tomate estragado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele bebeu no dia?",
+    "o": [
+     "Bastante água",
+     "Um suco de tomate",
+     "Só um café"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a farmacêutica pensa da ideia dele para amanhã?",
+    "o": [
+     "Acha que vai resolver a diferença de cor",
+     "É contra: ele não deve voltar ao sol",
+     "Sugere que ele durma do mesmo lado"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Seekrank",
+  "titulo_pt": "Enjoo do mar",
+  "lugar": "Lübeck",
+  "nomes": [
+   "Sandra"
+  ],
+  "vozes": {
+   "Sandra": "f",
+   "Mann": "m"
   },
-  {
-    "id": "viagem-a2-07", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "aviso",
-    "titulo": "Willkommen in der Jugendherberge", "titulo_pt": "Bem-vindos ao albergue", "lugar": "Konstanz", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Liebe Gäste, willkommen in Konstanz!", "Caros hóspedes, bem-vindos a Konstanz!"], ["Sie können ab fünfzehn Uhr in Ihr Zimmer.", "Vocês podem entrar no quarto a partir das quinze horas."], ["Am Abreisetag müssen Sie bis zehn Uhr auschecken.", "No dia da saída, o check-out é até as dez."]] },
-      { "f": [["An der Rezeption bekommen Sie Ihre Gästekarte.", "Na recepção vocês recebem o cartão de hóspede."], ["Mit der Karte fahren Sie kostenlos mit dem Bus.", "Com ele, o ônibus é de graça."], ["Für das Schiff gilt sie leider nicht.", "Para o barco, infelizmente, não vale."]] },
-      { "f": [["Kommt Ihr Zug erst in der Nacht an?", "O seu trem só chega de madrugada?"], ["Dann rufen Sie uns bitte vorher an.", "Então ligue para nós antes, por favor."], ["Wir legen den Schlüssel in ein Fach neben der Tür.", "A gente deixa a chave num escaninho ao lado da porta."]] },
-      { "f": [["Bitte klingeln Sie nachts auf keinen Fall bei Zimmer 1.", "De noite, não toquem a campainha do quarto 1 de jeito nenhum."], ["Dort wohnt unser Koch.", "É onde mora o nosso cozinheiro."], ["Er steht um fünf Uhr auf und macht Ihr Frühstück.", "Ele se levanta às cinco e prepara o café de vocês."], ["Wenn er schlecht geschlafen hat, gibt es keine Pfannkuchen.", "Se ele dormir mal, não tem panqueca."], ["Das ist in diesem Jahr schon zweimal passiert.", "Este ano isso já aconteceu duas vezes."]] }
-    ],
-    "palavras": [{ "t": "Abreisetag", "pt": "dia da saída" }, { "t": "kostenlos", "pt": "de graça" }, { "t": "gilt", "pt": "vale" }, { "t": "Fach", "pt": "escaninho" }, { "t": "klingeln", "pt": "tocar campainha" }, { "t": "Pfannkuchen", "pt": "panquecas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "A quem este aviso se dirige?", "o": ["Aos funcionários da cozinha", "Aos hóspedes de um albergue", "Aos motoristas de ônibus"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que o cartão de hóspede não cobre?", "o": ["O ônibus", "O quarto", "O barco"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que ninguém deve tocar no quarto 1 à noite?", "o": ["Para o café da manhã não sair prejudicado", "Porque lá ficam as chaves dos hóspedes", "Porque a campainha está quebrada"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In Travemünde sitzt Sandra auf einem Ausflugsschiff.",
+      "Em Travemünde, Sandra está sentada num barco de passeio."
+     ],
+     [
+      "Sie hält sich mit beiden Händen an der Bank fest.",
+      "Ela se agarra ao banco com as duas mãos."
+     ]
     ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Geht es Ihnen nicht gut?",
+      "A senhora não está bem?"
+     ],
+     [
+      "Sie sind ganz grün.",
+      "Está verde."
+     ]
+    ]
+   },
+   {
+    "q": "Sandra",
+    "f": [
+     [
+      "Mir ist schlecht, und mir ist schwindlig.",
+      "Estou enjoada e tonta."
+     ],
+     [
+      "Ich habe das Meer noch nie gut vertragen.",
+      "Eu nunca me dei bem com o mar."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Möchten Sie ein Stück Ingwer?",
+      "Quer um pedaço de gengibre?"
+     ],
+     [
+      "Meine Frau nimmt ihn immer mit.",
+      "Minha mulher sempre traz."
+     ]
+    ]
+   },
+   {
+    "q": "Sandra",
+    "f": [
+     [
+      "Danke, das ist sehr nett von Ihnen.",
+      "Obrigada, é muita gentileza sua."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Sie müssen weit weg schauen, auf den Horizont.",
+      "A senhora precisa olhar longe, para o horizonte."
+     ],
+     [
+      "Seit wann ist Ihnen denn schlecht?",
+      "Desde quando está enjoada?"
+     ]
+    ]
+   },
+   {
+    "q": "Sandra",
+    "f": [
+     [
+      "Seit der Abfahrt.",
+      "Desde a partida."
+     ],
+     [
+      "Das Schaukeln ist heute wirklich furchtbar.",
+      "Esse balanço hoje está um horror."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Mann sieht über das Geländer.",
+      "O homem olha por cima da grade."
+     ],
+     [
+      "Dann sieht er wieder Sandra an.",
+      "Depois olha de novo para Sandra."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Wir sind noch im Hafen.",
+      "A gente ainda está no porto."
+     ],
+     [
+      "Das Schiff hat noch gar nicht abgelegt.",
+      "O barco nem saiu ainda."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "schwindlig",
+    "pt": "tonta"
+   },
+   {
+    "t": "vertragen",
+    "pt": "aguentar"
+   },
+   {
+    "t": "Ingwer",
+    "pt": "gengibre"
+   },
+   {
+    "t": "Schaukeln",
+    "pt": "balanço"
+   },
+   {
+    "t": "Geländer",
+    "pt": "grade"
+   },
+   {
+    "t": "abgelegt",
+    "pt": "zarpou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como Sandra está se sentindo?",
+    "o": [
+     "Com dor nas costas",
+     "Com frio e sono",
+     "Enjoada e tonta"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o homem oferece a ela?",
+    "o": [
+     "Gengibre",
+     "Um copo de água",
+     "Um comprimido"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há de surpreendente no enjoo dela?",
+    "o": [
+     "Passa assim que ela come",
+     "Começou com o barco ainda parado",
+     "Só aparece quando olha o horizonte"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Fünf Würste",
+  "titulo_pt": "Cinco salsichas",
+  "lugar": "Erfurt",
+  "nomes": [
+   "Götz"
+  ],
+  "vozes": {
+   "Ärztin": "f",
+   "Götz": "m"
   },
-  {
-    "id": "viagem-a2-08", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "diario",
-    "titulo": "Am Flughafen mit Clara", "titulo_pt": "No aeroporto com a Clara", "lugar": "cidade pequena", "nomes": ["Clara"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Dienstag, zehn Uhr abends.", "Terça, dez da noite."], ["Heute habe ich Clara vom Flughafen abgeholt.", "Hoje fui buscar a Clara no aeroporto."], ["Ich habe eine Stunde hinter der Glastür gewartet.", "Esperei uma hora atrás da porta de vidro."], ["Sie ist aus Brasilien gekommen und wollte drei Wochen bleiben.", "Ela veio do Brasil e ia ficar três semanas."], ["Bei der Einreise hat alles lange gedauert.", "Na imigração, tudo demorou muito."]] },
-      { "f": [["Der Beamte hat gefragt, wo sie wohnt.", "O funcionário perguntou onde ela ia ficar."], ["„Bei meinem Freund“, hat sie geantwortet.", "“Na casa do meu namorado”, ela respondeu."], ["Dann wollte er ihr Ticket für den Rückflug sehen.", "Depois ele quis ver a passagem de volta."], ["Sie hat es ihm gezeigt, und er hat zweimal gelesen.", "Ela mostrou, e ele leu duas vezes."], ["Auf dem Ticket steht der richtige Tag, aber das falsche Jahr.", "Na passagem está o dia certo, mas o ano errado."], ["„Sie bleiben also ein Jahr und drei Wochen?“", "“Então a senhora vai ficar um ano e três semanas?”"]] },
-      { "f": [["Clara ist ganz blass geworden.", "A Clara ficou branca."], ["Sie hat sofort die Fluglinie angerufen und das Datum geändert.", "Ligou na hora para a companhia aérea e mudou a data."], ["Das hat achtzig Euro gekostet.", "Isso custou oitenta euros."], ["Ich habe nichts gesagt, weil sie sich so geärgert hat.", "Eu não falei nada, porque ela estava muito irritada."], ["Aber ich habe sehr breit gelächelt.", "Mas dei um sorrisão."]] }
-    ],
-    "palavras": [{ "t": "Einreise", "pt": "imigração" }, { "t": "Rückflug", "pt": "voo de volta" }, { "t": "blass", "pt": "branca" }, { "t": "geärgert", "pt": "irritada" }, { "t": "gelächelt", "pt": "sorri" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Jonas conta no diário?", "o": ["A despedida de Clara no aeroporto", "A primeira viagem dele ao Brasil", "A chegada de Clara e um susto na imigração"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que estava errado na passagem?", "o": ["O ano", "O nome", "A cidade"], "c": 0, "onde": 9 },
-      { "tipo": "conclusao", "q": "Por que Jonas sorri?", "o": ["Porque o voo novo saiu de graça", "Porque gostou de imaginar Clara ficando um ano", "Porque o funcionário era um amigo dele"], "c": 1, "onde": 15 }
+  "paragrafos": [
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Guten Morgen, was fehlt Ihnen?",
+      "Bom dia, o que o senhor está sentindo?"
+     ]
     ]
+   },
+   {
+    "q": "Götz",
+    "f": [
+     [
+      "Ich habe seit gestern Abend Bauchschmerzen.",
+      "Estou com dor de barriga desde ontem à noite."
+     ],
+     [
+      "Ich glaube, es ist etwas sehr Seltenes.",
+      "Acho que é uma coisa muito rara."
+     ]
+    ]
+   },
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Haben Sie Fieber oder Durchfall?",
+      "Teve febre ou diarreia?"
+     ]
+    ]
+   },
+   {
+    "q": "Götz",
+    "f": [
+     [
+      "Nein, nur Schmerzen und keinen Hunger.",
+      "Não, só dor e falta de fome."
+     ]
+    ]
+   },
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Und was haben Sie gestern gegessen?",
+      "E o que o senhor comeu ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Götz",
+    "f": [
+     [
+      "Ich war auf dem Fest am Domplatz.",
+      "Eu fui à festa na praça da catedral."
+     ],
+     [
+      "Ich bin Tourist und wollte alles probieren.",
+      "Sou turista e queria provar de tudo."
+     ]
+    ]
+   },
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Alles heißt?",
+      "De tudo quer dizer o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Götz",
+    "f": [
+     [
+      "Fünf Bratwürste, zwei Klöße und ein Eis.",
+      "Cinco salsichas, dois bolinhos de batata e um sorvete."
+     ],
+     [
+      "Die dritte Wurst hat besonders gut geschmeckt.",
+      "A terceira salsicha estava especialmente boa."
+     ]
+    ]
+   },
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Dann ist Ihre Krankheit nicht so selten.",
+      "Então a sua doença não é tão rara."
+     ],
+     [
+      "Heute gibt es nur Tee und Zwieback.",
+      "Hoje é só chá com torrada."
+     ],
+     [
+      "Wenn es morgen noch weh tut, kommen Sie wieder.",
+      "Se amanhã ainda doer, volte aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Götz",
+    "f": [
+     [
+      "Und am Samstag?",
+      "E no sábado?"
+     ],
+     [
+      "Am Samstag ist das Fest noch da.",
+      "No sábado a festa ainda está lá."
+     ]
+    ]
+   },
+   {
+    "q": "Ärztin",
+    "f": [
+     [
+      "Eine.",
+      "Uma."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bauchschmerzen",
+    "pt": "dor de barriga"
+   },
+   {
+    "t": "Durchfall",
+    "pt": "diarreia"
+   },
+   {
+    "t": "probieren",
+    "pt": "provar"
+   },
+   {
+    "t": "Klöße",
+    "pt": "bolinhos de batata"
+   },
+   {
+    "t": "Zwieback",
+    "pt": "torrada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Götz procura a médica?",
+    "o": [
+     "Está com febre alta",
+     "Machucou o pé na festa",
+     "Está com dor de barriga"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pode comer hoje?",
+    "o": [
+     "Chá e torrada",
+     "Sopa e pão",
+     "Uma salsicha"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que significa a resposta da médica no fim?",
+    "o": [
+     "Ele deve voltar mais uma vez",
+     "No sábado ele pode comer só uma salsicha",
+     "A festa só dura mais um dia"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "cena",
+  "titulo": "Die Führung ohne Stimme",
+  "titulo_pt": "A visita guiada sem voz",
+  "lugar": "Konstanz",
+  "nomes": [
+   "Bettina"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bettina führt Touristen durch die Altstadt von Konstanz.",
+      "Bettina é guia de turistas no centro histórico de Konstanz."
+     ],
+     [
+      "Seit gestern hat sie Halsschmerzen.",
+      "Desde ontem ela está com dor de garganta."
+     ],
+     [
+      "Heute Morgen ist auch ihre Stimme weg.",
+      "Hoje de manhã a voz também sumiu."
+     ],
+     [
+      "Aber um elf Uhr wartet schon eine Gruppe am Münster.",
+      "Só que às onze um grupo já está esperando na catedral."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sie schreibt auf einen Zettel: „Ich bin erkältet und kann nicht sprechen.“",
+      "Ela escreve num papel: “Estou resfriada e não consigo falar.”"
+     ],
+     [
+      "Die Leute sehen enttäuscht aus.",
+      "O pessoal fica com cara de decepção."
+     ],
+     [
+      "Ein Herr will schon sein Geld zurück.",
+      "Um senhor já quer o dinheiro de volta."
+     ],
+     [
+      "Da nimmt ein Mädchen von zehn Jahren Bettinas Heft.",
+      "Aí uma menina de dez anos pega o caderno de Bettina."
+     ],
+     [
+      "Sie liest laut vor, was die Gästeführerin schreibt.",
+      "Ela lê em voz alta o que a guia escreve."
+     ],
+     [
+      "Am Anfang liest sie leise, aber nach drei Häusern sehr sicher.",
+      "No começo lê baixinho, mas depois de três casas já está toda segura."
+     ],
+     [
+      "Beim vierten Haus erzählt sie etwas, was gar nicht im Heft steht.",
+      "Na quarta casa, conta uma coisa que nem está no caderno."
+     ],
+     [
+      "„Hier hat ein Drache gewohnt“, sagt sie ganz ernst.",
+      "“Aqui morou um dragão”, diz ela, muito séria."
+     ],
+     [
+      "Bettina will protestieren, aber sie kann ja nicht.",
+      "Bettina quer protestar, mas não tem como."
+     ],
+     [
+      "Alle fotografieren das Haus, auch der Herr mit dem Geld.",
+      "Todo mundo fotografa a casa, até o senhor do dinheiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Halsschmerzen",
+    "pt": "dor de garganta"
+   },
+   {
+    "t": "Stimme",
+    "pt": "voz"
+   },
+   {
+    "t": "Zettel",
+    "pt": "papelzinho"
+   },
+   {
+    "t": "erkältet",
+    "pt": "resfriada"
+   },
+   {
+    "t": "enttäuscht",
+    "pt": "decepcionadas"
+   },
+   {
+    "t": "Drache",
+    "pt": "dragão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Bettina hoje?",
+    "o": [
+     "Ela perdeu o grupo",
+     "Ela está sem voz",
+     "Ela esqueceu o caderno"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Desde quando ela sente a garganta?",
+    "o": [
+     "Há uma semana",
+     "Desde hoje cedo",
+     "Desde ontem"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Bettina não corrige a história do dragão?",
+    "o": [
+     "Porque não consegue falar",
+     "Porque a história é verdadeira",
+     "Porque o grupo já foi embora"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "relato",
+  "titulo": "Das scharfe Foto",
+  "titulo_pt": "A foto nítida",
+  "lugar": "Potsdam",
+  "nomes": [
+   "Andreas"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Andreas hat ein Jahr auf diesen Tag im Park Sanssouci gewartet.",
+      "Andreas esperou um ano por esse dia no parque Sanssouci."
+     ],
+     [
+      "Er wollte die Gärten im Mai fotografieren.",
+      "Ele queria fotografar os jardins em maio."
+     ],
+     [
+      "Aber im Mai fliegen die Pollen, und Andreas hat eine Allergie.",
+      "Só que em maio o pólen está no ar, e Andreas tem alergia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Schon am Eingang hat er siebenmal geniest.",
+      "Já na entrada, ele espirrou sete vezes."
+     ],
+     [
+      "Seine Augen haben gejuckt, und seine Nase war zu.",
+      "Os olhos coçavam, e o nariz estava entupido."
+     ],
+     [
+      "„Seit wann hast du das?“, hat seine Kollegin gefragt.",
+      "“Desde quando você tem isso?”, a colega perguntou."
+     ],
+     [
+      "„Seit ungefähr zwanzig Jahren“, hat er geantwortet.",
+      "“Faz uns vinte anos”, ele respondeu."
+     ],
+     [
+      "Sie hat ihm eine Tablette angeboten, aber er wollte keine.",
+      "Ela ofereceu um comprimido, mas ele não quis."
+     ],
+     [
+      "Er hat gesagt, dass es gleich besser wird.",
+      "Disse que já, já melhorava."
+     ],
+     [
+      "Es ist nicht besser geworden.",
+      "Não melhorou."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Abend hat er zweihundert Fotos angesehen.",
+      "De noite, ele olhou duzentas fotos."
+     ],
+     [
+      "Auf fast allen sind die Blumen unscharf.",
+      "Em quase todas, as flores estão borradas."
+     ],
+     [
+      "Nur ein Bild ist wirklich gut.",
+      "Só uma imagem ficou boa mesmo."
+     ],
+     [
+      "Seine Kollegin hat es gemacht.",
+      "Foi a colega que tirou."
+     ],
+     [
+      "Man sieht das Schloss, die Sonne und Andreas beim Niesen.",
+      "Dá para ver o palácio, o sol e Andreas espirrando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Pollen",
+    "pt": "pólen"
+   },
+   {
+    "t": "geniest",
+    "pt": "espirrou"
+   },
+   {
+    "t": "gejuckt",
+    "pt": "coçaram"
+   },
+   {
+    "t": "angeboten",
+    "pt": "ofereceu"
+   },
+   {
+    "t": "unscharf",
+    "pt": "borradas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que atrapalha o passeio de Andreas?",
+    "o": [
+     "A chuva no jardim",
+     "A alergia ao pólen",
+     "Uma câmera quebrada"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele recusa?",
+    "o": [
+     "Um lenço",
+     "Uma foto",
+     "Um comprimido"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra a melhor foto do dia?",
+    "o": [
+     "Ele em plena crise, fotografado por outra pessoa",
+     "As flores que ele queria, tiradas por ele",
+     "A colega espirrando na frente do palácio"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "mensagem",
+  "titulo": "Drei Tage ohne Flugzeug",
+  "titulo_pt": "Três dias sem avião",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Franziska"
+  ],
+  "vozes": {
+   "Franziska": "f"
   },
-  {
-    "id": "saude-a2-01", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
-    "titulo": "Nur auf der linken Seite", "titulo_pt": "Só do lado esquerdo", "lugar": "Heidelberg", "nomes": ["Finn"],
-    "vozes": { "Apothekerin": "f", "Finn": "m" },
-    "paragrafos": [
-      { "f": [["Finn kommt in die Apotheke in der Hauptstraße.", "Finn entra na farmácia da rua principal."], ["Die linke Hälfte von seinem Gesicht ist rot wie eine Tomate.", "A metade esquerda do rosto dele está vermelha como um tomate."]] },
-      { "q": "Apothekerin", "f": [["Oh je, was ist denn passiert?", "Nossa, o que foi que aconteceu?"]] },
-      { "q": "Finn", "f": [["Ich habe auf der Wiese am Neckar geschlafen.", "Dormi no gramado na beira do Neckar."], ["Drei Stunden, auf der rechten Seite.", "Três horas, deitado do lado direito."]] },
-      { "q": "Apothekerin", "f": [["Tut es sehr weh?", "Está doendo muito?"]] },
-      { "q": "Finn", "f": [["Ja, und seit einer Stunde habe ich Kopfschmerzen.", "Está, e faz uma hora que estou com dor de cabeça."], ["Mir ist auch ein bisschen schlecht.", "E também estou um pouco enjoado."]] },
-      { "q": "Apothekerin", "f": [["Haben Sie genug getrunken?", "O senhor bebeu bastante água?"]] },
-      { "q": "Finn", "f": [["Nur einen Kaffee heute Morgen.", "Só um café hoje de manhã."]] },
-      { "q": "Apothekerin", "f": [["Dann trinken Sie jetzt ein großes Glas Wasser.", "Então beba agora um copo grande de água."], ["Diese Creme kommt zweimal am Tag auf die Haut.", "Este creme é para passar na pele duas vezes por dia."], ["Wenn Sie Fieber bekommen, gehen Sie zum Arzt.", "Se der febre, procure um médico."]] },
-      { "q": "Finn", "f": [["Und morgen lege ich mich auf die andere Seite.", "E amanhã eu deito do outro lado."], ["Dann bin ich auf beiden Seiten gleich.", "Aí eu fico igual dos dois lados."]] },
-      { "q": "Apothekerin", "f": [["Morgen bleiben Sie im Schatten!", "Amanhã o senhor fica na sombra!"]] }
-    ],
-    "palavras": [{ "t": "Apotheke", "pt": "farmácia" }, { "t": "Wiese", "pt": "gramado" }, { "t": "Kopfschmerzen", "pt": "dor de cabeça" }, { "t": "Haut", "pt": "pele" }, { "t": "Schatten", "pt": "sombra" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Finn vai à farmácia?", "o": ["Queimou o rosto no sol", "Caiu de bicicleta no rio", "Comeu um tomate estragado"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ele bebeu no dia?", "o": ["Bastante água", "Um suco de tomate", "Só um café"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "O que a farmacêutica pensa da ideia dele para amanhã?", "o": ["Acha que vai resolver a diferença de cor", "É contra: ele não deve voltar ao sol", "Sugere que ele durma do mesmo lado"], "c": 1, "onde": 15 }
+  "paragrafos": [
+   {
+    "q": "Franziska",
+    "f": [
+     [
+      "Hallo Chef, hier ist Franziska.",
+      "Oi, chefe, aqui é a Franziska."
+     ],
+     [
+      "Ich kann am Montag leider nicht ins Büro kommen.",
+      "Infelizmente não vou conseguir ir ao escritório na segunda."
+     ],
+     [
+      "Seit zwei Tagen habe ich starke Ohrenschmerzen.",
+      "Faz dois dias que estou com muita dor de ouvido."
+     ],
+     [
+      "Gestern Nacht ist auch noch Fieber dazugekommen.",
+      "Ontem à noite ainda veio febre."
+     ],
+     [
+      "Heute war ich beim Arzt im Dorf.",
+      "Hoje fui ao médico aqui do povoado."
+     ],
+     [
+      "Er sagt, dass ich drei Tage nicht fliegen darf.",
+      "Ele disse que não posso andar de avião por três dias."
+     ],
+     [
+      "Ich habe Tropfen bekommen und soll viel schlafen.",
+      "Ele me deu umas gotas e mandou dormir bastante."
+     ]
     ]
-  },
-  {
-    "id": "saude-a2-02", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
-    "titulo": "Seekrank", "titulo_pt": "Enjoo do mar", "lugar": "Lübeck", "nomes": ["Sandra"],
-    "vozes": { "Sandra": "f", "Mann": "m" },
-    "paragrafos": [
-      { "f": [["In Travemünde sitzt Sandra auf einem Ausflugsschiff.", "Em Travemünde, Sandra está sentada num barco de passeio."], ["Sie hält sich mit beiden Händen an der Bank fest.", "Ela se agarra ao banco com as duas mãos."]] },
-      { "q": "Mann", "f": [["Geht es Ihnen nicht gut?", "A senhora não está bem?"], ["Sie sind ganz grün.", "Está verde."]] },
-      { "q": "Sandra", "f": [["Mir ist schlecht, und mir ist schwindlig.", "Estou enjoada e tonta."], ["Ich habe das Meer noch nie gut vertragen.", "Eu nunca me dei bem com o mar."]] },
-      { "q": "Mann", "f": [["Möchten Sie ein Stück Ingwer?", "Quer um pedaço de gengibre?"], ["Meine Frau nimmt ihn immer mit.", "Minha mulher sempre traz."]] },
-      { "q": "Sandra", "f": [["Danke, das ist sehr nett von Ihnen.", "Obrigada, é muita gentileza sua."]] },
-      { "q": "Mann", "f": [["Sie müssen weit weg schauen, auf den Horizont.", "A senhora precisa olhar longe, para o horizonte."], ["Seit wann ist Ihnen denn schlecht?", "Desde quando está enjoada?"]] },
-      { "q": "Sandra", "f": [["Seit dem Hafen.", "Desde o porto."], ["Das Schaukeln ist heute wirklich furchtbar.", "Esse balanço hoje está um horror."]] },
-      { "f": [["Der Mann sieht über das Geländer.", "O homem olha por cima da grade."], ["Dann sieht er wieder Sandra an.", "Depois olha de novo para Sandra."]] },
-      { "q": "Mann", "f": [["Wir sind noch im Hafen.", "A gente ainda está no porto."], ["Das Schiff hat noch gar nicht abgelegt.", "O barco nem saiu ainda."]] }
-    ],
-    "palavras": [{ "t": "schwindlig", "pt": "tonta" }, { "t": "vertragen", "pt": "aguentar" }, { "t": "Ingwer", "pt": "gengibre" }, { "t": "Schaukeln", "pt": "balanço" }, { "t": "Geländer", "pt": "grade" }, { "t": "abgelegt", "pt": "zarpou" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Como Sandra está se sentindo?", "o": ["Com dor nas costas", "Com frio e sono", "Enjoada e tonta"], "c": 2, "onde": 4 },
-      { "tipo": "detalhe", "q": "O que o homem oferece a ela?", "o": ["Gengibre", "Um copo de água", "Um comprimido"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "O que há de surpreendente no enjoo dela?", "o": ["Passa assim que ela come", "Começou com o barco ainda parado", "Só aparece quando olha o horizonte"], "c": 1, "onde": 16 }
+   },
+   {
+    "q": "Franziska",
+    "f": [
+     [
+      "Die Bescheinigung schicke ich dir morgen.",
+      "Amanhã te mando o atestado."
+     ],
+     [
+      "Ich wohne hier bei einer alten Dame.",
+      "Estou na casa de uma senhora de idade."
+     ],
+     [
+      "Sie bringt mir Suppe ans Bett und fragt nicht nach der Miete.",
+      "Ela me leva sopa na cama e nem fala em aluguel."
+     ],
+     [
+      "Vom Fenster sehe ich die Kühe und den Berg.",
+      "Da janela vejo as vacas e a montanha."
+     ],
+     [
+      "Du weißt, dass ich gern arbeite.",
+      "Você sabe que eu gosto de trabalhar."
+     ],
+     [
+      "Ich bin also sehr traurig.",
+      "Então estou muito triste."
+     ],
+     [
+      "Na gut, ein bisschen traurig.",
+      "Tá, um pouco triste."
+     ]
     ]
-  },
-  {
-    "id": "saude-a2-03", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
-    "titulo": "Fünf Würste", "titulo_pt": "Cinco salsichas", "lugar": "Erfurt", "nomes": ["Götz"],
-    "vozes": { "Ärztin": "f", "Götz": "m" },
-    "paragrafos": [
-      { "q": "Ärztin", "f": [["Guten Morgen, was fehlt Ihnen?", "Bom dia, o que o senhor está sentindo?"]] },
-      { "q": "Götz", "f": [["Ich habe seit gestern Abend Bauchschmerzen.", "Estou com dor de barriga desde ontem à noite."], ["Ich glaube, es ist etwas sehr Seltenes.", "Acho que é uma coisa muito rara."]] },
-      { "q": "Ärztin", "f": [["Haben Sie Fieber oder Durchfall?", "Teve febre ou diarreia?"]] },
-      { "q": "Götz", "f": [["Nein, nur Schmerzen und keinen Hunger.", "Não, só dor e falta de fome."]] },
-      { "q": "Ärztin", "f": [["Und was haben Sie gestern gegessen?", "E o que o senhor comeu ontem?"]] },
-      { "q": "Götz", "f": [["Ich war auf dem Fest am Domplatz.", "Eu fui à festa na praça da catedral."], ["Ich bin Tourist und wollte alles probieren.", "Sou turista e queria provar de tudo."]] },
-      { "q": "Ärztin", "f": [["Alles heißt?", "De tudo quer dizer o quê?"]] },
-      { "q": "Götz", "f": [["Fünf Bratwürste, zwei Klöße und ein Eis.", "Cinco salsichas, dois bolinhos de batata e um sorvete."], ["Die dritte Wurst hat besonders gut geschmeckt.", "A terceira salsicha estava especialmente boa."]] },
-      { "q": "Ärztin", "f": [["Dann ist Ihre Krankheit nicht so selten.", "Então a sua doença não é tão rara."], ["Heute gibt es nur Tee und Zwieback.", "Hoje é só chá com torrada."], ["Wenn es morgen noch weh tut, kommen Sie wieder.", "Se amanhã ainda doer, volte aqui."]] },
-      { "q": "Götz", "f": [["Und am Samstag?", "E no sábado?"], ["Am Samstag ist das Fest noch da.", "No sábado a festa ainda está lá."]] },
-      { "q": "Ärztin", "f": [["Eine.", "Uma."]] }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Ohrenschmerzen",
+    "pt": "dor de ouvido"
+   },
+   {
+    "t": "Tropfen",
+    "pt": "gotas"
+   },
+   {
+    "t": "Bescheinigung",
+    "pt": "atestado"
+   },
+   {
+    "t": "Miete",
+    "pt": "aluguel"
+   },
+   {
+    "t": "Kühe",
+    "pt": "vacas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Franziska escreve ao chefe?",
+    "o": [
+     "Para pedir um aumento",
+     "Para avisar que não vai trabalhar",
+     "Para contar que mudou de emprego"
     ],
-    "palavras": [{ "t": "Bauchschmerzen", "pt": "dor de barriga" }, { "t": "Durchfall", "pt": "diarreia" }, { "t": "probieren", "pt": "provar" }, { "t": "Klöße", "pt": "bolinhos de batata" }, { "t": "Zwieback", "pt": "torrada" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Götz procura a médica?", "o": ["Está com febre alta", "Machucou o pé na festa", "Está com dor de barriga"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ele pode comer hoje?", "o": ["Chá e torrada", "Sopa e pão", "Uma salsicha"], "c": 0, "onde": 12 },
-      { "tipo": "conclusao", "q": "O que significa a resposta da médica no fim?", "o": ["Ele deve voltar mais uma vez", "No sábado ele pode comer só uma salsicha", "A festa só dura mais um dia"], "c": 1, "onde": 16 }
-    ]
-  },
-  {
-    "id": "saude-a2-04", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "cena",
-    "titulo": "Die Führung ohne Stimme", "titulo_pt": "A visita guiada sem voz", "lugar": "Konstanz", "nomes": ["Bettina"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Bettina führt Touristen durch die Altstadt von Konstanz.", "Bettina é guia de turistas no centro histórico de Konstanz."], ["Seit gestern hat sie Halsschmerzen.", "Desde ontem ela está com dor de garganta."], ["Heute Morgen ist auch ihre Stimme weg.", "Hoje de manhã a voz também sumiu."], ["Aber um elf Uhr wartet schon eine Gruppe am Münster.", "Só que às onze um grupo já está esperando na catedral."]] },
-      { "f": [["Sie schreibt auf einen Zettel: „Ich bin erkältet und kann nicht sprechen.“", "Ela escreve num papel: “Estou resfriada e não consigo falar.”"], ["Die Leute sehen enttäuscht aus.", "O pessoal fica com cara de decepção."], ["Ein Herr will schon sein Geld zurück.", "Um senhor já quer o dinheiro de volta."], ["Da nimmt ein Mädchen von zehn Jahren Bettinas Heft.", "Aí uma menina de dez anos pega o caderno de Bettina."], ["Sie liest laut vor, was die Gästeführerin schreibt.", "Ela lê em voz alta o que a guia escreve."], ["Am Anfang liest sie leise, aber nach drei Häusern sehr sicher.", "No começo lê baixinho, mas depois de três casas já está toda segura."], ["Beim vierten Haus erzählt sie etwas, was gar nicht im Heft steht.", "Na quarta casa, conta uma coisa que nem está no caderno."], ["„Hier hat ein Drache gewohnt“, sagt sie ganz ernst.", "“Aqui morou um dragão”, diz ela, muito séria."], ["Bettina will protestieren, aber sie kann ja nicht.", "Bettina quer protestar, mas não pode, né."], ["Alle fotografieren das Haus, auch der Herr mit dem Geld.", "Todo mundo fotografa a casa, até o senhor do dinheiro."]] }
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o médico proibiu?",
+    "o": [
+     "Sair da cama",
+     "Tomar sopa",
+     "Andar de avião"
     ],
-    "palavras": [{ "t": "Halsschmerzen", "pt": "dor de garganta" }, { "t": "Stimme", "pt": "voz" }, { "t": "Zettel", "pt": "papelzinho" }, { "t": "erkältet", "pt": "resfriada" }, { "t": "enttäuscht", "pt": "decepcionadas" }, { "t": "Drache", "pt": "dragão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o problema de Bettina hoje?", "o": ["Ela perdeu o grupo", "Ela está sem voz", "Ela esqueceu o caderno"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Desde quando ela sente a garganta?", "o": ["Há uma semana", "Desde hoje cedo", "Desde ontem"], "c": 2, "onde": 1 },
-      { "tipo": "conclusao", "q": "Por que Bettina não corrige a história do dragão?", "o": ["Porque não consegue falar", "Porque a história é verdadeira", "Porque o grupo já foi embora"], "c": 0, "onde": 12 }
-    ]
-  },
-  {
-    "id": "saude-a2-05", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "relato",
-    "titulo": "Das scharfe Foto", "titulo_pt": "A foto nítida", "lugar": "Potsdam", "nomes": ["Andreas"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Andreas hat ein Jahr auf diesen Tag im Park Sanssouci gewartet.", "Andreas esperou um ano por esse dia no parque Sanssouci."], ["Er wollte die Gärten im Mai fotografieren.", "Ele queria fotografar os jardins em maio."], ["Aber im Mai fliegen die Pollen, und Andreas hat eine Allergie.", "Só que em maio o pólen está no ar, e Andreas tem alergia."]] },
-      { "f": [["Schon am Eingang hat er siebenmal geniest.", "Já na entrada, ele espirrou sete vezes."], ["Seine Augen haben gejuckt, und seine Nase war zu.", "Os olhos coçavam, e o nariz estava entupido."], ["„Seit wann hast du das?“, hat seine Kollegin gefragt.", "“Desde quando você tem isso?”, a colega perguntou."], ["„Seit ungefähr zwanzig Jahren“, hat er geantwortet.", "“Faz uns vinte anos”, ele respondeu."], ["Sie hat ihm eine Tablette angeboten, aber er wollte keine.", "Ela ofereceu um comprimido, mas ele não quis."], ["Er hat gesagt, dass es gleich besser wird.", "Disse que já, já melhorava."], ["Es ist nicht besser geworden.", "Não melhorou."]] },
-      { "f": [["Am Abend hat er zweihundert Fotos angesehen.", "De noite, ele olhou duzentas fotos."], ["Auf fast allen sind die Blumen unscharf.", "Em quase todas, as flores estão borradas."], ["Nur ein Bild ist wirklich gut.", "Só uma imagem ficou boa mesmo."], ["Seine Kollegin hat es gemacht.", "Foi a colega que tirou."], ["Man sieht das Schloss, die Sonne und Andreas beim Niesen.", "Dá para ver o palácio, o sol e Andreas espirrando."]] }
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ela parece se sentir por ficar mais tempo?",
+    "o": [
+     "Não muito incomodada com isso",
+     "Desesperada para voltar ao escritório",
+     "Preocupada com o preço do quarto"
     ],
-    "palavras": [{ "t": "Pollen", "pt": "pólen" }, { "t": "geniest", "pt": "espirrou" }, { "t": "gejuckt", "pt": "coçaram" }, { "t": "angeboten", "pt": "ofereceu" }, { "t": "unscharf", "pt": "borradas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que atrapalha o passeio de Andreas?", "o": ["A chuva no jardim", "A alergia ao pólen", "Uma câmera quebrada"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que ele recusa?", "o": ["Um lenço", "Uma foto", "Um comprimido"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "O que mostra a melhor foto do dia?", "o": ["Ele em plena crise, fotografado por outra pessoa", "As flores que ele queria, tiradas por ele", "A colega espirrando na frente do palácio"], "c": 0, "onde": 14 }
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "aviso",
+  "titulo": "Wenn es Ihnen nicht gut geht",
+  "titulo_pt": "Se você não estiver bem",
+  "lugar": "Heidelberg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Gäste, sind Sie krank geworden?",
+      "Caros hóspedes, ficaram doentes?"
+     ],
+     [
+      "Das tut uns leid.",
+      "Sentimos muito."
+     ],
+     [
+      "Hier finden Sie schnell Hilfe.",
+      "Aqui vocês encontram ajuda rápido."
+     ]
     ]
-  },
-  {
-    "id": "saude-a2-06", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "mensagem",
-    "titulo": "Drei Tage ohne Flugzeug", "titulo_pt": "Três dias sem avião", "lugar": "cidade pequena", "nomes": ["Franziska"],
-    "vozes": { "Franziska": "f" },
-    "paragrafos": [
-      { "q": "Franziska", "f": [["Hallo Chef, hier ist Franziska.", "Oi, chefe, aqui é a Franziska."], ["Ich kann am Montag leider nicht ins Büro kommen.", "Infelizmente não vou conseguir ir ao escritório na segunda."], ["Seit zwei Tagen habe ich starke Ohrenschmerzen.", "Faz dois dias que estou com muita dor de ouvido."], ["Gestern Nacht ist auch noch Fieber dazugekommen.", "Ontem à noite ainda veio febre."], ["Heute war ich beim Arzt im Dorf.", "Hoje fui ao médico aqui do povoado."], ["Er sagt, dass ich drei Tage nicht fliegen darf.", "Ele disse que não posso andar de avião por três dias."], ["Ich habe Tropfen bekommen und soll viel schlafen.", "Ele me deu umas gotas e mandou dormir bastante."]] },
-      { "q": "Franziska", "f": [["Die Bescheinigung schicke ich dir morgen.", "Amanhã te mando o atestado."], ["Ich wohne hier bei einer alten Dame.", "Estou na casa de uma senhora de idade."], ["Sie bringt mir Suppe ans Bett und fragt nicht nach der Miete.", "Ela me leva sopa na cama e nem fala em aluguel."], ["Vom Fenster sehe ich die Kühe und den Berg.", "Da janela vejo as vacas e a montanha."], ["Du weißt, dass ich gern arbeite.", "Você sabe que eu gosto de trabalhar."], ["Ich bin also sehr traurig.", "Então estou muito triste."], ["Na gut, ein bisschen traurig.", "Tá, um pouco triste."]] }
+   },
+   {
+    "f": [
+     [
+      "Haben Sie Husten, Schnupfen oder leichtes Fieber?",
+      "Estão com tosse, coriza ou um pouco de febre?"
+     ],
+     [
+      "Die Apotheke ist gleich um die Ecke.",
+      "A farmácia fica logo ali na esquina."
+     ],
+     [
+      "Nachts und am Sonntag hat immer eine andere Apotheke Dienst.",
+      "De noite e no domingo, o plantão é de uma farmácia diferente a cada vez."
+     ],
+     [
+      "Die Adresse hängt neben der Haustür.",
+      "O endereço está ao lado da porta de entrada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Haben Sie sich verletzt oder starke Schmerzen?",
+      "Vocês se machucaram ou estão com dor forte?"
+     ],
+     [
+      "Dann rufen Sie sofort an: 112.",
+      "Então liguem na hora para o 112."
+     ],
+     [
+      "Unsere Nachtwache hilft Ihnen beim Telefonieren.",
+      "O nosso vigia noturno ajuda na ligação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ist Ihr Problem vielleicht Heimweh?",
+      "O problema é, quem sabe, saudade de casa?"
+     ],
+     [
+      "Dagegen gibt es keine Tabletten.",
+      "Para isso não existe comprimido."
+     ],
+     [
+      "Aber in der Küche steht eine Dose Kakao.",
+      "Mas na cozinha tem uma lata de chocolate em pó."
+     ],
+     [
+      "Die Milch im zweiten Fach gehört allen.",
+      "O leite da segunda prateleira é de todos."
+     ],
+     [
+      "Und unsere Köchin hört bis neun Uhr gern zu.",
+      "E a nossa cozinheira gosta de escutar até as nove."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Husten",
+    "pt": "tosse"
+   },
+   {
+    "t": "Schnupfen",
+    "pt": "coriza"
+   },
+   {
+    "t": "Dienst",
+    "pt": "plantão"
+   },
+   {
+    "t": "verletzt",
+    "pt": "machucados"
+   },
+   {
+    "t": "Heimweh",
+    "pt": "saudade de casa"
+   },
+   {
+    "t": "Dose",
+    "pt": "lata"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve este aviso?",
+    "o": [
+     "Explicar o que fazer quando alguém não está bem",
+     "Anunciar o cardápio da cozinha",
+     "Informar o horário de silêncio"
     ],
-    "palavras": [{ "t": "Ohrenschmerzen", "pt": "dor de ouvido" }, { "t": "Tropfen", "pt": "gotas" }, { "t": "Bescheinigung", "pt": "atestado" }, { "t": "Miete", "pt": "aluguel" }, { "t": "Kühe", "pt": "vacas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Franziska escreve ao chefe?", "o": ["Para pedir um aumento", "Para avisar que não vai trabalhar", "Para contar que mudou de emprego"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que o médico proibiu?", "o": ["Sair da cama", "Tomar sopa", "Andar de avião"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Como ela parece se sentir por ficar mais tempo?", "o": ["Não muito incomodada com isso", "Desesperada para voltar ao escritório", "Preocupada com o preço do quarto"], "c": 0, "onde": 13 }
-    ]
-  },
-  {
-    "id": "saude-a2-07", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "aviso",
-    "titulo": "Wenn es Ihnen nicht gut geht", "titulo_pt": "Se você não estiver bem", "lugar": "Heidelberg", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Liebe Gäste, sind Sie krank geworden?", "Caros hóspedes, ficaram doentes?"], ["Das tut uns leid.", "Sentimos muito."], ["Hier finden Sie schnell Hilfe.", "Aqui vocês encontram ajuda rápido."]] },
-      { "f": [["Haben Sie Husten, Schnupfen oder leichtes Fieber?", "Estão com tosse, coriza ou um pouco de febre?"], ["Die Apotheke ist gleich um die Ecke.", "A farmácia fica logo ali na esquina."], ["Nachts und am Sonntag hat immer eine andere Apotheke Dienst.", "De noite e no domingo, o plantão é de uma farmácia diferente a cada vez."], ["Die Adresse hängt neben der Haustür.", "O endereço está ao lado da porta de entrada."]] },
-      { "f": [["Haben Sie sich verletzt oder starke Schmerzen?", "Vocês se machucaram ou estão com dor forte?"], ["Dann rufen Sie sofort an: 112.", "Então liguem na hora para o 112."], ["Unsere Nachtwache hilft Ihnen beim Telefonieren.", "O nosso vigia noturno ajuda na ligação."]] },
-      { "f": [["Ist Ihr Problem vielleicht Heimweh?", "O problema é, quem sabe, saudade de casa?"], ["Dagegen gibt es keine Tabletten.", "Para isso não existe comprimido."], ["Aber in der Küche steht eine Dose Kakao.", "Mas na cozinha tem uma lata de chocolate em pó."], ["Die Milch im zweiten Fach gehört allen.", "O leite da segunda prateleira é de todos."], ["Und unsere Köchin hört bis neun Uhr gern zu.", "E a nossa cozinheira gosta de escutar até as nove."]] }
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está o endereço da farmácia de plantão?",
+    "o": [
+     "Na cozinha",
+     "Na recepção",
+     "Ao lado da porta de entrada"
     ],
-    "palavras": [{ "t": "Husten", "pt": "tosse" }, { "t": "Schnupfen", "pt": "coriza" }, { "t": "Dienst", "pt": "plantão" }, { "t": "verletzt", "pt": "machucados" }, { "t": "Heimweh", "pt": "saudade de casa" }, { "t": "Dose", "pt": "lata" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que serve este aviso?", "o": ["Explicar o que fazer quando alguém não está bem", "Anunciar o cardápio da cozinha", "Informar o horário de silêncio"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "Onde está o endereço da farmácia de plantão?", "o": ["Na cozinha", "Na recepção", "Ao lado da porta de entrada"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "O que o albergue oferece a quem sente saudade?", "o": ["Um remédio e uma ligação grátis", "Uma bebida quente e alguém para ouvir", "Um quarto perto da cozinheira"], "c": 1, "onde": 14 }
-    ]
-  },
-  {
-    "id": "saude-a2-08", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "diario",
-    "titulo": "Glocken um sechs", "titulo_pt": "Sinos às seis", "lugar": "cidade pequena", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Mittwoch.", "Quarta-feira."], ["Mein Zimmer liegt direkt neben der Kirche.", "Meu quarto fica colado na igreja."], ["Die Glocken läuten jede Viertelstunde, auch in der Nacht.", "Os sinos tocam a cada quinze minutos, até de madrugada."], ["Ich habe seit drei Nächten fast nicht geschlafen.", "Faz três noites que quase não durmo."], ["Mein Kopf tut weh, und ich bin furchtbar müde.", "Minha cabeça dói e estou um caco."], ["Heute habe ich Salz in meinen Tee getan.", "Hoje botei sal no chá."]] },
-      { "f": [["Die Wirtin hat mich gefragt, ob ich krank bin.", "A dona da pousada perguntou se eu estava doente."], ["Ich habe nur auf den Turm gezeigt.", "Eu só apontei para a torre."], ["Sie hat gelacht und mir Ohrstöpsel gegeben.", "Ela riu e me deu protetores de ouvido."], ["Morgen um acht Uhr fahren wir zur Burg.", "Amanhã às oito vamos ao castelo."], ["Ich freue mich seit Wochen darauf.", "Faz semanas que espero por isso."]] },
-      { "f": [["Donnerstag, zwei Uhr am Nachmittag.", "Quinta, duas da tarde."], ["Ich habe zwölf Stunden geschlafen.", "Dormi doze horas."], ["Ich fühle mich wunderbar, mein Kopf ist leicht.", "Estou me sentindo ótimo, com a cabeça leve."], ["Der Bus zur Burg ist längst weg.", "O ônibus para o castelo já foi faz tempo."]] }
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o albergue oferece a quem sente saudade?",
+    "o": [
+     "Um remédio e uma ligação grátis",
+     "Uma bebida quente e alguém para ouvir",
+     "Um quarto perto da cozinheira"
     ],
-    "palavras": [{ "t": "Glocken", "pt": "sinos" }, { "t": "läuten", "pt": "tocam" }, { "t": "Ohrstöpsel", "pt": "protetores de ouvido" }, { "t": "Burg", "pt": "castelo" }, { "t": "längst", "pt": "faz tempo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Murat está mal?", "o": ["Comeu algo salgado demais", "Pegou um resfriado na torre", "Não consegue dormir com o barulho"], "c": 2, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que a dona da pousada dá a ele?", "o": ["Protetores de ouvido", "Um chá com sal", "Um quarto novo"], "c": 0, "onde": 8 },
-      { "tipo": "conclusao", "q": "O que a boa noite de sono custou a ele?", "o": ["O café da manhã", "O passeio que ele esperava", "Uma noite extra na pousada"], "c": 1, "onde": 14 }
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "diario",
+  "titulo": "Glocken um sechs",
+  "titulo_pt": "Sinos às seis",
+  "lugar": "Kleinstadt",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mittwoch.",
+      "Quarta-feira."
+     ],
+     [
+      "Mein Zimmer liegt direkt neben der Kirche.",
+      "Meu quarto fica colado na igreja."
+     ],
+     [
+      "Die Glocken läuten jede Viertelstunde, auch in der Nacht.",
+      "Os sinos tocam a cada quinze minutos, até de madrugada."
+     ],
+     [
+      "Ich habe seit drei Nächten fast nicht geschlafen.",
+      "Faz três noites que quase não durmo."
+     ],
+     [
+      "Mein Kopf tut weh, und ich bin furchtbar müde.",
+      "Minha cabeça dói e estou um caco."
+     ],
+     [
+      "Heute habe ich Salz in meinen Tee getan.",
+      "Hoje botei sal no chá."
+     ]
     ]
-  }
+   },
+   {
+    "f": [
+     [
+      "Die Wirtin hat mich gefragt, ob ich krank bin.",
+      "A dona da pousada perguntou se eu estava doente."
+     ],
+     [
+      "Ich habe nur auf den Turm gezeigt.",
+      "Eu só apontei para a torre."
+     ],
+     [
+      "Sie hat gelacht und mir Ohrstöpsel gegeben.",
+      "Ela riu e me deu protetores de ouvido."
+     ],
+     [
+      "Morgen um acht Uhr fahren wir zur Burg.",
+      "Amanhã às oito vamos ao castelo."
+     ],
+     [
+      "Ich freue mich seit Wochen darauf.",
+      "Faz semanas que espero por isso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Donnerstag, zwei Uhr am Nachmittag.",
+      "Quinta, duas da tarde."
+     ],
+     [
+      "Ich habe zwölf Stunden geschlafen.",
+      "Dormi doze horas."
+     ],
+     [
+      "Ich fühle mich wunderbar, mein Kopf ist leicht.",
+      "Estou me sentindo ótimo, com a cabeça leve."
+     ],
+     [
+      "Der Bus zur Burg ist längst weg.",
+      "O ônibus para o castelo já foi faz tempo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Glocken",
+    "pt": "sinos"
+   },
+   {
+    "t": "läuten",
+    "pt": "tocam"
+   },
+   {
+    "t": "Ohrstöpsel",
+    "pt": "protetores de ouvido"
+   },
+   {
+    "t": "Burg",
+    "pt": "castelo"
+   },
+   {
+    "t": "längst",
+    "pt": "faz tempo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que ele está mal?",
+    "o": [
+     "Comeu algo salgado demais",
+     "Pegou um resfriado na torre",
+     "Não consegue dormir com o barulho"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a dona da pousada dá a ele?",
+    "o": [
+     "Protetores de ouvido",
+     "Um chá com sal",
+     "Um quarto novo"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a boa noite de sono custou a ele?",
+    "o": [
+     "O café da manhã",
+     "O passeio que ele esperava",
+     "Uma noite extra na pousada"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ }
 ]

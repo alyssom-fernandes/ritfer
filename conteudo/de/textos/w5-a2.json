@@ -829,7 +829,7 @@
       "As respostas são sempre iguais."
      ],
      [
-      "„Fahr da, wo früher die Zeche war, und dann links.“",
+      "„Fahr dahin, wo früher die Zeche war, und dann links.“",
       "“Vai por onde antigamente era a mina de carvão e depois vira à esquerda.”"
      ],
      [
@@ -1247,7 +1247,7 @@
      ],
      [
       "Die Bäckerin hat seit Sonntag dreimal so viel verkauft wie sonst.",
-      "Desde domingo, a padeira vendeu três vezes mais que o normal."
+      "Desde domingo, a padeira vendeu o triplo do normal."
      ],
      [
       "Die Gemeinde möchte die Schilder am Freitag reparieren.",
@@ -1550,7 +1550,7 @@
       "São seis e meia, e chega o primeiro ônibus."
      ],
      [
-      "Dilek ist die einzige an der Haltestelle.",
+      "Dilek ist die Einzige an der Haltestelle.",
       "Dilek é a única pessoa no ponto."
      ]
     ]
@@ -1916,7 +1916,7 @@
     "f": [
      [
       "Sofie wartet am Flughafen Basel auf ihren Freund Björn.",
-      "Sofie espera o amigo Björn no aeroporto de Basel."
+      "Sofie espera o namorado, Björn, no aeroporto de Basel."
      ],
      [
       "Das Flugzeug ist pünktlich gelandet.",
@@ -1967,8 +1967,8 @@
     "q": "Björn",
     "f": [
      [
-      "Ein Plakat mit Käse und einen Automaten mit Euro.",
-      "Um cartaz de queijo e uma máquina que funciona com euros."
+      "Ein Plakat mit Käse und einen Automaten mit Preisen in Euro.",
+      "Um cartaz de queijo e uma máquina com os preços em euros."
      ]
     ]
    },
@@ -1976,8 +1976,8 @@
     "q": "Sofie",
     "f": [
      [
-      "Mit Euro?",
-      "Com euros?"
+      "In Euro?",
+      "Em euros?"
      ],
      [
       "Björn, du bist in Frankreich!",
@@ -2056,7 +2056,7 @@
     "q": "O que Sofie está fazendo?",
     "o": [
      "Vai embarcar num avião",
-     "Espera um amigo que chegou de avião",
+     "Espera o namorado, que chegou de avião",
      "Compra queijo para viagem"
     ],
     "c": 1,
@@ -2068,7 +2068,7 @@
     "o": [
      "O cartaz em francês",
      "O preço do ônibus",
-     "A máquina que aceita euros"
+     "Os preços em euros na máquina"
     ],
     "c": 2,
     "onde": 8
@@ -2280,8 +2280,8 @@
       "Por favor, avisem o chefe que só chego na terça."
      ],
      [
-      "Eigentlich könnte ich schon heute Abend weiterfahren.",
-      "Na verdade, eu até poderia seguir viagem hoje à noite."
+      "Eigentlich kann ich schon heute Abend weiterfahren.",
+      "Na verdade, já posso seguir viagem hoje à noite."
      ],
      [
       "Aber wenn ich schon einmal hier bin, esse ich erst ein Eis.",

@@ -1,0 +1,9002 @@
+[
+ {
+  "id": "d1-01",
+  "nivel": "A1",
+  "t": "Bist du hier, um mich zu sehen?",
+  "pt": "Você está aqui para me ver?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6645749,
+   13308973
+  ],
+  "autores": [
+   "Felixjp",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-02",
+  "nivel": "A1",
+  "t": "Wir lieben unsere Arbeit.",
+  "pt": "Nós amamos o nosso trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10039907,
+   10039654
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-03",
+  "nivel": "A1",
+  "t": "Ich will das jetzt nicht sehen.",
+  "pt": "Eu não quero ver isso agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9952862,
+   9952891
+  ],
+  "autores": [
+   "wolfgangth",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-04",
+  "nivel": "A1",
+  "t": "Ich will viele Kinder haben.",
+  "pt": "Eu quero ter muitos filhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2584525,
+   7108536
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-05",
+  "nivel": "A1",
+  "t": "Ich mache das seit Jahren.",
+  "pt": "Eu faço isso há anos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5997039,
+   6012254
+  ],
+  "autores": [
+   "Oblomov",
+   "neri"
+  ]
+ },
+ {
+  "id": "d1-06",
+  "nivel": "A1",
+  "t": "Jeder Tag ist ein guter Tag.",
+  "pt": "Todo dia é um bom dia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13764280,
+   13770605
+  ],
+  "autores": [
+   "TanukiKun",
+   "Covered"
+  ]
+ },
+ {
+  "id": "d1-07",
+  "nivel": "A1",
+  "t": "Wie viele Kinder hat er?",
+  "pt": "Quantos filhos ele tem?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12427801,
+   12339908
+  ],
+  "autores": [
+   "Waldelfe",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-08",
+  "nivel": "A1",
+  "t": "Wie schön es hier ist!",
+  "pt": "Como é lindo aqui!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2466387,
+   2466105
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "Sitko"
+  ]
+ },
+ {
+  "id": "d1-09",
+  "nivel": "A1",
+  "t": "Wir wissen, wer sie sind.",
+  "pt": "Nós sabemos quem eles são.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1833685,
+   1829807
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-10",
+  "nivel": "A1",
+  "t": "Wir haben etwas gesehen.",
+  "pt": "Vimos alguma coisa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8501439,
+   5053268
+  ],
+  "autores": [
+   "Luiaard",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-11",
+  "nivel": "A1",
+  "t": "Ich weiß nicht, wo sie sind.",
+  "pt": "Eu não sei onde eles estão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1079696,
+   974376
+  ],
+  "autores": [
+   "Shishir",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-12",
+  "nivel": "A1",
+  "t": "Ich weiß nicht, ob ich will.",
+  "pt": "Não sei se quero.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9968433,
+   2141439
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-13",
+  "nivel": "A1",
+  "t": "Sie müssen sie finden.",
+  "pt": "Vocês precisam encontrá-la.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9502469,
+   8067361
+  ],
+  "autores": [
+   "alexmaur",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-14",
+  "nivel": "A1",
+  "t": "Hast du noch etwas zu sagen?",
+  "pt": "Você tem algo mais a dizer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1708852,
+   8009360
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "jvlopes91"
+  ]
+ },
+ {
+  "id": "d1-15",
+  "nivel": "A1",
+  "t": "Ich habe es schon gesehen.",
+  "pt": "Eu já vi isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10056640,
+   6310153
+  ],
+  "autores": [
+   "wolfgangth",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-16",
+  "nivel": "A1",
+  "t": "Ich habe eine Frage an dich.",
+  "pt": "Eu tenho uma pergunta para te fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1653552,
+   1653544
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-17",
+  "nivel": "A1",
+  "t": "Sie kam nicht vor zwei.",
+  "pt": "Ela não veio antes das duas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   594389,
+   983596
+  ],
+  "autores": [
+   "samueldora",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-18",
+  "nivel": "A1",
+  "t": "Was werdet ihr tun?",
+  "pt": "O que vocês vão fazer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1179209,
+   6277568
+  ],
+  "autores": [
+   "Sudajaengi",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-19",
+  "nivel": "A1",
+  "t": "Ich muss dich jetzt sehen.",
+  "pt": "Eu preciso te ver agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7556829,
+   7556635
+  ],
+  "autores": [
+   "Ricardo14",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-20",
+  "nivel": "A1",
+  "t": "Ich bin nicht wie du.",
+  "pt": "Eu não sou como você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1693229,
+   1648731
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-21",
+  "nivel": "A1",
+  "t": "Sie taten alles für uns.",
+  "pt": "Eles fizeram tudo por nós.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1944253,
+   8079605
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-22",
+  "nivel": "A1",
+  "t": "Ich will wissen, warum.",
+  "pt": "Eu quero saber o porquê.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3010331,
+   5209693
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-23",
+  "nivel": "A1",
+  "t": "Willst du nach Deutschland gehen?",
+  "pt": "Você quer ir para a Alemanha?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1766884,
+   7222195
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-24",
+  "nivel": "A1",
+  "t": "Ich werde es sagen.",
+  "pt": "Eu vou dizer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9941834,
+   3206495
+  ],
+  "autores": [
+   "Laoan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-25",
+  "nivel": "A1",
+  "t": "Ich liebe meine Frau.",
+  "pt": "Eu amo a minha mulher.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1021940,
+   1215848
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-26",
+  "nivel": "A1",
+  "t": "Hast du eine Frau?",
+  "pt": "Você tem esposa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1807954,
+   6014987
+  ],
+  "autores": [
+   "pne",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-27",
+  "nivel": "A1",
+  "t": "Das sieht einfach aus.",
+  "pt": "Parece fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8091124,
+   1693995
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-28",
+  "nivel": "A1",
+  "t": "Wie geht es meiner Frau?",
+  "pt": "Como está a minha esposa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   831280,
+   1275686
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-29",
+  "nivel": "A1",
+  "t": "Sollen wir jetzt gehen?",
+  "pt": "A gente vai agora?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1307172,
+   6920823
+  ],
+  "autores": [
+   "Esperantostern",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d1-30",
+  "nivel": "A1",
+  "t": "Ich will mein Geld jetzt.",
+  "pt": "Quero meu dinheiro agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13507806,
+   3490450
+  ],
+  "autores": [
+   "Vortarulo",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-31",
+  "nivel": "A1",
+  "t": "Ich will, dass Sie es selbst tun.",
+  "pt": "Eu quero que o senhor mesmo faça isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3363237,
+   8570367
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "marciodojr"
+  ]
+ },
+ {
+  "id": "d1-32",
+  "nivel": "A1",
+  "t": "Wir könnten das für dich tun.",
+  "pt": "Poderíamos fazer isso por você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7554947,
+   12340990
+  ],
+  "autores": [
+   "Purinho",
+   "VPZ"
+  ]
+ },
+ {
+  "id": "d1-33",
+  "nivel": "A1",
+  "t": "Ich bin nicht so wie ihr!",
+  "pt": "Eu não sou como vocês!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2813838,
+   1648731
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-34",
+  "nivel": "A1",
+  "t": "Das ist nicht das, was ich will.",
+  "pt": "Não é isso o que eu quero.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1897941,
+   6781204
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-35",
+  "nivel": "A1",
+  "t": "Alles hat seine Zeit.",
+  "pt": "Tudo tem seu tempo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   639750,
+   8550037
+  ],
+  "autores": [
+   "virgil",
+   "Adelpa"
+  ]
+ },
+ {
+  "id": "d1-36",
+  "nivel": "A1",
+  "t": "Ist es das, was du wolltest?",
+  "pt": "É isso o que você queria?",
+  "fonte": "Tatoeba",
+  "ids": [
+   942273,
+   1639363
+  ],
+  "autores": [
+   "Sudajaengi",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-37",
+  "nivel": "A1",
+  "t": "Das ist nicht sicher.",
+  "pt": "Isso não é seguro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2079881,
+   1707708
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-38",
+  "nivel": "A1",
+  "t": "Sie lieben Ihre Frau, oder?",
+  "pt": "O senhor ama a sua esposa, não ama?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11860953,
+   1694524
+  ],
+  "autores": [
+   "stickerkleber",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-39",
+  "nivel": "A1",
+  "t": "Wissen sie von uns?",
+  "pt": "Eles sabem de nós?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1839298,
+   11251099
+  ],
+  "autores": [
+   "Zaghawa",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-40",
+  "nivel": "A1",
+  "t": "Was würde ich ohne dich machen?",
+  "pt": "O que eu faria sem você?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1795818,
+   3629863
+  ],
+  "autores": [
+   "Tamy",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-41",
+  "nivel": "A1",
+  "t": "Wir haben nur drei Tage.",
+  "pt": "Temos apenas três dias.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2781718,
+   4339143
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "mervert1"
+  ]
+ },
+ {
+  "id": "d1-42",
+  "nivel": "A1",
+  "t": "Und wenn sie nein sagt?",
+  "pt": "E se ela disser que não?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2417530,
+   2418074
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d1-43",
+  "nivel": "A1",
+  "t": "Ich weiß nicht, wer sie ist.",
+  "pt": "Não sei quem ela é.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2807645,
+   2814328
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-44",
+  "nivel": "A1",
+  "t": "Wir arbeiten für Sie.",
+  "pt": "Nós trabalhamos para o senhor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3128359,
+   8171143
+  ],
+  "autores": [
+   "samueldora",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-45",
+  "nivel": "A1",
+  "t": "Das ist für dich.",
+  "pt": "Isto é para você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   396854,
+   10251601
+  ],
+  "autores": [
+   "MikeMolto",
+   "gprestes"
+  ]
+ },
+ {
+  "id": "d1-46",
+  "nivel": "A1",
+  "t": "Das ist nichts für mich.",
+  "pt": "Isso não é para mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   443946,
+   2937246
+  ],
+  "autores": [
+   "Espi",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-47",
+  "nivel": "A1",
+  "t": "Willst du wirklich nichts haben?",
+  "pt": "Você não quer nada mesmo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3897494,
+   4599457
+  ],
+  "autores": [
+   "Miyako",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d1-48",
+  "nivel": "A1",
+  "t": "Warum tun sie das?",
+  "pt": "Por que eles estão fazendo isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1690503,
+   1693968
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-49",
+  "nivel": "A1",
+  "t": "Mir geht's nicht gut.",
+  "pt": "Estou mal.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1186165,
+   1388535
+  ],
+  "autores": [
+   "Sudajaengi",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d1-50",
+  "nivel": "A1",
+  "t": "Ich konnte nichts machen.",
+  "pt": "Eu não pude fazer nada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13709518,
+   8591724
+  ],
+  "autores": [
+   "Waldelfe",
+   "arademaker"
+  ]
+ },
+ {
+  "id": "d1-51",
+  "nivel": "A1",
+  "t": "Was hat sie dir gesagt?",
+  "pt": "O que foi que ela te disse?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3608152,
+   5675574
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-52",
+  "nivel": "A1",
+  "t": "Ich wusste nicht, was ich tat.",
+  "pt": "Eu não sabia o que estava fazendo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3536367,
+   6377326
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-53",
+  "nivel": "A1",
+  "t": "Wir müssen besser werden.",
+  "pt": "Nós temos de melhorar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13248121,
+   5121157
+  ],
+  "autores": [
+   "Waldelfe",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-54",
+  "nivel": "A1",
+  "t": "Heute habe ich nichts zu tun.",
+  "pt": "Não tenho nada para fazer hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9939186,
+   9936870
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-55",
+  "nivel": "A1",
+  "t": "Weiß jemand, wo sie ist?",
+  "pt": "Alguém sabe onde ela está?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12431440,
+   8068780
+  ],
+  "autores": [
+   "Waldelfe",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-56",
+  "nivel": "A1",
+  "t": "Ohne dich kann ich nicht leben.",
+  "pt": "Não posso viver sem você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   450272,
+   974384
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-57",
+  "nivel": "A1",
+  "t": "Ja, wir haben zwei Kinder.",
+  "pt": "Sim, temos dois filhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3085330,
+   3085578
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-58",
+  "nivel": "A1",
+  "t": "Ja, es ist dort.",
+  "pt": "Sim, está ali.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9976123,
+   4638162
+  ],
+  "autores": [
+   "Laoan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-59",
+  "nivel": "A1",
+  "t": "Sie sind sehr gut.",
+  "pt": "O senhor é muito bom.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4343372,
+   5949378
+  ],
+  "autores": [
+   "Zaghawa",
+   "sjaelsamlaren"
+  ]
+ },
+ {
+  "id": "d1-60",
+  "nivel": "A1",
+  "t": "Wie hast du das getan?",
+  "pt": "Como você fez isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   899770,
+   1150441
+  ],
+  "autores": [
+   "Esperantostern",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d1-61",
+  "nivel": "A1",
+  "t": "Weißt du, wo meine Uhr ist?",
+  "pt": "Você sabe onde está o meu relógio?",
+  "fonte": "Tatoeba",
+  "ids": [
+   537796,
+   406470
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-62",
+  "nivel": "A1",
+  "t": "Was hast du zu der Zeit gemacht?",
+  "pt": "O que você estava fazendo naquele momento?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1260978,
+   8871781
+  ],
+  "autores": [
+   "Esperantostern",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d1-63",
+  "nivel": "A1",
+  "t": "Du hast das gemacht.",
+  "pt": "Você fez isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9941811,
+   2701741
+  ],
+  "autores": [
+   "Laoan",
+   "loplop"
+  ]
+ },
+ {
+  "id": "d1-64",
+  "nivel": "A1",
+  "t": "Was haben sie gemacht?",
+  "pt": "O que eles fizeram?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2275190,
+   5152419
+  ],
+  "autores": [
+   "Espi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-65",
+  "nivel": "A1",
+  "t": "Wissen Sie, wie man das macht?",
+  "pt": "O senhor sabe como se faz isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6378268,
+   6378274
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-66",
+  "nivel": "A1",
+  "t": "Wir gehen nicht, oder?",
+  "pt": "Nós não vamos, não é?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6624835,
+   6781857
+  ],
+  "autores": [
+   "Felixjp",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-67",
+  "nivel": "A1",
+  "t": "Sie muss Arbeit finden.",
+  "pt": "Ela precisa encontrar trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2736035,
+   12350870
+  ],
+  "autores": [
+   "Zaghawa",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-68",
+  "nivel": "A1",
+  "t": "Wer ist dieser Mann?",
+  "pt": "Quem é esse homem?",
+  "fonte": "Tatoeba",
+  "ids": [
+   450131,
+   1236716
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-69",
+  "nivel": "A1",
+  "t": "Danke, dass es dich gibt.",
+  "pt": "Obrigado por você existir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3483611,
+   6201777
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-70",
+  "nivel": "A1",
+  "t": "Geht Ihre Uhr richtig?",
+  "pt": "Seu relógio está certo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2605797,
+   2605659
+  ],
+  "autores": [
+   "brauchinet",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-71",
+  "nivel": "A1",
+  "t": "Kann ich zur Arbeit gehen?",
+  "pt": "Posso ir ao trabalho?",
+  "fonte": "Tatoeba",
+  "ids": [
+   452510,
+   6012295
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "neri"
+  ]
+ },
+ {
+  "id": "d1-72",
+  "nivel": "A1",
+  "t": "Was kann ich für dich tun?",
+  "pt": "Em que posso te ajudar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6015744,
+   2610186
+  ],
+  "autores": [
+   "christian63",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-73",
+  "nivel": "A1",
+  "t": "Was gibt's dazu noch zu sagen?",
+  "pt": "O que mais há para dizer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6200884,
+   6200954
+  ],
+  "autores": [
+   "ruth_tatoeba",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-74",
+  "nivel": "A1",
+  "t": "Wo ist der Hammer?",
+  "pt": "Onde está o martelo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4073179,
+   4087558
+  ],
+  "autores": [
+   "felvideki",
+   "Antoniocjf"
+  ]
+ },
+ {
+  "id": "d1-75",
+  "nivel": "A1",
+  "t": "Es ist nicht einfach.",
+  "pt": "Isso não é fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3672361,
+   3665285
+  ],
+  "autores": [
+   "Tamy",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-76",
+  "nivel": "A1",
+  "t": "Sie kommt nur, wenn er auch kommt.",
+  "pt": "Ela só virá se ele também vier.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13248072,
+   2436328
+  ],
+  "autores": [
+   "Waldelfe",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-77",
+  "nivel": "A1",
+  "t": "Der Mann hat recht.",
+  "pt": "O homem tem razão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1139109,
+   5279957
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-78",
+  "nivel": "A1",
+  "t": "Gib mir einen Hammer.",
+  "pt": "Me dá um martelo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12531100,
+   2453895
+  ],
+  "autores": [
+   "mayabe",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-79",
+  "nivel": "A1",
+  "t": "Mit wem wolltest du das tun?",
+  "pt": "Com quem você queria fazer aquilo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12536966,
+   6982925
+  ],
+  "autores": [
+   "Waldelfe",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-80",
+  "nivel": "A1",
+  "t": "Wir werden diesen Weg gehen.",
+  "pt": "Nós vamos por esse caminho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4542472,
+   4542064
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d1-81",
+  "nivel": "A1",
+  "t": "Es ist ein Uhr.",
+  "pt": "É uma hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   924875,
+   875817
+  ],
+  "autores": [
+   "Sudajaengi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-82",
+  "nivel": "A1",
+  "t": "Was macht das Leben?",
+  "pt": "Como vai a vida?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2771762,
+   2550503
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-83",
+  "nivel": "A1",
+  "t": "Das geht dich nichts an.",
+  "pt": "Isso não é da sua conta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   815480,
+   6821180
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "Adelpa"
+  ]
+ },
+ {
+  "id": "d1-84",
+  "nivel": "A1",
+  "t": "Wir sind zusammen gegangen.",
+  "pt": "Nós fomos juntos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1918742,
+   7993303
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d1-85",
+  "nivel": "A1",
+  "t": "Hast du gesehen, was ich gesehen habe?",
+  "pt": "Você viu o que eu vi?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1841944,
+   6122640
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-86",
+  "nivel": "A1",
+  "t": "Wir müssen etwas tun.",
+  "pt": "Precisamos fazer algo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   912902,
+   1801722
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-87",
+  "nivel": "A1",
+  "t": "Kommst du mit mir?",
+  "pt": "Você vem comigo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   523466,
+   974632
+  ],
+  "autores": [
+   "MUIRIEL",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-88",
+  "nivel": "A1",
+  "t": "Haben Sie das wirklich gesagt?",
+  "pt": "O senhor disse isso mesmo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3532953,
+   7740539
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-89",
+  "nivel": "A1",
+  "t": "Es ist fast drei Uhr.",
+  "pt": "São quase três horas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4776769,
+   5250439
+  ],
+  "autores": [
+   "Germic",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-90",
+  "nivel": "A1",
+  "t": "Das hast du nicht gesagt.",
+  "pt": "Você não disse isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2447096,
+   6172307
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-91",
+  "nivel": "A1",
+  "t": "Das ist doch kein Leben!",
+  "pt": "Isso não é vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1241835,
+   8091261
+  ],
+  "autores": [
+   "Esperantostern",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d1-92",
+  "nivel": "A1",
+  "t": "Er hat bereits ja gesagt.",
+  "pt": "Ele já disse que sim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   717339,
+   384804
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-93",
+  "nivel": "A1",
+  "t": "Tu mit ihm, was du willst.",
+  "pt": "Faça o que quiser com ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4977140,
+   1608188
+  ],
+  "autores": [
+   "Dunameitor1",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-94",
+  "nivel": "A1",
+  "t": "Aber nur wenige Menschen wissen das.",
+  "pt": "Mas só poucas pessoas sabem disso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2422471,
+   12350964
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-95",
+  "nivel": "A1",
+  "t": "Darf ich noch eine Frage stellen?",
+  "pt": "Posso fazer mais uma pergunta?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10172710,
+   6804735
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-96",
+  "nivel": "A1",
+  "t": "Wir leben in einer schönen Stadt.",
+  "pt": "Moramos numa cidade bonita.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6724487,
+   6714443
+  ],
+  "autores": [
+   "Balamax",
+   "Balamax"
+  ]
+ },
+ {
+  "id": "d1-97",
+  "nivel": "A1",
+  "t": "Nun lass mal sehen, was du kannst!",
+  "pt": "Agora mostra o que você sabe fazer!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1698860,
+   1697904
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-98",
+  "nivel": "A1",
+  "t": "Es geht ihr heute viel besser.",
+  "pt": "Ela está muito melhor hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   600458,
+   2405359
+  ],
+  "autores": [
+   "Manfredo",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-99",
+  "nivel": "A1",
+  "t": "Wie lange bist du schon hier?",
+  "pt": "Há quanto tempo você já está aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1383453,
+   2222705
+  ],
+  "autores": [
+   "Manfredo",
+   "Matheus"
+  ]
+ },
+ {
+  "id": "d1-100",
+  "nivel": "A1",
+  "t": "Haben Sie es gesehen?",
+  "pt": "O senhor viu isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1521273,
+   1457028
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-101",
+  "nivel": "A1",
+  "t": "Es gibt nichts zu tun.",
+  "pt": "Não há nada a fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3135569,
+   2930344
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-102",
+  "nivel": "A1",
+  "t": "Was für ein guter Tag!",
+  "pt": "Que dia bom!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2125478,
+   5278968
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-103",
+  "nivel": "A1",
+  "t": "Jetzt ist alles gut.",
+  "pt": "Agora tudo está bem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   891374,
+   390893
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-104",
+  "nivel": "A1",
+  "t": "Hier muss es sein.",
+  "pt": "Deve ser aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6169648,
+   6170846
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-105",
+  "nivel": "A1",
+  "t": "Sie ist besser als ich.",
+  "pt": "Ela é melhor que eu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13994365,
+   13994545
+  ],
+  "autores": [
+   "mhr",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d1-106",
+  "nivel": "A1",
+  "t": "Sie lebt in einer anderen Stadt.",
+  "pt": "Ela mora em outra cidade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6314215,
+   6317217
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-107",
+  "nivel": "A1",
+  "t": "Was machen sie da?",
+  "pt": "O que eles estão fazendo lá?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2818940,
+   6805929
+  ],
+  "autores": [
+   "Zaghawa",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-108",
+  "nivel": "A1",
+  "t": "Seid ihr noch hier?",
+  "pt": "Vocês ainda estão aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2329023,
+   11243532
+  ],
+  "autores": [
+   "BraveSentry",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-109",
+  "nivel": "A1",
+  "t": "Wir können es jetzt gleich tun.",
+  "pt": "Podemos fazer isso agora mesmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1699296,
+   1701028
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-110",
+  "nivel": "A1",
+  "t": "Wir hatten kein Geld.",
+  "pt": "Não tínhamos dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8323045,
+   12338160
+  ],
+  "autores": [
+   "Luiaard",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-111",
+  "nivel": "A1",
+  "t": "Was hat der Mann gesagt?",
+  "pt": "O que o homem disse?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2137853,
+   2137890
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-112",
+  "nivel": "A1",
+  "t": "Ist das alles, was du hast?",
+  "pt": "Isso é tudo o que você tem?",
+  "fonte": "Tatoeba",
+  "ids": [
+   774161,
+   869534
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-113",
+  "nivel": "A1",
+  "t": "Alles, was ich will, ist Geld.",
+  "pt": "Tudo o que eu quero é dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9611415,
+   1291540
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-114",
+  "nivel": "A1",
+  "t": "Wir haben unsere Arbeit gemacht.",
+  "pt": "Fizemos nosso trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10033129,
+   10033119
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-115",
+  "nivel": "A1",
+  "t": "Danke, dass du nichts gesagt hast!",
+  "pt": "Obrigado por não dizer nada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2841087,
+   4989079
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "th78952"
+  ]
+ },
+ {
+  "id": "d1-116",
+  "nivel": "A1",
+  "t": "Heute ist der erste Tag.",
+  "pt": "Hoje é o primeiro dia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13213236,
+   10652581
+  ],
+  "autores": [
+   "Yorwba",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d1-117",
+  "nivel": "A1",
+  "t": "Das kann ich auch.",
+  "pt": "Eu também posso fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4296055,
+   4297054
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-118",
+  "nivel": "A1",
+  "t": "Was hast du getan?",
+  "pt": "O que você fez?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1791563,
+   2707190
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-119",
+  "nivel": "A1",
+  "t": "Wir haben gar nichts gemacht!",
+  "pt": "Nós não fizemos nada!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1870241,
+   1869621
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-120",
+  "nivel": "A1",
+  "t": "Das wird nie enden.",
+  "pt": "Isso nunca vai acabar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   88,
+   395137
+  ],
+  "autores": [
+   "ludoviko",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-121",
+  "nivel": "A1",
+  "t": "Jeden Tag das Gleiche!",
+  "pt": "Todo dia é a mesma coisa!",
+  "fonte": "Tatoeba",
+  "ids": [
+   5961362,
+   5959188
+  ],
+  "autores": [
+   "brauchinet",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d1-122",
+  "nivel": "A1",
+  "t": "Nein, ich weiß es nicht.",
+  "pt": "Não, eu não sei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   560890,
+   2599055
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-123",
+  "nivel": "A1",
+  "t": "Was sind denn das da für Leute?",
+  "pt": "Quem são aquelas pessoas?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10956197,
+   13996095
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d1-124",
+  "nivel": "A1",
+  "t": "Es ist nicht das erste Mal.",
+  "pt": "Não é a primeira vez.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7022194,
+   2440848
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "vitorsuzukawa"
+  ]
+ },
+ {
+  "id": "d1-125",
+  "nivel": "A1",
+  "t": "Jetzt ist es schon fast ein Uhr.",
+  "pt": "Agora já é quase uma hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2575994,
+   5250466
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-126",
+  "nivel": "A1",
+  "t": "Ist er schon besser?",
+  "pt": "Ele já está melhor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9503151,
+   7704210
+  ],
+  "autores": [
+   "alexmaur",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d1-127",
+  "nivel": "A1",
+  "t": "Wer hat dir das gegeben?",
+  "pt": "Quem te deu isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1839851,
+   4589676
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-128",
+  "nivel": "A1",
+  "t": "Er wusste, was er tat.",
+  "pt": "Ele sabia o que estava fazendo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13998334,
+   13998397
+  ],
+  "autores": [
+   "Vortarulo",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d1-129",
+  "nivel": "A1",
+  "t": "Du hast ihr alles gegeben.",
+  "pt": "Você deu tudo a ela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10768015,
+   10768001
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-130",
+  "nivel": "A1",
+  "t": "Wisst ihr, was er gemacht hat?",
+  "pt": "Vocês sabem o que ele fez?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9502449,
+   6998009
+  ],
+  "autores": [
+   "alexmaur",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d1-131",
+  "nivel": "A1",
+  "t": "Warum sollten Sie so etwas tun?",
+  "pt": "Por que o senhor faria tal coisa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6294236,
+   6294241
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-132",
+  "nivel": "A1",
+  "t": "Wie wird sie das machen?",
+  "pt": "Como ela fará isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   13102396,
+   8062372
+  ],
+  "autores": [
+   "brauchinet",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-133",
+  "nivel": "A1",
+  "t": "Sie hat nichts gesagt.",
+  "pt": "Ela não disse nada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   665976,
+   1235274
+  ],
+  "autores": [
+   "Zaghawa",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-134",
+  "nivel": "A1",
+  "t": "Bist du zum ersten Mal hier?",
+  "pt": "É a sua primeira vez aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4164009,
+   5987876
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-135",
+  "nivel": "A1",
+  "t": "Was macht das alles zusammen?",
+  "pt": "Quanto custa isso ao todo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1801594,
+   1801599
+  ],
+  "autores": [
+   "Tamy",
+   "Tamy"
+  ]
+ },
+ {
+  "id": "d1-136",
+  "nivel": "A1",
+  "t": "Es geht mir schon besser.",
+  "pt": "Eu já estou me sentindo melhor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2345531,
+   2430303
+  ],
+  "autores": [
+   "christian42",
+   "marcospcruz"
+  ]
+ },
+ {
+  "id": "d1-137",
+  "nivel": "A1",
+  "t": "Es ist ein schöner Tag.",
+  "pt": "É um belo dia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   362175,
+   2431632
+  ],
+  "autores": [
+   "Wolf",
+   "Sadness"
+  ]
+ },
+ {
+  "id": "d1-138",
+  "nivel": "A1",
+  "t": "Keiner wusste, was er sagen sollte.",
+  "pt": "Ninguém sabia o que dizer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4772370,
+   2091790
+  ],
+  "autores": [
+   "Tamy",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d1-139",
+  "nivel": "A1",
+  "t": "Du musst das tun.",
+  "pt": "Você tem de fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8163458,
+   3435711
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-140",
+  "nivel": "A1",
+  "t": "Vielleicht weiß ich etwas.",
+  "pt": "Talvez eu saiba alguma coisa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12274807,
+   11814869
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-141",
+  "nivel": "A1",
+  "t": "Du weißt, was du zu tun hast.",
+  "pt": "Você sabe o que tem que fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1391275,
+   1390874
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-142",
+  "nivel": "A1",
+  "t": "Er möchte nur das Beste.",
+  "pt": "Ele só quer o melhor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1708663,
+   2057189
+  ],
+  "autores": [
+   "Esperantostern",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-143",
+  "nivel": "A1",
+  "t": "Das tut mir gut!",
+  "pt": "Isso me faz bem!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1791770,
+   1791773
+  ],
+  "autores": [
+   "Tamy",
+   "Tamy"
+  ]
+ },
+ {
+  "id": "d1-144",
+  "nivel": "A1",
+  "t": "Was will er damit machen?",
+  "pt": "O que ele pretende fazer com isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9942112,
+   9940503
+  ],
+  "autores": [
+   "Laoan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-145",
+  "nivel": "A1",
+  "t": "Komm, so schnell du kannst.",
+  "pt": "Venha o mais rápido possível.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3932287,
+   4513067
+  ],
+  "autores": [
+   "pne",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-146",
+  "nivel": "A1",
+  "t": "Sie ist meine Frau.",
+  "pt": "Ela é a minha esposa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1325181,
+   6014975
+  ],
+  "autores": [
+   "Vortarulo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-147",
+  "nivel": "A1",
+  "t": "Sie ist meine erste Liebe.",
+  "pt": "Ela é o meu primeiro amor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1152559,
+   1470073
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-148",
+  "nivel": "A1",
+  "t": "Das hier ist kein Spiel.",
+  "pt": "Isto não é um jogo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1649024,
+   1900401
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-149",
+  "nivel": "A1",
+  "t": "Waren viele Frauen da?",
+  "pt": "Havia muitas mulheres lá?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11056047,
+   11055849
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-150",
+  "nivel": "A1",
+  "t": "Wie schön du bist!",
+  "pt": "Como você é bonita!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1266,
+   418143
+  ],
+  "autores": [
+   "MUIRIEL",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-01",
+  "nivel": "A2",
+  "t": "Dieses Buch ist sehr gut.",
+  "pt": "Este livro é muito bom.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2880099,
+   1587039
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-02",
+  "nivel": "A2",
+  "t": "Fahr nicht mit dem Auto!",
+  "pt": "Não vá de carro!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2188140,
+   2188125
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-03",
+  "nivel": "A2",
+  "t": "Deshalb wollte ich mit Ihnen sprechen.",
+  "pt": "Era por isso que eu queria falar com o senhor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3745951,
+   6192352
+  ],
+  "autores": [
+   "emukah",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-04",
+  "nivel": "A2",
+  "t": "Ist es zu weit, um zu laufen?",
+  "pt": "É longe demais para ir a pé?",
+  "fonte": "Tatoeba",
+  "ids": [
+   714083,
+   7536735
+  ],
+  "autores": [
+   "Manfredo",
+   "joao7889"
+  ]
+ },
+ {
+  "id": "d2-05",
+  "nivel": "A2",
+  "t": "Sie hat mich zwei Stunden lang dort stehen lassen.",
+  "pt": "Ela me deixou lá de pé por duas horas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2197549,
+   5952256
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "sjaelsamlaren"
+  ]
+ },
+ {
+  "id": "d2-06",
+  "nivel": "A2",
+  "t": "Hast du vor, bis zehn Uhr zu arbeiten?",
+  "pt": "Você pretende trabalhar até as dez?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7354179,
+   2094153
+  ],
+  "autores": [
+   "Yorwba",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-07",
+  "nivel": "A2",
+  "t": "Mein Freund hatte mehr Glück als ich.",
+  "pt": "Meu amigo teve mais sorte que eu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4417728,
+   1218505
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-08",
+  "nivel": "A2",
+  "t": "Du bist fünf Jahre alt.",
+  "pt": "Você tem cinco anos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9602722,
+   9602651
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-09",
+  "nivel": "A2",
+  "t": "Ich zeige dir gern, wie das geht.",
+  "pt": "Eu te mostro com prazer como se faz.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12330931,
+   6677809
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-10",
+  "nivel": "A2",
+  "t": "Sie wollen mit dir reden.",
+  "pt": "Eles querem falar com você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5173027,
+   5165789
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-11",
+  "nivel": "A2",
+  "t": "Ich habe den ganzen Tag nichts gegessen.",
+  "pt": "Eu não comi o dia todo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12816682,
+   6957622
+  ],
+  "autores": [
+   "Waldelfe",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-12",
+  "nivel": "A2",
+  "t": "Diese Bücher sind sehr alt.",
+  "pt": "Estes livros são muito velhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1922924,
+   2599181
+  ],
+  "autores": [
+   "Espi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-13",
+  "nivel": "A2",
+  "t": "Dieser Junge hat keine Eltern.",
+  "pt": "Este menino não tem pais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6313394,
+   6313506
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-14",
+  "nivel": "A2",
+  "t": "Das dürfen Sie nie vergessen!",
+  "pt": "O senhor nunca pode esquecer isso!",
+  "fonte": "Tatoeba",
+  "ids": [
+   3626043,
+   7192423
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-15",
+  "nivel": "A2",
+  "t": "Warum ist dir das so wichtig?",
+  "pt": "Por que isso é tão importante para você?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3730808,
+   7341546
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-16",
+  "nivel": "A2",
+  "t": "Denkst du, dass du mich wirklich kennst?",
+  "pt": "Você acha que me conhece mesmo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4907234,
+   4062927
+  ],
+  "autores": [
+   "Manfredo",
+   "mervert1"
+  ]
+ },
+ {
+  "id": "d2-17",
+  "nivel": "A2",
+  "t": "Sie ist nicht das, was sie zu sein scheint.",
+  "pt": "Ela não é o que parece ser.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1592986,
+   1141616
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-18",
+  "nivel": "A2",
+  "t": "Kann ich dir irgendwie helfen?",
+  "pt": "Posso te ajudar de alguma forma?",
+  "fonte": "Tatoeba",
+  "ids": [
+   545746,
+   405620
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-19",
+  "nivel": "A2",
+  "t": "Er wollte seinen Freunden helfen.",
+  "pt": "Ele queria ajudar os amigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2650201,
+   12553313
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d2-20",
+  "nivel": "A2",
+  "t": "Sie wissen, dass ich älter als sie bin.",
+  "pt": "Eles sabem que eu sou mais velho que eles.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11378798,
+   11917151
+  ],
+  "autores": [
+   "mayabe",
+   "juniorklaar"
+  ]
+ },
+ {
+  "id": "d2-21",
+  "nivel": "A2",
+  "t": "Wie lange bist du geblieben?",
+  "pt": "Quanto tempo você ficou?",
+  "fonte": "Tatoeba",
+  "ids": [
+   175,
+   404971
+  ],
+  "autores": [
+   "MUIRIEL",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-22",
+  "nivel": "A2",
+  "t": "Danke, dass du an mich denkst.",
+  "pt": "Obrigado por pensar em mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6287074,
+   6163023
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-23",
+  "nivel": "A2",
+  "t": "Ich sehe keine andere Möglichkeit.",
+  "pt": "Eu não vejo outra possibilidade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2736924,
+   6694925
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d2-24",
+  "nivel": "A2",
+  "t": "Deutsch wird nicht nur in Deutschland gesprochen.",
+  "pt": "O alemão não é falado só na Alemanha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2769783,
+   2433948
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-25",
+  "nivel": "A2",
+  "t": "Ich weiß nicht, warum du mir nicht schreibst.",
+  "pt": "Não sei por que você não me escreve.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11081143,
+   11081127
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-26",
+  "nivel": "A2",
+  "t": "Du weißt nicht, was wichtig ist.",
+  "pt": "Você não sabe o que é importante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13251935,
+   13253827
+  ],
+  "autores": [
+   "Biderl",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-27",
+  "nivel": "A2",
+  "t": "Ja, sie ist zu Hause.",
+  "pt": "Sim, ela está em casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11505865,
+   1146729
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d2-28",
+  "nivel": "A2",
+  "t": "Ich bin sicher, du hast meinen Vater gekannt.",
+  "pt": "Tenho certeza de que você conheceu meu pai.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4267201,
+   6307500
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-29",
+  "nivel": "A2",
+  "t": "Es gibt keinen Grund für mich, das zu tun.",
+  "pt": "Não há motivo para que eu faça isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8064840,
+   8693865
+  ],
+  "autores": [
+   "driini",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-30",
+  "nivel": "A2",
+  "t": "Ich weiß, dass du gerade ein Buch schreibst.",
+  "pt": "Eu sei que você está escrevendo um livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4453631,
+   2682120
+  ],
+  "autores": [
+   "rocco_granata",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-31",
+  "nivel": "A2",
+  "t": "Ich kenne nicht so viele Leute wie du.",
+  "pt": "Eu não conheço tantas pessoas quanto você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7445647,
+   7445639
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-32",
+  "nivel": "A2",
+  "t": "Warum hast du dieses Buch geschrieben?",
+  "pt": "Por que você escreveu este livro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6399134,
+   6400572
+  ],
+  "autores": [
+   "Manfredo",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-33",
+  "nivel": "A2",
+  "t": "Er arbeitet immer noch, trotz seines Alters.",
+  "pt": "Ele ainda trabalha, apesar da idade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3966750,
+   3967183
+  ],
+  "autores": [
+   "pne",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-34",
+  "nivel": "A2",
+  "t": "Der Film ist nicht so gut wie das Buch.",
+  "pt": "O filme não é tão bom quanto o livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7260622,
+   7259684
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-35",
+  "nivel": "A2",
+  "t": "In der Kunst ist das Einfache immer das Schönste.",
+  "pt": "Na arte, o simples é sempre o mais bonito.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1311078,
+   4292928
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-36",
+  "nivel": "A2",
+  "t": "Was sie sagt, ist sehr wichtig.",
+  "pt": "O que ela diz é muito importante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13541375,
+   5303789
+  ],
+  "autores": [
+   "Waldelfe",
+   "Nordland"
+  ]
+ },
+ {
+  "id": "d2-37",
+  "nivel": "A2",
+  "t": "Ich weiß nicht, wieso ich hier bin.",
+  "pt": "Não sei por que estou aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2865746,
+   6373456
+  ],
+  "autores": [
+   "Aru",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-38",
+  "nivel": "A2",
+  "t": "Warum habe ich nicht so einen Freund?",
+  "pt": "Por que eu não tenho um amigo assim?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6138520,
+   6138544
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-39",
+  "nivel": "A2",
+  "t": "Alles, was ich habe, ist ein Buch.",
+  "pt": "Tudo o que eu tenho é um livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1344050,
+   999718
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-40",
+  "nivel": "A2",
+  "t": "Kennst du jemanden, der fünf Sprachen spricht?",
+  "pt": "Você conhece alguém que fale cinco idiomas?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2770732,
+   2764629
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-41",
+  "nivel": "A2",
+  "t": "Ich werde an deine Worte denken.",
+  "pt": "Vou me lembrar das suas palavras.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1097446,
+   8675939
+  ],
+  "autores": [
+   "Espi",
+   "maily"
+  ]
+ },
+ {
+  "id": "d2-42",
+  "nivel": "A2",
+  "t": "Es ist wichtig, viele Bücher zu lesen.",
+  "pt": "É importante ler muitos livros.",
+  "fonte": "Tatoeba",
+  "ids": [
+   631800,
+   1491787
+  ],
+  "autores": [
+   "BraveSentry",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-43",
+  "nivel": "A2",
+  "t": "Ich möchte wirklich deine Hand halten.",
+  "pt": "Eu queria muito segurar a sua mão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8834189,
+   9101406
+  ],
+  "autores": [
+   "wolfgangth",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-44",
+  "nivel": "A2",
+  "t": "Heute gehe ich nicht zur Kirche.",
+  "pt": "Hoje eu não vou à igreja.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10218849,
+   7814575
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-45",
+  "nivel": "A2",
+  "t": "Ich komme aus einer kleinen Familie.",
+  "pt": "Eu venho de uma família pequena.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8082449,
+   6054870
+  ],
+  "autores": [
+   "Luiaard",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-46",
+  "nivel": "A2",
+  "t": "In welche Richtung ist er gegangen?",
+  "pt": "Para que lado ele foi?",
+  "fonte": "Tatoeba",
+  "ids": [
+   812661,
+   2973970
+  ],
+  "autores": [
+   "Zaghawa",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-47",
+  "nivel": "A2",
+  "t": "Mein Vater fährt sehr gut.",
+  "pt": "Meu pai dirige muito bem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   510952,
+   945733
+  ],
+  "autores": [
+   "Espi",
+   "jeh"
+  ]
+ },
+ {
+  "id": "d2-48",
+  "nivel": "A2",
+  "t": "Eine andere Chance werden wir nicht bekommen.",
+  "pt": "Outra chance nós não teremos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6175932,
+   6176224
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-49",
+  "nivel": "A2",
+  "t": "Wenn ich nur Auto fahren könnte!",
+  "pt": "Ah, se eu soubesse dirigir!",
+  "fonte": "Tatoeba",
+  "ids": [
+   731274,
+   1368127
+  ],
+  "autores": [
+   "Manfredo",
+   "lexinternacia"
+  ]
+ },
+ {
+  "id": "d2-50",
+  "nivel": "A2",
+  "t": "Guten Tag, mit wem spreche ich?",
+  "pt": "Bom dia. Com quem eu falo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3752166,
+   5278987
+  ],
+  "autores": [
+   "Jens_Odo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-51",
+  "nivel": "A2",
+  "t": "Ich verstehe nicht, was er sagen will.",
+  "pt": "Eu não entendo o que ele quer dizer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9942095,
+   9942014
+  ],
+  "autores": [
+   "Laoan",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-52",
+  "nivel": "A2",
+  "t": "Ich weiß, wie ich dir helfen kann.",
+  "pt": "Eu sei como te ajudar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10133825,
+   10133458
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "pedromarques"
+  ]
+ },
+ {
+  "id": "d2-53",
+  "nivel": "A2",
+  "t": "Sie hat das Buch nicht gelesen.",
+  "pt": "Ela não leu o livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   601465,
+   1005325
+  ],
+  "autores": [
+   "BraveSentry",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-54",
+  "nivel": "A2",
+  "t": "Ich habe keine Freundin mehr.",
+  "pt": "Eu não tenho mais namorada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10226166,
+   5055657
+  ],
+  "autores": [
+   "wolfgangth",
+   "hiroy"
+  ]
+ },
+ {
+  "id": "d2-55",
+  "nivel": "A2",
+  "t": "Der Mann sieht einen Film.",
+  "pt": "O homem está assistindo a um filme.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1427208,
+   5279979
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-56",
+  "nivel": "A2",
+  "t": "Weißt du, wo ich dieses Buch lesen kann?",
+  "pt": "Você sabe onde posso ler esse livro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4850235,
+   4853064
+  ],
+  "autores": [
+   "Esperantostern",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d2-57",
+  "nivel": "A2",
+  "t": "Es ist ganz so, wie ich dachte.",
+  "pt": "É exatamente como eu pensava.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1608102,
+   1609062
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-58",
+  "nivel": "A2",
+  "t": "Sorge dich nicht um deine Familie.",
+  "pt": "Não se preocupe com sua família.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6214233,
+   6214252
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-59",
+  "nivel": "A2",
+  "t": "Das Schönste, was man haben kann, sind gute Freunde.",
+  "pt": "A melhor coisa que se pode ter são bons amigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6901031,
+   6935581
+  ],
+  "autores": [
+   "ruth_tatoeba",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-60",
+  "nivel": "A2",
+  "t": "Sie möchte heute nicht zur Schule gehen.",
+  "pt": "Hoje ela não quer ir para a escola.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7712169,
+   8180255
+  ],
+  "autores": [
+   "wolfgangth",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-61",
+  "nivel": "A2",
+  "t": "Machen wir nach dem Film weiter.",
+  "pt": "Vamos continuar depois do filme.",
+  "fonte": "Tatoeba",
+  "ids": [
+   14014929,
+   990230
+  ],
+  "autores": [
+   "Vortarulo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-62",
+  "nivel": "A2",
+  "t": "Ihr habt Angst vor ihm.",
+  "pt": "Vocês têm medo dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   755393,
+   6324935
+  ],
+  "autores": [
+   "Zaghawa",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-63",
+  "nivel": "A2",
+  "t": "Warum gehen Sie heute nicht früher nach Hause?",
+  "pt": "Por que o senhor não vai mais cedo para casa hoje?",
+  "fonte": "Tatoeba",
+  "ids": [
+   798276,
+   8002508
+  ],
+  "autores": [
+   "Hans_Adler",
+   "maily"
+  ]
+ },
+ {
+  "id": "d2-64",
+  "nivel": "A2",
+  "t": "Wann hast du ihn gesehen?",
+  "pt": "Quando você o viu?",
+  "fonte": "Tatoeba",
+  "ids": [
+   633629,
+   1557828
+  ],
+  "autores": [
+   "Dejo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-65",
+  "nivel": "A2",
+  "t": "Du solltest in der Schule bleiben.",
+  "pt": "Você deveria ficar na escola.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13683751,
+   2442778
+  ],
+  "autores": [
+   "Vortarulo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-66",
+  "nivel": "A2",
+  "t": "Sie gab ihm ein Buch.",
+  "pt": "Ela deu um livro a ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   911007,
+   891310
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-67",
+  "nivel": "A2",
+  "t": "Es gibt viele Städte in diesem Land.",
+  "pt": "Há muitas cidades neste país.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13561995,
+   2606087
+  ],
+  "autores": [
+   "Vortarulo",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-68",
+  "nivel": "A2",
+  "t": "Wo ist sein Vater jetzt?",
+  "pt": "Onde está o pai dele agora?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1940201,
+   1940188
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-69",
+  "nivel": "A2",
+  "t": "Warum habe ich daran nicht früher gedacht?",
+  "pt": "Por que não pensei nisso antes?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9386203,
+   9380189
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-70",
+  "nivel": "A2",
+  "t": "Sprichst du mehr als drei Sprachen?",
+  "pt": "Você fala mais de três línguas?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6162669,
+   6163160
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-71",
+  "nivel": "A2",
+  "t": "Meine besten Freunde waren Bücher.",
+  "pt": "Meus melhores amigos eram livros.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13998590,
+   13998880
+  ],
+  "autores": [
+   "mhr",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d2-72",
+  "nivel": "A2",
+  "t": "Sie ist zwei Jahre älter als er.",
+  "pt": "Ela é dois anos mais velha que ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   909859,
+   889258
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-73",
+  "nivel": "A2",
+  "t": "Warum warst du nicht in der Schule?",
+  "pt": "Por que você não foi à escola?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6169890,
+   11309865
+  ],
+  "autores": [
+   "felix63",
+   "DavidDias"
+  ]
+ },
+ {
+  "id": "d2-74",
+  "nivel": "A2",
+  "t": "Es ist nichts mehr zu essen da.",
+  "pt": "Não tem mais nada para comer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1657690,
+   4586682
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-75",
+  "nivel": "A2",
+  "t": "Weißt du, was das bedeutet?",
+  "pt": "Você sabe o que isso significa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1603102,
+   6325215
+  ],
+  "autores": [
+   "Esperantostern",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-76",
+  "nivel": "A2",
+  "t": "Habe ich das richtig verstanden?",
+  "pt": "Entendi isso direito?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1229179,
+   1417215
+  ],
+  "autores": [
+   "Esperantostern",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d2-77",
+  "nivel": "A2",
+  "t": "Ich will das nicht allein tun.",
+  "pt": "Eu não quero fazer isso sozinho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12577572,
+   5918052
+  ],
+  "autores": [
+   "Waldelfe",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-78",
+  "nivel": "A2",
+  "t": "Er lebte in einer Stadt in der Nähe.",
+  "pt": "Ele morava numa cidade próxima.",
+  "fonte": "Tatoeba",
+  "ids": [
+   455707,
+   652271
+  ],
+  "autores": [
+   "tokyomews",
+   "orbpic"
+  ]
+ },
+ {
+  "id": "d2-79",
+  "nivel": "A2",
+  "t": "Sie sagte, dass sie mir helfen würde.",
+  "pt": "Ela disse que me ajudaria.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1836237,
+   1836379
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-80",
+  "nivel": "A2",
+  "t": "Ich ging zurück ins Haus.",
+  "pt": "Eu voltei para dentro de casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2916077,
+   7995613
+  ],
+  "autores": [
+   "freddy1",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d2-81",
+  "nivel": "A2",
+  "t": "Das verstehen Sie doch, oder?",
+  "pt": "O senhor entende isso, não é?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2177914,
+   9149410
+  ],
+  "autores": [
+   "Vortarulo",
+   "davirocha"
+  ]
+ },
+ {
+  "id": "d2-82",
+  "nivel": "A2",
+  "t": "Eine andere Welt ist möglich.",
+  "pt": "Um outro mundo é possível.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3138585,
+   10372555
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "Adelpa"
+  ]
+ },
+ {
+  "id": "d2-83",
+  "nivel": "A2",
+  "t": "Weißt du, was ihr Name bedeutet?",
+  "pt": "Você sabe o que o nome dela significa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6194937,
+   6194932
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-84",
+  "nivel": "A2",
+  "t": "Er ist der Letzte, den ich jetzt sehen will.",
+  "pt": "Ele é a última pessoa que eu quero ver agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   529399,
+   405705
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-85",
+  "nivel": "A2",
+  "t": "Weißt du, von wem ich spreche?",
+  "pt": "Você sabe de quem estou falando?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12481531,
+   5644822
+  ],
+  "autores": [
+   "Waldelfe",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-86",
+  "nivel": "A2",
+  "t": "Alles ist viel ernster, als wir dachten.",
+  "pt": "Tudo é muito mais sério do que pensávamos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13484842,
+   9070902
+  ],
+  "autores": [
+   "Waldelfe",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-87",
+  "nivel": "A2",
+  "t": "Meine Freunde wissen nicht, wo ich bin.",
+  "pt": "Meus amigos não sabem onde estou.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1630165,
+   1630151
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-88",
+  "nivel": "A2",
+  "t": "Ich möchte gar nicht wissen, was du darüber denkst.",
+  "pt": "Não quero saber o que você pensa a respeito disso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2484810,
+   1534130
+  ],
+  "autores": [
+   "brauchinet",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-89",
+  "nivel": "A2",
+  "t": "Er hörte nicht auf zu reden.",
+  "pt": "Ele não parava de falar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5171468,
+   5170511
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-90",
+  "nivel": "A2",
+  "t": "Wir sorgen uns um deine Zukunft.",
+  "pt": "Nós nos preocupamos com o seu futuro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1312772,
+   3853809
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Laudemilson"
+  ]
+ },
+ {
+  "id": "d2-91",
+  "nivel": "A2",
+  "t": "Sag mir, was du auf diesem Bild siehst.",
+  "pt": "Me diga o que você está vendo nessa imagem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7814389,
+   7814364
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-92",
+  "nivel": "A2",
+  "t": "Wie viel kostet dieses Auto?",
+  "pt": "Quanto custa este carro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11077810,
+   9701369
+  ],
+  "autores": [
+   "carlosalberto",
+   "osni"
+  ]
+ },
+ {
+  "id": "d2-93",
+  "nivel": "A2",
+  "t": "Sieh mich an, wenn ich mit dir spreche!",
+  "pt": "Olhe para mim quando eu falar com você!",
+  "fonte": "Tatoeba",
+  "ids": [
+   723546,
+   390900
+  ],
+  "autores": [
+   "jakov",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-94",
+  "nivel": "A2",
+  "t": "Wo habt ihr letztes Jahr gelebt?",
+  "pt": "Onde vocês moraram no ano passado?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6370529,
+   6370530
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-95",
+  "nivel": "A2",
+  "t": "Meine Eltern sind nicht zu Hause.",
+  "pt": "Meus pais não estão em casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2190144,
+   2173922
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "wagnerdahora"
+  ]
+ },
+ {
+  "id": "d2-96",
+  "nivel": "A2",
+  "t": "Manchmal denke ich, du hast recht.",
+  "pt": "Às vezes eu acho que você está certo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2116110,
+   10576340
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d2-97",
+  "nivel": "A2",
+  "t": "Welchen Film wollen Sie sehen?",
+  "pt": "Que filme o senhor quer ver?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6296902,
+   6296906
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-98",
+  "nivel": "A2",
+  "t": "Das ist ihre einzige Chance.",
+  "pt": "É a única chance dela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11672393,
+   2569126
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-99",
+  "nivel": "A2",
+  "t": "Du hast mehr als genug getan.",
+  "pt": "Você já fez mais que o suficiente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   744455,
+   1075625
+  ],
+  "autores": [
+   "samueldora",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-100",
+  "nivel": "A2",
+  "t": "Das ist mir bereits bekannt.",
+  "pt": "Eu já sei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2309320,
+   4505328
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d2-101",
+  "nivel": "A2",
+  "t": "Können wir morgen darüber sprechen?",
+  "pt": "Podemos falar sobre isto amanhã?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10186677,
+   5233075
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-102",
+  "nivel": "A2",
+  "t": "Das ist eine schwere Sprache.",
+  "pt": "É um idioma difícil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7464023,
+   5899784
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-103",
+  "nivel": "A2",
+  "t": "Du kannst nicht beide haben.",
+  "pt": "Você não pode ter os dois.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3692847,
+   7825247
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-104",
+  "nivel": "A2",
+  "t": "Kannst du mir mal helfen?",
+  "pt": "Você pode me ajudar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5749864,
+   1048231
+  ],
+  "autores": [
+   "mairyu",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-105",
+  "nivel": "A2",
+  "t": "Er spricht mit ihrem Vater.",
+  "pt": "Ele está falando com o pai dela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6313350,
+   6313592
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-106",
+  "nivel": "A2",
+  "t": "Er kann wirklich gut Deutsch.",
+  "pt": "Ele fala alemão muito bem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4791237,
+   7531849
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "joao7889"
+  ]
+ },
+ {
+  "id": "d2-107",
+  "nivel": "A2",
+  "t": "Wer wenig schreibt, macht wenige Fehler.",
+  "pt": "Quem escreve pouco comete poucos erros.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10258615,
+   10258599
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-108",
+  "nivel": "A2",
+  "t": "Schreibt bitte alles auf, was ich sage!",
+  "pt": "Por favor, escrevam tudo o que eu digo!",
+  "fonte": "Tatoeba",
+  "ids": [
+   4199123,
+   8002515
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "maily"
+  ]
+ },
+ {
+  "id": "d2-109",
+  "nivel": "A2",
+  "t": "Du musst noch viel lernen, mein Junge.",
+  "pt": "Você ainda precisa aprender muito, meu garoto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2929365,
+   3186027
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-110",
+  "nivel": "A2",
+  "t": "Wenn ich nur auf meine Eltern gehört hätte!",
+  "pt": "Ah, se eu tivesse escutado os meus pais!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1913294,
+   1915973
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-111",
+  "nivel": "A2",
+  "t": "Früher oder später werden wir es machen.",
+  "pt": "Cedo ou tarde nós faremos isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1302722,
+   1252030
+  ],
+  "autores": [
+   "Esperantostern",
+   "satsu"
+  ]
+ },
+ {
+  "id": "d2-112",
+  "nivel": "A2",
+  "t": "Zu Hause sind wir in Sicherheit.",
+  "pt": "Em casa nós estamos em segurança.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7079075,
+   7079083
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-113",
+  "nivel": "A2",
+  "t": "Haben Sie eine Wohnung oder ein Haus?",
+  "pt": "O senhor tem um apartamento ou uma casa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5925603,
+   5925612
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-114",
+  "nivel": "A2",
+  "t": "Verstehst du, was hier vor sich geht?",
+  "pt": "Você entende o que está acontecendo aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7866871,
+   7298421
+  ],
+  "autores": [
+   "Tamy",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-115",
+  "nivel": "A2",
+  "t": "Du bist eine gute Freundin.",
+  "pt": "Você é uma boa amiga.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9501241,
+   9501239
+  ],
+  "autores": [
+   "Ricardo14",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-116",
+  "nivel": "A2",
+  "t": "Morgen fahren wir von Frankfurt nach München.",
+  "pt": "Amanhã nós vamos viajar de Frankfurt para Munique.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3515725,
+   3515867
+  ],
+  "autores": [
+   "JWeighardt",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-117",
+  "nivel": "A2",
+  "t": "Treffen wir uns in zwei Jahren.",
+  "pt": "Vamos nos encontrar daqui a dois anos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   905486,
+   1370535
+  ],
+  "autores": [
+   "Sudajaengi",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d2-118",
+  "nivel": "A2",
+  "t": "Er hat eine Wohnung gekauft.",
+  "pt": "Ele comprou um apartamento.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8449506,
+   12561861
+  ],
+  "autores": [
+   "bzvbzy",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d2-119",
+  "nivel": "A2",
+  "t": "Sie fragte ihn, wo er lebte.",
+  "pt": "Ela perguntou a ele onde ele morava.",
+  "fonte": "Tatoeba",
+  "ids": [
+   912864,
+   7052633
+  ],
+  "autores": [
+   "Esperantostern",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d2-120",
+  "nivel": "A2",
+  "t": "Meine Mutter kann nicht kommen.",
+  "pt": "Minha mãe não vai poder vir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   351628,
+   729001
+  ],
+  "autores": [
+   "MUIRIEL",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d2-121",
+  "nivel": "A2",
+  "t": "Erklärt mir jemand, was da passiert?",
+  "pt": "Alguém me explica o que está acontecendo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5173090,
+   5165702
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-122",
+  "nivel": "A2",
+  "t": "Kann Ihre Frau Auto fahren?",
+  "pt": "Sua esposa sabe dirigir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8380607,
+   3212009
+  ],
+  "autores": [
+   "Luiaard",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-123",
+  "nivel": "A2",
+  "t": "Mit wem willst du darüber sprechen?",
+  "pt": "Com quem você quer falar sobre isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8922583,
+   8922577
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-124",
+  "nivel": "A2",
+  "t": "Ihr könnt dieses Video niemandem zeigen.",
+  "pt": "Vocês não podem mostrar este vídeo a ninguém.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6214620,
+   6215621
+  ],
+  "autores": [
+   "Espi",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-125",
+  "nivel": "A2",
+  "t": "Was ist denn nun passiert?",
+  "pt": "Mas o que foi que aconteceu?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5862607,
+   7054262
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d2-126",
+  "nivel": "A2",
+  "t": "Sie spricht mit mir über nichts mehr.",
+  "pt": "Ela não conversa mais comigo sobre nada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7188877,
+   4062704
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Antoniocjf"
+  ]
+ },
+ {
+  "id": "d2-127",
+  "nivel": "A2",
+  "t": "Kannst du nichts tun, um mir zu helfen?",
+  "pt": "Você não pode fazer nada para me ajudar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4296473,
+   8557809
+  ],
+  "autores": [
+   "quernd",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d2-128",
+  "nivel": "A2",
+  "t": "Meine Familie ist mein Leben.",
+  "pt": "Minha família é minha vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5485887,
+   5486411
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-129",
+  "nivel": "A2",
+  "t": "Er ist der älteste Sohn.",
+  "pt": "Ele é o filho mais velho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   830128,
+   4858469
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-130",
+  "nivel": "A2",
+  "t": "Ja, ich lerne mehrere Sprachen.",
+  "pt": "Sim, eu estudo vários idiomas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9452944,
+   4440867
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-131",
+  "nivel": "A2",
+  "t": "Es ist schön, Freunde zu haben.",
+  "pt": "É bom ter amigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6308292,
+   5933583
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-132",
+  "nivel": "A2",
+  "t": "Wir haben keine Angst vor euch.",
+  "pt": "Nós não temos medo de vocês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6285508,
+   6285594
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-133",
+  "nivel": "A2",
+  "t": "Wie geht es deiner Mutter?",
+  "pt": "Como vai a sua mãe?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1341888,
+   1238084
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-134",
+  "nivel": "A2",
+  "t": "Sie ist bei ihren Eltern.",
+  "pt": "Ela está com os pais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2947624,
+   2569192
+  ],
+  "autores": [
+   "brauchinet",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-135",
+  "nivel": "A2",
+  "t": "Vor wem haben Sie Angst?",
+  "pt": "De quem o senhor está com medo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2458399,
+   6325239
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-136",
+  "nivel": "A2",
+  "t": "Er wird immer in unseren Herzen sein.",
+  "pt": "Ele sempre estará em nossos corações.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1739055,
+   1653607
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-137",
+  "nivel": "A2",
+  "t": "Es ist wichtig, das zu wissen.",
+  "pt": "É importante saber isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12078231,
+   7830061
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-138",
+  "nivel": "A2",
+  "t": "Hilf mir, anderen Menschen zu helfen.",
+  "pt": "Me ajude a ajudar outras pessoas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4915180,
+   4915285
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d2-139",
+  "nivel": "A2",
+  "t": "Was hat er dich gefragt?",
+  "pt": "O que foi que ele te perguntou?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1496839,
+   9843061
+  ],
+  "autores": [
+   "Espi",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-140",
+  "nivel": "A2",
+  "t": "Warum willst du mit mir sprechen?",
+  "pt": "Por que você quer falar comigo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6733954,
+   6677949
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-141",
+  "nivel": "A2",
+  "t": "Das möchte ich mit eigenen Augen sehen.",
+  "pt": "Eu quero ver isso com os meus próprios olhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3512710,
+   2894657
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-142",
+  "nivel": "A2",
+  "t": "Es ist Zeit, Deutsch zu lernen.",
+  "pt": "É hora de aprender alemão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9530648,
+   9531005
+  ],
+  "autores": [
+   "Amastan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-143",
+  "nivel": "A2",
+  "t": "Diese Arbeit ist alles andere als leicht.",
+  "pt": "Este trabalho é tudo, menos fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   736540,
+   892307
+  ],
+  "autores": [
+   "Manfredo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-144",
+  "nivel": "A2",
+  "t": "Hast du meinen Sohn gesehen?",
+  "pt": "Você viu meu filho?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2179829,
+   6203794
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-145",
+  "nivel": "A2",
+  "t": "Wo haben Sie dieses Buch gekauft?",
+  "pt": "Onde o senhor comprou este livro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2068931,
+   1795581
+  ],
+  "autores": [
+   "madoromi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-146",
+  "nivel": "A2",
+  "t": "Wir arbeiten nur fünf Tage.",
+  "pt": "Trabalhamos apenas cinco dias.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11485596,
+   11485593
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-147",
+  "nivel": "A2",
+  "t": "Sprechen Sie nicht so mit mir!",
+  "pt": "Não fale assim comigo!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1935242,
+   1934994
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-148",
+  "nivel": "A2",
+  "t": "Er sagte, er wolle uns helfen.",
+  "pt": "Ele disse que queria nos ajudar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12271116,
+   11090392
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d2-149",
+  "nivel": "A2",
+  "t": "Glück hilft nur manchmal, Arbeit immer.",
+  "pt": "A sorte ajuda só às vezes, o trabalho, sempre.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2343327,
+   10961111
+  ],
+  "autores": [
+   "Esperantostern",
+   "GabrielPires"
+  ]
+ },
+ {
+  "id": "d2-150",
+  "nivel": "A2",
+  "t": "Sie sollten nicht so schlecht von ihm sprechen.",
+  "pt": "O senhor não deveria falar tão mal dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1984546,
+   1697895
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-01",
+  "nivel": "B1",
+  "t": "Treffen wir uns um halb sieben!",
+  "pt": "Vamos nos encontrar às seis e meia!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2884004,
+   2599084
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-02",
+  "nivel": "B1",
+  "t": "Ich erinnere mich, sie zuvor gesehen zu haben.",
+  "pt": "Eu me lembro de tê-la visto antes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2083756,
+   939644
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-03",
+  "nivel": "B1",
+  "t": "Ich bin sicher, dass das nicht notwendig sein wird.",
+  "pt": "Estou certo de que isto não será necessário.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9960248,
+   4063955
+  ],
+  "autores": [
+   "Laoan",
+   "Antoniocjf"
+  ]
+ },
+ {
+  "id": "d3-04",
+  "nivel": "B1",
+  "t": "Wie kann ich euch dazu bewegen, eure Meinung zu ändern?",
+  "pt": "Como posso fazer vocês mudarem de ideia?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1135653,
+   1360948
+  ],
+  "autores": [
+   "MUIRIEL",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d3-05",
+  "nivel": "B1",
+  "t": "Ich habe einen Bruder und zwei Schwestern.",
+  "pt": "Tenho um irmão e duas irmãs.",
+  "fonte": "Tatoeba",
+  "ids": [
+   444123,
+   1018975
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d3-06",
+  "nivel": "B1",
+  "t": "Das ist immerhin ein guter Anfang.",
+  "pt": "Pelo menos é um bom começo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1777664,
+   6706834
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d3-07",
+  "nivel": "B1",
+  "t": "Sie hat nie schlechte Erfahrungen gemacht.",
+  "pt": "Ela nunca teve experiências ruins.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1634018,
+   1058424
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-08",
+  "nivel": "B1",
+  "t": "Nach dem Donnerstag kommt der Freitag.",
+  "pt": "Depois da quinta vem a sexta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10694645,
+   10694621
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-09",
+  "nivel": "B1",
+  "t": "Sie sind zu spät, wie immer.",
+  "pt": "Eles estão atrasados, como sempre.",
+  "fonte": "Tatoeba",
+  "ids": [
+   708503,
+   1063518
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-10",
+  "nivel": "B1",
+  "t": "In einem Monat ist schon Weihnachten?",
+  "pt": "Daqui a um mês já é Natal?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1573071,
+   3174368
+  ],
+  "autores": [
+   "Zaghawa",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-11",
+  "nivel": "B1",
+  "t": "Sie ging von London nach Paris.",
+  "pt": "Ela foi de Londres a Paris.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1818998,
+   2594915
+  ],
+  "autores": [
+   "pne",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-12",
+  "nivel": "B1",
+  "t": "Ich weiß, wie du dich fühlst.",
+  "pt": "Eu sei como você se sente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1367679,
+   1293025
+  ],
+  "autores": [
+   "JayNo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-13",
+  "nivel": "B1",
+  "t": "Für euch bin ich nie zu beschäftigt.",
+  "pt": "Para vocês, eu nunca estou muito ocupado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6454083,
+   6455200
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-14",
+  "nivel": "B1",
+  "t": "Ich habe es nicht böse gemeint.",
+  "pt": "Não foi por mal.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1705151,
+   12631808
+  ],
+  "autores": [
+   "Espi",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d3-15",
+  "nivel": "B1",
+  "t": "Tu es, solange du noch kannst!",
+  "pt": "Faça isso enquanto ainda pode!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2916423,
+   6195953
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-16",
+  "nivel": "B1",
+  "t": "Mein Vater ist so beschäftigt wie immer.",
+  "pt": "Meu pai está tão ocupado como sempre.",
+  "fonte": "Tatoeba",
+  "ids": [
+   694783,
+   381601
+  ],
+  "autores": [
+   "Esperantostern",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-17",
+  "nivel": "B1",
+  "t": "Ich bin nicht sehr gut darin.",
+  "pt": "Eu não sou muito bom nisto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6644686,
+   5236147
+  ],
+  "autores": [
+   "Felixjp",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d3-18",
+  "nivel": "B1",
+  "t": "Mit wem gehst du ins Kino?",
+  "pt": "Com quem você vai ao cinema?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6321650,
+   6321809
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-19",
+  "nivel": "B1",
+  "t": "Warum haben Sie sich entschieden, jetzt darüber zu sprechen?",
+  "pt": "Por que o senhor resolveu falar sobre isso agora?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1403218,
+   1403139
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-20",
+  "nivel": "B1",
+  "t": "Deutsch ist eine sehr interessante Sprache.",
+  "pt": "Alemão é uma língua muito interessante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10029408,
+   7537248
+  ],
+  "autores": [
+   "Melang",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-21",
+  "nivel": "B1",
+  "t": "Ich wohne in einer kleinen Stadt.",
+  "pt": "Eu moro em uma cidade pequena.",
+  "fonte": "Tatoeba",
+  "ids": [
+   505951,
+   5261094
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-22",
+  "nivel": "B1",
+  "t": "Er schreibt gerade an einem neuen Roman.",
+  "pt": "Ele está escrevendo um romance novo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9697549,
+   1613281
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-23",
+  "nivel": "B1",
+  "t": "Meine Tochter ist vor drei Jahren nach England gegangen.",
+  "pt": "Minha filha foi para a Inglaterra há três anos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12478808,
+   2561961
+  ],
+  "autores": [
+   "Waldelfe",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-24",
+  "nivel": "B1",
+  "t": "Welche Mannschaft wird das Spiel gewinnen?",
+  "pt": "Que time vai ganhar o jogo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3212394,
+   1252023
+  ],
+  "autores": [
+   "freddy1",
+   "satsu"
+  ]
+ },
+ {
+  "id": "d3-25",
+  "nivel": "B1",
+  "t": "Passt noch jemand in dieses Auto?",
+  "pt": "Cabe mais alguém nesse carro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5143031,
+   5141673
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-26",
+  "nivel": "B1",
+  "t": "Du solltest froh sein, Arbeit zu haben.",
+  "pt": "Você deveria estar feliz por ter trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6214997,
+   6215245
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-27",
+  "nivel": "B1",
+  "t": "Nein, danke, ich trinke kein Bier.",
+  "pt": "Não, obrigado, eu não bebo cerveja.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4555949,
+   4862832
+  ],
+  "autores": [
+   "Esperantostern",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d3-28",
+  "nivel": "B1",
+  "t": "Eine bessere Welt für Frauen ist eine bessere Welt für alle.",
+  "pt": "Um mundo melhor para as mulheres é um mundo melhor para todo o mundo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9848771,
+   9848697
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-29",
+  "nivel": "B1",
+  "t": "Du wirst dir wünschen, dass du es nie gesehen hättest.",
+  "pt": "Você vai desejar nunca ter visto isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   563189,
+   1363574
+  ],
+  "autores": [
+   "Manfredo",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d3-30",
+  "nivel": "B1",
+  "t": "Gestern fehlte ich wegen einer Prüfung.",
+  "pt": "Ontem eu faltei por causa de uma prova.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3054744,
+   3054837
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-31",
+  "nivel": "B1",
+  "t": "Sie hat vor einer halben Stunde mit mir gesprochen.",
+  "pt": "Ela falou comigo há meia hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10072616,
+   2168932
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-32",
+  "nivel": "B1",
+  "t": "Vater erzählte uns eine sehr interessante Geschichte.",
+  "pt": "Papai nos contou uma história muito interessante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1523663,
+   1523667
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d3-33",
+  "nivel": "B1",
+  "t": "Ich stehe dir vollständig zur Verfügung.",
+  "pt": "Estou inteiramente ao seu dispor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2094038,
+   2094034
+  ],
+  "autores": [
+   "Tamy",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d3-34",
+  "nivel": "B1",
+  "t": "Seine Hunde liefen um das Haus herum.",
+  "pt": "Os cachorros dele correram ao redor da casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1822987,
+   12988516
+  ],
+  "autores": [
+   "Esperantostern",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d3-35",
+  "nivel": "B1",
+  "t": "Ich denke, niemand interessiert sich dafür.",
+  "pt": "Eu acho que ninguém está interessado nisso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13874014,
+   13997320
+  ],
+  "autores": [
+   "Biderl",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d3-36",
+  "nivel": "B1",
+  "t": "Der Flughafen liegt in der Nähe.",
+  "pt": "O aeroporto está próximo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1601672,
+   999853
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-37",
+  "nivel": "B1",
+  "t": "Wo habe ich nur mein Handy gelassen?",
+  "pt": "Onde foi que deixei o meu celular?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9844747,
+   9843573
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-38",
+  "nivel": "B1",
+  "t": "Könnte ich einmal mit Ihnen über etwas Persönliches reden?",
+  "pt": "Eu poderia falar com o senhor sobre uma coisa pessoal?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3387630,
+   5949292
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "sjaelsamlaren"
+  ]
+ },
+ {
+  "id": "d3-39",
+  "nivel": "B1",
+  "t": "Wir warten im Park auf dich.",
+  "pt": "Estamos te esperando no parque.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9649556,
+   9005078
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-40",
+  "nivel": "B1",
+  "t": "Sie stehen nicht so früh auf wie Ihre ältere Schwester, oder?",
+  "pt": "O senhor não acorda tão cedo quanto a sua irmã mais velha, né?",
+  "fonte": "Tatoeba",
+  "ids": [
+   781091,
+   2734461
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "Thais"
+  ]
+ },
+ {
+  "id": "d3-41",
+  "nivel": "B1",
+  "t": "Hat er einen Bruder oder eine Schwester?",
+  "pt": "Ele tem irmão ou irmã?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7285212,
+   10004364
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-42",
+  "nivel": "B1",
+  "t": "Zürich ist eine Stadt in der Schweiz.",
+  "pt": "Zurique é uma cidade da Suíça.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6195151,
+   6195153
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-43",
+  "nivel": "B1",
+  "t": "Mein Vater hat am Samstag frei.",
+  "pt": "Meu pai está de folga no sábado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1008033,
+   1289432
+  ],
+  "autores": [
+   "Sudajaengi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-44",
+  "nivel": "B1",
+  "t": "Das ist ein Buch über Tiere.",
+  "pt": "Este é um livro sobre animais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2781070,
+   2781059
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-45",
+  "nivel": "B1",
+  "t": "Ich schreibe Ihnen, sobald ich kann.",
+  "pt": "Eu escrevo para o senhor assim que puder.",
+  "fonte": "Tatoeba",
+  "ids": [
+   529295,
+   391365
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-46",
+  "nivel": "B1",
+  "t": "Wir brauchen einen Plan – und das gleich!",
+  "pt": "Precisamos de um plano, e já!",
+  "fonte": "Tatoeba",
+  "ids": [
+   10675537,
+   10629549
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-47",
+  "nivel": "B1",
+  "t": "In Europa ist es schon Weihnachten.",
+  "pt": "Já é Natal na Europa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1358583,
+   1320356
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-48",
+  "nivel": "B1",
+  "t": "Ich muss es im Bus vergessen haben.",
+  "pt": "Devo ter esquecido isso no ônibus.",
+  "fonte": "Tatoeba",
+  "ids": [
+   927035,
+   1521789
+  ],
+  "autores": [
+   "Sudajaengi",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d3-49",
+  "nivel": "B1",
+  "t": "Sie gab mir einen guten Rat.",
+  "pt": "Ela me deu um bom conselho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   834932,
+   391823
+  ],
+  "autores": [
+   "Esperantostern",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-50",
+  "nivel": "B1",
+  "t": "Mein Bruder lebt in einem kleinen Dorf.",
+  "pt": "Meu irmão mora num pequeno vilarejo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   712018,
+   720921
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-51",
+  "nivel": "B1",
+  "t": "Es ist ganz allein meine Schuld.",
+  "pt": "A culpa é toda minha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13478251,
+   4940797
+  ],
+  "autores": [
+   "Vortarulo",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-52",
+  "nivel": "B1",
+  "t": "Peter trinkt abends gern ein Bier.",
+  "pt": "Peter gosta de tomar uma cerveja à noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11229923,
+   11234107
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-53",
+  "nivel": "B1",
+  "t": "Lies mir den nächsten Satz vor!",
+  "pt": "Leia a próxima frase para mim!",
+  "fonte": "Tatoeba",
+  "ids": [
+   12506440,
+   11486158
+  ],
+  "autores": [
+   "Waldelfe",
+   "arademaker"
+  ]
+ },
+ {
+  "id": "d3-54",
+  "nivel": "B1",
+  "t": "Es gibt nichts Neues unter der Sonne.",
+  "pt": "Não há nada de novo sob o Sol.",
+  "fonte": "Tatoeba",
+  "ids": [
+   541503,
+   7167004
+  ],
+  "autores": [
+   "Manfredo",
+   "Adelpa"
+  ]
+ },
+ {
+  "id": "d3-55",
+  "nivel": "B1",
+  "t": "Ich habe ihr mein Zimmer gezeigt.",
+  "pt": "Eu mostrei meu quarto a ela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   612190,
+   1475929
+  ],
+  "autores": [
+   "Manfredo",
+   "rafael8243"
+  ]
+ },
+ {
+  "id": "d3-56",
+  "nivel": "B1",
+  "t": "Ich reise oft in andere Länder.",
+  "pt": "Eu viajo com frequência para outros países.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6671761,
+   6671758
+  ],
+  "autores": [
+   "moskytoo",
+   "moskytoo"
+  ]
+ },
+ {
+  "id": "d3-57",
+  "nivel": "B1",
+  "t": "Tut mir leid, ich habe meine Uhr nicht dabei.",
+  "pt": "Desculpe-me, mas eu estou sem relógio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   140000,
+   340662
+  ],
+  "autores": [
+   "MUIRIEL",
+   "tinacalysto"
+  ]
+ },
+ {
+  "id": "d3-58",
+  "nivel": "B1",
+  "t": "Ich will noch ein bisschen schlafen!",
+  "pt": "Eu quero dormir mais um pouco!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1927341,
+   7993711
+  ],
+  "autores": [
+   "Esperantostern",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d3-59",
+  "nivel": "B1",
+  "t": "Warst du schon mal in Italien?",
+  "pt": "Você já esteve na Itália?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8588684,
+   1576942
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-60",
+  "nivel": "B1",
+  "t": "Habe ich mich so sehr verändert?",
+  "pt": "Eu mudei tanto assim?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3385097,
+   7477429
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-61",
+  "nivel": "B1",
+  "t": "Welcher deiner Brüder ist der älteste?",
+  "pt": "Qual dos seus irmãos é o mais velho?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6167206,
+   6167544
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-62",
+  "nivel": "B1",
+  "t": "Wir haben einen Kollegen in Spanien.",
+  "pt": "Nós temos um colega na Espanha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   466662,
+   5119599
+  ],
+  "autores": [
+   "Espi",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-63",
+  "nivel": "B1",
+  "t": "Sie hat unglaublich schnell Englisch gelernt.",
+  "pt": "Ela aprendeu inglês incrivelmente rápido.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10673634,
+   1694375
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-64",
+  "nivel": "B1",
+  "t": "Ich gehe gern mit Freunden ins Kino.",
+  "pt": "Gosto de ir ao cinema com amigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13046148,
+   13298611
+  ],
+  "autores": [
+   "Waldelfe",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-65",
+  "nivel": "B1",
+  "t": "Auf dem Tisch liegt ein grünes Buch.",
+  "pt": "Sobre a mesa está um livro verde.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10681134,
+   6198651
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "User75171"
+  ]
+ },
+ {
+  "id": "d3-66",
+  "nivel": "B1",
+  "t": "Was für ein Bier möchtest du gerne trinken?",
+  "pt": "Que cerveja você gostaria de beber?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6076073,
+   6114689
+  ],
+  "autores": [
+   "wolfgangth",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-67",
+  "nivel": "B1",
+  "t": "Mein Bruder steht immer vor mir auf.",
+  "pt": "Meu irmão sempre se levanta antes de mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1134518,
+   1199514
+  ],
+  "autores": [
+   "Vortarulo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-68",
+  "nivel": "B1",
+  "t": "Er ist allein ins Ausland gegangen.",
+  "pt": "Ele foi sozinho pro exterior.",
+  "fonte": "Tatoeba",
+  "ids": [
+   562762,
+   728993
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d3-69",
+  "nivel": "B1",
+  "t": "Wähle das, was richtig ist, nicht das, was leicht ist!",
+  "pt": "Escolha o que é certo, não o que é fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1638025,
+   1646544
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-70",
+  "nivel": "B1",
+  "t": "Dürfte ich euch eine persönliche Frage stellen?",
+  "pt": "Posso lhes fazer uma pergunta pessoal?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2996888,
+   6296546
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-71",
+  "nivel": "B1",
+  "t": "Kannst du mir diesen Satz erklären?",
+  "pt": "Você pode me explicar esta frase?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12652457,
+   3882946
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Laudemilson"
+  ]
+ },
+ {
+  "id": "d3-72",
+  "nivel": "B1",
+  "t": "Wir haben noch kein Haus gebaut.",
+  "pt": "Ainda não construímos uma casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6365032,
+   6366864
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-73",
+  "nivel": "B1",
+  "t": "Lasst uns hier ein Foto machen.",
+  "pt": "Vamos tirar uma foto aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1205149,
+   1054651
+  ],
+  "autores": [
+   "samueldora",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-74",
+  "nivel": "B1",
+  "t": "Jeder Mensch trifft Entscheidungen auf der Grundlage seiner persönlichen Erfahrungen.",
+  "pt": "Cada um toma decisões com base em suas experiências pessoais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3457658,
+   3458132
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-75",
+  "nivel": "B1",
+  "t": "Für jedes Problem gibt es eine Lösung.",
+  "pt": "Para todo problema há uma solução.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1331970,
+   1331971
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "al_ex_an_der"
+  ]
+ },
+ {
+  "id": "d3-76",
+  "nivel": "B1",
+  "t": "Erinnert dich dieses Video an etwas?",
+  "pt": "Este vídeo te lembra algo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4523175,
+   1784671
+  ],
+  "autores": [
+   "Sirio60",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-77",
+  "nivel": "B1",
+  "t": "Vielleicht besteht für dich noch Hoffnung.",
+  "pt": "Talvez ainda haja esperança para você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3055213,
+   3056287
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-78",
+  "nivel": "B1",
+  "t": "Du willst mich auf den Arm nehmen!",
+  "pt": "Você está tirando sarro de mim!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1174470,
+   576728
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-79",
+  "nivel": "B1",
+  "t": "Ich kann mich nicht an ihn erinnern.",
+  "pt": "Não consigo me lembrar dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6321672,
+   6321771
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-80",
+  "nivel": "B1",
+  "t": "Wie haben Sie dieses Problem gelöst?",
+  "pt": "Como o senhor resolveu esse problema?",
+  "fonte": "Tatoeba",
+  "ids": [
+   689041,
+   788785
+  ],
+  "autores": [
+   "samueldora",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d3-81",
+  "nivel": "B1",
+  "t": "Er spricht Englisch besser als ich.",
+  "pt": "Ele fala inglês melhor do que eu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1133180,
+   378573
+  ],
+  "autores": [
+   "Esperantostern",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-82",
+  "nivel": "B1",
+  "t": "Er fragte seinen Lehrer um Rat.",
+  "pt": "Ele pediu um conselho ao professor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1671953,
+   2456381
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Antrobos"
+  ]
+ },
+ {
+  "id": "d3-83",
+  "nivel": "B1",
+  "t": "Natürlich ruhe ich mich samstags aus.",
+  "pt": "É claro que eu descanso aos sábados.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11277437,
+   11277425
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-84",
+  "nivel": "B1",
+  "t": "Es gibt dort viele Tiere zu sehen.",
+  "pt": "Há muitos animais para ver lá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10576118,
+   884099
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-85",
+  "nivel": "B1",
+  "t": "Wenn ich reich wäre, würde ich dir helfen.",
+  "pt": "Se eu fosse rico, eu te ajudaria.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11072526,
+   11072518
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-86",
+  "nivel": "B1",
+  "t": "Glaubst du immer noch, dass das unmöglich ist?",
+  "pt": "Você ainda acha que isso é impossível?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4689225,
+   4683157
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-87",
+  "nivel": "B1",
+  "t": "Mir wurde gesagt, ich solle zum Arzt gehen.",
+  "pt": "Disseram que eu devia ir ao médico.",
+  "fonte": "Tatoeba",
+  "ids": [
+   784593,
+   886742
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-88",
+  "nivel": "B1",
+  "t": "Mein Name sollte auf dieser Liste stehen.",
+  "pt": "Meu nome deveria estar nesta lista.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3831979,
+   3833864
+  ],
+  "autores": [
+   "futuro",
+   "muriloricci"
+  ]
+ },
+ {
+  "id": "d3-89",
+  "nivel": "B1",
+  "t": "Obwohl krank, ging er zur Schule.",
+  "pt": "Apesar de doente, ele foi à escola.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1688064,
+   6729499
+  ],
+  "autores": [
+   "Esperantostern",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d3-90",
+  "nivel": "B1",
+  "t": "Sie dürfen nicht alles glauben, was Sie in den Zeitungen lesen.",
+  "pt": "O senhor não deve acreditar em tudo que lê nos jornais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4296559,
+   1236496
+  ],
+  "autores": [
+   "quernd",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-91",
+  "nivel": "B1",
+  "t": "Das Buch, das ich lese, ist sehr interessant.",
+  "pt": "O livro que estou lendo é muito interessante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13891270,
+   13891250
+  ],
+  "autores": [
+   "Waldelfe",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-92",
+  "nivel": "B1",
+  "t": "Diese Briefe sind hauptsächlich von meiner Mutter.",
+  "pt": "Essas cartas, na maioria, são da minha mãe.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2095576,
+   1207209
+  ],
+  "autores": [
+   "Esperantostern",
+   "alicup"
+  ]
+ },
+ {
+  "id": "d3-93",
+  "nivel": "B1",
+  "t": "Sagt ihm, dass ich unterwegs bin.",
+  "pt": "Digam a ele que estou a caminho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6287667,
+   6289931
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-94",
+  "nivel": "B1",
+  "t": "Könnte ich doch auch so gut Englisch!",
+  "pt": "Quem dera eu também falasse inglês tão bem!",
+  "fonte": "Tatoeba",
+  "ids": [
+   7814426,
+   7805214
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-95",
+  "nivel": "B1",
+  "t": "Ich fühle mich dazu nicht stark genug.",
+  "pt": "Eu não me sinto forte o suficiente para isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6146452,
+   12548522
+  ],
+  "autores": [
+   "maaster",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d3-96",
+  "nivel": "B1",
+  "t": "Rede, bevor es zu spät ist!",
+  "pt": "Fale, antes que seja tarde demais!",
+  "fonte": "Tatoeba",
+  "ids": [
+   1855649,
+   9167286
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-97",
+  "nivel": "B1",
+  "t": "Ich gab dem Hund zwei Stück Fleisch.",
+  "pt": "Eu dei para o cachorro dois pedaços de carne.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1445973,
+   1172886
+  ],
+  "autores": [
+   "Manfredo",
+   "lazymoose"
+  ]
+ },
+ {
+  "id": "d3-98",
+  "nivel": "B1",
+  "t": "Deshalb habe ich das Angebot angenommen.",
+  "pt": "Por isso aceitei a oferta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9942448,
+   8339886
+  ],
+  "autores": [
+   "Laoan",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-99",
+  "nivel": "B1",
+  "t": "Seine Erfolge bringen auch uns Vorteile.",
+  "pt": "Os êxitos dele também nos trazem vantagens.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8909286,
+   8909294
+  ],
+  "autores": [
+   "maaster",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-100",
+  "nivel": "B1",
+  "t": "Das Problem ist noch nicht geregelt.",
+  "pt": "O problema ainda não está resolvido.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2378632,
+   7042049
+  ],
+  "autores": [
+   "Tamy",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d3-101",
+  "nivel": "B1",
+  "t": "Er ist reich, aber nicht glücklich.",
+  "pt": "Ele é rico, mas não é feliz.",
+  "fonte": "Tatoeba",
+  "ids": [
+   790265,
+   1488158
+  ],
+  "autores": [
+   "Espi",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-102",
+  "nivel": "B1",
+  "t": "Der Hund erkannte sein Herrchen an der Stimme.",
+  "pt": "O cachorro reconheceu o dono pela voz.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5974569,
+   5971986
+  ],
+  "autores": [
+   "brauchinet",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-103",
+  "nivel": "B1",
+  "t": "Wir müssen zusammenarbeiten, um für das Problem eine Lösung zu finden.",
+  "pt": "Precisamos trabalhar juntos para encontrar uma solução para o problema.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10493342,
+   6359827
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "anthrax26"
+  ]
+ },
+ {
+  "id": "d3-104",
+  "nivel": "B1",
+  "t": "Gesundheit ist mehr wert als Geld.",
+  "pt": "A saúde vale mais que o dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12355541,
+   3120304
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-105",
+  "nivel": "B1",
+  "t": "Dieser Tisch ist aus Holz gemacht.",
+  "pt": "Esta mesa é feita de madeira.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1224670,
+   762708
+  ],
+  "autores": [
+   "Esperantostern",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-106",
+  "nivel": "B1",
+  "t": "Sie kam mit dem Zug zurück.",
+  "pt": "Ela voltou de trem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9176791,
+   9176770
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-107",
+  "nivel": "B1",
+  "t": "Dieser Artikel enthält einige wirklich neue Ideen.",
+  "pt": "Este artigo contém algumas ideias genuinamente novas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3493696,
+   3494134
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-108",
+  "nivel": "B1",
+  "t": "Man glaubt, dass er das Rennen gewinnen wird.",
+  "pt": "Acredita-se que ele vai ganhar a corrida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1507746,
+   7043966
+  ],
+  "autores": [
+   "Manfredo",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d3-109",
+  "nivel": "B1",
+  "t": "Das Mädchen geht zur Schule, obwohl sie schlafen möchte.",
+  "pt": "A menina vai para a escola, mesmo querendo dormir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10711801,
+   10711766
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-110",
+  "nivel": "B1",
+  "t": "Lass mich alles von Anfang an erzählen.",
+  "pt": "Me deixa contar tudo desde o começo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5991157,
+   7302722
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-111",
+  "nivel": "B1",
+  "t": "Dieses Wort gibt es im Französischen nicht.",
+  "pt": "Esta palavra não existe em francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1721023,
+   1718429
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-112",
+  "nivel": "B1",
+  "t": "Anna sieht aus wie meine Schwester.",
+  "pt": "Anna se parece com minha irmã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10748101,
+   10748094
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-113",
+  "nivel": "B1",
+  "t": "Morgen ist der zweite Sonntag im Mai.",
+  "pt": "Amanhã é o segundo domingo do mês de maio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9891249,
+   9891154
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-114",
+  "nivel": "B1",
+  "t": "Meine Mutter ist jetzt im Krankenhaus.",
+  "pt": "Minha mãe está no hospital agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7302406,
+   5063521
+  ],
+  "autores": [
+   "Yorwba",
+   "calebante"
+  ]
+ },
+ {
+  "id": "d3-115",
+  "nivel": "B1",
+  "t": "Das Bild hängt an der Wand.",
+  "pt": "O quadro está pendurado na parede.",
+  "fonte": "Tatoeba",
+  "ids": [
+   441647,
+   1927022
+  ],
+  "autores": [
+   "Espi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-116",
+  "nivel": "B1",
+  "t": "Unsere Gruppe bestand aus fünf Personen.",
+  "pt": "Nosso grupo era composto de cinco pessoas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1540476,
+   1128662
+  ],
+  "autores": [
+   "Zaghawa",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-117",
+  "nivel": "B1",
+  "t": "Es ist traurig, einen Freund zu vergessen.",
+  "pt": "É triste esquecer um amigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8815296,
+   8815259
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-118",
+  "nivel": "B1",
+  "t": "Sie sagte mir, sie sei nicht krank.",
+  "pt": "Ela me disse que não estava doente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7909371,
+   8002462
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "maily"
+  ]
+ },
+ {
+  "id": "d3-119",
+  "nivel": "B1",
+  "t": "Man muss halt mit wenig zufrieden sein.",
+  "pt": "A gente tem que se contentar com pouco.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1229239,
+   3637314
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-120",
+  "nivel": "B1",
+  "t": "Sie hat das Buch aus London kommen lassen.",
+  "pt": "Ela mandou vir o livro de Londres.",
+  "fonte": "Tatoeba",
+  "ids": [
+   664185,
+   7020671
+  ],
+  "autores": [
+   "bluepie88",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d3-121",
+  "nivel": "B1",
+  "t": "Das ist ein sehr guter Satz.",
+  "pt": "Esta é uma frase muito boa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3493791,
+   3494103
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-122",
+  "nivel": "B1",
+  "t": "Es ist schwierig, dir zu glauben.",
+  "pt": "É difícil acreditar em você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9976107,
+   3817659
+  ],
+  "autores": [
+   "Laoan",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-123",
+  "nivel": "B1",
+  "t": "Wir hatten kein Wasser zum Trinken.",
+  "pt": "Não tínhamos água para beber.",
+  "fonte": "Tatoeba",
+  "ids": [
+   851603,
+   1698418
+  ],
+  "autores": [
+   "Esperantostern",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-124",
+  "nivel": "B1",
+  "t": "Hast du eine Ahnung, wie es funktioniert?",
+  "pt": "Você tem ideia de como isso funciona?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6317821,
+   6318512
+  ],
+  "autores": [
+   "maaster",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-125",
+  "nivel": "B1",
+  "t": "Warum braucht diese Website so lange zum Laden?",
+  "pt": "Por que este site demora tanto para carregar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9779794,
+   3250995
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d3-126",
+  "nivel": "B1",
+  "t": "Der Bahnhof liegt hinter dem Platz.",
+  "pt": "A estação fica atrás da praça.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4880837,
+   4882726
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d3-127",
+  "nivel": "B1",
+  "t": "Wie viele Museen gibt es in der Stadt?",
+  "pt": "Quantos museus há na cidade?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11223442,
+   11223438
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-128",
+  "nivel": "B1",
+  "t": "Es ist nur noch eine Woche bis zur Prüfung.",
+  "pt": "Só falta uma semana para a prova.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9638303,
+   391307
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-129",
+  "nivel": "B1",
+  "t": "Welche Sprache spricht man in eurem Land?",
+  "pt": "Que língua se fala no país de vocês?",
+  "fonte": "Tatoeba",
+  "ids": [
+   644424,
+   6626630
+  ],
+  "autores": [
+   "BraveSentry",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d3-130",
+  "nivel": "B1",
+  "t": "Vielleicht sollten wir irgendwo anders darüber sprechen.",
+  "pt": "Talvez a gente devesse falar sobre isso em outro lugar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13735832,
+   9084168
+  ],
+  "autores": [
+   "Waldelfe",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-131",
+  "nivel": "B1",
+  "t": "Wie sehr magst du deine Arbeit?",
+  "pt": "O quanto você gosta do seu trabalho?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5997740,
+   5993426
+  ],
+  "autores": [
+   "Oblomov",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-132",
+  "nivel": "B1",
+  "t": "Könnt ihr mich nicht in Frieden lassen?",
+  "pt": "Vocês não podem me deixar em paz?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2636926,
+   6209217
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-133",
+  "nivel": "B1",
+  "t": "Meine Damen und Herren, bitte nehmen Sie Platz.",
+  "pt": "Senhoras e senhores, sentem-se, por favor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   927824,
+   970247
+  ],
+  "autores": [
+   "Sudajaengi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-134",
+  "nivel": "B1",
+  "t": "Wie spät ist es auf deiner Uhr?",
+  "pt": "Que horas são no seu relógio?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1256882,
+   341091
+  ],
+  "autores": [
+   "Esperantostern",
+   "tinacalysto"
+  ]
+ },
+ {
+  "id": "d3-135",
+  "nivel": "B1",
+  "t": "Es ist das älteste Gebäude aus Holz, das es gibt.",
+  "pt": "É o edifício de madeira mais antigo que existe.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2151524,
+   972383
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-136",
+  "nivel": "B1",
+  "t": "Letzte Nacht hat er gut geschlafen.",
+  "pt": "Ele dormiu bem na noite passada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2983198,
+   13996123
+  ],
+  "autores": [
+   "pne",
+   "hgrvz"
+  ]
+ },
+ {
+  "id": "d3-137",
+  "nivel": "B1",
+  "t": "Wir sind jetzt in einer völlig neuen Situation.",
+  "pt": "Agora estamos em uma situação completamente nova.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4340687,
+   12548459
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d3-138",
+  "nivel": "B1",
+  "t": "Das Mädchen scheint reich zu sein.",
+  "pt": "A garota parece rica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   798458,
+   787794
+  ],
+  "autores": [
+   "samueldora",
+   "helmfer"
+  ]
+ },
+ {
+  "id": "d3-139",
+  "nivel": "B1",
+  "t": "Alle lachen, aber niemand erklärt mir, was passiert ist.",
+  "pt": "Todos riem, mas ninguém me explica o que aconteceu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1848429,
+   8002513
+  ],
+  "autores": [
+   "Tamy",
+   "maily"
+  ]
+ },
+ {
+  "id": "d3-140",
+  "nivel": "B1",
+  "t": "Wir gingen gestern Abend ins Kino.",
+  "pt": "Fomos ao cinema ontem à noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1302568,
+   1799853
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-141",
+  "nivel": "B1",
+  "t": "Soweit ich weiß, gibt es eine solche Funktion nicht.",
+  "pt": "Até onde eu sei, essa função não existe.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2991074,
+   6936725
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-142",
+  "nivel": "B1",
+  "t": "Wie viele Bücher habt ihr letzten Monat gelesen?",
+  "pt": "Quantos livros vocês leram no mês passado?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12562558,
+   10791377
+  ],
+  "autores": [
+   "Waldelfe",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-143",
+  "nivel": "B1",
+  "t": "Möchtet ihr heute Abend ins Theater gehen?",
+  "pt": "Vocês querem ir ao teatro hoje à noite?",
+  "fonte": "Tatoeba",
+  "ids": [
+   737158,
+   2139508
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-144",
+  "nivel": "B1",
+  "t": "Du bist kein Mensch, dem man vertrauen kann.",
+  "pt": "Você não é uma pessoa em quem se possa confiar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2911870,
+   1838169
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-145",
+  "nivel": "B1",
+  "t": "Hören Sie zu, was der Lehrer sagt.",
+  "pt": "Escute o que o professor diz.",
+  "fonte": "Tatoeba",
+  "ids": [
+   933991,
+   948656
+  ],
+  "autores": [
+   "Sudajaengi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-146",
+  "nivel": "B1",
+  "t": "Eine solche Behandlung habe ich nicht verdient.",
+  "pt": "Eu não mereci um tratamento desses.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1413535,
+   3032394
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmaur"
+  ]
+ },
+ {
+  "id": "d3-147",
+  "nivel": "B1",
+  "t": "Wie oft bist du dahin gegangen?",
+  "pt": "Quantas vezes você foi lá?",
+  "fonte": "Tatoeba",
+  "ids": [
+   763292,
+   7849897
+  ],
+  "autores": [
+   "Dejo",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-148",
+  "nivel": "B1",
+  "t": "Kann mir jemand erklären, was das bedeutet?",
+  "pt": "Alguém pode me explicar o que isto significa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8236422,
+   8235577
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "josivangoncalves"
+  ]
+ },
+ {
+  "id": "d3-149",
+  "nivel": "B1",
+  "t": "Zu viel zu essen ist nicht gut für den Körper.",
+  "pt": "Comer demais não é bom para o corpo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2450678,
+   1403875
+  ],
+  "autores": [
+   "Espi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-150",
+  "nivel": "B1",
+  "t": "Dessen bin ich mir absolut sicher.",
+  "pt": "Estou absolutamente certo disso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6327688,
+   6328550
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-01",
+  "nivel": "B2",
+  "t": "Wie viele Wünsche versprach der Geist zu erfüllen?",
+  "pt": "Quantos desejos o gênio prometeu realizar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8989439,
+   8989424
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-02",
+  "nivel": "B2",
+  "t": "Ich weiß nicht, ob ich eines Tages heiraten werde.",
+  "pt": "Eu não sei se vou me casar um dia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9939182,
+   9936874
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-03",
+  "nivel": "B2",
+  "t": "Deine Ansichten sind das genaue Gegenteil von meinen.",
+  "pt": "Suas opiniões são exatamente o contrário das minhas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4183142,
+   7478285
+  ],
+  "autores": [
+   "pullnosemans",
+   "joao7889"
+  ]
+ },
+ {
+  "id": "d4-04",
+  "nivel": "B2",
+  "t": "Ich bin hier, um dich zu retten.",
+  "pt": "Estou aqui para te salvar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1785484,
+   1110882
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-05",
+  "nivel": "B2",
+  "t": "Ich erinnere mich nicht mehr an den Klang seiner Stimme.",
+  "pt": "Não me recordo mais do som da sua voz.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4991901,
+   4991537
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-06",
+  "nivel": "B2",
+  "t": "Wenn etwas nicht verboten ist, ist es dann erlaubt?",
+  "pt": "Se algo não é proibido, então é permitido?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11038300,
+   11038291
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-07",
+  "nivel": "B2",
+  "t": "Das Klima dieses Landes ist kalt und trocken.",
+  "pt": "O clima deste país é frio e seco.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9807283,
+   9807270
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-08",
+  "nivel": "B2",
+  "t": "Gehe dem Bach nach und du findest das Meer.",
+  "pt": "Siga o riacho e você encontrará o mar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4925722,
+   4926198
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-09",
+  "nivel": "B2",
+  "t": "Vertraue nicht dem Schein und urteile nicht zu rasch!",
+  "pt": "Não confie nas aparências e não julgue depressa demais!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2030612,
+   1154772
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d4-10",
+  "nivel": "B2",
+  "t": "Sie gab ihr ganzes Leben für das Studium der Physik.",
+  "pt": "Ela dedicou a vida inteira ao estudo da física.",
+  "fonte": "Tatoeba",
+  "ids": [
+   678569,
+   910794
+  ],
+  "autores": [
+   "kolonjano",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-11",
+  "nivel": "B2",
+  "t": "Sie kümmerte sich um ihren kranken Vater.",
+  "pt": "Ela cuidava do pai doente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   981360,
+   1148594
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-12",
+  "nivel": "B2",
+  "t": "Du solltest dem, was ich sage, mehr Aufmerksamkeit schenken.",
+  "pt": "Você deveria prestar mais atenção no que eu digo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5018422,
+   5016364
+  ],
+  "autores": [
+   "brauchinet",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-13",
+  "nivel": "B2",
+  "t": "Im Winter wird es hier sehr kalt.",
+  "pt": "No inverno, aqui fica muito frio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9704840,
+   9704859
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-14",
+  "nivel": "B2",
+  "t": "Der ganze Zucker fiel auf den Boden.",
+  "pt": "Todo o açúcar caiu no chão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   715888,
+   731553
+  ],
+  "autores": [
+   "kolonjano",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-15",
+  "nivel": "B2",
+  "t": "Du wirst dich schon genauer ausdrücken müssen.",
+  "pt": "Você vai ter que se expressar com mais precisão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2938856,
+   6165471
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-16",
+  "nivel": "B2",
+  "t": "Sie gibt zu, den Schmuck gestohlen zu haben.",
+  "pt": "Ela confessa ter roubado as joias.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8802650,
+   8801595
+  ],
+  "autores": [
+   "carlosalberto",
+   "Brasiliense"
+  ]
+ },
+ {
+  "id": "d4-17",
+  "nivel": "B2",
+  "t": "Drei von ihnen sitzen schon im Gefängnis.",
+  "pt": "Três deles já estão na cadeia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6174512,
+   6175031
+  ],
+  "autores": [
+   "maaster",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-18",
+  "nivel": "B2",
+  "t": "Ich wüsste gerne Näheres über Ihre neuen Rechner.",
+  "pt": "Eu queria umas informações sobre os seus novos computadores.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1620600,
+   731204
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-19",
+  "nivel": "B2",
+  "t": "Jeder gute Witz hat eine ernsthafte Seite.",
+  "pt": "Toda boa piada tem seu lado sério.",
+  "fonte": "Tatoeba",
+  "ids": [
+   975603,
+   4158326
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-20",
+  "nivel": "B2",
+  "t": "Der Arzt hat ihn wieder gesund gemacht.",
+  "pt": "O médico o curou.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8891784,
+   8890132
+  ],
+  "autores": [
+   "carlosalberto",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-21",
+  "nivel": "B2",
+  "t": "Wir müssen vor Gefahren auf der Hut sein.",
+  "pt": "Precisamos estar alertas aos perigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1658720,
+   1409909
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-22",
+  "nivel": "B2",
+  "t": "Wegen der Hitze konnte ich nicht schlafen.",
+  "pt": "Por causa do calor, não consegui dormir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   705871,
+   1491966
+  ],
+  "autores": [
+   "Manfredo",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d4-23",
+  "nivel": "B2",
+  "t": "Adler können fliegen, ohne ihre Flügel zu bewegen.",
+  "pt": "Águias podem voar sem mover as asas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2034257,
+   7908720
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d4-24",
+  "nivel": "B2",
+  "t": "Warum bist du nicht zu meiner Hochzeit gekommen?",
+  "pt": "Por que você não veio ao meu casamento?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10987609,
+   12348941
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d4-25",
+  "nivel": "B2",
+  "t": "Ich sitze und betrachte das schöne Bild an der Wand.",
+  "pt": "Estou sentado, contemplando o belo quadro na parede.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11232507,
+   11232472
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-26",
+  "nivel": "B2",
+  "t": "Wie ist das Klima in deinem Land?",
+  "pt": "Como é o clima no seu país?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1746037,
+   4125940
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-27",
+  "nivel": "B2",
+  "t": "Nun habe ich das Gegenteil von dem erreicht, was ich eigentlich wollte.",
+  "pt": "Agora consegui o contrário do que eu queria.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6170925,
+   6171527
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-28",
+  "nivel": "B2",
+  "t": "Mit zunehmendem Alter entfernt sich das Wollen vom Können immer mehr.",
+  "pt": "À medida que a idade aumenta, o querer e o poder vão se distanciando cada vez mais um do outro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6309666,
+   6311900
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-29",
+  "nivel": "B2",
+  "t": "Er konnte den Studenten seine Ideen nicht vermitteln.",
+  "pt": "Ele não conseguiu transmitir suas ideias aos alunos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1087531,
+   5452129
+  ],
+  "autores": [
+   "Espi",
+   "edi"
+  ]
+ },
+ {
+  "id": "d4-30",
+  "nivel": "B2",
+  "t": "Je mehr Liebe man gibt, desto mehr besitzt man davon.",
+  "pt": "Quanto mais amor se dá, mais se tem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2775564,
+   6157996
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-31",
+  "nivel": "B2",
+  "t": "Er verdient zweimal so viel wie ich.",
+  "pt": "Ele ganha o dobro do que eu ganho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   683116,
+   1011189
+  ],
+  "autores": [
+   "Manfredo",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-32",
+  "nivel": "B2",
+  "t": "Ich kann mich auf Französisch verständlich machen.",
+  "pt": "Consigo me fazer entender em francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13347902,
+   1145990
+  ],
+  "autores": [
+   "Vortarulo",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d4-33",
+  "nivel": "B2",
+  "t": "Der Zweifel ist der Schlüssel zum Wissen.",
+  "pt": "A dúvida é a chave do conhecimento.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4971622,
+   5012938
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-34",
+  "nivel": "B2",
+  "t": "Ich bin mit meinem jetzigen Einkommen zufrieden.",
+  "pt": "Estou satisfeito com a minha renda atual.",
+  "fonte": "Tatoeba",
+  "ids": [
+   725844,
+   729157
+  ],
+  "autores": [
+   "Dejo",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-35",
+  "nivel": "B2",
+  "t": "Gegen zwei Uhr früh schlafe ich normalerweise.",
+  "pt": "Às duas da manhã eu normalmente estou dormindo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5173081,
+   5165794
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-36",
+  "nivel": "B2",
+  "t": "Es ist klar, dass er schuldig ist.",
+  "pt": "Está claro que ele é culpado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   678562,
+   786772
+  ],
+  "autores": [
+   "kolonjano",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-37",
+  "nivel": "B2",
+  "t": "Ich kann diese Art Nahrung nicht essen.",
+  "pt": "Eu não posso comer este tipo de alimento.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3702999,
+   1140342
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-38",
+  "nivel": "B2",
+  "t": "Ein Mädchen in einem hellen Kleid sitzt auf einem Stuhl am Fenster.",
+  "pt": "Uma moça de vestido claro está sentada em uma cadeira à janela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6751121,
+   6751124
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d4-39",
+  "nivel": "B2",
+  "t": "Um alles zu erklären würde ich ewig brauchen.",
+  "pt": "Eu levaria uma eternidade para explicar tudo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   712291,
+   405330
+  ],
+  "autores": [
+   "conker",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-40",
+  "nivel": "B2",
+  "t": "Sie isst hier von Zeit zu Zeit zu Mittag.",
+  "pt": "Ela almoça aqui de vez em quando.",
+  "fonte": "Tatoeba",
+  "ids": [
+   532434,
+   431090
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-41",
+  "nivel": "B2",
+  "t": "Ist es dir lieber, dass ich lüge oder dass ich ehrlich bin?",
+  "pt": "Você prefere que eu minta ou que seja sincero?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1633482,
+   1003336
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-42",
+  "nivel": "B2",
+  "t": "Das ist der vierte Samstag im März.",
+  "pt": "Este é o quarto sábado do mês de março.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9891072,
+   9890813
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-43",
+  "nivel": "B2",
+  "t": "Mein Onkel ist der Manager dieses Hotels.",
+  "pt": "Meu tio é o gerente deste hotel.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1821974,
+   1522865
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-44",
+  "nivel": "B2",
+  "t": "Woher wollen Sie wissen, dass sich das nicht wiederholt?",
+  "pt": "Como o senhor sabe que isso não vai se repetir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6324007,
+   6329202
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-45",
+  "nivel": "B2",
+  "t": "Aber meine ältere Schwester kann recht gut schwimmen.",
+  "pt": "Mas minha irmã mais velha sabe nadar muito bem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1184980,
+   8002510
+  ],
+  "autores": [
+   "jakov",
+   "maily"
+  ]
+ },
+ {
+  "id": "d4-46",
+  "nivel": "B2",
+  "t": "Er wusste nicht, was er mit dem restlichen Essen machen sollte.",
+  "pt": "Ele não sabia o que fazer com o resto da comida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1180001,
+   1091220
+  ],
+  "autores": [
+   "samueldora",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-47",
+  "nivel": "B2",
+  "t": "In diesem Jahr sind lange Kleider in Mode gekommen.",
+  "pt": "Vestidos longos entraram na moda este ano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2110246,
+   1560394
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-48",
+  "nivel": "B2",
+  "t": "Sie setzte ihr Leben aufs Spiel, um ihn zu retten.",
+  "pt": "Ela arriscou sua vida para salvá-lo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1390637,
+   890650
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-49",
+  "nivel": "B2",
+  "t": "Warum hast du nicht auf dem Bild gelächelt?",
+  "pt": "Por que você não sorriu na foto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1728619,
+   6370450
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-50",
+  "nivel": "B2",
+  "t": "Beim Nachbarn ist das Gras immer grüner.",
+  "pt": "A grama do vizinho é sempre mais verde.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1176478,
+   1176469
+  ],
+  "autores": [
+   "samueldora",
+   "paula_guisard"
+  ]
+ },
+ {
+  "id": "d4-51",
+  "nivel": "B2",
+  "t": "Er und ich sind aus einem fernen Land.",
+  "pt": "Ele e eu somos de um país distante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1767944,
+   7371778
+  ],
+  "autores": [
+   "Esperantostern",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-52",
+  "nivel": "B2",
+  "t": "Der Wandel ist das Gesetz des Lebens.",
+  "pt": "A mudança é a lei da vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2510901,
+   10679694
+  ],
+  "autores": [
+   "Esperantostern",
+   "NortonKapp"
+  ]
+ },
+ {
+  "id": "d4-53",
+  "nivel": "B2",
+  "t": "Der Mann, der den Wagen wäscht, ist Herr Jones.",
+  "pt": "O homem que está lavando o carro é o sr. Jones.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1818982,
+   1452849
+  ],
+  "autores": [
+   "Tamy",
+   "Emersono"
+  ]
+ },
+ {
+  "id": "d4-54",
+  "nivel": "B2",
+  "t": "Man kann nicht so tun, als gäbe es diese Fakten nicht.",
+  "pt": "Não dá para fingir que esses fatos não existem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9960513,
+   1162262
+  ],
+  "autores": [
+   "Laoan",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d4-55",
+  "nivel": "B2",
+  "t": "Ich will nach Australien, genau so sehr wie du.",
+  "pt": "Eu quero ir para a Austrália tanto quanto você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10640165,
+   7181569
+  ],
+  "autores": [
+   "virgil",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-56",
+  "nivel": "B2",
+  "t": "Ich habe dich nicht gebeten, mir zu helfen.",
+  "pt": "Eu não te pedi ajuda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6314210,
+   6317347
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-57",
+  "nivel": "B2",
+  "t": "Kannst du mir sagen, wofür du dich entschieden hast?",
+  "pt": "Você pode me dizer o que decidiu?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8872803,
+   10679697
+  ],
+  "autores": [
+   "felix63",
+   "NortonKapp"
+  ]
+ },
+ {
+  "id": "d4-58",
+  "nivel": "B2",
+  "t": "Das ist nicht mehr als ein Zufall.",
+  "pt": "Isso não é mais que uma coincidência.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1698626,
+   1693717
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-59",
+  "nivel": "B2",
+  "t": "Ich wiederhole es für dich ein für alle Mal!",
+  "pt": "Vou repetir para você de uma vez por todas!",
+  "fonte": "Tatoeba",
+  "ids": [
+   6019603,
+   6161175
+  ],
+  "autores": [
+   "christian63",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-60",
+  "nivel": "B2",
+  "t": "Warum sind viele Vorhaben von Anfang an zum Scheitern verurteilt?",
+  "pt": "Por que muitos projetos desde o início estão fadados ao fracasso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1851254,
+   1851259
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "luca22"
+  ]
+ },
+ {
+  "id": "d4-61",
+  "nivel": "B2",
+  "t": "Ich möchte, dass ihr diesen Bericht auf Französisch übersetzt.",
+  "pt": "Eu queria que vocês traduzissem este relatório para o francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7463777,
+   2604226
+  ],
+  "autores": [
+   "Yorwba",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-62",
+  "nivel": "B2",
+  "t": "Was wir taten, dauerte nur drei Stunden.",
+  "pt": "O que nós fizemos durou apenas três horas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12405586,
+   8967420
+  ],
+  "autores": [
+   "Waldelfe",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-63",
+  "nivel": "B2",
+  "t": "Ich bin überrascht, dass diese Maschine noch funktioniert.",
+  "pt": "Estou surpreso que esta máquina ainda funcione.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11796718,
+   6330701
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "anthrax26"
+  ]
+ },
+ {
+  "id": "d4-64",
+  "nivel": "B2",
+  "t": "Ich wäre so gerne ganz nah bei dir.",
+  "pt": "Eu queria tanto estar bem pertinho de você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6301219,
+   6301242
+  ],
+  "autores": [
+   "ruth_tatoeba",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-65",
+  "nivel": "B2",
+  "t": "Mama hat mir immer geraten, nicht mit Fremden zu sprechen.",
+  "pt": "Mamãe sempre me aconselhou a não falar com estranhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4962190,
+   4962623
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-66",
+  "nivel": "B2",
+  "t": "Ich kann nur auf dem Rücken schwimmen.",
+  "pt": "Eu só sei nadar de costas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6202959,
+   6205922
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-67",
+  "nivel": "B2",
+  "t": "Sprechen Sie in meiner Gegenwart nicht über diese Frau!",
+  "pt": "Não fale dessa mulher na minha presença!",
+  "fonte": "Tatoeba",
+  "ids": [
+   10971852,
+   10971829
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-68",
+  "nivel": "B2",
+  "t": "Sie kann Französisch und noch besser Englisch.",
+  "pt": "Ela sabe francês e, melhor ainda, inglês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13322693,
+   909335
+  ],
+  "autores": [
+   "Waldelfe",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-69",
+  "nivel": "B2",
+  "t": "Ich ziehe es vor, nachts zu lernen.",
+  "pt": "Eu prefiro estudar de noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   12442883,
+   4196533
+  ],
+  "autores": [
+   "Waldelfe",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-70",
+  "nivel": "B2",
+  "t": "Waren Sie schon einmal in einer langfristigen Beziehung?",
+  "pt": "O senhor já esteve num relacionamento longo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2474552,
+   913785
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-71",
+  "nivel": "B2",
+  "t": "Gute Musik kommt nie aus der Mode.",
+  "pt": "Música boa nunca sai de moda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10063282,
+   3139258
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Dani6187"
+  ]
+ },
+ {
+  "id": "d4-72",
+  "nivel": "B2",
+  "t": "Ich werde Blumen für meine Frau kaufen.",
+  "pt": "Vou comprar flores para minha esposa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4685115,
+   4693396
+  ],
+  "autores": [
+   "tarsier",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-73",
+  "nivel": "B2",
+  "t": "Das ist der beste Ansatz, um Englisch zu lernen.",
+  "pt": "Essa é a melhor abordagem para o estudo do inglês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2298379,
+   9927777
+  ],
+  "autores": [
+   "Tamy",
+   "Laoan"
+  ]
+ },
+ {
+  "id": "d4-74",
+  "nivel": "B2",
+  "t": "Heute Morgen bin ich sehr früh aufgestanden.",
+  "pt": "Hoje de manhã eu me levantei muito cedo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3441024,
+   2453691
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-75",
+  "nivel": "B2",
+  "t": "Mein Onkel studiert Englisch an der Uni.",
+  "pt": "Meu tio estuda inglês na universidade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1397586,
+   956610
+  ],
+  "autores": [
+   "Vortarulo",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-76",
+  "nivel": "B2",
+  "t": "Warum bist du heute so schlechter Laune?",
+  "pt": "Por que você está de mau humor hoje?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4797274,
+   7536761
+  ],
+  "autores": [
+   "raggione",
+   "joao7889"
+  ]
+ },
+ {
+  "id": "d4-77",
+  "nivel": "B2",
+  "t": "Paul isst um ein Uhr zu Mittag.",
+  "pt": "Paul almoça à uma da tarde.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2710071,
+   2710000
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-78",
+  "nivel": "B2",
+  "t": "Es ist gefährlich, nahe am Feuer zu spielen.",
+  "pt": "É perigoso brincar perto do fogo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1869908,
+   1542863
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-79",
+  "nivel": "B2",
+  "t": "Lange Röcke sind nun nicht mehr Mode.",
+  "pt": "As saias longas já não estão na moda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1276750,
+   1305822
+  ],
+  "autores": [
+   "Esperantostern",
+   "bufo"
+  ]
+ },
+ {
+  "id": "d4-80",
+  "nivel": "B2",
+  "t": "Meiner Meinung nach ist das das beste Vorgehen.",
+  "pt": "Na minha opinião, essa é a melhor maneira de agir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3986994,
+   4485565
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "edi"
+  ]
+ },
+ {
+  "id": "d4-81",
+  "nivel": "B2",
+  "t": "Hunderte von Leuten arbeiten in dieser Fabrik.",
+  "pt": "Centenas de pessoas trabalham nesta fábrica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   676949,
+   1371185
+  ],
+  "autores": [
+   "kolonjano",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d4-82",
+  "nivel": "B2",
+  "t": "Mein Vater pflanzte diesen Baum an dem Tag, an dem ich geboren wurde.",
+  "pt": "Meu pai plantou esta árvore no dia em que eu nasci.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6569798,
+   6555470
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-83",
+  "nivel": "B2",
+  "t": "Der Schmerz in der Hand lässt mich nicht schlafen.",
+  "pt": "A dor na mão não me deixa dormir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6177129,
+   6177159
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-84",
+  "nivel": "B2",
+  "t": "Was glaubst du, wie lange das etwa dauern wird?",
+  "pt": "Quanto tempo você acha que isso vai durar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12440803,
+   8942610
+  ],
+  "autores": [
+   "Waldelfe",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-85",
+  "nivel": "B2",
+  "t": "Wir möchten den Urlaub an einem ruhigen Ort verbringen.",
+  "pt": "Queremos passar as férias num lugar tranquilo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3122182,
+   3122062
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-86",
+  "nivel": "B2",
+  "t": "Es schien eine gute Idee zu sein.",
+  "pt": "Parecia ser uma boa ideia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   529472,
+   393237
+  ],
+  "autores": [
+   "samueldora",
+   "Agnald"
+  ]
+ },
+ {
+  "id": "d4-87",
+  "nivel": "B2",
+  "t": "Erlauben Sie mir, alles von Anfang an zu erzählen.",
+  "pt": "Permita-me contar tudo desde o começo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5991156,
+   7302722
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-88",
+  "nivel": "B2",
+  "t": "Papa, welche Hand ist bei mir links?",
+  "pt": "Papai, qual é a minha mão esquerda?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5297453,
+   5298064
+  ],
+  "autores": [
+   "maaster",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-89",
+  "nivel": "B2",
+  "t": "Sie hat noch nie mit ihm getanzt.",
+  "pt": "Ela nunca dançou com ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1390703,
+   891299
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-90",
+  "nivel": "B2",
+  "t": "Viele Vögel fliegen im Herbst in wärmere Regionen.",
+  "pt": "No outono, muitos pássaros voam para regiões mais quentes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6671750,
+   4890464
+  ],
+  "autores": [
+   "moskytoo",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-91",
+  "nivel": "B2",
+  "t": "Es kümmert mich nicht, was du mit deinem Geld tust.",
+  "pt": "Não me interessa o que você faz com o seu dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1690726,
+   1693922
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-92",
+  "nivel": "B2",
+  "t": "Nachts, wenn alle schlafen, passieren seltsame Dinge im Haus.",
+  "pt": "À noite, quando todos estão dormindo, acontecem coisas estranhas na casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6044431,
+   6042584
+  ],
+  "autores": [
+   "brauchinet",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d4-93",
+  "nivel": "B2",
+  "t": "Je mehr ich arbeite, desto weniger schlafe ich.",
+  "pt": "Quanto mais eu trabalho, menos durmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11311620,
+   11311617
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-94",
+  "nivel": "B2",
+  "t": "Alle hielten das für einen ausgezeichneten Vorschlag.",
+  "pt": "Todos acharam essa proposta excelente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3026857,
+   3026853
+  ],
+  "autores": [
+   "brauchinet",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-95",
+  "nivel": "B2",
+  "t": "Wir haben uns auf einer Party kennengelernt.",
+  "pt": "Nós nos conhecemos numa festa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5410250,
+   5410239
+  ],
+  "autores": [
+   "Tamy",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-96",
+  "nivel": "B2",
+  "t": "Sie hat ihm geraten, nicht zu viel zu essen.",
+  "pt": "Ela o aconselhou a não comer muito.",
+  "fonte": "Tatoeba",
+  "ids": [
+   575558,
+   377662
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-97",
+  "nivel": "B2",
+  "t": "Er wurde festgenommen, weil er Geld gestohlen hatte.",
+  "pt": "Ele foi preso porque roubou dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3680434,
+   4875966
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-98",
+  "nivel": "B2",
+  "t": "Das Mädchen hatte Angst vor ihrem eigenen Schatten.",
+  "pt": "A garota tinha medo de sua própria sombra.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1532410,
+   8002516
+  ],
+  "autores": [
+   "Dejo",
+   "maily"
+  ]
+ },
+ {
+  "id": "d4-99",
+  "nivel": "B2",
+  "t": "Auf dem Papier schaut es gut aus.",
+  "pt": "Parece bom no papel.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2782936,
+   2804177
+  ],
+  "autores": [
+   "brauchinet",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-100",
+  "nivel": "B2",
+  "t": "Leider ist das kein Witz, sondern traurige Wahrheit.",
+  "pt": "Infelizmente, isso não é piada, mas uma triste verdade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6170128,
+   6170800
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-101",
+  "nivel": "B2",
+  "t": "Frisches Gemüse ist im Winter sehr teuer.",
+  "pt": "Os legumes frescos são muito caros no inverno.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11463563,
+   1015032
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-102",
+  "nivel": "B2",
+  "t": "Gut, es sind schon seltsamere Dinge passiert.",
+  "pt": "Bem, coisas mais estranhas já aconteceram.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1183802,
+   1043784
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-103",
+  "nivel": "B2",
+  "t": "Mit jedem Jahr gibt es weniger Fische in den Meeren und Flüssen.",
+  "pt": "A cada ano que passa, há menos peixes nos mares e rios.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3148737,
+   7225369
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-104",
+  "nivel": "B2",
+  "t": "Das Kind rollte sich auf dem Boden und lachte vor Vergnügen.",
+  "pt": "A criança rolava no chão e ria de alegria.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8175338,
+   8173687
+  ],
+  "autores": [
+   "brauchinet",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-105",
+  "nivel": "B2",
+  "t": "Welcher Berg ist der höchste Berg der Welt?",
+  "pt": "Qual é a montanha mais alta do mundo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   13765789,
+   5959302
+  ],
+  "autores": [
+   "Biderl",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-106",
+  "nivel": "B2",
+  "t": "Der Schaden wurde auf eine halbe Million Dollar geschätzt.",
+  "pt": "O prejuízo foi estimado em meio milhão de dólares.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1183841,
+   1001163
+  ],
+  "autores": [
+   "samueldora",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-107",
+  "nivel": "B2",
+  "t": "Der Arzt hat ihm geraten, weniger zu arbeiten.",
+  "pt": "O médico o aconselhou a trabalhar menos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6294057,
+   6297474
+  ],
+  "autores": [
+   "Naina",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-108",
+  "nivel": "B2",
+  "t": "Das kannst du nicht ohne Rezept kaufen.",
+  "pt": "Você não pode comprar isso sem receita médica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10308913,
+   10308905
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-109",
+  "nivel": "B2",
+  "t": "Haben Sie schon einmal dieses Lied gehört, auf Französisch gesungen?",
+  "pt": "O senhor já ouviu esta canção cantada em francês?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1577931,
+   913732
+  ],
+  "autores": [
+   "Esperantostern",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-110",
+  "nivel": "B2",
+  "t": "Soweit ich weiß, ist es verboten, hier zu schwimmen.",
+  "pt": "Pelo que eu sei, é proibido nadar aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13309167,
+   8483847
+  ],
+  "autores": [
+   "Waldelfe",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d4-111",
+  "nivel": "B2",
+  "t": "Du bist nicht verpflichtet, mir zu glauben.",
+  "pt": "Você não é obrigado a acreditar em mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1712986,
+   7032182
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d4-112",
+  "nivel": "B2",
+  "t": "Dieses kalte Wetter ist ungewöhnlich für den Juni.",
+  "pt": "Este tempo frio é incomum para junho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   708504,
+   1362754
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Flarioca"
+  ]
+ },
+ {
+  "id": "d4-113",
+  "nivel": "B2",
+  "t": "Keiner von beiden hat am Treffen teilgenommen.",
+  "pt": "Nenhum dos dois compareceu à reunião.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5263232,
+   996157
+  ],
+  "autores": [
+   "Sudajaengi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-114",
+  "nivel": "B2",
+  "t": "Zeige deinen Freunden, dass du sie achtest und liebst.",
+  "pt": "Mostre a seus amigos que você os respeita e ama.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3424044,
+   3424937
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-115",
+  "nivel": "B2",
+  "t": "Ein Bild sagt mehr als tausend Worte.",
+  "pt": "Uma imagem vale mais que mil palavras.",
+  "fonte": "Tatoeba",
+  "ids": [
+   784245,
+   1649349
+  ],
+  "autores": [
+   "Hans_Adler",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-116",
+  "nivel": "B2",
+  "t": "Er hat mich aus der Gefahr gerettet.",
+  "pt": "Ele me salvou do perigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13401748,
+   1837759
+  ],
+  "autores": [
+   "Vortarulo",
+   "nowasky"
+  ]
+ },
+ {
+  "id": "d4-117",
+  "nivel": "B2",
+  "t": "Diese Frau hat dich seltsam angeschaut, als du das gesagt hast.",
+  "pt": "Essa mulher te olhou de um jeito estranho quando você disse isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1724636,
+   6387842
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-118",
+  "nivel": "B2",
+  "t": "Er spricht nicht Englisch und auch nicht Spanisch.",
+  "pt": "Ele não fala inglês nem espanhol.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5082927,
+   5082872
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-119",
+  "nivel": "B2",
+  "t": "Nicht immer ergibt eine schöne Landschaft auch ein schönes Foto.",
+  "pt": "Nem sempre uma bela paisagem dá uma boa foto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5070890,
+   5069550
+  ],
+  "autores": [
+   "brauchinet",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-120",
+  "nivel": "B2",
+  "t": "Er hat meinen Brief noch nicht beantwortet.",
+  "pt": "Ele ainda não respondeu a minha carta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   577520,
+   788755
+  ],
+  "autores": [
+   "Dejo",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-121",
+  "nivel": "B2",
+  "t": "Das Geheimnis des Sieges ist es, nicht aufzugeben.",
+  "pt": "O segredo da vitória é não desistir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10671669,
+   7590899
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-122",
+  "nivel": "B2",
+  "t": "Lassen Sie uns um mehr Zeit bitten!",
+  "pt": "Vamos pedir mais tempo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   13269070,
+   11926782
+  ],
+  "autores": [
+   "Waldelfe",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d4-123",
+  "nivel": "B2",
+  "t": "Es ist gut, Ideale zu haben, findest du nicht?",
+  "pt": "É bom ter ideais, não acha?",
+  "fonte": "Tatoeba",
+  "ids": [
+   736,
+   340598
+  ],
+  "autores": [
+   "MUIRIEL",
+   "tinacalysto"
+  ]
+ },
+ {
+  "id": "d4-124",
+  "nivel": "B2",
+  "t": "Normalerweise tut man das in Spanien nicht.",
+  "pt": "Normalmente não se faz isso na Espanha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1813523,
+   6216482
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-125",
+  "nivel": "B2",
+  "t": "Du hast vermutet, ich würde heute Nacht nicht kommen, oder?",
+  "pt": "Você achou que eu não viria hoje à noite, né?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2233525,
+   7098834
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "flaviodesousa"
+  ]
+ },
+ {
+  "id": "d4-126",
+  "nivel": "B2",
+  "t": "Meine Eltern behandeln mich nicht mit Strenge.",
+  "pt": "Meus pais não são rígidos comigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1721020,
+   1718460
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-127",
+  "nivel": "B2",
+  "t": "Das hast du gerade erfunden, nicht wahr?",
+  "pt": "Você acabou de inventar isso, não foi?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5960637,
+   5957277
+  ],
+  "autores": [
+   "brauchinet",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d4-128",
+  "nivel": "B2",
+  "t": "Noch drei Personen stiegen in den Bus ein.",
+  "pt": "Mais três pessoas entraram no ônibus.",
+  "fonte": "Tatoeba",
+  "ids": [
+   826626,
+   3446665
+  ],
+  "autores": [
+   "Manfredo",
+   "Welton"
+  ]
+ },
+ {
+  "id": "d4-129",
+  "nivel": "B2",
+  "t": "Der Vogel fliegt, der Fisch schwimmt, der Mensch läuft.",
+  "pt": "O pássaro voa, o peixe nada, o homem corre.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2377201,
+   4634357
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-130",
+  "nivel": "B2",
+  "t": "Was für eine Ehre, dich hier zu haben!",
+  "pt": "Que honra ter você por aqui!",
+  "fonte": "Tatoeba",
+  "ids": [
+   9503162,
+   9457261
+  ],
+  "autores": [
+   "alexmaur",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-131",
+  "nivel": "B2",
+  "t": "Er ist doppelt so alt wie ich.",
+  "pt": "Ele tem o dobro da minha idade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   360823,
+   1075585
+  ],
+  "autores": [
+   "Kerstin",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-132",
+  "nivel": "B2",
+  "t": "Mein Vater bat mich, das Fenster zu öffnen.",
+  "pt": "Meu pai me pediu que abrisse a janela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   511364,
+   1557883
+  ],
+  "autores": [
+   "Espi",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-133",
+  "nivel": "B2",
+  "t": "Heutzutage muss man vor allem für junge Menschen und für alte Bäume kämpfen.",
+  "pt": "Hoje em dia é preciso lutar sobretudo pelos jovens e pelas árvores velhas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2742295,
+   3637202
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-134",
+  "nivel": "B2",
+  "t": "Würdest du bitte Brot für mich kaufen?",
+  "pt": "Você poderia comprar pão para mim, por favor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   743996,
+   742887
+  ],
+  "autores": [
+   "samueldora",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-135",
+  "nivel": "B2",
+  "t": "Es wird sich leicht jemand finden lassen, der das für dich erledigt.",
+  "pt": "Vai ser fácil encontrar alguém que faça isso para você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6170251,
+   6170614
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-136",
+  "nivel": "B2",
+  "t": "Mein Lieber, das ergibt doch überhaupt keinen Sinn.",
+  "pt": "Meu caro, isso não faz o menor sentido.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5981901,
+   5979328
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-137",
+  "nivel": "B2",
+  "t": "Unter keinen Umständen gebe ich dir das Geld.",
+  "pt": "Em hipótese nenhuma eu te dou o dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5082949,
+   5082928
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-138",
+  "nivel": "B2",
+  "t": "Hast du schon einmal einen Baum gefällt?",
+  "pt": "Você já derrubou uma árvore?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1718184,
+   1718413
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-139",
+  "nivel": "B2",
+  "t": "Dieses Foto ist über hundert Jahre alt.",
+  "pt": "Esta foto tem mais de cem anos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7028176,
+   7028173
+  ],
+  "autores": [
+   "brauchinet",
+   "iart61"
+  ]
+ },
+ {
+  "id": "d4-140",
+  "nivel": "B2",
+  "t": "Ein junger Mann singt vor der Tür.",
+  "pt": "Um rapaz está cantando na frente da porta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   363245,
+   735973
+  ],
+  "autores": [
+   "Wolf",
+   "lenon_perez"
+  ]
+ },
+ {
+  "id": "d4-141",
+  "nivel": "B2",
+  "t": "Offensichtlich schmeckt dir mein Essen überhaupt nicht.",
+  "pt": "Pelo visto, você não gosta nem um pouco da minha comida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4982277,
+   4978649
+  ],
+  "autores": [
+   "brauchinet",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-142",
+  "nivel": "B2",
+  "t": "Wer ist das Mädchen im rosa Kleid, das dort sitzt?",
+  "pt": "Quem é aquela moça de vestido rosa sentada ali?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5173089,
+   5165705
+  ],
+  "autores": [
+   "brauchinet",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-143",
+  "nivel": "B2",
+  "t": "Er ist eine Person, mit der schwer umzugehen ist.",
+  "pt": "Ele é uma pessoa difícil de lidar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2614072,
+   2614006
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-144",
+  "nivel": "B2",
+  "t": "Das Schicksal entscheidet, wer in dein Leben tritt, doch du entscheidest, wer bleibt.",
+  "pt": "O destino decide quem entrará em sua vida, mas você decide quem fica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6403273,
+   6405204
+  ],
+  "autores": [
+   "ruth_tatoeba",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-145",
+  "nivel": "B2",
+  "t": "Was magst du lieber, Tee oder Kaffee?",
+  "pt": "O que você prefere: chá ou café?",
+  "fonte": "Tatoeba",
+  "ids": [
+   560903,
+   9850575
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d4-146",
+  "nivel": "B2",
+  "t": "Hast du dir schon einmal mit einem Messer in den Finger geschnitten?",
+  "pt": "Você já cortou o dedo com uma faca?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1718185,
+   1718403
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-147",
+  "nivel": "B2",
+  "t": "Unser Charakter wird von der Umwelt beeinflusst.",
+  "pt": "Nosso caráter é influenciado pelo ambiente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1387371,
+   1387357
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "vitoreiji"
+  ]
+ },
+ {
+  "id": "d4-148",
+  "nivel": "B2",
+  "t": "Es ist meine Absicht, hier eine Woche zu bleiben.",
+  "pt": "Eu pretendo ficar aqui uma semana.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1627549,
+   1059785
+  ],
+  "autores": [
+   "al_ex_an_der",
+   "Gustavo"
+  ]
+ },
+ {
+  "id": "d4-149",
+  "nivel": "B2",
+  "t": "Der Kopf ist ein Teil des menschlichen Körpers.",
+  "pt": "A cabeça é uma parte do corpo humano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2687359,
+   1915548
+  ],
+  "autores": [
+   "Pfirsichbaeumchen",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-150",
+  "nivel": "B2",
+  "t": "Wer keine Feinde hat, hat selten echte Freunde.",
+  "pt": "Quem não tem inimigos, raramente tem verdadeiros amigos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2176223,
+   3189839
+  ],
+  "autores": [
+   "Esperantostern",
+   "carlosalberto"
+  ]
+ }
+]

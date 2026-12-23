@@ -428,8 +428,8 @@
       "Mas a do parque é melhor."
      ],
      [
-      "Dort machen sie die Pommes zweimal in heißem Fett.",
-      "Lá eles fritam a batata duas vezes na gordura quente."
+      "Dort frittieren sie die Pommes zweimal.",
+      "Lá eles fritam a batata duas vezes."
      ]
     ]
    },
@@ -596,7 +596,7 @@
     "f": [
      [
       "Bernd sagt, er kauft Brot nur beim Bäcker am Dom.",
-      "Bernd diz que só compra pão no padeiro da catedral."
+      "Bernd diz que só compra pão na padaria da catedral."
      ],
      [
       "Das Brot aus dem Supermarkt findet er trocken und langweilig.",
@@ -802,7 +802,7 @@
       "A mãe fala dos vizinhos, do carro e do tempo."
      ],
      [
-      "Nach einer Stunde riecht die ganze Wohnung schwarz.",
+      "Nach einer Stunde riecht die ganze Wohnung verbrannt.",
       "Depois de uma hora, o apartamento inteiro cheira a queimado."
      ],
      [
@@ -848,6 +848,10 @@
    {
     "t": "retten",
     "pt": "salvar"
+   },
+   {
+    "t": "verbrannt",
+    "pt": "a queimado"
    }
   ],
   "perguntas": [
@@ -911,8 +915,8 @@
       "De Flensburg, de ônibus, é só meia hora."
      ],
      [
-      "Ich wollte sparen, weil alle sagen, dort ist es schön.",
-      "Eu queria economizar, porque todo mundo diz que lá é ótimo."
+      "Ich wollte sparen, weil meine Kollegin gesagt hat, dort ist alles billiger.",
+      "Eu queria economizar, porque minha colega disse que lá é tudo mais barato."
      ],
      [
       "Die Butter war aber teurer als bei uns.",
@@ -1080,8 +1084,8 @@
       "Ela pesa mais ou menos o mesmo que eu e o meu sofá."
      ],
      [
-      "Wer zuerst beide Arme hat, bekommt ihn.",
-      "Quem chegar primeiro com os dois braços funcionando leva."
+      "Wer zuerst mit drei starken Freunden kommt, bekommt ihn.",
+      "Quem chegar primeiro com três amigos fortes leva."
      ],
      [
       "Fragen Sie bitte nach Jutta, aber nicht vor neun Uhr.",
@@ -1185,7 +1189,7 @@
       "O número três era mais doce que os outros e ganhou."
      ],
      [
-      "Nummer eins war saurer, aber für ein Mädchen war er spannend.",
+      "Nummer eins war saurer, aber ein Mädchen fand ihn spannend.",
       "O número um era mais azedo, mas uma menina o achou interessante."
      ],
      [
@@ -2206,7 +2210,7 @@
      ],
      [
       "Könnt ihr zwei Stühle mitbringen?",
-      "Vocês podem levar duas cadeiras?"
+      "Vocês podem trazer duas cadeiras?"
      ],
      [
       "Meine stehen noch bei meinem Bruder.",
@@ -2266,7 +2270,7 @@
    },
    {
     "tipo": "conclusao",
-    "q": "Por que os amigos precisam levar cadeiras?",
+    "q": "Por que os amigos precisam trazer cadeiras?",
     "o": [
      "Ele convidou mais gente do que cabe",
      "As cadeiras dele quebraram na mudança",
@@ -2305,7 +2309,7 @@
      ],
      [
       "Bitte bringt etwas zu essen mit.",
-      "Por favor, levem alguma coisa para comer."
+      "Por favor, tragam alguma coisa para comer."
      ],
      [
       "Bitte aber nicht nur Kartoffelsalat.",
@@ -2333,7 +2337,7 @@
      ],
      [
       "Sagt bitte bis Mittwoch Bescheid, ob ihr kommt.",
-      "Avisem até quarta, por favor, se vão."
+      "Avisem até quarta, por favor, se vocês vêm."
      ],
      [
       "Natürlich dürft ihr auch absagen.",
@@ -2386,7 +2390,7 @@
    },
    {
     "tipo": "detalhe",
-    "q": "O que cada vizinho deve levar?",
+    "q": "O que cada vizinho deve trazer?",
     "o": [
      "Algo para comer",
      "Uma mesa ou um banco",

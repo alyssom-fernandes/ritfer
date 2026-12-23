@@ -1,6 +1,816 @@
 [
-  {"id":"relatar-b2-01","nivel":"B2","tema":"gente","capacidade":"relatar","genero":"carta","titulo":"Mamas neuer Freund","titulo_pt":"O namorado novo da mamãe","lugar":"Köln","nomes":["Rafael"],"vozes":{},"paragrafos":[{"f":[["Liebe Schwester, setz dich bitte, bevor du weiterliest.","Querida irmã, sente-se antes de continuar lendo, por favor."],["Gestern hat mich die Nachbarin unserer Eltern im Treppenhaus abgefangen.","Ontem a vizinha dos nossos pais me interceptou na escada."],["Sie sagte, sie wolle sich nicht einmischen, und mischte sich dann eine halbe Stunde lang ein.","Disse que não queria se meter e depois se meteu durante meia hora."],["Ihrer Meinung nach hat Mama einen neuen Freund.","Na opinião dela, a mamãe está com um namorado novo."],["Jeden Donnerstag, während Papa beim Kegeln sei, komme ein Herr mit weißen Schuhen.","Toda quinta, enquanto o papai está no boliche, chegaria um senhor de sapatos brancos."],["Die Vorhänge würden zugezogen, und dann höre man Musik.","As cortinas seriam fechadas, e então se ouviria música."],["Der Bäckerin zufolge, die es wiederum von der Friseurin wisse, habe man Mama außerdem in einem Schuhgeschäft gesehen.","Segundo a padeira, que por sua vez teria sabido pela cabeleireira, a mamãe também foi vista numa sapataria."],["Sie habe silberne Schuhe mit Absatz gekauft und dabei gekichert.","Ela teria comprado sapatos prateados de salto, dando risadinhas."],["Unsere Mutter, die seit 1990 nur Gesundheitssandalen trägt!","A nossa mãe, que desde 1990 só usa sandália ortopédica!"],["Ich habe kein Wort geglaubt und bin trotzdem am Donnerstag hingefahren.","Não acreditei em nada, e mesmo assim fui lá na quinta."],["Ich habe geklingelt und behauptet, ich bräuchte dringend die Bohrmaschine.","Toquei a campainha e disse que precisava urgentemente da furadeira."],["Mama hat die Tür nur einen Spalt geöffnet.","A mamãe abriu só uma fresta da porta."],["Sie war ganz rot im Gesicht und meinte, es passe gerade nicht.","Estava com o rosto vermelho e disse que não era um bom momento."],["Hinter ihr rief eine Männerstimme: „Und eins, zwei, drei!“","Atrás dela uma voz de homem gritou: “E um, dois, três!”"],["Da bin ich einfach hineingegangen.","Aí eu simplesmente entrei."],["Im Wohnzimmer stand Papa.","Na sala estava o papai."],["Er schwitzte, trug Anzugschuhe und hielt einen Besen wie eine Partnerin im Arm.","Ele suava, usava sapato social e segurava uma vassoura nos braços como se fosse uma parceira."],["Das Kegeln, gestand er, habe er schon im März aufgegeben.","O boliche, confessou, ele tinha largado em março."],["Der Herr mit den weißen Schuhen ist Tanzlehrer.","O senhor de sapatos brancos é professor de dança."],["Die beiden wollen auf meiner Hochzeit Walzer tanzen, und zwar ohne sich auf die Füße zu treten.","Os dois querem dançar valsa no meu casamento, e sem pisar um no pé do outro."],["Ich solle nichts davon wissen, sagte Mama, also weiß ich es offiziell nicht.","Eu não devo saber de nada, disse a mamãe, então oficialmente não sei."],["Du übrigens auch nicht.","Você também não, aliás."],["Und falls dich die Nachbarin anruft: Bitte lass ihr die Geschichte, sie hat so viel Freude daran.","E se a vizinha te ligar: deixe a história com ela, por favor, que ela se diverte tanto."],["Dein Rafael","Seu Rafael"]]}],"palavras":[{"t":"abgefangen","pt":"interceptou"},{"t":"einmischen","pt":"se meter"},{"t":"Kegeln","pt":"boliche"},{"t":"Absatz","pt":"salto"},{"t":"gestand","pt":"confessou"},{"t":"Spalt","pt":"fresta"}],"perguntas":[{"tipo":"assunto","q":"Worum geht es in dem Brief?","o":["Um einen Streit der Eltern vor der Hochzeit","Um ein Gerücht über die Mutter, das sich anders erklärt","Um eine Nachbarin, die bald umziehen will"],"c":1,"onde":3},{"tipo":"detalhe","q":"Wie verschaffte sich Rafael Gewissheit?","o":["Er befragte die Friseurin und die Bäckerin","Er wartete im Treppenhaus auf den Herrn","Er ging unter einem Vorwand hin und trat ein"],"c":2,"onde":14},{"tipo":"conclusao","q":"Warum sagt Rafael, er wisse offiziell von nichts?","o":["Der Tanz soll für ihn eine Überraschung bleiben","Er will der Nachbarin den Irrtum nicht erklären","Der Vater soll nichts von dem Besuch erfahren"],"c":0,"onde":20}]},
-  {"id":"relatar-b2-02","nivel":"B2","tema":"gente","capacidade":"relatar","genero":"noticia","titulo":"Nachtkonzert bleibt nicht lange ein Rätsel","titulo_pt":"Concerto noturno não fica muito tempo sem explicação","lugar":"Oldenburg","nomes":[],"vozes":{},"paragrafos":[{"f":[["Ein Klavier, das nachts von allein zu spielen schien, hat in den vergangenen zwei Wochen eine Straße im Osten der Stadt beschäftigt.","Um piano que parecia tocar sozinho de noite ocupou uma rua da zona leste da cidade nas últimas duas semanas."],["Mehrere Anwohner berichten, sie seien gegen drei Uhr von einzelnen Tönen geweckt worden.","Vários moradores contam que foram acordados por volta das três por notas soltas."],["Immer sei es derselbe Ton gewesen, zehn, zwanzig Mal hintereinander, dann der nächste.","Teria sido sempre a mesma nota, dez, vinte vezes seguidas, depois a seguinte."],["Eine Rentnerin aus dem Haus Nummer 4 erklärte, ihr verstorbener Mann habe nie Klavier gespielt, weshalb sie ihn ausschließen könne.","Uma aposentada do número 4 declarou que o falecido marido nunca tocou piano, e por isso podia descartá-lo."],["Ein Student äußerte den Verdacht, es handle sich um eine Katze.","Um estudante levantou a suspeita de que se tratava de um gato."],["Der Besitzer der Katze wies dies entschieden zurück.","O dono do gato rejeitou isso categoricamente."],["Die Polizei war nach eigenen Angaben zweimal vor Ort.","A polícia informa ter estado duas vezes no local."],["Beide Male habe Stille geherrscht, sagte eine Sprecherin.","Nas duas vezes reinava o silêncio, disse uma porta-voz."],["Die Beamten hätten immerhin ein Protokoll angefertigt, in dem von „Musik, eher eintönig“ die Rede sei.","Os policiais ao menos teriam feito um registro que fala em “música, um tanto monótona”."],["Am Montag meldete sich schließlich die Verursacherin selbst bei unserer Redaktion.","Na segunda, a própria responsável procurou enfim a nossa redação."],["Die Frau ist Klavierstimmerin und hat nach eigenen Worten seit einem Monat Schlafprobleme.","A mulher é afinadora de pianos e, segundo ela, está com problemas de sono há um mês."],["Statt wach zu liegen, habe sie begonnen, das alte Instrument ihres Vermieters zu stimmen.","Em vez de ficar acordada na cama, teria começado a afinar o velho instrumento do senhorio."],["Sie habe geglaubt, bei geschlossenem Fenster höre man nichts.","Ela achava que com a janela fechada não se ouvia nada."],["Es tue ihr leid, beteuerte sie, und sie werde künftig erst ab neun Uhr arbeiten.","Pediu desculpas e disse que daqui em diante só vai trabalhar a partir das nove."],["Die Nachbarschaft reagiert unterschiedlich.","A vizinhança reage de formas diferentes."],["Der Student zeigte sich erleichtert, der Katzenbesitzer fordert eine Entschuldigung für sein Tier.","O estudante se mostrou aliviado; o dono do gato exige um pedido de desculpas ao animal."],["Die Rentnerin hingegen soll gefragt haben, ob die Dame nicht auch ihr Klavier stimmen könne.","Já a aposentada teria perguntado se a moça não poderia afinar o piano dela também."],["Am liebsten nachts, sie schlafe nämlich ebenfalls schlecht und hätte gern Gesellschaft.","De preferência à noite, pois ela também dorme mal e gostaria de ter companhia."]]}],"palavras":[{"t":"Anwohner","pt":"moradores"},{"t":"Klavierstimmerin","pt":"afinadora de pianos"},{"t":"eintönig","pt":"monótona"},{"t":"Vermieters","pt":"senhorio"},{"t":"Verdacht","pt":"suspeita"}],"perguntas":[{"tipo":"assunto","q":"Worüber berichtet die Meldung?","o":["Über einen Einbruch bei einem Vermieter","Über ein Konzert in der Nachbarschaft","Über nächtliche Töne und ihre Ursache"],"c":2,"onde":0},{"tipo":"detalhe","q":"Was sagte die Sprecherin der Polizei?","o":["Bei beiden Besuchen sei es still gewesen","Man habe eine Katze am Klavier gesehen","Die Ursache sei sofort gefunden worden"],"c":0,"onde":7},{"tipo":"conclusao","q":"Warum will die Rentnerin die Stimmerin nachts bei sich haben?","o":["Nachts ist das Stimmen deutlich billiger","Beide schlafen schlecht, und sie sucht Gesellschaft","Ihr verstorbener Mann hat nachts gespielt"],"c":1,"onde":17}]},
-  {"id":"relatar-b2-03","nivel":"B2","tema":"gente","capacidade":"relatar","genero":"relato","titulo":"Wer hat das eigentlich gesagt?","titulo_pt":"Quem foi mesmo que disse?","lugar":"Nürnberg","nomes":[],"vozes":{},"paragrafos":[{"f":[["Seit drei Wochen stelle ich eine lästige Frage, bevor ich etwas weitererzähle: Wer hat das eigentlich gesagt?","Há três semanas faço uma pergunta chata antes de passar qualquer coisa adiante: quem foi mesmo que disse?"],["Angefangen hat es mit unserer Bäckerei.","Começou com a nossa padaria."],["Meine Kollegin erzählte beim Mittagessen, der Laden an der Ecke werde Ende des Monats schließen.","Uma colega contou no almoço que a loja da esquina ia fechar no fim do mês."],["Ich war so traurig, dass ich es abends sofort meinem Mann berichtete.","Fiquei tão triste que à noite contei na mesma hora ao meu marido."],["Der erzählte es im Sportverein, allerdings schon mit dem Zusatz, die Besitzer seien pleite.","Ele contou no clube, já com o acréscimo de que os donos tinham quebrado."],["Zwei Tage später erfuhr ich von einer fremden Frau an der Haltestelle, dort komme ein Handyladen hinein.","Dois dias depois, uma desconhecida no ponto de ônibus me informou que ali ia abrir uma loja de celulares."],["Natürlich ging ich weniger oft hin.","É claro que passei a ir menos."],["Wozu soll man sich an ein Brot gewöhnen, das es bald nicht mehr gibt?","Para que se acostumar com um pão que logo não vai existir?"],["Anderen ging es offenbar genauso, denn nachmittags stand der Bäcker allein zwischen vollen Körben.","Pelo visto aconteceu o mesmo com outros, pois à tarde o padeiro ficava sozinho entre cestos cheios."],["Irgendwann fragte ich ihn, wie es nach der Schließung weitergehe.","Um dia perguntei o que ele ia fazer depois de fechar."],["„Nach drei Wochen Umbau? Mit einem neuen Ofen“, antwortete er verwundert.","“Depois de três semanas de reforma? Com um forno novo”, respondeu espantado."],["Das war die ganze Nachricht: drei Wochen Umbau.","A notícia inteira era essa: três semanas de reforma."],["Keine Pleite, kein Handyladen, nur ein Ofen.","Nada de falência, nada de loja de celular, só um forno."],["Man kann einwenden, Klatsch sei harmlos und halte eine Straße zusammen.","Pode-se objetar que fofoca não faz mal e mantém a rua unida."],["Ich rede selbst gern über andere und habe nicht vor, damit aufzuhören.","Eu mesma adoro falar dos outros e não pretendo parar."],["Aber hätte ich nur einmal nachgefragt, wäre mir aufgefallen, dass niemand in der Kette mit dem Bäcker gesprochen hatte.","Mas, se eu tivesse perguntado uma única vez, teria notado que ninguém da corrente havia falado com o padeiro."],["Die Kollegin hatte es von ihrer Nachbarin, und die hatte bloß ein Schild halb gelesen.","A colega tinha ouvido da vizinha, e esta só tinha lido um cartaz pela metade."],["Deshalb die Frage.","Daí a pergunta."],["Sie macht Gespräche etwas langsamer und gelegentlich peinlich.","Ela deixa as conversas um pouco mais lentas e às vezes constrangedoras."],["Meine Kollegin findet, ich klinge neuerdings wie eine Richterin.","Minha colega acha que ultimamente pareço uma juíza."],["Damit kann ich leben, solange der Bäcker backt.","Posso viver com isso, contanto que o padeiro continue assando."]]}],"palavras":[{"t":"lästige","pt":"chata"},{"t":"pleite","pt":"falidos"},{"t":"Umbau","pt":"reforma"},{"t":"einwenden","pt":"objetar"},{"t":"Klatsch","pt":"fofoca"},{"t":"peinlich","pt":"constrangedoras"}],"perguntas":[{"tipo":"assunto","q":"Was will die Verfasserin vor allem zeigen?","o":["Man sollte über Nachbarn grundsätzlich gar nicht reden","Man sollte nach der Quelle fragen, bevor man etwas verbreitet","Kleine Bäckereien haben gegen Handyläden keine Chance"],"c":1,"onde":0},{"tipo":"detalhe","q":"Was geschah in der Bäckerei, während das Gerücht umging?","o":["Der Bäcker hängte ein neues Schild auf","Die Besitzer verkauften den alten Ofen","Es kamen auffallend wenige Kunden"],"c":2,"onde":8},{"tipo":"conclusao","q":"Welche Folge hätte das Gerücht haben können?","o":["Es hätte dem Laden wirklich schaden können","Es hätte den Umbau billiger gemacht","Es hätte die Kollegin die Stelle gekostet"],"c":0,"onde":6}]},
-  {"id":"relatar-b2-04","nivel":"B2","tema":"gente","capacidade":"relatar","genero":"dialogo","titulo":"Was die Lehrerin angeblich gesagt hat","titulo_pt":"O que a professora teria dito","lugar":"Trier","nomes":["Vincent","Constanze","Olga"],"vozes":{"Constanze":"f","Vincent":"m","tochter":"f"},"paragrafos":[{"q":"Constanze","f":[["Und?","E aí?"],["Was hat die Lehrerin beim Elternabend über Olga gesagt?","O que a professora falou da Olga na reunião de pais?"]]},{"q":"Vincent","f":[["Du solltest dich lieber hinsetzen.","É melhor você se sentar."],["Sie meint, unsere Tochter sei während des Unterrichts oft woanders.","Ela acha que a nossa filha muitas vezes está em outro lugar durante a aula."]]},{"q":"Constanze","f":[["Woanders?","Em outro lugar?"],["Heißt das, sie schwänzt?","Quer dizer que ela mata aula?"]]},{"q":"Vincent","f":[["Nein, nein, körperlich sei sie anwesend.","Não, não, de corpo ela estaria presente."],["Aber sie schaue aus dem Fenster und zeichne.","Mas ficaria olhando pela janela e desenhando."]]},{"q":"Constanze","f":[["Was zeichnet sie denn?","E o que ela desenha?"]]},{"q":"Vincent","f":[["Die Porta Nigra, wenn ich es richtig verstanden habe, und zwar mit Drachen.","A Porta Nigra, se entendi direito, e com dragões."],["Die Lehrerin habe ihr das Heft weggenommen und es dann selbst eine Viertelstunde lang durchgeblättert.","A professora teria tomado o caderno dela e depois ficado um quarto de hora folheando."]]},{"q":"Constanze","f":[["Hat sie gesagt, dass Olga schlechter geworden ist?","Ela disse que a Olga piorou?"]]},{"q":"Vincent","f":[["Sie sagte, in Mathe könnte sie mehr, wenn sie wollte.","Disse que em matemática ela poderia render mais, se quisesse."]]},{"q":"Constanze","f":[["Das hat man über mich auch gesagt.","Disseram o mesmo de mim."],["Und über die Drachen?","E sobre os dragões?"]]},{"q":"Vincent","f":[["Die seien „auffällig“.","Que eles seriam “notáveis”."]]},{"q":"Constanze","f":[["Auffällig im Sinne von Sorgen machen?","Notáveis no sentido de preocupar?"]]},{"q":"Vincent","f":[["Das habe ich mich auf dem ganzen Heimweg gefragt.","Passei o caminho inteiro me perguntando isso."],["Ich habe sogar am Kiosk angehalten und einen Ratgeber über Kinderzeichnungen durchgeblättert.","Até parei na banca e folheei um guia sobre desenhos de criança."],["Dem Buch zufolge stehen Drachen für unterdrückte Wut.","Segundo o livro, dragões representam raiva reprimida."]]},{"q":"Constanze","f":[["Und auf wen soll sie wütend sein?","E de quem ela estaria com raiva?"]]},{"q":"Vincent","f":[["Seite dreißig meint: meistens auf den Vater.","A página trinta diz: em geral, do pai."],["Vielleicht sollten wir mit jemandem sprechen.","Talvez a gente devesse falar com alguém."]]},{"q":"tochter","f":[["Ihr könnt mit mir sprechen.","Vocês podem falar comigo."]]},{"q":"Constanze","f":[["Wie lange stehst du schon da?","Há quanto tempo você está aí?"]]},{"q":"tochter","f":[["Seit „hinsetzen“.","Desde o “se sentar”."],["Papa, hast du den Zettel nicht gelesen, den sie dir mitgegeben hat?","Pai, você não leu o bilhete que ela te entregou?"]]},{"q":"Vincent","f":[["Welchen Zettel?","Que bilhete?"]]},{"f":[["Er sucht in seiner Jacke und faltet ein Blatt auseinander.","Ele procura no casaco e desdobra uma folha."],["Constanze liest vor.","Constanze lê em voz alta."]]},{"q":"Constanze","f":[["„Auffällig begabt.","“Notavelmente talentosa."],["Darf Olga das Bühnenbild für unser Schultheater malen? Wir brauchen dringend einen Drachen.“","A Olga pode pintar o cenário do nosso teatro da escola? Precisamos urgentemente de um dragão.”"]]},{"q":"tochter","f":[["Einen großen.","Um grande."],["Drei Meter.","Três metros."],["Ich brauche euer Wohnzimmer.","Vou precisar da sala de vocês."]]}],"palavras":[{"t":"Elternabend","pt":"reunião de pais"},{"t":"schwänzt","pt":"mata aula"},{"t":"Heft","pt":"caderno"},{"t":"Zettel","pt":"bilhete"},{"t":"begabt","pt":"talentosa"},{"t":"Bühnenbild","pt":"cenário"}],"perguntas":[{"tipo":"assunto","q":"Worüber reden die Eltern?","o":["Über den Bericht der Lehrerin zu ihrer Tochter","Über den Umbau ihres Wohnzimmers","Über einen Ausflug der Klasse zur Porta Nigra"],"c":0,"onde":1},{"tipo":"detalhe","q":"Was tat die Lehrerin mit dem Heft?","o":["Sie gab es sofort dem Vater","Sie sah es sich lange an","Sie legte es zu den Mathearbeiten"],"c":1,"onde":10},{"tipo":"conclusao","q":"Was war an Vincents Bericht irreführend?","o":["Er ließ das Lob weg und machte daraus eine Sorge","Er behauptete, die Tochter fehle oft im Unterricht","Er verschwieg, dass es um Mathe ging"],"c":0,"onde":30}]}
+ {
+  "id": "relatar-b2-01",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "carta",
+  "titulo": "Mamas neuer Freund",
+  "titulo_pt": "O namorado novo da mamãe",
+  "lugar": "Köln",
+  "nomes": [
+   "Rafael"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Schwester, setz dich bitte, bevor du weiterliest.",
+      "Querida irmã, sente-se antes de continuar lendo, por favor."
+     ],
+     [
+      "Gestern hat mich die Nachbarin unserer Eltern im Treppenhaus abgefangen.",
+      "Ontem a vizinha dos nossos pais me interceptou na escada."
+     ],
+     [
+      "Sie sagte, sie wolle sich nicht einmischen, und mischte sich dann eine halbe Stunde lang ein.",
+      "Disse que não queria se meter e depois se meteu durante meia hora."
+     ],
+     [
+      "Ihrer Meinung nach hat Mama einen neuen Freund.",
+      "Na opinião dela, a mamãe está com um namorado novo."
+     ],
+     [
+      "Jeden Donnerstag, während Papa beim Kegeln sei, komme ein Herr mit weißen Schuhen.",
+      "Toda quinta, enquanto o papai está no boliche, chegaria um senhor de sapatos brancos."
+     ],
+     [
+      "Die Vorhänge würden zugezogen, und dann höre man Musik.",
+      "As cortinas seriam fechadas, e então se ouviria música."
+     ],
+     [
+      "Der Bäckerin zufolge, die es wiederum von der Friseurin wisse, habe man Mama außerdem in einem Schuhgeschäft gesehen.",
+      "Segundo a padeira, que por sua vez teria sabido pela cabeleireira, a mamãe também foi vista numa sapataria."
+     ],
+     [
+      "Sie habe silberne Schuhe mit Absatz gekauft und dabei gekichert.",
+      "Ela teria comprado sapatos prateados de salto, dando risadinhas."
+     ],
+     [
+      "Unsere Mutter, die seit 1990 nur Gesundheitssandalen trägt!",
+      "A nossa mãe, que desde 1990 só usa sandália ortopédica!"
+     ],
+     [
+      "Ich habe kein Wort geglaubt und bin trotzdem am Donnerstag hingefahren.",
+      "Não acreditei em nada, e mesmo assim fui lá na quinta."
+     ],
+     [
+      "Ich habe geklingelt und behauptet, ich bräuchte dringend die Bohrmaschine.",
+      "Toquei a campainha e disse que precisava urgentemente da furadeira."
+     ],
+     [
+      "Mama hat die Tür nur einen Spalt geöffnet.",
+      "A mamãe abriu só uma fresta da porta."
+     ],
+     [
+      "Sie war ganz rot im Gesicht und meinte, es passe gerade nicht.",
+      "Estava com o rosto vermelho e disse que não era um bom momento."
+     ],
+     [
+      "Hinter ihr rief eine Männerstimme: „Und eins, zwei, drei!“",
+      "Atrás dela uma voz de homem gritou: “E um, dois, três!”"
+     ],
+     [
+      "Da bin ich einfach hineingegangen.",
+      "Aí eu simplesmente entrei."
+     ],
+     [
+      "Im Wohnzimmer stand Papa.",
+      "Na sala estava o papai."
+     ],
+     [
+      "Er schwitzte, trug Anzugschuhe und hielt einen Besen wie eine Partnerin im Arm.",
+      "Ele suava, usava sapato social e segurava uma vassoura nos braços como se fosse uma parceira."
+     ],
+     [
+      "Das Kegeln, gestand er, habe er schon im März aufgegeben.",
+      "O boliche, confessou, ele tinha largado em março."
+     ],
+     [
+      "Der Herr mit den weißen Schuhen ist Tanzlehrer.",
+      "O senhor de sapatos brancos é professor de dança."
+     ],
+     [
+      "Die beiden wollen auf meiner Hochzeit Walzer tanzen, und zwar ohne sich auf die Füße zu treten.",
+      "Os dois querem dançar valsa no meu casamento, e sem pisar um no pé do outro."
+     ],
+     [
+      "Ich solle nichts davon wissen, sagte Mama, also weiß ich es offiziell nicht.",
+      "Eu não devo saber de nada, disse a mamãe, então oficialmente não sei."
+     ],
+     [
+      "Du übrigens auch nicht.",
+      "Você também não, aliás."
+     ],
+     [
+      "Und falls dich die Nachbarin anruft: Bitte lass ihr die Geschichte, sie hat so viel Freude daran.",
+      "E se a vizinha te ligar: deixe a história com ela, por favor, que ela se diverte tanto."
+     ],
+     [
+      "Dein Rafael",
+      "Seu Rafael"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abgefangen",
+    "pt": "interceptou"
+   },
+   {
+    "t": "einmischen",
+    "pt": "se meter"
+   },
+   {
+    "t": "Kegeln",
+    "pt": "boliche"
+   },
+   {
+    "t": "Absatz",
+    "pt": "salto"
+   },
+   {
+    "t": "gestand",
+    "pt": "confessou"
+   },
+   {
+    "t": "Spalt",
+    "pt": "fresta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in dem Brief?",
+    "o": [
+     "Um einen Streit der Eltern vor der Hochzeit",
+     "Um ein Gerücht über die Mutter, das sich anders erklärt",
+     "Um eine Nachbarin, die bald umziehen will"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wie verschaffte sich Rafael Gewissheit?",
+    "o": [
+     "Er befragte die Friseurin und die Bäckerin",
+     "Er wartete im Treppenhaus auf den Herrn",
+     "Er ging unter einem Vorwand hin und trat ein"
+    ],
+    "c": 2,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum sagt Rafael, er wisse offiziell von nichts?",
+    "o": [
+     "Der Tanz soll für ihn eine Überraschung bleiben",
+     "Er will der Nachbarin den Irrtum nicht erklären",
+     "Der Vater soll nichts von dem Besuch erfahren"
+    ],
+    "c": 0,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-02",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "noticia",
+  "titulo": "Nachtkonzert bleibt nicht lange ein Rätsel",
+  "titulo_pt": "Concerto noturno não fica muito tempo sem explicação",
+  "lugar": "Oldenburg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ein Klavier, das nachts von allein zu spielen schien, hat in den vergangenen zwei Wochen eine Straße im Osten der Stadt beschäftigt.",
+      "Um piano que parecia tocar sozinho de noite ocupou uma rua da zona leste da cidade nas últimas duas semanas."
+     ],
+     [
+      "Mehrere Anwohner berichten, sie seien gegen drei Uhr von einzelnen Tönen geweckt worden.",
+      "Vários moradores contam que foram acordados por volta das três por notas soltas."
+     ],
+     [
+      "Immer sei es derselbe Ton gewesen, zehn, zwanzig Mal hintereinander, dann der nächste.",
+      "Teria sido sempre a mesma nota, dez, vinte vezes seguidas, depois a seguinte."
+     ],
+     [
+      "Eine Rentnerin aus dem Haus Nummer 4 erklärte, ihr verstorbener Mann habe nie Klavier gespielt, weshalb sie ihn ausschließen könne.",
+      "Uma aposentada do número 4 declarou que o falecido marido nunca tocou piano, e por isso podia descartá-lo."
+     ],
+     [
+      "Ein Student äußerte den Verdacht, es handle sich um eine Katze.",
+      "Um estudante levantou a suspeita de que se tratava de um gato."
+     ],
+     [
+      "Der Besitzer der Katze wies dies entschieden zurück.",
+      "O dono do gato rejeitou isso categoricamente."
+     ],
+     [
+      "Die Polizei war nach eigenen Angaben zweimal vor Ort.",
+      "A polícia informa ter estado duas vezes no local."
+     ],
+     [
+      "Beide Male habe Stille geherrscht, sagte eine Sprecherin.",
+      "Nas duas vezes reinava o silêncio, disse uma porta-voz."
+     ],
+     [
+      "Die Beamten hätten immerhin ein Protokoll angefertigt, in dem von „Musik, eher eintönig“ die Rede sei.",
+      "Os policiais ao menos teriam feito um registro que fala em “música, um tanto monótona”."
+     ],
+     [
+      "Am Montag meldete sich schließlich die Verursacherin selbst bei unserer Redaktion.",
+      "Na segunda, a própria responsável procurou enfim a nossa redação."
+     ],
+     [
+      "Die Frau ist Klavierstimmerin und hat nach eigenen Worten seit einem Monat Schlafprobleme.",
+      "A mulher é afinadora de pianos e, segundo ela, está com problemas de sono há um mês."
+     ],
+     [
+      "Statt wach zu liegen, habe sie begonnen, das alte Instrument ihres Vermieters zu stimmen.",
+      "Em vez de ficar acordada na cama, teria começado a afinar o velho instrumento do senhorio."
+     ],
+     [
+      "Sie habe geglaubt, bei geschlossenem Fenster höre man nichts.",
+      "Ela achava que com a janela fechada não se ouvia nada."
+     ],
+     [
+      "Es tue ihr leid, beteuerte sie, und sie werde künftig erst ab neun Uhr arbeiten.",
+      "Pediu desculpas e disse que daqui em diante só vai trabalhar a partir das nove."
+     ],
+     [
+      "Die Nachbarschaft reagiert unterschiedlich.",
+      "A vizinhança reage de formas diferentes."
+     ],
+     [
+      "Der Student zeigte sich erleichtert, der Katzenbesitzer fordert eine Entschuldigung für sein Tier.",
+      "O estudante se mostrou aliviado; o dono do gato exige um pedido de desculpas ao animal."
+     ],
+     [
+      "Die Rentnerin hingegen soll gefragt haben, ob die Dame nicht auch ihr Klavier stimmen könne.",
+      "Já a aposentada teria perguntado se a moça não poderia afinar o piano dela também."
+     ],
+     [
+      "Am liebsten nachts, sie schlafe nämlich ebenfalls schlecht und hätte gern Gesellschaft.",
+      "De preferência à noite, pois ela também dorme mal e gostaria de ter companhia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Anwohner",
+    "pt": "moradores"
+   },
+   {
+    "t": "Klavierstimmerin",
+    "pt": "afinadora de pianos"
+   },
+   {
+    "t": "eintönig",
+    "pt": "monótona"
+   },
+   {
+    "t": "Vermieters",
+    "pt": "senhorio"
+   },
+   {
+    "t": "Verdacht",
+    "pt": "suspeita"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber berichtet die Meldung?",
+    "o": [
+     "Über einen Einbruch bei einem Vermieter",
+     "Über ein Konzert in der Nachbarschaft",
+     "Über nächtliche Töne und ihre Ursache"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was sagte die Sprecherin der Polizei?",
+    "o": [
+     "Bei beiden Besuchen sei es still gewesen",
+     "Man habe eine Katze am Klavier gesehen",
+     "Die Ursache sei sofort gefunden worden"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum will die Rentnerin die Stimmerin nachts bei sich haben?",
+    "o": [
+     "Nachts ist das Stimmen deutlich billiger",
+     "Beide schlafen schlecht, und sie sucht Gesellschaft",
+     "Ihr verstorbener Mann hat nachts gespielt"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-03",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "relato",
+  "titulo": "Wer hat das eigentlich gesagt?",
+  "titulo_pt": "Quem foi mesmo que disse?",
+  "lugar": "Nürnberg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit drei Wochen stelle ich eine lästige Frage, bevor ich etwas weitererzähle: Wer hat das eigentlich gesagt?",
+      "Há três semanas faço uma pergunta chata antes de passar qualquer coisa adiante: quem foi mesmo que disse?"
+     ],
+     [
+      "Angefangen hat es mit unserer Bäckerei.",
+      "Começou com a nossa padaria."
+     ],
+     [
+      "Meine Kollegin erzählte beim Mittagessen, der Laden an der Ecke werde Ende des Monats schließen.",
+      "Uma colega contou no almoço que a loja da esquina ia fechar no fim do mês."
+     ],
+     [
+      "Ich war so traurig, dass ich es abends sofort meinem Mann berichtete.",
+      "Fiquei tão triste que à noite contei na mesma hora ao meu marido."
+     ],
+     [
+      "Der erzählte es im Sportverein, allerdings schon mit dem Zusatz, die Besitzer seien pleite.",
+      "Ele contou no clube, já com o acréscimo de que os donos tinham quebrado."
+     ],
+     [
+      "Zwei Tage später erfuhr ich von einer fremden Frau an der Haltestelle, dort komme ein Handyladen hinein.",
+      "Dois dias depois, uma desconhecida no ponto de ônibus me informou que ali ia abrir uma loja de celulares."
+     ],
+     [
+      "Natürlich ging ich weniger oft hin.",
+      "É claro que passei a ir menos."
+     ],
+     [
+      "Wozu soll man sich an ein Brot gewöhnen, das es bald nicht mehr gibt?",
+      "Para que se acostumar com um pão que logo não vai existir?"
+     ],
+     [
+      "Anderen ging es offenbar genauso, denn nachmittags stand der Bäcker allein zwischen vollen Körben.",
+      "Pelo visto aconteceu o mesmo com outros, pois à tarde o padeiro ficava sozinho entre cestos cheios."
+     ],
+     [
+      "Irgendwann fragte ich ihn, wie es nach der Schließung weitergehe.",
+      "Um dia perguntei o que ele ia fazer depois de fechar."
+     ],
+     [
+      "„Nach drei Wochen Umbau? Mit einem neuen Ofen“, antwortete er verwundert.",
+      "“Depois de três semanas de reforma? Com um forno novo”, respondeu espantado."
+     ],
+     [
+      "Das war die ganze Nachricht: drei Wochen Umbau.",
+      "A notícia inteira era essa: três semanas de reforma."
+     ],
+     [
+      "Keine Pleite, kein Handyladen, nur ein Ofen.",
+      "Nada de falência, nada de loja de celular, só um forno."
+     ],
+     [
+      "Man kann einwenden, Klatsch sei harmlos und halte eine Straße zusammen.",
+      "Pode-se objetar que fofoca não faz mal e mantém a rua unida."
+     ],
+     [
+      "Ich rede selbst gern über andere und habe nicht vor, damit aufzuhören.",
+      "Eu mesma adoro falar dos outros e não pretendo parar."
+     ],
+     [
+      "Aber hätte ich nur einmal nachgefragt, wäre mir aufgefallen, dass niemand in der Kette mit dem Bäcker gesprochen hatte.",
+      "Mas, se eu tivesse perguntado uma única vez, teria notado que ninguém da corrente havia falado com o padeiro."
+     ],
+     [
+      "Die Kollegin hatte es von ihrer Nachbarin, und die hatte bloß ein Schild halb gelesen.",
+      "A colega tinha ouvido da vizinha, e esta só tinha lido um cartaz pela metade."
+     ],
+     [
+      "Deshalb die Frage.",
+      "Daí a pergunta."
+     ],
+     [
+      "Sie macht Gespräche etwas langsamer und gelegentlich peinlich.",
+      "Ela deixa as conversas um pouco mais lentas e às vezes constrangedoras."
+     ],
+     [
+      "Meine Kollegin findet, ich klinge neuerdings wie eine Richterin.",
+      "Minha colega acha que ultimamente pareço uma juíza."
+     ],
+     [
+      "Damit kann ich leben, solange der Bäcker backt.",
+      "Posso viver com isso, contanto que o padeiro continue assando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lästige",
+    "pt": "chata"
+   },
+   {
+    "t": "pleite",
+    "pt": "falidos"
+   },
+   {
+    "t": "Umbau",
+    "pt": "reforma"
+   },
+   {
+    "t": "einwenden",
+    "pt": "objetar"
+   },
+   {
+    "t": "Klatsch",
+    "pt": "fofoca"
+   },
+   {
+    "t": "peinlich",
+    "pt": "constrangedoras"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was will die Verfasserin vor allem zeigen?",
+    "o": [
+     "Man sollte über Nachbarn grundsätzlich gar nicht reden",
+     "Man sollte nach der Quelle fragen, bevor man etwas verbreitet",
+     "Kleine Bäckereien haben gegen Handyläden keine Chance"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was geschah in der Bäckerei, während das Gerücht umging?",
+    "o": [
+     "Der Bäcker hängte ein neues Schild auf",
+     "Die Besitzer verkauften den alten Ofen",
+     "Es kamen auffallend wenige Kunden"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Welche Folge hätte das Gerücht haben können?",
+    "o": [
+     "Es hätte dem Laden wirklich schaden können",
+     "Es hätte den Umbau billiger gemacht",
+     "Es hätte die Kollegin die Stelle gekostet"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-04",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "dialogo",
+  "titulo": "Was die Lehrerin angeblich gesagt hat",
+  "titulo_pt": "O que a professora teria dito",
+  "lugar": "Trier",
+  "nomes": [
+   "Vincent",
+   "Constanze",
+   "Olga"
+  ],
+  "vozes": {
+   "Constanze": "f",
+   "Vincent": "m",
+   "tochter": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Und?",
+      "E aí?"
+     ],
+     [
+      "Was hat die Lehrerin beim Elternabend über Olga gesagt?",
+      "O que a professora falou da Olga na reunião de pais?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Du solltest dich lieber hinsetzen.",
+      "É melhor você se sentar."
+     ],
+     [
+      "Sie meint, unsere Tochter sei während des Unterrichts oft woanders.",
+      "Ela acha que a nossa filha muitas vezes está em outro lugar durante a aula."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Woanders?",
+      "Em outro lugar?"
+     ],
+     [
+      "Heißt das, sie schwänzt?",
+      "Quer dizer que ela mata aula?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Nein, nein, körperlich sei sie anwesend.",
+      "Não, não, de corpo ela estaria presente."
+     ],
+     [
+      "Aber sie schaue aus dem Fenster und zeichne.",
+      "Mas ficaria olhando pela janela e desenhando."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Was zeichnet sie denn?",
+      "E o que ela desenha?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Die Porta Nigra, wenn ich es richtig verstanden habe, und zwar mit Drachen.",
+      "A Porta Nigra, se entendi direito, e com dragões."
+     ],
+     [
+      "Die Lehrerin habe ihr das Heft weggenommen und es dann selbst eine Viertelstunde lang durchgeblättert.",
+      "A professora teria tomado o caderno dela e depois ficado um quarto de hora folheando."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Hat sie gesagt, dass Olga schlechter geworden ist?",
+      "Ela disse que a Olga piorou?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Sie sagte, in Mathe könnte sie mehr, wenn sie wollte.",
+      "Disse que em matemática ela poderia render mais, se quisesse."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Das hat man über mich auch gesagt.",
+      "Disseram o mesmo de mim."
+     ],
+     [
+      "Und über die Drachen?",
+      "E sobre os dragões?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Die seien „auffällig“.",
+      "Que eles seriam “notáveis”."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Auffällig im Sinne von Sorgen machen?",
+      "Notáveis no sentido de preocupar?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Das habe ich mich auf dem ganzen Heimweg gefragt.",
+      "Passei o caminho inteiro me perguntando isso."
+     ],
+     [
+      "Ich habe sogar am Kiosk angehalten und einen Ratgeber über Kinderzeichnungen durchgeblättert.",
+      "Até parei na banca e folheei um guia sobre desenhos de criança."
+     ],
+     [
+      "Dem Buch zufolge stehen Drachen für unterdrückte Wut.",
+      "Segundo o livro, dragões representam raiva reprimida."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Und auf wen soll sie wütend sein?",
+      "E de quem ela estaria com raiva?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Seite dreißig meint: meistens auf den Vater.",
+      "A página trinta diz: em geral, do pai."
+     ],
+     [
+      "Vielleicht sollten wir mit jemandem sprechen.",
+      "Talvez a gente devesse falar com alguém."
+     ]
+    ]
+   },
+   {
+    "q": "tochter",
+    "f": [
+     [
+      "Ihr könnt mit mir sprechen.",
+      "Vocês podem falar comigo."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "Wie lange stehst du schon da?",
+      "Há quanto tempo você está aí?"
+     ]
+    ]
+   },
+   {
+    "q": "tochter",
+    "f": [
+     [
+      "Seit „hinsetzen“.",
+      "Desde o “se sentar”."
+     ],
+     [
+      "Papa, hast du den Zettel nicht gelesen, den sie dir mitgegeben hat?",
+      "Pai, você não leu o bilhete que ela te entregou?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Welchen Zettel?",
+      "Que bilhete?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er sucht in seiner Jacke und faltet ein Blatt auseinander.",
+      "Ele procura no casaco e desdobra uma folha."
+     ],
+     [
+      "Constanze liest vor.",
+      "Constanze lê em voz alta."
+     ]
+    ]
+   },
+   {
+    "q": "Constanze",
+    "f": [
+     [
+      "„Auffällig begabt.",
+      "“Notavelmente talentosa."
+     ],
+     [
+      "Darf Olga das Bühnenbild für unser Schultheater malen? Wir brauchen dringend einen Drachen.“",
+      "A Olga pode pintar o cenário do nosso teatro da escola? Precisamos urgentemente de um dragão.”"
+     ]
+    ]
+   },
+   {
+    "q": "tochter",
+    "f": [
+     [
+      "Einen großen.",
+      "Um grande."
+     ],
+     [
+      "Drei Meter.",
+      "Três metros."
+     ],
+     [
+      "Ich brauche euer Wohnzimmer.",
+      "Vou precisar da sala de vocês."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Elternabend",
+    "pt": "reunião de pais"
+   },
+   {
+    "t": "schwänzt",
+    "pt": "mata aula"
+   },
+   {
+    "t": "Heft",
+    "pt": "caderno"
+   },
+   {
+    "t": "Zettel",
+    "pt": "bilhete"
+   },
+   {
+    "t": "begabt",
+    "pt": "talentosa"
+   },
+   {
+    "t": "Bühnenbild",
+    "pt": "cenário"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber reden die Eltern?",
+    "o": [
+     "Über den Bericht der Lehrerin zu ihrer Tochter",
+     "Über den Umbau ihres Wohnzimmers",
+     "Über einen Ausflug der Klasse zur Porta Nigra"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was tat die Lehrerin mit dem Heft?",
+    "o": [
+     "Sie gab es sofort dem Vater",
+     "Sie sah es sich lange an",
+     "Sie legte es zu den Mathearbeiten"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was war an Vincents Bericht irreführend?",
+    "o": [
+     "Er ließ das Lob weg und machte daraus eine Sorge",
+     "Er behauptete, die Tochter fehle oft im Unterricht",
+     "Er verschwieg, dass es um Mathe ging"
+    ],
+    "c": 0,
+    "onde": 30
+   }
+  ]
+ }
 ]

@@ -1,16 +1,2348 @@
 [
-  {"id":"historia-b1-01","nivel":"B1","tema":"gente","capacidade":"historia","genero":"dialogo","titulo":"Oben im Paternoster","titulo_pt":"No alto do paternoster","lugar":"Köln","nomes":["Albrecht"],"vozes":{"enkelin":"f","Albrecht":"m","oma":"f"},"paragrafos":[{"q":"enkelin","f":[["Opa, wie habt ihr euch eigentlich kennengelernt?","Vô, como foi que vocês se conheceram, afinal?"]]},{"q":"Albrecht","f":[["Das war 1974 in einem Bürohaus, im Paternoster.","Foi em 1974, num prédio de escritórios, no paternoster."],["Kennst du das?","Sabe o que é?"],["Ein Aufzug ohne Türen, der nie anhält.","Um elevador sem portas, que nunca para."],["Ich war neu in der Stadt und hatte große Angst davor.","Eu era novo na cidade e morria de medo dele."],["Man erzählte mir, dass die Kabine sich oben umdreht.","Tinham me contado que a cabine virava de cabeça para baixo lá em cima."],["Ich bin eingestiegen, und neben mir stand eine junge Frau im gelben Mantel.","Entrei, e do meu lado estava uma moça de casaco amarelo."],["Im vierten Stock wollte ich aussteigen, aber meine Beine wollten nicht.","No quarto andar eu quis sair, mas as pernas não quiseram."],["Plötzlich waren wir oben im Dunkeln.","De repente estávamos lá em cima, no escuro."],["Es hat gerumpelt und geknackt.","Deu solavanco, deu estalo."],["Da hat deine Oma meine Hand genommen und gesagt: „Keine Angst, ich bleibe hier.“","Aí a sua avó pegou a minha mão e disse: “Não tenha medo, eu fico aqui.”"],["Wir sind dann noch dreimal im Kreis gefahren.","Depois ainda demos três voltas completas."]]},{"q":"enkelin","f":[["Oma, stimmt das?","Vó, é verdade?"]]},{"q":"oma","f":[["Fast.","Quase."],["Ich wollte im vierten Stock aussteigen und hatte einen wichtigen Termin.","Eu queria descer no quarto andar e tinha um compromisso importante."],["Aber er hat meinen Mantel so fest gehalten, dass es nicht ging.","Mas ele segurava o meu casaco com tanta força que não dava."]]},{"q":"Albrecht","f":[["Du hättest doch etwas sagen können!","Você podia ter falado!"]]},{"q":"oma","f":[["Habe ich.","Falei."],["Fünfzig Jahre lang.","Faz cinquenta anos que falo."]]}],"palavras":[{"t":"kennengelernt","pt":"se conheceram"},{"t":"aussteigen","pt":"descer"},{"t":"Mantel","pt":"casaco"},{"t":"gerumpelt","pt":"deu solavanco"},{"t":"Termin","pt":"compromisso"}],"perguntas":[{"tipo":"assunto","q":"Worüber sprechen die drei?","o":["Darüber, wie Opa seine erste Stelle bekam","Darüber, wie sich die Großeltern trafen","Darüber, warum es keine Aufzüge mehr gibt"],"c":1,"onde":1},{"tipo":"detalhe","q":"Wovor hatte der Großvater Angst?","o":["Dass ihm jemand den Mantel stiehlt","Dass er den Termin verpasst","Dass sich die Kabine oben umdreht"],"c":2,"onde":5},{"tipo":"conclusao","q":"Warum blieb die Großmutter wirklich im Aufzug?","o":["Er ließ ihren Mantel nicht los","Sie hatte selbst große Angst","Sie wollte ihn zum Büro bringen"],"c":0,"onde":15}]},
-  {"id":"historia-b1-02","nivel":"B1","tema":"gente","capacidade":"historia","genero":"dialogo","titulo":"Die falsche Tür","titulo_pt":"A porta errada","lugar":"Nürnberg","nomes":["Sergej"],"vozes":{"Sergej":"m","kollegin":"f"},"paragrafos":[{"q":"kollegin","f":[["Warum gehst du Heiligabend immer so früh?","Por que você sempre sai tão cedo na véspera de Natal?"]]},{"q":"Sergej","f":[["Das ist eine längere Geschichte.","É uma história meio comprida."],["Vor vier Jahren habe ich bei Freunden den Weihnachtsmann gespielt.","Há quatro anos fiz o Papai Noel para uns amigos."],["Sie wohnen im Haus Nummer 17.","Eles moram no número 17."],["Es schneite, mein Bart rutschte, und ich habe bei Nummer 11 geklingelt.","Nevava, a barba escorregava, e toquei a campainha do número 11."],["Ein Mann hat aufgemacht, und zwei Kinder standen hinter ihm.","Um homem abriu, e atrás dele havia duas crianças."],["Sie haben sofort angefangen zu singen.","Elas começaram a cantar na mesma hora."]]},{"q":"kollegin","f":[["Und du?","E você?"]]},{"q":"Sergej","f":[["Ich habe die Geschenke aus meinem Sack verteilt, was sollte ich machen?","Distribuí os presentes do meu saco, o que eu ia fazer?"],["Die Kinder bekamen ein Parfüm und eine Bohrmaschine.","As crianças ganharam um perfume e uma furadeira."]]},{"q":"kollegin","f":[["Nein!","Mentira!"]]},{"q":"Sergej","f":[["Doch.","Verdade."],["Der Vater hat mich dann in die Küche gezogen.","Aí o pai me puxou para a cozinha."],["Ich dachte, jetzt wird er laut.","Achei que ele ia gritar."],["Aber er sagte, dass in diesem Jahr sonst niemand gekommen wäre.","Mas ele disse que neste ano ninguém mais teria ido lá."],["Die Mutter war erst ein paar Monate weg.","Fazia só alguns meses que a mãe tinha ido embora."]]},{"q":"kollegin","f":[["Oh.","Ah."],["Und die anderen in Nummer 17?","E o pessoal do número 17?"]]},{"q":"Sergej","f":[["Die sind rübergekommen, um ihre Bohrmaschine zu suchen, und haben den Kartoffelsalat mitgebracht.","Eles foram lá atrás da furadeira e levaram a salada de batata."],["Seitdem feiern wir alle zusammen.","Desde então passamos o Natal todos juntos."],["Ich komme um sechs, mit Bart.","Eu chego às seis, de barba."],["Die richtige Nummer habe ich mir auf die Hand geschrieben.","O número certo eu anoto na mão."]]}],"palavras":[{"t":"Heiligabend","pt":"véspera de Natal"},{"t":"rutschte","pt":"escorregava"},{"t":"verteilt","pt":"distribuí"},{"t":"Bohrmaschine","pt":"furadeira"},{"t":"rübergekommen","pt":"foram lá"}],"perguntas":[{"tipo":"assunto","q":"Worum geht es in dem Gespräch?","o":["Um einen Weihnachtsabend mit Folgen","Um Sergejs Arbeit in einem Geschäft","Um einen Streit zwischen Nachbarn"],"c":0,"onde":0},{"tipo":"detalhe","q":"Was tat Sergej an der falschen Tür?","o":["Er entschuldigte sich und ging weg","Er verteilte trotzdem die Geschenke","Er holte zuerst seine Freunde dazu"],"c":1,"onde":8},{"tipo":"conclusao","q":"Wie endet der Irrtum?","o":["Sergej spielt nie wieder den Weihnachtsmann","Die Nachbarn verlangen die Geschenke zurück","Beide Familien feiern jetzt gemeinsam"],"c":2,"onde":19}]},
-  {"id":"historia-b1-03","nivel":"B1","tema":"gente","capacidade":"historia","genero":"relato","titulo":"Vierzehn Sekunden","titulo_pt":"Catorze segundos","lugar":"Rostock","nomes":["Pia"],"vozes":{},"paragrafos":[{"f":[["Die Fähre in Warnemünde braucht nur ein paar Minuten ans andere Ufer.","A balsa de Warnemünde leva só alguns minutos até a outra margem."],["Pia fährt sie jeden Tag und schaut normalerweise nicht einmal hoch.","Pia faz a travessia todo dia e normalmente nem levanta os olhos."],["An einem Abend im Mai sprach sie ein junger Mann an, der sehr nervös war.","Num fim de tarde de maio, um rapaz muito nervoso falou com ela."],["Er wollte seiner Freundin in der Mitte der Fahrt einen Antrag machen.","Ele queria pedir a namorada em casamento no meio da travessia."],["„Filmen Sie uns, aber unauffällig“, bat er und gab ihr sein Handy.","“Filme a gente, mas sem dar na vista”, pediu, e lhe entregou o celular."],["Pia stellte sich neben die Fahrräder und hielt das Gerät ganz ruhig.","Pia se pôs ao lado das bicicletas e segurou o aparelho bem firme."],["Der Mann kniete sich hin, obwohl der Boden nass war.","O homem se ajoelhou, apesar do chão molhado."],["Die Freundin schlug die Hände vor das Gesicht und nickte.","A namorada cobriu o rosto com as mãos e fez que sim."],["Ein Lkw-Fahrer hupte, zwei Schüler klatschten.","Um caminhoneiro buzinou, dois estudantes aplaudiram."],["Pia war so gerührt, dass sie noch am Anleger weinte.","Pia ficou tão comovida que ainda chorava no atracadouro."],["Am nächsten Morgen kam eine Nachricht von den beiden.","Na manhã seguinte chegou uma mensagem dos dois."],["Die Kamera war die ganze Zeit auf Pias Seite eingestellt.","A câmera tinha ficado o tempo todo virada para o lado de Pia."],["Man sah vier Minuten lang nur ihr Gesicht, erst neugierig, dann völlig aufgelöst.","Durante quatro minutos só se via o rosto dela, primeiro curioso, depois desfeito em lágrimas."],["Vom Antrag sah man vierzehn Sekunden, ganz am Anfang, und nur die Schuhe.","Do pedido apareciam catorze segundos, bem no começo, e só os sapatos."],["Pia wollte sich sofort entschuldigen.","Pia quis se desculpar na mesma hora."],["Aber die Braut schrieb weiter: „Wir zeigen das Video bei der Hochzeit. Kommen Sie bitte, Sie sind die Hauptrolle.“","Mas a noiva continuava: “Vamos passar o vídeo no casamento. Venha, por favor, você é o papel principal.”"]]}],"palavras":[{"t":"Fähre","pt":"balsa"},{"t":"Antrag","pt":"pedido"},{"t":"unauffällig","pt":"sem dar na vista"},{"t":"gerührt","pt":"comovida"},{"t":"Anleger","pt":"atracadouro"}],"perguntas":[{"tipo":"assunto","q":"Was sollte Pia auf der Fähre tun?","o":["Auf ein Fahrrad aufpassen","Ein Foto vom Hafen machen","Einen Heiratsantrag filmen"],"c":2,"onde":3},{"tipo":"detalhe","q":"Was war auf dem Video vor allem zu sehen?","o":["Pias eigenes Gesicht","Die Schuhe der Braut","Der Lkw auf der Fähre"],"c":0,"onde":11},{"tipo":"conclusao","q":"Warum ist Pia zur Hochzeit eingeladen?","o":["Sie ist eine alte Freundin der Braut","Das Paar fand ihr missglücktes Video wunderbar","Sie soll dort noch einmal richtig filmen"],"c":1,"onde":15}]},
-  {"id":"historia-b1-04","nivel":"B1","tema":"gente","capacidade":"historia","genero":"relato","titulo":"Der Ersatzmann","titulo_pt":"O substituto","lugar":"Bamberg","nomes":["Joachim"],"vozes":{},"paragrafos":[{"f":[["Jeden August feiert Bamberg am Wasser die Sandkerwa.","Todo agosto Bamberg festeja a Sandkerwa à beira da água."],["Zum Programm gehört das Fischerstechen: Zwei Männer stehen auf Booten und stoßen sich mit langen Stangen ins Wasser.","Faz parte do programa o torneio dos pescadores: dois homens em pé em barcos se empurram para a água com varas compridas."],["Joachim arbeitet in der Buchhaltung und spricht so leise, dass man ihn am Telefon oft nicht versteht.","Joachim trabalha na contabilidade e fala tão baixo que muitas vezes não se entende o que diz ao telefone."],["Dieses Jahr sollte unser Chef für die Firma antreten.","Este ano o nosso chefe ia competir pela empresa."],["Am Morgen rief er an und sagte, dass sein Rücken weh tue.","De manhã ligou dizendo que estava com dor nas costas."],["Alle schauten auf den Boden, nur Joachim nicht schnell genug.","Todo mundo olhou para o chão, só o Joachim não foi rápido o bastante."],["Eine Stunde später stand er im weißen Hemd auf dem Boot.","Uma hora depois ele estava de camisa branca em cima do barco."],["Sein Gegner war ein Metzger mit Armen wie Schinken.","O adversário era um açougueiro com braços que pareciam presuntos."],["Am Ufer standen Tausende Leute.","Na margem havia milhares de pessoas."],["Joachim hob die Stange, verlor sofort das Gleichgewicht und fiel ins Wasser, bevor ihn jemand berührt hatte.","Joachim ergueu a vara, perdeu o equilíbrio na hora e caiu na água antes que alguém encostasse nele."],["Als er auftauchte, lachten alle.","Quando voltou à tona, todos riam."],["Dann entdeckte er neben sich den Hut des Oberbürgermeisters, den der Wind weggetragen hatte.","Aí viu do seu lado o chapéu do prefeito, que o vento tinha levado."],["Er setzte ihn auf, schwamm in aller Ruhe zum Ufer und grüßte nach allen Seiten.","Pôs o chapéu na cabeça, nadou com toda a calma até a margem e saudou para todos os lados."],["Den Preis hat der Metzger bekommen.","O prêmio ficou com o açougueiro."],["In der Zeitung war am Montag nur Joachim.","No jornal de segunda só saiu o Joachim."],["Er spricht immer noch leise, aber jetzt hören alle zu.","Ele continua falando baixo, mas agora todo mundo escuta."]]}],"palavras":[{"t":"Stangen","pt":"varas"},{"t":"Buchhaltung","pt":"contabilidade"},{"t":"Gegner","pt":"adversário"},{"t":"Gleichgewicht","pt":"equilíbrio"},{"t":"auftauchte","pt":"voltou à tona"}],"perguntas":[{"tipo":"assunto","q":"Wovon erzählt der Text?","o":["Von einem Wettkampf auf dem Wasser","Von einem Streit in der Buchhaltung","Von einem Unfall mit einem Boot"],"c":0,"onde":1},{"tipo":"detalhe","q":"Wie verlor Joachim den Kampf?","o":["Der Metzger stieß ihn mit der Stange um","Er fiel ohne jede Berührung ins Wasser","Sein Boot stieß gegen das Ufer"],"c":1,"onde":9},{"tipo":"conclusao","q":"Warum schrieb die Zeitung vor allem über Joachim?","o":["Er hatte den ersten Preis gewonnen","Er hatte den Oberbürgermeister gerettet","Sein Auftritt mit dem Hut war unvergesslich"],"c":2,"onde":12}]},
-  {"id":"historia-b1-05","nivel":"B1","tema":"gente","capacidade":"historia","genero":"mensagem","titulo":"Latein im Keller","titulo_pt":"Latim no porão","lugar":"Trier","nomes":["Tatjana"],"vozes":{},"paragrafos":[{"f":[["Hallo Brüderchen, du glaubst nicht, was gestern Nacht passiert ist.","Oi, maninho, você não vai acreditar no que aconteceu ontem à noite."],["Kurz nach Mitternacht hörte ich eine tiefe Stimme aus dem Keller.","Pouco depois da meia-noite ouvi uma voz grave vindo do porão."],["Sie sprach langsam und feierlich, und ich verstand kein Wort.","Ela falava devagar e solene, e eu não entendia uma palavra."],["Du weißt, unser Haus ist alt, und in Trier liegt unter jedem Keller noch ein Römer.","Você sabe, a nossa casa é velha, e em Trier debaixo de cada porão ainda tem um romano."],["Ich nahm die Bratpfanne und ging die Treppe hinunter.","Peguei a frigideira e desci a escada."],["Die Stimme rief: „Ave, Caesar!“","A voz gritou: “Ave, César!”"],["Ich hätte fast die Pfanne fallen lassen.","Quase deixei a frigideira cair."],["Unten stand der Nachbar aus dem Erdgeschoss in einem Bettlaken.","Lá embaixo estava o vizinho do térreo, enrolado num lençol."],["Er übt für das Römerfest und will seine Frau nicht wecken.","Ele está ensaiando para a festa romana e não quer acordar a mulher."],["Er war gar nicht erschrocken.","Ele nem se assustou."],["Er sah nur meine Pfanne an und fragte, ob ich Zeit hätte.","Só olhou para a frigideira e perguntou se eu tinha um tempo."],["Ihm fehlt nämlich jemand, der die Antworten spricht.","É que falta alguém para dizer as respostas."],["Ich habe bis zwei Uhr auf einer Bierkiste gesessen und „Ave“ gerufen.","Fiquei até as duas sentada num engradado de cerveja gritando “Ave”."],["Seit heute bin ich offiziell eine Sklavin im Chor, Probe jeden Dienstag.","Desde hoje sou oficialmente uma escrava no coro, ensaio toda terça."],["Die Pfanne darf ich mitbringen.","Posso levar a frigideira."],["Bitte lach nicht.","Por favor, não ri."],["Deine Tatjana","Sua Tatjana"]]}],"palavras":[{"t":"Keller","pt":"porão"},{"t":"Bratpfanne","pt":"frigideira"},{"t":"Bettlaken","pt":"lençol"},{"t":"erschrocken","pt":"assustado"},{"t":"Probe","pt":"ensaio"}],"perguntas":[{"tipo":"assunto","q":"Worum geht es in der Nachricht?","o":["Um einen Einbruch bei den Nachbarn","Um ein nächtliches Geräusch im Haus","Um einen Ausflug zu römischen Ruinen"],"c":1,"onde":1},{"tipo":"detalhe","q":"Wer sprach im Keller?","o":["Ein Fremder, der etwas suchte","Ein Radio, das noch an war","Ein Nachbar, der für ein Fest übte"],"c":2,"onde":7},{"tipo":"conclusao","q":"Wie verändert die Nacht Tatjanas Leben?","o":["Sie macht nun selbst bei dem Fest mit","Sie will aus dem alten Haus ausziehen","Sie darf nicht mehr in den Keller"],"c":0,"onde":13}]},
-  {"id":"historia-b1-06","nivel":"B1","tema":"gente","capacidade":"historia","genero":"anuncio","titulo":"Sofa mit Vergangenheit","titulo_pt":"Sofá com passado","lugar":"Oldenburg","nomes":[],"vozes":{},"paragrafos":[{"f":[["Zu verschenken: ein grünes Sofa, drei Meter lang, sehr bequem.","De graça: um sofá verde, três metros de comprimento, muito confortável."],["Es gehörte meiner Tante, die es 1989 auf Raten gekauft hat.","Era da minha tia, que o comprou a prestações em 1989."],["Auf diesem Sofa haben vier Kinder laufen gelernt.","Neste sofá quatro crianças aprenderam a andar."],["Mein Onkel hat darauf drei Weltmeisterschaften verschlafen.","Meu tio dormiu nele durante três Copas do Mundo."],["In der linken Ecke gibt es eine tiefe Stelle.","No canto esquerdo há um afundado."],["Dort saß immer die Katze, und dort wird auch Ihre Katze sitzen wollen.","Era onde a gata sempre ficava, e é onde a sua gata também vai querer ficar."],["Zwischen den Kissen habe ich beim Saubermachen sieben Euro, einen Milchzahn und den Schlüssel für ein unbekanntes Schloss gefunden.","Limpando, achei entre as almofadas sete euros, um dente de leite e a chave de um cadeado desconhecido."],["Den Zahn behalte ich.","O dente fica comigo."],["Der Stoff ist an zwei Stellen geflickt, aber ordentlich.","O tecido está remendado em dois lugares, mas com capricho."],["Wer das Sofa nimmt, bekommt die Decke dazu.","Quem levar o sofá ganha a manta junto."],["Nun das Wichtige, bitte genau lesen.","Agora o importante, leia com atenção."],["Die Wohnung liegt im zweiten Stock ohne Aufzug.","O apartamento fica no segundo andar, sem elevador."],["Das Sofa passt weder durch die Tür noch durch das Fenster.","O sofá não passa nem pela porta nem pela janela."],["Wie es hineingekommen ist, weiß in der Familie niemand mehr.","Como ele entrou, ninguém na família sabe mais."],["Bringen Sie also bitte gute Ideen mit.","Portanto, tragam boas ideias."],["Eine Säge ist vorhanden, aber meine Tante darf davon nichts erfahren.","Há um serrote, mas minha tia não pode nem sonhar."]]}],"palavras":[{"t":"verschenken","pt":"dar de graça"},{"t":"Raten","pt":"prestações"},{"t":"geflickt","pt":"remendado"},{"t":"Kissen","pt":"almofadas"},{"t":"Säge","pt":"serrote"}],"perguntas":[{"tipo":"assunto","q":"Was ist das für ein Text?","o":["Eine Anzeige für ein kostenloses Möbelstück","Ein Brief an eine Tante über ein Erbe","Eine Rechnung von einem Möbelgeschäft"],"c":0,"onde":0},{"tipo":"detalhe","q":"Was fand man zwischen den Kissen?","o":["Fotos von vier kleinen Kindern","Geld, einen Zahn und einen Schlüssel","Eine alte Decke und eine Säge"],"c":1,"onde":6},{"tipo":"conclusao","q":"Was ist das eigentliche Problem?","o":["Die Katze lässt niemanden an das Sofa","Die Tante will Geld dafür haben","Man bekommt das Sofa nicht aus der Wohnung"],"c":2,"onde":12}]},
-  {"id":"historia-b1-07","nivel":"B1","tema":"gente","capacidade":"historia","genero":"noticia","titulo":"Ziege beendet Bürgermeisterrede","titulo_pt":"Cabra encerra discurso do prefeito","lugar":"Lohne","nomes":["Dorothea"],"vozes":{},"paragrafos":[{"f":[["Bei der Eröffnung des neuen Spielplatzes ist am Samstag eine Ziege zum Star geworden.","Na inauguração do novo parquinho, no sábado, uma cabra virou a estrela."],["Der Bürgermeister hatte eine Rede auf sechs Seiten vorbereitet.","O prefeito tinha preparado um discurso de seis páginas."],["Nach Seite eins begann es zu nieseln.","Depois da primeira página começou a garoar."],["Nach Seite zwei fragte ein Kind laut, wann man endlich rutschen dürfe.","Depois da segunda, uma criança perguntou bem alto quando ia poder escorregar."],["Während Seite drei brach die Ziege Dorothea durch den Zaun des Nachbarhofs.","Durante a terceira, a cabra Dorothea arrebentou a cerca do sítio vizinho."],["Sie lief ohne Eile über den neuen Sand, stieg auf die Bühne und nahm dem Redner die restlichen Blätter aus der Hand.","Atravessou a areia nova sem pressa, subiu no palco e tirou da mão do orador as folhas que restavam."],["Zwei Seiten wurden sofort gefressen.","Duas páginas foram comidas na hora."],["Der Bürgermeister versuchte, die letzte zu retten, gab aber auf, weil Dorothea stärker war.","O prefeito tentou salvar a última, mas desistiu porque Dorothea era mais forte."],["Dann sagte er nur: „Der Spielplatz ist eröffnet.“","Então disse apenas: “O parquinho está inaugurado.”"],["Die rund achtzig Gäste applaudierten lange.","Os cerca de oitenta convidados aplaudiram por muito tempo."],["Die Besitzerin der Ziege entschuldigte sich und bot an, den Zaun zu reparieren.","A dona da cabra pediu desculpas e se ofereceu para consertar a cerca."],["Das sei nicht nötig, sagte ein Mitarbeiter der Gemeinde, der Zaun gehöre seit Jahren niemandem.","Não precisava, disse um funcionário da prefeitura, a cerca não era de ninguém havia anos."],["Der Bürgermeister hat Dorothea inzwischen für das nächste Jahr eingeladen.","O prefeito já convidou Dorothea para o ano que vem."],["„So kurz war noch keine Feier“, sagte er, „und so gut besucht wird die nächste bestimmt auch.“","“Nunca uma cerimônia foi tão curta”, disse, “e a próxima com certeza também vai lotar.”"]]}],"palavras":[{"t":"Ziege","pt":"cabra"},{"t":"nieseln","pt":"garoar"},{"t":"Zaun","pt":"cerca"},{"t":"gefressen","pt":"comidas"},{"t":"Eröffnung","pt":"inauguração"}],"perguntas":[{"tipo":"assunto","q":"Worüber berichtet der Text?","o":["Über einen Unfall auf einem Bauernhof","Über eine Wahl in einer kleinen Gemeinde","Über eine gestörte Feier auf einem Spielplatz"],"c":2,"onde":0},{"tipo":"detalhe","q":"Was machte die Ziege auf der Bühne?","o":["Sie fraß Teile der Rede","Sie warf das Mikrofon um","Sie legte sich zum Schlafen hin"],"c":0,"onde":5},{"tipo":"conclusao","q":"Warum will der Bürgermeister die Ziege wieder dabeihaben?","o":["Sie soll den alten Zaun bewachen","Die kurze Feier mit ihr gefiel den Leuten","Er möchte ihre Besitzerin ärgern"],"c":1,"onde":13}]},
-  {"id":"experiencias-b1-01","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"dialogo","titulo":"Ich habe noch nie","titulo_pt":"Eu nunca","lugar":"Köln","nomes":["Viktoria","Patrick"],"vozes":{"Viktoria":"f","Patrick":"m","mitbewohnerin":"f"},"paragrafos":[{"q":"mitbewohnerin","f":[["Neue Runde: Wer es schon gemacht hat, nimmt ein Gummibärchen.","Nova rodada: quem já fez pega uma balinha de urso."],["Patrick, du fängst an.","Patrick, você começa."]]},{"q":"Patrick","f":[["Ich habe noch nie in einem Zelt geschlafen.","Eu nunca dormi numa barraca."]]},{"f":[["Viktoria nimmt ein Gummibärchen.","Viktoria pega uma balinha."]]},{"q":"Viktoria","f":[["Zweimal, und beide Male stand morgens Wasser darin.","Duas vezes, e nas duas amanheceu cheia de água."],["Ich habe noch nie einen Strafzettel bekommen.","Eu nunca levei uma multa."]]},{"q":"Patrick","f":[["Ich habe einen für mein Fahrrad bekommen, letzten Sommer.","Levei uma com a bicicleta, no verão passado."]]},{"q":"mitbewohnerin","f":[["Ich bin noch nie allein ins Kino gegangen.","Eu nunca fui ao cinema sozinha."]]},{"q":"Viktoria","f":[["Das mache ich oft.","Eu faço muito isso."],["Man muss das Popcorn mit niemandem teilen.","Não precisa dividir a pipoca com ninguém."]]},{"q":"Patrick","f":[["Ich habe noch nie so getan, als ob ich ein Buch gelesen hätte.","Eu nunca fingi que li um livro."]]},{"f":[["Alle drei greifen in die Schüssel.","Os três metem a mão na tigela."]]},{"q":"Viktoria","f":[["Gut, dann kommt jetzt meiner: Ich bin noch nie auf dem Dom gewesen.","Tá, agora a minha: eu nunca subi na catedral."]]},{"q":"Patrick","f":[["Auf unserem Dom?","Na nossa catedral?"]]},{"q":"mitbewohnerin","f":[["Du wohnst doch direkt daneben!","Mas você mora do lado!"]]},{"q":"Viktoria","f":[["Eben.","Pois é."],["Ich denke jeden Morgen, ich kann ja morgen gehen.","Toda manhã eu penso que posso ir amanhã."]]},{"q":"Patrick","f":[["Wie lange schon?","Há quanto tempo?"]]},{"q":"Viktoria","f":[["Seit neun Jahren.","Há nove anos."]]},{"q":"mitbewohnerin","f":[["Schuhe an.","Calça o sapato."],["Er macht in einer Stunde zu.","Fecha daqui a uma hora."]]},{"q":"Viktoria","f":[["Es sind über fünfhundert Stufen!","São mais de quinhentos degraus!"]]},{"q":"mitbewohnerin","f":[["Die Gummibärchen kommen mit.","As balinhas vão junto."]]}],"palavras":[{"t":"Gummibärchen","pt":"balinha de urso"},{"t":"Strafzettel","pt":"multa"},{"t":"Schüssel","pt":"tigela"},{"t":"Zelt","pt":"barraca"},{"t":"Stufen","pt":"degraus"}],"perguntas":[{"tipo":"assunto","q":"Was machen die drei?","o":["Sie planen zusammen einen Urlaub","Sie spielen ein Spiel über Erlebnisse","Sie suchen einen Film fürs Kino"],"c":1,"onde":2},{"tipo":"detalhe","q":"Was hat Viktoria noch nie gemacht?","o":["Im Zelt geschlafen","Ein Kino allein besucht","Den Dom bestiegen"],"c":2,"onde":12},{"tipo":"conclusao","q":"Warum hat sie das so lange aufgeschoben?","o":["Weil es so nah ist, schien immer Zeit zu sein","Weil sie vor hohen Treppen Angst hat","Weil der Eintritt ihr zu teuer war"],"c":0,"onde":16}]},
-  {"id":"experiencias-b1-02","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"dialogo","titulo":"Vier Brüder","titulo_pt":"Quatro irmãos","lugar":"Rostock","nomes":["Renate"],"vozes":{"wirtin":"f","Renate":"f"},"paragrafos":[{"q":"wirtin","f":[["Sie möchten also bei uns kellnern.","Então a senhora quer trabalhar de garçonete aqui."],["Haben Sie das schon einmal gemacht?","Já fez isso alguma vez?"]]},{"q":"Renate","f":[["Bezahlt noch nie.","Paga, nunca."]]},{"q":"wirtin","f":[["Und unbezahlt?","E de graça?"]]},{"q":"Renate","f":[["Ich habe vier Brüder.","Tenho quatro irmãos."]]},{"q":"wirtin","f":[["Das ist noch keine Erfahrung.","Isso ainda não é experiência."]]},{"q":"Renate","f":[["Ich habe zehn Jahre lang jeden Abend den Tisch gedeckt.","Pus a mesa todas as noites durante dez anos."],["Ich weiß, wer Senf will, bevor er fragt.","Sei quem quer mostarda antes de pedir."]]},{"q":"wirtin","f":[["Haben Sie schon mal drei volle Teller getragen?","Já carregou três pratos cheios?"]]},{"q":"Renate","f":[["Vier, wenn man den Unterarm mitzählt.","Quatro, contando o antebraço."]]},{"q":"wirtin","f":[["Haben Sie schon einmal einen Gast beruhigt, der sein Essen zurückschickt?","Já acalmou um cliente que devolve a comida?"]]},{"q":"Renate","f":[["Meinen ältesten Bruder, ungefähr jede Woche.","O meu irmão mais velho, mais ou menos toda semana."]]},{"q":"wirtin","f":[["Haben Sie schon einmal nach Feierabend den Boden gewischt?","Já passou pano no chão depois de fechar?"]]},{"q":"Renate","f":[["Nach jedem Geburtstag.","Depois de todo aniversário."]]},{"q":"wirtin","f":[["Gibt es etwas, was Sie noch nie gemacht haben?","Tem alguma coisa que a senhora nunca fez?"]]},{"q":"Renate","f":[["Trinkgeld bekommen.","Ganhar gorjeta."]]},{"f":[["Die Wirtin lacht zum ersten Mal.","A dona ri pela primeira vez."]]},{"q":"wirtin","f":[["Kommen Sie am Freitag um fünf.","Venha na sexta às cinco."],["Sie bekommen den Tisch am Fenster, da sitzen die Rentner vom Kartenklub.","Vai ficar com a mesa da janela, onde sentam os aposentados do clube de baralho."]]},{"q":"Renate","f":[["Sind die schwierig?","Eles são difíceis?"]]},{"q":"wirtin","f":[["Es sind vier.","São quatro."],["Sie werden sich wie zu Hause fühlen.","A senhora vai se sentir em casa."]]}],"palavras":[{"t":"kellnern","pt":"trabalhar de garçom"},{"t":"Senf","pt":"mostarda"},{"t":"Unterarm","pt":"antebraço"},{"t":"gewischt","pt":"passou pano"},{"t":"Trinkgeld","pt":"gorjeta"}],"perguntas":[{"tipo":"assunto","q":"Was ist die Situation?","o":["Ein Streit über ein kaltes Essen","Eine Feier in der Familie","Ein Gespräch über eine Arbeitsstelle"],"c":2,"onde":0},{"tipo":"detalhe","q":"Woher hat Renate ihre Übung?","o":["Vom Alltag mit ihren Brüdern","Von zehn Jahren in einem Lokal","Von einem Kurs für Kellner"],"c":0,"onde":4},{"tipo":"conclusao","q":"Was meint die Wirtin mit „wie zu Hause“?","o":["Renate darf sich dort an den Tisch setzen","Der Tisch ist so fordernd wie die vier Brüder","Die Rentner wohnen neben Renate"],"c":1,"onde":18}]},
-  {"id":"experiencias-b1-03","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"relato","titulo":"Elf Berufe","titulo_pt":"Onze profissões","lugar":"Nürnberg","nomes":["Moritz"],"vozes":{},"paragrafos":[{"f":[["Moritz ist zweiunddreißig und hat schon elf Berufe ausprobiert.","Moritz tem trinta e dois anos e já experimentou onze profissões."],["Er hat Lebkuchen verpackt, Hunde ausgeführt und in einem Museum die Besucher gezählt.","Já embalou pão de mel, passeou com cachorros e contou visitantes num museu."],["Einmal war er drei Tage lang Fensterputzer, bis er merkte, dass er nicht schwindelfrei ist.","Uma vez foi limpador de janelas por três dias, até perceber que tinha vertigem."],["Er ist auch schon Straßenbahn gefahren, allerdings nur in der Ausbildung.","Também já dirigiu bonde, se bem que só no treinamento."],["Seine Eltern fragen bei jedem Besuch, wann er endlich etwas Richtiges macht.","Os pais perguntam a cada visita quando é que ele vai fazer alguma coisa séria."],["Lange hat er darauf keine Antwort gehabt.","Por muito tempo não teve resposta."],["Dann bat ihn eine Freundin, ihren Lebenslauf anzusehen.","Aí uma amiga pediu que ele desse uma olhada no currículo dela."],["Sie hatte sieben Jahre in einer Bäckerei gearbeitet und schrieb nur zwei Zeilen darüber.","Ela tinha trabalhado sete anos numa padaria e escrevera só duas linhas sobre isso."],["Moritz hat so lange gefragt, bis eine ganze Seite voll war.","Moritz perguntou tanto que encheu uma página inteira."],["Die Freundin bekam die Stelle und erzählte es weiter.","A amiga conseguiu a vaga e saiu contando."],["Seitdem sitzt Moritz jeden Samstag in einem Café und schreibt Lebensläufe für andere.","Desde então Moritz passa todo sábado num café escrevendo currículos para os outros."],["Er kennt fast jede Arbeit von innen und weiß, was darin schwer ist.","Conhece quase todo trabalho por dentro e sabe o que há de difícil nele."],["Inzwischen verdient er damit mehr als in allen elf Berufen vorher.","Hoje ganha com isso mais do que em qualquer das onze profissões de antes."],["Seine Mutter hat ihm auch ihren Lebenslauf geschickt.","A mãe dele também mandou o currículo dela."],["Sie ist vierundsechzig und möchte noch einmal etwas Neues probieren.","Ela tem sessenta e quatro anos e quer experimentar algo novo mais uma vez."]]}],"palavras":[{"t":"ausprobiert","pt":"experimentou"},{"t":"schwindelfrei","pt":"sem vertigem"},{"t":"Lebenslauf","pt":"currículo"},{"t":"Zeilen","pt":"linhas"},{"t":"verdient","pt":"ganha"}],"perguntas":[{"tipo":"assunto","q":"Wovon handelt der Text?","o":["Von den vielen Arbeiten eines Mannes","Von einem Streit mit den Eltern","Von der Arbeit in einer Bäckerei"],"c":0,"onde":0},{"tipo":"detalhe","q":"Warum hörte Moritz mit dem Fensterputzen auf?","o":["Er verdiente dabei zu wenig","Ihm wurde in der Höhe schwindlig","Die Freundin bot ihm etwas Besseres an"],"c":1,"onde":2},{"tipo":"conclusao","q":"Was nützt ihm heute die lange Suche?","o":["Er darf jetzt endlich Straßenbahn fahren","Seine Eltern bezahlen ihm ein eigenes Café","Er versteht viele Arbeiten und kann sie gut beschreiben"],"c":2,"onde":11}]},
-  {"id":"experiencias-b1-04","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"relato","titulo":"Der Gewinn","titulo_pt":"O prêmio","lugar":"Bamberg","nomes":["Magdalena","Walter"],"vozes":{},"paragrafos":[{"f":[["Magdalena hatte in ihrem ganzen Leben noch nie etwas gewonnen.","Magdalena nunca tinha ganhado nada em toda a vida."],["Deshalb kaufte sie beim Fest im Turnverein nur aus Höflichkeit ein Los.","Por isso, na festa do clube de ginástica, comprou um bilhete só por educação."],["Als ihre Nummer gerufen wurde, sah sie sich zuerst um.","Quando chamaram o número dela, primeiro olhou em volta."],["Der Vorsitzende überreichte ihr einen Eimer.","O presidente lhe entregou um balde."],["Darin schwamm ein lebendiger Karpfen für das Weihnachtsessen.","Dentro nadava uma carpa viva para a ceia de Natal."],["Sie hatte schon Fisch gegessen, aber noch nie einen nach Hause getragen, der sie ansah.","Ela já tinha comido peixe, mas nunca tinha levado para casa um que olhasse para ela."],["Im Bus machte der Karpfen ihren Mantel nass.","No ônibus a carpa molhou o casaco dela."],["Zu Hause setzte sie ihn in die Badewanne, nur für eine Nacht.","Em casa pôs o bicho na banheira, só por uma noite."],["Ihre Töchter nannten ihn sofort Walter.","As filhas logo o chamaram de Walter."],["Am zweiten Tag kauften sie ihm eine Pflanze.","No segundo dia compraram uma planta para ele."],["Am dritten Tag duschte die ganze Familie bei der Nachbarin.","No terceiro, a família inteira tomava banho na casa da vizinha."],["Magdalenas Mann sagte, dass jemand die Sache erledigen müsse.","O marido de Magdalena disse que alguém precisava resolver o assunto."],["Er nahm ein Messer, ging ins Bad und kam nach zehn Minuten wieder heraus.","Pegou uma faca, entrou no banheiro e saiu dez minutos depois."],["Er habe nur mit ihm geredet, erklärte er.","Só tinha conversado com ele, explicou."],["An Heiligabend gab es Kartoffelsalat mit Würstchen.","Na véspera de Natal teve salada de batata com salsicha."],["Am ersten Feiertag brachten alle zusammen Walter an den Fluss.","No dia de Natal foram todos juntos levar Walter ao rio."]]}],"palavras":[{"t":"Los","pt":"bilhete de rifa"},{"t":"Eimer","pt":"balde"},{"t":"Karpfen","pt":"carpa"},{"t":"Badewanne","pt":"banheira"},{"t":"erledigen","pt":"resolver"}],"perguntas":[{"tipo":"assunto","q":"Was ist Magdalena zum ersten Mal passiert?","o":["Sie hat selbst einen Fisch gefangen","Sie hat bei einer Verlosung gewonnen","Sie hat ein Fest organisiert"],"c":1,"onde":0},{"tipo":"detalhe","q":"Wo verbrachte der Karpfen die Nächte?","o":["Im Garten der Nachbarin","In einem großen Eimer","In der Badewanne"],"c":2,"onde":7},{"tipo":"conclusao","q":"Warum gab es an Heiligabend keinen Fisch?","o":["Die Familie hatte den Karpfen liebgewonnen","Der Mann hatte den Fisch verbrannt","Die Nachbarin hatte ihn behalten"],"c":0,"onde":14}]},
-  {"id":"experiencias-b1-05","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"mensagem","titulo":"Mein linker Stiefel","titulo_pt":"Minha bota esquerda","lugar":"Oldenburg","nomes":["Oliver"],"vozes":{},"paragrafos":[{"f":[["Hallo Papa, du hast immer gesagt, ich komme nie aus der Stadt raus.","Oi, pai, você sempre disse que eu não saio nunca da cidade."],["Gestern war ich zum ersten Mal im Watt.","Ontem fui pela primeira vez ao mar de lama na maré baixa."],["Ich wohne jetzt seit sechs Jahren in Oldenburg und hatte es noch nie gemacht.","Moro há seis anos em Oldenburg e nunca tinha feito isso."],["Wir sind mit einer Führerin losgegangen, als das Wasser weg war.","Saímos com uma guia quando a água tinha ido embora."],["Ich habe noch nie so viel Nichts gesehen: grauer Boden, grauer Himmel, und dazwischen Vögel.","Nunca vi tanto nada: chão cinza, céu cinza e, no meio, pássaros."],["Ich habe einen Wattwurm in der Hand gehalten, der weniger begeistert war als ich.","Segurei na mão um verme da lama que estava menos empolgado que eu."],["Die Führerin hatte uns gesagt, wir sollten barfuß gehen.","A guia tinha dito para irmos descalços."],["Ich wollte schlauer sein und habe Gummistiefel angezogen.","Quis ser mais esperto e calcei galochas."],["Nach einer halben Stunde steckte der linke fest.","Depois de meia hora a esquerda atolou."],["Ich habe gezogen, andere haben mitgezogen, und am Ende kam nur mein Fuß heraus.","Puxei, outros ajudaram a puxar, e no fim só saiu o meu pé."],["Dann kam die Flut, und wir mussten zurück.","Aí veio a maré cheia, e tivemos de voltar."],["Die Führerin meint, bei der nächsten Ebbe kann man ihn holen.","A guia acha que na próxima maré baixa dá para buscá-la."],["Die ist morgen früh um fünf.","É amanhã às cinco da manhã."],["Hast du Lust, endlich mal das Watt zu sehen?","Topa conhecer o mar de lama, finalmente?"],["Bring eine Schaufel mit.","Traga uma pá."],["Dein Oliver","Seu Oliver"]]}],"palavras":[{"t":"Watt","pt":"lama da maré"},{"t":"Flut","pt":"maré cheia"},{"t":"Ebbe","pt":"maré baixa"},{"t":"Schaufel","pt":"pá"},{"t":"barfuß","pt":"descalço"}],"perguntas":[{"tipo":"assunto","q":"Worüber schreibt Oliver?","o":["Über seinen Umzug an die Küste","Über einen Urlaub mit dem Vater","Über seine erste Wanderung im Watt"],"c":2,"onde":1},{"tipo":"detalhe","q":"Was passierte mit dem linken Stiefel?","o":["Er blieb im Boden stecken","Die Flut trug ihn weg","Die Führerin nahm ihn mit"],"c":0,"onde":8},{"tipo":"conclusao","q":"Warum lädt Oliver den Vater ein?","o":["Er will ihm seine Führerin vorstellen","Er braucht Hilfe, um den Stiefel zu holen","Er möchte ihm neue Stiefel schenken"],"c":1,"onde":11}]},
-  {"id":"experiencias-b1-06","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"anuncio","titulo":"Zum ersten Mal","titulo_pt":"Pela primeira vez","lugar":"Hersbruck","nomes":[],"vozes":{},"paragrafos":[{"f":[["Volkshaus am Fluss, neuer Kurs ab Februar: Zum ersten Mal.","Casa comunitária do rio, curso novo a partir de fevereiro: Pela primeira vez."],["Sind Sie erwachsen, aber noch nie Fahrrad gefahren?","Você é adulto e nunca andou de bicicleta?"],["Haben Sie noch nie ein Ei gekocht oder einen Knopf angenäht?","Nunca cozinhou um ovo nem pregou um botão?"],["Dann sind Sie nicht allein.","Então você não está só."],["Im letzten Jahr kamen dreiundvierzig Leute zwischen neunzehn und achtundsiebzig zu uns.","No ano passado vieram quarenta e três pessoas entre dezenove e setenta e oito anos."],["Eine Teilnehmerin schreibt: „Ich habe fünfzig Jahre lang gesagt, ich mag keine Fahrräder.“","Uma participante escreve: “Passei cinquenta anos dizendo que não gostava de bicicleta.”"],["„Jetzt habe ich eins, es ist rot.“","“Agora tenho uma, é vermelha.”"],["Jeder Abend hat ein Thema, und niemand muss erklären, warum er etwas nie gelernt hat.","Cada noite tem um tema, e ninguém precisa explicar por que nunca aprendeu algo."],["Lachen ist erlaubt, auslachen nicht.","Rir pode, rir dos outros não."],["Der Kurs läuft zehn Wochen, immer montags um sieben.","O curso dura dez semanas, sempre às segundas, às sete."],["Er kostet sechzig Euro, Pflaster inklusive.","Custa sessenta euros, curativos incluídos."],["Geleitet wird er von einem pensionierten Lehrer, der selbst gern Anfänger ist.","Quem conduz é um professor aposentado que também gosta de ser principiante."],["Schwimmen kann er übrigens auch noch nicht.","Aliás, nadar ele também ainda não sabe."],["Deshalb sitzt er dienstags im Schwimmkurs nebenan, in der ersten Reihe.","Por isso, às terças, senta na primeira fila da turma de natação ao lado."],["Anmeldung bis Ende Januar am Empfang.","Inscrições até o fim de janeiro na recepção."]]}],"palavras":[{"t":"erwachsen","pt":"adulto"},{"t":"angenäht","pt":"pregou"},{"t":"auslachen","pt":"rir dos outros"},{"t":"Pflaster","pt":"curativos"},{"t":"Anmeldung","pt":"inscrição"}],"perguntas":[{"tipo":"assunto","q":"Für wen ist der Kurs gedacht?","o":["Für Erwachsene, denen Alltägliches neu ist","Für Kinder, die noch zur Schule gehen","Für Lehrer, die in Rente gehen wollen"],"c":0,"onde":1},{"tipo":"detalhe","q":"Was ist in der Gebühr enthalten?","o":["Ein Fahrrad","Pflaster","Der Schwimmkurs"],"c":1,"onde":10},{"tipo":"conclusao","q":"Was erfährt man über den Kursleiter?","o":["Er hat früher Schwimmen unterrichtet","Er hat noch nie ein Ei gekocht","Er ist in einem Fach selbst noch Schüler"],"c":2,"onde":12}]},
-  {"id":"experiencias-b1-07","nivel":"B1","tema":"gente","capacidade":"experiencias","genero":"entrevista","titulo":"Einmal ein Nein","titulo_pt":"Um único não","lugar":"Bamberg","nomes":["Irene"],"vozes":{"reporter":"m","Irene":"f"},"paragrafos":[{"q":"reporter","f":[["Sie trauen seit zweiundzwanzig Jahren Paare im Standesamt.","A senhora casa casais no cartório há vinte e dois anos."],["Was haben Sie dabei schon alles erlebt?","O que já viveu nesse tempo?"]]},{"q":"Irene","f":[["Fast alles.","Quase tudo."],["Ich habe Paare in Motorradkleidung getraut und einmal eine Braut mit Gipsbein.","Já casei casais de roupa de motoqueiro e uma vez uma noiva com a perna engessada."],["Ich habe auch schon einem Hund gesagt, dass er bitte leise sein soll.","Também já pedi a um cachorro que fizesse silêncio, por favor."]]},{"q":"reporter","f":[["Hat schon einmal jemand Nein gesagt?","Alguém já disse não?"]]},{"q":"Irene","f":[["Ein einziges Mal, und zwar die Braut.","Uma única vez, e foi a noiva."]]},{"q":"reporter","f":[["Aus welchem Grund?","Por qual motivo?"]]},{"q":"Irene","f":[["Der Bräutigam hatte beschlossen, ihren Nachnamen doch nicht anzunehmen.","O noivo tinha resolvido não adotar mais o sobrenome dela."],["Das hat er ihr erst am Tisch gesagt, weil er seine Mutter nicht enttäuschen wollte.","Só contou a ela ali na mesa, porque não queria decepcionar a mãe."],["Sie ist aufgestanden, hat ihre Blumen genommen und ist gegangen.","Ela se levantou, pegou as flores e foi embora."],["Ich saß da mit dem Stift in der Hand.","Fiquei ali com a caneta na mão."]]},{"q":"reporter","f":[["Haben Sie die beiden je wiedergesehen?","A senhora chegou a rever os dois?"]]},{"q":"Irene","f":[["Eine Woche später standen sie wieder vor meiner Tür.","Uma semana depois estavam de novo na minha porta."],["Diesmal hat er ihren Namen genommen, und die Mutter war Trauzeugin.","Dessa vez ele adotou o nome dela, e a mãe foi madrinha."]]},{"q":"reporter","f":[["Und was haben Sie noch nie erlebt?","E o que a senhora nunca viveu?"]]},{"q":"Irene","f":[["Eine Trauung, die pünktlich anfängt.","Um casamento que comece na hora."]]}],"palavras":[{"t":"trauen","pt":"casar"},{"t":"Standesamt","pt":"cartório"},{"t":"Gipsbein","pt":"perna engessada"},{"t":"Bräutigam","pt":"noivo"},{"t":"Trauzeugin","pt":"madrinha"}],"perguntas":[{"tipo":"assunto","q":"Worum geht es in dem Interview?","o":["Um die Planung einer Hochzeit","Um Probleme mit neuen Nachnamen im Amt","Um Erlebnisse bei vielen Trauungen"],"c":2,"onde":0},{"tipo":"detalhe","q":"Warum sagte die Braut Nein?","o":["Er wollte plötzlich ihren Namen nicht","Er kam viel zu spät ins Amt","Seine Mutter mochte sie nicht"],"c":0,"onde":8},{"tipo":"conclusao","q":"Was hatte sich eine Woche später geändert?","o":["Die Braut nahm den Namen der Mutter","Der Mann gab in der Namensfrage nach","Ein anderer Beamter übernahm die Trauung"],"c":1,"onde":14}]}
+ {
+  "id": "historia-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "Oben im Paternoster",
+  "titulo_pt": "No alto do paternoster",
+  "lugar": "Köln",
+  "nomes": [
+   "Albrecht"
+  ],
+  "vozes": {
+   "enkelin": "f",
+   "Albrecht": "m",
+   "oma": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "enkelin",
+    "f": [
+     [
+      "Opa, wie habt ihr euch eigentlich kennengelernt?",
+      "Vô, como foi que vocês se conheceram, afinal?"
+     ]
+    ]
+   },
+   {
+    "q": "Albrecht",
+    "f": [
+     [
+      "Das war 1974 in einem Bürohaus, im Paternoster.",
+      "Foi em 1974, num prédio de escritórios, no paternoster."
+     ],
+     [
+      "Kennst du das?",
+      "Sabe o que é?"
+     ],
+     [
+      "Ein Aufzug ohne Türen, der nie anhält.",
+      "Um elevador sem portas, que nunca para."
+     ],
+     [
+      "Ich war neu in der Stadt und hatte große Angst davor.",
+      "Eu era novo na cidade e morria de medo dele."
+     ],
+     [
+      "Man erzählte mir, dass die Kabine sich oben umdreht.",
+      "Tinham me contado que a cabine virava de cabeça para baixo lá em cima."
+     ],
+     [
+      "Ich bin eingestiegen, und neben mir stand eine junge Frau im gelben Mantel.",
+      "Entrei, e do meu lado estava uma moça de casaco amarelo."
+     ],
+     [
+      "Im vierten Stock wollte ich aussteigen, aber meine Beine wollten nicht.",
+      "No quarto andar eu quis sair, mas as pernas não quiseram."
+     ],
+     [
+      "Plötzlich waren wir oben im Dunkeln.",
+      "De repente estávamos lá em cima, no escuro."
+     ],
+     [
+      "Es hat gerumpelt und geknackt.",
+      "Deu solavanco, deu estalo."
+     ],
+     [
+      "Da hat deine Oma meine Hand genommen und gesagt: „Keine Angst, ich bleibe hier.“",
+      "Aí a sua avó pegou a minha mão e disse: “Não tenha medo, eu fico aqui.”"
+     ],
+     [
+      "Wir sind dann noch dreimal im Kreis gefahren.",
+      "Depois ainda demos três voltas completas."
+     ]
+    ]
+   },
+   {
+    "q": "enkelin",
+    "f": [
+     [
+      "Oma, stimmt das?",
+      "Vó, é verdade?"
+     ]
+    ]
+   },
+   {
+    "q": "oma",
+    "f": [
+     [
+      "Fast.",
+      "Quase."
+     ],
+     [
+      "Ich wollte im vierten Stock aussteigen und hatte einen wichtigen Termin.",
+      "Eu queria descer no quarto andar e tinha um compromisso importante."
+     ],
+     [
+      "Aber er hat meinen Mantel so fest gehalten, dass es nicht ging.",
+      "Mas ele segurava o meu casaco com tanta força que não dava."
+     ]
+    ]
+   },
+   {
+    "q": "Albrecht",
+    "f": [
+     [
+      "Du hättest doch etwas sagen können!",
+      "Você podia ter falado!"
+     ]
+    ]
+   },
+   {
+    "q": "oma",
+    "f": [
+     [
+      "Habe ich.",
+      "Falei."
+     ],
+     [
+      "Fünfzig Jahre lang.",
+      "Faz cinquenta anos que falo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "kennengelernt",
+    "pt": "se conheceram"
+   },
+   {
+    "t": "aussteigen",
+    "pt": "descer"
+   },
+   {
+    "t": "Mantel",
+    "pt": "casaco"
+   },
+   {
+    "t": "gerumpelt",
+    "pt": "deu solavanco"
+   },
+   {
+    "t": "Termin",
+    "pt": "compromisso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber sprechen die drei?",
+    "o": [
+     "Darüber, wie Opa seine erste Stelle bekam",
+     "Darüber, wie sich die Großeltern trafen",
+     "Darüber, warum es keine Aufzüge mehr gibt"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wovor hatte der Großvater Angst?",
+    "o": [
+     "Dass ihm jemand den Mantel stiehlt",
+     "Dass er den Termin verpasst",
+     "Dass sich die Kabine oben umdreht"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum blieb die Großmutter wirklich im Aufzug?",
+    "o": [
+     "Er ließ ihren Mantel nicht los",
+     "Sie hatte selbst große Angst",
+     "Sie wollte ihn zum Büro bringen"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "Die falsche Tür",
+  "titulo_pt": "A porta errada",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Sergej"
+  ],
+  "vozes": {
+   "Sergej": "m",
+   "kollegin": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Warum gehst du Heiligabend immer so früh?",
+      "Por que você sempre sai tão cedo na véspera de Natal?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergej",
+    "f": [
+     [
+      "Das ist eine längere Geschichte.",
+      "É uma história meio comprida."
+     ],
+     [
+      "Vor vier Jahren habe ich bei Freunden den Weihnachtsmann gespielt.",
+      "Há quatro anos fiz o Papai Noel para uns amigos."
+     ],
+     [
+      "Sie wohnen im Haus Nummer 17.",
+      "Eles moram no número 17."
+     ],
+     [
+      "Es schneite, mein Bart rutschte, und ich habe bei Nummer 11 geklingelt.",
+      "Nevava, a barba escorregava, e toquei a campainha do número 11."
+     ],
+     [
+      "Ein Mann hat aufgemacht, und zwei Kinder standen hinter ihm.",
+      "Um homem abriu, e atrás dele havia duas crianças."
+     ],
+     [
+      "Sie haben sofort angefangen zu singen.",
+      "Elas começaram a cantar na mesma hora."
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Und du?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergej",
+    "f": [
+     [
+      "Ich habe die Geschenke aus meinem Sack verteilt, was sollte ich machen?",
+      "Distribuí os presentes do meu saco, o que eu ia fazer?"
+     ],
+     [
+      "Die Kinder bekamen ein Parfüm und eine Bohrmaschine.",
+      "As crianças ganharam um perfume e uma furadeira."
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Nein!",
+      "Mentira!"
+     ]
+    ]
+   },
+   {
+    "q": "Sergej",
+    "f": [
+     [
+      "Doch.",
+      "Verdade."
+     ],
+     [
+      "Der Vater hat mich dann in die Küche gezogen.",
+      "Aí o pai me puxou para a cozinha."
+     ],
+     [
+      "Ich dachte, jetzt wird er laut.",
+      "Achei que ele ia gritar."
+     ],
+     [
+      "Aber er sagte, dass in diesem Jahr sonst niemand gekommen wäre.",
+      "Mas ele disse que naquele ano não teria vindo mais ninguém."
+     ],
+     [
+      "Die Mutter war erst ein paar Monate weg.",
+      "Fazia só alguns meses que a mãe tinha ido embora."
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Oh.",
+      "Ah."
+     ],
+     [
+      "Und die anderen in Nummer 17?",
+      "E o pessoal do número 17?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergej",
+    "f": [
+     [
+      "Die sind rübergekommen, um ihre Bohrmaschine zu suchen, und haben den Kartoffelsalat mitgebracht.",
+      "Eles apareceram lá atrás da furadeira e levaram a salada de batata."
+     ],
+     [
+      "Seitdem feiern wir alle zusammen.",
+      "Desde então passamos o Natal todos juntos."
+     ],
+     [
+      "Ich komme um sechs, mit Bart.",
+      "Eu chego às seis, de barba."
+     ],
+     [
+      "Die richtige Nummer habe ich mir auf die Hand geschrieben.",
+      "O número certo eu já anotei na mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Heiligabend",
+    "pt": "véspera de Natal"
+   },
+   {
+    "t": "rutschte",
+    "pt": "escorregava"
+   },
+   {
+    "t": "verteilt",
+    "pt": "distribuí"
+   },
+   {
+    "t": "Bohrmaschine",
+    "pt": "furadeira"
+   },
+   {
+    "t": "rübergekommen",
+    "pt": "foram lá"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in dem Gespräch?",
+    "o": [
+     "Um einen Weihnachtsabend mit Folgen",
+     "Um Sergejs Arbeit in einem Geschäft",
+     "Um einen Streit zwischen Nachbarn"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was tat Sergej an der falschen Tür?",
+    "o": [
+     "Er entschuldigte sich und ging weg",
+     "Er verteilte trotzdem die Geschenke",
+     "Er holte zuerst seine Freunde dazu"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie endet der Irrtum?",
+    "o": [
+     "Sergej spielt nie wieder den Weihnachtsmann",
+     "Die Nachbarn verlangen die Geschenke zurück",
+     "Beide Familien feiern jetzt gemeinsam"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "Vierzehn Sekunden",
+  "titulo_pt": "Catorze segundos",
+  "lugar": "Rostock",
+  "nomes": [
+   "Pia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Die Fähre in Warnemünde braucht nur ein paar Minuten ans andere Ufer.",
+      "A balsa de Warnemünde leva só alguns minutos até a outra margem."
+     ],
+     [
+      "Pia fährt sie jeden Tag und schaut normalerweise nicht einmal hoch.",
+      "Pia faz a travessia todo dia e normalmente nem levanta os olhos."
+     ],
+     [
+      "An einem Abend im Mai sprach sie ein junger Mann an, der sehr nervös war.",
+      "Num fim de tarde de maio, um rapaz muito nervoso falou com ela."
+     ],
+     [
+      "Er wollte seiner Freundin in der Mitte der Fahrt einen Antrag machen.",
+      "Ele queria pedir a namorada em casamento no meio da travessia."
+     ],
+     [
+      "„Filmen Sie uns, aber unauffällig“, bat er und gab ihr sein Handy.",
+      "“Filme a gente, mas sem dar na vista”, pediu, e lhe entregou o celular."
+     ],
+     [
+      "Pia stellte sich neben die Fahrräder und hielt das Gerät ganz ruhig.",
+      "Pia se pôs ao lado das bicicletas e segurou o aparelho bem firme."
+     ],
+     [
+      "Der Mann kniete sich hin, obwohl der Boden nass war.",
+      "O homem se ajoelhou, apesar do chão molhado."
+     ],
+     [
+      "Die Freundin schlug die Hände vor das Gesicht und nickte.",
+      "A namorada cobriu o rosto com as mãos e fez que sim."
+     ],
+     [
+      "Ein Lkw-Fahrer hupte, zwei Schüler klatschten.",
+      "Um caminhoneiro buzinou, dois estudantes aplaudiram."
+     ],
+     [
+      "Pia war so gerührt, dass sie noch am Anleger weinte.",
+      "Pia ficou tão comovida que ainda chorava no atracadouro."
+     ],
+     [
+      "Am nächsten Morgen kam eine Nachricht von den beiden.",
+      "Na manhã seguinte chegou uma mensagem dos dois."
+     ],
+     [
+      "Die Kamera hatte fast die ganze Zeit Pia selbst gefilmt.",
+      "A câmera tinha filmado quase o tempo todo a própria Pia."
+     ],
+     [
+      "Man sah vier Minuten lang nur ihr Gesicht, erst neugierig, dann völlig aufgelöst.",
+      "Durante quatro minutos só se via o rosto dela, primeiro curioso, depois desfeito em lágrimas."
+     ],
+     [
+      "Vom Antrag sah man vierzehn Sekunden, ganz am Anfang, und nur die Schuhe.",
+      "Do pedido apareciam catorze segundos, bem no começo, e só os sapatos."
+     ],
+     [
+      "Pia wollte sich sofort entschuldigen.",
+      "Pia quis se desculpar na mesma hora."
+     ],
+     [
+      "Aber die Braut schrieb weiter: „Wir zeigen das Video bei der Hochzeit. Kommen Sie bitte, Sie sind die Hauptrolle.“",
+      "Mas a noiva continuava: “Vamos passar o vídeo no casamento. Venha, por favor, você é o papel principal.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Fähre",
+    "pt": "balsa"
+   },
+   {
+    "t": "Antrag",
+    "pt": "pedido"
+   },
+   {
+    "t": "unauffällig",
+    "pt": "sem dar na vista"
+   },
+   {
+    "t": "gerührt",
+    "pt": "comovida"
+   },
+   {
+    "t": "Anleger",
+    "pt": "atracadouro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was sollte Pia auf der Fähre tun?",
+    "o": [
+     "Auf ein Fahrrad aufpassen",
+     "Ein Foto vom Hafen machen",
+     "Einen Heiratsantrag filmen"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was war auf dem Video vor allem zu sehen?",
+    "o": [
+     "Pias eigenes Gesicht",
+     "Die Schuhe der Braut",
+     "Der Lkw auf der Fähre"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist Pia zur Hochzeit eingeladen?",
+    "o": [
+     "Sie ist eine alte Freundin der Braut",
+     "Das Paar fand ihr missglücktes Video wunderbar",
+     "Sie soll dort noch einmal richtig filmen"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "Der Ersatzmann",
+  "titulo_pt": "O substituto",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Joachim"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jeden August feiert Bamberg am Wasser die Sandkerwa.",
+      "Todo agosto Bamberg festeja a Sandkerwa à beira da água."
+     ],
+     [
+      "Zum Programm gehört das Fischerstechen: Zwei Männer stehen auf Booten und stoßen sich mit langen Stangen ins Wasser.",
+      "Faz parte do programa o torneio dos pescadores: dois homens em pé em barcos se empurram para a água com varas compridas."
+     ],
+     [
+      "Joachim arbeitet in der Buchhaltung und spricht so leise, dass man ihn am Telefon oft nicht versteht.",
+      "Joachim trabalha na contabilidade e fala tão baixo que muitas vezes não se entende o que diz ao telefone."
+     ],
+     [
+      "Dieses Jahr sollte unser Chef für die Firma antreten.",
+      "Este ano o nosso chefe ia competir pela empresa."
+     ],
+     [
+      "Am Morgen rief er an und sagte, dass sein Rücken weh tue.",
+      "De manhã ligou dizendo que estava com dor nas costas."
+     ],
+     [
+      "Alle schauten auf den Boden, nur Joachim nicht schnell genug.",
+      "Todo mundo olhou para o chão, só o Joachim não foi rápido o bastante."
+     ],
+     [
+      "Eine Stunde später stand er im weißen Hemd auf dem Boot.",
+      "Uma hora depois ele estava de camisa branca em cima do barco."
+     ],
+     [
+      "Sein Gegner war ein Metzger mit Armen wie Schinken.",
+      "O adversário era um açougueiro com braços que pareciam presuntos."
+     ],
+     [
+      "Am Ufer standen Tausende Leute.",
+      "Na margem havia milhares de pessoas."
+     ],
+     [
+      "Joachim hob die Stange, verlor sofort das Gleichgewicht und fiel ins Wasser, bevor ihn jemand berührt hatte.",
+      "Joachim ergueu a vara, perdeu o equilíbrio na hora e caiu na água antes que alguém encostasse nele."
+     ],
+     [
+      "Als er auftauchte, lachten alle.",
+      "Quando voltou à tona, todos riam."
+     ],
+     [
+      "Dann entdeckte er neben sich den Hut des Oberbürgermeisters, den der Wind weggetragen hatte.",
+      "Aí viu do seu lado o chapéu do prefeito, que o vento tinha levado."
+     ],
+     [
+      "Er setzte ihn auf, schwamm in aller Ruhe zum Ufer und grüßte nach allen Seiten.",
+      "Pôs o chapéu na cabeça, nadou com toda a calma até a margem e saudou para todos os lados."
+     ],
+     [
+      "Den Preis hat der Metzger bekommen.",
+      "O prêmio ficou com o açougueiro."
+     ],
+     [
+      "In der Zeitung war am Montag nur Joachim.",
+      "No jornal de segunda só saiu o Joachim."
+     ],
+     [
+      "Er spricht immer noch leise, aber jetzt hören alle zu.",
+      "Ele continua falando baixo, mas agora todo mundo escuta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Stangen",
+    "pt": "varas"
+   },
+   {
+    "t": "Buchhaltung",
+    "pt": "contabilidade"
+   },
+   {
+    "t": "Gegner",
+    "pt": "adversário"
+   },
+   {
+    "t": "Gleichgewicht",
+    "pt": "equilíbrio"
+   },
+   {
+    "t": "auftauchte",
+    "pt": "voltou à tona"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wovon erzählt der Text?",
+    "o": [
+     "Von einem Wettkampf auf dem Wasser",
+     "Von einem Streit in der Buchhaltung",
+     "Von einem Unfall mit einem Boot"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wie verlor Joachim den Kampf?",
+    "o": [
+     "Der Metzger stieß ihn mit der Stange um",
+     "Er fiel ohne jede Berührung ins Wasser",
+     "Sein Boot stieß gegen das Ufer"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum schrieb die Zeitung vor allem über Joachim?",
+    "o": [
+     "Er hatte den ersten Preis gewonnen",
+     "Er hatte den Oberbürgermeister gerettet",
+     "Sein Auftritt mit dem Hut war unvergesslich"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "mensagem",
+  "titulo": "Latein im Keller",
+  "titulo_pt": "Latim no porão",
+  "lugar": "Trier",
+  "nomes": [
+   "Tatjana"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo Brüderchen, du glaubst nicht, was gestern Nacht passiert ist.",
+      "Oi, maninho, você não vai acreditar no que aconteceu ontem à noite."
+     ],
+     [
+      "Kurz nach Mitternacht hörte ich eine tiefe Stimme aus dem Keller.",
+      "Pouco depois da meia-noite ouvi uma voz grave vindo do porão."
+     ],
+     [
+      "Sie sprach langsam und feierlich, und ich verstand kein Wort.",
+      "Ela falava devagar e solene, e eu não entendia uma palavra."
+     ],
+     [
+      "Du weißt, unser Haus ist alt, und in Trier liegt unter jedem Keller noch ein Römer.",
+      "Você sabe, a nossa casa é velha, e em Trier debaixo de cada porão ainda tem um romano."
+     ],
+     [
+      "Ich nahm die Bratpfanne und ging die Treppe hinunter.",
+      "Peguei a frigideira e desci a escada."
+     ],
+     [
+      "Die Stimme rief: „Ave, Caesar!“",
+      "A voz gritou: “Ave, César!”"
+     ],
+     [
+      "Ich hätte fast die Pfanne fallen lassen.",
+      "Quase deixei a frigideira cair."
+     ],
+     [
+      "Unten stand der Nachbar aus dem Erdgeschoss in einem Bettlaken.",
+      "Lá embaixo estava o vizinho do térreo, enrolado num lençol."
+     ],
+     [
+      "Er übt für das Römerfest und will seine Frau nicht wecken.",
+      "Ele está ensaiando para a festa romana e não quer acordar a mulher."
+     ],
+     [
+      "Er war gar nicht erschrocken.",
+      "Ele nem se assustou."
+     ],
+     [
+      "Er sah nur meine Pfanne an und fragte, ob ich Zeit hätte.",
+      "Só olhou para a frigideira e perguntou se eu tinha um tempo."
+     ],
+     [
+      "Ihm fehlt nämlich jemand, der die Antworten spricht.",
+      "É que falta alguém para dizer as respostas."
+     ],
+     [
+      "Ich habe bis zwei Uhr auf einer Bierkiste gesessen und „Ave“ gerufen.",
+      "Fiquei até as duas sentada num engradado de cerveja gritando “Ave”."
+     ],
+     [
+      "Seit heute bin ich offiziell eine Sklavin im Chor, Probe jeden Dienstag.",
+      "Desde hoje sou oficialmente uma escrava no coro, ensaio toda terça."
+     ],
+     [
+      "Die Pfanne darf ich mitbringen.",
+      "Posso levar a frigideira."
+     ],
+     [
+      "Bitte lach nicht.",
+      "Por favor, não ri."
+     ],
+     [
+      "Deine Tatjana",
+      "Sua Tatjana"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Keller",
+    "pt": "porão"
+   },
+   {
+    "t": "Bratpfanne",
+    "pt": "frigideira"
+   },
+   {
+    "t": "Bettlaken",
+    "pt": "lençol"
+   },
+   {
+    "t": "erschrocken",
+    "pt": "assustado"
+   },
+   {
+    "t": "Probe",
+    "pt": "ensaio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in der Nachricht?",
+    "o": [
+     "Um einen Einbruch bei den Nachbarn",
+     "Um ein nächtliches Geräusch im Haus",
+     "Um einen Ausflug zu römischen Ruinen"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wer sprach im Keller?",
+    "o": [
+     "Ein Fremder, der etwas suchte",
+     "Ein Radio, das noch an war",
+     "Ein Nachbar, der für ein Fest übte"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie verändert die Nacht Tatjanas Leben?",
+    "o": [
+     "Sie macht nun selbst bei dem Fest mit",
+     "Sie will aus dem alten Haus ausziehen",
+     "Sie darf nicht mehr in den Keller"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "anuncio",
+  "titulo": "Sofa mit Vergangenheit",
+  "titulo_pt": "Sofá com passado",
+  "lugar": "Oldenburg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Zu verschenken: ein grünes Sofa, drei Meter lang, sehr bequem.",
+      "De graça: um sofá verde, três metros de comprimento, muito confortável."
+     ],
+     [
+      "Es gehörte meiner Tante, die es 1989 auf Raten gekauft hat.",
+      "Era da minha tia, que o comprou a prestações em 1989."
+     ],
+     [
+      "Auf diesem Sofa haben vier Kinder laufen gelernt.",
+      "Neste sofá quatro crianças aprenderam a andar."
+     ],
+     [
+      "Mein Onkel hat darauf drei Weltmeisterschaften verschlafen.",
+      "Meu tio dormiu nele durante três Copas do Mundo."
+     ],
+     [
+      "In der linken Ecke gibt es eine tiefe Stelle.",
+      "No canto esquerdo há um afundado."
+     ],
+     [
+      "Dort saß immer die Katze, und dort wird auch Ihre Katze sitzen wollen.",
+      "Era onde a gata sempre ficava, e é onde a sua gata também vai querer ficar."
+     ],
+     [
+      "Zwischen den Kissen habe ich beim Saubermachen sieben Euro, einen Milchzahn und den Schlüssel für ein unbekanntes Schloss gefunden.",
+      "Limpando, achei entre as almofadas sete euros, um dente de leite e a chave de um cadeado desconhecido."
+     ],
+     [
+      "Den Zahn behalte ich.",
+      "O dente fica comigo."
+     ],
+     [
+      "Der Stoff ist an zwei Stellen geflickt, aber ordentlich.",
+      "O tecido está remendado em dois lugares, mas com capricho."
+     ],
+     [
+      "Wer das Sofa nimmt, bekommt die Decke dazu.",
+      "Quem levar o sofá ganha a manta junto."
+     ],
+     [
+      "Nun das Wichtige, bitte genau lesen.",
+      "Agora o importante, leia com atenção."
+     ],
+     [
+      "Die Wohnung liegt im zweiten Stock ohne Aufzug.",
+      "O apartamento fica no segundo andar, sem elevador."
+     ],
+     [
+      "Das Sofa passt weder durch die Tür noch durch das Fenster.",
+      "O sofá não passa nem pela porta nem pela janela."
+     ],
+     [
+      "Wie es hineingekommen ist, weiß in der Familie niemand mehr.",
+      "Como ele entrou, ninguém na família sabe mais."
+     ],
+     [
+      "Bringen Sie also bitte gute Ideen mit.",
+      "Portanto, tragam boas ideias."
+     ],
+     [
+      "Eine Säge ist vorhanden, aber meine Tante darf davon nichts erfahren.",
+      "Há um serrote, mas minha tia não pode nem sonhar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "verschenken",
+    "pt": "dar de graça"
+   },
+   {
+    "t": "Raten",
+    "pt": "prestações"
+   },
+   {
+    "t": "geflickt",
+    "pt": "remendado"
+   },
+   {
+    "t": "Kissen",
+    "pt": "almofadas"
+   },
+   {
+    "t": "Säge",
+    "pt": "serrote"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist das für ein Text?",
+    "o": [
+     "Eine Anzeige für ein kostenloses Möbelstück",
+     "Ein Brief an eine Tante über ein Erbe",
+     "Eine Rechnung von einem Möbelgeschäft"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was fand man zwischen den Kissen?",
+    "o": [
+     "Fotos von vier kleinen Kindern",
+     "Geld, einen Zahn und einen Schlüssel",
+     "Eine alte Decke und eine Säge"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was ist das eigentliche Problem?",
+    "o": [
+     "Die Katze lässt niemanden an das Sofa",
+     "Die Tante will Geld dafür haben",
+     "Man bekommt das Sofa nicht aus der Wohnung"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "noticia",
+  "titulo": "Ziege beendet Bürgermeisterrede",
+  "titulo_pt": "Cabra encerra discurso do prefeito",
+  "lugar": "Lohne",
+  "nomes": [
+   "Dorothea"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bei der Eröffnung des neuen Spielplatzes ist am Samstag eine Ziege zum Star geworden.",
+      "Na inauguração do novo parquinho, no sábado, uma cabra virou a estrela."
+     ],
+     [
+      "Der Bürgermeister hatte eine Rede auf sechs Seiten vorbereitet.",
+      "O prefeito tinha preparado um discurso de seis páginas."
+     ],
+     [
+      "Nach Seite eins begann es zu nieseln.",
+      "Depois da primeira página começou a garoar."
+     ],
+     [
+      "Nach Seite zwei fragte ein Kind laut, wann man endlich rutschen dürfe.",
+      "Depois da segunda, uma criança perguntou bem alto quando ia poder escorregar."
+     ],
+     [
+      "Während Seite drei brach die Ziege Dorothea durch den Zaun des Nachbarhofs.",
+      "Durante a terceira, a cabra Dorothea arrebentou a cerca do sítio vizinho."
+     ],
+     [
+      "Sie lief ohne Eile über den neuen Sand, stieg auf die Bühne und nahm dem Redner die restlichen Blätter aus der Hand.",
+      "Atravessou a areia nova sem pressa, subiu no palco e tirou da mão do orador as folhas que restavam."
+     ],
+     [
+      "Zwei Seiten wurden sofort gefressen.",
+      "Duas páginas foram comidas na hora."
+     ],
+     [
+      "Der Bürgermeister versuchte, die letzte zu retten, gab aber auf, weil Dorothea stärker war.",
+      "O prefeito tentou salvar a última, mas desistiu porque Dorothea era mais forte."
+     ],
+     [
+      "Dann sagte er nur: „Der Spielplatz ist eröffnet.“",
+      "Então disse apenas: “O parquinho está inaugurado.”"
+     ],
+     [
+      "Die rund achtzig Gäste applaudierten lange.",
+      "Os cerca de oitenta convidados aplaudiram por muito tempo."
+     ],
+     [
+      "Die Besitzerin der Ziege entschuldigte sich und bot an, den Zaun zu reparieren.",
+      "A dona da cabra pediu desculpas e se ofereceu para consertar a cerca."
+     ],
+     [
+      "Das sei nicht nötig, sagte ein Mitarbeiter der Gemeinde, der Zaun gehöre seit Jahren niemandem.",
+      "Não precisava, disse um funcionário da prefeitura, a cerca não era de ninguém havia anos."
+     ],
+     [
+      "Der Bürgermeister hat Dorothea inzwischen für das nächste Jahr eingeladen.",
+      "O prefeito já convidou Dorothea para o ano que vem."
+     ],
+     [
+      "„So kurz war noch keine Feier“, sagte er, „und so gut besucht wird die nächste bestimmt auch.“",
+      "“Nunca uma cerimônia foi tão curta”, disse, “e a próxima com certeza também vai lotar.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Ziege",
+    "pt": "cabra"
+   },
+   {
+    "t": "nieseln",
+    "pt": "garoar"
+   },
+   {
+    "t": "Zaun",
+    "pt": "cerca"
+   },
+   {
+    "t": "gefressen",
+    "pt": "comidas"
+   },
+   {
+    "t": "Eröffnung",
+    "pt": "inauguração"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber berichtet der Text?",
+    "o": [
+     "Über einen Unfall auf einem Bauernhof",
+     "Über eine Wahl in einer kleinen Gemeinde",
+     "Über eine gestörte Feier auf einem Spielplatz"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was machte die Ziege auf der Bühne?",
+    "o": [
+     "Sie fraß Teile der Rede",
+     "Sie warf das Mikrofon um",
+     "Sie legte sich zum Schlafen hin"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum will der Bürgermeister die Ziege wieder dabeihaben?",
+    "o": [
+     "Sie soll den alten Zaun bewachen",
+     "Die kurze Feier mit ihr gefiel den Leuten",
+     "Er möchte ihre Besitzerin ärgern"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "Ich habe noch nie",
+  "titulo_pt": "Eu nunca",
+  "lugar": "Köln",
+  "nomes": [
+   "Viktoria",
+   "Patrick"
+  ],
+  "vozes": {
+   "Viktoria": "f",
+   "Patrick": "m",
+   "mitbewohnerin": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "mitbewohnerin",
+    "f": [
+     [
+      "Neue Runde: Wer es schon gemacht hat, nimmt ein Gummibärchen.",
+      "Nova rodada: quem já fez pega um ursinho de goma."
+     ],
+     [
+      "Patrick, du fängst an.",
+      "Patrick, você começa."
+     ]
+    ]
+   },
+   {
+    "q": "Patrick",
+    "f": [
+     [
+      "Ich habe noch nie in einem Zelt geschlafen.",
+      "Eu nunca dormi numa barraca."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viktoria nimmt ein Gummibärchen.",
+      "Viktoria pega uma balinha."
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Zweimal, und beide Male stand morgens Wasser darin.",
+      "Duas vezes, e nas duas amanheceu cheia de água."
+     ],
+     [
+      "Ich habe noch nie einen Strafzettel bekommen.",
+      "Eu nunca levei uma multa."
+     ]
+    ]
+   },
+   {
+    "q": "Patrick",
+    "f": [
+     [
+      "Ich habe einen für mein Fahrrad bekommen, letzten Sommer.",
+      "Levei uma com a bicicleta, no verão passado."
+     ]
+    ]
+   },
+   {
+    "q": "mitbewohnerin",
+    "f": [
+     [
+      "Ich bin noch nie allein ins Kino gegangen.",
+      "Eu nunca fui ao cinema sozinha."
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Das mache ich oft.",
+      "Eu faço muito isso."
+     ],
+     [
+      "Man muss das Popcorn mit niemandem teilen.",
+      "Não precisa dividir a pipoca com ninguém."
+     ]
+    ]
+   },
+   {
+    "q": "Patrick",
+    "f": [
+     [
+      "Ich habe noch nie so getan, als ob ich ein Buch gelesen hätte.",
+      "Eu nunca fingi que li um livro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Alle drei greifen in die Schüssel.",
+      "Os três metem a mão na tigela."
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Gut, dann kommt jetzt meiner: Ich bin noch nie auf dem Dom gewesen.",
+      "Tá, agora a minha: eu nunca subi na catedral."
+     ]
+    ]
+   },
+   {
+    "q": "Patrick",
+    "f": [
+     [
+      "Auf unserem Dom?",
+      "Na nossa catedral?"
+     ]
+    ]
+   },
+   {
+    "q": "mitbewohnerin",
+    "f": [
+     [
+      "Du wohnst doch direkt daneben!",
+      "Mas você mora do lado!"
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Eben.",
+      "Pois é."
+     ],
+     [
+      "Ich denke jeden Morgen, ich kann ja morgen gehen.",
+      "Toda manhã eu penso que posso ir amanhã."
+     ]
+    ]
+   },
+   {
+    "q": "Patrick",
+    "f": [
+     [
+      "Wie lange schon?",
+      "Há quanto tempo?"
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Seit neun Jahren.",
+      "Há nove anos."
+     ]
+    ]
+   },
+   {
+    "q": "mitbewohnerin",
+    "f": [
+     [
+      "Schuhe an.",
+      "Calça o sapato."
+     ],
+     [
+      "Er macht in einer Stunde zu.",
+      "Fecha daqui a uma hora."
+     ]
+    ]
+   },
+   {
+    "q": "Viktoria",
+    "f": [
+     [
+      "Es sind über fünfhundert Stufen!",
+      "São mais de quinhentos degraus!"
+     ]
+    ]
+   },
+   {
+    "q": "mitbewohnerin",
+    "f": [
+     [
+      "Die Gummibärchen kommen mit.",
+      "As balinhas vão junto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Gummibärchen",
+    "pt": "ursinho de goma"
+   },
+   {
+    "t": "Strafzettel",
+    "pt": "multa"
+   },
+   {
+    "t": "Schüssel",
+    "pt": "tigela"
+   },
+   {
+    "t": "Zelt",
+    "pt": "barraca"
+   },
+   {
+    "t": "Stufen",
+    "pt": "degraus"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was machen die drei?",
+    "o": [
+     "Sie planen zusammen einen Urlaub",
+     "Sie spielen ein Spiel über Erlebnisse",
+     "Sie suchen einen Film fürs Kino"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was hat Viktoria noch nie gemacht?",
+    "o": [
+     "Im Zelt geschlafen",
+     "Ein Kino allein besucht",
+     "Den Dom bestiegen"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum hat sie das so lange aufgeschoben?",
+    "o": [
+     "Weil es so nah ist, schien immer Zeit zu sein",
+     "Weil sie vor hohen Treppen Angst hat",
+     "Weil der Eintritt ihr zu teuer war"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "Vier Brüder",
+  "titulo_pt": "Quatro irmãos",
+  "lugar": "Rostock",
+  "nomes": [
+   "Renate"
+  ],
+  "vozes": {
+   "wirtin": "f",
+   "Renate": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Sie möchten also bei uns kellnern.",
+      "Então a senhora quer trabalhar de garçonete aqui."
+     ],
+     [
+      "Haben Sie das schon einmal gemacht?",
+      "Já fez isso alguma vez?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Bezahlt noch nie.",
+      "Paga, nunca."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Und unbezahlt?",
+      "E de graça?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Ich habe vier Brüder.",
+      "Tenho quatro irmãos."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Das ist noch keine Erfahrung.",
+      "Isso ainda não é experiência."
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Ich habe zehn Jahre lang jeden Abend den Tisch gedeckt.",
+      "Pus a mesa todas as noites durante dez anos."
+     ],
+     [
+      "Ich weiß, wer Senf will, bevor er fragt.",
+      "Sei quem quer mostarda antes de a pessoa pedir."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Haben Sie schon mal drei volle Teller getragen?",
+      "Já carregou três pratos cheios?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Vier, wenn man den Unterarm mitzählt.",
+      "Quatro, contando o antebraço."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Haben Sie schon einmal einen Gast beruhigt, der sein Essen zurückschickt?",
+      "Já acalmou um cliente que devolve a comida?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Meinen ältesten Bruder, ungefähr jede Woche.",
+      "O meu irmão mais velho, mais ou menos toda semana."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Haben Sie schon einmal nach Feierabend den Boden gewischt?",
+      "Já passou pano no chão depois de fechar?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Nach jedem Geburtstag.",
+      "Depois de todo aniversário."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Gibt es etwas, was Sie noch nie gemacht haben?",
+      "Tem alguma coisa que a senhora nunca fez?"
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Trinkgeld bekommen.",
+      "Ganhar gorjeta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Wirtin lacht zum ersten Mal.",
+      "A dona ri pela primeira vez."
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Kommen Sie am Freitag um fünf.",
+      "Venha na sexta às cinco."
+     ],
+     [
+      "Sie bekommen den Tisch am Fenster, da sitzen die Rentner vom Kartenklub.",
+      "Vai ficar com a mesa da janela, onde sentam os aposentados do clube de baralho."
+     ]
+    ]
+   },
+   {
+    "q": "Renate",
+    "f": [
+     [
+      "Sind die schwierig?",
+      "Eles são difíceis?"
+     ]
+    ]
+   },
+   {
+    "q": "wirtin",
+    "f": [
+     [
+      "Es sind vier.",
+      "São quatro."
+     ],
+     [
+      "Sie werden sich wie zu Hause fühlen.",
+      "A senhora vai se sentir em casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "kellnern",
+    "pt": "trabalhar de garçom"
+   },
+   {
+    "t": "Senf",
+    "pt": "mostarda"
+   },
+   {
+    "t": "Unterarm",
+    "pt": "antebraço"
+   },
+   {
+    "t": "gewischt",
+    "pt": "passou pano"
+   },
+   {
+    "t": "Trinkgeld",
+    "pt": "gorjeta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist die Situation?",
+    "o": [
+     "Ein Streit über ein kaltes Essen",
+     "Eine Feier in der Familie",
+     "Ein Gespräch über eine Arbeitsstelle"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Woher hat Renate ihre Übung?",
+    "o": [
+     "Vom Alltag mit ihren Brüdern",
+     "Von zehn Jahren in einem Lokal",
+     "Von einem Kurs für Kellner"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was meint die Wirtin mit „wie zu Hause“?",
+    "o": [
+     "Renate darf sich dort an den Tisch setzen",
+     "Der Tisch ist so fordernd wie die vier Brüder",
+     "Die Rentner wohnen neben Renate"
+    ],
+    "c": 1,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "Elf Berufe",
+  "titulo_pt": "Onze profissões",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Moritz"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Moritz ist zweiunddreißig und hat schon elf Berufe ausprobiert.",
+      "Moritz tem trinta e dois anos e já experimentou onze profissões."
+     ],
+     [
+      "Er hat Lebkuchen verpackt, Hunde ausgeführt und in einem Museum die Besucher gezählt.",
+      "Já embalou pão de mel, passeou com cachorros e contou visitantes num museu."
+     ],
+     [
+      "Einmal war er drei Tage lang Fensterputzer, bis er merkte, dass er nicht schwindelfrei ist.",
+      "Uma vez foi limpador de janelas por três dias, até perceber que tinha vertigem."
+     ],
+     [
+      "Er hat auch schon eine Straßenbahn gesteuert, allerdings nur in der Ausbildung.",
+      "Também já dirigiu bonde, se bem que só no treinamento."
+     ],
+     [
+      "Seine Eltern fragen bei jedem Besuch, wann er endlich etwas Richtiges macht.",
+      "Os pais perguntam a cada visita quando é que ele vai fazer alguma coisa séria."
+     ],
+     [
+      "Lange hat er darauf keine Antwort gehabt.",
+      "Por muito tempo não teve resposta."
+     ],
+     [
+      "Dann bat ihn eine Freundin, ihren Lebenslauf anzusehen.",
+      "Aí uma amiga pediu que ele desse uma olhada no currículo dela."
+     ],
+     [
+      "Sie hatte sieben Jahre in einer Bäckerei gearbeitet und schrieb nur zwei Zeilen darüber.",
+      "Ela tinha trabalhado sete anos numa padaria e só tinha escrito duas linhas sobre isso."
+     ],
+     [
+      "Moritz hat so lange gefragt, bis eine ganze Seite voll war.",
+      "Moritz perguntou tanto que encheu uma página inteira."
+     ],
+     [
+      "Die Freundin bekam die Stelle und erzählte es weiter.",
+      "A amiga conseguiu a vaga e saiu contando."
+     ],
+     [
+      "Seitdem sitzt Moritz jeden Samstag in einem Café und schreibt Lebensläufe für andere.",
+      "Desde então Moritz passa todo sábado num café escrevendo currículos para os outros."
+     ],
+     [
+      "Er kennt fast jede Arbeit von innen und weiß, was darin schwer ist.",
+      "Conhece quase todo trabalho por dentro e sabe o que há de difícil nele."
+     ],
+     [
+      "Inzwischen verdient er damit mehr als in allen elf Berufen vorher.",
+      "Hoje ganha com isso mais do que em qualquer das onze profissões de antes."
+     ],
+     [
+      "Seine Mutter hat ihm auch ihren Lebenslauf geschickt.",
+      "A mãe dele também mandou o currículo dela."
+     ],
+     [
+      "Sie ist vierundsechzig und möchte noch einmal etwas Neues probieren.",
+      "Ela tem sessenta e quatro anos e quer experimentar algo novo mais uma vez."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ausprobiert",
+    "pt": "experimentou"
+   },
+   {
+    "t": "schwindelfrei",
+    "pt": "sem vertigem"
+   },
+   {
+    "t": "Lebenslauf",
+    "pt": "currículo"
+   },
+   {
+    "t": "Zeilen",
+    "pt": "linhas"
+   },
+   {
+    "t": "verdient",
+    "pt": "ganha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wovon handelt der Text?",
+    "o": [
+     "Von den vielen Arbeiten eines Mannes",
+     "Von einem Streit mit den Eltern",
+     "Von der Arbeit in einer Bäckerei"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum hörte Moritz mit dem Fensterputzen auf?",
+    "o": [
+     "Er verdiente dabei zu wenig",
+     "Ihm wurde in der Höhe schwindlig",
+     "Die Freundin bot ihm etwas Besseres an"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was nützt ihm heute die lange Suche?",
+    "o": [
+     "Er darf jetzt endlich Straßenbahn fahren",
+     "Seine Eltern bezahlen ihm ein eigenes Café",
+     "Er versteht viele Arbeiten und kann sie gut beschreiben"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "Der Gewinn",
+  "titulo_pt": "O prêmio",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Magdalena",
+   "Walter"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Magdalena hatte in ihrem ganzen Leben noch nie etwas gewonnen.",
+      "Magdalena nunca tinha ganhado nada em toda a vida."
+     ],
+     [
+      "Deshalb kaufte sie beim Fest im Turnverein nur aus Höflichkeit ein Los.",
+      "Por isso, na festa do clube de ginástica, comprou um bilhete só por educação."
+     ],
+     [
+      "Als ihre Nummer gerufen wurde, sah sie sich zuerst um.",
+      "Quando chamaram o número dela, primeiro olhou em volta."
+     ],
+     [
+      "Der Vorsitzende überreichte ihr einen Eimer.",
+      "O presidente lhe entregou um balde."
+     ],
+     [
+      "Darin schwamm ein lebendiger Karpfen für das Weihnachtsessen.",
+      "Dentro nadava uma carpa viva para a ceia de Natal."
+     ],
+     [
+      "Sie hatte schon Fisch gegessen, aber noch nie einen nach Hause getragen, der sie ansah.",
+      "Ela já tinha comido peixe, mas nunca tinha levado para casa um que olhasse para ela."
+     ],
+     [
+      "Im Bus machte der Karpfen ihren Mantel nass.",
+      "No ônibus a carpa molhou o casaco dela."
+     ],
+     [
+      "Zu Hause setzte sie ihn in die Badewanne, nur für eine Nacht.",
+      "Em casa pôs o bicho na banheira, só por uma noite."
+     ],
+     [
+      "Ihre Töchter nannten ihn sofort Walter.",
+      "As filhas logo o chamaram de Walter."
+     ],
+     [
+      "Am zweiten Tag kauften sie ihm eine Pflanze.",
+      "No segundo dia compraram uma planta para ele."
+     ],
+     [
+      "Am dritten Tag duschte die ganze Familie bei der Nachbarin.",
+      "No terceiro, a família inteira tomava banho na casa da vizinha."
+     ],
+     [
+      "Magdalenas Mann sagte, dass jemand die Sache erledigen müsse.",
+      "O marido de Magdalena disse que alguém precisava resolver o assunto."
+     ],
+     [
+      "Er nahm ein Messer, ging ins Bad und kam nach zehn Minuten wieder heraus.",
+      "Pegou uma faca, entrou no banheiro e saiu dez minutos depois."
+     ],
+     [
+      "Er habe nur mit ihm geredet, erklärte er.",
+      "Só tinha conversado com ele, explicou."
+     ],
+     [
+      "An Heiligabend gab es Kartoffelsalat mit Würstchen.",
+      "Na véspera de Natal teve salada de batata com salsicha."
+     ],
+     [
+      "Am ersten Feiertag brachten alle zusammen Walter an den Fluss.",
+      "No dia de Natal foram todos juntos levar Walter ao rio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Los",
+    "pt": "bilhete de rifa"
+   },
+   {
+    "t": "Eimer",
+    "pt": "balde"
+   },
+   {
+    "t": "Karpfen",
+    "pt": "carpa"
+   },
+   {
+    "t": "Badewanne",
+    "pt": "banheira"
+   },
+   {
+    "t": "erledigen",
+    "pt": "resolver"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist Magdalena zum ersten Mal passiert?",
+    "o": [
+     "Sie hat selbst einen Fisch gefangen",
+     "Sie hat bei einer Verlosung gewonnen",
+     "Sie hat ein Fest organisiert"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wo verbrachte der Karpfen die Nächte?",
+    "o": [
+     "Im Garten der Nachbarin",
+     "In einem großen Eimer",
+     "In der Badewanne"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum gab es an Heiligabend keinen Fisch?",
+    "o": [
+     "Die Familie hatte den Karpfen liebgewonnen",
+     "Der Mann hatte den Fisch verbrannt",
+     "Die Nachbarin hatte ihn behalten"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "mensagem",
+  "titulo": "Mein linker Stiefel",
+  "titulo_pt": "Minha bota esquerda",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Oliver"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo Papa, du hast immer gesagt, ich komme nie aus der Stadt raus.",
+      "Oi, pai, você sempre disse que eu não saio nunca da cidade."
+     ],
+     [
+      "Gestern war ich zum ersten Mal im Watt.",
+      "Ontem fui pela primeira vez ao mar de lama na maré baixa."
+     ],
+     [
+      "Ich wohne jetzt seit sechs Jahren in Oldenburg und hatte es noch nie gemacht.",
+      "Moro há seis anos em Oldenburg e nunca tinha feito isso."
+     ],
+     [
+      "Wir sind mit einer Führerin losgegangen, als das Wasser weg war.",
+      "Saímos com uma guia quando a água tinha ido embora."
+     ],
+     [
+      "Ich habe noch nie so viel Nichts gesehen: grauer Boden, grauer Himmel, und dazwischen Vögel.",
+      "Nunca vi tanto nada: chão cinza, céu cinza e, no meio, pássaros."
+     ],
+     [
+      "Ich habe einen Wattwurm in der Hand gehalten, der weniger begeistert war als ich.",
+      "Segurei na mão um verme da lama que estava menos empolgado que eu."
+     ],
+     [
+      "Die Führerin hatte uns gesagt, wir sollten barfuß gehen.",
+      "A guia tinha dito para irmos descalços."
+     ],
+     [
+      "Ich wollte schlauer sein und habe Gummistiefel angezogen.",
+      "Quis ser mais esperto e calcei galochas."
+     ],
+     [
+      "Nach einer halben Stunde steckte der linke fest.",
+      "Depois de meia hora a esquerda atolou."
+     ],
+     [
+      "Ich habe gezogen, andere haben mitgezogen, und am Ende kam nur mein Fuß heraus.",
+      "Puxei, outros ajudaram a puxar, e no fim só saiu o meu pé."
+     ],
+     [
+      "Dann kam die Flut, und wir mussten zurück.",
+      "Aí veio a maré cheia, e tivemos de voltar."
+     ],
+     [
+      "Die Führerin meint, bei der nächsten Ebbe kann man ihn holen.",
+      "A guia acha que na próxima maré baixa dá para buscá-la."
+     ],
+     [
+      "Die ist morgen früh um fünf.",
+      "É amanhã às cinco da manhã."
+     ],
+     [
+      "Hast du Lust, endlich mal das Watt zu sehen?",
+      "Topa conhecer o mar de lama, finalmente?"
+     ],
+     [
+      "Bring eine Schaufel mit.",
+      "Traga uma pá."
+     ],
+     [
+      "Dein Oliver",
+      "Seu Oliver"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Watt",
+    "pt": "lama da maré"
+   },
+   {
+    "t": "Flut",
+    "pt": "maré cheia"
+   },
+   {
+    "t": "Ebbe",
+    "pt": "maré baixa"
+   },
+   {
+    "t": "Schaufel",
+    "pt": "pá"
+   },
+   {
+    "t": "barfuß",
+    "pt": "descalço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber schreibt Oliver?",
+    "o": [
+     "Über seinen Umzug an die Küste",
+     "Über einen Urlaub mit dem Vater",
+     "Über seine erste Wanderung im Watt"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was passierte mit dem linken Stiefel?",
+    "o": [
+     "Er blieb im Boden stecken",
+     "Die Flut trug ihn weg",
+     "Die Führerin nahm ihn mit"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum lädt Oliver den Vater ein?",
+    "o": [
+     "Er will ihm seine Führerin vorstellen",
+     "Er braucht Hilfe, um den Stiefel zu holen",
+     "Er möchte ihm neue Stiefel schenken"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "anuncio",
+  "titulo": "Zum ersten Mal",
+  "titulo_pt": "Pela primeira vez",
+  "lugar": "Hersbruck",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Volkshaus am Fluss, neuer Kurs ab Februar: Zum ersten Mal.",
+      "Casa comunitária do rio, curso novo a partir de fevereiro: Pela primeira vez."
+     ],
+     [
+      "Sind Sie erwachsen, aber noch nie Fahrrad gefahren?",
+      "Você é adulto e nunca andou de bicicleta?"
+     ],
+     [
+      "Haben Sie noch nie ein Ei gekocht oder einen Knopf angenäht?",
+      "Nunca cozinhou um ovo nem pregou um botão?"
+     ],
+     [
+      "Dann sind Sie nicht allein.",
+      "Então você não está só."
+     ],
+     [
+      "Im letzten Jahr kamen dreiundvierzig Leute zwischen neunzehn und achtundsiebzig zu uns.",
+      "No ano passado vieram quarenta e três pessoas entre dezenove e setenta e oito anos."
+     ],
+     [
+      "Eine Teilnehmerin schreibt: „Ich habe fünfzig Jahre lang gesagt, ich mag keine Fahrräder.",
+      "Uma participante escreve: “Passei cinquenta anos dizendo que não gostava de bicicleta."
+     ],
+     [
+      "Jetzt habe ich eins, es ist rot.“",
+      "Agora tenho uma, é vermelha.”"
+     ],
+     [
+      "Jeder Abend hat ein Thema, und niemand muss erklären, warum er etwas nie gelernt hat.",
+      "Cada noite tem um tema, e ninguém precisa explicar por que nunca aprendeu algo."
+     ],
+     [
+      "Lachen ist erlaubt, auslachen nicht.",
+      "Rir pode, rir dos outros não."
+     ],
+     [
+      "Der Kurs läuft zehn Wochen, immer montags um sieben.",
+      "O curso dura dez semanas, sempre às segundas, às sete."
+     ],
+     [
+      "Er kostet sechzig Euro, Pflaster inklusive.",
+      "Custa sessenta euros, curativos incluídos."
+     ],
+     [
+      "Geleitet wird er von einem pensionierten Lehrer, der selbst gern Anfänger ist.",
+      "Quem conduz é um professor aposentado que também gosta de ser principiante."
+     ],
+     [
+      "Schwimmen kann er übrigens auch noch nicht.",
+      "Aliás, nadar ele também ainda não sabe."
+     ],
+     [
+      "Deshalb sitzt er dienstags im Schwimmkurs nebenan, in der ersten Reihe.",
+      "Por isso, às terças, senta na primeira fila da turma de natação ao lado."
+     ],
+     [
+      "Anmeldung bis Ende Januar am Empfang.",
+      "Inscrições até o fim de janeiro na recepção."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "erwachsen",
+    "pt": "adulto"
+   },
+   {
+    "t": "angenäht",
+    "pt": "pregou"
+   },
+   {
+    "t": "auslachen",
+    "pt": "rir dos outros"
+   },
+   {
+    "t": "Pflaster",
+    "pt": "curativos"
+   },
+   {
+    "t": "Anmeldung",
+    "pt": "inscrição"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Für wen ist der Kurs gedacht?",
+    "o": [
+     "Für Erwachsene, denen Alltägliches neu ist",
+     "Für Kinder, die noch zur Schule gehen",
+     "Für Lehrer, die in Rente gehen wollen"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was ist in der Gebühr enthalten?",
+    "o": [
+     "Ein Fahrrad",
+     "Pflaster",
+     "Der Schwimmkurs"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was erfährt man über den Kursleiter?",
+    "o": [
+     "Er hat früher Schwimmen unterrichtet",
+     "Er hat noch nie ein Ei gekocht",
+     "Er ist in einem Fach selbst noch Schüler"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "entrevista",
+  "titulo": "Einmal ein Nein",
+  "titulo_pt": "Um único não",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Irene"
+  ],
+  "vozes": {
+   "reporter": "m",
+   "Irene": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "reporter",
+    "f": [
+     [
+      "Sie trauen seit zweiundzwanzig Jahren Paare im Standesamt.",
+      "A senhora casa casais no cartório há vinte e dois anos."
+     ],
+     [
+      "Was haben Sie dabei schon alles erlebt?",
+      "O que já viveu nesse tempo?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Fast alles.",
+      "Quase tudo."
+     ],
+     [
+      "Ich habe Paare in Motorradkleidung getraut und einmal eine Braut mit Gipsbein.",
+      "Já casei casais de roupa de motoqueiro e uma vez uma noiva com a perna engessada."
+     ],
+     [
+      "Ich habe auch schon einem Hund gesagt, dass er bitte leise sein soll.",
+      "Também já pedi a um cachorro que fizesse silêncio, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "reporter",
+    "f": [
+     [
+      "Hat schon einmal jemand Nein gesagt?",
+      "Alguém já disse não?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Ein einziges Mal, und zwar die Braut.",
+      "Uma única vez, e foi a noiva."
+     ]
+    ]
+   },
+   {
+    "q": "reporter",
+    "f": [
+     [
+      "Aus welchem Grund?",
+      "Por qual motivo?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Der Bräutigam hatte beschlossen, ihren Nachnamen doch nicht anzunehmen.",
+      "O noivo tinha resolvido não adotar mais o sobrenome dela."
+     ],
+     [
+      "Das hat er ihr erst am Tisch gesagt, weil er seine Mutter nicht enttäuschen wollte.",
+      "Só contou a ela ali na mesa, porque não queria decepcionar a mãe."
+     ],
+     [
+      "Sie ist aufgestanden, hat ihre Blumen genommen und ist gegangen.",
+      "Ela se levantou, pegou as flores e foi embora."
+     ],
+     [
+      "Ich saß da mit dem Stift in der Hand.",
+      "Fiquei ali com a caneta na mão."
+     ]
+    ]
+   },
+   {
+    "q": "reporter",
+    "f": [
+     [
+      "Haben Sie die beiden je wiedergesehen?",
+      "A senhora chegou a rever os dois?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Eine Woche später standen sie wieder vor meiner Tür.",
+      "Uma semana depois estavam de novo na minha porta."
+     ],
+     [
+      "Diesmal hat er ihren Namen genommen, und die Mutter war Trauzeugin.",
+      "Dessa vez ele adotou o nome dela, e a mãe foi madrinha."
+     ]
+    ]
+   },
+   {
+    "q": "reporter",
+    "f": [
+     [
+      "Und was haben Sie noch nie erlebt?",
+      "E o que a senhora nunca viveu?"
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Eine Trauung, die pünktlich anfängt.",
+      "Um casamento que comece na hora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "trauen",
+    "pt": "casar"
+   },
+   {
+    "t": "Standesamt",
+    "pt": "cartório"
+   },
+   {
+    "t": "Gipsbein",
+    "pt": "perna engessada"
+   },
+   {
+    "t": "Bräutigam",
+    "pt": "noivo"
+   },
+   {
+    "t": "Trauzeugin",
+    "pt": "madrinha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in dem Interview?",
+    "o": [
+     "Um die Planung einer Hochzeit",
+     "Um Probleme mit neuen Nachnamen im Amt",
+     "Um Erlebnisse bei vielen Trauungen"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum sagte die Braut Nein?",
+    "o": [
+     "Er wollte plötzlich ihren Namen nicht",
+     "Er kam viel zu spät ins Amt",
+     "Seine Mutter mochte sie nicht"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was hatte sich eine Woche später geändert?",
+    "o": [
+     "Die Braut nahm den Namen der Mutter",
+     "Der Mann gab in der Namensfrage nach",
+     "Ein anderer Beamter übernahm die Trauung"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ }
 ]

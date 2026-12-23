@@ -6,7 +6,7 @@
   "capacidade": "burocracia",
   "genero": "dialogo",
   "titulo": "Spielen Sie ein Instrument?",
-  "titulo_pt": "Você toca algum instrumento?",
+  "titulo_pt": "A senhora toca algum instrumento?",
   "lugar": "Leipzig",
   "nomes": [
    "Paula",
@@ -240,7 +240,7 @@
     "f": [
      [
       "Ivo sitzt im Bürgeramt und wartet seit vierzig Minuten auf seine Nummer.",
-      "Ivo está no posto de atendimento da prefeitura esperando há quarenta minutos a sua senha."
+      "Ivo está no posto de atendimento da prefeitura e espera há quarenta minutos chamarem a senha dele."
      ],
      [
       "Er will sich ummelden, denn er ist wieder nach Hause gezogen.",
@@ -411,7 +411,7 @@
      "Um eine Beschwerde über die Müllabfuhr"
     ],
     "c": 0,
-    "onde": 0
+    "onde": 1
    },
    {
     "tipo": "detalhe",
@@ -422,7 +422,7 @@
      "Eine Bestätigung von der Wohnungsgeberin"
     ],
     "c": 2,
-    "onde": 6
+    "onde": 4
    },
    {
     "tipo": "conclusao",
@@ -498,8 +498,8 @@
       "No mesmo dia o proprietário telefonou."
      ],
      [
-      "Er wollte das Foto haben, um das Loch beim Vormieter einzuklagen.",
-      "Ele queria a foto para cobrar o buraco do inquilino anterior."
+      "Er wollte das Foto haben, um sich das Geld beim Vormieter zu holen.",
+      "Ele queria a foto para cobrar o conserto do inquilino anterior."
      ],
      [
       "Erwin las ihm aus dem Protokoll den Namen des Vormieters vor.",
@@ -542,8 +542,8 @@
     "pt": "juros"
    },
    {
-    "t": "einzuklagen",
-    "pt": "cobrar na Justiça"
+    "t": "Vormieters",
+    "pt": "inquilino anterior"
    }
   ],
   "perguntas": [
@@ -552,7 +552,7 @@
     "q": "Worum geht es?",
     "o": [
      "Um eine zu hohe Miete im Haus",
-     "Um eine Kaution, die nicht zurückkommt",
+     "Um eine Kaution, die der Vermieter behält",
      "Um einen Wasserschaden in der Küche"
     ],
     "c": 1,
@@ -599,8 +599,8 @@
    {
     "f": [
      [
-      "Ilkas Ausweis lief ab, und sie brauchte ein neues Foto.",
-      "A identidade da Ilka estava vencendo, e ela precisava de uma foto nova."
+      "Es war noch die Zeit der Papierfotos: Ilkas Ausweis lief ab, und sie brauchte ein neues Bild.",
+      "Ainda era o tempo da foto em papel: a identidade da Ilka estava vencendo, e ela precisava de uma nova."
      ],
      [
       "Im Bahnhof stand ein alter Automat, der nur Münzen annahm.",
@@ -660,7 +660,7 @@
   "palavras": [
    {
     "t": "lief ab",
-    "pt": "vencia"
+    "pt": "estava vencendo"
    },
    {
     "t": "Automat",
@@ -927,7 +927,7 @@
       "Esta casa não tem porão."
      ],
      [
-      "Trotzdem vermissen wir den Schlüssel seit 2019, und hoffen bei jedem Gast neu.",
+      "Trotzdem vermissen wir den Schlüssel seit 2019 und hoffen bei jedem Gast neu.",
       "Mesmo assim, sentimos falta da chave desde 2019, e a cada hóspede renovamos a esperança."
      ]
     ]
@@ -995,7 +995,7 @@
      "Es gibt gar keinen Keller im Haus"
     ],
     "c": 2,
-    "onde": 12
+    "onde": 11
    }
   ]
  },
@@ -1027,7 +1027,7 @@
      ],
      [
       "Die Frau am Schalter meinte, dass es ungefähr sechs Wochen dauert.",
-      "A moça do guichê disse que sai em seis semanas."
+      "A moça do guichê disse que leva umas seis semanas."
      ]
     ]
    },
@@ -1079,7 +1079,7 @@
      ],
      [
       "Sie sind schon fast verblüht.",
-      "Já estão quase murchando."
+      "Já estão quase todos murchos."
      ]
     ]
    },
@@ -1127,7 +1127,7 @@
    },
    {
     "t": "verblüht",
-    "pt": "murcha"
+    "pt": "murchos"
    }
   ],
   "perguntas": [
@@ -1358,7 +1358,7 @@
      "Sie will am Morgen abreisen"
     ],
     "c": 1,
-    "onde": 16
+    "onde": 17
    }
   ]
  },
@@ -1598,7 +1598,7 @@
       "Quando foi morar sozinho pela primeira vez, Horst teve mofo no banheiro e ligou para a vizinha."
      ],
      [
-      "Die alte Frau Kramer hatte dreißig Jahre in diesem Haus gelebt.",
+      "Die alte Frau Kramer lebte seit dreißig Jahren in diesem Haus.",
       "A velha dona Kramer morava naquele prédio havia trinta anos."
      ],
      [
@@ -1646,8 +1646,8 @@
       "De noite, havia um pombo em cima da geladeira olhando feio para ele."
      ],
      [
-      "Frau Kramer kam, betrachtete den Vogel und sagte, dass er jetzt vor allem lernen muss, Fenster zuzumachen.",
-      "Dona Kramer veio, examinou a ave e disse que agora ele precisava aprender, acima de tudo, a fechar janelas."
+      "Frau Kramer kam, betrachtete den Vogel und sagte, dass er jetzt vor allem lernen müsse, Fenster zuzumachen.",
+      "A dona Kramer veio, examinou a ave e disse que agora ele precisava aprender, acima de tudo, a fechar janelas."
      ]
     ]
    }
@@ -1706,7 +1706,7 @@
      "Die Heizung ging ganz kaputt"
     ],
     "c": 0,
-    "onde": 11
+    "onde": 10
    }
   ]
  },
@@ -1768,7 +1768,7 @@
      ],
      [
       "Leute klingeln und fragen, was geholfen hat: der Essig, der Föhn oder das Wegwerfen.",
-      "As pessoas tocam a campainha e perguntam o que resolveu: o vinagre, o secador ou a jogação fora."
+      "As pessoas tocam a campainha e perguntam o que resolveu: o vinagre, o secador ou jogar tudo fora."
      ],
      [
       "Sie weiß es selbst nicht und antwortet deshalb jedes Mal dasselbe.",
@@ -1835,7 +1835,7 @@
      "Sie hat die Motten noch immer im Haus"
     ],
     "c": 1,
-    "onde": 11
+    "onde": 10
    }
   ]
  },
@@ -1865,12 +1865,12 @@
       "preciso do seu conselho, e rápido."
      ],
      [
-      "Ich ziehe am Ersten um, und der alte Schrank von Opa passt nicht durch die neue Tür.",
-      "Eu me mudo no dia primeiro, e o armário velho do vovô não passa pela porta nova."
+      "Ich ziehe am Ersten um, und der alte Schrank von Opa passt nicht in die neue Wohnung.",
+      "Eu me mudo no dia primeiro, e o armário velho do vovô não cabe no apartamento novo."
      ],
      [
-      "Er ist zwei Meter zehn hoch, und die Decke in der neuen Wohnung ist nur zwei Meter.",
-      "Ele tem dois metros e dez de altura, e o teto do apartamento novo tem só dois metros."
+      "Er ist zwei Meter fünfzig hoch, und die Decke dort nur zwei Meter vierzig.",
+      "Ele tem dois metros e cinquenta de altura, e o teto de lá, só dois metros e quarenta."
      ],
      [
       "Jemand hat mir vorgeschlagen, ihn unten abzusägen.",
@@ -2101,7 +2101,7 @@
      "Um die Öffnungszeiten beim Bäcker zu sehen"
     ],
     "c": 1,
-    "onde": 5
+    "onde": 6
    },
    {
     "tipo": "conclusao",

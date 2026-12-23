@@ -491,7 +491,7 @@
     "q": "Onde o Emil está?",
     "o": [
      "Numa estação de trem",
-     "Numa padaria em casa",
+     "Numa padaria da cidade",
      "Num café em Salzburgo"
     ],
     "c": 2,
@@ -799,7 +799,7 @@
      "Cozinhando para a filha em casa"
     ],
     "c": 0,
-    "onde": 2
+    "onde": 4
    },
    {
     "tipo": "detalhe",
@@ -1015,6 +1015,14 @@
    {
     "t": "Tischdecke",
     "pt": "toalha de mesa"
+   },
+   {
+    "t": "Getränke",
+    "pt": "bebidas"
+   },
+   {
+    "t": "Bedienung",
+    "pt": "atendimento na mesa"
    }
   ],
   "perguntas": [
@@ -1687,7 +1695,7 @@
     "q": "Samuel",
     "f": [
      [
-      "Sechzehn, und ich trage sie gleich weg.",
+      "Sechzehn, und ich nehme sie gleich mit.",
       "Dezesseis, e já levo embora."
      ]
     ]
@@ -1729,8 +1737,8 @@
     "pt": "lâmpada"
    },
    {
-    "t": "trage",
-    "pt": "levo"
+    "t": "letzter",
+    "pt": "último"
    },
    {
     "t": "Schublade",
@@ -1806,7 +1814,7 @@
      ],
      [
       "Leni setzt ihn auf.",
-      "Leni o põe na cabeça."
+      "Leni põe na cabeça."
      ],
      [
       "Er passt wunderbar.",
@@ -1894,6 +1902,10 @@
    {
     "t": "steht",
     "pt": "fica bem"
+   },
+   {
+    "t": "schmales",
+    "pt": "estreita"
    }
   ],
   "perguntas": [
@@ -1993,8 +2005,8 @@
       "Nikolaus a veste."
      ],
      [
-      "Sie ist viel zu weit und fällt sofort.",
-      "Está larga demais e cai na mesma hora."
+      "Sie ist viel zu weit und rutscht sofort.",
+      "Está larga demais e escorrega na mesma hora."
      ]
     ]
    },
@@ -2039,12 +2051,16 @@
     "pt": "usada"
    },
    {
-    "t": "weit",
-    "pt": "larga"
+    "t": "rutscht",
+    "pt": "escorrega"
    },
    {
     "t": "Hosenträger",
     "pt": "suspensório"
+   },
+   {
+    "t": "weich",
+    "pt": "macia"
    }
   ],
   "perguntas": [
@@ -2142,7 +2158,7 @@
      ],
      [
       "Hallo?",
-      "Alô?"
+      "Oi?"
      ],
      [
       "Gut, dann nehme ich beide Paare.",
@@ -2260,8 +2276,8 @@
       "Por favor, pese a calça sem celular nem chaves."
      ],
      [
-      "Sie bezahlen sonst auch für Ihre Schlüssel!",
-      "Senão você paga também pelas chaves!"
+      "Sonst bezahlen Sie auch Ihre Schlüssel!",
+      "Senão você paga também as chaves!"
      ],
      [
       "Und bitte ziehen Sie vorher Ihre eigene Hose wieder an.",
@@ -2286,6 +2302,14 @@
    {
     "t": "Kisten",
     "pt": "caixas"
+   },
+   {
+    "t": "anprobieren",
+    "pt": "experimentar"
+   },
+   {
+    "t": "wiegen",
+    "pt": "pese"
    }
   ],
   "perguntas": [
@@ -2348,8 +2372,8 @@
       "Numa rua estreita de Flensburg há uma lojinha minúscula."
      ],
      [
-      "Frau Adelheid verkauft hier nur Knöpfe.",
-      "A dona Adelheid só vende botões aqui."
+      "Adelheid Thomsen verkauft hier nur Knöpfe.",
+      "Adelheid Thomsen só vende botões aqui."
      ],
      [
       "Sie liegen in hundert kleinen Schubladen.",
@@ -2432,6 +2456,10 @@
    {
     "t": "eckige",
     "pt": "quadrados"
+   },
+   {
+    "t": "winziger",
+    "pt": "minúscula"
    }
   ],
   "perguntas": [

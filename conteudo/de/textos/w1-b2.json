@@ -29,7 +29,7 @@
      ],
      [
       "„Sehr geehrter Herr Lindner, hiermit fordere ich Sie auf, Ihr Fahrzeug bis Freitag zu entfernen.",
-      "“Prezado senhor Lindner, venho por meio desta solicitar que retire seu veículo até sexta-feira."
+      "“Prezado senhor Lindner, venho por meio desta exigir que retire seu veículo até sexta-feira."
      ],
      [
       "Andernfalls sehe ich mich gezwungen, die Hausverwaltung einzuschalten.“",
@@ -135,7 +135,7 @@
      ],
      [
       "Ich wollte es seit Ewigkeiten zum Schrottplatz bringen, aber ich krieg's einfach nicht gebacken.",
-      "Faz séculos que quero levar para o ferro-velho, mas simplesmente não consigo me mexer."
+      "Faz séculos que quero levar para o ferro-velho, mas não tem jeito de eu resolver isso."
      ]
     ]
    },
@@ -206,7 +206,7 @@
      "Weil die Hausverwaltung nicht antwortet"
     ],
     "c": 1,
-    "onde": 2
+    "onde": 0
    },
    {
     "tipo": "detalhe",
@@ -228,7 +228,7 @@
      "Sie benutzt die steife Formel jetzt als Scherz"
     ],
     "c": 2,
-    "onde": 20
+    "onde": 21
    }
   ]
  },
@@ -286,7 +286,7 @@
      ],
      [
       "Außerdem hätte ich Herrn Demir im Erdgeschoss niemals um sein Bügeleisen bitten können, wenn wir schon beim zweiten Treffen zum Du übergegangen wären; so blieb es ein höfliches Geschäft, und er hat es pünktlich zurückbekommen.",
-      "Além disso, eu jamais teria conseguido pedir o ferro de passar ao senhor Demir do térreo se a gente tivesse passado para o “du” já no segundo encontro; assim continuou um trato cortês, e o ferro voltou no prazo."
+      "Além disso, eu jamais teria conseguido pedir emprestado o ferro de passar do senhor Demir, do térreo, se a gente tivesse passado para o “du” já no segundo encontro; assim continuou um trato cortês, e o ferro voltou no prazo."
      ]
     ]
    },
@@ -781,7 +781,7 @@
      "Um einen Nachbarn, der ausziehen will"
     ],
     "c": 1,
-    "onde": 1
+    "onde": 3
    },
    {
     "tipo": "detalhe",

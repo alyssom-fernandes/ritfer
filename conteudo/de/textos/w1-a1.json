@@ -145,7 +145,7 @@
      "Sobre o horário do porto"
     ],
     "c": 0,
-    "onde": 0
+    "onde": 5
    },
    {
     "tipo": "detalhe",
@@ -201,8 +201,8 @@
     "q": "Ruben",
     "f": [
      [
-      "Guten Abend, Frau Berta!",
-      "Boa noite, dona Berta!"
+      "Guten Abend, Frau Roth!",
+      "Boa noite, senhora Roth!"
      ],
      [
       "Wie geht es Ihnen?",
@@ -253,7 +253,7 @@
      ],
      [
       "Er schläft erst seit zehn Minuten.",
-      "Ele só está dormindo há dez minutos."
+      "Faz só dez minutos que ele dormiu."
      ]
     ]
    },
@@ -329,6 +329,10 @@
    {
     "t": "weint",
     "pt": "chora"
+   },
+   {
+    "t": "hinunter",
+    "pt": "para baixo"
    }
   ],
   "perguntas": [
@@ -540,7 +544,7 @@
      "Achar a despedida certa para o colega"
     ],
     "c": 2,
-    "onde": 0
+    "onde": 11
    },
    {
     "tipo": "detalhe",
@@ -572,8 +576,8 @@
   "tema": "casa",
   "capacidade": "saudar",
   "genero": "cena",
-  "titulo": "Ein Zettel an der Tür",
-  "titulo_pt": "Um bilhete na porta",
+  "titulo": "Guten Morgen, ganz groß",
+  "titulo_pt": "Bom dia em letras grandes",
   "lugar": "Freiburg",
   "nomes": [
    "Erwin",
@@ -815,7 +819,7 @@
      "Um casal viajando de férias"
     ],
     "c": 1,
-    "onde": 1
+    "onde": 2
    },
    {
     "tipo": "detalhe",
@@ -878,8 +882,8 @@
       "O prato dela está do lado da pia, limpinho."
      ],
      [
-      "Sei nett und sag „Grüß Sie“, nicht nur „Hi“.",
-      "Seja simpático e diga “Grüß Sie”, não só “Oi”."
+      "Sei nett und sag „Guten Tag“, nicht nur „Hi“.",
+      "Seja simpático e diga “bom dia”, não só “oi”."
      ],
      [
       "Vielleicht möchte sie ein bisschen reden.",
@@ -961,12 +965,12 @@
     "tipo": "conclusao",
     "q": "O que dá para entender sobre o bolo?",
     "o": [
-     "Ilka provavelmente comeu o último pedaço",
+     "Ilka levou o que sobrou para comer fora",
      "A vizinha quer o bolo de volta hoje",
      "Ninguém na casa gostou do bolo"
     ],
     "c": 0,
-    "onde": 9
+    "onde": 10
    }
   ]
  },
@@ -1057,6 +1061,10 @@
    {
     "t": "Jänner",
     "pt": "janeiro"
+   },
+   {
+    "t": "mitbringen",
+    "pt": "trazer"
    }
   ],
   "perguntas": [
@@ -1102,7 +1110,7 @@
   "capacidade": "saudar",
   "genero": "descricao",
   "titulo": "Mahlzeit!",
-  "titulo_pt": "Mahlzeit!",
+  "titulo_pt": "Bom apetite!",
   "lugar": "Bremen",
   "nomes": [],
   "vozes": {},
@@ -1210,7 +1218,7 @@
      "Para não ter de agradecer a cada um que passa"
     ],
     "c": 2,
-    "onde": 10
+    "onde": 11
    }
   ]
  },
@@ -1390,11 +1398,11 @@
      "Ele não acha o nome na entrada"
     ],
     "c": 2,
-    "onde": 2
+    "onde": 3
    },
    {
     "tipo": "detalhe",
-    "q": "O que fica ao lado direito no pátio?",
+    "q": "O que fica do lado direito no pátio?",
     "o": [
      "A porta verde",
      "As lixeiras",
@@ -1573,6 +1581,10 @@
    {
     "t": "vorher",
     "pt": "antes"
+   },
+   {
+    "t": "duschst",
+    "pt": "toma banho"
    }
   ],
   "perguntas": [
@@ -1633,7 +1645,7 @@
     "f": [
      [
       "Oskar wohnt erst seit heute in Freiburg.",
-      "Oskar mora em Freiburg só desde hoje."
+      "Oskar acabou de se mudar para Freiburg."
      ]
     ]
    },
@@ -1788,7 +1800,7 @@
      "Comprar uma passagem de trem"
     ],
     "c": 1,
-    "onde": 2
+    "onde": 1
    },
    {
     "tipo": "detalhe",
@@ -1883,8 +1895,8 @@
       "Stefan vê a cortina."
      ],
      [
-      "Er war schon dreimal daneben.",
-      "Ele já tinha passado três vezes do lado dela."
+      "Er war schon ganz nah dran.",
+      "Ele já tinha chegado bem pertinho."
      ]
     ]
    }
@@ -1909,6 +1921,10 @@
    {
     "t": "Vorhang",
     "pt": "cortina"
+   },
+   {
+    "t": "schließt",
+    "pt": "fecha"
    }
   ],
   "perguntas": [
@@ -2028,8 +2044,8 @@
     "pt": "telhado"
    },
    {
-    "t": "Dächer",
-    "pt": "telhados"
+    "t": "Hals",
+    "pt": "pescoço"
    },
    {
     "t": "Gäste",
@@ -2109,7 +2125,7 @@
       "No térreo do prédio tem uma sorveteria."
      ],
      [
-      "Der Bahnhof ist zehn Minuten zu Fuß.",
+      "Zum Bahnhof sind es zehn Minuten zu Fuß.",
       "A estação fica a dez minutos a pé."
      ],
      [
@@ -2118,7 +2134,7 @@
      ],
      [
       "So war es heute Morgen.",
-      "Pelo menos hoje de manhã via."
+      "Pelo menos foi assim hoje de manhã."
      ],
      [
       "Jetzt ist es Nachmittag, und da ist nur Schlamm.",
@@ -2149,7 +2165,7 @@
    {
     "f": [
      [
-      "Viele Grüße, Johanna",
+      "Liebe Grüße, Johanna",
       "Um beijo, Johanna"
      ]
     ]
@@ -2421,6 +2437,10 @@
    {
     "t": "Verkäuferin",
     "pt": "atendente"
+   },
+   {
+    "t": "tauschen",
+    "pt": "trocamos"
    }
   ],
   "perguntas": [

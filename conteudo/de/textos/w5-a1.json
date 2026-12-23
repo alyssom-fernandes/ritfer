@@ -6,7 +6,7 @@
   "capacidade": "numeros",
   "genero": "dialogo",
   "titulo": "Die Nummer im Bürgerbüro",
-  "titulo_pt": "A senha no cartório da prefeitura",
+  "titulo_pt": "A senha no posto da prefeitura",
   "lugar": "Dortmund",
   "nomes": [
    "Elias"
@@ -533,7 +533,7 @@
      ],
      [
       "Bei zweihundert kommt ein Mann von oben.",
-      "No duzentos, vem um homem descendo."
+      "No degrau duzentos, vem um homem descendo."
      ]
     ]
    },
@@ -1158,7 +1158,11 @@
    },
    {
     "t": "klingeln",
-    "pt": "toque"
+    "pt": "tocar a campainha"
+   },
+   {
+    "t": "gemischte",
+    "pt": "sortida"
    }
   ],
   "perguntas": [
@@ -1332,6 +1336,10 @@
    {
     "t": "Würstchen",
     "pt": "salsichas"
+   },
+   {
+    "t": "regnet",
+    "pt": "chove"
    }
   ],
   "perguntas": [
@@ -2284,7 +2292,7 @@
       "Quarta: granizo."
      ],
      [
-      "Die Körner sind groß wie Erbsen.",
+      "Die Körner sind so groß wie Erbsen.",
       "As pedrinhas são do tamanho de ervilhas."
      ],
      [
@@ -2338,6 +2346,10 @@
    {
     "t": "Schal",
     "pt": "cachecol"
+   },
+   {
+    "t": "schneit",
+    "pt": "está nevando"
    }
   ],
   "perguntas": [
@@ -2345,8 +2357,8 @@
     "tipo": "assunto",
     "q": "O que o diário mostra?",
     "o": [
-     "Uma viagem de uma semana",
-     "Um mês em que o tempo muda todo dia",
+     "Uma viagem para a neve",
+     "Uma semana em que o tempo muda todo dia",
      "Uma faxina de primavera"
     ],
     "c": 1,

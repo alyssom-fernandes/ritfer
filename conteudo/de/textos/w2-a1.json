@@ -1,18 +1,2384 @@
 [
-  {"id":"familia-a1-01","nivel":"A1","tema":"gente","capacidade":"familia","genero":"dialogo","titulo":"Ein Feld zu wenig","titulo_pt":"Falta um quadradinho","lugar":"Köln","nomes":["Petra"],"vozes":{"Petra":"f","trainer":"m"},"paragrafos":[{"f":[["Petra möchte im Sportverein schwimmen.","Petra quer nadar no clube."],["Der Trainer hat ein Formular.","O treinador está com uma ficha."]]},{"q":"trainer","f":[["Sind Sie verheiratet, ledig oder geschieden?","A senhora é casada, solteira ou divorciada?"]]},{"q":"Petra","f":[["Ich bin geschieden.","Sou divorciada."],["Aber am Freitag heirate ich wieder.","Mas na sexta eu caso de novo."]]},{"q":"trainer","f":[["Herzlichen Glückwunsch!","Parabéns!"],["Wie heißt der neue Mann?","Como se chama o novo marido?"]]},{"q":"Petra","f":[["Er ist nicht neu.","Ele não é novo."],["Er ist mein Ex-Mann.","É o meu ex-marido."]]},{"q":"trainer","f":[["Oh.","Ah."],["Dafür habe ich hier kein Feld.","Para isso eu não tenho quadradinho."],["Kommen Sie bitte am Montag noch einmal.","Volte na segunda, por favor."],["Dann schreiben wir alles neu.","Aí a gente escreve tudo de novo."]]}],"palavras":[{"t":"geschieden","pt":"divorciada"},{"t":"verheiratet","pt":"casada"},{"t":"ledig","pt":"solteira"},{"t":"Feld","pt":"quadradinho da ficha"},{"t":"Formular","pt":"ficha"}],"perguntas":[{"tipo":"assunto","q":"O que Petra quer fazer?","o":["Nadar num clube","Casar no clube","Trabalhar como treinadora"],"c":0,"onde":0},{"tipo":"detalhe","q":"Qual é o estado civil dela agora?","o":["Solteira","Divorciada","Casada"],"c":1,"onde":3},{"tipo":"conclusao","q":"Com quem ela vai se casar?","o":["Com o treinador do clube","Com um homem que acabou de conhecer","Com o homem de quem se separou"],"c":2,"onde":8}]},
-  {"id":"familia-a1-02","nivel":"A1","tema":"gente","capacidade":"familia","genero":"dialogo","titulo":"Der kleine Onkel","titulo_pt":"O tio pequeno","lugar":"Nürnberg","nomes":["Moritz"],"vozes":{"Moritz":"m","nachbarin":"f"},"paragrafos":[{"f":[["Moritz steht mit einem Kinderwagen vor dem Haus.","Moritz está com um carrinho de bebê na frente do prédio."]]},{"q":"nachbarin","f":[["Wie süß!","Que fofo!"],["Ist das Ihr Sohn?","É o seu filho?"]]},{"q":"Moritz","f":[["Nein, das ist mein Onkel.","Não, é o meu tio."]]},{"q":"nachbarin","f":[["Ihr Onkel?","Seu tio?"],["Wie alt ist er denn?","E quantos anos ele tem?"]]},{"q":"Moritz","f":[["Acht Monate.","Oito meses."],["Ich bin vierundzwanzig.","Eu tenho vinte e quatro."]]},{"q":"nachbarin","f":[["Wie geht das?","Como pode?"]]},{"q":"Moritz","f":[["Mein Opa hat eine neue Frau.","Meu avô tem uma mulher nova."],["Sie haben jetzt ein Baby.","Agora eles têm um bebê."],["Das Baby ist der Bruder von Mama.","O bebê é irmão da minha mãe."],["Aber bitte leise.","Mas fale baixo, por favor."],["Der Onkel schläft.","O tio está dormindo."]]}],"palavras":[{"t":"Kinderwagen","pt":"carrinho de bebê"},{"t":"Onkel","pt":"tio"},{"t":"Opa","pt":"vovô"},{"t":"süß","pt":"fofo"},{"t":"leise","pt":"baixinho"}],"perguntas":[{"tipo":"assunto","q":"Quem está no carrinho?","o":["O filho de Moritz","O irmão da vizinha","O tio de Moritz"],"c":2,"onde":3},{"tipo":"detalhe","q":"Qual é a idade do bebê?","o":["Oito meses","Vinte e quatro meses","Quatro meses"],"c":0,"onde":6},{"tipo":"conclusao","q":"Por que o bebê é tio de Moritz?","o":["Porque é filho do irmão dele","Porque é filho do avô dele","Porque é casado com a tia dele"],"c":1,"onde":10}]},
-  {"id":"familia-a1-03","nivel":"A1","tema":"gente","capacidade":"familia","genero":"dialogo","titulo":"Das Klingelschild","titulo_pt":"A plaquinha da campainha","lugar":"Rostock","nomes":["Xenia"],"vozes":{"Xenia":"f","verkäufer":"m"},"paragrafos":[{"q":"Xenia","f":[["Ich möchte ein Schild für die Klingel.","Quero uma plaquinha para a campainha."]]},{"q":"verkäufer","f":[["Gern.","Pois não."],["Welcher Name kommt darauf?","Que nome vai nela?"]]},{"q":"Xenia","f":[["Krüger, das bin ich.","Krüger, que sou eu."],["Arslan, das ist mein Mann.","Arslan, que é meu marido."],["Und Petersen für die Kinder von früher.","E Petersen para os filhos do primeiro casamento."]]},{"q":"verkäufer","f":[["Ein Buchstabe kostet einen Euro.","Cada letra custa um euro."]]},{"q":"Xenia","f":[["Ein Euro pro Buchstabe?","Um euro por letra?"],["Meine Mutter wohnt auch bei uns.","Minha mãe também mora com a gente."],["Sie heißt Schmidtbauer.","Ela se chama Schmidtbauer."]]},{"q":"verkäufer","f":[["Das sind dann dreißig Euro.","Então dá trinta euros."]]},{"f":[["Xenia zählt das Geld.","Xenia conta o dinheiro."],["Sie hat nur fünf Euro.","Ela só tem cinco euros."]]},{"q":"Xenia","f":[["Dann schreiben Sie bitte: „Alle“.","Então escreva, por favor: “Todos”."]]}],"palavras":[{"t":"Schild","pt":"plaquinha"},{"t":"Klingel","pt":"campainha"},{"t":"Buchstabe","pt":"letra"},{"t":"zählt","pt":"conta"}],"perguntas":[{"tipo":"assunto","q":"O que Xenia quer encomendar?","o":["Um convite para a família","Uma plaquinha para a campainha","Uma caixa de correio nova"],"c":1,"onde":0},{"tipo":"detalhe","q":"Como o vendedor calcula o preço?","o":["Cinco euros para cada nome","Trinta euros para cada pessoa","Um euro para cada letra"],"c":2,"onde":6},{"tipo":"conclusao","q":"Por que ela pede para escrever “Todos”?","o":["É curto e cabe no dinheiro","A mãe não quer o nome na porta","O vendedor não sabe escrever os nomes"],"c":0,"onde":13}]},
-  {"id":"familia-a1-04","nivel":"A1","tema":"gente","capacidade":"familia","genero":"cena","titulo":"Mama ruft an","titulo_pt":"Mamãe está ligando","lugar":"Trier","nomes":["Walter"],"vozes":{"Walter":"m","mutter":"f"},"paragrafos":[{"f":[["Walter ist fünfzig und wohnt wieder bei Mama.","Walter tem cinquenta anos e voltou a morar com a mãe."],["Er sitzt im Zimmer.","Ele está no quarto."],["Da klingelt das Handy.","Aí o celular toca."]]},{"q":"mutter","f":[["Wie geht es deiner Schwester?","Como vai a sua irmã?"]]},{"q":"Walter","f":[["Gut, Mama.","Bem, mãe."],["Sie ist immer noch in Berlin.","Ela continua em Berlim."]]},{"q":"mutter","f":[["Und dein Sohn?","E o seu filho?"]]},{"q":"Walter","f":[["Er ist zwanzig und studiert in Mainz.","Está com vinte e estuda em Mainz."]]},{"q":"mutter","f":[["Hat er eine Freundin?","Ele tem namorada?"]]},{"q":"Walter","f":[["Ich glaube, ja.","Acho que sim."],["Mama, wo bist du eigentlich?","Mãe, onde é que você está, afinal?"]]},{"q":"mutter","f":[["In der Küche.","Na cozinha."],["Das Essen ist fertig.","A comida está pronta."],["Ich möchte nicht so laut rufen.","Não quero gritar tão alto."]]}],"palavras":[{"t":"wieder","pt":"de novo"},{"t":"Schwester","pt":"irmã"},{"t":"fertig","pt":"pronta"},{"t":"rufen","pt":"chamar"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que a mãe pergunta no telefone?","o":["Sobre a família","Sobre o trabalho dele","Sobre o preço da comida"],"c":0,"onde":3},{"tipo":"detalhe","q":"O que ela quer saber sobre o neto?","o":["Se ele mora em Berlim","Se ele tem namorada","Se ele vem jantar"],"c":1,"onde":8},{"tipo":"conclusao","q":"Por que a mãe usou o telefone?","o":["Ela está viajando e sente saudade","O filho não mora mais com ela","Ela está em casa e não quer gritar"],"c":2,"onde":11}]},
-  {"id":"familia-a1-05","nivel":"A1","tema":"gente","capacidade":"familia","genero":"relato","titulo":"Dreimal Thomas","titulo_pt":"Três vezes Thomas","lugar":"Bamberg","nomes":["Thomas"],"vozes":{},"paragrafos":[{"f":[["In unserem Haus gibt es drei Männer.","Na nossa casa há três homens."],["Alle drei heißen Thomas.","Os três se chamam Thomas."],["Mein Opa Thomas ist achtzig.","Meu avô Thomas tem oitenta anos."],["Mein Vater Thomas ist Busfahrer.","Meu pai Thomas é motorista de ônibus."],["Mein Bruder Thomas ist erst zehn.","Meu irmão Thomas tem só dez."],["Der Briefträger hat ein Problem.","O carteiro tem um problema."],["Für wen ist der Brief?","Para quem é a carta?"],["Opa macht alle Briefe auf.","O vovô abre todas as cartas."],["Auch die Liebesbriefe für Papa.","Até as cartas de amor para o papai."],["Die sind zum Glück von Mama.","Ainda bem que são da mamãe."],["Jetzt haben wir eine kleine Katze.","Agora temos uma gatinha."],["Mama sagt: „Bitte nicht Thomas!“","Mamãe diz: “Thomas não, por favor!”"],["Sie heißt Frau Müller.","Ela se chama dona Müller."]]}],"palavras":[{"t":"Briefträger","pt":"carteiro"},{"t":"Opa","pt":"vovô"},{"t":"erst","pt":"só"},{"t":"zum Glück","pt":"ainda bem"}],"perguntas":[{"tipo":"assunto","q":"Qual é o problema da casa?","o":["Três homens querem o mesmo quarto","Três pessoas têm o mesmo nome","O carteiro nunca aparece"],"c":1,"onde":0},{"tipo":"detalhe","q":"Qual é a idade do irmão?","o":["Oitenta anos","Três anos","Dez anos"],"c":2,"onde":4},{"tipo":"conclusao","q":"Por que a gata se chama dona Müller?","o":["A mãe não quer mais um Thomas","O carteiro escolheu o nome","O avô gosta de cartas para ela"],"c":0,"onde":11}]},
-  {"id":"familia-a1-06","nivel":"A1","tema":"gente","capacidade":"familia","genero":"mensagem","titulo":"Mein Vater nebenan","titulo_pt":"Meu pai, aqui ao lado","lugar":"Oldenburg","nomes":["Olga"],"vozes":{},"paragrafos":[{"f":[["Liebe Nachbarin, ich bin Olga aus dem ersten Stock.","Querida vizinha, sou Olga, do primeiro andar."],["Ich habe eine Bitte.","Tenho um pedido."],["Mein Vater wohnt neben Ihnen.","Meu pai mora ao seu lado."],["Er ist achtundsiebzig und Witwer.","Ele tem setenta e oito anos e é viúvo."],["Ich arbeite jetzt drei Wochen in Spanien.","Vou trabalhar três semanas na Espanha."],["Er sagt: „Ich brauche nichts.“","Ele diz: “Não preciso de nada”."],["Bitte klingeln Sie trotzdem.","Por favor, toque a campainha mesmo assim."],["Am Mittwoch hat er immer Zeit.","Na quarta ele sempre tem tempo."],["Er trinkt gern Tee und spielt Karten.","Ele gosta de tomar chá e jogar baralho."],["Aber passen Sie auf!","Mas fique de olho!"],["Er hat immer ein Ass im Ärmel.","Ele sempre tem um ás na manga."],["Wirklich im Ärmel.","Na manga mesmo."],["Danke und liebe Grüße, Olga","Obrigada e um abraço, Olga"]]}],"palavras":[{"t":"Bitte","pt":"pedido"},{"t":"Witwer","pt":"viúvo"},{"t":"trotzdem","pt":"mesmo assim"},{"t":"Ärmel","pt":"manga"},{"t":"Stock","pt":"andar"}],"perguntas":[{"tipo":"assunto","q":"O que Olga pede à vizinha?","o":["Que regue as plantas dela","Que cozinhe para o pai","Que visite o pai dela"],"c":2,"onde":6},{"tipo":"detalhe","q":"Em que dia o pai tem tempo?","o":["Na quarta","Na sexta","No domingo"],"c":0,"onde":7},{"tipo":"conclusao","q":"Que aviso Olga dá sobre o pai?","o":["Ele não gosta de chá","Ele trapaceia no baralho","Ele não abre a porta"],"c":1,"onde":10}]},
-  {"id":"familia-a1-07","nivel":"A1","tema":"gente","capacidade":"familia","genero":"aviso","titulo":"Wir sind jetzt fünf","titulo_pt":"Agora somos cinco","lugar":"Husum","nomes":["Pia","Vincent","Xenia"],"vozes":{},"paragrafos":[{"f":[["Liebe Nachbarn im Haus!","Caros vizinhos do prédio!"],["Wir sind die Familie aus dem zweiten Stock.","Somos a família do segundo andar."],["Gestern waren wir noch zwei.","Até ontem éramos dois."],["Jetzt sind wir fünf.","Agora somos cinco."],["Wir haben Drillinge: Pia, Vincent und Xenia.","Temos trigêmeos: Pia, Vincent e Xenia."],["Die Mutter ist müde, der Vater auch.","A mãe está cansada, o pai também."],["Die Oma ist aus Kiel da.","A vovó veio de Kiel."],["In der Nacht ist es vielleicht laut.","De noite talvez haja barulho."],["Ein Kind schreit, dann schreien alle.","Uma criança chora, aí choram todas."],["Bitte nicht an die Wand klopfen.","Por favor, não batam na parede."],["Neben der Tür steht eine Schale.","Ao lado da porta há uma tigela."],["Dort gibt es Ohrstöpsel für alle.","Lá tem tampões de ouvido para todos."],["Nehmen Sie ruhig zwei Paar.","Podem pegar dois pares sem cerimônia."]]}],"palavras":[{"t":"Drillinge","pt":"trigêmeos"},{"t":"Ohrstöpsel","pt":"tampões de ouvido"},{"t":"Schale","pt":"tigela"},{"t":"müde","pt":"cansada"},{"t":"klopfen","pt":"bater"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que é o aviso?","o":["A chegada de três bebês","Uma festa de casamento","A mudança de uma avó"],"c":0,"onde":4},{"tipo":"detalhe","q":"Quem veio ajudar a família?","o":["Uma vizinha do segundo andar","A avó, que veio de Kiel","O pai de uma das crianças"],"c":1,"onde":6},{"tipo":"conclusao","q":"O que a família oferece por causa do barulho?","o":["Um quarto para dormir em Kiel","Uma festa para todo o prédio","Tampões de ouvido perto da porta"],"c":2,"onde":10}]},
-  {"id":"familia-a1-08","nivel":"A1","tema":"gente","capacidade":"familia","genero":"diario","titulo":"Oben bin ich","titulo_pt":"Em cima fico eu","lugar":"Nürnberg","nomes":["Lucia"],"vozes":{},"paragrafos":[{"f":[["Dienstag, abends im Bett.","Terça, à noite, na cama."],["Ich heiße Lucia und bin neun.","Meu nome é Lucia e tenho nove anos."],["Papa hat eine neue Freundin.","Papai tem uma namorada nova."],["Sie hat zwei Söhne.","Ela tem dois filhos."],["Der große ist elf und sagt nichts.","O maior tem onze e não diz nada."],["Der kleine ist fünf und sagt alles.","O menor tem cinco e diz tudo."],["Am Wochenende sind alle bei uns.","No fim de semana todos ficam na nossa casa."],["Mama findet das okay.","Mamãe acha tudo bem."],["Sie ruft nur dreimal an.","Ela só liga três vezes."],["Mein Zimmer ist jetzt nur noch halb meins.","Meu quarto agora é só meio meu."],["Der Kleine schläft bei mir.","O menor dorme comigo."],["Aber das Hochbett hat zwei Etagen.","Mas o beliche tem dois andares."],["Er schläft unten.","Ele dorme embaixo."],["Oben bin ich.","Em cima fico eu."]]}],"palavras":[{"t":"Freundin","pt":"namorada"},{"t":"Söhne","pt":"filhos"},{"t":"Hochbett","pt":"beliche"},{"t":"unten","pt":"embaixo"},{"t":"halb","pt":"meio"}],"perguntas":[{"tipo":"assunto","q":"O que mudou na vida de Lucia?","o":["A mãe mudou de cidade","A família do pai aumentou","Ela ganhou um irmão bebê"],"c":1,"onde":2},{"tipo":"detalhe","q":"Como é o menino de cinco anos?","o":["Ele não fala nada","Ele liga muito","Ele fala tudo"],"c":2,"onde":5},{"tipo":"conclusao","q":"Por que Lucia ainda está contente no fim?","o":["Ela fica com a cama de cima","Ela ganha um quarto só dela","Os meninos vão embora na terça"],"c":0,"onde":13}]},
-  {"id":"descrever-pessoa-a1-01","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"dialogo","titulo":"Die rote Jacke","titulo_pt":"O casaco vermelho","lugar":"Köln","nomes":["Vincent"],"vozes":{"Vincent":"m","kollegin":"f"},"paragrafos":[{"f":[["Vincent sucht am Bahnhof eine neue Kollegin.","Vincent procura na estação uma colega nova."],["Es ist Karneval.","É Carnaval."]]},{"q":"Vincent","f":[["Ich habe eine rote Jacke.","Estou de casaco vermelho."],["Wo sind Sie?","Onde a senhora está?"]]},{"q":"kollegin","f":[["Hier sind alle rot.","Aqui todo mundo está de vermelho."],["Sind Sie groß oder klein?","O senhor é alto ou baixo?"]]},{"q":"Vincent","f":[["Mittelgroß, mit Bart und Brille.","Estatura média, de barba e óculos."]]},{"q":"kollegin","f":[["Sehe ich nicht.","Não estou vendo."],["Haben Sie eine rote Nase?","O senhor está de nariz vermelho?"]]},{"q":"Vincent","f":[["Ja, ich bin der Clown.","Estou, eu sou o palhaço."]]},{"q":"kollegin","f":[["Es gibt hier ungefähr vierzig Clowns.","Tem uns quarenta palhaços aqui."]]},{"q":"Vincent","f":[["Gut, dann winke ich.","Tá, então eu vou acenar."]]},{"f":[["Er winkt.","Ele acena."],["Vierzig Clowns winken zurück.","Quarenta palhaços acenam de volta."]]}],"palavras":[{"t":"Jacke","pt":"casaco"},{"t":"Bart","pt":"barba"},{"t":"winke","pt":"aceno"},{"t":"Brille","pt":"óculos"},{"t":"ungefähr","pt":"mais ou menos"}],"perguntas":[{"tipo":"assunto","q":"Por que Vincent está na estação?","o":["Para viajar no Carnaval","Para vender nariz de palhaço","Para encontrar uma colega nova"],"c":2,"onde":0},{"tipo":"detalhe","q":"Que roupa ele diz que está usando?","o":["Um casaco vermelho","Um chapéu verde","Uma calça azul"],"c":0,"onde":2},{"tipo":"conclusao","q":"Por que o aceno não resolve o problema?","o":["A colega não está de óculos","Todos os palhaços acenam também","Vincent acena na estação errada"],"c":1,"onde":13}]},
-  {"id":"descrever-pessoa-a1-02","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"dialogo","titulo":"Wie die Frau da","titulo_pt":"Igual àquela mulher","lugar":"Oldenburg","nomes":["Selma"],"vozes":{"Selma":"f","friseur":"m"},"paragrafos":[{"q":"Selma","f":[["Ich möchte bitte eine neue Frisur.","Quero um penteado novo, por favor."]]},{"q":"friseur","f":[["Lang oder kurz?","Comprido ou curto?"]]},{"q":"Selma","f":[["Sehen Sie das Plakat im Fenster?","Está vendo o cartaz na janela?"],["Die Frau mit den roten Locken.","A mulher de cachos ruivos."],["So möchte ich aussehen.","É assim que eu quero ficar."]]},{"q":"friseur","f":[["Ihr Haar ist aber glatt und dunkel.","Mas o seu cabelo é liso e escuro."]]},{"q":"Selma","f":[["Dann machen wir Locken.","Então a gente faz cachos."]]},{"q":"friseur","f":[["Und die Farbe?","E a cor?"]]},{"q":"Selma","f":[["Alles wie bei ihr.","Tudo igual ao dela."],["Sie sieht so glücklich aus.","Ela parece tão feliz."]]},{"q":"friseur","f":[["Sie ist auch glücklich.","Ela é feliz mesmo."],["Das ist meine Mutter.","É a minha mãe."],["Und das ist eine Perücke.","E aquilo é uma peruca."],["Sie kostet vierzig Euro.","Custa quarenta euros."]]}],"palavras":[{"t":"Frisur","pt":"penteado"},{"t":"Locken","pt":"cachos"},{"t":"glatt","pt":"liso"},{"t":"Perücke","pt":"peruca"},{"t":"aussehen","pt":"ficar"}],"perguntas":[{"tipo":"assunto","q":"Onde Selma está?","o":["Num salão de cabeleireiro","Numa loja de roupas","Num estúdio de fotografia"],"c":0,"onde":0},{"tipo":"detalhe","q":"Como é a mulher do cartaz?","o":["Morena, de cabelo liso","Ruiva, de cabelo cacheado","Loira, de cabelo curto"],"c":1,"onde":3},{"tipo":"conclusao","q":"Por que Selma não consegue um cabelo natural igual?","o":["O cabeleireiro só corta cabelo curto","A tinta vermelha custa caro demais","O cabelo do cartaz não é de verdade"],"c":2,"onde":12}]},
-  {"id":"descrever-pessoa-a1-03","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"dialogo","titulo":"Der neue Kollege","titulo_pt":"O colega novo","lugar":"Nürnberg","nomes":["Tatjana"],"vozes":{"Tatjana":"f","freundin":"f"},"paragrafos":[{"f":[["In der Mittagspause klingelt Tatjanas Handy.","Na pausa do almoço o celular de Tatjana toca."]]},{"q":"freundin","f":[["Und, wie ist der neue Kollege?","E aí, como é o colega novo?"]]},{"q":"Tatjana","f":[["Groß, dünn, sehr ruhig.","Alto, magro, muito calado."],["Er hat eine runde Brille.","Usa óculos redondos."]]},{"q":"freundin","f":[["Sieht er gut aus?","É bonito?"]]},{"q":"Tatjana","f":[["Na ja, er hat schöne Hände.","Ah, ele tem mãos bonitas."],["Aber er trägt Socken mit Enten.","Mas usa meias com patinhos."]]},{"q":"freundin","f":[["Und sonst?","E o que mais?"]]},{"q":"Tatjana","f":[["Er isst jeden Tag Brot mit Gurke.","Todo dia ele come pão com pepino."],["Er ist ein bisschen komisch.","Ele é um pouco esquisito."],["Nett, aber komisch.","Gente boa, mas esquisito."]]},{"f":[["Jemand sagt leise „Mahlzeit“.","Alguém diz baixinho “bom almoço”."],["Der neue Kollege steht hinter ihr.","O colega novo está atrás dela."],["Er hört offenbar sehr gut.","Pelo visto ele ouve muito bem."]]}],"palavras":[{"t":"ruhig","pt":"calado"},{"t":"Socken","pt":"meias"},{"t":"Gurke","pt":"pepino"},{"t":"Mahlzeit","pt":"bom almoço"},{"t":"dünn","pt":"magro"}],"perguntas":[{"tipo":"assunto","q":"De quem Tatjana fala ao telefone?","o":["De um vizinho antigo","Do namorado da amiga","De um colega que acabou de chegar"],"c":2,"onde":1},{"tipo":"detalhe","q":"O que há de diferente nas meias dele?","o":["Têm patinhos","Têm pepinos","Têm óculos"],"c":0,"onde":6},{"tipo":"conclusao","q":"Qual é o problema no fim?","o":["A amiga conhece o colega","O colega pode ter ouvido tudo","A pausa acaba sem almoço"],"c":1,"onde":12}]},
-  {"id":"descrever-pessoa-a1-04","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"cena","titulo":"Der Busfahrer und die Hüte","titulo_pt":"O motorista e os chapéus","lugar":"Bamberg","nomes":["Norbert"],"vozes":{"Norbert":"m","frau":"f"},"paragrafos":[{"f":[["Norbert fährt jeden Morgen den Bus.","Norbert dirige o ônibus toda manhã."],["Er kennt keine Namen, nur Kleidung.","Ele não sabe nomes, só roupas."],["Da ist der Mann mit dem gelben Schal.","Lá está o homem do cachecol amarelo."],["Da ist das Mädchen mit den blauen Stiefeln.","Lá está a menina das botas azuis."],["Und die Frau mit dem grünen Hut.","E a mulher do chapéu verde."],["Heute steigt eine Frau mit grauem Haar ein.","Hoje sobe uma mulher de cabelo grisalho."],["Sie hat keinen Hut.","Ela não está de chapéu."]]},{"q":"Norbert","f":[["Ihre Fahrkarte, bitte.","A sua passagem, por favor."]]},{"q":"frau","f":[["Aber Sie kennen mich doch!","Mas o senhor me conhece!"]]},{"q":"Norbert","f":[["Tut mir leid, nein.","Sinto muito, não."]]},{"f":[["Die Frau sucht in ihrer Tasche.","A mulher procura na bolsa."],["Dann setzt sie den grünen Hut auf.","Aí ela põe o chapéu verde."]]},{"q":"Norbert","f":[["Ach, guten Morgen!","Ah, bom dia!"],["Steigen Sie ein!","Pode entrar!"]]}],"palavras":[{"t":"Schal","pt":"cachecol"},{"t":"Stiefeln","pt":"botas"},{"t":"Hut","pt":"chapéu"},{"t":"Fahrkarte","pt":"passagem"},{"t":"Tasche","pt":"bolsa"}],"perguntas":[{"tipo":"assunto","q":"Como Norbert reconhece os passageiros?","o":["Pelo nome de cada um","Pelo que eles vestem","Pela voz de cada um"],"c":1,"onde":1},{"tipo":"detalhe","q":"O que ele pede à mulher?","o":["O nome","O chapéu","A passagem"],"c":2,"onde":7},{"tipo":"conclusao","q":"Quando ele percebe quem ela é?","o":["Quando vê o chapéu verde","Quando ela diz o nome dela","Quando ela mostra o cabelo grisalho"],"c":0,"onde":11}]},
-  {"id":"descrever-pessoa-a1-05","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"relato","titulo":"Immer grau","titulo_pt":"Sempre de cinza","lugar":"Trier","nomes":["Gunnar"],"vozes":{},"paragrafos":[{"f":[["Mein Nachbar Gunnar ist groß und kräftig.","Meu vizinho Gunnar é grande e forte."],["Er hat kurze Haare und kleine Augen.","Tem cabelo curto e olhos pequenos."],["Er trägt immer einen grauen Pullover.","Está sempre com um suéter cinza."],["Montag grau, Dienstag grau, Freitag grau.","Segunda, cinza; terça, cinza; sexta, cinza."],["Die Leute im Haus reden schon.","O pessoal do prédio já está comentando."],["Hat er nur einen Pullover?","Será que ele só tem um suéter?"],["Wäscht er ihn nie?","Ele nunca lava?"],["Heute sehe ich seinen Balkon.","Hoje eu vejo a varanda dele."],["Dort hängen sieben graue Pullover.","Lá estão pendurados sete suéteres cinza."],["Alle sind genau gleich.","Todos exatamente iguais."]]},{"f":[["Am Sonntag treffe ich ihn an der Porta Nigra.","No domingo eu o encontro na Porta Nigra."],["Er trägt Pullover Nummer acht.","Ele está com o suéter número oito."],["Der ist auch grau, aber schick.","Também é cinza, mas chique."]]}],"palavras":[{"t":"kräftig","pt":"forte"},{"t":"Pullover","pt":"suéter"},{"t":"wäscht","pt":"lava"},{"t":"hängen","pt":"estão pendurados"},{"t":"gleich","pt":"iguais"}],"perguntas":[{"tipo":"assunto","q":"Do que os vizinhos estão falando?","o":["Da roupa de Gunnar","Do barulho de Gunnar","Da varanda do prédio"],"c":0,"onde":5},{"tipo":"detalhe","q":"O que há na varanda?","o":["Oito camisas brancas","Sete suéteres iguais","Uma máquina de lavar"],"c":1,"onde":8},{"tipo":"conclusao","q":"O que se descobre sobre Gunnar?","o":["Ele nunca lava a roupa","Ele só se arruma na segunda","Ele tem muitas peças parecidas"],"c":2,"onde":11}]},
-  {"id":"descrever-pessoa-a1-06","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"mensagem","titulo":"Das Paket beim Nachbarn","titulo_pt":"O pacote no vizinho","lugar":"Oldenburg","nomes":["Wiebke"],"vozes":{},"paragrafos":[{"f":[["Hallo du Liebe, ich bin bis neun im Büro.","Oi, querida, fico no escritório até as nove."],["Kannst du bitte mein Paket holen?","Você pode buscar meu pacote?"],["Es liegt beim Nachbarn in Nummer 14.","Está com o vizinho do número 14."],["Du erkennst ihn sofort.","Você vai reconhecê-lo na hora."],["Er ist ungefähr sechzig und hat eine Glatze.","Ele tem uns sessenta anos e é careca."],["Sein Bart ist lang und weiß.","A barba é comprida e branca."],["Er trägt einen lila Bademantel, auch mittags.","Ele usa um roupão roxo, até na hora do almoço."],["An den Füßen hat er Gummistiefel.","Nos pés, galochas."],["Er ist sehr nett.","Ele é muito gentil."],["Aber frag bitte nicht: „Wie geht's?“","Mas, por favor, não pergunte: “Tudo bem?”"],["Er antwortet wirklich.","Ele responde de verdade."],["Das dauert eine Stunde.","Leva uma hora."],["Danke dir! Wiebke","Obrigada! Wiebke"]]}],"palavras":[{"t":"Glatze","pt":"careca"},{"t":"Bademantel","pt":"roupão"},{"t":"Gummistiefel","pt":"galochas"},{"t":"holen","pt":"buscar"},{"t":"dauert","pt":"leva"}],"perguntas":[{"tipo":"assunto","q":"O que Wiebke pede à amiga?","o":["Que leve um roupão","Que busque um pacote","Que fique no escritório"],"c":1,"onde":1},{"tipo":"detalhe","q":"Como o vizinho se veste?","o":["De terno branco e sapatos","De pijama e chinelos","De roupão roxo e galochas"],"c":2,"onde":6},{"tipo":"conclusao","q":"Por que a amiga não deve perguntar se ele vai bem?","o":["A resposta dele é muito longa","Ele não gosta de desconhecidos","Ele ouve mal por causa da idade"],"c":0,"onde":9}]},
-  {"id":"descrever-pessoa-a1-07","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"anuncio","titulo":"Gesucht: ein normales Gesicht","titulo_pt":"Procura-se um rosto comum","lugar":"Rostock","nomes":[],"vozes":{},"paragrafos":[{"f":[["Für einen Film suchen wir einen Mann.","Procuramos um homem para um filme."],["Er ist zwischen vierzig und sechzig.","Ele tem entre quarenta e sessenta anos."],["Er ist nicht groß und nicht klein.","Não é alto nem baixo."],["Er hat eine große Nase.","Tem um nariz grande."],["Ein Bauch ist sehr gut.","Barriga é muito bem-vinda."],["Die Haare sind dünn oder weg.","O cabelo é ralo ou já se foi."],["Er trägt am liebsten alte Jacken.","O que ele mais gosta de vestir são casacos velhos."],["Im Film verkauft er Fisch am Hafen.","No filme ele vende peixe no porto."],["Er muss früh aufstehen.","Ele precisa acordar cedo."],["Er muss nur drei Sätze sagen.","Só precisa dizer três frases."],["Der Lohn: hundert Euro und ein Frühstück.","O cachê: cem euros e um café da manhã."],["Kommen Sie am Samstag zum Kino am Markt.","Venha no sábado ao cinema da praça."],["Schöne Männer bitte nicht.","Homens bonitos, por favor, não."],["Davon haben wir schon genug.","Desses a gente já tem de sobra."]]}],"palavras":[{"t":"Bauch","pt":"barriga"},{"t":"Lohn","pt":"cachê"},{"t":"Hafen","pt":"porto"},{"t":"dünn","pt":"ralos"},{"t":"genug","pt":"bastante"}],"perguntas":[{"tipo":"assunto","q":"O que o anúncio procura?","o":["Um vendedor para uma peixaria","Um cozinheiro para um café","Um homem para aparecer num filme"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que o personagem faz no filme?","o":["Vende peixe no porto","Vende ingressos no cinema","Serve café na praça"],"c":0,"onde":7},{"tipo":"conclusao","q":"Que tipo de homem eles querem?","o":["Um jovem alto e elegante","Um com aparência bem comum","Um ator famoso e bonito"],"c":1,"onde":12}]},
-  {"id":"descrever-pessoa-a1-08","nivel":"A1","tema":"gente","capacidade":"descrever-pessoa","genero":"descricao","titulo":"Tandem im Café","titulo_pt":"Parceiro de conversa","lugar":"Zürich","nomes":["Cem"],"vozes":{},"paragrafos":[{"f":[["Grüezi, ich heisse Cem.","Olá, meu nome é Cem."],["Ich suche einen Tandempartner für Spanisch.","Procuro um parceiro de conversa para espanhol."],["Ich spreche Deutsch und Türkisch.","Falo alemão e turco."],["Ich bin dreissig und Bäcker.","Tenho trinta anos e sou padeiro."],["Am Samstag um drei bin ich im Café am See.","No sábado, às três, estou no café do lago."],["So erkennst du mich:","Você me reconhece assim:"],["Ich bin klein und habe breite Schultern.","Sou baixo e tenho ombros largos."],["Meine Haare sind schwarz und lockig.","Meu cabelo é preto e cacheado."],["Ich trage eine gelbe Mütze.","Vou estar de gorro amarelo."],["Mein Velo steht vor der Tür.","Minha bicicleta vai estar na porta."],["Ich rede wenig, aber ich lache viel.","Falo pouco, mas rio muito."],["Am Anfang sehe ich streng aus.","No começo eu pareço bravo."],["Meine Mutter sagt aber: Er ist ein Lieber.","Mas a minha mãe diz: ele é um amor."]]}],"palavras":[{"t":"Schultern","pt":"ombros"},{"t":"Mütze","pt":"gorro"},{"t":"Velo","pt":"bicicleta"},{"t":"streng","pt":"bravo"},{"t":"lockig","pt":"cacheados"}],"perguntas":[{"tipo":"assunto","q":"O que Cem está procurando?","o":["Alguém para praticar espanhol","Alguém para dividir a padaria","Alguém para andar de bicicleta"],"c":0,"onde":1},{"tipo":"detalhe","q":"Que peça vai ajudar a reconhecê-lo?","o":["Um casaco preto","Um gorro amarelo","Um cachecol verde"],"c":1,"onde":8},{"tipo":"conclusao","q":"O que se entende sobre o jeito dele?","o":["Fala muito e ri pouco","É tímido com a própria mãe","Parece sério, mas não é"],"c":2,"onde":12}]}
+ {
+  "id": "familia-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Ein Feld zu wenig",
+  "titulo_pt": "Falta um quadradinho",
+  "lugar": "Köln",
+  "nomes": [
+   "Petra"
+  ],
+  "vozes": {
+   "Petra": "f",
+   "trainer": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Petra möchte im Sportverein schwimmen.",
+      "Petra quer nadar no clube."
+     ],
+     [
+      "Der Trainer hat ein Formular.",
+      "O treinador está com uma ficha."
+     ]
+    ]
+   },
+   {
+    "q": "trainer",
+    "f": [
+     [
+      "Sind Sie verheiratet, ledig oder geschieden?",
+      "A senhora é casada, solteira ou divorciada?"
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Ich bin geschieden.",
+      "Sou divorciada."
+     ],
+     [
+      "Aber am Freitag heirate ich wieder.",
+      "Mas na sexta eu caso de novo."
+     ]
+    ]
+   },
+   {
+    "q": "trainer",
+    "f": [
+     [
+      "Herzlichen Glückwunsch!",
+      "Parabéns!"
+     ],
+     [
+      "Wie heißt der neue Mann?",
+      "Como se chama o novo marido?"
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "Er ist nicht neu.",
+      "Ele não é novo."
+     ],
+     [
+      "Er ist mein Ex-Mann.",
+      "É o meu ex-marido."
+     ]
+    ]
+   },
+   {
+    "q": "trainer",
+    "f": [
+     [
+      "Oh.",
+      "Ah."
+     ],
+     [
+      "Dafür habe ich hier kein Feld.",
+      "Para isso eu não tenho quadradinho."
+     ],
+     [
+      "Kommen Sie bitte am Montag noch einmal.",
+      "Volte na segunda, por favor."
+     ],
+     [
+      "Dann schreiben wir alles neu.",
+      "Aí a gente escreve tudo de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "geschieden",
+    "pt": "divorciada"
+   },
+   {
+    "t": "verheiratet",
+    "pt": "casada"
+   },
+   {
+    "t": "ledig",
+    "pt": "solteira"
+   },
+   {
+    "t": "Feld",
+    "pt": "quadradinho da ficha"
+   },
+   {
+    "t": "Formular",
+    "pt": "ficha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Petra quer fazer?",
+    "o": [
+     "Nadar num clube",
+     "Casar no clube",
+     "Trabalhar como treinadora"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o estado civil dela agora?",
+    "o": [
+     "Solteira",
+     "Divorciada",
+     "Casada"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Com quem ela vai se casar?",
+    "o": [
+     "Com o treinador do clube",
+     "Com um homem que acabou de conhecer",
+     "Com o homem de quem se separou"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Der kleine Onkel",
+  "titulo_pt": "O tio pequeno",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Moritz"
+  ],
+  "vozes": {
+   "Moritz": "m",
+   "nachbarin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Moritz steht mit einem Kinderwagen vor dem Haus.",
+      "Moritz está com um carrinho de bebê na frente do prédio."
+     ]
+    ]
+   },
+   {
+    "q": "nachbarin",
+    "f": [
+     [
+      "Wie süß!",
+      "Que fofo!"
+     ],
+     [
+      "Ist das Ihr Sohn?",
+      "É o seu filho?"
+     ]
+    ]
+   },
+   {
+    "q": "Moritz",
+    "f": [
+     [
+      "Nein, das ist mein Onkel.",
+      "Não, é o meu tio."
+     ]
+    ]
+   },
+   {
+    "q": "nachbarin",
+    "f": [
+     [
+      "Ihr Onkel?",
+      "Seu tio?"
+     ],
+     [
+      "Wie alt ist er denn?",
+      "E quantos anos ele tem?"
+     ]
+    ]
+   },
+   {
+    "q": "Moritz",
+    "f": [
+     [
+      "Acht Monate.",
+      "Oito meses."
+     ],
+     [
+      "Ich bin vierundzwanzig.",
+      "Eu tenho vinte e quatro."
+     ]
+    ]
+   },
+   {
+    "q": "nachbarin",
+    "f": [
+     [
+      "Wie geht das?",
+      "Como pode?"
+     ]
+    ]
+   },
+   {
+    "q": "Moritz",
+    "f": [
+     [
+      "Mein Opa hat eine neue Frau.",
+      "Meu avô tem uma mulher nova."
+     ],
+     [
+      "Sie haben jetzt ein Baby.",
+      "Agora eles têm um bebê."
+     ],
+     [
+      "Das Baby ist der Bruder von Mama.",
+      "O bebê é irmão da minha mãe."
+     ],
+     [
+      "Aber bitte leise.",
+      "Mas fale baixo, por favor."
+     ],
+     [
+      "Der Onkel schläft.",
+      "O tio está dormindo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kinderwagen",
+    "pt": "carrinho de bebê"
+   },
+   {
+    "t": "Onkel",
+    "pt": "tio"
+   },
+   {
+    "t": "Opa",
+    "pt": "vovô"
+   },
+   {
+    "t": "süß",
+    "pt": "fofo"
+   },
+   {
+    "t": "leise",
+    "pt": "baixinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem está no carrinho?",
+    "o": [
+     "O filho de Moritz",
+     "O irmão da vizinha",
+     "O tio de Moritz"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a idade do bebê?",
+    "o": [
+     "Oito meses",
+     "Vinte e quatro meses",
+     "Quatro meses"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o bebê é tio de Moritz?",
+    "o": [
+     "Porque é filho do irmão dele",
+     "Porque é filho do avô dele",
+     "Porque é casado com a tia dele"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Das Klingelschild",
+  "titulo_pt": "A plaquinha da campainha",
+  "lugar": "Rostock",
+  "nomes": [
+   "Xenia"
+  ],
+  "vozes": {
+   "Xenia": "f",
+   "verkäufer": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Xenia",
+    "f": [
+     [
+      "Ich möchte ein Schild für die Klingel.",
+      "Quero uma plaquinha para a campainha."
+     ]
+    ]
+   },
+   {
+    "q": "verkäufer",
+    "f": [
+     [
+      "Gern.",
+      "Pois não."
+     ],
+     [
+      "Welcher Name kommt darauf?",
+      "Que nome vai nela?"
+     ]
+    ]
+   },
+   {
+    "q": "Xenia",
+    "f": [
+     [
+      "Krüger, das bin ich.",
+      "Krüger, que sou eu."
+     ],
+     [
+      "Arslan, das ist mein Mann.",
+      "Arslan, que é meu marido."
+     ],
+     [
+      "Und Petersen, so heißen meine Kinder.",
+      "E Petersen, que é o nome dos meus filhos."
+     ]
+    ]
+   },
+   {
+    "q": "verkäufer",
+    "f": [
+     [
+      "Ein Buchstabe kostet einen Euro.",
+      "Cada letra custa um euro."
+     ]
+    ]
+   },
+   {
+    "q": "Xenia",
+    "f": [
+     [
+      "Ein Euro pro Buchstaben?",
+      "Um euro por letra?"
+     ],
+     [
+      "Meine Mutter wohnt auch bei uns.",
+      "Minha mãe também mora com a gente."
+     ],
+     [
+      "Sie heißt Schmidtbauer.",
+      "Ela se chama Schmidtbauer."
+     ]
+    ]
+   },
+   {
+    "q": "verkäufer",
+    "f": [
+     [
+      "Das sind dann zweiunddreißig Euro.",
+      "Então dá trinta e dois euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Xenia zählt das Geld.",
+      "Xenia conta o dinheiro."
+     ],
+     [
+      "Sie hat nur fünf Euro.",
+      "Ela só tem cinco euros."
+     ]
+    ]
+   },
+   {
+    "q": "Xenia",
+    "f": [
+     [
+      "Dann schreiben Sie bitte: „Alle“.",
+      "Então escreva, por favor: “Todos”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schild",
+    "pt": "plaquinha"
+   },
+   {
+    "t": "Klingel",
+    "pt": "campainha"
+   },
+   {
+    "t": "Buchstaben",
+    "pt": "letra"
+   },
+   {
+    "t": "zählt",
+    "pt": "conta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Xenia quer encomendar?",
+    "o": [
+     "Um convite para a família",
+     "Uma plaquinha para a campainha",
+     "Uma caixa de correio nova"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como o vendedor calcula o preço?",
+    "o": [
+     "Cinco euros para cada nome",
+     "Oito euros para cada pessoa",
+     "Um euro para cada letra"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela pede para escrever “Todos”?",
+    "o": [
+     "É curto e cabe no dinheiro",
+     "A mãe não quer o nome na porta",
+     "O vendedor não sabe escrever os nomes"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "cena",
+  "titulo": "Mama ruft an",
+  "titulo_pt": "Mamãe está ligando",
+  "lugar": "Trier",
+  "nomes": [
+   "Walter"
+  ],
+  "vozes": {
+   "Walter": "m",
+   "mutter": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Walter ist fünfzig und wohnt wieder bei Mama.",
+      "Walter tem cinquenta anos e voltou a morar com a mãe."
+     ],
+     [
+      "Er sitzt im Zimmer.",
+      "Ele está no quarto."
+     ],
+     [
+      "Da klingelt das Handy.",
+      "Aí o celular toca."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Wie geht es deiner Schwester?",
+      "Como vai a sua irmã?"
+     ]
+    ]
+   },
+   {
+    "q": "Walter",
+    "f": [
+     [
+      "Gut, Mama.",
+      "Bem, mãe."
+     ],
+     [
+      "Sie ist immer noch in Berlin.",
+      "Ela continua em Berlim."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Und dein Sohn?",
+      "E o seu filho?"
+     ]
+    ]
+   },
+   {
+    "q": "Walter",
+    "f": [
+     [
+      "Er ist zwanzig und studiert in Mainz.",
+      "Está com vinte e estuda em Mainz."
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "Hat er eine Freundin?",
+      "Ele tem namorada?"
+     ]
+    ]
+   },
+   {
+    "q": "Walter",
+    "f": [
+     [
+      "Ich glaube, ja.",
+      "Acho que sim."
+     ],
+     [
+      "Mama, wo bist du eigentlich?",
+      "Mãe, onde é que você está, afinal?"
+     ]
+    ]
+   },
+   {
+    "q": "mutter",
+    "f": [
+     [
+      "In der Küche.",
+      "Na cozinha."
+     ],
+     [
+      "Das Essen ist fertig.",
+      "A comida está pronta."
+     ],
+     [
+      "Ich möchte nicht so laut rufen.",
+      "Não quero gritar tão alto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "wieder",
+    "pt": "de novo"
+   },
+   {
+    "t": "Schwester",
+    "pt": "irmã"
+   },
+   {
+    "t": "fertig",
+    "pt": "pronta"
+   },
+   {
+    "t": "rufen",
+    "pt": "chamar"
+   },
+   {
+    "t": "klingelt",
+    "pt": "toca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que a mãe pergunta no telefone?",
+    "o": [
+     "Sobre a família",
+     "Sobre o trabalho dele",
+     "Sobre o preço da comida"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela quer saber sobre o neto?",
+    "o": [
+     "Se ele mora em Berlim",
+     "Se ele tem namorada",
+     "Se ele vem jantar"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a mãe usou o telefone?",
+    "o": [
+     "Ela está viajando e sente saudade",
+     "O filho não mora mais com ela",
+     "Ela está em casa e não quer gritar"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "relato",
+  "titulo": "Dreimal Thomas",
+  "titulo_pt": "Três vezes Thomas",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Thomas"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In unserem Haus gibt es drei Männer.",
+      "Na nossa casa há três homens."
+     ],
+     [
+      "Alle drei heißen Thomas.",
+      "Os três se chamam Thomas."
+     ],
+     [
+      "Mein Opa Thomas ist achtzig.",
+      "Meu avô Thomas tem oitenta anos."
+     ],
+     [
+      "Mein Vater Thomas ist Busfahrer.",
+      "Meu pai Thomas é motorista de ônibus."
+     ],
+     [
+      "Mein Bruder Thomas ist erst zehn.",
+      "Meu irmão Thomas tem só dez."
+     ],
+     [
+      "Der Briefträger hat ein Problem.",
+      "O carteiro tem um problema."
+     ],
+     [
+      "Für wen ist der Brief?",
+      "Para quem é a carta?"
+     ],
+     [
+      "Opa macht alle Briefe auf.",
+      "O vovô abre todas as cartas."
+     ],
+     [
+      "Auch die Liebesbriefe für Papa.",
+      "Até as cartas de amor para o papai."
+     ],
+     [
+      "Die sind zum Glück von Mama.",
+      "Ainda bem que são da mamãe."
+     ],
+     [
+      "Jetzt haben wir eine kleine Katze.",
+      "Agora temos uma gatinha."
+     ],
+     [
+      "Mama sagt: „Bitte nicht Thomas!“",
+      "Mamãe diz: “Thomas não, por favor!”"
+     ],
+     [
+      "Sie heißt Frau Müller.",
+      "Ela se chama dona Müller."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Briefträger",
+    "pt": "carteiro"
+   },
+   {
+    "t": "Opa",
+    "pt": "vovô"
+   },
+   {
+    "t": "erst",
+    "pt": "só"
+   },
+   {
+    "t": "zum Glück",
+    "pt": "ainda bem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema da casa?",
+    "o": [
+     "Três homens querem o mesmo quarto",
+     "Três pessoas têm o mesmo nome",
+     "O carteiro nunca aparece"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a idade do irmão?",
+    "o": [
+     "Oitenta anos",
+     "Três anos",
+     "Dez anos"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a gata se chama dona Müller?",
+    "o": [
+     "A mãe não quer mais um Thomas",
+     "O carteiro escolheu o nome",
+     "O avô gosta de cartas para ela"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "mensagem",
+  "titulo": "Mein Vater nebenan",
+  "titulo_pt": "Meu pai, aqui ao lado",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Olga"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Nachbarin, ich bin Olga aus dem ersten Stock.",
+      "Querida vizinha, sou Olga, do primeiro andar."
+     ],
+     [
+      "Ich habe eine Bitte.",
+      "Tenho um pedido."
+     ],
+     [
+      "Mein Vater wohnt neben Ihnen.",
+      "Meu pai mora ao seu lado."
+     ],
+     [
+      "Er ist achtundsiebzig und Witwer.",
+      "Ele tem setenta e oito anos e é viúvo."
+     ],
+     [
+      "Ich arbeite jetzt drei Wochen in Spanien.",
+      "Vou trabalhar três semanas na Espanha."
+     ],
+     [
+      "Er sagt: „Ich brauche nichts.“",
+      "Ele diz: “Não preciso de nada.”"
+     ],
+     [
+      "Bitte klingeln Sie trotzdem.",
+      "Por favor, toque a campainha mesmo assim."
+     ],
+     [
+      "Am Mittwoch hat er immer Zeit.",
+      "Na quarta ele sempre tem tempo."
+     ],
+     [
+      "Er trinkt gern Tee und spielt Karten.",
+      "Ele gosta de tomar chá e jogar baralho."
+     ],
+     [
+      "Aber passen Sie auf!",
+      "Mas fique de olho!"
+     ],
+     [
+      "Er hat immer ein Ass im Ärmel.",
+      "Ele sempre tem um ás na manga."
+     ],
+     [
+      "Wirklich im Ärmel.",
+      "Na manga mesmo."
+     ],
+     [
+      "Danke und liebe Grüße, Olga",
+      "Obrigada e um abraço, Olga"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bitte",
+    "pt": "pedido"
+   },
+   {
+    "t": "Witwer",
+    "pt": "viúvo"
+   },
+   {
+    "t": "trotzdem",
+    "pt": "mesmo assim"
+   },
+   {
+    "t": "Ärmel",
+    "pt": "manga"
+   },
+   {
+    "t": "Stock",
+    "pt": "andar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Olga pede à vizinha?",
+    "o": [
+     "Que regue as plantas dela",
+     "Que cozinhe para o pai",
+     "Que visite o pai dela"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que dia o pai tem tempo?",
+    "o": [
+     "Na quarta",
+     "Na sexta",
+     "No domingo"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que aviso Olga dá sobre o pai?",
+    "o": [
+     "Ele não gosta de chá",
+     "Ele trapaceia no baralho",
+     "Ele não abre a porta"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "aviso",
+  "titulo": "Wir sind jetzt fünf",
+  "titulo_pt": "Agora somos cinco",
+  "lugar": "Husum",
+  "nomes": [
+   "Pia",
+   "Vincent",
+   "Xenia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Nachbarn im Haus!",
+      "Caros vizinhos do prédio!"
+     ],
+     [
+      "Wir sind die Familie aus dem zweiten Stock.",
+      "Somos a família do segundo andar."
+     ],
+     [
+      "Gestern waren wir noch zwei.",
+      "Até ontem éramos dois."
+     ],
+     [
+      "Jetzt sind wir fünf.",
+      "Agora somos cinco."
+     ],
+     [
+      "Wir haben Drillinge: Pia, Vincent und Xenia.",
+      "Temos trigêmeos: Pia, Vincent e Xenia."
+     ],
+     [
+      "Die Mutter ist müde, der Vater auch.",
+      "A mãe está cansada, o pai também."
+     ],
+     [
+      "Die Oma ist aus Kiel da.",
+      "A vovó veio de Kiel."
+     ],
+     [
+      "In der Nacht ist es vielleicht laut.",
+      "De noite talvez haja barulho."
+     ],
+     [
+      "Ein Kind schreit, dann schreien alle.",
+      "Uma criança chora, aí choram todas."
+     ],
+     [
+      "Bitte nicht an die Wand klopfen.",
+      "Por favor, não batam na parede."
+     ],
+     [
+      "Neben der Tür steht eine Schale.",
+      "Ao lado da porta há uma tigela."
+     ],
+     [
+      "Dort gibt es Ohrstöpsel für alle.",
+      "Lá tem tampões de ouvido para todos."
+     ],
+     [
+      "Nehmen Sie ruhig zwei Paar.",
+      "Podem pegar dois pares sem cerimônia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Drillinge",
+    "pt": "trigêmeos"
+   },
+   {
+    "t": "Ohrstöpsel",
+    "pt": "tampões de ouvido"
+   },
+   {
+    "t": "Schale",
+    "pt": "tigela"
+   },
+   {
+    "t": "müde",
+    "pt": "cansada"
+   },
+   {
+    "t": "klopfen",
+    "pt": "bater"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o aviso?",
+    "o": [
+     "A chegada de três bebês",
+     "Uma festa de casamento",
+     "A mudança de uma avó"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem veio ajudar a família?",
+    "o": [
+     "Uma vizinha do segundo andar",
+     "A avó, que veio de Kiel",
+     "O pai de uma das crianças"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a família oferece por causa do barulho?",
+    "o": [
+     "Um quarto para dormir em Kiel",
+     "Uma festa para todo o prédio",
+     "Tampões de ouvido perto da porta"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "diario",
+  "titulo": "Oben bin ich",
+  "titulo_pt": "Em cima fico eu",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Lucia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dienstag, abends im Bett.",
+      "Terça, à noite, na cama."
+     ],
+     [
+      "Ich heiße Lucia und bin neun.",
+      "Meu nome é Lucia e tenho nove anos."
+     ],
+     [
+      "Papa hat eine neue Freundin.",
+      "Papai tem uma namorada nova."
+     ],
+     [
+      "Sie hat zwei Söhne.",
+      "Ela tem dois filhos."
+     ],
+     [
+      "Der große ist elf und sagt nichts.",
+      "O maior tem onze e não diz nada."
+     ],
+     [
+      "Der kleine ist fünf und sagt alles.",
+      "O menor tem cinco e diz tudo."
+     ],
+     [
+      "Am Wochenende sind alle bei uns.",
+      "No fim de semana todos ficam na nossa casa."
+     ],
+     [
+      "Mama findet das okay.",
+      "Mamãe não vê problema."
+     ],
+     [
+      "Sie ruft nur dreimal an.",
+      "Ela só liga três vezes."
+     ],
+     [
+      "Mein Zimmer ist jetzt nur noch halb meins.",
+      "Agora meu quarto é só metade meu."
+     ],
+     [
+      "Der Kleine schläft bei mir.",
+      "O menor dorme comigo."
+     ],
+     [
+      "Aber das Hochbett hat zwei Etagen.",
+      "Mas o beliche tem dois andares."
+     ],
+     [
+      "Er schläft unten.",
+      "Ele dorme embaixo."
+     ],
+     [
+      "Oben bin ich.",
+      "Em cima fico eu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Freundin",
+    "pt": "namorada"
+   },
+   {
+    "t": "Söhne",
+    "pt": "filhos"
+   },
+   {
+    "t": "Hochbett",
+    "pt": "beliche"
+   },
+   {
+    "t": "unten",
+    "pt": "embaixo"
+   },
+   {
+    "t": "halb",
+    "pt": "meio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que mudou na vida de Lucia?",
+    "o": [
+     "A mãe mudou de cidade",
+     "A família do pai aumentou",
+     "Ela ganhou um irmão bebê"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o menino de cinco anos?",
+    "o": [
+     "Ele não fala nada",
+     "Ele liga muito",
+     "Ele fala tudo"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Lucia ainda está contente no fim?",
+    "o": [
+     "Ela fica com a cama de cima",
+     "Ela ganha um quarto só dela",
+     "Os meninos vão embora na terça"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Die rote Jacke",
+  "titulo_pt": "O casaco vermelho",
+  "lugar": "Köln",
+  "nomes": [
+   "Vincent"
+  ],
+  "vozes": {
+   "Vincent": "m",
+   "kollegin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vincent sucht am Bahnhof eine neue Kollegin.",
+      "Vincent procura na estação uma colega nova."
+     ],
+     [
+      "Es ist Karneval.",
+      "É Carnaval."
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Ich habe eine rote Jacke.",
+      "Estou de casaco vermelho."
+     ],
+     [
+      "Wo sind Sie?",
+      "Onde a senhora está?"
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Hier sind alle rot.",
+      "Aqui todo mundo está de vermelho."
+     ],
+     [
+      "Sind Sie groß oder klein?",
+      "O senhor é alto ou baixo?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Mittelgroß, mit Bart und Brille.",
+      "Estatura média, de barba e óculos."
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Sehe ich nicht.",
+      "Não estou vendo."
+     ],
+     [
+      "Haben Sie eine rote Nase?",
+      "O senhor está de nariz vermelho?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Ja, ich bin der Clown.",
+      "Estou, eu sou o palhaço."
+     ]
+    ]
+   },
+   {
+    "q": "kollegin",
+    "f": [
+     [
+      "Es gibt hier ungefähr vierzig Clowns.",
+      "Tem uns quarenta palhaços aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Gut, dann winke ich.",
+      "Tá, então eu vou acenar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er winkt.",
+      "Ele acena."
+     ],
+     [
+      "Vierzig Clowns winken zurück.",
+      "Quarenta palhaços acenam de volta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Jacke",
+    "pt": "casaco"
+   },
+   {
+    "t": "Bart",
+    "pt": "barba"
+   },
+   {
+    "t": "winke",
+    "pt": "aceno"
+   },
+   {
+    "t": "Brille",
+    "pt": "óculos"
+   },
+   {
+    "t": "ungefähr",
+    "pt": "mais ou menos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Vincent está na estação?",
+    "o": [
+     "Para viajar no Carnaval",
+     "Para vender nariz de palhaço",
+     "Para encontrar uma colega nova"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que roupa ele diz que está usando?",
+    "o": [
+     "Um casaco vermelho",
+     "Um chapéu verde",
+     "Uma calça azul"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aceno não resolve o problema?",
+    "o": [
+     "A colega não está de óculos",
+     "Todos os palhaços acenam também",
+     "Vincent acena na estação errada"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Wie die Frau da",
+  "titulo_pt": "Igual àquela mulher",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Selma"
+  ],
+  "vozes": {
+   "Selma": "f",
+   "friseur": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Selma",
+    "f": [
+     [
+      "Ich möchte bitte eine neue Frisur.",
+      "Quero um penteado novo, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "friseur",
+    "f": [
+     [
+      "Lang oder kurz?",
+      "Comprido ou curto?"
+     ]
+    ]
+   },
+   {
+    "q": "Selma",
+    "f": [
+     [
+      "Sehen Sie das Plakat im Fenster?",
+      "Está vendo o cartaz na vitrine?"
+     ],
+     [
+      "Die Frau mit den roten Locken.",
+      "A mulher de cachos ruivos."
+     ],
+     [
+      "So möchte ich aussehen.",
+      "É assim que eu quero ficar."
+     ]
+    ]
+   },
+   {
+    "q": "friseur",
+    "f": [
+     [
+      "Ihr Haar ist aber glatt und dunkel.",
+      "Mas o seu cabelo é liso e escuro."
+     ]
+    ]
+   },
+   {
+    "q": "Selma",
+    "f": [
+     [
+      "Dann machen wir Locken.",
+      "Então a gente faz cachos."
+     ]
+    ]
+   },
+   {
+    "q": "friseur",
+    "f": [
+     [
+      "Und die Farbe?",
+      "E a cor?"
+     ]
+    ]
+   },
+   {
+    "q": "Selma",
+    "f": [
+     [
+      "Alles wie bei ihr.",
+      "Tudo igual ao dela."
+     ],
+     [
+      "Sie sieht so glücklich aus.",
+      "Ela parece tão feliz."
+     ]
+    ]
+   },
+   {
+    "q": "friseur",
+    "f": [
+     [
+      "Sie ist auch glücklich.",
+      "Ela é feliz mesmo."
+     ],
+     [
+      "Das ist meine Mutter.",
+      "É a minha mãe."
+     ],
+     [
+      "Und das ist eine Perücke.",
+      "E aquilo é uma peruca."
+     ],
+     [
+      "Sie kostet vierzig Euro.",
+      "Custa quarenta euros."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Frisur",
+    "pt": "penteado"
+   },
+   {
+    "t": "Locken",
+    "pt": "cachos"
+   },
+   {
+    "t": "glatt",
+    "pt": "liso"
+   },
+   {
+    "t": "Perücke",
+    "pt": "peruca"
+   },
+   {
+    "t": "aussehen",
+    "pt": "ficar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Selma está?",
+    "o": [
+     "Num salão de cabeleireiro",
+     "Numa loja de roupas",
+     "Num estúdio de fotografia"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é a mulher do cartaz?",
+    "o": [
+     "Morena, de cabelo liso",
+     "Ruiva, de cabelo cacheado",
+     "Loira, de cabelo curto"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Selma não consegue um cabelo natural igual?",
+    "o": [
+     "O cabeleireiro só corta cabelo curto",
+     "A tinta vermelha custa caro demais",
+     "O cabelo do cartaz não é de verdade"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Der neue Kollege",
+  "titulo_pt": "O colega novo",
+  "lugar": "Nürnberg",
+  "nomes": [
+   "Tatjana"
+  ],
+  "vozes": {
+   "Tatjana": "f",
+   "freundin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In der Mittagspause klingelt Tatjanas Handy.",
+      "Na pausa do almoço o celular de Tatjana toca."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Und, wie ist der neue Kollege?",
+      "E aí, como é o colega novo?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatjana",
+    "f": [
+     [
+      "Groß, dünn, sehr ruhig.",
+      "Alto, magro, muito calado."
+     ],
+     [
+      "Er hat eine runde Brille.",
+      "Usa óculos redondos."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Sieht er gut aus?",
+      "É bonito?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatjana",
+    "f": [
+     [
+      "Na ja, er hat schöne Hände.",
+      "Ah, ele tem mãos bonitas."
+     ],
+     [
+      "Aber er trägt Socken mit Enten.",
+      "Mas usa meias com patinhos."
+     ]
+    ]
+   },
+   {
+    "q": "freundin",
+    "f": [
+     [
+      "Und sonst?",
+      "E o que mais?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatjana",
+    "f": [
+     [
+      "Er isst jeden Tag Brot mit Gurke.",
+      "Todo dia ele come pão com pepino."
+     ],
+     [
+      "Er ist ein bisschen komisch.",
+      "Ele é um pouco esquisito."
+     ],
+     [
+      "Nett, aber komisch.",
+      "Gente boa, mas esquisito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Jemand sagt leise „Mahlzeit“.",
+      "Alguém diz baixinho “bom almoço”."
+     ],
+     [
+      "Der neue Kollege steht hinter ihr.",
+      "O colega novo está atrás dela."
+     ],
+     [
+      "Er hört offenbar sehr gut.",
+      "Pelo visto ele ouve muito bem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ruhig",
+    "pt": "calado"
+   },
+   {
+    "t": "Socken",
+    "pt": "meias"
+   },
+   {
+    "t": "Gurke",
+    "pt": "pepino"
+   },
+   {
+    "t": "Mahlzeit",
+    "pt": "bom almoço"
+   },
+   {
+    "t": "dünn",
+    "pt": "magro"
+   },
+   {
+    "t": "Enten",
+    "pt": "patos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quem Tatjana fala ao telefone?",
+    "o": [
+     "De um vizinho antigo",
+     "Do namorado da amiga",
+     "De um colega que acabou de chegar"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há de diferente nas meias dele?",
+    "o": [
+     "Têm patinhos",
+     "Têm pepinos",
+     "Têm óculos"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o problema no fim?",
+    "o": [
+     "A amiga conhece o colega",
+     "O colega pode ter ouvido tudo",
+     "A pausa acaba sem almoço"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "cena",
+  "titulo": "Der Busfahrer und die Hüte",
+  "titulo_pt": "O motorista e os chapéus",
+  "lugar": "Bamberg",
+  "nomes": [
+   "Norbert"
+  ],
+  "vozes": {
+   "Norbert": "m",
+   "frau": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Norbert fährt jeden Morgen den Bus.",
+      "Norbert dirige o ônibus toda manhã."
+     ],
+     [
+      "Er kennt keine Namen, nur Kleidung.",
+      "Ele não sabe nomes, só roupas."
+     ],
+     [
+      "Da ist der Mann mit dem gelben Schal.",
+      "Lá está o homem do cachecol amarelo."
+     ],
+     [
+      "Da ist das Mädchen mit den blauen Stiefeln.",
+      "Lá está a menina das botas azuis."
+     ],
+     [
+      "Und die Frau mit dem grünen Hut.",
+      "E a mulher do chapéu verde."
+     ],
+     [
+      "Heute steigt eine Frau mit grauem Haar ein.",
+      "Hoje sobe uma mulher de cabelo grisalho."
+     ],
+     [
+      "Sie hat keinen Hut.",
+      "Ela não está de chapéu."
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Ihre Fahrkarte, bitte.",
+      "A sua passagem, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "frau",
+    "f": [
+     [
+      "Aber Sie kennen mich doch!",
+      "Mas o senhor me conhece!"
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Tut mir leid, nein.",
+      "Sinto muito, não."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Frau sucht in ihrer Tasche.",
+      "A mulher procura na bolsa."
+     ],
+     [
+      "Dann setzt sie den grünen Hut auf.",
+      "Aí ela põe o chapéu verde."
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Ach, guten Morgen!",
+      "Ah, bom dia!"
+     ],
+     [
+      "Setzen Sie sich!",
+      "Pode sentar!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schal",
+    "pt": "cachecol"
+   },
+   {
+    "t": "Stiefeln",
+    "pt": "botas"
+   },
+   {
+    "t": "Hut",
+    "pt": "chapéu"
+   },
+   {
+    "t": "Fahrkarte",
+    "pt": "passagem"
+   },
+   {
+    "t": "Tasche",
+    "pt": "bolsa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como Norbert reconhece os passageiros?",
+    "o": [
+     "Pelo nome de cada um",
+     "Pelo que eles vestem",
+     "Pela voz de cada um"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pede à mulher?",
+    "o": [
+     "O nome",
+     "O chapéu",
+     "A passagem"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quando ele percebe quem ela é?",
+    "o": [
+     "Quando vê o chapéu verde",
+     "Quando ela diz o nome dela",
+     "Quando ela mostra o cabelo grisalho"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "relato",
+  "titulo": "Immer grau",
+  "titulo_pt": "Sempre de cinza",
+  "lugar": "Trier",
+  "nomes": [
+   "Gunnar"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mein Nachbar Gunnar ist groß und kräftig.",
+      "Meu vizinho Gunnar é grande e forte."
+     ],
+     [
+      "Er hat kurze Haare und kleine Augen.",
+      "Tem cabelo curto e olhos pequenos."
+     ],
+     [
+      "Er trägt immer einen grauen Pullover.",
+      "Está sempre com um suéter cinza."
+     ],
+     [
+      "Montag grau, Dienstag grau, Freitag grau.",
+      "Segunda, cinza; terça, cinza; sexta, cinza."
+     ],
+     [
+      "Die Leute im Haus reden schon.",
+      "O pessoal do prédio já está comentando."
+     ],
+     [
+      "Hat er nur einen Pullover?",
+      "Será que ele só tem um suéter?"
+     ],
+     [
+      "Wäscht er ihn nie?",
+      "Ele nunca lava?"
+     ],
+     [
+      "Heute sehe ich seinen Balkon.",
+      "Hoje eu vejo a varanda dele."
+     ],
+     [
+      "Dort hängen sieben graue Pullover.",
+      "Lá estão pendurados sete suéteres cinza."
+     ],
+     [
+      "Alle sind genau gleich.",
+      "Todos exatamente iguais."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Sonntag treffe ich ihn an der Porta Nigra.",
+      "No domingo eu o encontro na Porta Nigra."
+     ],
+     [
+      "Er trägt Pullover Nummer acht.",
+      "Ele está com o suéter número oito."
+     ],
+     [
+      "Der ist auch grau, aber schick.",
+      "Também é cinza, mas chique."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "kräftig",
+    "pt": "forte"
+   },
+   {
+    "t": "Pullover",
+    "pt": "suéter"
+   },
+   {
+    "t": "wäscht",
+    "pt": "lava"
+   },
+   {
+    "t": "hängen",
+    "pt": "estão pendurados"
+   },
+   {
+    "t": "gleich",
+    "pt": "iguais"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os vizinhos estão falando?",
+    "o": [
+     "Da roupa de Gunnar",
+     "Do barulho de Gunnar",
+     "Da varanda do prédio"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há na varanda?",
+    "o": [
+     "Oito camisas brancas",
+     "Sete suéteres iguais",
+     "Uma máquina de lavar"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se descobre sobre Gunnar?",
+    "o": [
+     "Ele nunca lava a roupa",
+     "Ele só se arruma na segunda",
+     "Ele tem muitas peças parecidas"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "mensagem",
+  "titulo": "Das Paket beim Nachbarn",
+  "titulo_pt": "O pacote no vizinho",
+  "lugar": "Oldenburg",
+  "nomes": [
+   "Wiebke"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo, meine Liebe, ich bin bis neun im Büro.",
+      "Oi, querida, fico no escritório até as nove."
+     ],
+     [
+      "Kannst du bitte mein Paket holen?",
+      "Você pode buscar meu pacote?"
+     ],
+     [
+      "Es liegt beim Nachbarn in Nummer 14.",
+      "Está com o vizinho do número 14."
+     ],
+     [
+      "Du erkennst ihn sofort.",
+      "Você vai reconhecê-lo na hora."
+     ],
+     [
+      "Er ist ungefähr sechzig und hat eine Glatze.",
+      "Ele tem uns sessenta anos e é careca."
+     ],
+     [
+      "Sein Bart ist lang und weiß.",
+      "A barba é comprida e branca."
+     ],
+     [
+      "Er trägt einen lila Bademantel, auch mittags.",
+      "Ele usa um roupão roxo, até na hora do almoço."
+     ],
+     [
+      "An den Füßen hat er Gummistiefel.",
+      "Nos pés, galochas."
+     ],
+     [
+      "Er ist sehr nett.",
+      "Ele é muito gentil."
+     ],
+     [
+      "Aber frag bitte nicht: „Wie geht's?“",
+      "Mas, por favor, não pergunte: “Tudo bem?”"
+     ],
+     [
+      "Er antwortet wirklich.",
+      "Ele responde de verdade."
+     ],
+     [
+      "Das dauert eine Stunde.",
+      "Leva uma hora."
+     ],
+     [
+      "Danke dir! Wiebke",
+      "Obrigada! Wiebke"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Glatze",
+    "pt": "careca"
+   },
+   {
+    "t": "Bademantel",
+    "pt": "roupão"
+   },
+   {
+    "t": "Gummistiefel",
+    "pt": "galochas"
+   },
+   {
+    "t": "holen",
+    "pt": "buscar"
+   },
+   {
+    "t": "dauert",
+    "pt": "leva"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Wiebke pede à amiga?",
+    "o": [
+     "Que leve um roupão",
+     "Que busque um pacote",
+     "Que fique no escritório"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como o vizinho se veste?",
+    "o": [
+     "De terno branco e sapatos",
+     "De pijama e chinelos",
+     "De roupão roxo e galochas"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a amiga não deve perguntar se ele vai bem?",
+    "o": [
+     "A resposta dele é muito longa",
+     "Ele não gosta de desconhecidos",
+     "Ele ouve mal por causa da idade"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "anuncio",
+  "titulo": "Gesucht: ein normales Gesicht",
+  "titulo_pt": "Procura-se um rosto comum",
+  "lugar": "Rostock",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Für einen Film suchen wir einen Mann.",
+      "Procuramos um homem para um filme."
+     ],
+     [
+      "Er ist zwischen vierzig und sechzig.",
+      "Ele tem entre quarenta e sessenta anos."
+     ],
+     [
+      "Er ist nicht groß und nicht klein.",
+      "Não é alto nem baixo."
+     ],
+     [
+      "Er hat eine große Nase.",
+      "Tem um nariz grande."
+     ],
+     [
+      "Ein Bauch ist sehr gut.",
+      "Barriga é muito bem-vinda."
+     ],
+     [
+      "Die Haare sind dünn oder weg.",
+      "O cabelo é ralo ou já se foi."
+     ],
+     [
+      "Er trägt am liebsten alte Jacken.",
+      "O que ele mais gosta de vestir são casacos velhos."
+     ],
+     [
+      "Im Film verkauft er Fisch am Hafen.",
+      "No filme ele vende peixe no porto."
+     ],
+     [
+      "Er muss früh aufstehen.",
+      "Ele precisa acordar cedo."
+     ],
+     [
+      "Er muss nur drei Sätze sagen.",
+      "Só precisa dizer três frases."
+     ],
+     [
+      "Der Lohn: hundert Euro und ein Frühstück.",
+      "O cachê: cem euros e um café da manhã."
+     ],
+     [
+      "Kommen Sie am Samstag zum Kino am Markt.",
+      "Venha no sábado ao cinema da praça."
+     ],
+     [
+      "Schöne Männer bitte nicht.",
+      "Homens bonitos, por favor, não."
+     ],
+     [
+      "Davon haben wir schon genug.",
+      "Desses a gente já tem de sobra."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bauch",
+    "pt": "barriga"
+   },
+   {
+    "t": "Lohn",
+    "pt": "cachê"
+   },
+   {
+    "t": "Hafen",
+    "pt": "porto"
+   },
+   {
+    "t": "dünn",
+    "pt": "ralos"
+   },
+   {
+    "t": "genug",
+    "pt": "bastante"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio procura?",
+    "o": [
+     "Um vendedor para uma peixaria",
+     "Um cozinheiro para um café",
+     "Um homem para aparecer num filme"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o personagem faz no filme?",
+    "o": [
+     "Vende peixe no porto",
+     "Vende ingressos no cinema",
+     "Serve café na praça"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que tipo de homem eles querem?",
+    "o": [
+     "Um jovem alto e elegante",
+     "Um com aparência bem comum",
+     "Um ator famoso e bonito"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "descricao",
+  "titulo": "Tandem im Café",
+  "titulo_pt": "Parceiro de conversa",
+  "lugar": "Zürich",
+  "nomes": [
+   "Cem"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Grüezi, ich heisse Cem.",
+      "Olá, meu nome é Cem."
+     ],
+     [
+      "Ich suche einen Tandempartner für Spanisch.",
+      "Procuro um parceiro de conversa para espanhol."
+     ],
+     [
+      "Ich spreche Deutsch und Türkisch.",
+      "Falo alemão e turco."
+     ],
+     [
+      "Ich bin dreissig und Bäcker.",
+      "Tenho trinta anos e sou padeiro."
+     ],
+     [
+      "Am Samstag um drei bin ich im Café am See.",
+      "No sábado, às três, estou no café do lago."
+     ],
+     [
+      "So erkennst du mich:",
+      "Você me reconhece assim:"
+     ],
+     [
+      "Ich bin klein und habe breite Schultern.",
+      "Sou baixo e tenho ombros largos."
+     ],
+     [
+      "Meine Haare sind schwarz und lockig.",
+      "Meu cabelo é preto e cacheado."
+     ],
+     [
+      "Ich trage eine gelbe Mütze.",
+      "Vou estar de gorro amarelo."
+     ],
+     [
+      "Mein Velo steht vor der Tür.",
+      "Minha bicicleta vai estar na porta."
+     ],
+     [
+      "Ich rede wenig, aber ich lache viel.",
+      "Falo pouco, mas rio muito."
+     ],
+     [
+      "Am Anfang sehe ich streng aus.",
+      "No começo eu pareço bravo."
+     ],
+     [
+      "Meine Mutter sagt aber: Er ist ein Lieber.",
+      "Mas a minha mãe diz: ele é um amor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schultern",
+    "pt": "ombros"
+   },
+   {
+    "t": "Mütze",
+    "pt": "gorro"
+   },
+   {
+    "t": "Velo",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "streng",
+    "pt": "bravo"
+   },
+   {
+    "t": "lockig",
+    "pt": "cacheado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Cem está procurando?",
+    "o": [
+     "Alguém para praticar espanhol",
+     "Alguém para dividir a padaria",
+     "Alguém para andar de bicicleta"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que peça vai ajudar a reconhecê-lo?",
+    "o": [
+     "Um casaco preto",
+     "Um gorro amarelo",
+     "Um cachecol verde"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se entende sobre o jeito dele?",
+    "o": [
+     "Fala muito e ri pouco",
+     "É tímido com a própria mãe",
+     "Parece sério, mas não é"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ }
 ]

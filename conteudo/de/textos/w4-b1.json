@@ -1,271 +1,2298 @@
 [
-  {
-    "id": "reunioes-b1-01", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "dialogo",
-    "titulo": "Punkt drei der Tagesordnung", "titulo_pt": "Item três da pauta", "lugar": "Hamburg", "nomes": ["Alexandra", "Peter"],
-    "vozes": { "Alexandra": "f", "Peter": "m" },
-    "paragrafos": [
-      { "f": [["Die Besprechung im Architekturbüro dauerte schon vierzig Minuten.", "A reunião no escritório de arquitetura já durava quarenta minutos."], ["Alexandra, die erst seit Montag dabei war, hatte nichts verstanden.", "Alexandra, que só estava lá desde segunda, não tinha entendido nada."]] },
-      { "q": "Alexandra", "f": [["Entschuldigung, darf ich kurz nachfragen?", "Desculpa, posso tirar uma dúvida rápida?"], ["Habe ich das richtig verstanden, dass wir umziehen?", "Entendi direito que a gente vai se mudar?"]] },
-      { "q": "Peter", "f": [["Nein, nein. Es geht nur darum, wo alles stehen soll.", "Não, não. É só sobre onde cada coisa vai ficar."]] },
-      { "q": "Alexandra", "f": [["Und was meinen Sie mit „alles“?", "E o que o senhor quer dizer com “cada coisa”?"]] },
-      { "q": "Peter", "f": [["Den Drucker, die Pflanzen und natürlich den Kühlschrank.", "A impressora, as plantas e, claro, a geladeira."]] },
-      { "q": "Alexandra", "f": [["Bis wann muss das entschieden werden?", "Até quando isso precisa ser decidido?"]] },
-      { "f": [["Alle sahen die junge Frau an, als hätte sie etwas Verbotenes gesagt.", "Todos olharam para a moça como se ela tivesse dito algo proibido."], ["Der Chef, der gerade Kaffee nachschenkte, goss die Hälfte daneben.", "O chefe, que estava servindo mais café, derramou metade fora."]] },
-      { "q": "Peter", "f": [["Das wurde eigentlich schon letzten Monat entschieden.", "Na verdade isso já foi decidido no mês passado."], ["Die Möbel kommen morgen um sieben.", "Os móveis chegam amanhã às sete."]] },
-      { "q": "Alexandra", "f": [["Dann verstehe ich nicht, worüber wir gerade reden.", "Então eu não entendo sobre o que a gente está falando."]] },
-      { "f": [["Peter blätterte lange in seinen Unterlagen.", "Peter folheou um bom tempo os papéis dele."], ["Dann legte er den Stift weg.", "Depois largou a caneta."]] },
-      { "q": "Peter", "f": [["Ehrlich gesagt: über den Kühlschrank.", "Sinceramente: sobre a geladeira."], ["Ich möchte ihn gern neben meinem Tisch haben.", "Eu queria que ela ficasse do lado da minha mesa."], ["Und außer mir möchte das niemand.", "E, fora eu, ninguém quer."]] }
-    ],
-    "palavras": [{ "t": "umziehen", "pt": "nos mudar" }, { "t": "nachfragen", "pt": "perguntar" }, { "t": "Kühlschrank", "pt": "geladeira" }, { "t": "entschieden", "pt": "decidido" }, { "t": "Unterlagen", "pt": "papéis" }, { "t": "außer", "pt": "exceto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worum geht es in der Besprechung?", "o": ["Um einen Umzug in eine andere Stadt", "Um die Einstellung von Alexandra", "Um die neuen Plätze im Büro"], "c": 2, "onde": 4 },
-      { "tipo": "detalhe", "q": "Wann kommen die Möbel?", "o": ["Morgen früh", "Nächsten Monat", "Am Montag"], "c": 0, "onde": 11 },
-      { "tipo": "conclusao", "q": "Warum dauert die Sitzung so lange?", "o": ["Niemand kennt den Termin", "Peter will seinen eigenen Wunsch durchsetzen", "Der Drucker passt nirgendwo hin"], "c": 1, "onde": 15 }
-    ]
+ {
+  "id": "reunioes-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "Punkt drei der Tagesordnung",
+  "titulo_pt": "Item três da pauta",
+  "lugar": "Hamburg",
+  "nomes": [
+   "Alexandra",
+   "Peter"
+  ],
+  "vozes": {
+   "Alexandra": "f",
+   "Peter": "m"
   },
-  {
-    "id": "reunioes-b1-02", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "dialogo",
-    "titulo": "Die schlechte Verbindung", "titulo_pt": "A ligação ruim", "lugar": "Hannover", "nomes": ["Cornelia", "Rolf"],
-    "vozes": { "Cornelia": "f", "Rolf": "m", "Kunde": "m" },
-    "paragrafos": [
-      { "f": [["Die Agentur wartete seit Tagen auf eine Antwort des wichtigsten Kunden.", "A agência esperava havia dias uma resposta do cliente mais importante."], ["Endlich erschien er auf dem Bildschirm, allerdings aus einem fahrenden Zug.", "Enfim ele apareceu na tela, só que de um trem em movimento."]] },
-      { "q": "Kunde", "f": [["Ich will es kurz machen: Das Budget wird … gekürzt.", "Vou ser breve: o orçamento vai… ser cortado."]] },
-      { "f": [["Dann blieb das Bild stehen und der Ton war weg.", "Aí a imagem congelou e o som sumiu."]] },
-      { "q": "Cornelia", "f": [["Gekürzt! Dann können wir die Praktikantin nicht behalten.", "Cortado! Então não vai dar para ficar com a estagiária."]] },
-      { "q": "Rolf", "f": [["Und die neuen Stühle schicken wir gleich zurück.", "E as cadeiras novas a gente já devolve."]] },
-      { "f": [["In zehn Minuten strichen sie die Reise, den Obstkorb und die Weihnachtsfeier.", "Em dez minutos eles cortaram a viagem, a cesta de frutas e a festa de Natal."], ["Cornelia überlegte schon, ob sie selbst auf Stunden verzichten sollte.", "Cornelia já pensava se ela mesma devia abrir mão de horas."], ["Da knackte es, und der Kunde war wieder da.", "Aí deu um estalo, e o cliente voltou."]] },
-      { "q": "Cornelia", "f": [["Könnten Sie das bitte wiederholen? Sie waren kurz weg.", "O senhor poderia repetir, por favor? A ligação caiu um instante."]] },
-      { "q": "Kunde", "f": [["Gern. Das Budget wird nicht gekürzt.", "Claro. O orçamento não vai ser cortado."]] },
-      { "q": "Rolf", "f": [["Nicht? Habe ich Sie richtig verstanden: nicht?", "Não? Eu entendi certo: não?"]] },
-      { "q": "Kunde", "f": [["Ich habe gesagt: nicht! Ist bei Ihnen alles in Ordnung?", "Eu disse: não! Está tudo bem com vocês?"], ["Sie sehen alle so blass aus.", "Vocês estão todos tão pálidos."]] },
-      { "f": [["Cornelia nickte tapfer und holte unauffällig den Obstkorb zurück.", "Cornelia fez que sim com bravura e, discretamente, trouxe de volta a cesta de frutas."]] }
-    ],
-    "palavras": [{ "t": "gekürzt", "pt": "cortado" }, { "t": "behalten", "pt": "manter" }, { "t": "strichen", "pt": "riscaram" }, { "t": "verzichten", "pt": "abrir mão" }, { "t": "blass", "pt": "pálidos" }, { "t": "tapfer", "pt": "com bravura" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was löst die Panik aus?", "o": ["Ein Satz, von dem ein Wort fehlt", "Eine Rechnung, die niemand bezahlt hat", "Ein Kunde, der die Agentur wechselt"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "Von wo spricht der Kunde?", "o": ["Aus seinem Büro", "Aus einem Zug", "Aus einem Café"], "c": 1, "onde": 1 },
-      { "tipo": "conclusao", "q": "Warum holt Cornelia den Obstkorb zurück?", "o": ["Der Kunde möchte etwas essen", "Die Praktikantin hat ihn bestellt", "Es muss doch nichts gespart werden"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Die Besprechung im Architekturbüro dauerte schon vierzig Minuten.",
+      "A reunião no escritório de arquitetura já durava quarenta minutos."
+     ],
+     [
+      "Alexandra, die erst seit Montag dabei war, hatte nichts verstanden.",
+      "Alexandra, que só estava lá desde segunda, não tinha entendido nada."
+     ]
     ]
+   },
+   {
+    "q": "Alexandra",
+    "f": [
+     [
+      "Entschuldigung, darf ich kurz nachfragen?",
+      "Desculpa, posso tirar uma dúvida rápida?"
+     ],
+     [
+      "Habe ich das richtig verstanden, dass wir umziehen?",
+      "Entendi direito que a gente vai se mudar?"
+     ]
+    ]
+   },
+   {
+    "q": "Peter",
+    "f": [
+     [
+      "Nein, nein. Es geht nur darum, wo alles stehen soll.",
+      "Não, não. É só sobre onde cada coisa vai ficar."
+     ]
+    ]
+   },
+   {
+    "q": "Alexandra",
+    "f": [
+     [
+      "Und was meinen Sie mit „alles“?",
+      "E o que o senhor quer dizer com “cada coisa”?"
+     ]
+    ]
+   },
+   {
+    "q": "Peter",
+    "f": [
+     [
+      "Den Drucker, die Pflanzen und natürlich den Kühlschrank.",
+      "A impressora, as plantas e, claro, a geladeira."
+     ]
+    ]
+   },
+   {
+    "q": "Alexandra",
+    "f": [
+     [
+      "Bis wann muss das entschieden werden?",
+      "Até quando isso precisa ser decidido?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Alle sahen die junge Frau an, als hätte sie etwas Verbotenes gesagt.",
+      "Todos olharam para a moça como se ela tivesse dito algo proibido."
+     ],
+     [
+      "Der Chef, der gerade Kaffee nachschenkte, goss die Hälfte daneben.",
+      "O chefe, que estava servindo mais café, derramou metade fora."
+     ]
+    ]
+   },
+   {
+    "q": "Peter",
+    "f": [
+     [
+      "Das wurde eigentlich schon letzten Monat entschieden.",
+      "Na verdade isso já foi decidido no mês passado."
+     ],
+     [
+      "Die Möbel kommen morgen um sieben.",
+      "Os móveis chegam amanhã às sete."
+     ]
+    ]
+   },
+   {
+    "q": "Alexandra",
+    "f": [
+     [
+      "Dann verstehe ich nicht, worüber wir gerade reden.",
+      "Então eu não entendo sobre o que a gente está falando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Peter blätterte lange in seinen Unterlagen.",
+      "Peter folheou um bom tempo os papéis dele."
+     ],
+     [
+      "Dann legte er den Stift weg.",
+      "Depois largou a caneta."
+     ]
+    ]
+   },
+   {
+    "q": "Peter",
+    "f": [
+     [
+      "Ehrlich gesagt: über den Kühlschrank.",
+      "Sinceramente: sobre a geladeira."
+     ],
+     [
+      "Ich möchte ihn gern neben meinem Tisch haben.",
+      "Eu queria que ela ficasse do lado da minha mesa."
+     ],
+     [
+      "Und außer mir möchte das niemand.",
+      "E, fora eu, ninguém quer."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "umziehen",
+    "pt": "nos mudar"
+   },
+   {
+    "t": "nachfragen",
+    "pt": "perguntar"
+   },
+   {
+    "t": "Kühlschrank",
+    "pt": "geladeira"
+   },
+   {
+    "t": "entschieden",
+    "pt": "decidido"
+   },
+   {
+    "t": "Unterlagen",
+    "pt": "papéis"
+   },
+   {
+    "t": "außer",
+    "pt": "exceto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in der Besprechung?",
+    "o": [
+     "Um einen Umzug in eine andere Stadt",
+     "Um die Einstellung von Alexandra",
+     "Um die neuen Plätze im Büro"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann kommen die Möbel?",
+    "o": [
+     "Morgen früh",
+     "Nächsten Monat",
+     "Am Montag"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum dauert die Sitzung so lange?",
+    "o": [
+     "Niemand kennt den Termin",
+     "Peter will seinen eigenen Wunsch durchsetzen",
+     "Der Drucker passt nirgendwo hin"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "Die schlechte Verbindung",
+  "titulo_pt": "A ligação ruim",
+  "lugar": "Hannover",
+  "nomes": [
+   "Cornelia",
+   "Rolf"
+  ],
+  "vozes": {
+   "Cornelia": "f",
+   "Rolf": "m",
+   "Kunde": "m"
   },
-  {
-    "id": "reunioes-b1-03", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "relato",
-    "titulo": "Was heißt zeitnah?", "titulo_pt": "O que é “em breve”?", "lugar": "Bielefeld", "nomes": ["Friederike"],
-    "vozes": { "Friederike": "f" },
-    "paragrafos": [
-      { "f": [["Friederike schreibt in unserem Verlag seit sechs Jahren die Protokolle.", "Friederike faz há seis anos as atas da nossa editora."], ["Sie hat viele Sätze gesammelt, die mit „Man müsste mal“ anfangen.", "Ela já colecionou muitas frases que começam com “A gente precisava um dia”."], ["Das beliebteste Wort unserer Chefin ist aber „zeitnah“.", "Mas a palavra preferida da nossa chefe é “zeitnah”, ou seja, “em breve”."], ["Die neuen Kataloge sollen zeitnah fertig sein, die kaputte Heizung wird zeitnah repariert.", "Os catálogos novos devem ficar prontos em breve, o aquecimento quebrado vai ser consertado em breve."], ["Am Montag legte Friederike plötzlich den Stift hin.", "Na segunda, Friederike de repente largou a caneta."]] },
-      { "q": "Friederike", "f": [["Entschuldigung, was verstehen wir eigentlich unter „zeitnah“?", "Desculpem, o que a gente entende, afinal, por “em breve”?"]] },
-      { "f": [["Der Vertrieb sagte sofort: „Bis Freitag.“", "O pessoal de vendas disse na hora: “Até sexta.”"], ["Die Grafik dachte an den Herbst.", "A turma do design estava pensando no outono."], ["Der Hausmeister, der nur wegen der Heizung dabei war, sagte: „Nach meiner Rente.“", "O zelador, que só estava ali por causa do aquecimento, disse: “Depois que eu me aposentar.”"], ["Friederike stand auf und ging zur Tafel.", "Friederike se levantou e foi até o quadro."], ["Sie schrieb in großen Buchstaben: zeitnah = 14. März.", "Escreveu em letras grandes: em breve = 14 de março."]] },
-      { "q": "Friederike", "f": [["Wer nicht einverstanden ist, kann bis gestern widersprechen.", "Quem não concordar pode se manifestar até ontem."]] },
-      { "f": [["Es war sehr still, und dann meldete sich die Chefin.", "Ficou um silêncio enorme, e então a chefe pediu a palavra."], ["Sie fand den Vorschlag gut, nur nicht für diese Woche.", "Ela achou a proposta boa, só não para esta semana."], ["Die Tafel wurde seitdem nicht mehr gewischt.", "Desde então o quadro não foi mais apagado."]] }
-    ],
-    "palavras": [{ "t": "Protokolle", "pt": "atas" }, { "t": "zeitnah", "pt": "em breve" }, { "t": "Vertrieb", "pt": "setor de vendas" }, { "t": "widersprechen", "pt": "discordar" }, { "t": "Vorschlag", "pt": "proposta" }, { "t": "gewischt", "pt": "apagado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was stört Friederike?", "o": ["Eine Heizung, die zu laut ist", "Ein Protokoll, das niemand liest", "Ein Wort, das jeder anders versteht"], "c": 2, "onde": 5 },
-      { "tipo": "detalhe", "q": "Wer denkt bei „zeitnah“ an den Herbst?", "o": ["Die Grafik", "Der Vertrieb", "Der Hausmeister"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Warum kann niemand mehr widersprechen?", "o": ["Die Chefin hat es verboten", "Die Frist liegt in der Vergangenheit", "Die Sitzung ist schon beendet"], "c": 1, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Die Agentur wartete seit Tagen auf eine Antwort des wichtigsten Kunden.",
+      "A agência esperava havia dias uma resposta do cliente mais importante."
+     ],
+     [
+      "Endlich erschien er auf dem Bildschirm, allerdings aus einem fahrenden Zug.",
+      "Enfim ele apareceu na tela, só que de um trem em movimento."
+     ]
     ]
+   },
+   {
+    "q": "Kunde",
+    "f": [
+     [
+      "Ich will es kurz machen: Das Budget wird … gekürzt.",
+      "Vou ser breve: o orçamento vai… ser cortado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dann blieb das Bild stehen und der Ton war weg.",
+      "Aí a imagem congelou e o som sumiu."
+     ]
+    ]
+   },
+   {
+    "q": "Cornelia",
+    "f": [
+     [
+      "Gekürzt! Dann können wir die Praktikantin nicht behalten.",
+      "Cortado! Então não vai dar para ficar com a estagiária."
+     ]
+    ]
+   },
+   {
+    "q": "Rolf",
+    "f": [
+     [
+      "Und die neuen Stühle schicken wir gleich zurück.",
+      "E as cadeiras novas a gente já devolve."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "In zehn Minuten strichen sie die Reise, den Obstkorb und die Weihnachtsfeier.",
+      "Em dez minutos eles cortaram a viagem, a cesta de frutas e a festa de Natal."
+     ],
+     [
+      "Cornelia überlegte schon, ob sie selbst auf Stunden verzichten sollte.",
+      "Cornelia já pensava se ela mesma devia abrir mão de horas."
+     ],
+     [
+      "Da knackte es, und der Kunde war wieder da.",
+      "Aí deu um estalo, e o cliente voltou."
+     ]
+    ]
+   },
+   {
+    "q": "Cornelia",
+    "f": [
+     [
+      "Könnten Sie das bitte wiederholen? Sie waren kurz weg.",
+      "O senhor poderia repetir, por favor? A ligação caiu um instante."
+     ]
+    ]
+   },
+   {
+    "q": "Kunde",
+    "f": [
+     [
+      "Gern. Das Budget wird nicht gekürzt.",
+      "Claro. O orçamento não vai ser cortado."
+     ]
+    ]
+   },
+   {
+    "q": "Rolf",
+    "f": [
+     [
+      "Nicht? Habe ich Sie richtig verstanden: nicht?",
+      "Não? Eu entendi certo: não?"
+     ]
+    ]
+   },
+   {
+    "q": "Kunde",
+    "f": [
+     [
+      "Ich habe gesagt: nicht! Ist bei Ihnen alles in Ordnung?",
+      "Eu disse: não! Está tudo bem com vocês?"
+     ],
+     [
+      "Sie sehen alle so blass aus.",
+      "Vocês estão todos tão pálidos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cornelia nickte tapfer und holte unauffällig den Obstkorb zurück.",
+      "Cornelia fez que sim com bravura e, discretamente, trouxe de volta a cesta de frutas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gekürzt",
+    "pt": "cortado"
+   },
+   {
+    "t": "behalten",
+    "pt": "manter"
+   },
+   {
+    "t": "strichen",
+    "pt": "riscaram"
+   },
+   {
+    "t": "verzichten",
+    "pt": "abrir mão"
+   },
+   {
+    "t": "blass",
+    "pt": "pálidos"
+   },
+   {
+    "t": "tapfer",
+    "pt": "com bravura"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was löst die Panik aus?",
+    "o": [
+     "Ein Satz, von dem ein Wort fehlt",
+     "Eine Rechnung, die niemand bezahlt hat",
+     "Ein Kunde, der die Agentur wechselt"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Von wo spricht der Kunde?",
+    "o": [
+     "Aus seinem Büro",
+     "Aus einem Zug",
+     "Aus einem Café"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum holt Cornelia den Obstkorb zurück?",
+    "o": [
+     "Der Kunde möchte etwas essen",
+     "Die Praktikantin hat ihn bestellt",
+     "Es muss doch nichts gespart werden"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "Was heißt zeitnah?",
+  "titulo_pt": "O que é “em breve”?",
+  "lugar": "Bielefeld",
+  "nomes": [
+   "Friederike"
+  ],
+  "vozes": {
+   "Friederike": "f"
   },
-  {
-    "id": "reunioes-b1-04", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "relato",
-    "titulo": "Ohne Stühle", "titulo_pt": "Sem cadeiras", "lugar": "Chemnitz", "nomes": ["Alfons"],
-    "vozes": { "Chefin": "f", "Alfons": "m" },
-    "paragrafos": [
-      { "f": [["Unsere neue Chefin hatte in einem Buch gelesen, dass Sitzungen im Stehen kürzer sind.", "A nova chefe tinha lido num livro que reuniões em pé são mais curtas."], ["Also wurden am Wochenende alle Stühle aus dem Konferenzraum getragen.", "Então, no fim de semana, todas as cadeiras foram tiradas da sala de reuniões."], ["Am Montag standen zwölf Leute im Kreis und wussten nicht, wohin mit den Händen.", "Na segunda, doze pessoas estavam em círculo sem saber o que fazer com as mãos."]] },
-      { "q": "Chefin", "f": [["Sie werden sehen: In zehn Minuten sind wir fertig.", "Vocês vão ver: em dez minutos a gente termina."]] },
-      { "f": [["Da ging die Tür auf.", "Nisso, a porta se abriu."], ["Alfons, der seit dreißig Jahren in der Buchhaltung arbeitet, kam mit seinem Campingstuhl herein.", "Alfons, que trabalha há trinta anos na contabilidade, entrou com sua cadeira de camping."], ["Er klappte ihn auf, setzte sich und packte ein Leberwurstbrot aus.", "Abriu a cadeira, sentou e desembrulhou um pão com patê de fígado."]] },
-      { "q": "Alfons", "f": [["Lassen Sie sich nicht stören.", "Não se incomodem comigo."], ["Ich habe den ganzen Vormittag Zeit.", "Tenho a manhã inteira."]] },
-      { "f": [["Die Sitzung dauerte an diesem Tag anderthalb Stunden.", "Naquele dia a reunião durou uma hora e meia."], ["Jedes Mal, wenn jemand zum Ende kommen wollte, hatte Alfons noch eine Frage.", "Toda vez que alguém queria encerrar, Alfons tinha mais uma pergunta."], ["„Und was genau ist mit Punkt vier gemeint?“", "“E o que exatamente se quer dizer com o item quatro?”"], ["Eine Woche später hatten fünf Kollegen einen Hocker dabei.", "Uma semana depois, cinco colegas tinham levado um banquinho."], ["Inzwischen steht im Konferenzraum ein Sofa, und die Chefin sitzt in der Mitte.", "Hoje há um sofá na sala de reuniões, e a chefe senta no meio."]] }
-    ],
-    "palavras": [{ "t": "Sitzungen", "pt": "reuniões" }, { "t": "Kreis", "pt": "círculo" }, { "t": "klappte", "pt": "abriu" }, { "t": "stören", "pt": "incomodar" }, { "t": "anderthalb", "pt": "uma e meia" }, { "t": "Hocker", "pt": "banquinho" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was will die Chefin erreichen?", "o": ["Mehr Bewegung für die Gesundheit", "Kürzere Sitzungen", "Einen größeren Konferenzraum"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Was bringt Alfons mit?", "o": ["Einen Campingstuhl", "Ein Buch über Sitzungen", "Ein kleines Sofa"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Wie endet der Versuch der Chefin?", "o": ["Sie verbietet das Essen im Raum", "Alfons muss an den Sitzungen nicht teilnehmen", "Am Ende sitzen alle bequemer als vorher"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Friederike schreibt in unserem Verlag seit sechs Jahren die Protokolle.",
+      "Friederike faz há seis anos as atas da nossa editora."
+     ],
+     [
+      "Sie hat viele Sätze gesammelt, die mit „Man müsste mal“ anfangen.",
+      "Ela já colecionou muitas frases que começam com “A gente devia um dia desses”."
+     ],
+     [
+      "Das beliebteste Wort unserer Chefin ist aber „zeitnah“.",
+      "Mas a palavra preferida da nossa chefe é “zeitnah”, ou seja, “em breve”."
+     ],
+     [
+      "Die neuen Kataloge sollen zeitnah fertig sein, die kaputte Heizung wird zeitnah repariert.",
+      "Os catálogos novos devem ficar prontos em breve, o aquecimento quebrado vai ser consertado em breve."
+     ],
+     [
+      "Am Montag legte Friederike plötzlich den Stift hin.",
+      "Na segunda, Friederike de repente largou a caneta."
+     ]
     ]
+   },
+   {
+    "q": "Friederike",
+    "f": [
+     [
+      "Entschuldigung, was verstehen wir eigentlich unter „zeitnah“?",
+      "Desculpem, o que a gente entende, afinal, por “em breve”?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Vertrieb sagte sofort: „Bis Freitag.“",
+      "O pessoal de vendas disse na hora: “Até sexta.”"
+     ],
+     [
+      "Die Grafik dachte an den Herbst.",
+      "A turma do design estava pensando no outono."
+     ],
+     [
+      "Der Hausmeister, der nur wegen der Heizung dabei war, sagte: „Nach meiner Rente.“",
+      "O zelador, que só estava ali por causa do aquecimento, disse: “Depois que eu me aposentar.”"
+     ],
+     [
+      "Friederike stand auf und ging zur Tafel.",
+      "Friederike se levantou e foi até o quadro."
+     ],
+     [
+      "Sie schrieb in großen Buchstaben: zeitnah = 14. März.",
+      "Escreveu em letras grandes: em breve = 14 de março."
+     ]
+    ]
+   },
+   {
+    "q": "Friederike",
+    "f": [
+     [
+      "Wer nicht einverstanden ist, kann bis gestern widersprechen.",
+      "Quem não concordar pode se manifestar até ontem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Es war sehr still, und dann meldete sich die Chefin.",
+      "Ficou um silêncio enorme, e então a chefe pediu a palavra."
+     ],
+     [
+      "Sie fand den Vorschlag gut, nur nicht für diese Woche.",
+      "Ela achou a proposta boa, só não para esta semana."
+     ],
+     [
+      "Die Tafel wurde seitdem nicht mehr gewischt.",
+      "Desde então o quadro não foi mais apagado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Protokolle",
+    "pt": "atas"
+   },
+   {
+    "t": "zeitnah",
+    "pt": "em breve"
+   },
+   {
+    "t": "Vertrieb",
+    "pt": "setor de vendas"
+   },
+   {
+    "t": "widersprechen",
+    "pt": "discordar"
+   },
+   {
+    "t": "Vorschlag",
+    "pt": "proposta"
+   },
+   {
+    "t": "gewischt",
+    "pt": "apagado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was stört Friederike?",
+    "o": [
+     "Eine Heizung, die zu laut ist",
+     "Ein Protokoll, das niemand liest",
+     "Ein Wort, das jeder anders versteht"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wer denkt bei „zeitnah“ an den Herbst?",
+    "o": [
+     "Die Grafik",
+     "Der Vertrieb",
+     "Der Hausmeister"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum kann niemand mehr widersprechen?",
+    "o": [
+     "Die Chefin hat es verboten",
+     "Die Frist liegt in der Vergangenheit",
+     "Die Sitzung ist schon beendet"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "Ohne Stühle",
+  "titulo_pt": "Sem cadeiras",
+  "lugar": "Chemnitz",
+  "nomes": [
+   "Alfons"
+  ],
+  "vozes": {
+   "Chefin": "f",
+   "Alfons": "m"
   },
-  {
-    "id": "reunioes-b1-05", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "mensagem",
-    "titulo": "Was du verpasst hast", "titulo_pt": "O que você perdeu", "lugar": "Mannheim", "nomes": ["Hendrik", "Birgit"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Liebe Birgit,", "Querida Birgit,"]] },
-      { "f": [["du wolltest wissen, was gestern in der Teamsitzung passiert ist.", "você queria saber o que aconteceu ontem na reunião de equipe."], ["Ich habe mitgeschrieben, so gut ich konnte.", "Anotei como pude."], ["Erstens: Der Dienstplan für den Sommer wird erst im Mai gemacht.", "Primeiro: a escala do verão só vai ser feita em maio."], ["Wer früher Urlaub braucht, soll es schriftlich melden.", "Quem precisar de férias antes deve pedir por escrito."], ["Zweitens haben wir lange über die neue Kasse gestritten.", "Segundo: a gente brigou um bom tempo por causa do caixa novo."], ["Ich habe zweimal nachgefragt, was mit „einfacher“ gemeint ist, aber niemand konnte es erklären.", "Perguntei duas vezes o que queriam dizer com “mais simples”, mas ninguém soube explicar."], ["Drittens soll jemand die nächste Sitzung leiten, weil die Chefin dann auf einer Messe ist.", "Terceiro: alguém tem que conduzir a próxima reunião, porque a chefe vai estar numa feira."]] },
-      { "f": [["Das wollte keiner machen.", "Ninguém quis."], ["Alle haben plötzlich sehr genau auf ihre Schuhe geschaut.", "De repente todo mundo começou a olhar com muita atenção para os próprios sapatos."], ["Dann hat jemand gefragt, wer eigentlich heute fehlt.", "Aí alguém perguntou quem é que estava faltando hoje."], ["Es wurde sofort und einstimmig entschieden.", "Foi decidido na hora, por unanimidade."], ["Herzlichen Glückwunsch, du leitest am Donnerstag um neun.", "Meus parabéns: você conduz a reunião quinta às nove."], ["Ich würde dir gern helfen, aber leider habe ich da einen Zahnarzttermin.", "Eu adoraria te ajudar, mas infelizmente tenho dentista nesse horário."], ["Ich habe ihn gleich nach der Sitzung ausgemacht.", "Marquei logo depois da reunião."]] },
-      { "f": [["Viele Grüße", "Um abraço,"], ["Hendrik", "Hendrik"]] }
-    ],
-    "palavras": [{ "t": "schriftlich", "pt": "por escrito" }, { "t": "gestritten", "pt": "discutimos" }, { "t": "leiten", "pt": "conduzir" }, { "t": "einstimmig", "pt": "por unanimidade" }, { "t": "ausgemacht", "pt": "marquei" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Warum schreibt Hendrik an Birgit?", "o": ["Sie hat die neue Kasse bestellt", "Sie fährt zu einer Messe", "Sie war nicht in der Sitzung"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Wann wird der Sommerplan gemacht?", "o": ["Am Donnerstag", "Im Mai", "Nach der Messe"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Warum hat Hendrik jetzt einen Zahnarzttermin?", "o": ["Er will Birgit nicht helfen müssen", "Er hat seit der Sitzung Schmerzen", "Der Zahnarzt hat ihn selbst angerufen"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Unsere neue Chefin hatte in einem Buch gelesen, dass Sitzungen im Stehen kürzer sind.",
+      "A nova chefe tinha lido num livro que reuniões em pé são mais curtas."
+     ],
+     [
+      "Also wurden am Wochenende alle Stühle aus dem Konferenzraum getragen.",
+      "Então, no fim de semana, todas as cadeiras foram tiradas da sala de reuniões."
+     ],
+     [
+      "Am Montag standen zwölf Leute im Kreis und wussten nicht, wohin mit den Händen.",
+      "Na segunda, doze pessoas estavam em círculo sem saber o que fazer com as mãos."
+     ]
     ]
+   },
+   {
+    "q": "Chefin",
+    "f": [
+     [
+      "Sie werden sehen: In zehn Minuten sind wir fertig.",
+      "Vocês vão ver: em dez minutos a gente termina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Da ging die Tür auf.",
+      "Nisso, a porta se abriu."
+     ],
+     [
+      "Alfons, der seit dreißig Jahren in der Buchhaltung arbeitet, kam mit seinem Campingstuhl herein.",
+      "Alfons, que trabalha há trinta anos na contabilidade, entrou com sua cadeira de camping."
+     ],
+     [
+      "Er klappte ihn auf, setzte sich und packte ein Leberwurstbrot aus.",
+      "Abriu a cadeira, sentou e desembrulhou um pão com patê de fígado."
+     ]
+    ]
+   },
+   {
+    "q": "Alfons",
+    "f": [
+     [
+      "Lassen Sie sich nicht stören.",
+      "Não se incomodem comigo."
+     ],
+     [
+      "Ich habe den ganzen Vormittag Zeit.",
+      "Tenho a manhã inteira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Sitzung dauerte an diesem Tag anderthalb Stunden.",
+      "Naquele dia a reunião durou uma hora e meia."
+     ],
+     [
+      "Jedes Mal, wenn jemand zum Ende kommen wollte, hatte Alfons noch eine Frage.",
+      "Toda vez que alguém queria encerrar, Alfons tinha mais uma pergunta."
+     ],
+     [
+      "„Und was genau ist mit Punkt vier gemeint?“",
+      "“E o que exatamente se quer dizer com o item quatro?”"
+     ],
+     [
+      "Eine Woche später hatten fünf Kollegen einen Hocker dabei.",
+      "Uma semana depois, cinco colegas tinham levado um banquinho."
+     ],
+     [
+      "Inzwischen steht im Konferenzraum ein Sofa, und die Chefin sitzt in der Mitte.",
+      "Hoje há um sofá na sala de reuniões, e a chefe senta no meio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Sitzungen",
+    "pt": "reuniões"
+   },
+   {
+    "t": "Kreis",
+    "pt": "círculo"
+   },
+   {
+    "t": "klappte",
+    "pt": "abriu"
+   },
+   {
+    "t": "stören",
+    "pt": "incomodar"
+   },
+   {
+    "t": "anderthalb",
+    "pt": "uma e meia"
+   },
+   {
+    "t": "Hocker",
+    "pt": "banquinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was will die Chefin erreichen?",
+    "o": [
+     "Mehr Bewegung für die Gesundheit",
+     "Kürzere Sitzungen",
+     "Einen größeren Konferenzraum"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was bringt Alfons mit?",
+    "o": [
+     "Einen Campingstuhl",
+     "Ein Buch über Sitzungen",
+     "Ein kleines Sofa"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie endet der Versuch der Chefin?",
+    "o": [
+     "Sie verbietet das Essen im Raum",
+     "Alfons muss an den Sitzungen nicht teilnehmen",
+     "Am Ende sitzen alle bequemer als vorher"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "mensagem",
+  "titulo": "Was du verpasst hast",
+  "titulo_pt": "O que você perdeu",
+  "lugar": "Mannheim",
+  "nomes": [
+   "Hendrik",
+   "Birgit"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Birgit,",
+      "Querida Birgit,"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "du wolltest wissen, was gestern in der Teamsitzung passiert ist.",
+      "você queria saber o que aconteceu ontem na reunião de equipe."
+     ],
+     [
+      "Ich habe mitgeschrieben, so gut ich konnte.",
+      "Anotei como pude."
+     ],
+     [
+      "Erstens: Der Dienstplan für den Sommer wird erst im Mai gemacht.",
+      "Primeiro: a escala do verão só vai ser feita em maio."
+     ],
+     [
+      "Wer früher Urlaub braucht, soll es schriftlich melden.",
+      "Quem precisar de férias antes deve pedir por escrito."
+     ],
+     [
+      "Zweitens haben wir lange über die neue Kasse gestritten.",
+      "Segundo: a gente brigou um bom tempo por causa do caixa novo."
+     ],
+     [
+      "Ich habe zweimal nachgefragt, was mit „einfacher“ gemeint ist, aber niemand konnte es erklären.",
+      "Perguntei duas vezes o que queriam dizer com “mais simples”, mas ninguém soube explicar."
+     ],
+     [
+      "Drittens soll jemand die nächste Sitzung leiten, weil die Chefin dann auf einer Messe ist.",
+      "Terceiro: alguém tem que conduzir a próxima reunião, porque a chefe vai estar numa feira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Das wollte keiner machen.",
+      "Ninguém quis."
+     ],
+     [
+      "Alle haben plötzlich sehr genau auf ihre Schuhe geschaut.",
+      "De repente todo mundo começou a olhar com muita atenção para os próprios sapatos."
+     ],
+     [
+      "Dann hat jemand gefragt, wer eigentlich heute fehlt.",
+      "Aí alguém perguntou quem é que estava faltando hoje."
+     ],
+     [
+      "Es wurde sofort und einstimmig entschieden.",
+      "Foi decidido na hora, por unanimidade."
+     ],
+     [
+      "Herzlichen Glückwunsch, du leitest am Donnerstag um neun.",
+      "Meus parabéns: você conduz a reunião quinta às nove."
+     ],
+     [
+      "Ich würde dir gern helfen, aber leider habe ich da einen Zahnarzttermin.",
+      "Eu adoraria te ajudar, mas infelizmente tenho dentista nesse horário."
+     ],
+     [
+      "Ich habe ihn gleich nach der Sitzung ausgemacht.",
+      "Marquei logo depois da reunião."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viele Grüße",
+      "Um abraço,"
+     ],
+     [
+      "Hendrik",
+      "Hendrik"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "schriftlich",
+    "pt": "por escrito"
+   },
+   {
+    "t": "gestritten",
+    "pt": "discutimos"
+   },
+   {
+    "t": "leiten",
+    "pt": "conduzir"
+   },
+   {
+    "t": "einstimmig",
+    "pt": "por unanimidade"
+   },
+   {
+    "t": "ausgemacht",
+    "pt": "marquei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum schreibt Hendrik an Birgit?",
+    "o": [
+     "Sie hat die neue Kasse bestellt",
+     "Sie fährt zu einer Messe",
+     "Sie war nicht in der Sitzung"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann wird der Sommerplan gemacht?",
+    "o": [
+     "Am Donnerstag",
+     "Im Mai",
+     "Nach der Messe"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum hat Hendrik jetzt einen Zahnarzttermin?",
+    "o": [
+     "Er will Birgit nicht helfen müssen",
+     "Er hat seit der Sitzung Schmerzen",
+     "Der Zahnarzt hat ihn selbst angerufen"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "instrucoes",
+  "titulo": "Regeln für unsere Besprechungen",
+  "titulo_pt": "Regras para as nossas reuniões",
+  "lugar": "Mannheim",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Für alle, die neu bei uns sind, und für alle, die es vergessen haben.",
+      "Para quem é novo aqui e para quem esqueceu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Erstens: Wir fangen pünktlich an, auch wenn die Brötchen noch nicht da sind.",
+      "Primeiro: começamos na hora, mesmo que os pãezinhos ainda não tenham chegado."
+     ],
+     [
+      "Zweitens: Wer etwas nicht versteht, fragt sofort und nicht erst auf dem Flur.",
+      "Segundo: quem não entender alguma coisa pergunta na hora, e não depois no corredor."
+     ],
+     [
+      "Sagen Sie ruhig: „Könnten Sie das bitte noch einmal erklären?“",
+      "Pode dizer sem medo: “Você poderia explicar de novo, por favor?”"
+     ],
+     [
+      "Drittens: Abkürzungen werden beim ersten Mal ausgesprochen.",
+      "Terceiro: siglas são ditas por extenso na primeira vez."
+     ],
+     [
+      "Ein Kollege dachte ein halbes Jahr lang, dass „KW“ ein Kunde namens Weber ist.",
+      "Um colega passou meio ano achando que “KW”, a semana do calendário, era um cliente chamado Weber."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viertens: Am Ende wiederholt eine Person, wer was bis wann macht.",
+      "Quarto: no fim, uma pessoa repete quem faz o quê e até quando."
+     ],
+     [
+      "Zum Beispiel so: „Habe ich richtig verstanden, dass Sie das Angebot bis Freitag schicken?“",
+      "Por exemplo: “Entendi direito que o senhor envia a proposta até sexta?”"
+     ],
+     [
+      "Fünftens: „Ich kümmere mich drum“ ist nur gültig, wenn ein Datum dabei ist.",
+      "Quinto: “Deixa comigo” só vale se vier com uma data."
+     ],
+     [
+      "Sechstens: Nach einer Stunde darf jeder aufstehen und gehen, ohne sich zu entschuldigen.",
+      "Sexto: depois de uma hora, qualquer um pode se levantar e sair sem pedir desculpa."
+     ],
+     [
+      "Siebtens: Diese Regeln wurden in einer Sitzung beschlossen, die drei Stunden gedauert hat.",
+      "Sétimo: estas regras foram aprovadas numa reunião que durou três horas."
+     ],
+     [
+      "Bitte fragen Sie nicht, wie das passieren konnte.",
+      "Por favor, não perguntem como isso pôde acontecer."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Flur",
+    "pt": "corredor"
+   },
+   {
+    "t": "Abkürzungen",
+    "pt": "siglas"
+   },
+   {
+    "t": "Angebot",
+    "pt": "proposta"
+   },
+   {
+    "t": "gültig",
+    "pt": "válido"
+   },
+   {
+    "t": "beschlossen",
+    "pt": "aprovadas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Für wen sind diese Regeln gedacht?",
+    "o": [
+     "Für die Mitarbeiter, die an Sitzungen teilnehmen",
+     "Für Kunden, die ein Angebot bekommen",
+     "Für Leute, die sich um eine Stelle bewerben"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann ist „Ich kümmere mich drum“ gültig?",
+    "o": [
+     "Wenn die Chefin zustimmt",
+     "Wenn es im Flur gesagt wird",
+     "Wenn ein Datum genannt wird"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was ist an der letzten Regel komisch?",
+    "o": [
+     "Niemand darf vor drei Stunden gehen",
+     "Beim Beschluss wurde die eigene Idee missachtet",
+     "Die Regeln gelten nur eine Stunde"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "noticia",
+  "titulo": "Erst lesen, dann reden",
+  "titulo_pt": "Primeiro ler, depois falar",
+  "lugar": "Hamburg",
+  "nomes": [
+   "Clemens"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Aus der Hauszeitung der Hafenwerft: Seit drei Monaten beginnt jede Planungssitzung mit zehn Minuten Stille.",
+      "Do jornal interno do estaleiro: há três meses, toda reunião de planejamento começa com dez minutos de silêncio."
+     ],
+     [
+      "In dieser Zeit lesen alle die Unterlagen, über die später gesprochen wird.",
+      "Nesse tempo, todos leem os documentos que depois vão ser discutidos."
+     ],
+     [
+      "Die Idee stammt von einer jungen Schweißerin, die genug von Fragen hatte, die schon auf Seite eins beantwortet waren.",
+      "A ideia é de uma jovem soldadora, cansada de perguntas que a página um já respondia."
+     ],
+     [
+      "Am Anfang gab es im ganzen Betrieb Widerstand.",
+      "No começo houve resistência na empresa inteira."
+     ],
+     [
+      "Ein Meister erklärte: „Ich bin hier zum Arbeiten und nicht in einer Bibliothek.“",
+      "Um chefe de oficina declarou: “Estou aqui para trabalhar, não numa biblioteca.”"
+     ],
+     [
+      "Heute möchte auch er nicht mehr darauf verzichten.",
+      "Hoje nem ele quer abrir mão disso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Sitzungen dauern jetzt im Durchschnitt nur noch 35 statt 60 Minuten.",
+      "As reuniões agora duram em média só 35 minutos, em vez de 60."
+     ],
+     [
+      "Werftleiter Clemens Hagen zeigt sich zufrieden.",
+      "O diretor do estaleiro, Clemens Hagen, se mostra satisfeito."
+     ],
+     [
+      "„Früher habe ich oft gefragt: Was genau meinen Sie damit?“, sagt er.",
+      "“Antes eu perguntava muito: o que exatamente você quer dizer com isso?”, diz ele."
+     ],
+     [
+      "„Heute weiß ich es schon vorher.“",
+      "“Hoje eu já sei antes.”"
+     ],
+     [
+      "Auf die Frage, ob er die Unterlagen früher nicht gelesen habe, überlegte er lange.",
+      "Perguntado se antes não lia os documentos, ele pensou um bom tempo."
+     ],
+     [
+      "Dann bat er darum, die nächste Frage zu stellen.",
+      "Depois pediu que se passasse à próxima pergunta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Werftleiter",
+    "pt": "diretor do estaleiro"
+   },
+   {
+    "t": "Schweißerin",
+    "pt": "soldadora"
+   },
+   {
+    "t": "Widerstand",
+    "pt": "resistência"
+   },
+   {
+    "t": "Meister",
+    "pt": "chefe de oficina"
+   },
+   {
+    "t": "Durchschnitt",
+    "pt": "média"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist neu in den Sitzungen?",
+    "o": [
+     "Jede Sitzung findet in der Bibliothek statt",
+     "Zuerst wird gemeinsam still gelesen",
+     "Nur die Meister dürfen Fragen stellen"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Von wem stammt die Idee?",
+    "o": [
+     "Vom Werftleiter",
+     "Von einem Meister",
+     "Von einer Schweißerin"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was verrät die Reaktion des Werftleiters?",
+    "o": [
+     "Er las die Unterlagen früher wohl nicht",
+     "Er ist mit der neuen Regel unzufrieden",
+     "Er hat die Frage akustisch nicht verstanden"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "Nachts an der Rezeption",
+  "titulo_pt": "Madrugada na recepção",
+  "lugar": "Frankfurt",
+  "nomes": [
+   "Gabi"
+  ],
+  "vozes": {
+   "Gabi": "f",
+   "Direktor": "m"
   },
-  {
-    "id": "reunioes-b1-06", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "instrucoes",
-    "titulo": "Regeln für unsere Besprechungen", "titulo_pt": "Regras para as nossas reuniões", "lugar": "Mannheim", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Für alle, die neu bei uns sind, und für alle, die es vergessen haben.", "Para quem é novo aqui e para quem esqueceu."]] },
-      { "f": [["Erstens: Wir fangen pünktlich an, auch wenn die Brötchen noch nicht da sind.", "Primeiro: começamos na hora, mesmo que os pãezinhos ainda não tenham chegado."], ["Zweitens: Wer etwas nicht versteht, fragt sofort und nicht erst auf dem Flur.", "Segundo: quem não entender alguma coisa pergunta na hora, e não depois no corredor."], ["Sagen Sie ruhig: „Könnten Sie das bitte noch einmal erklären?“", "Pode dizer sem medo: “Você poderia explicar de novo, por favor?”"], ["Drittens: Abkürzungen werden beim ersten Mal ausgesprochen.", "Terceiro: siglas são ditas por extenso na primeira vez."], ["Ein Kollege dachte ein halbes Jahr lang, dass „KW“ ein Kunde namens Weber ist.", "Um colega passou meio ano achando que “KW”, a semana do calendário, era um cliente chamado Weber."]] },
-      { "f": [["Viertens: Am Ende wiederholt eine Person, wer was bis wann macht.", "Quarto: no fim, uma pessoa repete quem faz o quê e até quando."], ["Zum Beispiel so: „Habe ich richtig verstanden, dass Sie das Angebot bis Freitag schicken?“", "Por exemplo: “Entendi direito que o senhor envia a proposta até sexta?”"], ["Fünftens: „Ich kümmere mich drum“ ist nur gültig, wenn ein Datum dabei ist.", "Quinto: “Deixa comigo” só vale se vier com uma data."], ["Sechstens: Nach einer Stunde darf jeder aufstehen und gehen, ohne sich zu entschuldigen.", "Sexto: depois de uma hora, qualquer um pode se levantar e sair sem pedir desculpa."], ["Siebtens: Diese Regeln wurden in einer Sitzung beschlossen, die drei Stunden gedauert hat.", "Sétimo: estas regras foram aprovadas numa reunião que durou três horas."], ["Bitte fragen Sie nicht, wie das passieren konnte.", "Por favor, não perguntem como isso pôde acontecer."]] }
-    ],
-    "palavras": [{ "t": "Flur", "pt": "corredor" }, { "t": "Abkürzungen", "pt": "siglas" }, { "t": "Angebot", "pt": "proposta" }, { "t": "gültig", "pt": "válido" }, { "t": "beschlossen", "pt": "aprovadas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Für wen sind diese Regeln gedacht?", "o": ["Für die Mitarbeiter, die an Sitzungen teilnehmen", "Für Kunden, die ein Angebot bekommen", "Für Leute, die sich um eine Stelle bewerben"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Wann ist „Ich kümmere mich drum“ gültig?", "o": ["Wenn die Chefin zustimmt", "Wenn es im Flur gesagt wird", "Wenn ein Datum genannt wird"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Was ist an der letzten Regel komisch?", "o": ["Niemand darf vor drei Stunden gehen", "Beim Beschluss wurde die eigene Idee missachtet", "Die Regeln gelten nur eine Stunde"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Frau Sander, haben Sie schon einmal in einem Hotel gearbeitet?",
+      "Senhora Sander, já trabalhou em hotel?"
+     ]
     ]
+   },
+   {
+    "q": "Gabi",
+    "f": [
+     [
+      "Nein. Ich habe achtzehn Jahre lang in einer Apotheke den Notdienst gemacht.",
+      "Não. Fiz plantão de farmácia durante dezoito anos."
+     ],
+     [
+      "Und nennen Sie mich ruhig Gabi.",
+      "E pode me chamar de Gabi."
+     ]
+    ]
+   },
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Gut, Gabi. Warum möchten Sie wechseln?",
+      "Certo, Gabi. Por que quer mudar?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabi",
+    "f": [
+     [
+      "Die Apotheke wird im März geschlossen.",
+      "A farmácia vai fechar em março."
+     ],
+     [
+      "Außerdem bin ich nachts wacher als am Tag.",
+      "Além disso, fico mais desperta de noite que de dia."
+     ]
+    ]
+   },
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Was machen Sie, wenn um drei Uhr ein Gast schimpft?",
+      "O que a senhora faz se um hóspede reclamar aos gritos às três da manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabi",
+    "f": [
+     [
+      "Ich höre zu, bis er müde wird.",
+      "Escuto até ele cansar."
+     ],
+     [
+      "Das dauert selten länger als sieben Minuten.",
+      "Raramente passa de sete minutos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Direktor, der selbst sehr gern schimpfte, schaute sie nachdenklich an.",
+      "O diretor, que também adorava reclamar, olhou para ela pensativo."
+     ]
+    ]
+   },
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Haben Sie noch Fragen an mich?",
+      "Tem alguma pergunta para mim?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabi",
+    "f": [
+     [
+      "Ich hätte nur eine. Wer kocht nachts den Kaffee?",
+      "Só uma. Quem faz o café de madrugada?"
+     ]
+    ]
+   },
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Der Nachtportier selbst, mit dem Automaten dort drüben.",
+      "O próprio porteiro da noite, naquela máquina ali."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Gabi stand auf, probierte einen Schluck und verzog das Gesicht.",
+      "Gabi se levantou, provou um gole e fez uma careta."
+     ]
+    ]
+   },
+   {
+    "q": "Gabi",
+    "f": [
+     [
+      "Dann nehme ich die Stelle, aber ich bringe meine eigene Maschine mit.",
+      "Então aceito a vaga, mas trago a minha própria cafeteira."
+     ]
+    ]
+   },
+   {
+    "q": "Direktor",
+    "f": [
+     [
+      "Eigentlich wollte ich Ihnen erst nächste Woche Bescheid geben.",
+      "Na verdade eu só ia lhe dar a resposta na semana que vem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Notdienst",
+    "pt": "plantão"
+   },
+   {
+    "t": "wacher",
+    "pt": "mais desperta"
+   },
+   {
+    "t": "schimpft",
+    "pt": "reclama"
+   },
+   {
+    "t": "Schluck",
+    "pt": "gole"
+   },
+   {
+    "t": "verzog",
+    "pt": "contorceu"
+   },
+   {
+    "t": "Stelle",
+    "pt": "vaga"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wofür bewirbt sich Gabi?",
+    "o": [
+     "Für eine Stelle in einer Apotheke",
+     "Für die Küche eines Restaurants",
+     "Für die Nachtschicht in einem Hotel"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum verlässt sie ihre alte Arbeit?",
+    "o": [
+     "Die Apotheke macht zu",
+     "Sie schläft nachts zu schlecht",
+     "Die Kunden schimpfen zu viel"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was überrascht den Direktor am Ende?",
+    "o": [
+     "Sie will tagsüber arbeiten",
+     "Sie sagt zu, bevor er ihr etwas anbietet",
+     "Sie findet den Lohn zu niedrig"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "Der falsche Lebenslauf",
+  "titulo_pt": "O currículo errado",
+  "lugar": "Bielefeld",
+  "nomes": [
+   "Artur"
+  ],
+  "vozes": {
+   "Artur": "m",
+   "Personalchefin": "f"
   },
-  {
-    "id": "reunioes-b1-07", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "noticia",
-    "titulo": "Erst lesen, dann reden", "titulo_pt": "Primeiro ler, depois falar", "lugar": "Hamburg", "nomes": ["Clemens"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Aus der Hauszeitung der Hafenwerft: Seit drei Monaten beginnt jede Planungssitzung mit zehn Minuten Stille.", "Do jornal interno do estaleiro: há três meses, toda reunião de planejamento começa com dez minutos de silêncio."], ["In dieser Zeit lesen alle die Unterlagen, über die später gesprochen wird.", "Nesse tempo, todos leem os documentos que depois vão ser discutidos."], ["Die Idee stammt von einer jungen Schweißerin, die genug von Fragen hatte, die schon auf Seite eins beantwortet waren.", "A ideia é de uma jovem soldadora, cansada de perguntas que a página um já respondia."], ["Am Anfang gab es im ganzen Betrieb Widerstand.", "No começo houve resistência na empresa inteira."], ["Ein Meister erklärte: „Ich bin hier zum Arbeiten und nicht in einer Bibliothek.“", "Um mestre declarou: “Estou aqui para trabalhar, não numa biblioteca.”"], ["Heute möchte auch er nicht mehr darauf verzichten.", "Hoje nem ele quer abrir mão disso."]] },
-      { "f": [["Die Sitzungen dauern jetzt im Durchschnitt nur noch 35 statt 60 Minuten.", "As reuniões agora duram em média só 35 minutos, em vez de 60."], ["Werftleiter Clemens Hagen zeigt sich zufrieden.", "O diretor do estaleiro, Clemens Hagen, se mostra satisfeito."], ["„Früher habe ich oft gefragt: Was genau meinen Sie damit?“, sagt er.", "“Antes eu perguntava muito: o que exatamente você quer dizer com isso?”, diz ele."], ["„Heute weiß ich es schon vorher.“", "“Hoje eu já sei antes.”"], ["Auf die Frage, ob er die Unterlagen früher nicht gelesen habe, überlegte er lange.", "Perguntado se antes não lia os documentos, ele pensou um bom tempo."], ["Dann bat er darum, die nächste Frage zu stellen.", "Depois pediu que se passasse à próxima pergunta."]] }
-    ],
-    "palavras": [{ "t": "Werftleiter", "pt": "diretor do estaleiro" }, { "t": "Schweißerin", "pt": "soldadora" }, { "t": "Widerstand", "pt": "resistência" }, { "t": "Meister", "pt": "mestre de obras" }, { "t": "Durchschnitt", "pt": "média" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was ist neu in den Sitzungen?", "o": ["Jede Sitzung findet in der Bibliothek statt", "Zuerst wird gemeinsam still gelesen", "Nur die Meister dürfen Fragen stellen"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Von wem stammt die Idee?", "o": ["Vom Werftleiter", "Von einem Meister", "Von einer Schweißerin"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Was verrät die Reaktion des Werftleiters?", "o": ["Er las die Unterlagen früher wohl nicht", "Er ist mit der neuen Regel unzufrieden", "Er hat die Frage akustisch nicht verstanden"], "c": 0, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "Personalchefin",
+    "f": [
+     [
+      "Ihr Lebenslauf ist beeindruckend.",
+      "Seu currículo é impressionante."
+     ],
+     [
+      "Zwölf Jahre Erfahrung, Tausende Stunden in der Luft.",
+      "Doze anos de experiência, milhares de horas no ar."
+     ]
     ]
+   },
+   {
+    "q": "Artur",
+    "f": [
+     [
+      "In der Luft? Ich habe zwölf Jahre als Bäcker gearbeitet.",
+      "No ar? Eu trabalhei doze anos como padeiro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sie sah auf das Papier, dann auf seine Hände, an denen noch etwas Mehl klebte.",
+      "Ela olhou para o papel e depois para as mãos dele, ainda com um resto de farinha."
+     ]
+    ]
+   },
+   {
+    "q": "Personalchefin",
+    "f": [
+     [
+      "Ach du liebe Zeit, das ist die Mappe des Piloten.",
+      "Minha nossa, essa é a pasta do piloto."
+     ],
+     [
+      "Entschuldigen Sie. Warum möchten Sie denn die Backstube verlassen?",
+      "Me desculpe. E por que o senhor quer deixar a padaria?"
+     ]
+    ]
+   },
+   {
+    "q": "Artur",
+    "f": [
+     [
+      "Ich möchte wechseln, weil ich endlich einmal nachts schlafen will.",
+      "Quero mudar porque quero, enfim, dormir de noite."
+     ]
+    ]
+   },
+   {
+    "q": "Personalchefin",
+    "f": [
+     [
+      "In unserem Lager beginnt die Frühschicht allerdings um fünf.",
+      "No nosso depósito, porém, o turno da manhã começa às cinco."
+     ]
+    ]
+   },
+   {
+    "q": "Artur",
+    "f": [
+     [
+      "Um fünf! Das ist für mich Ausschlafen.",
+      "Às cinco! Para mim isso é acordar tarde."
+     ]
+    ]
+   },
+   {
+    "q": "Personalchefin",
+    "f": [
+     [
+      "Gibt es etwas, das Sie mich fragen möchten?",
+      "Há algo que o senhor queira me perguntar?"
+     ]
+    ]
+   },
+   {
+    "q": "Artur",
+    "f": [
+     [
+      "Ja, zwei Dinge. Gibt es eine Kantine?",
+      "Sim, duas coisas. Tem cantina?"
+     ],
+     [
+      "Und wer stellt jetzt den Piloten ein?",
+      "E agora, quem é que vai contratar o piloto?"
+     ]
+    ]
+   },
+   {
+    "q": "Personalchefin",
+    "f": [
+     [
+      "Niemand. Wir haben gar keine Flugzeuge.",
+      "Ninguém. A gente nem tem aviões."
+     ],
+     [
+      "Er hat sich offenbar in der Firma geirrt.",
+      "Pelo visto ele errou de firma."
+     ]
+    ]
+   },
+   {
+    "q": "Artur",
+    "f": [
+     [
+      "Dann schicken Sie ihn doch in meine alte Bäckerei.",
+      "Então mande ele para a minha antiga padaria."
+     ],
+     [
+      "Dort wird ab nächstem Monat jemand gebraucht.",
+      "Lá vão precisar de alguém a partir do mês que vem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Lebenslauf",
+    "pt": "currículo"
+   },
+   {
+    "t": "beeindruckend",
+    "pt": "impressionante"
+   },
+   {
+    "t": "Mehl",
+    "pt": "farinha"
+   },
+   {
+    "t": "Frühschicht",
+    "pt": "turno da manhã"
+   },
+   {
+    "t": "Ausschlafen",
+    "pt": "dormir até tarde"
+   },
+   {
+    "t": "offenbar",
+    "pt": "pelo visto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist beim Gespräch schiefgegangen?",
+    "o": [
+     "Die Chefin hat die falsche Mappe",
+     "Artur ist zur falschen Zeit gekommen",
+     "Die Stelle ist schon vergeben"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum will Artur wechseln?",
+    "o": [
+     "Er verträgt kein Mehl",
+     "Er möchte nachts schlafen",
+     "Er will mehr verdienen"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum findet Artur fünf Uhr nicht früh?",
+    "o": [
+     "Er wohnt direkt neben dem Lager",
+     "Er ist auch Pilot gewesen",
+     "Als Bäcker musste er noch früher aufstehen"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "In fünf Jahren",
+  "titulo_pt": "Daqui a cinco anos",
+  "lugar": "Mannheim",
+  "nomes": [
+   "Peter"
+  ],
+  "vozes": {
+   "Peter": "m",
+   "Inhaberin": "f"
   },
-  {
-    "id": "entrevista-b1-01", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "dialogo",
-    "titulo": "Nachts an der Rezeption", "titulo_pt": "Madrugada na recepção", "lugar": "Frankfurt", "nomes": ["Gabi"],
-    "vozes": { "Gabi": "f", "Direktor": "m" },
-    "paragrafos": [
-      { "q": "Direktor", "f": [["Frau Sander, haben Sie schon einmal in einem Hotel gearbeitet?", "Senhora Sander, já trabalhou em hotel?"]] },
-      { "q": "Gabi", "f": [["Nein. Ich habe achtzehn Jahre lang in einer Apotheke den Notdienst gemacht.", "Não. Fiz plantão de farmácia durante dezoito anos."], ["Und nennen Sie mich ruhig Gabi.", "E pode me chamar de Gabi."]] },
-      { "q": "Direktor", "f": [["Gut, Gabi. Warum möchten Sie wechseln?", "Certo, Gabi. Por que quer mudar?"]] },
-      { "q": "Gabi", "f": [["Die Apotheke wird im März geschlossen.", "A farmácia vai fechar em março."], ["Außerdem bin ich nachts wacher als am Tag.", "Além disso, fico mais desperta de noite que de dia."]] },
-      { "q": "Direktor", "f": [["Was machen Sie, wenn um drei Uhr ein Gast schimpft?", "O que a senhora faz se um hóspede reclamar aos gritos às três da manhã?"]] },
-      { "q": "Gabi", "f": [["Ich höre zu, bis er müde wird.", "Escuto até ele cansar."], ["Das dauert selten länger als sieben Minuten.", "Raramente passa de sete minutos."]] },
-      { "f": [["Der Direktor, der selbst sehr gern schimpfte, schaute sie nachdenklich an.", "O diretor, que também adorava reclamar, olhou para ela pensativo."]] },
-      { "q": "Direktor", "f": [["Haben Sie noch Fragen an mich?", "Tem alguma pergunta para mim?"]] },
-      { "q": "Gabi", "f": [["Ich hätte nur eine. Wer kocht nachts den Kaffee?", "Só uma. Quem faz o café de madrugada?"]] },
-      { "q": "Direktor", "f": [["Der Nachtportier selbst, mit dem Automaten dort drüben.", "O próprio porteiro da noite, naquela máquina ali."]] },
-      { "f": [["Gabi stand auf, probierte einen Schluck und verzog das Gesicht.", "Gabi se levantou, provou um gole e fez uma careta."]] },
-      { "q": "Gabi", "f": [["Dann nehme ich die Stelle, aber ich bringe meine eigene Maschine mit.", "Então aceito a vaga, mas trago a minha própria cafeteira."]] },
-      { "q": "Direktor", "f": [["Eigentlich wollte ich Ihnen erst nächste Woche Bescheid geben.", "Na verdade eu só ia lhe dar a resposta na semana que vem."]] }
-    ],
-    "palavras": [{ "t": "Notdienst", "pt": "plantão" }, { "t": "wacher", "pt": "mais desperta" }, { "t": "schimpft", "pt": "reclama" }, { "t": "Schluck", "pt": "gole" }, { "t": "verzog", "pt": "contorceu" }, { "t": "Stelle", "pt": "vaga" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wofür bewirbt sich Gabi?", "o": ["Für eine Stelle in einer Apotheke", "Für die Küche eines Restaurants", "Für die Nachtschicht in einem Hotel"], "c": 2, "onde": 12 },
-      { "tipo": "detalhe", "q": "Warum verlässt sie ihre alte Arbeit?", "o": ["Die Apotheke macht zu", "Sie schläft nachts zu schlecht", "Die Kunden schimpfen zu viel"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Was überrascht den Direktor am Ende?", "o": ["Sie will tagsüber arbeiten", "Sie sagt zu, bevor er ihr etwas anbietet", "Sie findet den Lohn zu niedrig"], "c": 1, "onde": 15 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Peter war einundsechzig, als die Fabrik, in der er Maschinen repariert hatte, geschlossen wurde.",
+      "Peter tinha sessenta e um anos quando fecharam a fábrica onde ele consertava máquinas."
+     ],
+     [
+      "Er schrieb neun Bewerbungen und bekam neunmal keine Antwort.",
+      "Mandou nove currículos e nove vezes ficou sem resposta."
+     ],
+     [
+      "Die zehnte ging an eine kleine Fahrradwerkstatt in der Neckarstadt.",
+      "O décimo foi para uma pequena oficina de bicicletas na Neckarstadt."
+     ],
+     [
+      "Die Inhaberin, die höchstens halb so alt war wie er, stellte die üblichen Fragen.",
+      "A dona, que tinha no máximo metade da idade dele, fez as perguntas de sempre."
+     ]
     ]
+   },
+   {
+    "q": "Inhaberin",
+    "f": [
+     [
+      "Und wo sehen Sie sich in fünf Jahren?",
+      "E onde o senhor se vê daqui a cinco anos?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Peter hatte für diese Frage eine schöne Antwort geübt, in der das Wort „Herausforderung“ vorkam.",
+      "Peter tinha ensaiado para essa pergunta uma bela resposta, com a palavra “desafio”."
+     ],
+     [
+      "Aber er war müde vom Lügen.",
+      "Mas estava cansado de mentir."
+     ]
+    ]
+   },
+   {
+    "q": "Peter",
+    "f": [
+     [
+      "In fünf Jahren?",
+      "Daqui a cinco anos?"
+     ],
+     [
+      "Da sitze ich auf meinem Balkon und bin in Rente.",
+      "Vou estar sentado na minha sacada, aposentado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er nahm seine Jacke, weil er das Gespräch für beendet hielt.",
+      "Ele pegou o casaco, dando a entrevista por encerrada."
+     ],
+     [
+      "Die junge Frau aber holte einen Kalender.",
+      "Mas a moça foi buscar um calendário."
+     ]
+    ]
+   },
+   {
+    "q": "Inhaberin",
+    "f": [
+     [
+      "Setzen Sie sich bitte wieder.",
+      "Sente-se de novo, por favor."
+     ],
+     [
+      "Ich habe zwei Azubis, die eine Kette nicht von einem Gürtel unterscheiden können.",
+      "Tenho dois aprendizes que não sabem a diferença entre uma corrente e um cinto."
+     ],
+     [
+      "Fünf Jahre sind genau das, was ich brauche.",
+      "Cinco anos é exatamente o que eu preciso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er begann am nächsten Montag.",
+      "Ele começou na segunda seguinte."
+     ],
+     [
+      "Als Erstes strich er in seinen Unterlagen das Wort „Herausforderung“ durch.",
+      "A primeira coisa que fez foi riscar dos papéis a palavra “desafio”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bewerbungen",
+    "pt": "candidaturas"
+   },
+   {
+    "t": "Inhaberin",
+    "pt": "dona"
+   },
+   {
+    "t": "Herausforderung",
+    "pt": "desafio"
+   },
+   {
+    "t": "Kette",
+    "pt": "corrente"
+   },
+   {
+    "t": "Gürtel",
+    "pt": "cinto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was sucht Peter?",
+    "o": [
+     "Ein Fahrrad für seinen Weg",
+     "Einen Platz für seine Rente",
+     "Eine neue Arbeit nach der Fabrik"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Die wievielte Bewerbung ging an die Werkstatt?",
+    "o": [
+     "Die zehnte",
+     "Die neunte",
+     "Die fünfte"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum hilft ihm die ehrliche Antwort?",
+    "o": [
+     "Die Inhaberin will selbst bald aufhören",
+     "Sie braucht jemanden, der in dieser Zeit ausbildet",
+     "Die Azubis sollen nach fünf Jahren gehen"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "Im Wartezimmer",
+  "titulo_pt": "Na sala de espera",
+  "lugar": "Chemnitz",
+  "nomes": [
+   "Nora"
+  ],
+  "vozes": {
+   "Frau": "f",
+   "Nora": "f"
   },
-  {
-    "id": "entrevista-b1-02", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "dialogo",
-    "titulo": "Der falsche Lebenslauf", "titulo_pt": "O currículo errado", "lugar": "Bielefeld", "nomes": ["Artur"],
-    "vozes": { "Artur": "m", "Personalchefin": "f" },
-    "paragrafos": [
-      { "q": "Personalchefin", "f": [["Ihr Lebenslauf ist beeindruckend.", "Seu currículo é impressionante."], ["Zwölf Jahre Erfahrung, Tausende Stunden in der Luft.", "Doze anos de experiência, milhares de horas no ar."]] },
-      { "q": "Artur", "f": [["In der Luft? Ich habe zwölf Jahre als Bäcker gearbeitet.", "No ar? Eu trabalhei doze anos como padeiro."]] },
-      { "f": [["Sie sah auf das Papier, dann auf seine Hände, an denen noch etwas Mehl klebte.", "Ela olhou para o papel e depois para as mãos dele, ainda com um resto de farinha."]] },
-      { "q": "Personalchefin", "f": [["Ach du liebe Zeit, das ist die Mappe des Piloten.", "Minha nossa, essa é a pasta do piloto."], ["Entschuldigen Sie. Warum möchten Sie denn die Backstube verlassen?", "Me desculpe. E por que o senhor quer deixar a padaria?"]] },
-      { "q": "Artur", "f": [["Ich möchte wechseln, weil ich endlich einmal nachts schlafen will.", "Quero mudar porque quero, enfim, dormir de noite."]] },
-      { "q": "Personalchefin", "f": [["In unserem Lager beginnt die Frühschicht allerdings um fünf.", "No nosso depósito, porém, o turno da manhã começa às cinco."]] },
-      { "q": "Artur", "f": [["Um fünf! Das ist für mich Ausschlafen.", "Às cinco! Para mim isso é acordar tarde."]] },
-      { "q": "Personalchefin", "f": [["Gibt es etwas, das Sie mich fragen möchten?", "Há algo que o senhor queira me perguntar?"]] },
-      { "q": "Artur", "f": [["Ja, zwei Dinge. Gibt es eine Kantine?", "Sim, duas coisas. Tem cantina?"], ["Und wer stellt jetzt den Piloten ein?", "E agora, quem é que vai contratar o piloto?"]] },
-      { "q": "Personalchefin", "f": [["Niemand. Wir haben gar keine Flugzeuge.", "Ninguém. A gente nem tem aviões."], ["Er hat sich offenbar in der Firma geirrt.", "Pelo visto ele errou de firma."]] },
-      { "q": "Artur", "f": [["Dann schicken Sie ihn doch in meine alte Bäckerei.", "Então mande ele para a minha antiga padaria."], ["Dort wird ab nächstem Monat jemand gebraucht.", "Lá vão precisar de alguém a partir do mês que vem."]] }
-    ],
-    "palavras": [{ "t": "Lebenslauf", "pt": "currículo" }, { "t": "beeindruckend", "pt": "impressionante" }, { "t": "Mehl", "pt": "farinha" }, { "t": "Frühschicht", "pt": "turno da manhã" }, { "t": "Ausschlafen", "pt": "dormir até tarde" }, { "t": "offenbar", "pt": "pelo visto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was ist beim Gespräch schiefgegangen?", "o": ["Die Chefin hat die falsche Mappe", "Artur ist zur falschen Zeit gekommen", "Die Stelle ist schon vergeben"], "c": 0, "onde": 4 },
-      { "tipo": "detalhe", "q": "Warum will Artur wechseln?", "o": ["Er verträgt kein Mehl", "Er möchte nachts schlafen", "Er will mehr verdienen"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "Warum findet Artur fünf Uhr nicht früh?", "o": ["Er wohnt direkt neben dem Lager", "Er ist auch Pilot gewesen", "Als Bäcker musste er noch früher aufstehen"], "c": 2, "onde": 8 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vor ihrem Gespräch im Stadtarchiv saß Nora auf einer harten Bank und wiederholte ihre Sätze.",
+      "Antes da entrevista no arquivo municipal, Nora repassava suas frases num banco duro."
+     ],
+     [
+      "Neben ihr trank eine ältere Frau in einer dicken Strickjacke Tee, obwohl es Juni war.",
+      "Ao lado, uma senhora de casaco de tricô grosso tomava chá, embora fosse junho."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-03", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "relato",
-    "titulo": "In fünf Jahren", "titulo_pt": "Daqui a cinco anos", "lugar": "Mannheim", "nomes": ["Peter"],
-    "vozes": { "Peter": "m", "Inhaberin": "f" },
-    "paragrafos": [
-      { "f": [["Peter war einundsechzig, als die Fabrik, in der er Maschinen repariert hatte, geschlossen wurde.", "Peter tinha sessenta e um anos quando fecharam a fábrica onde ele consertava máquinas."], ["Er schrieb neun Bewerbungen und bekam neunmal keine Antwort.", "Mandou nove currículos e nove vezes ficou sem resposta."], ["Die zehnte ging an eine kleine Fahrradwerkstatt in der Neckarstadt.", "O décimo foi para uma pequena oficina de bicicletas na Neckarstadt."], ["Die Inhaberin, die höchstens halb so alt war wie er, stellte die üblichen Fragen.", "A dona, que tinha no máximo metade da idade dele, fez as perguntas de sempre."]] },
-      { "q": "Inhaberin", "f": [["Und wo sehen Sie sich in fünf Jahren?", "E onde o senhor se vê daqui a cinco anos?"]] },
-      { "f": [["Peter hatte für diese Frage eine schöne Antwort geübt, in der das Wort „Herausforderung“ vorkam.", "Peter tinha ensaiado para essa pergunta uma bela resposta, com a palavra “desafio”."], ["Aber er war müde vom Lügen.", "Mas estava cansado de mentir."]] },
-      { "q": "Peter", "f": [["In fünf Jahren?", "Daqui a cinco anos?"], ["Da sitze ich auf meinem Balkon und bin in Rente.", "Vou estar sentado na minha sacada, aposentado."]] },
-      { "f": [["Er nahm seine Jacke, weil er das Gespräch für beendet hielt.", "Ele pegou o casaco, dando a entrevista por encerrada."], ["Die junge Frau aber holte einen Kalender.", "Mas a moça foi buscar um calendário."]] },
-      { "q": "Inhaberin", "f": [["Setzen Sie sich bitte wieder.", "Sente-se de novo, por favor."], ["Ich habe zwei Azubis, die eine Kette nicht von einem Gürtel unterscheiden können.", "Tenho dois aprendizes que não sabem a diferença entre uma corrente e um cinto."], ["Fünf Jahre sind genau das, was ich brauche.", "Cinco anos é exatamente o que eu preciso."]] },
-      { "f": [["Er begann am nächsten Montag.", "Ele começou na segunda seguinte."], ["Als Erstes strich er in seinen Unterlagen das Wort „Herausforderung“ durch.", "A primeira coisa que fez foi riscar dos papéis a palavra “desafio”."]] }
-    ],
-    "palavras": [{ "t": "Bewerbungen", "pt": "candidaturas" }, { "t": "Inhaberin", "pt": "dona" }, { "t": "Herausforderung", "pt": "desafio" }, { "t": "Kette", "pt": "corrente" }, { "t": "Gürtel", "pt": "cinto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was sucht Peter?", "o": ["Ein Fahrrad für seinen Weg", "Einen Platz für seine Rente", "Eine neue Arbeit nach der Fabrik"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Die wievielte Bewerbung ging an die Werkstatt?", "o": ["Die zehnte", "Die neunte", "Die fünfte"], "c": 0, "onde": 2 },
-      { "tipo": "conclusao", "q": "Warum hilft ihm die ehrliche Antwort?", "o": ["Die Inhaberin will selbst bald aufhören", "Sie braucht jemanden, der in dieser Zeit ausbildet", "Die Azubis sollen nach fünf Jahren gehen"], "c": 1, "onde": 13 }
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Sie sind nervös. Erzählen Sie mir, was Sie gleich sagen wollen.",
+      "Você está nervosa. Me conte o que vai dizer lá dentro."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-04", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "relato",
-    "titulo": "Im Wartezimmer", "titulo_pt": "Na sala de espera", "lugar": "Chemnitz", "nomes": ["Nora"],
-    "vozes": { "Frau": "f", "Nora": "f" },
-    "paragrafos": [
-      { "f": [["Vor ihrem Gespräch im Stadtarchiv saß Nora auf einer harten Bank und wiederholte ihre Sätze.", "Antes da entrevista no arquivo municipal, Nora repassava suas frases num banco duro."], ["Neben ihr trank eine ältere Frau in einer dicken Strickjacke Tee, obwohl es Juni war.", "Ao lado, uma senhora de casaco de tricô grosso tomava chá, embora fosse junho."]] },
-      { "q": "Frau", "f": [["Sie sind nervös. Erzählen Sie mir, was Sie gleich sagen wollen.", "Você está nervosa. Me conte o que vai dizer lá dentro."]] },
-      { "q": "Nora", "f": [["Dass ich vier Jahre in einer Bibliothek gearbeitet habe und alte Schriften lesen kann.", "Que trabalhei quatro anos numa biblioteca e sei ler escritas antigas."], ["Und dass ich wechseln möchte, weil dort kaum noch jemand hinkommt.", "E que quero mudar porque quase ninguém mais vai lá."]] },
-      { "q": "Frau", "f": [["Gut. Sagen Sie das genau so, ohne „spannend“ und ohne „Team“.", "Ótimo. Diga assim mesmo, sem “empolgante” e sem “equipe”."], ["Und fragen Sie am Ende, warum die Stelle frei ist.", "E no fim pergunte por que a vaga está aberta."]] },
-      { "f": [["Nora machte alles so, wie die Frau es ihr geraten hatte.", "Nora fez tudo como a senhora tinha aconselhado."], ["Der Archivleiter nickte oft und schien zufrieden zu sein.", "O chefe do arquivo balançava muito a cabeça e parecia satisfeito."], ["Als sie nach der freien Stelle fragte, wurde er allerdings verlegen.", "Quando ela perguntou sobre a vaga, porém, ele ficou sem jeito."], ["Die Kollegin, sagte er, geht nach elf Jahren und sitzt übrigens gerade draußen.", "A colega, disse ele, estava saindo depois de onze anos e, aliás, estava sentada ali fora."], ["Auf dem Flur stellte Nora die Frage gleich noch einmal, diesmal an die richtige Person.", "No corredor, Nora fez a pergunta de novo, desta vez à pessoa certa."]] },
-      { "q": "Frau", "f": [["Die Heizung. Sie geht seit 2019 nicht.", "O aquecimento. Não funciona desde 2019."], ["Falls Sie die Stelle bekommen, bringen Sie einen dicken Pullover mit.", "Se você conseguir a vaga, leve um pulôver grosso."]] }
-    ],
-    "palavras": [{ "t": "Stadtarchiv", "pt": "arquivo municipal" }, { "t": "Strickjacke", "pt": "casaco de tricô" }, { "t": "Schriften", "pt": "escritas" }, { "t": "geraten", "pt": "aconselhado" }, { "t": "verlegen", "pt": "sem jeito" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Was passiert vor und nach dem Gespräch?", "o": ["Nora trifft eine andere Bewerberin", "Nora spricht mit der Frau, deren Stelle frei wird", "Nora wartet auf ihre neue Chefin"], "c": 1, "onde": 10 },
-      { "tipo": "detalhe", "q": "Wo hat Nora vorher gearbeitet?", "o": ["In einer Bibliothek", "In einem Archiv", "In einer Heizungsfirma"], "c": 0, "onde": 3 },
-      { "tipo": "conclusao", "q": "Warum trägt die Frau im Juni eine dicke Jacke?", "o": ["Sie ist gerade erkältet", "Sie kommt aus dem kalten Keller", "In ihrem Büro wird nicht geheizt"], "c": 2, "onde": 12 }
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Dass ich vier Jahre in einer Bibliothek gearbeitet habe und alte Schriften lesen kann.",
+      "Que trabalhei quatro anos numa biblioteca e sei ler escritas antigas."
+     ],
+     [
+      "Und dass ich wechseln möchte, weil dort kaum noch jemand hinkommt.",
+      "E que quero mudar porque quase ninguém mais vai lá."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-05", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "mensagem",
-    "titulo": "Das Videogespräch", "titulo_pt": "A entrevista por vídeo", "lugar": "Bielefeld", "nomes": ["Sascha"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Du wolltest doch wissen, wie mein Vorstellungsgespräch gelaufen ist.", "Você queria saber como foi a minha entrevista, né?"], ["Setz dich lieber hin.", "É melhor você sentar."]] },
-      { "f": [["Am Anfang ging alles gut.", "No começo foi tudo bem."], ["Ich habe erzählt, dass ich sieben Jahre als Disponent bei einer Spedition gearbeitet habe.", "Contei que trabalhei sete anos como programador de cargas numa transportadora."], ["Dann begann der Nachbar zu bohren.", "Aí o vizinho começou a usar a furadeira."], ["Ich habe lauter gesprochen und so getan, als wäre nichts.", "Falei mais alto e fiz de conta que não era nada."], ["Kurz danach lief Frau Schulze, meine Katze, über die Tastatur und setzte sich vor die Kamera.", "Logo depois a senhora Schulze, minha gata, passou por cima do teclado e sentou na frente da câmera."], ["Die drei Leute von der Firma sahen nur noch ihren Hintern.", "As três pessoas da firma só viam o traseiro dela."], ["Genau da wurde ich gefragt: „Wie gehen Sie mit Stress um?“", "Bem nessa hora me perguntaram: “Como você lida com estresse?”"], ["Ich habe die Katze auf den Arm genommen und gesagt: „So wie jetzt.“", "Peguei a gata no colo e respondi: “Assim como agora.”"]] },
-      { "f": [["Am Ende durfte ich selbst fragen und wollte wissen, wie ein normaler Arbeitstag aussieht.", "No fim eu pude perguntar e quis saber como é um dia normal de trabalho."], ["„Ungefähr wie die letzte halbe Stunde“, hat die Abteilungsleiterin geantwortet.", "“Mais ou menos como a última meia hora”, respondeu a chefe do setor."], ["Heute kam eine E-Mail: Sie laden mich zu einem zweiten Gespräch ein.", "Hoje chegou um e-mail: me chamaram para uma segunda conversa."], ["Ganz unten steht noch ein Satz.", "Bem no fim tem mais uma frase."], ["Falls es wieder online stattfindet, würden sie sich freuen, Frau Schulze zu sehen.", "Se for online de novo, eles adorariam ver a senhora Schulze."]] },
-      { "f": [["Dein Sascha", "Do seu amigo, Sascha"]] }
-    ],
-    "palavras": [{ "t": "Vorstellungsgespräch", "pt": "entrevista de emprego" }, { "t": "Spedition", "pt": "transportadora" }, { "t": "bohren", "pt": "furar" }, { "t": "Tastatur", "pt": "teclado" }, { "t": "Hintern", "pt": "traseiro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Worüber berichtet Sascha?", "o": ["Über seinen ersten Tag in der Firma", "Über einen Streit mit dem Nachbarn", "Über ein Gespräch mit Störungen"], "c": 2, "onde": 0 },
-      { "tipo": "detalhe", "q": "Wer ist Frau Schulze?", "o": ["Die Abteilungsleiterin", "Saschas Katze", "Eine Nachbarin"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "Warum ist die Firma wohl zufrieden?", "o": ["Er blieb ruhig, wie es die Arbeit verlangt", "Sascha wohnt in einer ruhigen Gegend", "Er hat die Katze aus dem Zimmer gebracht"], "c": 0, "onde": 11 }
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Gut. Sagen Sie das genau so, ohne „spannend“ und ohne „Team“.",
+      "Ótimo. Diga assim mesmo, sem “empolgante” e sem “equipe”."
+     ],
+     [
+      "Und fragen Sie am Ende, warum die Stelle frei ist.",
+      "E no fim pergunte por que a vaga está aberta."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-06", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "anuncio",
-    "titulo": "Drei Antworten statt Lebenslauf", "titulo_pt": "Três respostas em vez de currículo", "lugar": "Hannover", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Fahrradkurierdienst in Linden sucht Fahrerinnen und Fahrer, auch ohne Erfahrung.", "Serviço de entregas de bicicleta em Linden procura ciclistas, mesmo sem experiência."], ["Wir haben zu viele Lebensläufe gelesen, in denen alle teamfähig und belastbar sind.", "Já lemos currículos demais em que todo mundo trabalha em equipe e aguenta pressão."], ["Schicken Sie uns deshalb keinen.", "Por isso, não mande nenhum."]] },
-      { "f": [["Kommen Sie einfach am Dienstag zwischen vier und sieben in unseren Hof.", "É só aparecer terça no nosso pátio, entre quatro e sete."], ["Bringen Sie ein Fahrrad mit, das bremsen kann, und drei Antworten.", "Traga uma bicicleta que freie e três respostas."], ["Erstens: Was haben Sie bisher gemacht, und was davon würden Sie wieder tun?", "Primeira: o que você fez até hoje, e o que disso faria de novo?"], ["Zweitens: Warum möchten Sie bei jedem Wetter draußen arbeiten?", "Segunda: por que você quer trabalhar na rua com qualquer tempo?"], ["„Weil ich Geld brauche“ ist eine gute Antwort, die wir sehr ernst nehmen.", "“Porque preciso de dinheiro” é uma boa resposta, que levamos muito a sério."], ["Drittens: Was möchten Sie uns fragen?", "Terceira: o que você quer nos perguntar?"]] },
-      { "f": [["Fragen Sie nach dem Lohn, nach der Versicherung oder danach, wer die Reifen bezahlt.", "Pergunte sobre o salário, sobre o seguro ou sobre quem paga os pneus."], ["Wir antworten auf alles.", "A gente responde tudo."], ["Nur auf die dritte Frage sollten Sie nicht verzichten.", "Só não deixe de lado a terceira."], ["Wer gar nichts fragt, bekommt trotzdem einen Kaffee, aber keine Stelle.", "Quem não perguntar nada ganha um café mesmo assim, mas não a vaga."]] }
-    ],
-    "palavras": [{ "t": "belastbar", "pt": "resistente à pressão" }, { "t": "Hof", "pt": "pátio" }, { "t": "bremsen", "pt": "frear" }, { "t": "Lohn", "pt": "salário" }, { "t": "Reifen", "pt": "pneus" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wen sucht die Firma?", "o": ["Leute, die mit dem Rad ausliefern", "Leute, die Fahrräder reparieren", "Leute, die Bewerbungen lesen"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Was sollen Interessierte nicht schicken?", "o": ["Eine Frage", "Ein Foto vom Rad", "Einen Lebenslauf"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Wer hat keine Chance auf die Stelle?", "o": ["Jemand, der nur wegen des Geldes kommt", "Jemand, der nichts wissen möchte", "Jemand, der noch nie Kurier war"], "c": 1, "onde": 12 }
+   },
+   {
+    "f": [
+     [
+      "Nora machte alles so, wie die Frau es ihr geraten hatte.",
+      "Nora fez tudo como a senhora tinha aconselhado."
+     ],
+     [
+      "Der Archivleiter nickte oft und schien zufrieden zu sein.",
+      "O chefe do arquivo balançava muito a cabeça e parecia satisfeito."
+     ],
+     [
+      "Als sie nach der freien Stelle fragte, wurde er allerdings verlegen.",
+      "Quando ela perguntou sobre a vaga, porém, ele ficou sem jeito."
+     ],
+     [
+      "Die Kollegin, sagte er, geht nach elf Jahren und sitzt übrigens gerade draußen.",
+      "A colega, disse ele, estava saindo depois de onze anos e, aliás, estava sentada ali fora."
+     ],
+     [
+      "Auf dem Flur stellte Nora die Frage gleich noch einmal, diesmal an die richtige Person.",
+      "No corredor, Nora fez a pergunta de novo, desta vez à pessoa certa."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-07", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "diario",
-    "titulo": "Lauter Anfänge", "titulo_pt": "Só começos", "lugar": "Chemnitz", "nomes": ["Julia"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Heute hatte ich um elf ein Gespräch in dem alten Kino am Brühl.", "Hoje, às onze, tive uma entrevista no cinema antigo do Brühl."], ["Der Besitzer empfing mich im Saal, weil sein Büro voller Plakate ist.", "O dono me recebeu na sala de projeção, porque o escritório dele está cheio de cartazes."], ["Er fragte nach meiner Erfahrung.", "Ele perguntou sobre a minha experiência."], ["Ich habe acht Jahre an der Garderobe eines Theaters gearbeitet, das im Winter schließen musste.", "Trabalhei oito anos na chapelaria de um teatro que teve de fechar no inverno."], ["Er wollte wissen, ob ich rechnen kann.", "Ele quis saber se sei fazer conta."], ["Ich sagte, dass in acht Jahren kein einziger Mantel falsch abgeholt wurde.", "Eu disse que em oito anos nenhum casaco foi retirado pela pessoa errada."], ["Das hat ihm gefallen, obwohl es mit Rechnen nichts zu tun hat.", "Ele gostou, embora isso não tenha nada a ver com fazer conta."]] },
-      { "f": [["Dann fragte er nach meinem Lieblingsfilm, und ich musste überlegen.", "Depois perguntou qual era o meu filme preferido, e tive que pensar."], ["Am Schluss durfte ich selbst etwas fragen.", "No final pude perguntar alguma coisa."], ["Ich wollte wissen, ob man als Kassiererin die Filme sehen darf.", "Quis saber se quem fica no caixa pode ver os filmes."], ["„Die ersten zwanzig Minuten immer“, sagte er, „das Ende nie.“", "“Os primeiros vinte minutos, sempre”, disse ele, “o final, nunca.”"], ["Zur Schlussszene muss man nämlich schon an der Tür stehen.", "É que na cena final a pessoa já tem que estar na porta."], ["Ich habe trotzdem zugesagt.", "Aceitei mesmo assim."], ["Julia, habe ich mir auf dem Heimweg gesagt, bald bist du Expertin für Filmanfänge.", "Julia, eu disse a mim mesma na volta, daqui a pouco você vira especialista em começo de filme."]] }
-    ],
-    "palavras": [{ "t": "Besitzer", "pt": "dono" }, { "t": "empfing", "pt": "recebeu" }, { "t": "Garderobe", "pt": "chapelaria" }, { "t": "Schlussszene", "pt": "cena final" }, { "t": "zugesagt", "pt": "aceitei" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Wovon erzählt Julia?", "o": ["Von ihrem letzten Abend im Theater", "Von einem Gespräch für eine Arbeit im Kino", "Von einem Film, den sie gesehen hat"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Wo hat sie vorher gearbeitet?", "o": ["An einer Kinokasse", "In einem Plakatladen", "An der Garderobe eines Theaters"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "Warum wird Julia kein Filmende sehen?", "o": ["Dann muss sie schon an der Tür sein", "Die Filme sind ihr zu lang", "Der Chef mag keine Zuschauer im Saal"], "c": 0, "onde": 11 }
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Die Heizung. Sie geht seit 2019 nicht.",
+      "O aquecimento. Não funciona desde 2019."
+     ],
+     [
+      "Falls Sie die Stelle bekommen, bringen Sie einen dicken Pullover mit.",
+      "Se você conseguir a vaga, leve um suéter grosso."
+     ]
     ]
-  }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Stadtarchiv",
+    "pt": "arquivo municipal"
+   },
+   {
+    "t": "Strickjacke",
+    "pt": "casaco de tricô"
+   },
+   {
+    "t": "Schriften",
+    "pt": "escritas"
+   },
+   {
+    "t": "geraten",
+    "pt": "aconselhado"
+   },
+   {
+    "t": "verlegen",
+    "pt": "sem jeito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was passiert vor und nach dem Gespräch?",
+    "o": [
+     "Nora trifft eine andere Bewerberin",
+     "Nora spricht mit der Frau, deren Stelle frei wird",
+     "Nora wartet auf ihre neue Chefin"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wo hat Nora vorher gearbeitet?",
+    "o": [
+     "In einer Bibliothek",
+     "In einem Archiv",
+     "In einer Heizungsfirma"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum trägt die Frau im Juni eine dicke Jacke?",
+    "o": [
+     "Sie ist gerade erkältet",
+     "Sie kommt aus dem kalten Keller",
+     "In ihrem Büro wird nicht geheizt"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "mensagem",
+  "titulo": "Das Videogespräch",
+  "titulo_pt": "A entrevista por vídeo",
+  "lugar": "Bielefeld",
+  "nomes": [
+   "Sascha"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Du wolltest doch wissen, wie mein Vorstellungsgespräch gelaufen ist.",
+      "Você queria saber como foi a minha entrevista, né?"
+     ],
+     [
+      "Setz dich lieber hin.",
+      "É melhor você sentar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Anfang ging alles gut.",
+      "No começo foi tudo bem."
+     ],
+     [
+      "Ich habe erzählt, dass ich sieben Jahre als Disponent bei einer Spedition gearbeitet habe.",
+      "Contei que trabalhei sete anos como programador de cargas numa transportadora."
+     ],
+     [
+      "Dann begann der Nachbar zu bohren.",
+      "Aí o vizinho começou a usar a furadeira."
+     ],
+     [
+      "Ich habe lauter gesprochen und so getan, als wäre nichts.",
+      "Falei mais alto e fiz de conta que não era nada."
+     ],
+     [
+      "Kurz danach lief Frau Schulze, meine Katze, über die Tastatur und setzte sich vor die Kamera.",
+      "Logo depois a senhora Schulze, minha gata, passou por cima do teclado e sentou na frente da câmera."
+     ],
+     [
+      "Die drei Leute von der Firma sahen nur noch ihren Hintern.",
+      "As três pessoas da firma só viam o traseiro dela."
+     ],
+     [
+      "Genau da wurde ich gefragt: „Wie gehen Sie mit Stress um?“",
+      "Bem nessa hora me perguntaram: “Como você lida com estresse?”"
+     ],
+     [
+      "Ich habe die Katze auf den Arm genommen und gesagt: „So wie jetzt.“",
+      "Peguei a gata no colo e respondi: “Assim como agora.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Ende durfte ich selbst fragen und wollte wissen, wie ein normaler Arbeitstag aussieht.",
+      "No fim eu pude perguntar e quis saber como é um dia normal de trabalho."
+     ],
+     [
+      "„Ungefähr wie die letzte halbe Stunde“, hat die Abteilungsleiterin geantwortet.",
+      "“Mais ou menos como a última meia hora”, respondeu a chefe do setor."
+     ],
+     [
+      "Heute kam eine E-Mail: Sie laden mich zu einem zweiten Gespräch ein.",
+      "Hoje chegou um e-mail: me chamaram para uma segunda conversa."
+     ],
+     [
+      "Ganz unten steht noch ein Satz.",
+      "Bem no fim tem mais uma frase."
+     ],
+     [
+      "Falls es wieder online stattfindet, würden sie sich freuen, Frau Schulze zu sehen.",
+      "Se for online de novo, eles adorariam ver a senhora Schulze."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dein Sascha",
+      "Do seu amigo, Sascha"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Vorstellungsgespräch",
+    "pt": "entrevista de emprego"
+   },
+   {
+    "t": "Spedition",
+    "pt": "transportadora"
+   },
+   {
+    "t": "bohren",
+    "pt": "furar"
+   },
+   {
+    "t": "Tastatur",
+    "pt": "teclado"
+   },
+   {
+    "t": "Hintern",
+    "pt": "traseiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber berichtet Sascha?",
+    "o": [
+     "Über seinen ersten Tag in der Firma",
+     "Über einen Streit mit dem Nachbarn",
+     "Über ein Gespräch mit Störungen"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wer ist Frau Schulze?",
+    "o": [
+     "Die Abteilungsleiterin",
+     "Saschas Katze",
+     "Eine Nachbarin"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist die Firma wohl zufrieden?",
+    "o": [
+     "Er blieb ruhig, wie es die Arbeit verlangt",
+     "Sascha wohnt in einer ruhigen Gegend",
+     "Er hat die Katze aus dem Zimmer gebracht"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "anuncio",
+  "titulo": "Drei Antworten statt Lebenslauf",
+  "titulo_pt": "Três respostas em vez de currículo",
+  "lugar": "Hannover",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Fahrradkurierdienst in Linden sucht Fahrerinnen und Fahrer, auch ohne Erfahrung.",
+      "Serviço de entregas de bicicleta em Linden procura ciclistas, mesmo sem experiência."
+     ],
+     [
+      "Wir haben zu viele Lebensläufe gelesen, in denen alle teamfähig und belastbar sind.",
+      "Já lemos currículos demais em que todo mundo trabalha em equipe e aguenta pressão."
+     ],
+     [
+      "Schicken Sie uns deshalb keinen.",
+      "Por isso, não mande nenhum."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Kommen Sie einfach am Dienstag zwischen vier und sieben in unseren Hof.",
+      "É só aparecer terça no nosso pátio, entre quatro e sete."
+     ],
+     [
+      "Bringen Sie ein Fahrrad mit, das bremsen kann, und drei Antworten.",
+      "Traga uma bicicleta que freie e três respostas."
+     ],
+     [
+      "Erstens: Was haben Sie bisher gemacht, und was davon würden Sie wieder tun?",
+      "Primeira: o que você fez até hoje, e o que disso faria de novo?"
+     ],
+     [
+      "Zweitens: Warum möchten Sie bei jedem Wetter draußen arbeiten?",
+      "Segunda: por que você quer trabalhar na rua com qualquer tempo?"
+     ],
+     [
+      "„Weil ich Geld brauche“ ist eine gute Antwort, die wir sehr ernst nehmen.",
+      "“Porque preciso de dinheiro” é uma boa resposta, que levamos muito a sério."
+     ],
+     [
+      "Drittens: Was möchten Sie uns fragen?",
+      "Terceira: o que você quer nos perguntar?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fragen Sie nach dem Lohn, nach der Versicherung oder danach, wer die Reifen bezahlt.",
+      "Pergunte sobre o salário, sobre o seguro ou sobre quem paga os pneus."
+     ],
+     [
+      "Wir antworten auf alles.",
+      "A gente responde tudo."
+     ],
+     [
+      "Nur auf die dritte Frage sollten Sie nicht verzichten.",
+      "Só não deixe de lado a terceira."
+     ],
+     [
+      "Wer gar nichts fragt, bekommt trotzdem einen Kaffee, aber keine Stelle.",
+      "Quem não perguntar nada ganha um café mesmo assim, mas não a vaga."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "belastbar",
+    "pt": "resistente à pressão"
+   },
+   {
+    "t": "Hof",
+    "pt": "pátio"
+   },
+   {
+    "t": "bremsen",
+    "pt": "frear"
+   },
+   {
+    "t": "Lohn",
+    "pt": "salário"
+   },
+   {
+    "t": "Reifen",
+    "pt": "pneus"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wen sucht die Firma?",
+    "o": [
+     "Leute, die mit dem Rad ausliefern",
+     "Leute, die Fahrräder reparieren",
+     "Leute, die Bewerbungen lesen"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was sollen Interessierte nicht schicken?",
+    "o": [
+     "Eine Frage",
+     "Ein Foto vom Rad",
+     "Einen Lebenslauf"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wer hat keine Chance auf die Stelle?",
+    "o": [
+     "Jemand, der nur wegen des Geldes kommt",
+     "Jemand, der nichts wissen möchte",
+     "Jemand, der noch nie Kurier war"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "diario",
+  "titulo": "Lauter Anfänge",
+  "titulo_pt": "Só começos",
+  "lugar": "Chemnitz",
+  "nomes": [
+   "Julia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Heute hatte ich um elf ein Gespräch in dem alten Kino am Brühl.",
+      "Hoje, às onze, tive uma entrevista no cinema antigo do Brühl."
+     ],
+     [
+      "Der Besitzer empfing mich im Saal, weil sein Büro voller Plakate ist.",
+      "O dono me recebeu na sala de projeção, porque o escritório dele está cheio de cartazes."
+     ],
+     [
+      "Er fragte nach meiner Erfahrung.",
+      "Ele perguntou sobre a minha experiência."
+     ],
+     [
+      "Ich habe acht Jahre an der Garderobe eines Theaters gearbeitet, das im Winter schließen musste.",
+      "Trabalhei oito anos na chapelaria de um teatro que teve de fechar no inverno."
+     ],
+     [
+      "Er wollte wissen, ob ich rechnen kann.",
+      "Ele quis saber se sei fazer conta."
+     ],
+     [
+      "Ich sagte, dass in acht Jahren kein einziger Mantel falsch abgeholt wurde.",
+      "Eu disse que em oito anos nenhum casaco foi retirado pela pessoa errada."
+     ],
+     [
+      "Das hat ihm gefallen, obwohl es mit Rechnen nichts zu tun hat.",
+      "Ele gostou, embora isso não tenha nada a ver com fazer conta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dann fragte er nach meinem Lieblingsfilm, und ich musste überlegen.",
+      "Depois perguntou qual era o meu filme preferido, e tive que pensar."
+     ],
+     [
+      "Am Schluss durfte ich selbst etwas fragen.",
+      "No final pude perguntar alguma coisa."
+     ],
+     [
+      "Ich wollte wissen, ob man als Kassiererin die Filme sehen darf.",
+      "Quis saber se quem fica no caixa pode ver os filmes."
+     ],
+     [
+      "„Die ersten zwanzig Minuten immer“, sagte er, „das Ende nie.“",
+      "“Os primeiros vinte minutos, sempre”, disse ele, “o final, nunca.”"
+     ],
+     [
+      "Zur Schlussszene muss man nämlich schon an der Tür stehen.",
+      "É que na cena final a pessoa já tem que estar na porta."
+     ],
+     [
+      "Ich habe trotzdem zugesagt.",
+      "Aceitei mesmo assim."
+     ],
+     [
+      "Julia, habe ich mir auf dem Heimweg gesagt, bald bist du Expertin für Filmanfänge.",
+      "Julia, eu disse a mim mesma na volta, daqui a pouco você vira especialista em começo de filme."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Besitzer",
+    "pt": "dono"
+   },
+   {
+    "t": "empfing",
+    "pt": "recebeu"
+   },
+   {
+    "t": "Garderobe",
+    "pt": "chapelaria"
+   },
+   {
+    "t": "Schlussszene",
+    "pt": "cena final"
+   },
+   {
+    "t": "zugesagt",
+    "pt": "aceitei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wovon erzählt Julia?",
+    "o": [
+     "Von ihrem letzten Abend im Theater",
+     "Von einem Gespräch für eine Arbeit im Kino",
+     "Von einem Film, den sie gesehen hat"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wo hat sie vorher gearbeitet?",
+    "o": [
+     "An einer Kinokasse",
+     "In einem Plakatladen",
+     "An der Garderobe eines Theaters"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum wird Julia kein Filmende sehen?",
+    "o": [
+     "Dann muss sie schon an der Tür sein",
+     "Die Filme sind ihr zu lang",
+     "Der Chef mag keine Zuschauer im Saal"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ }
 ]
