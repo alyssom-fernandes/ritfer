@@ -16,6 +16,7 @@
   import { semSom } from "./semSom.svelte";
   import NaLingua from "../lingua/NaLingua.svelte";
   import { contrastes, ditado, embaralhar, NIVEIS, type Contraste as Padrao, type FraseDitado, type ItemEscolha as ItemContraste, type Nivel } from "./conteudo";
+  import { niveisMedidos, nivelDaGramatica, POR_NIVEL } from "./nivelamento";
   import { comparar } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
   import { ouvir } from "./audio";
@@ -36,13 +37,12 @@
   let campo = $state<HTMLInputElement>();
   // gramática
   let itensG = $state<{ p: Padrao; item: ItemContraste; opcoes: string[] }[]>([]);
-  let certosG = $state<string[]>([]);
   let i = $state(0);
-  /** quantas frases o teste de gramática tem: uma de cada ponto */
+  /** quantas frases o teste de gramática tem: cinco pontos de cada nível */
   let pontosG = $state(0);
 
   onMount(async () => {
-    void contrastes().then((ps) => (pontosG = Math.min(12, ps.length)));
+    void contrastes().then((ps) => (pontosG = POR_NIVEL * niveisMedidos(NIVEIS, (n) => ps.filter((p) => p.nivel === n).length).length));
     resultados = await lerKv("nivelamento", {});
     const k = await conhecimento();
     const c = k.contagem();
@@ -77,26 +77,26 @@
     await guardar("ouvir", { nivel, pct, em: Date.now(), detalhe: porNivel.map((p, n) => `${NIVEIS[n]}: ${Math.round(p * 100)}%`).join(", ") });
   }
   async function comecarGramatica() {
-    const ps = await contrastes();
-    itensG = embaralhar(ps.flatMap((p) => embaralhar(p.itens).slice(0, 1).map((item) => ({ p, item, opcoes: embaralhar(item.o) })))).slice(0, 12);
-    certosG = []; descontoG = 0; i = 0; teste = "gramatica";
+    const ps = await contrastes(), de = (n: string) => ps.filter((p) => p.nivel === n);
+    niveisG = niveisMedidos(NIVEIS, (n) => de(n).length);
+    // do mais fácil ao mais difícil, cinco pontos de cada nível
+    itensG = niveisG.flatMap((n) => embaralhar(de(n)).slice(0, POR_NIVEL)).map((p) => { const item = embaralhar(p.itens)[0]; return { p, item, opcoes: embaralhar(item.o) }; });
+    dadasG = []; i = 0; teste = "gramatica";
   }
-  let descontoG = 0;
-  /** nulo: "Não sei" (não acerta nem desconta) */
+  let niveisG: string[] = [];
+  /** o que respondeu em cada uma; nulo: "Não sei" (não acerta nem desconta) */
+  let dadasG: (boolean | null)[] = [];
   async function responderG(o: string | null) {
     const x = itensG[i];
     if (!x) return;
-    const ok = o === x.item.o[x.item.c];
-    if (ok) certosG = [...certosG, x.p.id];
-    // quem chuta entre duas opções acerta metade: cada erro tira o que o acaso teria dado
-    else if (o !== null) descontoG += 1 / (x.opcoes.length - 1);
-    await registrar({ tipo: "nivel", item: `gramatica:${x.p.id}`, ok });
+    const certo = o === null ? null : o === x.item.o[x.item.c];
+    dadasG.push(certo);
+    await registrar({ tipo: "nivel", item: `gramatica:${x.p.id}`, ok: !!certo });
     i++;
     if (i >= itensG.length) {
-      const pct = Math.round((certosG.length / itensG.length) * 100);
-      const real = Math.max(0, ((certosG.length - descontoG) / itensG.length) * 100);
-      const nivel = real >= 90 ? "B2" : real >= 70 ? "B1" : real >= 45 ? "A2" : "A1";
-      const errados = [...new Set(itensG.filter((y) => !certosG.includes(y.p.id)).map((y) => y.p.titulo))];
+      const nivel = nivelDaGramatica(niveisG, itensG.map((y, k) => ({ nivel: y.p.nivel, certo: dadasG[k], opcoes: y.opcoes.length })));
+      const errados = itensG.filter((_, k) => !dadasG[k]).map((y) => y.p.titulo);
+      const pct = Math.round(((itensG.length - errados.length) / itensG.length) * 100);
       await guardar("gramatica", { nivel, pct, em: Date.now(), detalhe: errados.length ? `Para praticar: ${errados.join("; ")}` : "Acertou todos os pontos." });
     }
   }
@@ -117,7 +117,7 @@
 
 <Exercicio titulo="Nivelamento" onvoltar={teste ? () => (teste = null) : onvoltar} voltar={teste ? "Testes" : "Praticar"}
   progresso={teste === "ouvir" ? `${Math.min(i + 1, itensO.length)} de ${itensO.length}` : teste === "gramatica" ? `${Math.min(i + 1, itensG.length)} de ${itensG.length}` : ""}
-  dica="Cada habilidade tem o seu nível: é comum ler melhor do que ouvir. Os níveis aqui são uma referência aproximada da escala do Quadro Europeu (A1 a B2), medida com poucos itens; na gramática, o nível desconta os acertos que o chute daria; refaça de tempos em tempos para ver a tendência.">
+  dica="Cada habilidade tem o seu nível: é comum ler melhor do que ouvir. Os níveis aqui são uma referência aproximada da escala do Quadro Europeu (A1 a B2), medida com poucos itens; na gramática, ele vai até o B1 e desconta os acertos que o chute daria; refaça de tempos em tempos para ver a tendência.">
   {#if !teste}
     <div>
       <h2 class="v-pergunta">Em que nível você está?</h2>
