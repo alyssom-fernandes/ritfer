@@ -5,7 +5,7 @@
    Licença: GNU AGPL-3.0-or-later */
 
 /* página: uma coluna no celular; no computador, a mesma coluna mais larga */
-.v-pagina { max-width: 480px; margin: 0 auto; padding: 14px 22px 32px; }
+.v-pagina { max-width: var(--coluna); margin: 0 auto; padding: 14px 22px 32px; }
 .v-pagina > h1, .v-titulo { margin: 6px 0 16px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; text-wrap: balance; overflow-wrap: anywhere; }
 .v-pagina h2, .v-h2 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
 .v-pagina h2.solto { margin-top: 34px; margin-bottom: 8px; }

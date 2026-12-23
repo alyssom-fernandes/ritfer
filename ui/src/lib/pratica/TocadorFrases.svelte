@@ -27,6 +27,7 @@
   let semAudio = $state(false);
   /** o arquivo existe, mas não chegou (sem rede): não é o mesmo que não ter sido gravado */
   let semRede = $state(false);
+  let porRede = $state(true);
   /** tocava tudo quando a rede caiu: volta de onde parou */
   let retomar = false;
   function faltou(k: number, seguia: boolean) {
@@ -35,7 +36,7 @@
     semSom.limpar();
     // interrompida (a pessoa tocou uma palavra no meio): é pausa, não falta de áudio
     if (!m) return;
-    if (m === "rede" && frases[k]?.a) { semRede = true; retomar = seguia; } else semAudio = !frases[k]?.a;
+    if (m !== "voz" && frases[k]?.a) { semRede = true; porRede = m === "rede"; retomar = seguia; } else semAudio = true;
   }
   function tentar() { semRede = false; if (retomar) void tudo(Math.max(0, atual)); else void uma(Math.max(0, atual)); }
   onMount(() => {
@@ -132,7 +133,7 @@
     <button class="vel" onclick={() => (velocidade = [1, 1.15, 0.75, 0.9][([1, 1.15, 0.75, 0.9].indexOf(velocidade) + 1) % 4])} aria-label="Velocidade {velocidade.toLocaleString('pt-BR')} vezes. Trocar">{velocidade.toLocaleString("pt-BR")}×</button>
   </div>
   {:else}<p class="aviso">Este texto não tem áudio gravado, e este aparelho não tem voz em {lingua.nome} para lê-lo.</p>{/if}
-  {#if semRede}<p class="aviso" role="status">Sem internet: o áudio parou aqui e continua quando ela voltar. <button class="v-elo" onclick={tentar}>Tentar de novo</button></p>{/if}
+  {#if semRede}<p class="aviso" role="status">{porRede ? "Sem internet: o áudio parou aqui e continua quando ela voltar." : "O áudio desta frase não chegou."} <button class="v-elo" onclick={tentar}>Tentar de novo</button></p>{/if}
   {#if mostrarTexto}
     <div class="texto" lang={lingua.id}>
       {#each paragrafos as par, n (n)}

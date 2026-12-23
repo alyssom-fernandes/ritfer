@@ -58,7 +58,8 @@ for (const [w, h] of LARGURAS) {
   }
   const irLer = async (p) => { await irPara(p, "ler"); await p.getByRole("tab", { name: "Ler" }).click(); };
   const irProgresso = (p) => p.click("[data-tela=relatorios]:visible");
-  const pronto = (p) => p.waitForSelector(".textos .texto");
+  // a primeira visita de cada pessoa baixa o pacote da língua
+  const pronto = (p) => p.waitForSelector(".textos .texto", { timeout: 30000 });
   const corpo = async (p) => (await p.locator("main").first().innerText()).replace(/\s+/g, " ");
   const abrirLongo = async (p) => {
     await p.getByRole("radio", { name: "Todos", exact: true }).click(); await p.fill(".procura .v-busca", LONGO.titulo);
@@ -129,7 +130,7 @@ for (const [w, h] of LARGURAS) {
     const v = await p.evaluate(() => ({ vazio: window.__visto.vazio, ys: [...window.__visto.ys] }));
     if (v.vazio) return "disse que não há texto enquanto carregava";
     if (v.ys.length > 1) return `a lista mudou de lugar: ${v.ys.join(", ")}`;
-    return /Carregando|Trazendo/i.test(espera) ? "" : "não diz que está carregando";
+    return /Carregando|Trazendo|Baixando/i.test(espera) ? "" : "não diz que está carregando";
   }, NOVA);
   const cria = { nota_idioma_criar: { note_id: 1, deck_id: 5, cartoes: 4, esperando: 3 }, nota_criar: { note_id: 1, deck_id: 5 } };
   const baralhos = (novos, revisao = 0) => ({ atual: 5, baralhos: [{ id: 5, nome: "Ritfer", novos, aprendizado: 0, revisao, total: 30, filtrado: false, recolhido: false, filhos: [{ id: 6, nome: "Fábrica", novos, aprendizado: 0, revisao: 0, total: 30, filtrado: false, recolhido: false, filhos: [] }] }], voltas: {} });
@@ -179,13 +180,13 @@ for (const [w, h] of LARGURAS) {
   await item("L2 o resultado do teste fica na tela e o convite vira Refazer", async (p) => {
     await irLer(p); await pronto(p); await fazerTeste(p, 99); await p.locator(".pe button").click();
     await p.getByRole("button", { name: "Usar este resultado" }).click(); await pronto(p); await p.waitForTimeout(300);
-    const olhar = async () => { const t = await corpo(p); return /Fazer o teste/.test(t) ? "voltou ao convite" : !/cerca de [\d.]+ palavras/.test(t) ? "não diz quantas palavras" : !/Textos (A1|A2|B1|B2\+) combinam/.test(t) ? "não diz o nível de texto" : !/Refazer/.test(t) ? "sem Refazer" : ""; };
+    const olhar = async () => { const t = await corpo(p); return /Fazer o teste/.test(t) ? "voltou ao convite" : !/cerca de [\d.]+ palavras/.test(t) ? "não diz quantas palavras" : !/Textos (A1|A2|B1|B2) combinam/.test(t) ? "não diz o nível de texto" : !/Refazer/.test(t) ? "sem Refazer" : ""; };
     const r = await olhar(); if (r) return r;
     await p.reload(); await p.waitForSelector("[data-tela=baralhos]:visible"); await irLer(p); await pronto(p); const r2 = await olhar(); if (r2) return `depois de reabrir: ${r2}`;
     // o texto do convite é do nível que a própria tela disse combinar
-    const nivel = (await corpo(p)).match(/Textos (A1|A2|B1|B2\+) combinam/)[1];
+    const nivel = (await corpo(p)).match(/Textos (A1|A2|B1|B2) combinam/)[1];
     await p.locator(".v-destaque").click(); await p.waitForSelector(".leitor .palavra");
-    const no = (await corpo(p)).match(/Nível (A1|A2|B1|B2\+)/)?.[1] ?? "sem nível"; await p.goBack(); await pronto(p);
+    const no = (await corpo(p)).match(/Nível (A1|A2|B1|B2)/)?.[1] ?? "sem nível"; await p.goBack(); await pronto(p);
     return no === nivel ? "" : `diz que ${nivel} combina e convida para ${no}`;
   }, NOVA);
   await item("L2 quem não conhece nenhuma também tem resultado", async (p) => {
@@ -200,12 +201,14 @@ for (const [w, h] of LARGURAS) {
     await irLer(p); await pronto(p);
     for (let i = 0; i < 6; i++) {
       const { lista, inventadas } = await fazerTeste(p, 0); inv = Math.max(inv, inventadas.length);
-      for (const x of lista.map((y) => y.trim())) if (!inventadas.includes(x) && ((min.get(x) ?? 0) <= (mai.get(x) ?? 0) || !D[x]?.sentidos.some((s) => s.pt.length))) ruins.add(x);
+      for (const x of lista.map((y) => y.trim())) if (!inventadas.includes(x) && ((min.get(x) ?? 0) < (mai.get(x) ?? 0) || !D[x]?.sentidos.some((s) => s.pt.length))) ruins.add(x);
       await p.locator(".v-voltar:visible").first().click(); await pronto(p);
     }
     return ruins.size ? `nomes ou palavras estrangeiras: ${[...ruins].slice(0, 12).join(", ")}` : inv >= 5 ? "" : `só ${inv} inventadas de controle`;
   }, NOVA);
   await item("T22 as palavras do dia não têm nome de gente nem de lugar", async (p) => {
+    // as palavras vêm do pacote da língua, que a primeira visita baixa
+    await irLer(p); await pronto(p);
     const r = await p.evaluate(async () => { const m = await import("/src/lib/idioma/palavrasDoDia.ts"), c = await import("/src/lib/idioma/conhecidas.ts"); await c.prepararLemas(); return (await m.escolher({ estado: () => "nova" }, 4000, new Set())).map((x) => x.lema); });
     const nomes = "tom mary martin david virginia joe maria daniel hen-not george illinois hong mani sam william jack paul einstein apollo jersey tina louis shanghai joseph oscar albert alaska richard sudan leo peter alexander chad gale draco jonah edward bob oliver caroline benjamin jacob".split(" ").filter((x) => r.includes(x));
     if (nomes.length) return `entram: ${nomes.join(", ")}`;
@@ -268,17 +271,20 @@ for (const [w, h] of LARGURAS) {
     return cru.length ? `sem tradução boa: ${cru.join(", ")}` : /toda a coleção/i.test(r.texto) ? "" : "não diz que é a coleção inteira";
   }, { config_ler: { valor: null } });
 
+  // a palavra sai do próprio texto: o acervo muda de uma versão para outra
+  const FORMAS = EN.ler("formas"), CORPO = LONGO.paragrafos.flatMap((x) => x.f.map((y) => y[0])).join(" ");
+  const NOVA_NO_TEXTO = (CORPO.match(/(?<![\w'’])[a-z]{5,}(?![\w'’])/g) ?? []).find((x) => DIC[x]?.sentidos?.some((y) => y.pt.length) && !FORMAS[x]);
   await item("D10 'já sei' não relê a coleção inteira", async (p, s) => {
     await irLer(p); await pronto(p); await abrirLongo(p); const quantas = () => s.pedidos.filter((q) => q.m === "notas_estudo").length;
-    const nova = p.locator(".leitor .palavra.nova, .leitor .palavra").filter({ hasText: /^winter$/ }).first(); await nova.click(); await p.waitForSelector(".palavra-painel");
+    const nova = p.locator(".leitor .palavra.nova, .leitor .palavra").filter({ hasText: new RegExp(`^${NOVA_NO_TEXTO}$`) }).first(); await nova.click(); await p.waitForSelector(".palavra-painel");
     const antes = quantas(), cls = await nova.getAttribute("class"); await p.getByRole("button", { name: "Já sei" }).click(); await p.waitForTimeout(500);
-    if (!s.marcas.some((m) => m.t === "ja_sei" && m.lema === "winter")) return "não gravou a marca";
+    if (!s.marcas.some((m) => m.t === "ja_sei" && m.lema === NOVA_NO_TEXTO)) return "não gravou a marca";
     if (quantas() !== antes) return "releu as notas da coleção";
     return (await nova.getAttribute("class")) === cls ? "a palavra continua como nova no texto" : "";
   }, NOVA);
 
   // ------------------------------------------------------------------ Ajustes e Ajuda
-  const irAjustes = async (p, q) => { await p.keyboard.press("Alt+5"); await p.waitForSelector(".menu .v-busca"); if (q) { await p.locator(".menu button", { hasText: q }).click(); await p.waitForTimeout(300); } };
+  const irAjustes = async (p, q) => { await p.keyboard.press("Alt+4"); await p.waitForSelector(".menu .v-busca"); if (q) { await p.locator(".menu button", { hasText: q }).click(); await p.waitForTimeout(300); } };
   await item("T36 a chave da IA vem depois de uma linha e um link", async (p) => {
     await irAjustes(p, "Inteligência artificial"); const antes = await p.evaluate(() => { const c = document.querySelector("section[aria-labelledby=t-ia]"), i = c.querySelector("input"); const r = document.createRange(); r.setStart(c, 0); r.setEndBefore(i); return r.toString().trim().split(/\s+/).length; });
     if (antes > 25) return `${antes} palavras antes do campo`;

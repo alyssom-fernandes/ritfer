@@ -175,9 +175,8 @@ const responderUm = async (pg) => {
   await espera(600);
 };
 const entrarNoEstudo = async (pg) => {
-  const f = pg.locator('button:has-text("Frases")').first();
-  if (await f.count()) await f.click();
-  else await pg.click(".comecar:visible");
+  // o Hoje novo tem um botão só para começar; "Frases" agora faz parte da matéria da língua
+  await pg.click(".comecar:visible", { timeout: 30000 });
   await pg.waitForSelector('button:has-text("Mostrar")', { timeout: 15000 });
 };
 

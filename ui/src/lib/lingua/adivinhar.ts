@@ -16,7 +16,8 @@ const LISTAS: Record<Exclude<Id, "ja">, string> = {
 };
 // a palavra que várias línguas têm vale menos para cada uma: "de" não decide entre português e espanhol
 const PESO = new Map<string, Partial<Record<Id, number>>>();
-for (const [l, texto] of Object.entries(LISTAS)) for (const w of texto.split(" ")) PESO.set(w, { ...PESO.get(w), [l]: 0 });
+// consoante solta não é prova: vem de "t'aime" e "m'a", e também de "v = s / t" num baralho de Física
+for (const [l, texto] of Object.entries(LISTAS)) for (const w of texto.split(" ")) if (w.length > 1 || /[aeoyàéè]/.test(w)) PESO.set(w, { ...PESO.get(w), [l]: 0 });
 for (const x of PESO.values()) { const n = Object.keys(x).length; for (const l of Object.keys(x)) x[l as Id] = 1 / (n * n); }
 const LETRAS: [Id, RegExp, number][] = [
   ["es", /[ñ¿¡]/g, 2], ["pt", /[ãõ]|ções|ção|lh[aeo]|nh[aeo]/g, 1.2], ["de", /[ßäö]|sch|(?<=\p{L})ung(?!\p{L})/gu, 1.2], ["fr", /[œèùëïû]|eaux?(?!\p{L})|(?<!\p{L})(?:qu|[ldjmnsc])['’]/gu, 1.2],
@@ -34,12 +35,12 @@ export function pontos(texto: string): Partial<Record<Id, number>> {
 }
 
 /** A língua de um conjunto de textos (o mesmo campo de vários cartões); nula na dúvida. */
-export function adivinhar(textos: string[]): Id | null {
+export function adivinhar(textos: string[], minimo = 1.5, folga = 1.6): Id | null {
   const soma: Partial<Record<Id, number>> = {};
   for (const t of textos) for (const [l, v] of Object.entries(pontos(t))) soma[l as Id] = (soma[l as Id] ?? 0) + v!;
   const [a, b] = Object.entries(soma).sort((x, y) => y[1] - x[1]);
   // pede um mínimo de sinal e uma folga sobre a segunda colocada
-  return a && a[1] >= 1.5 && a[1] >= (b?.[1] ?? 0) * 1.6 ? (a[0] as Id) : null;
+  return a && a[1] >= minimo && a[1] >= (b?.[1] ?? 0) * folga ? (a[0] as Id) : null;
 }
 
 /** Um lado de cartão, num baralho de língua sabida: está nela ou em português? Um pedaço curto que não dá sinal
@@ -53,5 +54,13 @@ export function emQualLado(texto: string, l: IdLingua): IdLingua | "pt" {
 export function linguaDosCampos(cartoes: string[][]): IdLingua | null {
   const n = Math.max(0, ...cartoes.map((c) => c.length));
   const achadas = Array.from({ length: n }, (_, i) => adivinhar(cartoes.map((c) => c[i] ?? ""))).filter((x): x is IdLingua => !!x && x !== "pt");
-  return achadas[0] ?? null;
+  if (achadas[0]) return achadas[0];
+  // baralho nos dois sentidos: metade dos cartões pergunta em português, metade na língua, e cada campo sai
+  // misturado. Aqui cada cartão se separa no lado mais português e no outro, e a prova pedida é maior
+  const lados = cartoes.filter((c) => c.length > 1).map((c) => {
+    const p = c.map((t) => { const { pt = 0, ...outras } = pontos(t); return pt - Math.max(0, ...Object.values(outras)); });
+    return [c[p.indexOf(Math.max(...p))], c[p.indexOf(Math.min(...p))]];
+  });
+  const l = adivinhar(lados.map((x) => x[1]), 4, 3);
+  return l && l !== "pt" && adivinhar(lados.map((x) => x[0])) === "pt" ? l : null;
 }

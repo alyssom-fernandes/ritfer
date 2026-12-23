@@ -86,7 +86,7 @@
   .partes .espaco { margin-left: 8px; }
   .longa button { flex-grow: 0; max-width: none; min-height: 56px; font-size: 24px; }
   @media (hover: hover) { .partes button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--tinta) 24%, var(--frente)); } }
-  .partes kbd { letter-spacing: 0; font-stretch: 100%; }
+  .partes kbd { letter-spacing: 0; font-stretch: 100%; color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
   @media (pointer: coarse), (max-width: 45em) { .partes kbd { display: none; } }
   .forte { font-weight: 850; border-bottom: 4px solid var(--grifo); }
   .px-palavra span:not(.forte, .so-leitor, [aria-hidden]) { color: var(--grafite); }

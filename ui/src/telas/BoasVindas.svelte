@@ -73,7 +73,7 @@
 </div>
 
 <style>
-  .boas-vindas { max-width: 480px; min-height: calc(100dvh - 90px); margin: 0 auto; padding: 16px 22px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .boas-vindas { max-width: var(--coluna); min-height: calc(100dvh - 90px); margin: 0 auto; padding: 16px 22px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
   .cartao { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 30px 56px 34px 28px; border-radius: 26px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 34px) 0, 100% 0, 100% 100%, calc(100% - 17px) 100%); }
   h1 { margin: 40px 0 0; font-size: clamp(46px, 14.5vw, 68px); line-height: 0.96; font-weight: 780; font-stretch: 113%; letter-spacing: -0.035em; text-wrap: balance; }

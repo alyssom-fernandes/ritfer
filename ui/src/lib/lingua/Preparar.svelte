@@ -85,7 +85,7 @@
 {/if}
 
 <style>
-  .porta { max-width: 480px; margin: 0 auto; padding: 26px 22px 40px; }
+  .porta { max-width: var(--coluna); margin: 0 auto; padding: 26px 22px 40px; }
   .porta h2 { margin: 0 0 8px; font-size: 22px; font-weight: 720; letter-spacing: -0.01em; line-height: 1.2; }
   .porta p { margin: 0 0 18px; line-height: 1.5; color: var(--grafite); }
   progress { width: 100%; height: 6px; margin: 4px 0 10px; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--superficie-2); }

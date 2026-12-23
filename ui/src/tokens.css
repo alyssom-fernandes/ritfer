@@ -7,6 +7,10 @@
    Uma família, Mona Sans variável, larga e pesada nos títulos.
    O tema vem de lib/tema.svelte.ts, que põe data-tema na raiz. */
 
+/* a largura da coluna no celular e no tablet; no computador, cada tela tem o próprio arranjo */
+:root { --coluna: 480px; }
+@media (min-width: 45em) { :root { --coluna: 620px; } }
+
 :root {
   --papel: #ececee;
   --superficie: #ffffff;
@@ -395,7 +399,16 @@ button.errada::after { content: "✕"; color: var(--quase-texto); }
 
 /* o voo do cartão entre duas telas (lib/voo.ts): só ele viaja; o resto troca num piscar */
 .voando .cartao-que-voa { view-transition-name: cartao; }
+.voando .cartao-que-voa .frente > .quadro { view-transition-name: cartao-texto; }
 ::view-transition { pointer-events: none; }
-::view-transition-group(cartao) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
-::view-transition-old(cartao), ::view-transition-new(cartao) { height: 100%; object-fit: cover; object-position: 0 0; border-radius: 16px; overflow: clip; animation-duration: 180ms; }
+::view-transition-group(cartao), ::view-transition-group(cartao-texto) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-old(cartao), ::view-transition-new(cartao) { height: 100%; object-fit: cover; object-position: 0 0; border-radius: 16px; overflow: clip; }
+/* a superfície nova está inteira desde o começo. O texto viaja à parte: o antigo sai antes de o novo entrar, e em
+   nenhum quadro os dois tamanhos de letra aparecem juntos */
+::view-transition-old(cartao) { z-index: 1; mix-blend-mode: normal; animation: cartao-sai 120ms ease-out both; }
+::view-transition-new(cartao) { mix-blend-mode: normal; animation: none; }
+::view-transition-old(cartao-texto) { mix-blend-mode: normal; animation: cartao-sai 70ms ease-out both; }
+::view-transition-new(cartao-texto) { mix-blend-mode: normal; animation: cartao-entra 150ms 70ms ease-out both; }
+@keyframes cartao-sai { to { opacity: 0; } }
+@keyframes cartao-entra { from { opacity: 0; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }

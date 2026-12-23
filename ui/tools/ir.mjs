@@ -18,9 +18,16 @@ export async function irParaMaterias(p) {
 }
 /** Uma área pelo nome: inicio, baralhos, relatorios, dados, ajuda ou ler (a língua). */
 export async function irPara(p, id) {
-  const alvo = p.locator(`[data-tela=${id}]:visible`).first();
   if (id === "baralhos") return irParaMaterias(p);
-  if (id === "ler" && !(await alvo.count())) { await irParaMaterias(p); await espera(400); }
+  let alvo = p.locator(`[data-tela=${id}]:visible`).first();
+  if (id === "ler") {
+    if (!(await alvo.count())) { await irParaMaterias(p); await espera(400); }
+    // com mais de uma língua, a dos testes é o inglês
+    const ingles = p.locator("[data-tela=ler][data-materia=en]:visible").first();
+    if (await ingles.count()) alvo = ingles;
+  }
+  // a Ajuda está na lateral do computador; no celular, dentro dos Ajustes
+  if (id === "ajuda" && !(await alvo.count())) { await p.locator("[data-tela=dados]:visible").first().click(); await alvo.waitFor(); await espera(400); }
   await alvo.click();
 }
 /** A folha de um baralho (Estudar agora, Opções, Renomear…). `dentroDe`: a matéria em que ele está. */
@@ -28,8 +35,10 @@ export async function folhaDoBaralho(p, nome, dentroDe) {
   await irParaMaterias(p);
   const naLista = p.locator(".baralhos.raiz .baralho", { hasText: dentroDe ?? nome }).first();
   await espera(400);
-  if (await naLista.count()) await naLista.click();
-  else { await irPara(p, "ler"); await p.locator("#aba-ingles-cartoes").click(); }
+  if (await naLista.count()) await naLista.click(); else await irPara(p, "ler");
+  // o baralho de uma língua está na aba Cartões da página dela
+  await p.locator("#aba-ingles-cartoes, .baralhos:not(.raiz)").first().waitFor();
+  if (await p.locator("#aba-ingles-cartoes").count()) await p.locator("#aba-ingles-cartoes").click();
   await p.locator(".baralhos:not(.raiz)").waitFor();
   const linha = p.locator(".baralhos:not(.raiz) .baralho", { hasText: nome }).first();
   await espera(400);

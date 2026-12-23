@@ -1,4 +1,5 @@
-// Ritfer: confere o desenho das telas do app, uma por uma, nos dois temas e em cinco larguras (375 é o iPhone menor).
+// Ritfer: confere o desenho das telas do app, uma por uma, nos dois temas e em oito larguras: 320, 375 (o iPhone
+// menor em uso), 390, 800, 1280, 1536 (a tela de 1920 a 125%), 1920 e 2560.
 // Em cada tela: alvo de toque menor que 44 px e botão com texto selecionável (só nas larguras de celular), rolagem lateral da
 // página, texto que vaza do botão ou do título, elemento fora da tela, contraste abaixo de AA
 // (também dentro do cartão, que é um quadro separado) e erro de script.
@@ -234,7 +235,9 @@ if (SO === "exercicios") {
 // duas larguras por vez: com quatro, a máquina de 5,9 GB troca memória com o disco
 await Promise.all([[390, 844], [1280, 800]].filter(quer).map(largura));
 await Promise.all([[320, 568], [800, 1000]].filter(quer).map(largura));
-await Promise.all([[375, 667]].filter(quer).map(largura));
+await Promise.all([[375, 667], [1536, 864]].filter(quer).map(largura));
+await Promise.all([[1920, 1080]].filter(quer).map(largura));
+await Promise.all([[2560, 1440]].filter(quer).map(largura));
 console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
 await b.close();
 process.exit(ruins || erros.size ? 1 : 0);

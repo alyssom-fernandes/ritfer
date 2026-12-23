@@ -581,7 +581,7 @@
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
     {:else if tela.nome === "dados"}
       {#key versao}
-        <Dados {estado} secaoInicial={tela.secao} onmudou={colecaoMudou} onestado={atualizarEstado} />
+        <Dados {estado} secaoInicial={tela.secao} onajuda={() => irPara("ajuda")} onmudou={colecaoMudou} onestado={atualizarEstado} />
       {/key}
     {/if}
   </main>
@@ -679,7 +679,7 @@
 
   /* ---------------------------------------------------------------- celular e tablet */
   .marca { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); cursor: pointer; }
-  .topo { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 12px 0 22px; }
+  .topo { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) max(12px, (100% - var(--coluna)) / 2 + 12px) 0 max(22px, (100% - var(--coluna)) / 2 + 22px); }
   .acoes-topo { display: flex; }
   .acoes-topo button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); cursor: pointer; }
   .acoes-topo button.ativo { color: var(--tinta); }
@@ -690,14 +690,13 @@
 
   .app.com-navegacao { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   /* a barra de baixo é só palavras, com o pingo da marca sobre a área acesa; criar fica no canto do polegar */
-  .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 2px; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 16px env(safe-area-inset-bottom) 8px; border-top: 1px solid var(--linha); background: var(--papel); }
+  .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: flex; align-items: center; gap: 2px; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 max(16px, (100% - var(--coluna)) / 2 + 16px) env(safe-area-inset-bottom) max(8px, (100% - var(--coluna)) / 2 + 8px); border-top: 1px solid var(--linha); background: var(--papel); }
   .abas-celular button { position: relative; min-height: 52px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 15px; font-weight: 600; cursor: pointer; }
   .abas-celular button.ativo { color: var(--tinta); font-weight: 720; }
   .abas-celular button.ativo::before { content: ""; position: absolute; left: 15px; top: 6px; width: 8px; height: 7px; border-radius: 1.5px; background: var(--pingo); transform: rotate(-14deg); }
   @media (prefers-reduced-motion: no-preference) { .abas-celular button.ativo::before { animation: pinga 220ms cubic-bezier(0.2, 0, 0, 1); } @keyframes pinga { from { transform: translateY(-7px) rotate(24deg); opacity: 0; } } }
   .abas-celular .criar { width: 48px; min-height: 44px; margin-left: auto; padding: 0; display: grid; place-items: center; background: var(--superficie-2); color: var(--tinta); }
   .abas-celular .criar:active { transform: scale(0.95); }
-  @media (min-width: 37.5em) { .abas-celular .criar { margin-left: 24px; } }
   @media (max-width: 21.9em) { .abas-celular button { padding: 0 10px; } .abas-celular button.ativo::before { left: 11px; } }
   /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
   .app.imersivo .abas-celular { display: none; }

@@ -163,8 +163,8 @@
   const nosOutros = $derived(daMateria?.partes.reduce((s, p) => s + (p.id === parte ? 0 : p.n), 0) ?? 0);
   const faltam = $derived.by(() => (semCota || tempo ? restam + nosOutros : Math.max(0, meta - batidas.length)));
   const resta = $derived.by(() => {
-    if (tempo && !continuar) { const m = Math.max(1, Math.ceil((tempo.meta - tempo.antes - msSessao) / 60_000)); return m === 1 ? "falta 1 minuto" : `faltam ${m} minutos`; }
-    return faltam === 1 ? "1 cartão" : `${faltam.toLocaleString("pt-BR")} cartões`;
+    if (tempo && !continuar) return { n: `${Math.max(1, Math.ceil((tempo.meta - tempo.antes - msSessao) / 60_000))} min`, o: "" };
+    return { n: faltam.toLocaleString("pt-BR"), o: faltam === 1 ? "cartão" : "cartões" };
   });
   /** as matérias que vêm depois desta, na ordem da lista */
   const depoisDesta = $derived.by(() => {
@@ -183,7 +183,8 @@
   // as ações do cartão que não são responder (ouvir, gravar, editar, adiar, suspender)
   let maisAberto = $state(false);
   const restam = $derived(contagens.novos + contagens.aprendizado + contagens.revisao);
-  const palavra = $derived(cartao ? palavraDoCartao(cartao.frente, cartao.verso) : null);
+  // só em cartão de língua: num de Direito, a palavra em negrito não pede frase nova
+  const palavra = $derived.by(() => (cartao && linguaDoCartao ? palavraDoCartao(cartao.frente, cartao.verso) : null));
   function escolher(acao: () => void) { maisAberto = false; acao(); }
   // o que foi respondido nesta sessão, na ordem (o registro do fim)
   let vistos = $state<{ id: number; nota: number; lapsos: number; texto: string; cartao: Cartao }[]>([]);
@@ -873,8 +874,8 @@
   <header class="cab">
     <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)" title="Voltar para Hoje (Esc)"><Icone nome="voltar" tamanho={20} /><span>Hoje</span></button>
     <div class="onde">
-      <strong>{baralho}</strong>
-      {#if !noFim && cartao}<span class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta}</span>
+      <span class="par"><strong>{baralho}</strong>{#if !noFim && cartao}<b class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta.n}</b>{/if}</span>
+      {#if !noFim && cartao}{#if resta.o}<i class="oque">{resta.o}</i>{/if}
         <span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>
     <div class="acoes-cab">
@@ -1067,7 +1068,7 @@
             </button>
           {:else}
             {#if explicacao}<p class="explicacao" role="status">{explicacao}</p>{/if}
-            {#key cartao.id}<FraseAncora frente={cartao.frente} verso={cartao.verso} abrir={fraseAberta} />{/key}
+            {#if linguaDoCartao}{#key cartao.id}<FraseAncora l={linguaDoCartao} frente={cartao.frente} verso={cartao.verso} abrir={fraseAberta} />{/key}{/if}
             {#if precisaDica && dicaAtual}
               <p class="explicacao dica" role="note"><strong>Sua dica:</strong> {dicaAtual}</p>
             {:else if precisaDica && cartao.note_id}
@@ -1181,9 +1182,11 @@
   .cab button:disabled { opacity: 0.4; cursor: default; }
   @media (hover: hover) { .cab button:hover:not(:disabled) { color: var(--tinta); background: var(--ritmo-suave); } }
   .voltar span { display: none; }
-  .onde { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 9px; padding-left: 2px; font-size: 15px; }
+  /* uma linha só: com o nome comprido e a tela estreita, a palavra "cartões" cai para a de baixo, que não aparece */
+  .onde { flex: 1; min-width: 0; height: 1.35em; overflow: hidden; display: flex; flex-wrap: wrap; column-gap: 0.28em; line-height: 1.35; padding-left: 2px; font-size: 15px; }
+  .par { max-width: 100%; min-width: 0; display: flex; gap: 9px; }
   .onde strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 660; }
-  .resta { flex: none; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .onde :is(.resta, .oque) { flex: none; color: var(--grafite); font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .acoes-cab { flex: none; display: flex; }
   .acoes-cab button { padding: 0; }
   .acabou .onde { visibility: hidden; }
@@ -1342,6 +1345,11 @@
     .elos-fim { justify-content: flex-start; gap: 0 28px; }
     /* entre duas matérias, o que errou fica no elo: a tela é dos montes */
     :global(.fim.pausa) .errados { display: none; }
+  }
+  /* monitor grande: o cartão cresce com a janela, na mesma proporção que tem num notebook */
+  @media (min-width: 120em) {
+    .miolo { grid-template-columns: minmax(200px, 300px) minmax(0, clamp(720px, 37.5vw, 1040px)) minmax(200px, 300px); }
+    .cena { height: min(clamp(400px, 58dvh, 900px), calc(100dvh - 250px)); }
   }
   @media (min-width: 60em) and (max-height: 41.25em) { .errados { display: none; } .cena { height: calc(100dvh - 214px); } }
 </style>

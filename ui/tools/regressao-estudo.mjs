@@ -78,6 +78,9 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
       if (FOTOS) await p?.screenshot({ path: join(FOTOS, `falha-${w}-${nome.replace(/[^\p{L}\d]+/gu, "-").slice(0, 60)}.png`) }).catch(() => {});
     }
   };
+  /** o som das línguas vem em lotes dentro do pacote: `fazer(rota)` responde por eles */
+  const LOTES = new Set(pacote("en").manifesto.partes.audio.map((x) => x[0]));
+  const nosLotes = (fazer) => p.route("**/pacotes/en/**", (r) => (LOTES.has(new URL(r.request().url()).pathname.split("/").pop()) ? fazer(r) : r.continue()));
   let n = 0;
   /** um baralho só deste caso, com estes cartões, já aberto no estudo */
   const estudar = async (cartoes, tipo = "basico") => {
@@ -172,7 +175,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("o que falta: um número que não cresce, os três ao alcance e um traço por cartão no monte", async () => {
     await abrir();
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
-    const ler = () => p.evaluate(() => ({ t: document.querySelector(".resta").textContent.trim(), tres: document.querySelector(".resta").title, fala: document.querySelector(".onde .so-leitor").textContent, tracos: document.querySelectorAll(".embaixo .monte i").length }));
+    const ler = () => p.evaluate(() => ({ t: `${document.querySelector(".resta").textContent} ${document.querySelector(".oque").textContent}`, tres: document.querySelector(".resta").title, fala: document.querySelector(".onde .so-leitor").textContent, tracos: document.querySelectorAll(".embaixo .monte i").length }));
     let antes = await ler();
     if (antes.t !== "3 cartões" || antes.tres !== "3 novos, 0 aprendendo e 0 para rever") return `no começo diz "${antes.t}" (${antes.tres})`;
     if (antes.tracos !== 2) return `o monte tem ${antes.tracos} traços, com 2 cartões embaixo deste`;
@@ -236,12 +239,12 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     for (let k = 0; k < 14 && !(await p.locator(".fim").count()); k++) {
       await revelar(); await p.click(`.nota[data-nota="${k === 0 ? 1 : 4}"]`); await espera(700);
     }
-    const lista = await p.locator(".errados li").allInnerTexts();
-    if (lista.length !== 1) return `a lista dos errados tem ${lista.length}`;
-    if (!/^Capital da .+\n+(Paris|Roma)$/.test(lista[0].trim())) return `a lista não diz a pergunta e a resposta: ${lista[0]}`;
+    // na pausa entre matérias, o que se errou é um botão só, que abre os cartões (tela nova, 23/12/2026)
+    const elo = (await p.locator(".fim button.rever").innerText().catch(() => "")).trim();
+    if (elo !== "Rever o que errei") return `o fim oferece "${elo}"`;
     const rev = async () => (await pedir({ m: "historico", dias: 1 })).dias.reduce((s, d) => s + d.revisoes, 0);
     const antes = await rev();
-    await p.click(".fim button:has-text('Rever o que errei')"); await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
+    await p.click(".fim button.rever"); await p.waitForSelector(".rever iframe"); if (!/Capital da (França|Itália)/.test(await p.frameLocator(".rever iframe").first().locator("body").innerText())) return "não mostra o cartão que errei"; await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
     await p.click(".rever button:has-text('Ainda não')"); await espera(500);
     await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
     await p.click(".rever button:has-text('Lembrei')"); await espera(400);
@@ -354,7 +357,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await abrir(() => localStorage.setItem("ritfer:movimento", "completo"));
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
     const d = () => p.evaluate(() => { const e = getComputedStyle(document.querySelector(".palco")); return e.getPropertyValue("--vira").trim(); });
-    if ((await d()) !== "420ms") return `em Completo a virada dura ${await d()}`;
+    if ((await d()) !== "320ms") return `em Completo a virada dura ${await d()}`;
     await abrir(() => localStorage.setItem("ritfer:movimento", "reduzido"), { reducedMotion: "no-preference" });
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
     const a = await p.evaluate(() => { const e = getComputedStyle(document.querySelector(".cartao")); return [e.animationDelay, getComputedStyle(document.querySelector(".dobra")).transitionDelay].join(" "); });
@@ -366,7 +369,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await abrir();
     await praticar("Nivelamento");
     let cair = false;
-    await p.route(/\.mp3/, (r) => (cair ? r.abort("internetdisconnected") : r.continue()));
+    await nosLotes((r) => (cair ? r.abort("internetdisconnected") : r.continue()));
     cair = true;
     await p.locator("button", { hasText: "Fazer o teste" }).first().click();
     await p.waitForSelector(".sem-som, [role=alert]", { timeout: 6000 }).catch(() => {});
@@ -383,7 +386,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await abrir();
     await praticar("Histórias");
     let cair = true;
-    await p.route(/\.mp3/, (r) => (cair ? r.abort("internetdisconnected") : r.continue()));
+    await nosLotes((r) => (cair ? r.abort("internetdisconnected") : r.continue()));
     await p.locator(".v-ex .v-destaque, .v-ex .v-linhas button").first().click(); await espera(500);
     const tocar = p.locator("[aria-label='Tocar'], button[aria-label^='Tocar'], button[aria-label^='Ouvir']").first();
     await tocar.click(); await espera(1800);
@@ -396,7 +399,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   });
   await item("pares sem o arquivo: não cobra nem conta erro", async () => {
     await abrir();
-    await p.route(/\.mp3/, (r) => r.fulfill({ status: 404, body: "" }));
+    await nosLotes((r) => r.fulfill({ status: 404, body: "" }));
     await praticar("Sons parecidos");
     await p.locator(".v-linhas button").first().click(); await espera(1500);
     await p.locator(".v-ops button").first().click(); await espera(300);
@@ -404,11 +407,15 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.click("button:has-text('Pular sem contar')"); await espera(300);
     return "";
   });
-  await item("acento sem voz em inglês: avisa e não pergunta", async () => {
+  // a sílaba forte passou a se responder pela escrita (exercício próprio do pacote, 22/12/2026): sem som ela continua
+  // valendo, e só quem pede para ouvir recebe o aviso
+  await item("acento sem som: pergunta pela escrita, e pedir para ouvir avisa", async () => {
     await abrir(() => { speechSynthesis.getVoices = () => []; });
-    await praticar("Acento dos cognatos"); await espera(1800);
-    const t = await p.locator(".v-ex").innerText();
-    return /voz em inglês/.test(t) && !(await p.locator(".v-ops button").count()) ? "" : "pergunta sem ter tocado";
+    await nosLotes((r) => r.fulfill({ status: 404, body: "" }));
+    await praticar("Acento dos cognatos"); await p.waitForSelector(".px-frente"); await espera(800);
+    if (await p.locator(".sem-som").count()) return "avisa antes de alguém pedir o som";
+    await p.locator(".px-frente button", { hasText: "Ouvir" }).click();
+    return (await p.waitForSelector(".sem-som", { timeout: 6000 }).then(() => true, () => false)) ? "" : "não diz que faltou o som";
   });
   await item("gramática: Não sei, e chutar não dá nível", async () => {
     await abrir();
@@ -535,7 +542,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("nível de palavras: escolhido uma vez, vale nos outros exercícios", async () => {
     await abrir();
     await praticar("Ditado"); await p.locator(".v-ex .v-linhas button").nth(2).click(); await p.waitForSelector(".mesa");
-    await abrirOutro("Tocar o que ouviu"); await espera(900);
+    await abrirOutro("Tocar o que ouviu"); await p.locator(".v-ex .mesa, .v-ex .v-linhas button").first().waitFor(); await espera(300);
     return (await p.locator(".v-ex .mesa").count()) ? "" : "perguntou o nível de novo";
   });
   await item("montar a frase pelas teclas, e a peça posta sai", async () => {
@@ -595,8 +602,10 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } addEventListener(n, f) { this["on" + n] = f; } };
       speechSynthesis.speak = (u) => { window.__ditas.push([u.lang ?? u.voice?.lang, u.text]); setTimeout(() => { u.onstart?.({}); u.onend?.({}); }, 5); };
     });
+    // a voz segue a língua do baralho: o cartão vem do baralho de inglês da demonstração
+    const plano = (bs) => bs.flatMap((x) => [x, ...plano(x.filhos)]), ingles = plano((await pedir({ m: "baralhos" })).baralhos).find((x) => x.nome === "Frases").id;
     await p.route("**/ritfer", async (r) => (JSON.parse(r.request().postData() ?? "{}").m === "fila_escuta"
-      ? r.fulfill({ json: { cartoes: [{ id: 1, frente: "The <b>crocodile</b> slept near the river.", verso: "The <b>crocodile</b> slept near the river.<hr id=answer><b>crocodile</b> /ˈkɹɒkədaɪl/<br>(a large reptile that lives in water) crocodilo", css: "" }] } }) : r.continue()));
+      ? r.fulfill({ json: { cartoes: [{ id: 1, baralho: ingles, frente: "The <b>crocodile</b> slept near the river.", verso: "The <b>crocodile</b> slept near the river.<hr id=answer><b>crocodile</b> /ˈkɹɒkədaɪl/<br>(a large reptile that lives in water) crocodilo", css: "" }] } }) : r.continue()));
     await p.evaluate(() => { location.hash = ""; });
     await p.locator("button", { hasText: /^Ouvir/ }).first().click(); await p.waitForSelector(".escuta .v-grava"); await espera(500);
     const n = await p.locator(".escuta .n").innerText();
@@ -625,7 +634,8 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("primeiro dia: nenhum prazo inventado na sugestão", async () => {
     await abrir();
     // a mesma conta que o Hoje e o Praticar mostram, sem nada feito
-    const r = await p.evaluate(async () => (await import("/src/lib/pratica/catalogo.ts")).recomendar(new Map(), new Set(), true));
+    await irPara(p, "ler"); await p.getByRole("tab", { name: "Praticar" }).click(); await p.locator(".praticar .ex").first().waitFor({ state: "attached", timeout: 30000 });
+    const r = await p.evaluate(async () => (await import("/src/lib/pratica/catalogo.ts")).recomendacaoAgora(true));
     return !r?.motivo ? "sem sugestão" : /há \d|semana|%/.test(r.motivo) ? `${r.c.titulo}: ${r.motivo}` : "";
   });
   await item("contraste: o assunto só depois da resposta, com a tradução", async () => {

@@ -155,7 +155,9 @@ try {
       await folhaDe(D1);
       await p.goBack(); await espera(300);
       if (await p.locator("dialog[open]").count()) return "a folha ficou aberta";
-      if ((await h1()) !== "Baralhos") return `saiu de Baralhos: ${await h1()}`;
+      if ((await h1()) !== D1) return `saiu da matéria: ${await h1()}`;
+      await p.goBack(); await espera(500);
+      if ((await h1()) !== "Matérias") return `da matéria foi para ${await h1()}`;
       await p.goBack(); await espera(500);
       return (await p.locator(".hoje").count()) ? "" : "não voltou para o Hoje";
     });
@@ -236,7 +238,7 @@ try {
       await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await espera(300);
       await p.evaluate(() => document.activeElement?.blur());
       await p.keyboard.press("t"); await espera(500); if (!(await p.locator(".progresso").count())) return "T não abre o Progresso";
-      await p.keyboard.press("d"); await espera(400); const d = igual(await h1(), "Baralhos", "D"); if (d) return d;
+      await p.keyboard.press("d"); await espera(400); if (!(await p.locator(".baralhos").count())) return `D abriu ${await h1()}`;
       await p.keyboard.press("?"); await p.waitForSelector("dialog[open]"); await p.keyboard.press("Escape"); await espera(200);
       await p.keyboard.press("a"); await p.waitForSelector("dialog #campo-0"); await p.keyboard.press("Escape");
     });

@@ -32,7 +32,8 @@ for (const l of linguas) {
     await p.goto(URL0 + "/");
     await p.getByRole("button", { name: "Começar do zero" }).click({ timeout: 60000 });
     await p.getByRole("button", { name: "Agora não" }).click();
-    await p.getByRole("navigation").getByRole("button", { name: "Línguas" }).click();
+    // quem começa do zero escolhe a língua pelo Hoje (a área Línguas virou uma matéria, 23/12/2026)
+    await p.getByRole("button", { name: "Estudar uma língua" }).click();
     await p.getByRole("button", { name: new RegExp(`^${l.nome}`) }).click();
     await p.getByRole("tab", { name: "Praticar" }).click({ timeout: 90000 });
     await p.locator(".praticar .ex").first().waitFor({ state: "attached", timeout: 30000 });

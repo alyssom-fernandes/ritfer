@@ -687,7 +687,7 @@
   .conhece b { color: var(--tinta); }
 
   /* o leitor: o texto, e embaixo o tocador ou a palavra tocada */
-  .mesa-leitura { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+  .mesa-leitura { max-width: var(--coluna); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
   .cab { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 12px 4px; background: var(--papel); }
   .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
   .cab .aa { font-size: 19px; font-weight: 680; }

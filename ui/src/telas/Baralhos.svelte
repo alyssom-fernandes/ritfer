@@ -987,7 +987,7 @@
   .intro-folha { margin: 0 0 16px; color: var(--grafite); font-size: 16px; }
 
   /* a busca: o campo preso no alto, a barra de ações embaixo */
-  .busca-tela { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+  .busca-tela { max-width: var(--coluna); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
   .topo-busca { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 4px; padding: calc(10px + env(safe-area-inset-top)) 22px 8px 12px; background: var(--papel); }
   .volta { flex: none; width: 44px; height: 48px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   .topo-busca .v-busca { flex: 1; min-width: 0; min-height: 48px; }

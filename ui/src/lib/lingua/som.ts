@@ -6,7 +6,7 @@
 // quanto dura. O lote (até 2 MB) vem do aparelho ou da internet, e só o trecho vai para a memória.
 
 import type { IdLingua } from "./linguas";
-import { abrir, bruto, instalado } from "./pacotes";
+import { abrir, bruto, ErroPacote, instalado } from "./pacotes";
 
 interface Indice { lotes: string[]; f: Record<string, [number, number, number, number]> }
 const GUARDA = 12;
@@ -21,6 +21,15 @@ export async function mp3DaFala(l: IdLingua, chave: string | undefined): Promise
     const m = (await instalado(l))!, a = m.partes.audio.find((y) => y[0] === i.lotes[x[0]]);
     return a ? (await bruto(l, a)).slice(x[1], x[1] + x[2], "audio/mpeg") : null;
   } catch { return null; }
+}
+/** Por que a gravação de uma fala não veio: a internet falhou, ou o arquivo não está lá. */
+export async function porQueSemFala(l: IdLingua, chave: string): Promise<"rede" | "arquivo"> {
+  if (navigator.onLine === false) return "rede";
+  try {
+    const i = await abrir<Indice>(l, "falas"), x = i.f[chave], a = x && (await instalado(l))!.partes.audio.find((y) => y[0] === i.lotes[x[0]]);
+    if (a) await bruto(l, a);
+    return "arquivo";
+  } catch (e) { return e instanceof ErroPacote && e.motivo === "rede" ? "rede" : "arquivo"; }
 }
 /** O endereço de uma fala para o player. As últimas ficam prontas para repetir. */
 export async function urlDaFala(l: IdLingua, chave: string | undefined): Promise<string | null> {

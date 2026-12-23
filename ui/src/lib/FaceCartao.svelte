@@ -171,7 +171,7 @@
     const largo = raiz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     if (alto < 60 || largo < 80) return;
     const escala = letra.tamanho / 100;
-    const min = Math.round(20 * escala), max = Math.round((teto || (largo >= 460 ? 60 : 46)) * escala);
+    const min = Math.round(20 * escala), max = Math.round((teto || (largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
     // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
     corpo.style.overflowWrap = "normal";
     const cabe = (px: number) => {

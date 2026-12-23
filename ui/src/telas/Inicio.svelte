@@ -159,7 +159,8 @@
       // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
       lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.rever + conta.aprendendo });
     }
-    proximos = lista;
+    // só com alguma coisa marcada: sete zeros não dizem nada
+    proximos = lista.slice(1).some((x) => x.n) ? lista : [];
   }
   onMount(async () => {
     try {
@@ -251,6 +252,8 @@
   /** o cartão que abre a sessão: a primeira pergunta da fila de verdade */
   let primeiroCartao = $state.raw<Cartao | null>(null);
   let assunto = $state("");
+  /** quanto a janela passa de um notebook: o cartão cresce junto, e a letra dele também */
+  let janela = $state(typeof innerWidth === "number" ? innerWidth : 0);
   /** a tela larga, em que o cartão fica ao lado do dia e mostra a tecla que vira */
   let largo = $state(false);
   $effect(() => { const m = matchMedia("(min-width: 60em)"), ver = () => (largo = m.matches); ver(); m.addEventListener("change", ver); return () => m.removeEventListener("change", ver); });
@@ -415,7 +418,7 @@
   }
 </script>
 
-<svelte:window onkeydown={tecla} />
+<svelte:window onkeydown={tecla} bind:innerWidth={janela} />
 
 {#if erro}
   <div class="inteira" role="alert">
@@ -445,6 +448,15 @@
     </div>
   </div>
 {:else if resumo}
+  {#snippet recados()}
+    {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
+      <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
+    {:else if habito.porque}
+      <p class="recado">{habito.porque}</p>
+    {/if}
+    {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
+    {#if !largo && (esperaTexto || daVolta)}<p class="recado">{esperaTexto || daVolta}</p>{/if}
+  {/snippet}
   <div class="hoje" class:com-cartoes={!!daVez || !!conta?.plano} class:livre={!dia?.botao}>
     <div class="agora" class:muitas={ordem.length > 3}>
       <div class="dia">
@@ -460,12 +472,7 @@
         <p class="sub">{#if dia}{dia.sub}{:else if voltamAmanha === 0}Amanhã também está livre.{:else if voltamAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.{/if}
           {#if dia && !dia.botao && voltamAmanha && conta?.feito && !deAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.{/if}
           {#if conta?.oferecePlano}{numero.format(conta.atrasados)} estão atrasados. <button class="elo" onclick={() => (ritmoAberto = true)}>Fazer aos poucos</button>{/if}</p>
-        {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
-          <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
-        {:else if habito.porque}
-          <p class="recado">{habito.porque}</p>
-        {/if}
-        {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
+        {#if largo}{@render recados()}{/if}
       </div>
 
       <!-- a semana e, na mesma linha, os dias seguidos. Com a sequência em zero, nada aparece (a quebra
@@ -484,17 +491,20 @@
           {/if}
         </div>
         <!-- o que pede algo hoje (a sequência à espera) ou a meta da semana, que as peças não dizem -->
-        <p class="semana-diz" class:pede={!!(esperaTexto || daVolta)}>{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
+        <p class="semana-diz">{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
         {#if contaData && habito.data}
           <p class="semana-diz data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia` : ""}.</p>
         {/if}
       </div>
 
+      <!-- no celular, o que a tela tem a dizer vem depois da linha do tempo e da semana -->
+      {#if !largo}<div class="recados">{@render recados()}</div>{/if}
+
       <!-- a mesa: o cartão que abre a sessão, torto porque está para sair do monte -->
       {#if dia?.botao}
         <div class="mesa">
           <div class="torto cartao-que-voa">
-            {#if primeiroCartao}<PalcoCartao cartao={primeiroCartao} revelado={false} cheio soFrente teto={largo ? 54 : 38} rodape={largo ? 52 : 26} pe={assunto} />
+            {#if primeiroCartao}<PalcoCartao cartao={primeiroCartao} revelado={false} cheio soFrente teto={largo ? (janela >= 2200 ? 76 : janela >= 1800 ? 62 : 54) : 38} rodape={largo ? 52 : 26} pe={assunto} />
             {:else}<div class="liso"><p>{conta?.plano ? "Os atrasados, um pouco por dia" : ""}</p></div>{/if}
           </div>
           <button class="tocar" tabindex="-1" aria-hidden="true" disabled={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}></button>
@@ -578,7 +588,7 @@
 {/if}
 
 <style>
-  .hoje { --lado: 20px; max-width: 480px; margin: 0 auto; padding: 0 var(--lado) 28px; }
+  .hoje { --lado: 20px; max-width: var(--coluna); margin: 0 auto; padding: 0 var(--lado) 28px; }
   /* a primeira tela inteira: o cartão ocupa o que sobra entre o título e as matérias */
   .agora { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(168px, 1fr) auto auto; }
   .com-cartoes .agora { min-height: calc(100dvh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
@@ -646,8 +656,6 @@
   @media (max-width: 59.99em) {
     .qual, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .semana-diz { display: none; }
-    /* só o que pede algo hoje desce para uma linha própria, embaixo do tempo */
-    .ritmo:has(.pede) { align-self: start; padding-top: 14px; }
   }
   /* o tempo e a semana dividem a mesma linha: o texto não passa por baixo das peças */
   .sub { padding-right: 180px; }
@@ -670,7 +678,7 @@
   .so-largo { display: none; }
 
   /* uma tela com um assunto só: coleção vazia, falha */
-  .inteira { max-width: 480px; min-height: calc(100dvh - 160px); margin: 0 auto; padding: 14px 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .inteira { max-width: var(--coluna); min-height: calc(100dvh - 160px); margin: 0 auto; padding: 14px 22px 24px; display: flex; flex-direction: column; justify-content: center; }
   .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 1.75px solid var(--campo); border-radius: 16px; overflow: hidden; }
   .em-branco::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-1.4deg); }
   .em-branco + .pe { margin-top: 18px; }
@@ -733,12 +741,26 @@
     .muitas .linha { margin-top: 8px; }
     .muitas .txt { min-height: 26px; flex-wrap: nowrap; }
     .muitas .txt b { width: auto; font-size: 17px; }
-    .amanha { grid-area: 1 / 2; align-self: start; margin: 8px 0 0; max-width: 560px; }
-    .vazado { min-height: 180px; padding: 30px 60px 30px 32px; font-size: 32px; }
+    .amanha { grid-area: 1 / 2; align-self: start; margin: 8px 0 0; }
+    .vazado { min-height: 200px; padding: 32px 64px 32px 36px; font-size: 36px; }
     .depois { display: grid; grid-template-columns: minmax(0, 620px) minmax(280px, 420px); gap: 0 clamp(40px, 6vw, 96px); margin-top: 40px; align-items: start; }
     .livre .agora { min-height: 0; }
   }
   @media (min-width: 68.75em) { .so-largo { display: block; } }
+  /* monitor grande: tudo cresce na mesma proporção, e o bloco fica no meio do espaço */
+  @media (min-width: 112em) {
+    .hoje { max-width: 1840px; margin: 0 auto; padding-top: 56px; }
+    .agora { grid-template-columns: clamp(400px, 23vw, 580px) minmax(0, 1fr); }
+    .com-cartoes .agora { min-height: min(calc(100dvh - 160px), 1180px); }
+    h1 { font-size: clamp(64px, 3.9vw, 96px); }
+    .sub, .sub:has(.elo) { font-size: 20px; }
+    .txt b { font-size: 22px; }
+    .txt > span { font-size: 17px; }
+    .linha { margin-top: 20px; }
+    .comecar { min-height: 64px; font-size: 20px; }
+    .ritmo { margin-bottom: 118px; }
+    .depois { grid-template-columns: minmax(0, 760px) minmax(320px, 620px); }
+  }
   /* janela baixa: o título cede para o cartão e as matérias */
   @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 40px; } .ritmo { margin-bottom: 90px; } }
 </style>

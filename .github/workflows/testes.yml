@@ -110,6 +110,8 @@ jobs:
           - { nome: "visual 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "visual 320 e 375", modo: dev, env: "RITFER_LARGURAS=320,375", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "visual 800", modo: dev, env: "RITFER_LARGURAS=800", cmd: "node tools/verificar-visual.mjs" }
+          - { nome: "visual 1536", modo: dev, env: "RITFER_LARGURAS=1536", cmd: "node tools/verificar-visual.mjs" }
+          - { nome: "visual 1920 e 2560", modo: dev, env: "RITFER_LARGURAS=1920,2560", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "exercícios 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }
           - { nome: "exercícios 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }
           - { nome: "exercícios 375", modo: dev, env: "RITFER_LARGURAS=375", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }

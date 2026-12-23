@@ -117,6 +117,20 @@ igual("tabela: plural volta ao singular", tab.casas, "casa");
 igual("tabela: a origem mais comum na frente", tab.podemos, ["poder", "podar"]);
 igual("tabela: forma de dicionário não vira outra palavra", tab.votar, undefined);
 
+// ---- o palpite da língua de um baralho: na dúvida, nenhuma
+const { linguaDosCampos } = await import("./adivinhar.ts");
+for (const [nome, cartoes] of Object.entries({
+  "Física com fórmulas": [["Velocidade média", "v = s / t"], ["Segunda lei", "F = m a"], ["Energia", "E = m c² ; t em s, d em m"]],
+  "Química": [["N", "Nitrogênio"], ["S", "Enxofre"], ["C", "Carbono"]], "Direito": [["Artigo 0 cmt9t390", "Lei."], ["Artigo 1 cmt9t390", "Lei."]],
+  "Anatomia": [["Fêmur", "Coxa."]], "unidades": [["5 l em ml", "5000 ml"], ["3 m em cm", "300 cm"]],
+})) igual("palpite: " + nome, linguaDosCampos(cartoes), null);
+const nosDois = (l) => l.flatMap(([a, b]) => [[a, b], [b, a]]);
+igual("palpite: inglês nos dois sentidos", linguaDosCampos(nosDois([["A chaleira era mais velha que eu.", "The kettle was older than me."], ["Onde está o veludo?", "Where is the velvet?"], ["Ela não quer sair com você.", "She doesn't want to go out with you."], ["Isso é tudo que eu tenho.", "That is all I have."]])), "en");
+igual("palpite: espanhol nos dois sentidos", linguaDosCampos(nosDois([["Ele não sabe onde estão as chaves.", "Él no sabe dónde están las llaves."], ["Eu também quero ir com vocês.", "Yo también quiero ir con ustedes."], ["Hoje faz muito frio.", "Hoy hace mucho frío."], ["A menina está lendo um livro.", "La niña está leyendo un libro."], ["O que você vai fazer amanhã?", "¿Qué vas a hacer mañana?"]])), "es");
+igual("palpite: Direito nos dois sentidos", linguaDosCampos(nosDois([["Qual é o prazo de validade de um concurso público?", "Até dois anos, prorrogável uma vez pelo mesmo período."], ["Quem pode propor ação direta de inconstitucionalidade?", "Os legitimados do artigo 103 da Constituição."], ["O que é a legalidade para a administração?", "Só fazer o que a lei autoriza."], ["Princípio da impessoalidade", "O ato não serve para promover ninguém."]])), null);
+igual("palpite: francês de verdade", linguaDosCampos([["Il n'est pas dans la maison.", "Ele não está em casa."], ["C'est à moi.", "É meu."]]), "fr");
+igual("palpite: inglês de verdade", linguaDosCampos([["The cat is on the table", "O gato está na mesa"]]), "en");
+
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
 for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);

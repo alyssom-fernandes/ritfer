@@ -37,12 +37,13 @@
   import Importar from "../lib/Importar.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
-  let { estado, onmudou, onestado, secaoInicial }: {
+  let { estado, onmudou, onestado, onajuda, secaoInicial }: {
     estado: Estado | null;
     /** abrir direto numa seção (o aviso de sincronização abre a Conta) */
     secaoInicial?: string;
     onmudou: () => void;
     onestado: () => Promise<Estado | null>;
+    onajuda?: () => void;
   } = $props();
 
   let backups = $state<Backup[]>([]);
@@ -464,7 +465,7 @@
 
 
   <div class="ajustes" class:aberto={secaoAberta}>
-  <nav class="menu" aria-label="Seções dos ajustes">
+  <nav class="menu" aria-label="Seções dos ajustes e ajuda">
     <input class="v-busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
     <ul>
       {#each secoesVisiveis as x (x.id)}
@@ -472,6 +473,10 @@
           <span class="rotulo">{x.rotulo}{#if x.resumo}<em class="resumo" class:ruim={x.ruim}>{x.resumo}</em>{/if}</span><Icone nome="seta" tamanho={18} />
         </button></li>
       {/each}
+      <!-- no computador, a Ajuda está na lateral -->
+      {#if onajuda && (!busca.trim() || "ajuda atalhos dúvidas".includes(busca.trim().toLowerCase()))}
+        <li class="so-celular"><button data-tela="ajuda" onclick={onajuda}><span class="rotulo">Ajuda</span><Icone nome="seta" tamanho={18} /></button></li>
+      {/if}
     </ul>
     {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com “{busca}”. Procure também na Ajuda.</p>{/if}
   </nav>
