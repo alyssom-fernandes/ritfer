@@ -7,10 +7,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import Dica from "../Dica.svelte";
   import Icone from "../Icone.svelte";
-  import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
+  import { trilha, type Capacidade, type PassoTrilha } from "./conteudo";
+  import { destinoDoPasso, nomeDoPasso, nomesDosPassos, primeiroAberto, TIPO } from "./passos";
   import { registrarMarco } from "../marcos";
   import { estadosDosPassos, eventosEmOrdem, feito, PONTOS, type EstadoPasso } from "./dominio";
 
@@ -23,53 +24,46 @@
 
   onMount(async () => {
     try {
-      const [cs, ct, dl, rp, pg, pr] = await Promise.all([trilha(), contrastes(), dialogos(), roleplays(), perguntas(), pares()]);
+      const [cs, ns] = await Promise.all([trilha(), nomesDosPassos()]);
       caps = cs;
-      nomes = new Map([
-        ...ct.map((x) => [`contraste:${x.id}`, x.titulo] as [string, string]),
-        ...dl.map((x) => [`dialogo:${x.id}`, x.titulo] as [string, string]),
-        ...rp.map((x) => [`roleplay:${x.id}`, x.titulo] as [string, string]),
-        ...pg.map((x) => [`fala:${x.id}`, x.en] as [string, string]),
-        ...pr.contrastes.map((x) => [`pares:${x.id}`, x.titulo] as [string, string]),
-      ]);
+      nomes = ns;
       // os eventos lidos uma vez para as 15 capacidades (antes, cada uma lia o depósito inteiro)
       const todos = await eventosEmOrdem();
       const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos, todos)));
       estados = new Map(cs.map((c, n) => [c.id, ests[n]]));
       // marco real: a primeira vez que cada capacidade aparece com todos os passos feitos
       cs.forEach((c, n) => { if (ests[n].length && ests[n].every(feito)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`); });
-      aberta = cs.find((c) => !(ests[cs.indexOf(c)].every(feito)))?.id ?? null;
+      // de volta de um passo: a mesma capacidade aberta e a mesma altura da página
+      const g = guardada();
+      aberta = g && cs.some((c) => c.id === g.aberta) ? g.aberta : cs.find((c) => !(ests[cs.indexOf(c)].every(feito)))?.id ?? null;
+      if (g) { sessionStorage.removeItem(CHAVE); await tick(); scrollTo(0, g.altura); }
     } catch (e) { erro = (e as Error).message; }
   });
 
-  const TIPO: Record<PassoTrilha["tipo"], string> = { dialogo: "Diálogo", roleplay: "Situação", contraste: "Gramática", fala: "Falar", historia: "História", pares: "Sons", conectada: "Fala conectada" };
-  function rotulo(p: PassoTrilha): string {
-    if (p.tipo === "historia") return `Uma história de ${p.tema} (${p.nivel})`;
-    if (p.tipo === "conectada") return "Frases da fala rápida";
-    return nomes.get(`${p.tipo}:${p.id}`) ?? p.id;
+  const rotulo = (p: PassoTrilha) => nomeDoPasso(p, nomes);
+  const CHAVE = "ritfer:trilha-onde";
+  function guardada(): { aberta: string; altura: number } | null {
+    try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; }
   }
-  function abrirPasso(p: PassoTrilha) {
-    switch (p.tipo) {
-      case "dialogo": return onabrir("dialogos", p.id);
-      case "roleplay": return onabrir("roleplay", p.id);
-      case "contraste": return onabrir("contrastes", p.id);
-      case "fala": return onabrir("fala", p.id);
-      case "pares": return onabrir("pares", p.id);
-      case "conectada": return onabrir("conectada");
-      case "historia": return onabrir("historias", `${p.tema}|${p.nivel}`);
-    }
+  function abrirPasso(p: PassoTrilha, de = aberta) {
+    try { sessionStorage.setItem(CHAVE, JSON.stringify({ aberta: de, altura: scrollY })); } catch { /* volta ao topo */ }
+    onabrir(...destinoDoPasso(p));
   }
-  const ROT_ESTADO: Record<EstadoPasso, string> = { "nao-iniciado": "Não começado", tentou: "Tentou", familiar: "Familiar", proficiente: "Proficiente", dominado: "Dominado" };
+  // o estado diz também o que falta para o passo contar
+  const FALTA: Record<PassoTrilha["tipo"], string> = {
+    dialogo: "conta quando 8 em cada 10 falas saem", roleplay: "conta com 8 em cada 10 respostas no jeito comum", contraste: "conta com 5 respostas ou mais e 80% certas",
+    fala: "conta quando você consegue responder", historia: "conta com 3 histórias ou mais e 70% passando", pares: "conta com 10 respostas ou mais e 80% certas", conectada: "conta com 5 frases ou mais e 80% certas",
+  };
+  function estadoDe(p: PassoTrilha, e: EstadoPasso | undefined): string {
+    if (e === "dominado") return "dominado";
+    if (e === "proficiente") return "firme";
+    if (e === "familiar") return `quase lá: ${FALTA[p.tipo]}`;
+    if (e === "tentou") return `começado: ${FALTA[p.tipo]}`;
+    return "não começado";
+  }
   const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every(feito)).length);
   /** o próximo passo: o primeiro que ainda não está firme, na ordem da trilha */
-  const proximo = $derived.by(() => {
-    for (const c of caps) {
-      const es = estados.get(c.id) ?? [];
-      const k = es.findIndex((e) => !feito(e));
-      if (k >= 0) return { c, p: c.passos[k] };
-    }
-    return null;
-  });
+  const proximo = $derived(estados.size ? primeiroAberto(caps, estados) : null);
   const cheio = (e: EstadoPasso | undefined) => (e === "tentou" ? 25 : PONTOS[e ?? "nao-iniciado"]);
 </script>
 
@@ -77,7 +71,7 @@
   <h2 class="so-leitor">Trilha</h2>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
   {#if proximo && estados.size}
-    <button class="v-destaque" onclick={() => abrirPasso(proximo.p)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span><b class="ir">Começar</b></button>
+    <button class="v-destaque" onclick={() => abrirPasso(proximo.p, proximo.c.id)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span><b class="ir">Começar</b></button>
   {/if}
   <h2 class="com-dica">{dominadas ? "O que você já consegue" : "O que você vai conseguir"} <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
   {#if caps.length}
@@ -98,7 +92,7 @@
             {#each c.passos as p, k (k)}
               <li><button class="passo" onclick={() => abrirPasso(p)}>
                 <span class="pecas" aria-hidden="true"><i style:--p="{cheio(es[k])}%" class:toda={es[k] === "dominado"}></i></span>
-                <span class="dentro"><b lang={p.tipo === "fala" ? "en" : undefined}>{rotulo(p)}</b><em>{TIPO[p.tipo]}, {ROT_ESTADO[es[k] ?? "nao-iniciado"].toLowerCase()}</em></span>
+                <span class="dentro"><b lang={p.tipo === "fala" ? "en" : undefined}>{rotulo(p)}</b><em>{TIPO[p.tipo]}, {estadoDe(p, es[k])}</em></span>
                 <Icone nome="seta" tamanho={18} />
               </button></li>
             {/each}

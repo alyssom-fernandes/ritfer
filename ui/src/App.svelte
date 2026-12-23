@@ -23,13 +23,18 @@
   import Paleta, { type Acao } from "./lib/Paleta.svelte";
   import Ajuda from "./telas/Ajuda.svelte";
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
-  import { perguntarObjetivo } from "./lib/objetivo";
+  import { dispensarObjetivo, perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { emPwa, emTauri, motivoDoBackup, nucleo, type Backup, type Estado } from "./lib/nucleo";
   import { acompanharArmazenamento, acompanharVersaoNova, aplicarVersaoNova, persistir, prepararDadosBrutos, type FalhaArmazenamento } from "./lib/wasm";
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
   import { anuncio } from "./lib/anuncio.svelte";
+  import { aviso, avisar, desfazer, eDaDigitacao, fecharAviso } from "./lib/desfazer.svelte";
+  import { quantoHoje } from "./lib/hoje";
+  import { camada, ligarVoltar } from "./lib/voltar";
+  import Folha from "./lib/Folha.svelte";
+  import Atalhos from "./lib/Atalhos.svelte";
   import { lerFragmento, limparFragmento, type TextoDeFora } from "./lib/idioma/textoDeFora";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
@@ -40,7 +45,7 @@
     | { nome: "inicio"; comecar?: boolean }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number; tempo?: { meta: number; antes: number } }
     | { nome: "dados"; secao?: string }
-    | { nome: "ler"; ex?: string }
+    | { nome: "ler"; ex?: string; aba?: "ler" }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "ajuda" }
@@ -48,10 +53,54 @@
     | { nome: "baralhos"; buscar?: boolean; consulta?: string; opcoes?: number };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
+  /** algo mudou por fora (um cartão criado, uma sincronização, um desfazer): a tela relê os dados
+   *  no lugar, sem perder a rolagem, a busca nem a seleção */
+  let mudancas = $state(0);
+  const mexeu = $derived(mudancas + aviso.mudou);
+
+  // ---- o voltar do navegador e do sistema: cada tela depois do Hoje é uma camada (lib/voltar.ts)
+  type Passo = { tela: Tela; soltar: () => void };
+  let anteriores: Passo[] = [];
+  /** Troca de tela e guarda a de antes para o voltar. O Hoje é o começo; ir a uma tela que já estava
+   *  no caminho encurta o caminho; de uma sessão de estudo não se volta para dentro dela. */
+  function mostrar(nova: Tela) {
+    const antes = $state.snapshot(tela) as Tela;
+    const cortar = (n: number) => { for (const a of anteriores.splice(n)) a.soltar(); };
+    fecharAviso();
+    if (nova.nome === "inicio" || nova.nome === "boas-vindas" || nova.nome === "falha") cortar(0);
+    else if (nova.nome !== antes.nome) {
+      const ja = anteriores.findIndex((a) => a.tela.nome === nova.nome);
+      if (ja >= 0) cortar(ja);
+      else if (antes.nome !== "carregando" && antes.nome !== "estudo") {
+        const passo: Passo = { tela: antes, soltar: () => {} };
+        passo.soltar = camada(() => voltarTela(passo));
+        anteriores.push(passo);
+      }
+    }
+    tela = nova;
+  }
+  function voltarTela(passo: Passo) {
+    const i = anteriores.indexOf(passo);
+    if (i < 0) return;
+    const estudava = tela.nome === "estudo";
+    for (const a of anteriores.splice(i)) a.soltar();
+    fecharAviso();
+    // "começar já" valeu na ida: na volta, o Hoje só aparece
+    tela = passo.tela.nome === "inicio" ? { nome: "inicio" } : passo.tela;
+    chegou();
+    if (estudava) sincronizarDepois();
+  }
+  function chegou() {
+    versao++;
+    void atualizarEstado();
+    // a área nova começa do alto, e o foco vai para o título dela (leitor de tela e teclado)
+    scrollTo(0, 0);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
+  }
   let estado = $state<Estado | null>(null);
   // no PWA: leitura inicial que falhou, coleção que não abriu ou gravação que não deu certo
   let falhaDados = $state<FalhaArmazenamento | null>(null);
-  if (emPwa) acompanharArmazenamento((f) => (falhaDados = f));
+  acompanharArmazenamento((f) => (falhaDados = f));
   let tentandoSalvar = $state(false);
   async function tentarSalvar() {
     tentandoSalvar = true;
@@ -85,7 +134,7 @@
     try {
       await nucleo.backupRestaurar(b.nome);
       // wasm.ts libera a gravação quando a restauração dá certo: grava antes de recarregar
-      await persistir();
+      if (!(await persistir())) throw new Error("o aparelho não gravou a coleção restaurada. Libere espaço e tente de novo");
       location.reload();
     } catch (e) {
       erroFalha = `Não deu para restaurar: ${mensagem(e)}`;
@@ -133,6 +182,13 @@
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
   let objetivoAberto = $state(perguntarObjetivo() && !(import.meta.env.DEV && location.hash === "#sem-guia"));
   let paletaAberta = $state(false);
+  let teclasAbertas = $state(false);
+  /** o que chegou com o backup do Anki */
+  let recibo = $state<[number, string][] | null>(null);
+  async function lerRecibo(): Promise<[number, string][]> {
+    const [r, h] = await Promise.all([nucleo.resumo(), nucleo.historico(3650)]);
+    return [[r.cartoes, "Cartões"], [h.dias.reduce((s, d) => s + d.revisoes, 0), "Revisões"], [h.dias.filter((d) => d.revisoes > 0).length, "Dias de estudo"]];
+  }
   const ACOES_PALETA: Acao[] = [
     { id: "estudar", rotulo: "Estudar agora", grupo: "Hoje", fazer: () => estudarAgora() },
     { id: "novo", rotulo: "Novo cartão", grupo: "Cartões", fazer: () => (novoAberto = true) },
@@ -168,11 +224,11 @@
       if (r.resultado === "pede_enviar_tudo" || r.resultado === "pede_receber_tudo") {
         await nucleo.sincronizarCompleta(r.resultado === "pede_enviar_tudo" ? "enviar" : "receber");
         avisoSync = "";
-        if (tela.nome === "inicio") versao++;
+        mudancas++;
         return;
       }
       avisoSync = r.resultado === "feita" ? "" : "Os dois lados mudaram e um precisa substituir o outro. Toque para escolher qual fica.";
-      if (r.resultado === "feita" && (r.subiram || r.desceram) && tela.nome === "inicio") versao++;
+      if (r.resultado === "feita" && (r.subiram || r.desceram)) mudancas++;
     } catch { /* sem rede de verdade ou servidor fora: tenta de novo na próxima ocasião */ }
     finally { sincronizando = false; }
   }
@@ -212,8 +268,9 @@
       : (["inicio", "ler", "baralhos", "relatorios", "dados"] as string[]).includes(tela.nome) ? (tela.nome as Area) : null,
   );
   const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
-  // enquanto o núcleo abre, as barras já aparecem (sem responder ao toque): a tela não fica vazia
-  // e nada pula de lugar quando o Hoje chega
+  // enquanto o núcleo abre, as barras já aparecem: a tela não fica vazia e nada pula de lugar quando
+  // o Hoje chega. Um toque nelas antes disso vale assim que der (`cedo`)
+  let cedo: (() => void) | null = null;
   const comBarras = $derived(comNavegacao || tela.nome === "carregando");
 
   async function atualizarEstado() {
@@ -222,6 +279,7 @@
   }
 
   onMount(async () => {
+    ligarVoltar();
     const e = await atualizarEstado();
     // os dados do aparelho não vieram (ou a coleção não abriu): nada de boas-vindas, que
     // criariam uma coleção vazia por cima do que está guardado
@@ -229,6 +287,8 @@
     // só no desenvolvimento: ver a primeira abertura com uma coleção aberta (capturas de tela)
     const forcar = import.meta.env.DEV && location.hash === "#boas-vindas";
     tela = forcar || (e && !e.aberta) ? { nome: "boas-vindas" } : { nome: "inicio" };
+    if (tela.nome === "inicio") cedo?.();
+    cedo = null;
     // o lembrete do app no Windows (Ajustes, Hábito e metas): confere a cada minuto
     if (e?.aberta) vigiarLembrete();
     // no celular, o campo em que se vai digitar sobe para o meio da área visível quando o
@@ -263,47 +323,63 @@
 
   // tempo: o plano por tempo (a cota é o tempo estudado hoje, em ms)
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }) {
-    tela = { nome: "estudo", meta, baralho, origem, antes, tempo };
+    mostrar({ nome: "estudo", meta, baralho, origem, antes, tempo });
   }
-  function irPara(nome: Area | "escuta" | "oclusao" | "ajuda", buscar = false) {
-    tela = nome === "baralhos" ? { nome, buscar } : { nome };
-    versao++;
-    atualizarEstado();
-    // a área nova começa do alto, e o foco vai para o título dela (leitor de tela e teclado)
-    scrollTo(0, 0);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
+  function irPara(nome: Area | "escuta" | "oclusao" | "ajuda", extra: Record<string, unknown> = {}) {
+    if (tela.nome === "carregando") { cedo = () => irPara(nome, extra); return; }
+    mostrar({ nome, ...extra } as Tela);
+    chegou();
   }
   /** Ajustes já numa seção (a sincronização abre a Conta) */
   function abrirAjustes(secao?: string) {
-    irPara("dados");
-    if (secao) tela = { nome: "dados", secao };
+    irPara("dados", secao ? { secao } : {});
   }
   /** a busca de cartões já com uma consulta (um clique numa barra dos gráficos do Anki) */
   function buscarCartoes(consulta: string) {
-    irPara("baralhos", true);
-    tela = { nome: "baralhos", buscar: true, consulta };
+    irPara("baralhos", { buscar: true, consulta });
   }
   /** "Estudar agora", de qualquer área: abre o Hoje e começa a sessão do plano */
   function estudarAgora() {
-    tela = { nome: "inicio", comecar: true };
+    mostrar({ nome: "inicio", comecar: true });
     versao++;
   }
-  /** Ctrl+K ou "/" (fora de um campo de texto) abrem a paleta de ações, de qualquer tela com a barra. */
+  /** no fim da sessão de um baralho: o próximo que ainda tem cartões para hoje */
+  async function proximoBaralho(): Promise<{ nome: string; faltam: number; ir: () => void } | null> {
+    const { conta } = await quantoHoje();
+    const b = conta.baralhos[0];
+    if (!b || conta.plano) return null;
+    return { nome: b.nome, faltam: b.n, ir: () => {
+      void nucleo.escolherBaralho(b.id).then(() => { mostrar({ nome: "estudo", meta: b.n, baralho: b.nome, origem: "baralho" }); versao++; })
+        .catch((e) => avisar(`${b.nome} não abriu: ${mensagem(e)}`, false));
+    } };
+  }
+  /** As teclas de qualquer tela com a barra, iguais às do Anki. A tela que usa uma delas para outra
+   *  coisa trata antes e chama preventDefault; num exercício ou no leitor (imersão), as letras são dele. */
   function tecla(e: KeyboardEvent) {
-    if (!comNavegacao || document.querySelector("dialog[open]")) return;
-    // Alt+1..5 trocam de área; Alt+N abre o Novo cartão (de qualquer tela com a barra)
+    if (e.defaultPrevented || !comNavegacao || document.querySelector("dialog[open]")) return;
+    const k = e.key.toLowerCase();
+    // Alt+1..5 trocam de área; Alt+N abre o Novo cartão
     if (e.altKey && !e.ctrlKey && !e.metaKey) {
       const n = Number(e.key);
-      if (n >= 1 && n <= AREAS.length) { e.preventDefault(); irPara(AREAS[n - 1].id); return; }
-      if (e.key.toLowerCase() === "n") { e.preventDefault(); novoAberto = true; return; }
+      if (n >= 1 && n <= AREAS.length) { e.preventDefault(); irPara(AREAS[n - 1].id); }
+      else if (k === "n") { e.preventDefault(); novoAberto = true; }
+      return;
     }
-    if (tela.nome === "baralhos") return;
-    if (e.altKey || e.metaKey) return;
-    const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
-    if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.ctrlKey && e.key.toLowerCase() === "k")) {
-      e.preventDefault();
-      paletaAberta = true;
+    const digitando = !!(e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
+    if (e.ctrlKey || e.metaKey) {
+      if (e.shiftKey || e.altKey) return;
+      if (k === "k") { e.preventDefault(); paletaAberta = true; }
+      else if (k === "f" && tela.nome !== "ler" && tela.nome !== "ajuda") { e.preventDefault(); irPara("baralhos", { buscar: true }); }
+      else if (k === "z" && !eDaDigitacao(e.target)) { e.preventDefault(); void desfazer(); }
+      return;
     }
+    if (digitando || e.repeat) return;
+    if (e.key === "/") { e.preventDefault(); paletaAberta = true; return; }
+    if (e.key === "?") { e.preventDefault(); teclasAbertas = true; return; }
+    if ((imersao.ativa && tela.nome !== "baralhos") || e.shiftKey) return;
+    const acao = ({ a: () => (novoAberto = true), b: () => irPara("baralhos", { buscar: true }), d: () => irPara("baralhos"),
+      s: () => estudarAgora(), t: () => irPara("relatorios") } as Record<string, () => void>)[k];
+    if (acao) { e.preventDefault(); acao(); }
   }
 
   // ---- pacote L: texto que chega de fora (Atalho do iOS ou link) com #ler=<texto>
@@ -334,6 +410,12 @@
     return () => removeEventListener("hashchange", receberFragmento);
   });
   // ---- fim do bloco do pacote L
+  // de dentro de um exercício (a chave da IA que falta), direto na seção dos Ajustes
+  $effect(() => {
+    const abrir = (e: Event) => { e.preventDefault(); abrirAjustes((e as CustomEvent<{ secao?: string }>).detail?.secao); };
+    addEventListener("ritfer:ajustes", abrir);
+    return () => removeEventListener("ritfer:ajustes", abrir);
+  });
 
   async function colecaoMudou() {
     await atualizarEstado();
@@ -348,7 +430,7 @@
   {#if comBarras}
     <!-- no computador, uma coluna à esquerda: a marca, criar, as áreas e, no pé, ajuda e ajustes.
          No celular e no tablet, a marca e as ações em cima e as áreas embaixo, no polegar. -->
-    <nav class="coluna" aria-label="Áreas" inert={!comNavegacao}>
+    <nav class="coluna" aria-label="Áreas" inert={!comBarras}>
       <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
       <button class="novo" onclick={() => (novoAberto = true)} data-acao="novo">Novo cartão</button>
       {#each NAVEGACAO as a (a.id)}
@@ -359,7 +441,7 @@
       <button class="empurra" class:ativo={tela.nome === "ajuda"} data-tela="ajuda" onclick={() => irPara("ajuda")} aria-current={tela.nome === "ajuda" ? "page" : undefined}><Icone nome="ajuda" tamanho={24} />Ajuda</button>
       <button class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={24} />Ajustes</button>
     </nav>
-    <header class="topo" inert={!comNavegacao}>
+    <header class="topo" inert={!comBarras}>
       <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
       <div class="acoes-topo">
         <button onclick={() => (novoAberto = true)} data-acao="novo" aria-label="Novo cartão" title="Novo cartão"><Icone nome="mais" tamanho={24} /></button>
@@ -374,8 +456,8 @@
   <main>
     {#if falhaDados?.tipo === "gravacao"}
       <div class="faixa-falha" role="alert">
-        <p><strong>{falhaDados.cota ? "O aparelho está sem espaço para salvar." : "As respostas não estão sendo salvas neste aparelho."}</strong>
-          Não feche o app ainda. Toque em Tentar salvar; se não resolver, leve uma cópia em Ajustes, Dados e backups, Levar para o Anki.</p>
+        <p><strong>{falhaDados.cota ? "O aparelho está sem espaço para salvar." : falhaDados.origem === "pratica" ? "Os exercícios não estão sendo salvos neste aparelho." : "As respostas não estão sendo salvas neste aparelho."}</strong>
+          Não feche o app ainda. Toque em Tentar salvar{falhaDados.origem === "pratica" ? "." : "; se não resolver, leve uma cópia em Ajustes, Dados e backups, Levar para o Anki."}</p>
         <button class="botao" onclick={tentarSalvar} disabled={tentandoSalvar}>{tentandoSalvar ? "Salvando…" : "Tentar salvar"}</button>
       </div>
     {/if}
@@ -437,34 +519,42 @@
       <!-- a marca já está na barra do topo, que aparece desde o primeiro quadro -->
       <div class="abrindo" aria-live="polite"><p>Abrindo a coleção…</p></div>
     {:else if tela.nome === "boas-vindas"}
-      <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
+      <BoasVindas onimportou={async (d, veioDoAnki) => {
+        // quem traz cartões do Anki já tem o que estudar: nada de perguntas sobre o inglês
+        if (d || veioDoAnki) { dispensarObjetivo(); objetivoAberto = false; }
+        await colecaoMudou();
+        if (d) irPara(d);
+        if (veioDoAnki) recibo = await lerRecibo().catch(() => null);
+      }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
         <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")} onbackups={() => abrirAjustes("dados")}
-          onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
-          onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }}
+          onouvir={() => irPara("escuta")} onler={() => irPara("ler", { aba: "ler" })} onbuscar={buscarCartoes} mudou={mexeu} onnovo={() => (novoAberto = true)}
+          onpraticar={(ex) => irPara("ler", { ex })}
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
-        onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
+      {#key versao}
+        <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
+          onbaralhos={() => irPara("baralhos")} onouvir={() => irPara("escuta", { modo: "hoje" })} proximo={proximoBaralho} />
+      {/key}
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => { irPara("baralhos"); tela = { nome: "baralhos", opcoes: id }; }} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
+        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => irPara("baralhos", { opcoes: id })} onpraticar={(ex) => irPara("ler", { ex })} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles exercicio={tela.ex ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} />
+        <Ingles exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} />
       {/key}
     {:else if tela.nome === "ajuda"}
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
@@ -476,7 +566,7 @@
   </main>
 
   {#if comBarras}
-    <nav class="abas-celular" aria-label="Áreas" inert={!comNavegacao}>
+    <nav class="abas-celular" aria-label="Áreas" inert={!comBarras}>
       {#each NAVEGACAO as a (a.id)}
         <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
           onclick={() => irPara(a.id)}>
@@ -488,7 +578,7 @@
   {/if}
   <!-- dentro do .app: as peças dela são as mesmas dos Ajustes (ajustes.css) -->
   {#if objetivoAberto && comNavegacao}
-    <PrimeiraAbertura onfechar={() => { objetivoAberto = false; versao++; }} />
+    <PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />
   {/if}
 </div>
 
@@ -502,11 +592,30 @@
 
 {#if paletaAberta}
   <Paleta acoes={ACOES_PALETA} onfechar={() => (paletaAberta = false)}
-    onbuscar={(t) => (t ? buscarCartoes(t) : irPara("baralhos", true))}
-    onexercicio={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
+    onbuscar={(t) => (t ? buscarCartoes(t) : irPara("baralhos", { buscar: true }))}
+    onexercicio={(ex) => irPara("ler", { ex })} />
 {/if}
 {#if novoAberto}
-  <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
+  <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
+{/if}
+{#if recibo}
+  <Folha titulo="Seus cartões chegaram" onfechar={() => (recibo = null)}>
+    <ul class="v-linhas recibo">
+      {#each recibo as [n, o] (o)}<li><span>{o}</span><b>{n.toLocaleString("pt-BR")}</b></li>{/each}
+    </ul>
+    {#snippet rodape()}<button class="v-grande" data-foco onclick={() => (recibo = null)}>Ver o que há para hoje</button>{/snippet}
+  </Folha>
+{/if}
+{#if teclasAbertas}
+  <Folha titulo="Teclas" onfechar={() => (teclasAbertas = false)}><Atalhos /></Folha>
+{/if}
+{#if aviso.atual}
+  <!-- fica enquanto a tela é a mesma; com a barra da seleção embaixo, sobe para não a cobrir -->
+  <div class="v-aviso geral" role="status">
+    <span>{aviso.atual.texto}</span>
+    {#if aviso.atual.desfaz}<button onclick={() => void desfazer()}>Desfazer</button>{/if}
+    <button class="fecha" onclick={fecharAviso} aria-label="Fechar o aviso"><Icone nome="fechar" tamanho={18} /></button>
+  </div>
 {/if}
 
 <style>
@@ -541,6 +650,10 @@
   .titulo-backups { margin: var(--e2) 0 0; font-size: var(--t1); }
   .backups-falha .tamanho, .falha-dados .nota { color: var(--grafite); font-size: var(--t-1); }
   .erro-falha { color: var(--tinta) !important; }
+  .recibo li { display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
+  .recibo b { font-size: 20px; font-weight: 740; }
+  .geral .fecha { min-width: 40px; display: grid; place-items: center; text-decoration: none; }
+  .app:has(:global(.lote)) ~ .geral { bottom: calc(104px + env(safe-area-inset-bottom)); }
   .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--folha); color: var(--grafite); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
   .aviso-versao strong { color: var(--tinta); margin-left: 4px; }
   main :global(h1:focus) { outline: none; }
@@ -566,12 +679,11 @@
   .app.com-navegacao.imersivo { padding-bottom: env(safe-area-inset-bottom); }
   @media (max-width: 68.6875em) { .aviso-sync, .aviso-versao { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 
-  /* celular deitado ou zoom de 200%: a barra de baixo fica só com os ícones, sobra tela para o conteúdo */
-  @media (max-width: 68.6875em) and (max-height: 28em) {
-    .app.com-navegacao { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
-    .abas-celular { padding-block: 2px calc(2px + env(safe-area-inset-bottom)); }
-    .abas-celular button { min-height: 46px; }
-    .abas-celular button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* celular deitado: a barra vai para o lado, com os nomes, e a altura toda fica para o conteúdo */
+  @media (max-width: 68.6875em) and (max-height: 28em) and (min-width: 30em) {
+    .app.com-navegacao:not(.imersivo) { padding: 0 0 0 calc(84px + env(safe-area-inset-left)); }
+    .abas-celular { inset: 0 auto 0 0; grid-template-columns: 76px; align-content: center; gap: 4px; padding: 4px 4px 4px calc(4px + env(safe-area-inset-left)); border-top: 0; border-right: 1px solid var(--linha); }
+    .aviso-sync, .aviso-versao { bottom: calc(12px + env(safe-area-inset-bottom)); }
   }
 
   /* ---------------------------------------------------------------- computador: a coluna */

@@ -4,7 +4,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
-import { gravarKv, lerKv } from "./armazem";
+import { lerKv, mudarKv } from "./armazem";
 
 export interface Destaque {
   id: string;
@@ -26,12 +26,14 @@ const DIA = 86_400_000;
 export const destaques = () => lerKv<Destaque[]>(CHAVE, []);
 
 export async function destacar(frase: string, fonte: string, url?: string | null): Promise<boolean> {
-  const l = await destaques();
   const id = frase.trim().toLowerCase();
-  if (l.some((d) => d.id === id)) return false;
-  l.push({ id, frase: frase.trim(), fonte, url: url ?? null, criado: Date.now(), passo: 0, vence: Date.now() + DIA, vezes: 0 });
-  await gravarKv(CHAVE, l);
-  return true;
+  // ler e gravar na mesma transação: dois destaques seguidos não apagam um ao outro
+  let novo = false;
+  await mudarKv<Destaque[]>(CHAVE, (l = []) => {
+    novo = !l.some((d) => d.id === id);
+    return novo ? [...l, { id, frase: frase.trim(), fonte, url: url ?? null, criado: Date.now(), passo: 0, vence: Date.now() + DIA, vezes: 0 }] : l;
+  });
+  return novo;
 }
 
 export async function vencidos(agora = Date.now()): Promise<Destaque[]> {
@@ -40,17 +42,15 @@ export async function vencidos(agora = Date.now()): Promise<Destaque[]> {
 
 /** Lembrou: o próximo intervalo cresce. Não lembrou: volta amanhã, do começo da escada. */
 export async function responderDestaque(id: string, lembrou: boolean): Promise<void> {
-  const l = await destaques();
-  const d = l.find((x) => x.id === id);
-  if (!d) return;
-  d.passo = lembrou ? Math.min(d.passo + 1, PASSOS.length - 1) : 0;
-  d.vence = Date.now() + PASSOS[d.passo] * DIA;
-  d.vezes++;
-  await gravarKv(CHAVE, l);
+  await mudarKv<Destaque[]>(CHAVE, (l = []) => l.map((d) => {
+    if (d.id !== id) return d;
+    const passo = lembrou ? Math.min(d.passo + 1, PASSOS.length - 1) : 0;
+    return { ...d, passo, vence: Date.now() + PASSOS[passo] * DIA, vezes: d.vezes + 1 };
+  }));
 }
 
 export async function removerDestaque(id: string): Promise<void> {
-  await gravarKv(CHAVE, (await destaques()).filter((d) => d.id !== id));
+  await mudarKv<Destaque[]>(CHAVE, (l = []) => l.filter((d) => d.id !== id));
 }
 
 const PEQUENAS = new Set(["the", "a", "an", "and", "but", "or", "to", "of", "in", "on", "at", "for", "with", "from", "by", "is", "are", "was", "were", "be", "it", "this", "that", "i", "you", "he", "she", "we", "they", "my", "your", "his", "her", "our", "their", "have", "has", "had", "do", "does", "did", "not"]);

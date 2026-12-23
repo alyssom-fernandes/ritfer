@@ -11,6 +11,7 @@
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
   import Correcao from "./Correcao.svelte";
   import Fim from "./Fim.svelte";
@@ -19,10 +20,11 @@
   import { compararVarias, type Resultado } from "./comparar";
   import { eventos, registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
+  import { guardarNivel, NIVEIS, nivelGuardado } from "./nivel";
 
   let { modo: modoInicial = null, onvoltar }: { modo?: "ditado" | "conectada" | null; onvoltar: () => void } = $props();
 
-  interface Item { id: string; url: string; fala: string; aceitas: string[]; pt?: string; nota?: string; credito?: string }
+  interface Item { id: string; url: string; fala: string; aceitas: string[]; pt?: string; nota?: [cheia: string, reduzida: string][]; aviso?: string; credito?: string }
   let modo = $state<"ditado" | "conectada" | null>(untrack(() => modoInicial));
   let nivel = $state(1);
   let fila = $state<Item[]>([]);
@@ -42,14 +44,20 @@
     [frasesD, frasesC] = await Promise.all([ditado(), conectada()]);
     vistos = new Set([...(await eventos({ tipo: "ditado" })), ...(await eventos({ tipo: "conectada" }))].map((e) => e.item));
     if (modo) comecar(modo, nivel);
+    else { const n = await nivelGuardado(); if (n) comecar("ditado", n); }
+    pronto = true;
   });
+  let pronto = $state(false);
 
   function comecar(m: "ditado" | "conectada", n = 1) {
     modo = m; nivel = n;
+    if (m === "ditado") guardarNivel(n);
     const itens: Item[] = m === "ditado"
-      ? frasesD.filter((f) => f.nivel === n).map((f) => ({ id: f.id, url: audio.ditado(f.id), fala: f.en, aceitas: [f.en], pt: f.pt,
-          credito: `Tatoeba #${f.enId} (${f.enAutor}), CC BY 2.0 FR` }))
-      : frasesC.map((f, k) => ({ id: `c${k + 1}`, url: audio.conectada(k), fala: f.fala, aceitas: f.r, nota: f.reducao }));
+      ? frasesD.filter((f) => f.nivel === n).map((f) => ({ id: f.id, url: audio.ditado(f.id), fala: f.en, aceitas: [f.en], pt: f.pt, aviso: f.nota,
+          credito: `Tatoeba #${f.enId} (${f.enAutor}), CC BY 2.0 FR${f.adaptada ? ", adaptada" : ""}` }))
+      : frasesC.map((f, k) => ({ id: `c${k + 1}`, url: audio.conectada(k), fala: f.fala, aceitas: f.r, pt: f.pt,
+          // "need to → "needa"; about it → "abowdit"": pode haver mais de uma redução na frase
+          nota: f.reducao.split(";").map((par) => par.split("→").map((x) => x.trim()) as [string, string]) }));
     // as nunca feitas primeiro; uma em cada quatro é uma já vista (revisão), para comparar
     const novos = embaralhar(itens.filter((x) => !vistos.has(x.id)));
     const velhos = embaralhar(itens.filter((x) => vistos.has(x.id)));
@@ -69,7 +77,7 @@
     await ouvir(atual.url, atual.fala, vel);
   }
   async function conferir() {
-    if (!atual || resultado) return;
+    if (!atual || resultado || semSom.motivo) return;
     resultado = await compararVarias(atual.aceitas, escrito);
     feitas = [...feitas, resultado.certo];
     if (resultado.certo) acertos++;
@@ -91,13 +99,14 @@
   const tituloDo = (r: Resultado) => r.certo ? "Frase inteira, sem erro"
     : r.escuta === 0 ? (r.grafia === 1 ? "Você ouviu tudo. Uma palavra se escreve de outro jeito" : "Você ouviu tudo. Faltou só a escrita")
     : r.escuta === 1 ? "Uma palavra passou despercebida" : `${r.escuta} palavras passaram despercebidas`;
-  const NIVEIS = ["As 300 palavras mais comuns", "Até 800 palavras", "Até 2.000 palavras", "Até 5.000 palavras"];
 </script>
 
 <Exercicio titulo={modo === "conectada" ? "Fala conectada" : "Ditado"} onvoltar={modo && !modoInicial ? () => { parar(); modo = null; } : onvoltar}
-  voltar={modo && !modoInicial ? "Níveis" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
+  voltar={modo && !modoInicial ? "Níveis" : "Praticar"} pular={modo && atual && !resultado ? proximo : undefined} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
   dica={modo === "conectada" ? "Frases ditas como se fala rápido (gonna, wanna, would've). Escreva por extenso ou como ouviu: as duas formas valem." : "Ouça e escreva o que ouviu. Maiúsculas, pontuação e contrações não contam. Erro de escuta é palavra trocada, faltando ou sobrando; erro de grafia é quando a palavra soa igual ou só a digitação escorregou."}>
-  {#if !modo}
+  {#if !modo && !pronto}
+    <p class="v-traducao" aria-busy="true">Preparando as frases…</p>
+  {:else if !modo}
     <div>
       <h2 class="v-pergunta">Quantas palavras você já conhece?</h2>
       <ul class="v-linhas">
@@ -114,9 +123,9 @@
         <Correcao ops={resultado!.ops} />
         {#if atual.pt}<p class="v-traducao">{atual.pt}</p>{/if}
         {#if atual.nota}
-          {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
-          <p class="v-traducao">Na fala rápida, <b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>.</p>
+          <p class="v-traducao">Na fala rápida, {#each atual.nota as [cheia, reduzida], k (k)}{k ? (k === atual.nota.length - 1 ? " e " : ", ") : ""}<b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>{/each}.</p>
         {/if}
+        {#if atual.aviso}<p class="v-credito">{atual.aviso}</p>{/if}
         {#if !resultado!.certo}<p class="v-credito">Embaixo de cada palavra, o que você escreveu.{#if resultado!.grafia}{" "}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{/if}</p>{/if}
       {/snippet}
       {#snippet pe()}

@@ -146,6 +146,18 @@ export function calcularSequencia(e: EntradaSequencia): Sequencia {
   };
 }
 
+/** A sequência que acabou enquanto a pessoa esteve fora (7 dias ou mais): quantos dias tinha e o
+ *  último deles. Nula enquanto ela segue, ou se uma nova já começou antes de hoje. */
+export function sequenciaQueAcabou(e: EntradaSequencia): { dias: number; ultimo: number } | null {
+  const agora = calcularSequencia(e);
+  if (agora.dias > (agora.hojeFeito ? 1 : 0)) return null;
+  let ultimo = -Infinity;
+  for (const d of e.estudados) if (d < e.hoje && d > ultimo) ultimo = d;
+  if (!Number.isFinite(ultimo)) return null;
+  const { dias } = calcularSequencia({ ...e, hoje: ultimo, estudados: new Set([...e.estudados].filter((d) => d <= ultimo)) });
+  return dias >= 7 ? { dias, ultimo } : null;
+}
+
 /** Os próximos marcos da sequência acima de um número de dias (para escolher até onde ir). */
 export function proximosMarcos(dias: number, quantos = 3): number[] {
   return [7, 14, 30, 50, 100, 180, 365, 500, 1000].filter((n) => n > dias).slice(0, quantos);

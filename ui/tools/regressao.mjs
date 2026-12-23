@@ -10,6 +10,16 @@
 //   C2  conexão derrubada e cota cheia
 //   C3  leitura inicial falhando mostra a tela de falha, não as boas-vindas, e o IndexedDB fica intacto
 //   E3  estudar 3 cartões, recarregar e as respostas continuarem lá
+//   D1  duas janelas: a segunda espera, "Usar aqui" passa a vez e nenhuma resposta se perde (com e sem navigator.locks)
+//   D2  versão nova com a gravação falhando: o app não recarrega por cima do que só está na memória
+//   D7  o backup leva a prática junto, e ela volta
+//   A4  a gravação que para de andar é cancelada; a que anda devagar, não
+// Parte 0, sem navegador:  RITFER_SO=sw
+//   D8  o service worker corta o trecho do áudio e não serve a página do app como áudio
+// Parte 3, os módulos da prática no app de desenvolvimento:  RITFER_SO=pratica
+//   D5  prática só conta como gravada no fim da transação; o que falhou volta sozinho
+//   D8  (parte 1) "Áudio sem internet" não guarda a página do app nem arquivo pela metade
+// RITFER_ITEM=D1,D2  roda só esses testes (o começo do nome) das partes 1 e 3.
 // Parte 2, interface no app de desenvolvimento, em 390×844 e 1440×900.
 // Os seletores são os estáveis (data-tela, papéis ARIA, títulos); se um quebrar por mudança de
 // interface, o item vem marcado "seletor" para não se confundir com defeito de dados.
@@ -50,10 +60,10 @@ const item = async (nome, fn) => {
   }
 };
 
-const abrirNavegador = async (nome, largura, altura) => {
+const abrirNavegador = async (nome, largura, altura, extra = {}) => {
   const perfil = join(TMP, `perfil-${nome}`);
   rmSync(perfil, { recursive: true, force: true });
-  const ctx = await motor.launchPersistentContext(perfil, { viewport: { width: largura, height: altura }, colorScheme: "dark" });
+  const ctx = await motor.launchPersistentContext(perfil, { viewport: { width: largura, height: altura }, colorScheme: "dark", ...extra });
   const pg = ctx.pages()[0] ?? (await ctx.newPage());
   const fechar = async () => { await ctx.close().catch(() => {}); rmSync(perfil, { recursive: true, force: true }); };
   return { ctx, pg, fechar };
@@ -70,16 +80,18 @@ const ganchos = () => {
   // C3: a primeira abertura do IndexedDB '/dados' falha quando a página pede
   if (sessionStorage.getItem("falhar") === "1") {
     sessionStorage.removeItem("falhar");
-    const abrir = indexedDB.open.bind(indexedDB);
+    // no protótipo, não em `indexedDB`: o WebKit joga fora o objeto que ninguém segura e devolve
+    // outro na próxima leitura, sem a troca (o teste dizia que a falha não aparecia)
+    const abrir = IDBFactory.prototype.open;
     let feito = false;
-    indexedDB.open = function (n, v) {
+    IDBFactory.prototype.open = function (n, v) {
       if (!feito && n === "/dados") {
         feito = true;
         const req = {};
         setTimeout(() => { req.error = new DOMException("falha simulada", "UnknownError"); req.onerror && req.onerror({ target: req, preventDefault() {} }); }, 10);
         return req;
       }
-      return abrir(n, v);
+      return abrir.apply(this, arguments);
     };
   }
   window.__pedir = (obj) => new Promise((ok) => {
@@ -123,12 +135,23 @@ const contar = (par) => {
 };
 
 // perfil novo + coleção de teste gravada no IndexedDB e a página reaberta
-const abrirPwa = async (nome) => {
+const abrirPwa = async (nome, antes = null) => {
   const n = await abrirNavegador(nome, 390, 844);
   const { pg } = n;
   pg.on("pageerror", () => {});
-  await pg.addInitScript(ganchos);
+  await n.ctx.addInitScript(ganchos);
+  if (antes) await n.ctx.addInitScript(antes);
   await pg.goto(`${PWA}/#sem-guia`);
+  await colocarColecao(pg);
+  await pg.goto(`${PWA}/?r#sem-guia`);
+  // a barra aparece antes de o núcleo abrir: quem prova que ele abriu é o Hoje
+  await pg.waitForFunction(() => window.__M?.IDBFS && document.querySelector(".hoje h1"), null, { timeout: 40000 });
+  await espera(1500);
+  const inicio = contar(await pg.evaluate(() => window.__idb()));
+  return { ...n, inicio };
+};
+/** Grava a coleção de teste no aparelho, por baixo do app; vale na próxima abertura da página. */
+const colocarColecao = async (pg) => {
   await pg.waitForFunction(() => window.__M && window.__M.FS, null, { timeout: 40000 });
   await espera(1500);
   // o -wal só existe quando a coleção não foi fechada (no PC); no GitHub, ela vem fechada
@@ -141,11 +164,6 @@ const abrirPwa = async (nome) => {
     await new Promise((r) => M.FS.syncfs(false, r));
     localStorage.setItem("ritfer:objetivo", d.obj);
   }, { db: b("collection.anki2"), wal: b("collection.anki2-wal"), obj: OBJETIVO });
-  await pg.goto(`${PWA}/?r#sem-guia`);
-  await pg.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
-  await espera(1500);
-  const inicio = contar(await pg.evaluate(() => window.__idb()));
-  return { ...n, inicio };
 };
 
 // responde um cartão do baralho Frases (ou do que a fila trouxer)
@@ -246,7 +264,7 @@ async function testeC3() {
     });
     await item("C3 reaberto sem a falha: a coleção volta normal", async () => {
       await pg.goto(`${PWA}/?r3#sem-guia`);
-      await pg.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+      await pg.waitForSelector(".hoje h1", { timeout: 40000 });
       const d = contar(await pg.evaluate(() => window.__idb()));
       if (d.cart !== t.inicio.cart) return `${d.cart} cartões, tinha ${t.inicio.cart}`;
     });
@@ -254,6 +272,307 @@ async function testeC3() {
     registrar("C3 preparação", false, String(e).split("\n")[0].slice(0, 160));
   } finally { await t.fechar(); }
 }
+
+/** Põe um evento de prática no banco dela, como o app faz (o banco é criado se ainda não existir). */
+const porPratica = (pg, item) => pg.evaluate((item) => new Promise((ok, erro) => {
+  const q = indexedDB.open("ritfer-pratica", 1);
+  q.onupgradeneeded = () => {
+    const db = q.result, ev = db.createObjectStore("eventos", { keyPath: "id", autoIncrement: true });
+    ev.createIndex("em", "em"); ev.createIndex("tipo", "tipo");
+    db.createObjectStore("candidatos", { keyPath: "lema" }); db.createObjectStore("erros", { keyPath: "padrao" });
+    db.createObjectStore("gravacoes", { keyPath: "id", autoIncrement: true }).createIndex("chave", "chave"); db.createObjectStore("kv");
+  };
+  q.onerror = () => erro(q.error);
+  q.onsuccess = () => { const t = q.result.transaction("eventos", "readwrite"); t.objectStore("eventos").add({ em: Date.now(), tipo: "ditado", item, ok: true }); t.oncomplete = () => { q.result.close(); ok(); }; };
+}), item);
+
+async function testeD1(semLocks) {
+  const nome = `D1 duas janelas${semLocks ? " sem navigator.locks" : ""}`;
+  const t = await abrirPwa(semLocks ? "d1s" : "d1", semLocks ? () => Object.defineProperty(Navigator.prototype, "locks", { configurable: true, get: () => undefined }) : null);
+  const AVISO = "aberto em outra janela";
+  // a interface monta antes de o núcleo terminar de ler
+  const abriu = async (pg) => { await pg.waitForSelector(".hoje h1", { timeout: 40000 }); await pg.waitForFunction(() => window.__M && window.__M.FS, null, { timeout: 40000 }); return contar(await pg.evaluate(() => window.__memoria())).rev; };
+  try {
+    const b = await t.ctx.newPage();
+    await item(`${nome}: a segunda avisa e não carrega a coleção`, async () => {
+      await b.goto(`${PWA}/?b#sem-guia`);
+      await b.getByText(AVISO).waitFor({ timeout: 15000 });
+      if (await b.evaluate(() => !!window.__M)) return "a segunda janela carregou o núcleo";
+      if (await t.pg.getByText(AVISO).count()) return "a primeira janela perdeu a vez sem ninguém pedir";
+    });
+    await item(`${nome}: "Usar aqui" grava antes de passar, e a resposta aparece na outra`, async () => {
+      await entrarNoEstudo(t.pg);
+      // a gravação do aparelho fica para trás: só a passagem da vez pode levar a resposta
+      await t.pg.evaluate(() => { const I = window.__M.IDBFS, o = I.reconcile; I.reconcile = (a, c, cb) => setTimeout(() => o(a, c, cb), 1500); });
+      await t.pg.click('button:has-text("Mostrar")'); await t.pg.click('button:has-text("Bom")');
+      await espera(100);
+      await b.click('button:has-text("Usar aqui")');
+      const rev = await abriu(b);
+      await t.pg.getByText(AVISO).waitFor({ timeout: 15000 });
+      if (rev !== t.inicio.rev + 1) return `a janela nova abriu com ${rev} revisões, esperava ${t.inicio.rev + 1}`;
+    });
+    await item(`${nome}: a que espera abre sozinha quando a outra fecha`, async () => {
+      await b.close({ runBeforeUnload: false });
+      if (semLocks) await t.pg.click('button:has-text("Usar aqui")').then(() => t.pg.click('button:has-text("mesmo assim")', { timeout: 15000 }));
+      const rev = await abriu(t.pg);
+      if (rev !== t.inicio.rev + 1) return `abriu com ${rev} revisões, esperava ${t.inicio.rev + 1}`;
+    });
+  } catch (e) { registrar(`${nome} preparação`, false, String(e).split("\n")[0].slice(0, 160)); } finally { await t.fechar(); }
+}
+
+async function testeD2() {
+  // uma versão nova "baixada": o registro do service worker diz que há outra esperando
+  const t = await abrirPwa("d2", () => {
+    if (!navigator.serviceWorker) return;
+    const alvo = new EventTarget();
+    const waiting = { state: "installed", postMessage: () => { window.__ativou = true; location.reload(); }, addEventListener() {} };
+    ServiceWorkerContainer.prototype.register = async () => Object.assign(alvo, { waiting, installing: null, active: {}, update: async () => {} });
+    Object.defineProperty(ServiceWorkerContainer.prototype, "controller", { configurable: true, get: () => ({}) });
+  });
+  const { pg } = t;
+  try {
+    await item("D2 versão nova com o aparelho sem espaço: não recarrega; com espaço, grava e recarrega", async () => {
+      await pg.waitForSelector(".aviso-versao", { timeout: 15000 });
+      await pg.evaluate(async () => {
+        window.__mesma = true;
+        const I = window.__M.IDBFS; window.__rec = I.reconcile;
+        I.reconcile = (s, d, cb) => cb(new DOMException("sem espaço", "QuotaExceededError"));
+      });
+      await entrarNoEstudo(pg);
+      await responderUm(pg);
+      // a página se esconde e volta ao Hoje: o app também aplica a versão sozinho nessa hora
+      await pg.evaluate(() => history.back());
+      await pg.waitForSelector(".aviso-versao", { timeout: 15000 });
+      await pg.click(".aviso-versao");
+      await espera(6500);
+      if (!(await pg.evaluate(() => window.__mesma === true))) return "recarregou com a resposta só na memória";
+      await pg.evaluate(() => { window.__M.IDBFS.reconcile = window.__rec; });
+      await pg.click(".aviso-versao");
+      await pg.waitForFunction(() => !window.__mesma, null, { timeout: 15000 });
+      await pg.waitForSelector(".hoje h1", { timeout: 40000 });
+      const rev = contar(await pg.evaluate(() => window.__idb())).rev;
+      if (rev !== t.inicio.rev + 1) return `depois de atualizar há ${rev} revisões, esperava ${t.inicio.rev + 1}`;
+    });
+  } catch (e) { registrar("D2 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await t.fechar(); }
+}
+
+async function testeA4() {
+  const t = await abrirPwa("a4");
+  const { pg } = t;
+  try {
+    // 25 s no total, um arquivo a cada 2,5 s: anda, então não pode ser cancelada
+    await item("A4 gravação lenta que anda não é cancelada (25 s)", async () => {
+      const r = await pg.evaluate(async () => {
+        const M = window.__M, I = M.IDBFS;
+        for (let i = 0; i < 10; i++) M.FS.writeFile(`/dados/lento${i}.bin`, new Uint8Array(8));
+        window.__cancelou = 0;
+        const abortar = IDBTransaction.prototype.abort;
+        IDBTransaction.prototype.abort = function () { window.__cancelou++; return abortar.call(this); };
+        const o = I.storeRemoteEntry;
+        // a transação fica viva com leituras enquanto o arquivo "demora"
+        let vez = 0;
+        I.storeRemoteEntry = (loja, p, e, cb) => { const ate = Date.now() + 2500 * ++vez; const segura = () => { if (Date.now() < ate) loja.count().onsuccess = segura; else o(loja, p, e, cb); }; segura(); };
+        window.__solta = () => { I.storeRemoteEntry = o; };
+        // desistir da primeira e começar outra com ela ainda aberta também é erro
+        let abertas = 0, juntas = 0;
+        const s = I.syncfs;
+        I.syncfs = (m, pop, cb) => { juntas = Math.max(juntas, ++abertas); s(m, pop, (e) => { abertas--; cb(e); }); };
+        dispatchEvent(new Event("pagehide"));
+        await new Promise((r) => setTimeout(r, 32000));
+        window.__solta();
+        return { cancelou: window.__cancelou, juntas };
+      });
+      if (r.cancelou) return "a gravação foi cancelada andando";
+      if (r.juntas > 1) return "outra gravação começou com esta ainda aberta";
+      const n = await pg.evaluate(() => new Promise((ok) => { const q = indexedDB.open("/dados"); q.onsuccess = () => { const g = q.result.transaction("FILE_DATA").objectStore("FILE_DATA").getAllKeys(); g.onsuccess = () => { q.result.close(); ok(g.result.filter((k) => String(k).includes("lento")).length); }; }; }));
+      if (n !== 10) return `entraram ${n} de 10 arquivos`;
+    });
+    await item("A4 gravação parada: é cancelada, e a seguinte entra sozinha", async () => {
+      await entrarNoEstudo(pg);
+      await pg.evaluate(() => {
+        // a parada fica no IndexedDB, embaixo do app: trocando a função do IDBFS, o app nem
+        // chegaria a ver a transação que tem de cancelar
+        const por = IDBObjectStore.prototype.put, abortar = IDBTransaction.prototype.abort;
+        let parar = true, preso = false;
+        window.__abortou = 0;
+        IDBObjectStore.prototype.put = function (...a) {
+          if (!parar || this.name !== "FILE_DATA") return por.apply(this, a);
+          // uma leitura atrás da outra mantém a transação viva; o pedido nunca responde
+          if (!preso) { preso = true; const segura = () => { if (parar) try { this.count().onsuccess = segura; } catch { /* acabou */ } }; segura(); }
+          return {};
+        };
+        IDBTransaction.prototype.abort = function () { window.__abortou++; parar = false; return abortar.call(this); };
+      });
+      await responderUm(pg);
+      await espera(27000);
+      // com a transação parada ainda aberta, a leitura do banco também esperaria para sempre
+      if (!(await pg.evaluate(() => window.__abortou))) return "a transação parada continuou aberta";
+      const g = contar(await pg.evaluate(() => window.__idb())).rev;
+      if (g !== t.inicio.rev + 1) return `gravado ${g} revisões, esperava ${t.inicio.rev + 1}`;
+    });
+  } catch (e) { registrar("A4 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await t.fechar(); }
+}
+
+// ============================================================ parte 0: o service worker, sem navegador
+
+async function testeSw() {
+  const vm = await import("node:vm");
+  const ORIGEM = "https://app.exemplo";
+  const mp3 = new Uint8Array(1000).map((_, i) => i % 251);
+  const novo = (rede) => {
+    const guardado = new Map(), ouvintes = {}, pedidos = [];
+    const cache = { match: async (k) => guardado.get(String(k.url ?? k))?.clone(), put: async (k, r) => void guardado.set(String(k.url ?? k), r), delete: async (k) => guardado.delete(String(k.url ?? k)), keys: async () => [...guardado.keys()].map((u) => new Request(u)) };
+    const mundo = { Request, Response, Headers, URL, Blob, Map, Set, Promise, setTimeout, clearTimeout, console, atob, btoa, MessageChannel, AbortController, location: new URL(ORIGEM), caches: { open: async () => cache, keys: async () => [], match: cache.match, delete: async () => true },
+      fetch: async (p) => { pedidos.push(p); return rede(p); }, addEventListener: (n, f) => { ouvintes[n] = f; }, skipWaiting() {}, clients: {}, registration: {} };
+    mundo.self = mundo;
+    vm.runInNewContext(readFileSync(new URL("../public/sw.js", import.meta.url), "utf8"), mundo);
+    const pedir = (range) => new Promise((ok, erro) => {
+      const request = new Request(`${ORIGEM}/pacotes/en/pratica/audio/x.mp3`, range ? { headers: { range } } : {});
+      ouvintes.fetch({ request, respondWith: (r) => Promise.resolve(r).then(ok, erro) });
+    });
+    return { pedir, guardado, pedidos };
+  };
+  const pagina = () => new Response("<!doctype html>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  const inteiro = () => new Response(mp3, { status: 200, headers: { "Content-Type": "audio/mpeg" } });
+  const bytes = async (r) => Buffer.from(await r.arrayBuffer());
+  await item("D8 service worker: o servidor manda o arquivo inteiro e o player recebe o trecho (206)", async () => {
+    const r = await novo(inteiro).pedir("bytes=100-199");
+    if (r.status !== 206) return `devolveu ${r.status}, não 206`;
+    if (r.headers.get("Content-Range") !== "bytes 100-199/1000") return `Content-Range "${r.headers.get("Content-Range")}"`;
+    if (!(await bytes(r)).equals(Buffer.from(mp3.slice(100, 200)))) return "os bytes não são os do trecho pedido";
+  });
+  await item("D8 service worker: sem trecho, o arquivo inteiro", async () => {
+    const r = await novo(inteiro).pedir();
+    if (r.status !== 200 || (await bytes(r)).length !== 1000) return `devolveu ${r.status}`;
+  });
+  await item("D8 service worker: a página do app no lugar do áudio vira 404", async () => {
+    const r = await novo(pagina).pedir("bytes=0-");
+    if (r.status !== 404) return `devolveu ${r.status} (${r.headers.get("Content-Type")})`;
+  });
+  await item("D8 service worker: a página guardada por uma versão antiga sai e vale o da internet", async () => {
+    const s = novo(inteiro), url = `${ORIGEM}/pacotes/en/pratica/audio/x.mp3`;
+    s.guardado.set(url, pagina());
+    const r = await s.pedir("bytes=0-9");
+    if (r.status !== 206 || !/audio/.test(r.headers.get("Content-Type"))) return `devolveu ${r.status} (${r.headers.get("Content-Type")})`;
+    if (s.guardado.has(url)) return "a página continuou guardada";
+  });
+}
+
+// ============================================================ parte 3: a prática, no app de desenvolvimento
+
+/** O módulo que o app carregou (com o ?t= do Vite, se houver): importar outro endereço criaria um segundo. */
+const MODULO = (nome) => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => n.includes(`/src/lib/${nome}.ts`)).pop() ?? `/src/lib/${nome}.ts`;
+
+async function testeD5() {
+  const n = await abrirNavegador("d5", 390, 844);
+  const { pg } = n;
+  try {
+    await pg.addInitScript(`window.__modulo = ${MODULO}`);
+    await pg.addInitScript(() => {
+      // o pedido dá certo e a transação é desfeita no fim: é assim que o aparelho sem espaço falha
+      const original = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function (lojas, modo, ...r) {
+        const t = original.call(this, lojas, modo, ...r);
+        if (window.__cheio && this.name === "ritfer-pratica" && modo === "readwrite") {
+          Object.defineProperty(t, "error", { get: () => new DOMException("sem espaço", "QuotaExceededError") });
+          for (const l of [].concat(lojas)) { const loja = t.objectStore(l); for (const m of ["add", "put"]) { const f = loja[m].bind(loja); loja[m] = (...a) => { const q = f(...a); q.addEventListener("success", () => t.abort()); return q; }; } t.objectStore = ((o) => (x) => (x === l ? loja : o(x)))(t.objectStore.bind(t)); }
+        }
+        return t;
+      };
+    });
+    await pg.goto(`${DEV}/#sem-guia`);
+    await espera(3000);
+    const noBanco = () => pg.evaluate(() => new Promise((ok) => { const q = indexedDB.open("ritfer-pratica"); q.onsuccess = () => { const g = q.result.transaction("eventos").objectStore("eventos").getAll(); g.onsuccess = () => { q.result.close(); ok(g.result.filter((e) => e.item === "teste-d5").length); }; }; }));
+    await item("D5 prática sem espaço: avisa, mostra o que está na memória e grava uma vez só quando dá", async () => {
+      const r = await pg.evaluate(async () => {
+        const a = await import(window.__modulo("pratica/armazem")), w = await import(window.__modulo("wasm"));
+        window.__avisos = []; w.acompanharArmazenamento((f) => window.__avisos.push(f && { origem: f.origem, cota: f.cota }));
+        window.__cheio = true;
+        const gravou = await a.registrar({ tipo: "ditado", item: "teste-d5", ok: true }).catch((e) => `rejeitou: ${e}`);
+        return { gravou, aviso: window.__avisos.at(-1), visivel: (await a.eventos()).filter((e) => e.item === "teste-d5").length };
+      });
+      if (r.gravou !== false) return `disse "${r.gravou}" sem ter gravado`;
+      if (r.aviso?.origem !== "pratica" || !r.aviso.cota) return `não avisou (${JSON.stringify(r.aviso)})`;
+      if (r.visivel !== 1) return `a tela veria ${r.visivel} eventos, esperava 1`;
+      if (await noBanco()) return "o banco já tinha o evento: o teste não simulou a falha";
+      await pg.evaluate(async () => { window.__cheio = false; const w = await import(window.__modulo("wasm")); await w.persistir(); });
+      await espera(1500);
+      const b = await noBanco();
+      if (b !== 1) return `o banco ficou com ${b} eventos, esperava 1`;
+      if (await pg.evaluate(() => window.__avisos.at(-1))) return "o aviso continuou depois de gravar";
+    });
+    await item("D5 conexão do banco derrubada: a prática seguinte reabre e grava", async () => {
+      const r = await pg.evaluate(async () => {
+        const abertos = []; const o = IDBDatabase.prototype.transaction;
+        IDBDatabase.prototype.transaction = function (...x) { if (this.name === "ritfer-pratica" && !abertos.includes(this)) abertos.push(this); return o.apply(this, x); };
+        const a = await import(window.__modulo("pratica/armazem"));
+        await a.eventos(); for (const d of abertos) d.close();
+        return a.registrar({ tipo: "ditado", item: "teste-d5", ok: true }).catch((e) => String(e));
+      });
+      if (r !== true) return `respondeu "${r}"`;
+      const b = await noBanco();
+      if (b !== 2) return `o banco tem ${b} eventos, esperava 2`;
+    });
+  } catch (e) { registrar("D5 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await n.fechar(); }
+}
+
+async function testeD8() {
+  // sem o service worker: é o pedido da página que está em teste (o dele tem o teste da parte 0)
+  const n = await abrirNavegador("d8", 390, 844, { serviceWorkers: "block" });
+  const { pg } = n;
+  try {
+    await pg.addInitScript(ganchos);
+    const pasta = "/pacotes/en/pratica/audio/";
+    await pg.route(`**${pasta}**`, (r) => {
+      const u = new URL(r.request().url()).pathname;
+      if (u.endsWith("indice.json")) return r.fulfill({ json: { base: pasta, pacotes: ["pagina", "lixo", "bom"].map((id) => ({ id, nome: `Pacote ${id}`, bytes: 1000, arquivos: [`teste-${id}.mp3`] })) } });
+      if (u.includes("teste-pagina")) return r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: "<!doctype html>" });
+      if (u.includes("teste-lixo")) return r.fulfill({ status: 200, contentType: "audio/mpeg", body: "isto não é um mp3" });
+      if (u.includes("teste-bom")) return r.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.concat([Buffer.from("ID3"), Buffer.alloc(500)]) });
+      return r.continue();
+    });
+    await pg.addInitScript((o) => localStorage.setItem("ritfer:objetivo", o), OBJETIVO);
+    await pg.goto(`${PWA}/#sem-guia`);
+    await colocarColecao(pg);
+    await pg.reload();
+    await abrirAjuste(pg, "Voz e áudio", "Áudio sem internet");
+    const guardados = () => pg.evaluate(async () => (await (await caches.open("ritfer-audio-v1")).keys()).map((r) => r.url.split("teste-")[1]).filter(Boolean));
+    const baixar = async (id) => { await pg.locator("li", { hasText: `Pacote ${id}` }).locator('button:has-text("Baixar")').click({ timeout: 15000 }); await espera(800); };
+    for (const id of ["pagina", "lixo"]) {
+      await item(`D8 áudio sem internet: ${id === "pagina" ? "a página do app" : "um arquivo que não é áudio"} não fica guardado, e a tela diz`, async () => {
+        await baixar(id);
+        // o aviso é o fim do pedido: num motor mais lento ele passa dos 800 ms
+        const avisou = await pg.getByRole("alert").filter({ hasText: "O download parou" }).waitFor({ timeout: 10000 }).then(() => true, () => false);
+        const g = await guardados();
+        if (g.length) return `guardou ${g.join(", ")}`;
+        if (!avisou) return "não avisou";
+      });
+    }
+    await item("D8 áudio sem internet: o áudio de verdade fica guardado", async () => {
+      await baixar("bom");
+      const g = await guardados();
+      if (g.join() !== "bom.mp3") return `guardados: ${g.join(", ") || "nenhum"}`;
+    });
+  } catch (e) { registrar("D8 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await n.fechar(); }
+}
+
+async function testeD7() {
+  const t = await abrirPwa("d7");
+  const { pg } = t;
+  try {
+    await item("D7 o backup leva a prática deste aparelho para o banco dos backups, e nada fica na memória", async () => {
+      await porPratica(pg, "teste-d7");
+      await abrirAjuste(pg, "Dados e backups", "Criar backup");
+      const ler = () => pg.evaluate(() => new Promise((ok) => { const q = indexedDB.open("ritfer-backups"); q.onsuccess = () => { const l = q.result.transaction("arquivos").objectStore("arquivos"); const k = l.getAllKeys(), v = l.getAll(); v.onsuccess = async () => { q.result.close(); const i = k.result.findIndex((n) => String(n).endsWith(".pratica.json")); ok({ chaves: k.result, texto: i < 0 ? "" : await v.result[i].text() }); }; }; }));
+      let r;
+      for (let i = 0; i < 20 && !(r = await ler()).chaves.length; i++) await espera(500);
+      await espera(500); r = await ler();
+      if (!r.texto.includes("teste-d7")) return `o backup não tem a prática (${r.chaves.join(", ")})`;
+      if (await pg.evaluate(() => { try { return window.__M.FS.readdir("/backups").filter((n) => /ritfer/.test(n)).length; } catch { return 0; } })) return "sobrou arquivo na memória";
+    });
+  } catch (e) { registrar("D7 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await t.fechar(); }
+}
+const abrirAjuste = async (pg, ...nomes) => { await pg.click("[data-tela=dados]:visible", { timeout: 30000 }); for (const n of nomes) await pg.locator(`.ajustes button:has-text("${n}"):visible`).first().click({ timeout: 10000 }); };
 
 async function testeEstudar3() {
   const t = await abrirPwa("e3");
@@ -264,7 +583,7 @@ async function testeEstudar3() {
       for (let i = 0; i < 3; i++) await responderUm(pg);
       await espera(3000);
       await pg.goto(`${PWA}/?r4#sem-guia`);
-      await pg.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+      await pg.waitForSelector(".hoje h1", { timeout: 40000 });
       await espera(1500);
       const d = contar(await pg.evaluate(() => window.__idb()));
       if (d.rev !== t.inicio.rev + 3) return `depois de recarregar há ${d.rev} revisões, esperava ${t.inicio.rev + 3}`;
@@ -388,17 +707,27 @@ async function fluxosInterface(largura, altura) {
 
 // ============================================================ execução
 
+const ITENS = (process.env.RITFER_ITEM ?? "").split(",").filter(Boolean);
+const quer = (n) => !ITENS.length || ITENS.includes(n);
+
 try {
-  if (SO !== "ui") {
+  if (!SO || SO === "sw") await testeSw();
+  if (!SO || SO === "pratica") { if (quer("D5")) await testeD5(); }
+  if (!SO || SO === "dados") {
     if (!existsSync(join(COL, "collection.anki2"))) registrar("coleção de teste", false, `não achei ${COL}`);
     else {
-      await testeC1();
-      await testeC2();
-      await testeC3();
-      await testeEstudar3();
+      if (quer("C1")) await testeC1();
+      if (quer("C2")) await testeC2();
+      if (quer("C3")) await testeC3();
+      if (quer("E3")) await testeEstudar3();
+      if (quer("D1")) { await testeD1(false); await testeD1(true); }
+      if (quer("D2")) await testeD2();
+      if (quer("D7")) await testeD7();
+      if (quer("D8")) await testeD8();
+      if (quer("A4")) await testeA4();
     }
   }
-  if (SO !== "dados") {
+  if (!SO || SO === "ui") {
     await fluxosInterface(390, 844);
     await fluxosInterface(1440, 900);
   }

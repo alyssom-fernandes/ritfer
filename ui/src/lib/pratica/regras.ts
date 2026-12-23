@@ -58,6 +58,25 @@ function frase(t: string, i: number): string {
 const pergunta = (t: string, i: number) => frase(t, i).trim().endsWith("?");
 // o que vem entre o verbo e o momento passado sem mudar de oração: sem sujeito novo nem conjunção
 const OUTRA_ORACAO = /\b(i|you|he|she|we|they|it|but|and|when|since|because|before|after|while|which|that|who|so|until|than|for the|over the|during the|in the)\b|[,;:]/i;
+/** o passado de verdade de quem recebeu -ed por engano */
+const PASSADO: Record<string, string> = {
+  goed: "went", eated: "ate", buyed: "bought", maked: "made", taked: "took", gived: "gave", comed: "came", getted: "got", writed: "wrote",
+  speaked: "spoke", teached: "taught", catched: "caught", thinked: "thought", bringed: "brought", knowed: "knew", finded: "found", meeted: "met",
+  payed: "paid", sended: "sent", feeled: "felt", runned: "ran", swimmed: "swam", drinked: "drank", drived: "drove", sleeped: "slept",
+  forgetted: "forgot", breaked: "broke", choosed: "chose", falled: "fell", growed: "grew", throwed: "threw", losed: "lost", selled: "sold",
+  telled: "told", sayed: "said", spended: "spent", understanded: "understood", weared: "wore", winned: "won", keeped: "kept", builded: "built", haved: "had",
+};
+/** verbos de ação no presente, com o passado: "I go to the beach yesterday" */
+const PRESENTE: Record<string, string> = {
+  go: "went", eat: "ate", buy: "bought", make: "made", take: "took", come: "came", get: "got", see: "saw", meet: "met", drink: "drank",
+  sleep: "slept", wake: "woke", write: "wrote", speak: "spoke", work: "worked", play: "played", watch: "watched", study: "studied", visit: "visited",
+  travel: "traveled", arrive: "arrived", stay: "stayed", cook: "cooked", clean: "cleaned", call: "called", walk: "walked", talk: "talked", start: "started", finish: "finished",
+};
+const ACAO = Object.keys(PRESENTE).join("|");
+const QUANDO = "yesterday|last (?:night|week|month|year|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:\\d+|an?|one|two|three|four|five|six|a few|many) (?:days?|weeks?|months?|years?|hours?|minutes?) ago";
+/** um passado no meio: "I go to the gym they opened last year" fala de outro verbo */
+const OUTRO_PASSADO = /\b\w+ed\b|\b(bought|made|sold|built|found|given|written|taken|was|were|had|did)\b/i;
+const meioLivre = (meio: string) => !OUTRA_ORACAO.test(meio) && !OUTRO_PASSADO.test(meio) && meio.trim().split(/\s+/).filter(Boolean).length <= 5;
 const COMPARATIVO: Record<string, string> = {
   tall: "taller", big: "bigger", small: "smaller", fast: "faster", cheap: "cheaper", old: "older", young: "younger",
   long: "longer", short: "shorter", easy: "easier", hard: "harder", nice: "nicer", good: "better", bad: "worse", large: "larger", happy: "happier",
@@ -79,6 +98,14 @@ const REGRAS: Regra[] = [
   { padrao: "for-since", rotulo: "since + duração", re: /\bsince (\d+|one|two|three|four|five|six|seven|eight|nine|ten|many|a few) (years?|months?|weeks?|days?|hours?)\b(?!\s+ago)/gi, sugestao: (m) => `for ${m[1]} ${m[2]}`, explica: "Duração leva for; since é para o ponto de partida (since 2020)." },
   { padrao: "pp-past", rotulo: "present perfect com momento terminado", re: /\b(have|has|'ve) (been|gone|seen|done|met|visited|eaten|lost|bought|finished|had|made|taken|worked|lived|called)\b([^.!?]*?)\b(yesterday|ago|last (week|month|year|night|time)|in (19|20)\d\d)\b/gi, sugestao: () => "(passado simples)",
     vale: (_t, m) => !OUTRA_ORACAO.test(m[3]) && m[3].trim().split(/\s+/).filter(Boolean).length <= 4, explica: "Com um momento terminado (yesterday, ago, last...), use o passado simples: I saw him yesterday." },
+  { padrao: "passado", rotulo: "verbo no passado", re: new RegExp(`\\b(i|you|we|they) (${ACAO})\\b([^.!?]*?)\\b(${QUANDO})\\b(?!'s)`, "gi"), sugestao: (m) => `${m[1]} ${PRESENTE[m[2].toLowerCase()]}${m[3]}${m[4]}`,
+    vale: (t, m) => meioLivre(m[3]) && !AUXILIARES.test(t.slice(Math.max(0, m.index - 12), m.index)), explica: "Com yesterday, last week ou ago, o verbo vai para o passado: I went to the beach yesterday." },
+  { padrao: "passado", rotulo: "verbo no passado", re: new RegExp(`(^|[.!?]\\s+)(${QUANDO}),? (i|you|we|they) (${ACAO})\\b`, "gi"), sugestao: (m) => `${m[1]}${m[0].slice(m[1].length, -m[4].length)}${PRESENTE[m[4].toLowerCase()]}`,
+    explica: "Com yesterday, last week ou ago, o verbo vai para o passado: Yesterday I went to the beach." },
+  { padrao: "passado", rotulo: "passado irregular", re: new RegExp(`\\b(${Object.keys(PASSADO).join("|")})\\b`, "gi"), sugestao: (m) => PASSADO[m[1].toLowerCase()], explica: "Este verbo é irregular: o passado dele não leva -ed." },
+  { padrao: "plural", rotulo: "people já é plural", re: /\bpeoples\b(?!['’]|\s+(of|whose|and (nations|cultures|languages))\b)/gi, sugestao: () => "people",
+    vale: (t, m) => !/\b(indigenous|native|first|other|different|ancient|aboriginal|tribal|african|asian|european|slavic|germanic|nomadic|speaking|all|both)\s+$/i.test(t.slice(0, m.index)), explica: "People já quer dizer \"pessoas\". Peoples só existe para povos: the peoples of the Amazon." },
+  { padrao: "regencia", rotulo: "from (origem)", re: /\b(i am|i'm|we are|we're|he is|he's|she is|she's|they are|they're) of (brazil|portugal|são paulo|sao paulo|rio de janeiro|rio|bahia|minas gerais|recife|salvador|fortaleza|curitiba|brasília|brasilia|porto alegre|belo horizonte|manaus|belém|goiânia)(?=\s*([.!?,;]|$)|\s+(and|but)\b)/gi, sugestao: (m) => `${m[1]} from ${m[2]}`, explica: "De onde alguém é = from: I'm from Brazil." },
   { padrao: "pp-past", rotulo: "presente com since/for até agora", re: /\b(i|we|they|you) (live|work|study|know) (here |in [a-z]+ |there )?(since|for) (?=(\d{4}|last|yesterday|childhood|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|i was|we were)\b|((\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|several|a few|a couple of) )?(long time|while|years?|months?|weeks?|days?|decades?)\b(?!\s+(a|an|per|every|each)\s+(day|week|month|year)))/gi, sugestao: (m) => `${m[1]} have ${({ live: "lived", work: "worked", study: "studied", know: "known" } as Record<string, string>)[m[2].toLowerCase()]} ${m[3] ?? ""}${m[4]} `, explica: "Do passado até agora: present perfect (I have lived here since...)." },
   { padrao: "incontaveis", rotulo: "incontável no plural", re: /\b(informations|advices|furnitures|homeworks|feedbacks|equipments|luggages|knowledges|softwares)\b/gi, sugestao: (m) => m[1].replace(/s$/i, ""), explica: "Essa palavra é incontável em inglês: sem plural." },
   { padrao: "incontaveis", rotulo: "an advice", re: /\b(an?) (advice|information|news|furniture|luggage|homework|feedback)(?=\s*([.!?,;]|$)|\s+(about|on|for|from|to|is|was|that|of|and|with)\b)/gi, sugestao: (m) => `some ${m[2]}`, explica: "Incontável não leva a/an: some advice, a piece of advice." },
@@ -130,6 +157,9 @@ export function revisar(texto: string): Achado[] {
   return achados.filter((a, i) => !achados.slice(0, i).some((b) => a.inicio < b.fim));
 }
 
+/** quantos erros o app sabe conferir (os lembretes, "dica", ficam fora da conta) */
+export const QUANTOS_ERROS = REGRAS.filter((r) => r.grau !== "dica").length;
+
 /** O "por que errei" de um padrão (o mesmo texto da regra, para o reparo e os contrastes). */
 export function explicacaoDoPadrao(padrao: string): string | null {
   return REGRAS.find((r) => r.padrao === padrao)?.explica ?? null;
@@ -141,5 +171,5 @@ export const ROTULOS_PADRAO: Record<string, string> = {
   "there-is": "\"Tem\" = there is", sujeito: "O sujeito it", "be-have": "Idade e sensações com be",
   "falsos-cognatos": "Falsos cognatos", "make-do": "make × do", "preposicoes-tempo": "next week, last year",
   comparativos: "Comparativos", "say-tell": "say × tell", ing: "Verbo com -ing", ordem: "Ordem das palavras",
-  passiva: "Voz passiva", modais: "can, should, must", futuro: "Futuro (going to)",
+  passado: "Passado dos verbos", plural: "Plural", passiva: "Voz passiva", modais: "can, should, must", futuro: "Futuro (going to)",
 };

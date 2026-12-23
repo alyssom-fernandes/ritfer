@@ -1,11 +1,12 @@
 <!--
   Baralhos: a árvore de baralhos, cada um dizendo o que tem para hoje ou quando volta, e a busca
   de cartões com a sintaxe do Anki, que é uma tela própria. Tocar num baralho abre as ações dele;
-  tocar num resultado abre a nota para editar. Como no navegador do Anki, "Selecionar" marca
-  vários resultados para mover, etiquetar, suspender, reativar ou excluir (com confirmação); cada
-  ação tem "Desfazer" logo depois. Os resultados vêm em páginas de 50 ("Mostrar mais").
-  Teclas: "/" ou Ctrl+K vão para a busca; ↓ e ↑ andam nos resultados; Esc limpa a busca, sai da
-  seleção ou volta para os baralhos; Ctrl+Delete exclui os selecionados.
+  tocar num resultado abre o cartão para editar. Como no navegador do Anki, "Selecionar" (ou
+  Ctrl+clique e Shift+clique) marca vários resultados para mover, etiquetar, suspender, reativar ou
+  excluir (com confirmação); cada ação tem "Desfazer" (lib/desfazer.svelte.ts). Os resultados vêm em
+  páginas de 50 ("Mostrar mais"), na ordem escolhida.
+  Teclas: B ou Ctrl+F vão para a busca; ↓ e ↑ andam nos resultados; Ctrl+A marca todos; Esc limpa a
+  busca, sai da seleção ou volta para os baralhos; Ctrl+Delete exclui os selecionados.
 -->
 <script lang="ts">
   import Consultar from "../lib/Consultar.svelte";
@@ -14,14 +15,19 @@
   import Dialogo from "../lib/Dialogo.svelte";
   import Importar from "../lib/Importar.svelte";
   import { imersao } from "../lib/imersao.svelte";
-  import { onMount, tick } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import EscolherBaralho from "../lib/EscolherBaralho.svelte";
   import Icone from "../lib/Icone.svelte";
-  import { navegador, nucleo, type Alvo, type Baralho, type Busca } from "../lib/nucleo";
+  import { avisar } from "../lib/desfazer.svelte";
+  import { quantoHoje } from "../lib/hoje";
+  import { camada } from "../lib/voltar";
+  import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Ordem } from "../lib/nucleo";
 
-  let { onestudar, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
+  let { onestudar, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
+    /** cresce quando algo muda por fora (cartão criado, sincronização, desfazer): relê no lugar */
+    mudou?: number;
     focarBusca?: boolean;
     /** uma busca pronta (um clique nos gráficos de Relatórios) */
     consultaInicial?: string;
@@ -54,7 +60,21 @@
     const b = await nucleo.baralhos();
     baralhos = b.baralhos;
     voltas = b.voltas ?? {};
+    // com o plano de atrasados, o dia é menor que a soma dos baralhos: a tela diz o mesmo do Hoje
+    void quantoHoje().then((h) => (peloPlano = h.conta.plano ? h.total : null)).catch(() => {});
   }
+  let peloPlano = $state<number | null>(null);
+  // a árvore e os resultados se atualizam sem perder a rolagem, a busca nem a seleção
+  let visto = untrack(() => mudou);
+  $effect(() => {
+    if (mudou === visto) return;
+    visto = mudou;
+    untrack(() => {
+      void lerBaralhos().catch(() => {});
+      void buscar(consulta.trim(), true);
+      contarAtalhos();
+    });
+  });
   onMount(async () => {
     try {
       await lerBaralhos();
@@ -78,6 +98,10 @@
   // a busca é uma tela própria; no celular as barras saem e a lista ganha a altura toda
   let naBusca = $state(false);
   $effect(() => (naBusca && !consultando && !opcoes ? imersao.entrar() : undefined));
+  // o voltar do sistema fecha a vista de cima
+  $effect(() => (naBusca ? camada(sairDaBusca) : undefined));
+  $effect(() => (consultando ? camada(() => (consultando = null)) : undefined));
+  $effect(() => (opcoes ? camada(() => { opcoes = null; void lerBaralhos().catch(() => {}); }) : undefined));
   async function abrirBusca(q?: string) {
     if (q !== undefined) consulta = q;
     naBusca = true;
@@ -107,6 +131,14 @@
   function alternar(id: number) {
     const r = new Set(recolhidos);
     if (r.has(id)) r.delete(id); else r.add(id);
+    recolhidos = r;
+  }
+
+  /** o que entrou num baralho recolhido aparece: ele se abre, com os de cima dele */
+  function abrirAte(id: number) {
+    const r = new Set(recolhidos);
+    const anda = (l: Baralho[]): boolean => l.some((b) => (b.id === id || anda(b.filhos)) && (r.delete(b.id), true));
+    anda(baralhos);
     recolhidos = r;
   }
 
@@ -171,8 +203,82 @@
     return null;
   }
 
+  // ---- arrumar um baralho: renomear, pôr dentro de outro, excluir, exportar
+  let renomeando = $state<{ b: Baralho; nome: string; erro: string } | null>(null);
+  let movendo = $state<Baralho | null>(null);
+  let excluindo = $state<{ b: Baralho; cartoes: number; baralhos: number } | null>(null);
+  let exportando = $state<{ b: Baralho; formato: "apkg" | "txt"; revisoes: boolean; ocupado: boolean; erro: string } | null>(null);
+  let arquivo = $state.raw<{ nome: string; dados: Uint8Array; cartoes: number } | null>(null);
+  const falha = (e: unknown) => (e instanceof Error ? e.message : String(e));
+  async function renomear(e: Event) {
+    e.preventDefault();
+    const r = renomeando, nome = r?.nome.trim();
+    if (!r || !nome || nome === nomeCurto(r.b.nome)) return;
+    if (nome.includes("::")) { r.erro = "Para pôr dentro de outro baralho, use Mover."; return; }
+    try {
+      const x = await nucleo.baralhoRenomear(r.b.id, nome);
+      renomeando = null;
+      await lerBaralhos();
+      avisar(`Agora se chama ${nomeCurto(x.nome)}.`);
+    } catch (x) { r.erro = `O nome não mudou: ${falha(x)}`; }
+  }
+  async function moverBaralho(pai: number | null) {
+    const b = movendo;
+    movendo = null;
+    if (!b) return;
+    erroEstudo = "";
+    try {
+      await nucleo.baralhoMover([b.id], pai);
+      await lerBaralhos();
+      if (pai !== null) abrirAte(pai);
+      avisar(pai === null ? `${nomeCurto(b.nome)} está na lista principal.` : `${nomeCurto(b.nome)} foi para dentro de ${nomeCurto(achar(baralhos, pai)?.nome ?? "outro baralho")}.`);
+    } catch (x) { erroEstudo = `O baralho não foi movido: ${falha(x)}`; }
+  }
+  async function pedirExcluirBaralho(b: Baralho) {
+    aberto = null;
+    erroEstudo = "";
+    try {
+      const p = await nucleo.baralhoExcluir([b.id], true);
+      excluindo = { b, cartoes: p.cartoes, baralhos: p.baralhos };
+    } catch (x) { erroEstudo = `O baralho não foi excluído: ${falha(x)}`; }
+  }
+  async function excluirBaralho() {
+    const c = excluindo;
+    excluindo = null;
+    if (!c) return;
+    try {
+      const r = await nucleo.baralhoExcluir([c.b.id]);
+      await lerBaralhos();
+      contarAtalhos();
+      avisar(`${nomeCurto(c.b.nome)} excluído${r.cartoes ? `, com ${plural(r.cartoes, "cartão", "cartões")}` : ""}.`);
+    } catch (x) { erroEstudo = `O baralho não foi excluído: ${falha(x)}`; }
+  }
+  // dois toques: o iPhone só abre a folha de compartilhar dentro de um toque, e montar demora
+  async function exportar() {
+    const x = exportando;
+    if (!x || x.ocupado) return;
+    x.erro = "";
+    x.ocupado = true;
+    try {
+      if (!arquivo) arquivo = await exportarArquivo({ baralho: x.b.id, formato: x.formato, agendamento: x.revisoes, midia: true });
+      else if (await entregarArquivo(arquivo.dados, arquivo.nome) === "salvo") {
+        avisar(`${nomeCurto(x.b.nome)} exportado: ${plural(arquivo.cartoes, "cartão", "cartões")}.`, false);
+        exportando = null;
+        arquivo = null;
+      }
+    } catch (e) { x.erro = `Não deu para exportar: ${falha(e)}`; } finally { x.ocupado = false; }
+  }
+
   // baralho novo, vazio
   let criando = $state(false);
+  let dentroDe = $state("");
+  /** os nomes inteiros dos baralhos que podem ter outros dentro */
+  const caminhos = $derived.by(() => {
+    const l: string[] = [];
+    const andar = (bs: Baralho[], pai: string) => { for (const b of bs) { const n = pai ? `${pai}::${b.nome}` : b.nome; if (!b.filtrado) l.push(n); andar(b.filhos, n); } };
+    andar(baralhos, "");
+    return l;
+  });
   let nomeNovo = $state("");
   let erroNovo = $state("");
   async function criarBaralho(e: Event) {
@@ -180,10 +286,11 @@
     const nome = nomeNovo.trim();
     if (!nome) return;
     try {
-      const r = await navegador.criarBaralho(nome);
+      const r = await navegador.criarBaralho(dentroDe ? `${dentroDe}::${nome}` : nome);
       if (r.existia) { erroNovo = `Já existe um baralho chamado ${nome}.`; return; }
       criando = false; nomeNovo = ""; erroNovo = "";
       await lerBaralhos();
+      if (dentroDe) abrirAte(r.id);
       avisar(`Baralho ${nome} criado.`, false);
     } catch (x) {
       erroNovo = `O baralho não foi criado: ${x instanceof Error ? x.message : x}`;
@@ -208,6 +315,30 @@
 
   /** quantas linhas cada página traz */
   const PAGINA = 50;
+  const ORDENS: { id: string; nome: string; ordem: Ordem }[] = [
+    { id: "novos", nome: "Mais novos", ordem: { coluna: "criado", inversa: true } },
+    { id: "antigos", nome: "Mais antigos", ordem: { coluna: "criado" } },
+    { id: "mudados", nome: "Mudados por último", ordem: { coluna: "nota_modificada", inversa: true } },
+    { id: "frente", nome: "Frente, de A a Z", ordem: { coluna: "frente" } },
+    { id: "volta", nome: "Voltam primeiro", ordem: { coluna: "vencimento" } },
+    { id: "erros", nome: "Mais erros", ordem: { coluna: "lapsos", inversa: true } },
+    { id: "baralho", nome: "Baralho", ordem: { coluna: "baralho" } },
+  ];
+  let ordenar = $state((() => { try { return localStorage.getItem("ritfer:busca-ordem") ?? "novos"; } catch { return "novos"; } })());
+  const ordem = $derived(ORDENS.find((o) => o.id === ordenar)?.ordem ?? {});
+  function mudarOrdem(id: string) {
+    ordenar = id;
+    try { localStorage.setItem("ritfer:busca-ordem", id); } catch { /* vale só agora */ }
+    void buscar();
+  }
+  /** nos cartões de imagem, qual parte cada um pergunta: a frente de todos é a mesma imagem */
+  let parteDe = $state<Record<number, number>>({});
+  async function verPartes(b: Busca) {
+    const ids = b.itens.map((i) => i.id).filter((id) => !(id in parteDe));
+    if (b.por !== "cartao" || !ids.length) return;
+    const l = await nucleo.linhas(ids.slice(0, 500));
+    parteDe = { ...parteDe, ...Object.fromEntries(l.map((x) => [x.id, x.oclusao ? x.ord + 1 : 0])) };
+  }
   /** Roda a busca do começo. Depois de uma ação, `manter` recarrega as linhas que já estavam na
    *  tela (até 500), para a lista não encolher para a primeira página. */
   async function buscar(q = consulta.trim(), manter = false) {
@@ -217,9 +348,10 @@
     buscando = true;
     try {
       const quantas = manter && busca ? Math.min(500, Math.max(PAGINA, busca.itens.length)) : PAGINA;
-      const r = await navegador.buscarPagina(q, 0, quantas);
+      const r = await navegador.buscarPagina(q, 0, quantas, ordem);
       if (meu !== pedido) return;
       busca = r;
+      void verPartes(r).catch(() => {});
       erroBusca = "";
       // o que saiu da busca (excluído, movido para fora) sai da seleção
       if (selecionados.size && !todosMarcados) {
@@ -244,12 +376,13 @@
     carregandoMais = true;
     erroMais = "";
     try {
-      const r = await navegador.buscarPagina(q, busca.itens.length, PAGINA);
+      const r = await navegador.buscarPagina(q, busca.itens.length, PAGINA, ordem);
       // um núcleo sem paginação devolveria a primeira página de novo
       if ((r as { inicio?: number }).inicio === undefined) throw new Error("o núcleo em uso é anterior à paginação. Reinicie o núcleo ou atualize o app.");
       if (meu !== pedido || !busca) return;
       const ja = new Set(busca.itens.map((i) => i.id));
       busca = { ...r, itens: [...busca.itens, ...r.itens.filter((i) => !ja.has(i.id))] };
+      void verPartes(busca).catch(() => {});
     } catch (e) {
       erroMais = `Não deu para mostrar mais: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -264,9 +397,7 @@
   let todosMarcados = $state(false);
   let agindo = $state(false);
   let erroAcao = $state("");
-  /** a última ação, com "Desfazer" (o desfazer do Anki) */
-  let feito = $state<{ texto: string; desfaz: boolean } | null>(null);
-  let esconderFeito: ReturnType<typeof setTimeout> | undefined;
+
   /** a pergunta antes de excluir, com as contagens que o núcleo calculou */
   let confirmarExcluir = $state<{ alvo: Alvo; notas: number; cartoes: number } | null>(null);
   let escolhendoBaralho = $state(false);
@@ -278,6 +409,22 @@
   const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
   const alvoDe = (ids: number[]): Alvo => (busca?.por === "nota" ? { note_ids: ids } : { card_ids: ids });
 
+  /** de onde o Shift+clique conta */
+  let ancora: number | null = null;
+  function clicar(e: MouseEvent, id: number) {
+    const soma = e.ctrlKey || e.metaKey;
+    if (!selecionando && !soma && !e.shiftKey) { ancora = id; editar = busca?.por === "nota" ? { note_id: id } : { card_id: id }; return; }
+    if (!selecionando) entrarSelecao();
+    if (e.shiftKey && busca) {
+      const ids = busca.itens.map((i) => i.id), a = Math.max(0, ids.indexOf(ancora ?? id)), b = ids.indexOf(id);
+      selecionados = new Set([...(soma ? selecionados : []), ...ids.slice(Math.min(a, b), Math.max(a, b) + 1)]);
+      todosMarcados = false;
+      getSelection()?.removeAllRanges(); // o navegador marcou o texto entre os dois cliques
+      return;
+    }
+    ancora = id;
+    alternarItem(id);
+  }
   function entrarSelecao() {
     selecionando = true;
     selecionados = new Set();
@@ -300,7 +447,7 @@
     if (todosMarcados || selecionados.size === busca.total) { selecionados = new Set(); todosMarcados = false; return; }
     if (busca.total <= busca.itens.length) { selecionados = new Set(busca.itens.map((i) => i.id)); return; }
     try {
-      const r = await navegador.buscarIds(consulta.trim());
+      const r = await navegador.buscarIds(consulta.trim(), ordem);
       if (!Array.isArray(r.ids)) throw new Error("o núcleo em uso é anterior a \"Todos\". Reinicie o núcleo ou atualize o app.");
       selecionados = new Set(r.ids);
       todosMarcados = true;
@@ -325,23 +472,6 @@
       agindo = false;
     }
   }
-  function avisar(texto: string, desfaz = true) {
-    clearTimeout(esconderFeito);
-    feito = { texto, desfaz };
-    esconderFeito = setTimeout(() => (feito = null), 8000);
-  }
-  async function desfazer() {
-    clearTimeout(esconderFeito);
-    feito = null;
-    try {
-      const r = await nucleo.desfazer();
-      if (!r.ok) throw new Error(r.motivo ?? "nada para desfazer");
-      await buscar(consulta.trim(), true);
-      contarAtalhos();
-    } catch (e) {
-      erroAcao = `Não deu para desfazer: ${e instanceof Error ? e.message : e}`;
-    }
-  }
 
   const suspender = () => agir(async (a) => `${plural((await navegador.suspender(a)).cartoes, "cartão suspenso", "cartões suspensos")}.`);
   const reativarLote = () => agir(async (a) => `${plural((await navegador.reativar(a)).cartoes, "cartão reativado", "cartões reativados")}.`);
@@ -362,7 +492,8 @@
     if (!lista.length) return;
     void agir(async (a) => {
       const r = await navegador.etiquetas(a, tirar ? [] : lista, tirar ? lista : []);
-      return `${tirar ? "Tirada de" : "Posta em"} ${plural(r.notas, "nota", "notas")}: ${lista.join(" ")}.`;
+      const s = lista.length > 1 ? "s" : "";
+      return r.notas ? `Etiqueta${s} ${tirar ? "tirada" : "posta"}${s}: ${lista.join(" ")}.` : "Nada mudou.";
     });
   }
   /** Excluir: primeiro a conta (as notas levam todos os cartões delas), depois a pergunta. */
@@ -382,7 +513,7 @@
     if (!c) return;
     await agir(async () => {
       const r = await navegador.excluir(c.alvo);
-      return `${plural(r.notas, "nota excluída", "notas excluídas")} (${plural(r.cartoes, "cartão", "cartões")}).`;
+      return `${plural(r.cartoes, "cartão excluído", "cartões excluídos")}.`;
     }, "card_ids" in c.alvo ? c.alvo.card_ids : c.alvo.note_ids);
     if (!erroAcao) sairSelecao();
   }
@@ -419,32 +550,42 @@
   // o primeiro baralho dele de verdade no lugar de um nome inventado
   const exemplos = $derived(EXEMPLOS.map(([q, d]) => (q === "deck:Frases" && baralhos[0] ? [`deck:${/\s/.test(baralhos[0].nome) ? `"${baralhos[0].nome}"` : baralhos[0].nome}`, d] : [q, d]) as [string, string]));
 
+  /** o que se percorre com as setas: os resultados ou, com a busca vazia, as sugestões */
+  const PERCORRE = ".achado, .achados .v-linhas button, .exemplos button";
   function teclaBusca(e: KeyboardEvent) {
     if (e.key === "Enter") { e.preventDefault(); buscar(); }
     else if (e.key === "Escape") { e.preventDefault(); if (consulta) consulta = ""; else sairDaBusca(); }
     else if (e.key === "ArrowDown") {
       e.preventDefault();
-      document.querySelector<HTMLButtonElement>(".achado")?.focus();
+      const primeiro = document.querySelector<HTMLButtonElement>(PERCORRE);
+      if (primeiro) primeiro.focus();
+      // a busca ainda está saindo: o foco desce quando ela chegar
+      else if (consulta.trim()) void buscar().then(tick).then(() => { if (document.activeElement === campo) document.querySelector<HTMLButtonElement>(".achado")?.focus(); });
     }
   }
   function teclaResultados(e: KeyboardEvent) {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
-    const todos = [...document.querySelectorAll<HTMLButtonElement>(".achado")];
+    const todos = [...document.querySelectorAll<HTMLButtonElement>(PERCORRE)];
     const i = todos.indexOf(document.activeElement as HTMLButtonElement);
     if (e.key === "ArrowUp" && i <= 0) { campo?.focus(); return; }
     todos[Math.min(todos.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))]?.focus();
   }
 
   function tecla(e: KeyboardEvent) {
-    if (editar || consultando || opcoes || confirmarExcluir || escolhendoBaralho || etiquetando || aberto || criando || maisAcoes || e.altKey || e.metaKey) return;
+    if (consultando || opcoes || document.querySelector("dialog[open]") || e.altKey) return;
     if (selecionando && e.key === "Escape") { e.preventDefault(); sairSelecao(); return; }
     // Ctrl+Delete exclui, como no navegador do Anki
     if (selecionando && selecionados.size && e.key === "Delete" && e.ctrlKey) { e.preventDefault(); void pedirExclusao(); return; }
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
-    if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.key.toLowerCase() === "k" && e.ctrlKey)) {
+    const k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+    // o campo já está aqui: vai para ele, sem recomeçar a tela
+    if ((k === "b" && !digitando && !ctrl && !e.shiftKey) || (k === "f" && ctrl && !e.shiftKey)) {
       e.preventDefault();
       void abrirBusca().then(() => campo?.select());
+    } else if (naBusca && !digitando) {
+      if (k === "a" && ctrl && busca?.total) { e.preventDefault(); if (!selecionando) entrarSelecao(); if (!todosMarcados && selecionados.size !== busca.total) void marcarTodos(); }
+      else if (e.key === "Escape") { e.preventDefault(); if (consulta) { consulta = ""; campo?.focus(); } else sairDaBusca(); }
     }
   }
 
@@ -464,7 +605,8 @@
         const r = await navegador.buscarIds(consulta.trim());
         alvo = Array.isArray(r.ids) ? r.ids : (await nucleo.buscar(consulta.trim(), 500)).itens.map((i) => i.id);
       }
-      await nucleo.reativar(alvo);
+      const n = ((await nucleo.reativar(alvo)) as { cartoes?: number }).cartoes ?? alvo.length;
+      avisar(`${plural(n, "cartão reativado", "cartões reativados")}.`);
       await buscar(consulta.trim(), true);
       contarAtalhos();
     } catch (e) {
@@ -516,14 +658,16 @@
     <section class="achados" class:selecionando aria-label="Resultados da busca" aria-busy={buscando}>
       {#if !consulta.trim()}
         {#if ATENCAO.some((a) => atencao[a.q])}
-          <ul class="v-linhas">
+          <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+          <ul class="v-linhas" onkeydown={teclaResultados}>
             {#each ATENCAO.filter((a) => atencao[a.q]) as a (a.q)}
               <li><button onclick={() => abrirBusca(a.q)}><span>{a.nome}</span><small>{plural(atencao[a.q], "cartão", "cartões")}</small></button></li>
             {/each}
           </ul>
         {/if}
         <h2 class="v-h2">Procurar por</h2>
-        <ul class="exemplos">
+        <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+        <ul class="exemplos" onkeydown={teclaResultados}>
           {#each exemplos as [q, d] (d)}<li><button onclick={() => abrirBusca(q)}><code>{q}</code> {d}</button></li>{/each}
         </ul>
       {:else if incompleta}
@@ -559,16 +703,20 @@
               </span>
             {/if}
           </div>
+          {#if !selecionando && busca.total > 1}
+            <label class="ordem"><span>Ordem</span>
+              <select value={ordenar} onchange={(e) => mudarOrdem(e.currentTarget.value)}>{#each ORDENS as o (o.id)}<option value={o.id}>{o.nome}</option>{/each}</select></label>
+          {/if}
           {#if erroAcao}<p class="v-erro" role="alert">{erroAcao}</p>{/if}
           <ul class="lista">
             {#each busca.itens as i (i.id)}
               {@const escolhido = selecionados.has(i.id)}
               <li>
                 <button class="achado" onkeydown={teclaResultados} aria-pressed={selecionando ? escolhido : undefined}
-                  onclick={() => (selecionando ? alternarItem(i.id) : (editar = busca?.por === "nota" ? { note_id: i.id } : { card_id: i.id }))}>
+                  onclick={(e) => clicar(e, i.id)}>
                   {#if selecionando}<span class="v-marca" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.300 2.700 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{/if}
                   <span class="dentro">
-                    <b>{#each partes(i.pergunta || "(sem texto)") as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</b>
+                    <b>{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
                     <span class="baixo"><em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
                       <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
                     {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
@@ -602,7 +750,8 @@
 {:else}
   <div class="v-pagina baralhos">
     <h1 tabindex="-1">Baralhos</h1>
-    <button class="v-busca falsa" onclick={() => abrirBusca()}>Buscar nos seus cartões <kbd>/</kbd></button>
+    <button class="v-busca falsa" onclick={() => abrirBusca()}>Buscar nos seus cartões <kbd>B</kbd></button>
+    {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
     {#if erroBaralhos}
       <p class="v-erro" role="alert"><strong>Os baralhos não abriram</strong> {erroBaralhos}</p>
     {:else if carregado}
@@ -623,7 +772,7 @@
         {/each}
       </ul>
       <div class="pe">
-        <button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; }}>Novo baralho</button>
+        <button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; dentroDe = ""; }}>Novo baralho</button>
         <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); contarAtalhos(); }} />
         {#if onoclusao}<button class="v-linha acao" onclick={onoclusao}><span>Cartão com imagem<em>Esconda partes de um mapa, um esquema, uma foto</em></span><Icone nome="seta" tamanho={18} /></button>{/if}
       </div>
@@ -637,13 +786,17 @@
   {@const b = aberto}
   <Folha titulo={nomeCurto(b.nome)} onfechar={() => (aberto = null)}>
     <p class="intro-folha">{comoEsta(b)}{paraHoje(b) ? "" : "."}{#if b.filtrado}{" "}Montado para a sessão de hoje; ao estudar, cada cartão volta ao baralho dele.{/if}</p>
-    {#if paraHoje(b)}<button class="v-grande" onclick={() => estudar(b)} disabled={abrindo !== null} aria-busy={abrindo === b.id}>{abrindo === b.id ? "Abrindo…" : "Estudar agora"}</button>{/if}
+    {#if paraHoje(b)}<button class="v-grande" data-foco onclick={() => estudar(b)} disabled={abrindo !== null} aria-busy={abrindo === b.id}>{abrindo === b.id ? "Abrindo…" : "Estudar agora"}</button>{/if}
     <ul class="acoes-lista">
       {#if b.total && !b.filtrado}
         <li><button onclick={() => { consultando = { nome: nomeCurto(b.nome), dids: idsDe(b) }; aberto = null; scrollTo(0, 0); }}><Icone nome="olho" tamanho={22} /><span>Consultar os cartões<em>Só olhar. Não conta como revisão</em></span></button></li>
         <li><button onclick={() => { const q = `deck:"${caminho(b.id) ?? b.nome}"`; aberto = null; void abrirBusca(q); }}><Icone nome="buscar" tamanho={22} /><span>Ver a lista<em>Para editar, mover ou excluir</em></span></button></li>
       {/if}
-      {#if !b.filtrado}<li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos por dia, quanto você quer lembrar</em></span></button></li>{/if}
+      {#if !b.filtrado}<li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos e revisões por dia</em></span></button></li>
+        <li><button onclick={() => { renomeando = { b, nome: nomeCurto(b.nome), erro: "" }; aberto = null; }}><Icone nome="lapis" tamanho={22} /><span>Renomear</span></button></li>
+        <li><button onclick={() => { movendo = b; aberto = null; }}><Icone nome="baralhos" tamanho={22} /><span>Mover<em>Para dentro de outro baralho</em></span></button></li>
+        {#if b.total}<li><button onclick={() => { arquivo = null; exportando = { b, formato: "apkg", revisoes: false, ocupado: false, erro: "" }; aberto = null; }}><Icone nome="seta" tamanho={22} /><span>Exportar<em>Um arquivo, para o Anki ou outra pessoa</em></span></button></li>{/if}
+        {#if b.id !== 1}<li><button class="perigo" onclick={() => pedirExcluirBaralho(b)}><Icone nome="lixo" tamanho={22} /><span>Excluir</span></button></li>{/if}{/if}
     </ul>
   </Folha>
 {/if}
@@ -654,8 +807,11 @@
       <label class="v-campo"><span>Nome</span>
         <!-- svelte-ignore a11y_autofocus -->
         <input bind:value={nomeNovo} placeholder="Viagem" autocomplete="off" autofocus oninput={() => (erroNovo = "")} />
-        <small class="v-apoio">Para pôr dentro de outro, use dois pontos duas vezes: Inglês::Verbos.</small>
       </label>
+      {#if caminhos.length}
+        <label class="v-campo"><span>Dentro de</span>
+          <select bind:value={dentroDe}><option value="">Nenhum</option>{#each caminhos as c (c)}<option value={c}>{c.split("::").join(", ")}</option>{/each}</select></label>
+      {/if}
       {#if erroNovo}<p class="v-erro" role="alert">{erroNovo}</p>{/if}
     </form>
     {#snippet rodape()}<button class="v-grande" type="submit" form="form-baralho" disabled={!nomeNovo.trim()}>Criar baralho</button>{/snippet}
@@ -676,17 +832,50 @@
     onexcluir={(note_id) => pedirExclusao({ note_ids: [note_id] })} />
 {/if}
 
-{#if feito}
-  <div class="v-aviso" role="status">
-    <span>{feito.texto}</span>
-    {#if feito.desfaz}<button onclick={desfazer}>Desfazer</button>{/if}
-  </div>
+{#if renomeando}
+  {@const r = renomeando}
+  <Folha titulo="Renomear" onfechar={() => (renomeando = null)}>
+    <form id="form-renomear" onsubmit={renomear}>
+      <label class="v-campo"><span>Nome</span>
+        <input data-foco bind:value={r.nome} autocomplete="off" onfocus={(e) => e.currentTarget.select()} oninput={() => (r.erro = "")} /></label>
+      {#if r.erro}<p class="v-erro" role="alert">{r.erro}</p>{/if}
+    </form>
+    {#snippet rodape()}<button class="v-grande" type="submit" form="form-renomear" disabled={!r.nome.trim() || r.nome.trim() === nomeCurto(r.b.nome)}>Salvar</button>{/snippet}
+  </Folha>
+{/if}
+
+{#if movendo}
+  <EscolherBaralho titulo="Mover {nomeCurto(movendo.nome)}" fora={idsDe(movendo)} onescolher={(b) => moverBaralho(Number(b))}
+    ontopo={() => moverBaralho(null)} onfechar={() => (movendo = null)} />
+{/if}
+
+{#if excluindo}
+  {@const c = excluindo}
+  <Dialogo titulo="Excluir {nomeCurto(c.b.nome)}?" onfechar={() => (excluindo = null)}>
+    <p>{c.cartoes ? `${plural(c.cartoes, "cartão vai", "cartões vão")} junto, com o histórico.` : "Ele não tem cartões."}{c.baralhos > 1 ? ` ${plural(c.baralhos - 1, "baralho de dentro também sai", "baralhos de dentro também saem")}.` : ""} Dá para desfazer.</p>
+    <button class="v-grande v-perigo" onclick={excluirBaralho}>{c.cartoes ? `Excluir com ${plural(c.cartoes, "cartão", "cartões")}` : "Excluir baralho"}</button>
+    <button class="v-quieto" data-foco onclick={() => (excluindo = null)}>Cancelar</button>
+  </Dialogo>
+{/if}
+
+{#if exportando}
+  {@const x = exportando}
+  <Folha titulo="Exportar {nomeCurto(x.b.nome)}" onfechar={() => { exportando = null; arquivo = null; }}>
+    <label class="v-campo"><span>Formato</span>
+      <select bind:value={x.formato} disabled={x.ocupado} onchange={() => (arquivo = null)}><option value="apkg">Baralho do Anki, com imagens e áudios</option><option value="txt">Texto, para uma planilha</option></select></label>
+    {#if x.formato === "apkg"}
+      <button type="button" class="v-op" role="checkbox" aria-checked={x.revisoes} disabled={x.ocupado} onclick={() => { x.revisoes = !x.revisoes; arquivo = null; }}>
+        <span>Levar as suas revisões<em>Desligado, vai como baralho novo</em></span><i class="v-chave"></i></button>
+    {/if}
+    {#if x.erro}<p class="v-erro" role="alert">{x.erro}</p>{/if}
+    {#snippet rodape()}<button class="v-grande" onclick={exportar} disabled={x.ocupado} aria-busy={x.ocupado}>{arquivo ? `Salvar o arquivo (${plural(arquivo.cartoes, "cartão", "cartões")})` : x.ocupado ? "Preparando…" : "Preparar o arquivo"}</button>{/snippet}
+  </Folha>
 {/if}
 
 {#if confirmarExcluir}
   {@const c = confirmarExcluir}
   <Dialogo titulo={c.cartoes === 1 ? "Excluir este cartão?" : `Excluir ${numero.format(c.cartoes)} cartões?`} onfechar={() => (confirmarExcluir = null)}>
-    <p>{c.cartoes === 1 ? "Ele sai" : "Eles saem"} com o histórico de revisões{c.notas !== c.cartoes ? `, porque ${c.notas === 1 ? "a nota some inteira" : `as ${numero.format(c.notas)} notas somem inteiras`}` : ""}. Dá para desfazer logo depois.</p>
+    <p>{c.cartoes === 1 ? "Ele sai" : "Eles saem"} com o histórico de revisões{c.notas !== c.cartoes ? `, porque os cartões feitos do mesmo texto saem juntos` : ""}. Dá para desfazer.</p>
     <button class="v-grande v-perigo" onclick={excluir}>{c.cartoes === 1 ? "Excluir cartão" : `Excluir ${numero.format(c.cartoes)} cartões`}</button>
     <button class="v-quieto" onclick={() => (confirmarExcluir = null)}>Cancelar</button>
   </Dialogo>
@@ -752,6 +941,8 @@
   .achados { flex: 1; padding: 6px 22px 32px; }
   .contagem { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin: 0 0 2px; font-size: 15px; color: var(--grafite); }
   .elos { display: flex; gap: 18px; }
+  .ordem { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 15px; color: var(--grafite); }
+  .ordem select { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--campo); border-radius: 11px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 620; }
   .lista { list-style: none; margin: 0 0 12px; padding: 0; }
   .lista li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--linha); }
   .achado { flex: 1; min-width: 0; min-height: 72px; padding: 11px 0; display: flex; align-items: center; gap: 16px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }

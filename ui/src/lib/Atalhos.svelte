@@ -6,11 +6,15 @@
 <script lang="ts">
   let { so }: { so?: string } = $props();
   const GRUPOS: { tela: string; itens: [string, string][] }[] = [
-    { tela: "Em qualquer tela", itens: [["Ctrl K ou /", "Buscar cartões"], ["Alt N", "Novo cartão"], ["Alt 1 a Alt 5", "Hoje, Inglês, Baralhos, Progresso, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
+    { tela: "Em qualquer tela", itens: [["A", "Criar cartão"], ["B ou Ctrl F", "Buscar cartões"], ["D", "Baralhos"], ["S", "Estudar"], ["T", "Progresso"], ["/ ou Ctrl K", "Todas as ações"],
+      ["Ctrl Z", "Desfazer a última ação"], ["?", "Mostrar esta lista"], ["Alt 1 a Alt 5", "Hoje, Inglês, Baralhos, Progresso, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
+    { tela: "Busca de cartões", itens: [["↓ ↑", "Ir do campo para a lista e andar nela"], ["Enter", "Editar o cartão"], ["Ctrl clique", "Marcar mais um"], ["Shift clique", "Marcar até aqui"],
+      ["Ctrl A", "Marcar todos"], ["Ctrl Delete", "Excluir os marcados"], ["Esc", "Limpar a busca ou voltar"]] },
+    { tela: "Escrever um cartão", itens: [["Ctrl Enter", "Criar ou salvar"], ["Ctrl B", "Negrito"], ["Ctrl I", "Itálico"], ["Ctrl Shift C", "Lacuna nova"], ["Ctrl Shift Alt C", "Lacuna junto da última"]] },
     { tela: "Estudo", itens: [
       ["Espaço ou Enter", "Mostrar a resposta; depois, responder com o botão padrão"], ["1 2 3 4", "De novo, Difícil, Bom, Fácil"],
       ["Ctrl Z", "Desfazer"], ["R", "Ouvir de novo"], ["M", "Silenciar ou ligar o som dos cartões"], ["G", "Gravar a sua voz e comparar"], ["F", "Frase nova com a palavra do cartão"],
-      ["E", "Editar a nota"], ["-", "Adiar para amanhã"], ["S ou @", "Suspender"], ["*", "Marcar a nota"],
+      ["E", "Editar o cartão"], ["-", "Adiar para amanhã"], ["@", "Suspender"], ["*", "Marcar"], ["I", "Informações do cartão"], ["Ctrl Delete", "Excluir"],
       ["Ctrl 1 a Ctrl 7", "Bandeira (a mesma de novo tira)"], ["Toque no cartão", "Mostrar a resposta"],
       ["?", "Mostrar esta lista"], ["Esc", "Sair do estudo"],
     ] },

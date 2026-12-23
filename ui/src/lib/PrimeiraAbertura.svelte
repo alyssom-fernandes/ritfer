@@ -8,20 +8,21 @@
   import { onMount } from "svelte";
   import ObjetivoForm from "./ObjetivoForm.svelte";
   import { dispensarObjetivo } from "./objetivo";
+  import { camada } from "./voltar";
 
   let { onfechar }: { onfechar: () => void } = $props();
   let caixa = $state<HTMLDialogElement>();
   let titulo = $state<HTMLHeadingElement>();
   // o foco vai para o título, não para o primeiro rádio: com o anel de foco em "Ler" e a
   // seleção em "Um pouco de tudo", pareciam duas respostas marcadas
-  onMount(() => { caixa?.showModal(); titulo?.focus(); });
+  onMount(() => { caixa?.showModal(); titulo?.focus(); return camada(() => caixa?.close()); });
   function fechar() { dispensarObjetivo(); caixa?.close(); }
 </script>
 
 <dialog bind:this={caixa} class="primeira v-ajustes" aria-labelledby="t-primeira" onclose={() => { dispensarObjetivo(); onfechar(); }}>
   <header>
     <h2 id="t-primeira" tabindex="-1" bind:this={titulo}>Qual é o seu objetivo?</h2>
-    <p>Três perguntas rápidas para o app sugerir a prática certa. Dá para mudar depois em Ajustes.</p>
+    <p>Quatro perguntas rápidas para o app sugerir a prática certa. Dá para mudar depois em Ajustes.</p>
   </header>
   <ObjetivoForm rotulo="Começar" onsalvo={() => caixa?.close()} ondispensar={fechar} />
 </dialog>

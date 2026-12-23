@@ -12,6 +12,15 @@ import monaEstendida from "@fontsource-variable/mona-sans/files/mona-sans-latin-
 import { origemMidia, urlMidia } from "./nucleo";
 import { falasDoCartao, semFalas, TTS, type Fala } from "./voz";
 
+// a letra do cartão, pedida antes do primeiro cartão: com ela ainda a caminho, a pergunta aparecia na
+// letra do sistema e trocava no meio da virada
+let letraPronta = false;
+export function prepararLetra(): void {
+  if (!letraPronta) void fetch(monaLatina).then((r) => r.arrayBuffer()).then(() => (letraPronta = true)).catch(() => {});
+}
+/** quanto uma face espera pela letra antes de aparecer (ms) */
+export const esperaDaLetra = () => (letraPronta ? 250 : 1000);
+
 const SOM = /\[sound:([^\]]+)\]/g;
 
 export function sons(html: string): string[] {
@@ -225,26 +234,71 @@ export function oclusaoEmCss(html: string): string {
     const forma = d.getAttribute("data-shape");
     const passos = n("angle") % 10000;
     const giro = passos ? `;transform:rotate(${(passos / 10000) * 360}deg);transform-origin:0 0` : "";
+    // a parte perguntada tem um "?": não depende da cor para se distinguir das outras
+    const marca = (x = 50, y = 50) => {
+      const q = doc.createElement("span");
+      q.className = "ritfer-q";
+      q.textContent = "?";
+      q.setAttribute("style", `left:${x}%;top:${y}%`);
+      return q;
+    };
+    let solta: Element | null = null;
     const pct = (v: number) => `${+(v * 100).toFixed(4)}%`;
     if (forma === "polygon") {
       const pts = (d.getAttribute("data-points") ?? "").trim().split(/\s+/).map((p) => p.split(",").map(Number));
       if (!pts.length || pts.some((p) => p.length < 2 || p.some((v) => Number.isNaN(v)))) continue;
-      m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${pct(x * fx)} ${pct(y * fy)}`).join(",")})`);
+      if (tipo === "destaque") {
+        // recortar uma caixa com borda não desenha o contorno do polígono
+        m.setAttribute("style", "inset:0;border:0;box-shadow:none");
+        const p = pts.map(([x, y]) => `${x * fx},${y * fy}`).join(" ");
+        const linha = (cor: string, w: number) => `<polygon points="${p}" fill="none" stroke="${cor}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
+        m.innerHTML = `<svg viewBox="0 0 1 1" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${linha("#fff", 7)}${linha("#d3122b", 3)}</svg>`;
+      } else {
+        m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${pct(x * fx)} ${pct(y * fy)}`).join(",")})`);
+        if (tipo === "ativa") solta = marca((pts.reduce((s, p) => s + p[0] * fx, 0) / pts.length) * 100, (pts.reduce((s, p) => s + p[1] * fy, 0) / pts.length) * 100);
+      }
     } else if (forma === "rect" || forma === "ellipse") {
       const l = n("left") * fx, t = n("top") * fy;
       const w = (forma === "ellipse" && !n("width") ? 2 * n("rx") : n("width")) * fx;
       const h = (forma === "ellipse" && !n("height") ? 2 * n("ry") : n("height")) * fy;
       if (!(w > 0 && h > 0)) continue;
+      if (tipo === "ativa") m.append(marca());
       m.setAttribute("style", `left:${pct(l)};top:${pct(t)};width:${pct(w)};height:${pct(h)}${forma === "ellipse" ? ";border-radius:50%" : ""}${giro}`);
     } else continue; // texto: o Anki o desenha por cima, sem máscara
     cont.append(m);
+    if (solta) cont.append(solta);
   }
   const estilo = doc.createElement("style");
-  estilo.textContent = `.ritfer-io{position:relative;display:inline-block;max-width:100%}.ritfer-io img{display:block}
-.ritfer-m{position:absolute;box-sizing:border-box}.ritfer-m.ativa{background:#ff8e8e;border:1px solid #212121}
-.ritfer-m.inativa{background:#ffeba2;border:1px solid #212121}.ritfer-m.destaque{border:3px solid #ff3d3d;background:transparent}`;
+  estilo.textContent = ESTILO_IO;
   doc.body.prepend(estilo);
   return doc.body.innerHTML;
+}
+const ESTILO_IO = `.ritfer-io{position:relative;display:inline-block;max-width:100%}.ritfer-io img{display:block}
+.ritfer-m{position:absolute;box-sizing:border-box}.ritfer-m.ativa{background:#ff8e8e;border:1px solid #212121}
+.ritfer-m.inativa{background:#ffeba2;border:1px solid #212121}.ritfer-m.destaque{border:3px solid #d3122b;background:transparent;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+.ritfer-q{position:absolute;transform:translate(-50%,-50%);font:800 16px/1 system-ui,sans-serif;color:#212121}
+.ritfer-io,.ritfer-ampliavel{cursor:zoom-in}`;
+
+/** A imagem sozinha (com as máscaras, se houver), para a tela cheia: AmpliarImagem.svelte. */
+export function documentoDaImagem(html: string): string {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src ${origemMidia()} data:; base-uri 'none'; form-action 'none'">
+<style>${ESTILO_IO}html,body{margin:0;min-height:100%}body{display:grid;min-height:100vh;min-width:max-content;place-content:center}
+.ritfer-io,.so-imagem{position:relative;max-width:none!important;cursor:auto;touch-action:pan-x pan-y pinch-zoom}img{display:block;width:100%!important;height:auto!important;max-width:none;max-height:none}</style></head><body>${html}</body></html>`;
+}
+
+/** O verso do cartão de palavra que o Ritfer cria: "<b>word</b> /ipa/<br>(definição em inglês)
+ *  tradução". A tradução é a resposta: vem primeiro, na letra da resposta; a palavra e a definição,
+ *  depois. É só a exibição: o campo, no Anki, fica como está. */
+export function traducaoPrimeiro(html: string): string {
+  const m = /^([\s\S]*<hr id=["']?answer["']?\s*\/?>\s*(?:<div class=["']?sig["']?>)?)(<b>[^<]{1,60}<\/b>[^<]{0,60})<br\s*\/?>\(/i.exec(html);
+  if (!m) return html;
+  let i = m[0].length, fundo = 1;
+  for (; i < html.length && fundo; i++) { if (html[i] === "(") fundo++; else if (html[i] === ")") fundo--; }
+  if (fundo) return html;
+  const def = html.slice(m[0].length, i - 1);
+  const resto = /^\s*([^<]+)([\s\S]*)$/.exec(html.slice(i));
+  if (!resto?.[1].trim()) return html;
+  return `${m[1]}<span class="ritfer-pt">${resto[1].trim()}</span><span class="ritfer-palavra">${m[2]}</span><span class="ritfer-def" lang="en">${def}</span>${resto[2]}`;
 }
 
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
@@ -254,9 +308,11 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   const px = (n: number) => Math.round(n * escala);
   // a letra do Ritfer: só no cartão de fábrica, e se não foi desligada nos ajustes
   const letra = v.ritfer && (v.letra ?? true);
+  if (lado === "verso" && v.ritfer) html = traducaoPrimeiro(html);
   let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
   const parte = lado === "verso" ? html.slice((html.match(/<hr id=["']?answer["']?\s*\/?>/i)?.index ?? -1) + 1).replace(/^hr[^>]*>/, "") : html;
-  const frase = letra ? corpoDaFrase(parte, v.largura, escala) : 0;
+  const pt = /<span class="ritfer-pt">([\s\S]*?)<\/span>/.exec(parte)?.[1];
+  const frase = letra ? corpoDaFrase(pt ?? parte, v.largura, escala) : 0;
   if (lado === "verso") corpo = marcarResposta(corpo);
   // base-uri e form-action: o cartão não troca a base dos links nem envia formulário
   // (o sandbox já barra o envio; a CSP fecha também o caminho do <base>)
@@ -284,7 +340,7 @@ b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-d
 .ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
 .ritfer-pergunta b,.ritfer-pergunta strong{font-weight:700;font-stretch:100%;text-decoration-thickness:2px}
 img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(${px(15)}px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
-.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}`
+.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}.ritfer-pt{font-size:${frase}px;line-height:1.18;font-weight:620;color:${c.texto}}.ritfer-palavra{margin-top:20px}.ritfer-palavra,.ritfer-def{font-size:${px(17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}`
     : v.ritfer
       ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}b,strong,.cloze{color:inherit!important}.ritfer-pergunta{color:${c.suave}}`
       : v.escuro
@@ -318,6 +374,15 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .typeBad{background:#ffd3cd;color:#3d0b05;border-radius:3px}
 .typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
 #typearrow{opacity:.6}
+.ritfer-certo,.ritfer-detalhe{display:block;font:700 max(17px,.8em)/1.4 Mona,system-ui,sans-serif;text-decoration:none}
+.ritfer-detalhe{font-weight:520;font-size:15px;margin-top:6px;color:${c.suave}}
+.ritfer-pt,.ritfer-palavra,.ritfer-def{display:block}.ritfer-def{margin-top:.2em}
+/* fórmulas: o desenho segue a cor e o tamanho do texto; larga demais, encolhe até caber */
+.ritfer-formula{display:inline-block;max-width:100%;vertical-align:baseline;line-height:0}
+.ritfer-formula svg{max-width:100%;overflow:visible}.ritfer-cola{white-space:nowrap}.ritfer-cola .ritfer-formula{max-width:calc(100% - .4em)}.ritfer-formula.bloco{display:block;margin:.5em 0;text-align:center}
+.ritfer-formula-crua{white-space:pre-wrap}
+/* a imagem com partes usa a largura toda do cartão (FaceCartao.svelte põe o tamanho) */
+.ritfer-io{margin-inline:calc(-1*var(--ph) + 6px);max-width:none!important}.ritfer-io img{max-width:none;max-height:none;width:100%;margin:0}
 video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;margin:8px auto}
 /* frente que revela com um toque (o app marca html.revelar-toque): o iPhone só entrega o
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */

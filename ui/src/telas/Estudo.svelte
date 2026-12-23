@@ -4,7 +4,8 @@
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio e a voz de novo; G grava a sua voz e toca o modelo em seguida
   (se o gravador estiver ligado em Dados > Preferências); "-" adia o cartão para amanhã; S suspende;
-  E edita a nota (a edição entra no desfazer); Esc volta para Hoje. Como no Anki, também valem @ (suspender),
+  E edita a nota (a edição entra no desfazer); I mostra as informações do cartão; Ctrl+Delete exclui a
+  nota, depois de perguntar; Esc volta para Hoje. Como no Anki, também valem @ (suspender),
   Ctrl+1 a Ctrl+7 (bandeira) e * (marcar a nota). Cartão com resposta digitada ({{type:Campo}}): o campo de texto
   fica abaixo do cartão, fora do iframe, e o Enter confere e mostra a resposta.
   No toque, um toque no cartão (fora de links e controles) mostra a resposta.
@@ -19,16 +20,20 @@
   import Atalhos from "../lib/Atalhos.svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import Folha from "../lib/Folha.svelte";
+  import Dialogo from "../lib/Dialogo.svelte";
+  import ReverErrados from "../lib/ReverErrados.svelte";
+  import { versoConferido } from "../lib/digitada";
+  import { semFormulas } from "../lib/formulas";
   import Icone from "../lib/Icone.svelte";
   import { GIRO } from "../lib/giro";
-  import { sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
+  import { prepararLetra, sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
   import { tique } from "../lib/som";
   import { alternarSomDoEstudo, somDoEstudo } from "../lib/somDoEstudo.svelte";
   import {
     calar, falar, gravar, lerPrefVoz, ondeInstalarVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
     type Gravacao,
   } from "../lib/voz";
-  import { emPwa, nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
+  import { emPwa, navegador, nucleo, urlMidia, type Cartao, type CartaoInfo, type Contagens, type Fila } from "../lib/nucleo";
   import { acompanharGravacao, persistir } from "../lib/wasm";
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
   import { aceitasDe, explicar } from "../lib/idioma/producao";
@@ -40,7 +45,9 @@
   import { somRetorno } from "../lib/sons";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { meta, baralho, origem, onsair, onbaralhos, onouvir, antes = 0, tempo }: {
+  let { meta, baralho, origem, onsair, onbaralhos, onouvir, proximo, antes = 0, tempo }: {
+    /** no fim da sessão de um baralho: o próximo que ainda tem cartões para hoje */
+    proximo?: () => Promise<{ nome: string; faltam: number; ir: () => void } | null>;
     meta: number;
     /** revisões da mesma sessão do plano já feitas hoje (o placar continua de onde parou) */
     antes?: number;
@@ -62,9 +69,6 @@
   let tempos = $state<number[]>([]);
   let ocupado = $state(false);
   let aviso = $state("");
-  // no celular o aviso fica logo acima dos botões (perto do polegar, sem cobrir o baralho)
-  let altBase = $state(0);
-  const celular = matchMedia("(max-width: 35em)").matches;
   // o palco que falhou ao montar; depois de editar a nota, tenta de novo
   let refazerPalco: (() => void) | null = null;
   let continuar = $state(false);
@@ -102,10 +106,16 @@
   /** O texto da resposta (depois da linha), sem HTML, para o leitor de tela. */
   function textoDaResposta(html: string): string {
     const i = html.search(/<hr id=["']?answer["']?\s*\/?>/i);
-    const doc = new DOMParser().parseFromString(i >= 0 ? html.slice(i) : html, "text/html");
-    doc.querySelectorAll("style, script").forEach((e) => e.remove());
+    const doc = new DOMParser().parseFromString(semFormulas(i >= 0 ? html.slice(i) : html), "text/html");
+    doc.querySelectorAll("style, script, .ritfer-q").forEach((e) => e.remove());
     const t = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
     return t.length > 400 ? `${t.slice(0, 400)}…` : t;
+  }
+  /** A pergunta em uma linha, para a lista do que a pessoa errou. */
+  function textoDaPergunta(html: string): string {
+    const doc = new DOMParser().parseFromString(semFormulas(html).replace(/\[\[type:[^\]]*\]\]|\[sound:[^\]]*\]/g, ""), "text/html");
+    doc.querySelectorAll("style, script, .ritfer-q").forEach((e) => e.remove());
+    return (doc.body.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   }
   const cartao = $derived(fila?.cartao ?? null);
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
@@ -146,13 +156,8 @@
   const metaFeita = $derived(origem === "plano" && !continuar
     && (tempo ? tempo.antes + msSessao >= tempo.meta : meta > 0 && batidas.length >= meta));
   const acabou = $derived(!!fila && !cartao);
-  // o "de quantos" do baralho cresce com o que volta: respondidas + o que a fila ainda tem; no plano,
-  // depois de "Continuar estudando" ou "Estudar mais um pouco", a mesma conta (a cota já passou)
-  const alvo = $derived(
-    (origem === "baralho" || continuar) && fila
-      ? Math.max(1, batidas.length + (cartao ? contagens.novos + contagens.aprendizado + contagens.revisao : 0))
-      : meta,
-  );
+  // sem cota (no baralho; no plano, depois de "Continuar estudando"), o trilho diz o que falta
+  const semCota = $derived(origem === "baralho" || continuar);
   const tipo = $derived(
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
@@ -166,7 +171,18 @@
   const palavra = $derived(cartao ? palavraDoCartao(cartao.frente, cartao.verso) : null);
   function escolher(acao: () => void) { maisAberto = false; acao(); }
   // o que foi respondido nesta sessão, na ordem (o registro do fim)
-  let vistos = $state<{ id: number; nota: number; lapsos: number; texto: string }[]>([]);
+  let vistos = $state<{ id: number; nota: number; lapsos: number; texto: string; cartao: Cartao }[]>([]);
+  /** os que tiveram um "De novo", uma vez cada: a lista do fim e o "Rever agora" */
+  const errados = $derived([...new Map(vistos.filter((v) => v.nota === 1).map((v) => [v.id, v])).values()]);
+  let revendo = $state(false);
+  let revistos = $state(false);
+  let seguinte = $state<{ nome: string; faltam: number; ir: () => void } | null>(null);
+  let pedido = false;
+  $effect(() => {
+    if (!acabou || !proximo || pedido) return;
+    pedido = true;
+    proximo().then((p) => { if (vivo) seguinte = p; }).catch(() => {});
+  });
   const deNovo = $derived(batidas.filter((b) => b === 1).length);
   /** a frase que já foi esquecida 2 vezes ou mais e hoje saiu na primeira tentativa */
   const venceu = $derived.by(() => {
@@ -248,7 +264,7 @@
   let ultimaNota = $state<number | null>(null);
   // o que o Ctrl+Z desfaz, na ordem: respostas e as ações de emergência
   // (reativa: o botão Desfazer acende também depois de adiar, suspender ou editar)
-  let feitos = $state<("resposta" | "adiar" | "suspender" | "edicao" | "bandeira" | "marca")[]>([]);
+  let feitos = $state<("resposta" | "excluir" | "adiar" | "suspender" | "edicao" | "bandeira" | "marca")[]>([]);
   // edição da nota do cartão atual (tecla E); o tempo com a caixa aberta não conta na resposta
   let editando = $state(false);
   let abertoEm = 0;
@@ -306,6 +322,7 @@
 
   function novoCartao(f: Fila, volta = false) {
     voltando = volta;
+    semProximo = "";
     serie++;
     fila = f;
     revelado = false;
@@ -441,16 +458,17 @@
     if (c.digitar) {
       try {
         const r = await nucleo.comparar(c.id, digitado);
-        versoComparado = r.verso;
-        verso = r.verso;
+        const igual = versoConferido(r.verso, digitado);
+        versoComparado = igual.verso;
+        verso = igual.verso;
         if (digitado) {
           const aceitas = aceitasDe(c.frente);
           const ex = aceitas.length
             ? explicar(digitado, aceitas, (c.frente.match(/<i>\(([^)<]+)\)<\/i>/) ?? [, ""])[1])
             : null;
           explicacao = ex?.mensagem ?? "";
-          conferencia = r.certo || ex?.certo
-            ? (ex?.variante ? "Também está certo." : "Você digitou a resposta certa.")
+          conferencia = r.certo || ex?.certo || igual.certo
+            ? (ex?.variante ? "Também está certo." : `Certo. ${igual.detalhe}`.trim())
             : "A resposta digitada tem diferenças; a comparação está no cartão.";
         }
       } catch (e) {
@@ -525,6 +543,8 @@
 
   /** Bandeira do Anki (Ctrl+1 a Ctrl+7); a mesma de novo tira (o app só sabe a que pôs nesta sessão). */
   const bandeiras = new Map<number, number>();
+  /** as cores das bandeiras do Anki; o número dentro é o da tecla, para quem não distingue a cor */
+  const TINTAS = ["#ff7b7b", "#f5aa41", "#86ce5d", "#6f9dff", "#f097e4", "#5ccfca", "#9f63d3"];
   const CORES = ["", "vermelha", "laranja", "verde", "azul", "rosa", "turquesa", "roxa"];
   async function porBandeira(n: number) {
     if (!cartao || ocupado) return;
@@ -584,23 +604,79 @@
 
   async function responder(nota: 1 | 2 | 3 | 4) {
     if (!cartao || !revelado || ocupado) return;
-    if (nota === 1) erradas.add(cartao.id);
+    const c = cartao;
     ocupado = true;
     try {
       pressionado = nota;
       setTimeout(() => (pressionado = null), 180);
       const ms = Math.round(performance.now() - inicioCartao);
-      const resposta = await nucleo.responder(cartao.id, nota, ms);
+      let resposta: Awaited<ReturnType<typeof nucleo.responder>>;
+      try {
+        resposta = await nucleo.responder(c.id, nota, ms);
+      } catch (e) {
+        aviso = `A resposta não foi gravada: ${e instanceof Error ? e.message : e}`;
+        return;
+      }
+      // daqui em diante ela está gravada, aconteça o que acontecer com o próximo cartão
+      if (nota === 1) erradas.add(c.id);
       if (!somDoEstudo.mudo) tique(nota, 0);
-      anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(cartao.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
+      anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(c.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
       ultimaNota = nota;
       feitos.push("resposta");
-      vistos = [...vistos, { id: cartao.id, nota, lapsos: cartao.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? cartao.verso) }];
+      vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
-      novoCartao(await nucleo.fila());
+      try {
+        novoCartao(resposta.proximo ?? await nucleo.fila());
+      } catch (e) {
+        semProximo = e instanceof Error ? e.message : String(e);
+      }
+    } finally {
+      ocupado = false;
+    }
+  }
+  /** a resposta foi gravada, mas o cartão seguinte não abriu: o motivo. Responder de novo o mesmo
+   *  cartão daria erro (ele já saiu do começo da fila), então a tela só oferece abrir o próximo. */
+  let semProximo = $state("");
+  async function tentarProximo() {
+    if (ocupado) return;
+    ocupado = true;
+    try { await carregar(); } catch (e) { semProximo = e instanceof Error ? e.message : String(e); } finally { ocupado = false; }
+  }
+
+  // ---- as teclas do Anki que faltavam: informações (I) e excluir (Ctrl+Delete)
+  let info = $state<CartaoInfo | null>(null);
+  async function verInfo() {
+    if (!cartao || ocupado) return;
+    try { info = await nucleo.cartaoInfo(cartao.id); } catch (e) { aviso = `Não deu: ${e instanceof Error ? e.message : e}`; }
+  }
+  const dataCurta = (ms: number | null) => (ms ? new Date(ms).toLocaleDateString("pt-BR") : "nunca");
+  const linhasInfo = $derived<[string, string][]>(!info ? [] : [
+    ["Baralho", info.baralho], ["Tipo", info.tipo === info.modelo ? info.tipo : `${info.tipo}, ${info.modelo}`],
+    ["Criado em", dataCurta(info.criado_ms)], ["Primeira revisão", dataCurta(info.primeira_ms)], ["Última revisão", dataCurta(info.ultima_ms)],
+    ...(info.vence_ms ? [["Volta em", dataCurta(info.vence_ms)] as [string, string]] : []),
+    ["Intervalo", info.intervalo_dias === 1 ? "1 dia" : `${info.intervalo_dias} dias`], ["Revisões", String(info.revisoes)], ["Esquecido", info.lapsos === 1 ? "1 vez" : `${info.lapsos} vezes`],
+    ["Tempo por revisão", `${info.media_s.toFixed(1).replace(".", ",")} s`],
+  ]);
+  let excluindo = $state<{ id: number; notas: number; cartoes: number } | null>(null);
+  async function pedirExcluir() {
+    if (!cartao || ocupado) return;
+    const id = cartao.id;
+    try { excluindo = { id, ...(await navegador.excluirPrevia({ card_ids: [id] })) }; } catch (e) { aviso = `Não deu: ${e instanceof Error ? e.message : e}`; }
+  }
+  async function excluir() {
+    if (!excluindo || ocupado) return;
+    const id = excluindo.id;
+    excluindo = null;
+    ocupado = true;
+    try {
+      await navegador.excluir({ card_ids: [id] });
+      feitos.push("excluir");
+      ultimaNota = null;
+      await carregar();
+      aviso = "Nota excluída. Desfazer traz de volta.";
     } catch (e) {
-      aviso = `A resposta não foi gravada: ${e instanceof Error ? e.message : e}`;
+      aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
     } finally {
       ocupado = false;
     }
@@ -631,7 +707,7 @@
         const ultimo = feitos.pop();
         ultimaNota = null;
         fimSessao = 0;
-        if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender") await carregar(true);
+        if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
@@ -644,6 +720,8 @@
           aviso = ultimo === "marca" ? "A marca foi desfeita." : "A edição foi desfeita.";
         } else if (ultimo === "bandeira") {
           aviso = "A bandeira foi desfeita.";
+        } else if (ultimo === "excluir") {
+          aviso = "A nota voltou.";
         } else {
           aviso = ultimo === "adiar" ? "O cartão voltou para hoje." : "O cartão foi reativado.";
         }
@@ -661,26 +739,30 @@
   }
 
   function tecla(e: KeyboardEvent) {
-    if (e.repeat || e.altKey || e.metaKey || editando || maisAberto) return;
+    if (e.repeat || e.altKey || e.metaKey || editando || maisAberto || info || excluindo || revendo) return;
     // num campo de texto as teclas são do texto (o campo trata o próprio Enter e Esc)
     if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.ctrlKey) {
       if (e.key.toLowerCase() === "z") { e.preventDefault(); desfazer(); }
+      else if (e.key === "Delete" && !(metaFeita || acabou || semProximo)) { e.preventDefault(); pedirExcluir(); }
       else if (/^[1-7]$/.test(e.key) && !(metaFeita || acabou)) { e.preventDefault(); porBandeira(Number(e.key)); }
       return;
     }
     if (e.key === "?") { e.preventDefault(); atalhosAbertos = !atalhosAbertos; return; }
     if (e.key === "Escape") { if (atalhosAbertos) { atalhosAbertos = false; return; } sair(); return; }
     if (metaFeita || acabou) {
-      if (e.key === "Enter") { e.preventDefault(); sair(); }
+      // com o foco num botão, o Enter é dele
+      if (e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) { e.preventDefault(); if (seguinte) seguinte.ir(); else sair(); }
       return;
     }
+    if (semProximo) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tentarProximo(); } return; }
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(ladoAtual(), true); return; }
     if (e.key === "m" || e.key === "M") { mudar(); return; }
     if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S" || e.key === "@") { tirar("suspender"); return; }
     if (e.key === "*") { e.preventDefault(); marcar(); return; }
+    if (e.key === "i" || e.key === "I") { e.preventDefault(); verInfo(); return; }
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
     if ((e.key === "f" || e.key === "F") && revelado) { e.preventDefault(); fraseAberta = true; return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
@@ -697,6 +779,7 @@
   });
 
   onMount(() => {
+    prepararLetra();
     carregar();
     lerBotoes().then((p) => (botoes = p));
     prepararLemas();
@@ -710,6 +793,12 @@
 </script>
 
 <svelte:window onkeydown={tecla} />
+
+{#snippet recado()}
+  {#if aviso}
+    <div class="aviso" role="status" transition:fly={{ y: 8, duration: 200 }}>{aviso}</div>
+  {/if}
+{/snippet}
 
 <div class="estudo">
   <header class="cab">
@@ -741,10 +830,12 @@
   </header>
 
   {#if !(metaFeita || acabou)}
-    <Compasso meta={alvo} {batidas} {antes} tempo={tempo && !continuar ? { meta: tempo.meta, feito: tempo.antes + msSessao } : undefined} />
+    <Compasso {meta} {batidas} {antes} faltam={semCota ? contagens : undefined} tempo={tempo && !continuar ? { meta: tempo.meta, feito: tempo.antes + msSessao } : undefined} />
   {/if}
 
-  {#if metaFeita || acabou}
+  {#if revendo}
+    <ReverErrados cartoes={errados.map((v) => v.cartao)} onfim={() => { revendo = false; revistos = true; }} />
+  {:else if metaFeita || acabou}
     {#if vazioDesdeOInicio}
     <section class="fim">
       <div class="corpo-fim">
@@ -754,7 +845,13 @@
       {/if}
       </div>
       <div class="acoes">
-        <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+        {@render recado()}
+        {#if seguinte}
+          <button class="primario" onclick={() => seguinte?.ir()}>Estudar {seguinte.nome} ({seguinte.faltam.toLocaleString("pt-BR")}) <kbd>Enter</kbd></button>
+          <button onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
+        {:else}
+          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+        {/if}
         {#if adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
         {#if onbaralhos}<button onclick={onbaralhos}>Escolher outro baralho</button>{/if}
       </div>
@@ -792,13 +889,27 @@
         {:else if venceu}
           <p class="lembranca">Você esqueceu {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
         {/if}
+        {#if errados.length}
+          <div class="errados">
+            <h2>{errados.length === 1 ? "O que você errou" : `Os ${errados.length} que você errou`}</h2>
+            <ul>{#each errados.slice(0, 4) as v (v.id)}{@const pergunta = textoDaPergunta(v.cartao.frente)}<li><b>{pergunta || v.texto || "Cartão só com imagem ou som"}</b>{#if pergunta && v.texto && v.texto !== pergunta}<span>{v.texto}</span>{/if}</li>{/each}</ul>
+            {#if errados.length > 4}<p>e mais {errados.length - 4}</p>{/if}
+            <button class="v-elo" onclick={() => (revendo = true)}>{revistos ? "Rever outra vez" : "Rever agora"}</button>
+          </div>
+        {/if}
         {#if emPwa && feitos.length}
           <!-- à vista só enquanto grava; depois, só o leitor de tela ouve que salvou -->
           <p class="gravacao" class:so-leitor={!gravando} role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
         {/if}
       </div>
-      <div class="acoes" bind:clientHeight={altBase}>
-        <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+      <div class="acoes">
+        {@render recado()}
+        {#if seguinte}
+          <button class="primario" onclick={() => seguinte?.ir()}>Continuar em {seguinte.nome} ({seguinte.faltam.toLocaleString("pt-BR")}) <kbd>Enter</kbd></button>
+          <button onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
+        {:else}
+          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+        {/if}
         <!-- uma ação cheia só; as outras são elos, numa linha (rodada 13) -->
         {#if (metaFeita && (!acabou || atrasadosNoFim)) || (acabou && adiados) || (onouvir && batidas.length)}
           <p class="elos-fim">
@@ -814,6 +925,17 @@
       </div>
     </section>
     {/if}
+  {:else if semProximo}
+    <section class="fim" role="alert">
+      <div class="corpo-fim">
+        <h1>A resposta foi gravada. O próximo cartão não abriu.</h1>
+        <p>{semProximo}</p>
+      </div>
+      <div class="acoes">
+        <button class="primario" onclick={tentarProximo} disabled={ocupado}>Tentar de novo <kbd>Enter</kbd></button>
+        <button onclick={sair} disabled={saindo}>Voltar para Hoje</button>
+      </div>
+    </section>
   {:else}
     <div class="miolo">
       <div class="cena">
@@ -845,7 +967,8 @@
       {#if cartao}
         <!-- o cartão difícil ganha uma linha a mais no verso: o lugar dela já fica reservado na frente,
              para o cartão não mudar de tamanho enquanto vira -->
-        <div class="controles" class:dificil class:clinico={dificil && (cartao.lapsos ?? 0) >= 4 && !dicaAtual} bind:clientHeight={altBase}>
+        <div class="controles" class:dificil class:clinico={dificil && (cartao.lapsos ?? 0) >= 4 && !dicaAtual}>
+          {@render recado()}
           {#if comCampo && !revelado}
             <label class="digitar" in:fade={{ duration: 120 }}>
               <span class="so-leitor">Digite a resposta e aperte Enter para conferir</span>
@@ -935,10 +1058,29 @@
         {#if gravadorVisivel}<li><button onclick={() => escolher(alternarGravacao)}><Icone nome="microfone" tamanho={22} /><span>{gravacao ? "Parar e comparar" : "Gravar a minha voz"}<em>Você ouve a sua e depois o modelo</em></span><kbd>G</kbd></button></li>{/if}
         {#if revelado && palavra}<li><button onclick={() => escolher(() => (fraseAberta = true))}><Icone nome="ler" tamanho={22} /><span>Frase nova com “{palavra}”<em>Não muda a data da revisão</em></span><kbd>F</kbd></button></li>{/if}
         <li><button onclick={() => escolher(editar)} disabled={ocupado}><Icone nome="lapis" tamanho={22} /><span>Editar</span><kbd>E</kbd></button></li>
+        <li><button onclick={() => escolher(verInfo)} disabled={ocupado}><Icone nome="info" tamanho={22} /><span>Informações</span><kbd>I</kbd></button></li>
         <li><button onclick={() => escolher(() => tirar("adiar"))} disabled={ocupado}><Icone nome="amanha" tamanho={22} /><span>Adiar para amanhã<em>Sai só da sessão de hoje</em></span><kbd>-</kbd></button></li>
         <li><button onclick={() => escolher(() => tirar("suspender"))} disabled={ocupado}><Icone nome="pausar" tamanho={22} /><span>Suspender<em>Não volta até você reativar</em></span><kbd>S</kbd></button></li>
+        <li><button onclick={() => escolher(pedirExcluir)} disabled={ocupado}><Icone nome="lixo" tamanho={22} /><span>Excluir<em>A nota e todos os cartões dela</em></span><kbd>Ctrl Delete</kbd></button></li>
       </ul>
+      <div class="bandeiras" role="group" aria-label="Bandeira">
+        {#each CORES.slice(1) as cor, k (cor)}
+          <button onclick={() => escolher(() => porBandeira(k + 1))} disabled={ocupado} aria-pressed={bandeiras.get(cartao.id) === k + 1} aria-label="Bandeira {cor}" title="Bandeira {cor} (Ctrl {k + 1})"><i style:background={TINTAS[k]}>{k + 1}</i></button>
+        {/each}
+      </div>
     </Folha>
+  {/if}
+  {#if info}
+    <Folha titulo="Informações do cartão" onfechar={() => (info = null)}>
+      <dl class="info">{#each linhasInfo as [n, v] (n)}<div><dt>{n}</dt><dd>{v}</dd></div>{/each}</dl>
+    </Folha>
+  {/if}
+  {#if excluindo}
+    <Dialogo titulo="Excluir esta nota?" onfechar={() => (excluindo = null)}>
+      <p>{excluindo.cartoes > 1 ? `Ela tem ${excluindo.cartoes} cartões, e todos saem.` : "O cartão dela sai junto."} Dá para desfazer nesta sessão.</p>
+      <button class="v-grande v-perigo" onclick={excluir}>Excluir</button>
+      <button class="v-quieto" onclick={() => (excluindo = null)}>Cancelar</button>
+    </Dialogo>
   {/if}
 
   {#if editando && cartao}
@@ -950,9 +1092,6 @@
   {/if}
 
   <p class="so-leitor" aria-live="polite">{anuncio}</p>
-  {#if aviso}
-    <div class="aviso" role="status" style:--acima="{altBase}px" transition:fly={{ y: celular ? 8 : -8, duration: 200 }}>{aviso}</div>
-  {/if}
 </div>
 
 <style>
@@ -1063,6 +1202,22 @@
   .fim p.gravacao { font-size: 14px; }
   .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
   .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
+  .errados { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linha); }
+  .errados h2 { margin: 0 0 8px; font-size: 17px; font-weight: 680; }
+  .errados ul { list-style: none; margin: 0; padding: 0; }
+  .errados li { padding: 5px 0; font-size: 16px; line-height: 1.35; }
+  .errados li b, .errados li span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .errados li b { font-weight: 600; }
+  .errados li span { color: var(--grafite); }
+  .fim .errados p { margin: 4px 0 0; font-size: 14px; }
+  .info { margin: 0 0 12px; }
+  .info div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  .info dt { color: var(--grafite); }
+  .info dd { margin: 0; text-align: right; font-weight: 620; }
+  .bandeiras { display: flex; justify-content: space-between; padding: 8px 0 4px; }
+  .bandeiras button { min-width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 14px/1 inherit; font-style: normal; }
+  .bandeiras [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
   .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
   .acoes > button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
 
@@ -1070,7 +1225,10 @@
   .cartao-falhou p { margin: 0; color: var(--grafite); max-width: 40ch; }
   .cartao-falhou strong { color: var(--tinta); }
 
-  .aviso { position: fixed; z-index: 20; left: 50%; bottom: calc(var(--acima, 0px) + 8px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 88vw; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
+  /* preso ao topo dos botões, e não ao pé da janela: no computador os botões ficam no meio da tela, e o
+     aviso caía em cima de Difícil e Bom */
+  .controles, .acoes { position: relative; }
+  .aviso { position: absolute; z-index: 20; inset-inline: 22px; bottom: calc(100% + 6px); margin-inline: auto; width: fit-content; max-width: calc(100% - 44px); pointer-events: none; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
 
   /* no computador, o número da tecla no canto, sem moldura */
   @media (min-width: 45em) and (hover: hover) {

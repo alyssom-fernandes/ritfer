@@ -16,8 +16,11 @@
   import Folha from "../lib/Folha.svelte";
   import Icone from "../lib/Icone.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
-  import { nucleo, type Baralho, type Plano, type Relatorios } from "../lib/nucleo";
-  import { calcularPlano } from "../lib/Plano.svelte";
+  import { navegador, nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
+  import { formulasNaLinha } from "../lib/formulas";
+  import { quantoHoje, type Hoje } from "../lib/hoje";
+  import { eventos } from "../lib/pratica/armazem";
+  import { camada } from "../lib/voltar";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
   import { listarMarcos } from "../lib/marcos";
@@ -34,11 +37,23 @@
   let problema = $state<Relatorios["problemas"][number] | null>(null);
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
+  /** a conta de hoje, a mesma do Hoje (lib/hoje.ts): novos, aprendendo e para rever */
+  let hoje = $state<Hoje | null>(null);
+  /** a tela só aparece com todas as contas feitas: nenhum número muda na frente da pessoa */
+  let pronto = $state(false);
+  let anoPronto = $state(false);
+  let vocabPronto = $state(false);
+  /** os exercícios dos últimos 30 dias (ficam neste aparelho) */
+  let feitos = $state({ n: 0, certos: 0 });
+  /** o FSRS está ligado? indefinido: o núcleo não disse */
+  let fsrs = $state<boolean | undefined>(undefined);
   // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
   let msResposta = $state<number | null>(null);
   let diaAnki = $state(0);
   /** o baralho das Opções: o atual ou, se ele for filtrado, o primeiro baralho normal */
   let baralhoAtual = $state<Baralho | null>(null);
+  let nomeAtual = $state("");
+  let umBaralhoSo = $state(false);
   /** os baralhos principais com novos hoje (o "Sem novos hoje" vale para todos eles) */
   let comNovos = $state<Baralho[]>([]);
   const CHAVE_SEGURADOS = "ritfer:novos-segurados";
@@ -58,23 +73,24 @@
     await Promise.resolve();
     (sim ? tituloMais : (document.querySelector(".progresso h1") as HTMLHeadingElement | null))?.focus();
   }
-  /** o que o plano faz hoje, a mesma conta do Hoje: com atrasados, a barra de hoje é a cota, não o
-   *  atraso inteiro (o gráfico do Hoje no computador já fazia assim) */
-  let cotaHoje = $state<number | null>(null);
+  $effect(() => (maisAberto ? camada(() => void abrirMais(false)) : undefined));
   onMount(async () => {
     try {
-      r = await nucleo.relatorios();
-      k = await conhecimento().catch(() => null);
-      const res = await nucleo.resumo().catch(() => null);
+      const [rel, h, evs] = await Promise.all([
+        nucleo.relatorios(), quantoHoje().catch(() => null), eventos({ desde: Date.now() - 30 * 86_400_000 }).catch(() => []),
+      ]);
+      const res = h?.resumo;
       if (res && res.respostas_na_media >= 20) msResposta = res.media_ms_resposta;
       diaAnki = res?.dia_do_anki ?? 0;
-      if (res && res.vencidos > 0) {
-        const [p, h] = await Promise.all([nucleo.lerPlano().catch(() => null), nucleo.historico(1).catch(() => null)]);
-        const plano: Plano = { modo: "prazo", dias: 14, minutos: 15, ...(p ?? {}) };
-        const feitas = h?.dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0;
-        cotaHoje = calcularPlano(res, plano, feitas).falta;
-      }
       await lerAtual();
+      if (baralhoAtual) fsrs = await navegador.opcoes(baralhoAtual.id).then((o) => o.retencao !== null).catch(() => undefined);
+      feitos = { n: evs.length, certos: evs.filter((e) => e.ok).length };
+      hoje = h;
+      r = rel;
+      pronto = true;
+      // só "Mais números" usa: não segura a tela
+      k = await conhecimento().catch(() => null);
+      vocabPronto = true;
     } catch (e) {
       erro = `Os relatórios não saíram: ${(e as Error).message}`;
     }
@@ -83,8 +99,19 @@
   const nomesDia = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
   const seteDias = $derived(Array.from({ length: 7 }, (_, d) => {
     const t = new Date(); t.setDate(t.getDate() + d);
-    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: d || cotaHoje === null ? cargaDia(d) : Math.min(cargaDia(0), cotaHoje) };
+    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: d || !hoje ? cargaDia(d) : hoje.total };
   }));
+  const semCarga = $derived(seteDias.every((d) => !d.n));
+  /** "Hoje: 20 novos, 3 aprendendo e 170 para rever, 134 de dias anteriores. Cerca de 24 min." */
+  const fraseHoje = $derived.by(() => {
+    const c = hoje?.conta;
+    if (!c || !c.total) return "";
+    const partes = [c.novos && `${num.format(c.novos)} ${c.novos === 1 ? "novo" : "novos"}`, c.aprendendo && `${num.format(c.aprendendo)} aprendendo`, c.rever && `${num.format(c.rever)} para rever`].filter(Boolean) as string[];
+    const lista = partes.length > 1 ? `${partes.slice(0, -1).join(", ")} e ${partes.at(-1)}` : partes[0];
+    const antes = !c.atrasados ? "" : c.plano ? `. O plano divide os ${num.format(c.atrasados)} de dias anteriores` : c.rever ? `, ${num.format(Math.min(c.atrasados, c.rever))} de dias anteriores` : "";
+    const min = minCarga(c.total);
+    return `Hoje: ${lista}${antes}.${min ? ` Cerca de ${min} min.` : ""}`;
+  });
   const AMOSTRA = 50;
   const pct = (a: number, n: number) => (n ? Math.round((a / n) * 1000) / 10 : 0);
   const num = new Intl.NumberFormat("pt-BR");
@@ -135,6 +162,8 @@
     if (!b) return;
     const achar = (l: Baralho[]): Baralho | null => { for (const x of l) { if (x.id === b.atual) return x; const y = achar(x.filhos); if (y) return y; } return null; };
     const atual = achar(b.baralhos);
+    nomeAtual = atual?.nome ?? "";
+    umBaralhoSo = b.baralhos.filter((x) => !x.filtrado).length === 1;
     baralhoAtual = atual && !atual.filtrado ? atual : b.baralhos.find((x) => !x.filtrado) ?? null;
     comNovos = b.baralhos.filter((x) => !x.filtrado && x.novos > 0);
     try {
@@ -268,7 +297,7 @@
   const NOTAS: [keyof Relatorios["por_nota"], string, number][] = [["de_novo", "De novo", 1], ["dificil", "Difícil", 2], ["bom", "Bom", 3], ["facil", "Fácil", 4]];
   let calibPedida = false;
   $effect(() => {
-    if (!calibAberta || calibPedida) return;
+    if (!calibAberta || calibPedida || fsrs === false) return;
     calibPedida = true;
     if (!calib && !calculando) void calibrar();
   });
@@ -295,7 +324,7 @@
   {#if erro}
     <h1 tabindex="-1">Progresso</h1>
     <p class="v-erro" role="alert">{erro}</p>
-  {:else if !r}
+  {:else if !r || !pronto || (maisAberto && !vocabPronto)}
     <h1 tabindex="-1">Progresso</h1>
     <p class="v-apoio" aria-busy="true">Calculando…</p>
   {:else if maisAberto}
@@ -397,8 +426,11 @@
       {/if}
 
       <details ontoggle={(e) => { if (e.currentTarget.open) calibAberta = true; }}>
-        <summary><span>Precisão das datas<em>Quanto o FSRS acerta</em></span></summary>
-        {#if calib}
+        <summary><span>Precisão das datas<em>{fsrs === false ? "Dá para o app aprender com as suas respostas" : "Quanto o app acerta o dia de rever"}</em></span></summary>
+        {#if fsrs === false}
+          <p>Hoje, cada cartão volta por uma regra fixa. Existe outra, que aprende com as suas respostas e calcula o dia em que você está perto de esquecer: chama-se FSRS e está desligada nesta coleção.</p>
+          <p>Para ligar: Baralhos, toque num baralho, Opções, Todas as opções do Anki, FSRS. Vale para todos os baralhos.</p>
+        {:else if calib}
           <p><b class="destaque">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b> de erro no baralho {calib.baralho}. {calib.rmse < 0.05 ? "Abaixo de 5%: as previsões batem bem." : calib.rmse < 0.1 ? "Entre 5% e 10%: razoável. Ajustar o FSRS nas opções do baralho pode melhorar." : "Acima de 10%: vale ajustar o FSRS nas opções do baralho."}{calib.otimizados ? "" : " Este baralho nunca foi ajustado ao seu histórico."}</p>
           <p class="v-apoio">Log loss: {calib.log_loss.toLocaleString("pt-BR", { maximumFractionDigits: 3 })}. São os mesmos números que o Anki mostra.</p>
         {:else if calculando}<p class="v-apoio" aria-busy="true">Calculando…</p>
@@ -417,8 +449,8 @@
         <RelatorioPratica {onpraticar} />
       </details>
       <details class="larga" ontoggle={(e) => { if (e.currentTarget.open) ankiAberto = true; }}>
-        <summary><span>Gráficos completos do Anki<em>Previsão, intervalos, estabilidade, dificuldade</em></span></summary>
-        {#if ankiAberto}<TelaAnki {onbuscar} />{/if}
+        <summary><span>Gráficos completos do Anki<em>{fsrs === false ? "Previsão, revisões, intervalos, acerto por hora" : "Previsão, intervalos, estabilidade, dificuldade"}</em></span></summary>
+        {#if ankiAberto}<TelaAnki {onbuscar} baralho={nomeAtual} />{/if}
       </details>
     </div>
   {:else}
@@ -429,26 +461,37 @@
       <div class="cem" role="img" aria-label="{lembra} de 100">{#each { length: 100 } as _, i (i)}<i class:feita={i < lembra}></i>{/each}</div>
       <!-- o tamanho da amostra, para o número não enganar; a régua (perto de 90) só quando o número está longe dela, e a explicação na Ajuda -->
       <p class="v-apoio pe-cem">{num.format(ret!.revisoes)} revisões {ret!.dias === 365 ? "no último ano" : `nos últimos ${ret!.dias} dias`}.{lembra >= 95 || lembra < 85 ? " O ideal fica perto de 90." : ""}</p>
+    {:else if feitos.n && !r.total_revisoes}
+      <!-- quem só fez exercício: o que há para mostrar é isso -->
+      <h1 tabindex="-1">{num.format(feitos.n)} {feitos.n === 1 ? "exercício" : "exercícios"} em 30 dias</h1>
+      <p class="v-intro">{fmtPct(pct(feitos.certos, feitos.n))} certos. <button class="v-elo" onclick={() => abrirMais(true)}>Ver por habilidade</button></p>
     {:else}
       <h1 tabindex="-1">Ainda é cedo para medir</h1>
       <p class="v-intro">Com {AMOSTRA} revisões de cartões já aprendidos, aparece aqui quanto você lembra.</p>
     {/if}
 
     <h2>Próximos sete dias</h2>
-    <Carga dias={seteDias} />
-    <!-- as barras já dão o número de cada dia; embaixo, só o tempo de hoje -->
-    {#if minCarga(seteDias[0].n)}<p class="v-apoio">Hoje, cerca de {minCarga(seteDias[0].n)} min de revisão.</p>{/if}
+    {#if semCarga}<p class="v-apoio">Nenhum cartão marcado.</p>
+    {:else}<Carga dias={seteDias} />
+      <!-- as barras já dão o número de cada dia; embaixo, do que é feito o de hoje -->
+      {#if fraseHoje}<p class="v-apoio">{fraseHoje}</p>{/if}{/if}
     <p class="elos">
       {#if segurados || totalNovos > 0}<button class="v-elo" onclick={novosDeHoje} disabled={ocupado}>{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Deixar os ${totalNovos} novos para amanhã`}</button>{/if}
-      {#if baralhoAtual && onopcoes}<button class="v-elo" onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>{/if}
+      <!-- com vários baralhos, as opções de um só confundiam ("por que as deste?"): ficam em Baralhos -->
+      {#if umBaralhoSo && baralhoAtual && onopcoes}<button class="v-elo" onclick={() => onopcoes(baralhoAtual!.id)}>Mudar quantos cartões por dia</button>{/if}
     </p>
     {#if avisoNovos}<p class="v-apoio" role="status">{avisoNovos}</p>{/if}
+
+    {#if feitos.n && r.total_revisoes}
+      <h2 class="solto">Exercícios</h2>
+      <p class="v-apoio">{num.format(feitos.n)} {feitos.n === 1 ? "exercício" : "exercícios"} nos últimos 30 dias, {fmtPct(pct(feitos.certos, feitos.n))} certos.</p>
+    {/if}
 
     <h2 class="solto">Os que mais escapam</h2>
     {#if r.problemas.length}
       <ul class="v-linhas escapam">
         {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
-          <li><button onclick={() => (problema = p)}><span>{p.frente || "(sem texto)"}</span><small>{p.suspenso ? "suspenso" : p.motivo === "lapsos" ? `${p.lapsos} erros` : `${p.erros_iniciais} erros no começo`}</small></button></li>
+          <li><button onclick={() => (problema = p)}><span>{formulasNaLinha(p.frente) || "(sem texto)"}</span><small>{p.suspenso ? "suspenso" : p.motivo === "lapsos" ? `${p.lapsos} erros` : `${p.erros_iniciais} erros no começo`}</small></button></li>
         {/each}
       </ul>
       {#if r.problemas.length > nProblemas}<button class="v-elo" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar menos" : `Ver os ${r.problemas.length}`}</button>{/if}
@@ -456,18 +499,18 @@
       <p class="v-apoio">Nenhum por enquanto.</p>
     {/if}
 
-    <div class="ano"><AnoDeEstudo /></div>
+    <div class="ano"><AnoDeEstudo onpronto={() => (anoPronto = true)} /></div>
 
     <!-- o resto mora numa página à parte: o resumo fica curto (rodada 13) -->
-    <ul class="v-linhas mais-numeros">
+    {#if anoPronto}<ul class="v-linhas mais-numeros">
       <li><button onclick={() => abrirMais(true)}><span>Mais números<em>Vocabulário, tempo, respostas e os gráficos do Anki</em></span><Icone nome="seta" tamanho={18} /></button></li>
-    </ul>
+    </ul>{/if}
   {/if}
 </div>
 
 {#if problema}
   {@const p = problema}
-  <Folha titulo={p.frente || "(sem texto)"} onfechar={() => (problema = null)}>
+  <Folha titulo={formulasNaLinha(p.frente) || "(sem texto)"} onfechar={() => (problema = null)}>
     <p class="motivo">{p.motivo === "lapsos" ? `Você errou ${p.lapsos} vezes em ${p.revisoes} revisões.` : `${p.erros_iniciais} erros nas primeiras revisões depois de aprendido.`} Costuma ser o cartão, não você: frase longa, duas palavras novas ou sentido ambíguo.</p>
     <ul class="acoes-lista">
       {#if onbuscar}<li><button onclick={() => { const id = p.card_id; problema = null; onbuscar(`cid:${id}`); }}><Icone nome="lapis" tamanho={22} /><span>Ver e editar</span></button></li>{/if}

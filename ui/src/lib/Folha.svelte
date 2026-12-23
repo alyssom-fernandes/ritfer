@@ -1,11 +1,14 @@
 <!--
   A folha: sobe de baixo no celular e vira uma janela no computador. Para a ação do momento; fluxo
   comprido é página, e o que não volta fácil é diálogo. É um <dialog> modal: o Esc fecha, o foco
-  fica preso dentro e volta para onde estava. No toque, puxar o topo para baixo também fecha.
+  fica preso dentro e volta para onde estava. No toque, puxar o topo para baixo também fecha, e o
+  voltar do navegador ou do sistema também (lib/voltar.ts).
+  O foco começa em quem tiver `data-foco` (a ação principal, nunca a que apaga); sem ninguém, no Fechar.
 -->
 <script lang="ts">
   import { onMount, type Snippet } from "svelte";
   import Icone from "./Icone.svelte";
+  import { camada } from "./voltar";
 
   let { titulo, onfechar, children, rodape, topo, podeFechar, alta = false }: {
     titulo: string;
@@ -14,8 +17,9 @@
     rodape?: Snippet;
     /** o que vai no lugar do título e do fechar (formulários: Cancelar, título, Salvar) */
     topo?: Snippet<[() => void]>;
-    /** antes de fechar por Esc, toque fora ou puxão: falso segura a folha aberta */
-    podeFechar?: () => boolean;
+    /** antes de fechar por Esc, toque fora, puxão ou pelo voltar do sistema (`porVoltar`): falso
+     *  segura a folha aberta. No voltar, quem guarda rascunho deixa fechar sem perguntar */
+    podeFechar?: (porVoltar: boolean) => boolean;
     /** quase a tela toda no celular (formulários) */
     alta?: boolean;
   } = $props();
@@ -23,10 +27,15 @@
   let caixa: HTMLDialogElement;
   onMount(() => {
     caixa.showModal();
-    return () => { if (caixa?.open) caixa.close(); };
+    caixa.querySelector<HTMLElement>("[data-foco]")?.focus();
+    const soltar = camada(() => {
+      if (podeFechar && !podeFechar(true)) return false;
+      caixa.close();
+    });
+    return () => { soltar(); if (caixa?.open) caixa.close(); };
   });
 
-  const fechar = () => { if (podeFechar && !podeFechar()) { puxado = 0; return; } caixa.close(); };
+  const fechar = () => { if (podeFechar && !podeFechar(false)) { puxado = 0; return; } caixa.close(); };
 
   let inicio = 0;
   let puxado = $state(0);

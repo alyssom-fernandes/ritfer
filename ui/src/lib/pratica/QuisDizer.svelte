@@ -25,7 +25,7 @@
 
 <form class="quis" onsubmit={guardar}>
   <label class="v-campo"><span>Faltou alguma palavra?</span>
-    <input bind:value={texto} lang="pt-BR" autocomplete="off" enterkeyhint="done" placeholder="Em português: prazo de entrega" /></label>
+    <input bind:value={texto} lang="pt-BR" autocomplete="off" enterkeyhint="done" placeholder="Em português: a palavra que faltou" /></label>
   {#if texto.trim()}<button class="v-contorno" type="submit">Guardar para descobrir depois</button>{/if}
   {#if guardadas.length}<p class="v-credito" role="status">Em Palavras guardadas: {guardadas.join(", ")}. Lá você descobre como se diz e cria o cartão.</p>{/if}
 </form>

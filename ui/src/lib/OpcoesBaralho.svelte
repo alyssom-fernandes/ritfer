@@ -6,7 +6,7 @@
   import { onMount } from "svelte";
   import Icone from "./Icone.svelte";
   import TelaAnki from "./TelaAnki.svelte";
-  import { navegador, type Opcoes } from "./nucleo";
+  import { navegador, nucleo, type LimitesHoje, type Opcoes } from "./nucleo";
 
   let { id, nome, onsair }: { id: number; nome: string; onsair: () => void } = $props();
 
@@ -20,6 +20,16 @@
     try { o = await navegador.opcoes(id); } catch (e) { erro = `As opções não abriram: ${e instanceof Error ? e.message : e}`; }
   }
   onMount(ler);
+  // "só hoje": um limite de novos que vale até o dia virar
+  let hoje = $state<LimitesHoje | null>(null);
+  onMount(() => { nucleo.limiteHojeLer(id).then((x) => (hoje = x), () => {}); });
+  async function soHoje(novos: number | null) {
+    try { hoje = await nucleo.limiteHoje(id, { novos }); erro = ""; } catch (e) { erro = `Não foi guardado: ${e instanceof Error ? e.message : e}`; }
+  }
+  const lido = (e: Event) => { const v = (e.currentTarget as HTMLInputElement).value, n = Math.round(Number(v)); return v !== "" && Number.isFinite(n) ? Math.min(9999, Math.max(0, n)) : null; };
+  function digitar(campo: "novos" | "revisoes", e: Event) { const n = lido(e); if (n !== null) mudar(campo, n); }
+  /** campo deixado vazio: volta o número que vale */
+  const repor = (e: Event, v: number) => { (e.currentTarget as HTMLInputElement).value = String(v); };
 
   // grava um instante depois do último toque: o "+" apertado várias vezes é uma gravação só
   let espera: ReturnType<typeof setTimeout> | undefined;
@@ -79,9 +89,13 @@
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if o}
       <div class="v-op"><span>Cartões novos por dia</span>
-        <span class="v-numero"><button onclick={() => passo("novos", -1)} disabled={o.novos === 0} aria-label="Menos cartões novos">−</button><output aria-live="polite">{o.novos}</output><button onclick={() => passo("novos", 1)} aria-label="Mais cartões novos">+</button></span></div>
+        <span class="v-numero"><button onclick={() => passo("novos", -1)} disabled={o.novos === 0} aria-label="Menos cartões novos">−</button><input type="number" inputmode="numeric" min="0" max="9999" value={o.novos} aria-label="Cartões novos por dia" onfocus={(e) => e.currentTarget.select()} oninput={(e) => digitar("novos", e)} onblur={(e) => repor(e, o!.novos)} /><button onclick={() => passo("novos", 1)} aria-label="Mais cartões novos">+</button></span></div>
+      {#if hoje}
+        <div class="v-op"><span>Novos só hoje<em>{hoje.novos_so_hoje ? "Amanhã volta ao normal" : "Muda o limite até o fim do dia"}</em></span>
+          <span class="v-numero">{#if hoje.novos_so_hoje}<button class="normal" onclick={() => soHoje(null)}>Voltar</button>{/if}<input type="number" inputmode="numeric" min="0" max="9999" value={hoje.novos} aria-label="Cartões novos só hoje" onfocus={(e) => e.currentTarget.select()} onchange={(e) => { const n = lido(e); if (n !== null) void soHoje(n); else repor(e, hoje!.novos); }} /></span></div>
+      {/if}
       <div class="v-op"><span>Revisões por dia<em>No máximo. O que passar fica para amanhã</em></span>
-        <span class="v-numero"><button onclick={() => passo("revisoes", -1)} disabled={o.revisoes === 0} aria-label="Menos revisões">−</button><output aria-live="polite">{o.revisoes}</output><button onclick={() => passo("revisoes", 1)} aria-label="Mais revisões">+</button></span></div>
+        <span class="v-numero"><button onclick={() => passo("revisoes", -1)} disabled={o.revisoes === 0} aria-label="Menos revisões">−</button><input type="number" inputmode="numeric" min="0" max="9999" value={o.revisoes} aria-label="Revisões por dia" onfocus={(e) => e.currentTarget.select()} oninput={(e) => digitar("revisoes", e)} onblur={(e) => repor(e, o!.revisoes)} /><button onclick={() => passo("revisoes", 1)} aria-label="Mais revisões">+</button></span></div>
 
       {#if o.retencao !== null}
         <h2 class="solto">Quanto você quer lembrar</h2>
@@ -105,6 +119,9 @@
 {/if}
 
 <style>
+  .v-numero input { width: 66px; min-height: 46px; padding: 0; border: 1.5px solid var(--campo); border-radius: 10px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 700; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+  .v-numero input::-webkit-inner-spin-button { display: none; }
+  .v-numero .normal { width: auto; padding: 0 12px; font-size: 14.5px; }
   .diz { margin-top: 14px; }
   .diz b { color: var(--tinta); font-weight: 680; }
   .resto { margin: 26px 0 14px; }

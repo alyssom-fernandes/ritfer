@@ -13,17 +13,20 @@
   import { HABITO_PADRAO, lerHabito, type Habito } from "./habito";
   import { lerDias, sequenciaDe, type Dias } from "./dias";
 
+  /** o ano está pronto (ou não vai aparecer): quem põe algo embaixo espera por isto */
+  let { onpronto }: { onpronto?: () => void } = $props();
   let dias = $state<DiaHistorico[] | null>(null);
   let diasEst = $state<Dias | null>(null);
   let habito = $state<Habito>({ ...HABITO_PADRAO });
   onMount(async () => {
-    lerHabito().then((h) => (habito = h)).catch(() => {});
     try {
       // a história inteira para a sequência e o recorde; o desenho mostra o último ano
-      const [r, h] = await Promise.all([nucleo.resumo(), nucleo.historico(3650)]);
+      const [r, h, hab] = await Promise.all([nucleo.resumo(), nucleo.historico(3650), lerHabito().catch(() => null)]);
+      if (hab) habito = hab;
+      // tudo de uma vez: o calendário antes da sequência empurrava a página
+      diasEst = await lerDias(r, h).catch(() => null);
       dias = h.dias.filter((d) => d.dias_atras < 365);
-      diasEst = await lerDias(r, h);
-    } catch { /* sem núcleo: a seção não aparece */ }
+    } catch { /* sem núcleo: a seção não aparece */ } finally { onpronto?.(); }
   });
 
   // calendário (grade de dias) ou linha; a escolha fica neste aparelho

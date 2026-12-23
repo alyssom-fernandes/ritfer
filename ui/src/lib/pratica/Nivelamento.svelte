@@ -11,6 +11,7 @@
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import { audio, contrastes, ditado, embaralhar, pista, semPista, type FraseDitado, type ItemContraste, type Padrao } from "./conteudo";
   import { comparar } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
@@ -34,8 +35,11 @@
   let itensG = $state<{ p: Padrao; item: ItemContraste; opcoes: string[] }[]>([]);
   let certosG = $state<string[]>([]);
   let i = $state(0);
+  /** quantas frases o teste de gramática tem: uma de cada ponto */
+  let pontosG = $state(0);
 
   onMount(async () => {
+    void contrastes().then((ps) => (pontosG = Math.min(12, ps.length)));
     resultados = await lerKv("nivelamento", {});
     const k = await conhecimento();
     const c = k.contagem();
@@ -49,9 +53,13 @@
     await tick(); campo?.focus();
     void ouvir(audio.ditado(itensO[0].id), itensO[0].en);
   }
+  let conferindo = false;
   async function proximoOuvir() {
+    // sem o som, a resposta seria sobre uma frase que não se ouviu: o teste espera, e nada se grava
+    if (semSom.motivo || conferindo) return;
     const f = itensO[i];
-    const r = await comparar(f.en, escrito);
+    conferindo = true;
+    const r = await comparar(f.en, escrito).finally(() => (conferindo = false));
     notasO = [...notasO, { nivel: f.nivel, pct: r.total ? r.acertos / r.total : 0 }];
     await registrar({ tipo: "nivel", item: `ouvir:${f.id}`, ok: r.certo, detalhe: { nivel: f.nivel } });
     escrito = ""; i++;
@@ -69,17 +77,23 @@
   async function comecarGramatica() {
     const ps = await contrastes();
     itensG = embaralhar(ps.flatMap((p) => embaralhar(p.itens).slice(0, 1).map((item) => ({ p, item, opcoes: embaralhar(item.o) })))).slice(0, 12);
-    certosG = []; i = 0; teste = "gramatica";
+    certosG = []; descontoG = 0; i = 0; teste = "gramatica";
   }
-  async function responderG(o: string) {
+  let descontoG = 0;
+  /** nulo: "Não sei" (não acerta nem desconta) */
+  async function responderG(o: string | null) {
     const x = itensG[i];
+    if (!x) return;
     const ok = o === x.item.o[x.item.c];
     if (ok) certosG = [...certosG, x.p.id];
+    // quem chuta entre duas opções acerta metade: cada erro tira o que o acaso teria dado
+    else if (o !== null) descontoG += 1 / (x.opcoes.length - 1);
     await registrar({ tipo: "nivel", item: `gramatica:${x.p.id}`, ok });
     i++;
     if (i >= itensG.length) {
       const pct = Math.round((certosG.length / itensG.length) * 100);
-      const nivel = pct >= 90 ? "B2" : pct >= 70 ? "B1" : pct >= 45 ? "A2" : "A1";
+      const real = Math.max(0, ((certosG.length - descontoG) / itensG.length) * 100);
+      const nivel = real >= 90 ? "B2" : real >= 70 ? "B1" : real >= 45 ? "A2" : "A1";
       const errados = [...new Set(itensG.filter((y) => !certosG.includes(y.p.id)).map((y) => y.p.titulo))];
       await guardar("gramatica", { nivel, pct, em: Date.now(), detalhe: errados.length ? `Para praticar: ${errados.join("; ")}` : "Acertou todos os pontos." });
     }
@@ -101,7 +115,7 @@
 
 <Exercicio titulo="Nivelamento" onvoltar={teste ? () => (teste = null) : onvoltar} voltar={teste ? "Testes" : "Praticar"}
   progresso={teste === "ouvir" ? `${Math.min(i + 1, itensO.length)} de ${itensO.length}` : teste === "gramatica" ? `${Math.min(i + 1, itensG.length)} de ${itensG.length}` : ""}
-  dica="Cada habilidade tem o seu nível: é comum ler melhor do que ouvir. Os níveis aqui são uma referência aproximada da escala do Quadro Europeu (A1 a B2), medida com poucos itens; refaça de tempos em tempos para ver a tendência.">
+  dica="Cada habilidade tem o seu nível: é comum ler melhor do que ouvir. Os níveis aqui são uma referência aproximada da escala do Quadro Europeu (A1 a B2), medida com poucos itens; na gramática, o nível desconta os acertos que o chute daria; refaça de tempos em tempos para ver a tendência.">
   {#if !teste}
     <div>
       <h2 class="v-pergunta">Em que nível você está?</h2>
@@ -117,7 +131,7 @@
           <div class="v-par"><button class="v-contorno" onclick={() => onabrir(h === "ouvir" ? "ditado" : "contrastes")}>Praticar</button>
             <button class="v-quieto" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Refazer o teste</button></div>
         {:else}
-          <p class="v-traducao">{h === "ouvir" ? "Doze frases para ouvir e escrever." : "Doze frases para completar."}</p>
+          <p class="v-traducao">{h === "ouvir" ? "12 frases para ouvir e escrever." : `${pontosG || ""} frases para completar.`.trim()}</p>
           <button class="v-contorno" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Fazer o teste</button>
         {/if}
       </section>
@@ -141,7 +155,8 @@
     <Mesa>
       {#snippet frente()}<p class="v-frase" lang="en">{#each semPista(itensG[i].item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
         {#if pista(itensG[i].item.f)}<p class="v-traducao">{pista(itensG[i].item.f)}</p>{/if}{/snippet}
-      {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => responderG(o)}>{o === "—" ? "nada" : o}</button>{/each}</div>{/snippet}
+      {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => responderG(o)}>{o === "—" ? "nada" : o}</button>{/each}</div>
+        <button class="v-quieto" onclick={() => responderG(null)}>Não sei</button>{/snippet}
     </Mesa>
   {/if}
 </Exercicio>

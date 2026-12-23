@@ -5,6 +5,8 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { revisar } from "./regras.ts";
 
 /** corretas: nenhuma marca */
@@ -57,6 +59,26 @@ const CORRETAS = [
   "I have 30 years to pay the house.",
   "We have two years and a lot of work.",
   "When do you work?",
+  // passado (E1): o presente é o certo quando o momento passado é de outro verbo
+  "I went to the beach yesterday.",
+  "Did you go to the beach yesterday?",
+  "I didn't see him last night.",
+  "I saw them play last night.",
+  "I go to the gym they opened last year.",
+  "I go to the gym opened last year.",
+  "I work with people I met last year.",
+  "We use last year's numbers.",
+  "I watch last night's game again.",
+  "I go there every day, but yesterday I stayed home.",
+  "Yesterday I went to work late.",
+  "They call it yesterday's news.",
+  "You make it look easy.",
+  "The indigenous peoples of Brazil speak many languages.",
+  "The peoples of the Amazon need the river.",
+  "Many people live here.",
+  "I am of Italian descent.",
+  "The company was founded in 1990.",
+  "I need speed.",
 ];
 
 /** com erro: a marca esperada (padrão) e, se dado, um pedaço da sugestão */
@@ -85,6 +107,16 @@ const ERRADAS = [
   ["He said me the truth.", "say-tell", "told me"],
   ["I did a mistake.", "make-do", "made"],
   ["I am here since two years.", "for-since", "for two years"],
+  // E1: passavam em silêncio, e a tela dizia "nenhum erro"
+  ["I go to the beach yesterday.", "passado", "went to the beach yesterday"],
+  ["Yesterday I go to the beach.", "passado", "I went"],
+  ["We buy a car last week.", "passado", "bought"],
+  ["They travel to Bahia two years ago.", "passado", "traveled"],
+  ["I eated rice and beans.", "passado", "ate"],
+  ["She goed home.", "passado", "went"],
+  ["There are many peoples in my city.", "plural", "people"],
+  ["The peoples are friendly.", "plural", "people"],
+  ["I am of Brazil.", "regencia", "from Brazil"],
 ];
 
 let falhas = 0;
@@ -98,4 +130,38 @@ for (const [f, padrao, sug] of ERRADAS) {
   else if (sug && !a.sugestao.includes(sug)) { falhas++; console.log(`FALHA (sugestão): "${f}" → "${a.sugestao}", esperava conter "${sug}"`); }
 }
 console.log(`${CORRETAS.length} corretas, ${ERRADAS.length} com erro: ${falhas ? `${falhas} falha(s)` : "tudo certo"}`);
+
+// o conteúdo dos exercícios: o que a tela precisa para não ficar sem tradução, sem modelo ou injusta
+const PASTA = process.env.RITFER_PRATICA ?? new URL("../../../public/pacotes/en/pratica/", import.meta.url);
+const ler = (n) => JSON.parse(readFileSync(typeof PASTA === "string" ? join(PASTA, n) : new URL(n, PASTA), "utf8"));
+const lista = (j) => (Array.isArray(j) ? j : Object.values(j).find(Array.isArray));
+const conta = (nome, ruins) => { if (ruins.length) { falhas++; console.log(`FALHA (conteúdo): ${nome}: ${ruins.length}, como ${JSON.stringify(ruins[0]).slice(0, 140)}`); } };
+const pontos = lista(ler("contrastes.json"));
+conta("item de contraste sem tradução", pontos.flatMap((p) => p.itens).filter((i) => !i.pt));
+conta("item de contraste com opção repetida ou certa fora da lista", pontos.flatMap((p) => p.itens).filter((i) => new Set(i.o).size !== i.o.length || !i.o[i.c]));
+conta("fala conectada sem tradução", lista(ler("conectada.json")).filter((f) => !f.pt));
+conta("pergunta de falar sem resposta modelo", lista(ler("fala.json")).filter((f) => !f.modelo));
+
+// ouvir um cartão: cada trecho na voz dele, sem a fonética nem a definição em inglês
+try {
+  const { trechos } = await import("../trechos.ts");
+  const en = new Set("the crocodile slept near river a large reptile that lives in water animal head part of body".split(" "));
+  const ingles = (t) => { const ws = t.toLowerCase().match(/[\p{L}]+/gu) ?? []; return ws.filter((w) => en.has(w)).length / (ws.length || 1) > 0.5; };
+  const semHtml = (h) => h.replace(/<[^>]+>/g, " ").trim();
+  for (const [html, quer] of [
+    ["<b>crocodile</b> /ˈkɹɒkədaɪl/<br>(a large (reptile) that lives in water) crocodilo / jacaré", [["en-US", "crocodile"], ["pt-BR", "crocodilo / jacaré"]]],
+    ["<b>animal</b><br>(a large part of the body) animal", [["en-US", "animal"], ["pt-BR", "animal"]]],
+    ["The crocodile slept near the river.", [["en-US", "The crocodile slept near the river."]]],
+    ["<div>a cabeça</div><div>(parte do corpo)</div>", [["pt-BR", "a cabeça"], ["pt-BR", "parte do corpo"]]],
+  ]) {
+    const deu = trechos(html, semHtml, ingles).map((x) => [x.lang, x.texto]);
+    if (JSON.stringify(deu) !== JSON.stringify(quer)) { falhas++; console.log(`FALHA (trechos): ${html} → ${JSON.stringify(deu)}`); }
+  }
+  const { detalhes } = await import("../digitada.ts");
+  for (const [a, b, quer] of [["paris", "Paris", ["maiúscula ou minúscula"]], ["belem.", "Belém", ["pontuação", "acento", "maiúscula ou minúscula"]], ["Belém", "Belém", []], ["ano", "año", null], ["Lisboa", "Paris", null], ["it’s ok", "it's ok", ["pontuação"]], ["", "Paris", null]]) {
+    const deu = detalhes(a, b);
+    if (JSON.stringify(deu) !== JSON.stringify(quer)) { falhas++; console.log(`FALHA (digitada): "${a}" × "${b}" → ${JSON.stringify(deu)}`); }
+  }
+} catch (e) { falhas++; console.log(`FALHA (módulos): ${e.message}`); }
+console.log(falhas ? `${falhas} falha(s) no total` : "conteúdo, trechos e resposta digitada: tudo certo");
 if (falhas) process.exitCode = 1;

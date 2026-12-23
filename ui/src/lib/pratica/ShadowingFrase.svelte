@@ -8,8 +8,8 @@
 -->
 <script lang="ts">
   import Icone from "../Icone.svelte";
-  import { onMount } from "svelte";
-  import { gravar, temGravador, tocarGravacao, type Gravacao as Rec } from "../voz";
+  import { onDestroy, onMount } from "svelte";
+  import { GRAVACAO_NAO_GUARDADA, MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao as Rec } from "../voz";
   import { gravacoes, guardarGravacao, registrar, type Gravacao } from "./armazem";
   import { esperar, ouvir, parar } from "./audio";
   import Entendeu from "./Entendeu.svelte";
@@ -28,7 +28,10 @@
   /** a gravação que acabou de sair, para "O que a máquina entendeu" */
   let ultima = $state<Blob | null>(null);
 
+  const mic = microfone();
+  let avisoVoz = $state("");
   onMount(async () => { tentativas = await gravacoes(chave); });
+  onDestroy(() => { ciclo = false; mic.soltar(); });
 
   async function modelo(): Promise<number> {
     const t0 = performance.now();
@@ -49,16 +52,18 @@
   function pararCiclo() { ciclo = false; parar(); }
   async function alternarGravacao() {
     if (gravando) {
-      const blob = await gravando.parar();
+      const g = gravando;
       gravando = null;
+      const blob = await g.parar();
       ultima = blob;
       // a prática conta mesmo se guardar a gravação falhar (armazenamento cheio, por exemplo)
-      await guardarGravacao({ chave, tipo: "shadowing", blob }).catch(() => {});
+      await guardarGravacao({ chave, tipo: "shadowing", blob }).catch(() => (avisoVoz = GRAVACAO_NAO_GUARDADA));
       await registrar({ tipo: "shadowing", item: chave, ok: true });
       tentativas = await gravacoes(chave);
     } else {
       parar();
-      gravando = await gravar();
+      avisoVoz = "";
+      try { gravando = (await mic.gravar()) ?? gravando; } catch { avisoVoz = MICROFONE_FECHADO; }
     }
   }
   async function compararUltima() {
@@ -75,6 +80,7 @@
   {#if temGravador()}
     <button class="v-contorno" class:v-gravando={!!gravando} onclick={alternarGravacao} aria-pressed={!!gravando}>{#if gravando}<i class="v-parar"></i>Parar e guardar{:else}<Icone nome="microfone" tamanho={22} />Gravar a minha voz{/if}</button>
   {/if}
+  {#if avisoVoz}<p class="v-traducao" role="alert">{avisoVoz}</p>{#if ultima && avisoVoz === GRAVACAO_NAO_GUARDADA}<button class="botao" onclick={() => tocarGravacao(ultima!)}>Ouvir a gravação</button>{/if}{/if}
   <div class="v-par">
     <button class="botao" onclick={modelo}><Icone nome="som" tamanho={20} />Modelo</button>
     {#if ciclo}

@@ -87,6 +87,16 @@ function comCaixa(ops: Op[], original: string) {
   }
 }
 
+/** Quanto custa pôr uma palavra no lugar da outra: nada se são iguais; menos de 1 se uma parece a outra
+ *  (want × wanted, there × their), quase 2 se não têm nada a ver. Com o custo fixo de 1, "I want ask you"
+ *  contra "I wanted to ask you" punha "want" embaixo de "to" e dizia que "wanted" faltou. */
+function custoDaTroca(a: string, b: string): number {
+  if (iguais(a, b)) return 0;
+  if (homofonas(a, b)) return 0.4;
+  const parecida = 1 - distancia(a, b) / Math.max(a.length, b.length);
+  return parecida >= 0.5 ? 1 - parecida / 2 : 1.6;
+}
+
 /** Alinha as palavras (distância de edição) e classifica cada troca. */
 export async function comparar(esperado: string, digitado: string): Promise<Resultado> {
   const e = normalizar(esperado), d = normalizar(digitado);
@@ -94,13 +104,14 @@ export async function comparar(esperado: string, digitado: string): Promise<Resu
   const custo = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
   for (let i = 0; i <= n; i++) custo[i][0] = i;
   for (let j = 0; j <= m; j++) custo[0][j] = j;
+  const troca = e.map((a) => d.map((b) => custoDaTroca(a, b)));
   for (let i = 1; i <= n; i++)
     for (let j = 1; j <= m; j++)
-      custo[i][j] = Math.min(custo[i - 1][j] + 1, custo[i][j - 1] + 1, custo[i - 1][j - 1] + (iguais(e[i - 1], d[j - 1]) ? 0 : 1));
+      custo[i][j] = Math.min(custo[i - 1][j] + 1, custo[i][j - 1] + 1, custo[i - 1][j - 1] + troca[i - 1][j - 1]);
   const ops: Op[] = [];
   let i = n, j = m;
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && custo[i][j] === custo[i - 1][j - 1] + (iguais(e[i - 1], d[j - 1]) ? 0 : 1)) {
+    if (i > 0 && j > 0 && custo[i][j] === custo[i - 1][j - 1] + troca[i - 1][j - 1]) {
       ops.unshift(iguais(e[i - 1], d[j - 1]) ? { tipo: "ok", esperado: e[i - 1], digitado: d[j - 1] }
         : { tipo: "troca", esperado: e[i - 1], digitado: d[j - 1], causa: "escuta" });
       i--; j--;

@@ -15,7 +15,7 @@
   import QuisDizer from "./QuisDizer.svelte";
   import { embaralhar, perguntas, type Pergunta } from "./conteudo";
   import { registrar, somarTempo } from "./armazem";
-  import { gravar, temGravador, tocarGravacao, type Gravacao } from "../voz";
+  import { microfone, temGravador, tocarGravacao, type Gravacao } from "../voz";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -35,28 +35,48 @@
     temas = embaralhar(await perguntas());
     tema = temas.shift() ?? null;
   });
-  onDestroy(() => { clearInterval(relogio); void rec?.parar(); });
+  const mic = microfone();
+  let vivo = true;
+  onDestroy(() => { vivo = false; clearInterval(relogio); mic.soltar(); });
 
   function outroTema() { tema = temas.shift() ?? tema; }
 
-  async function comecarRodada(n: number) {
-    rodada = n;
+  /** o relógio da volta, do começo; conta pela hora, para a aba em segundo plano não atrasá-lo */
+  function ligarRelogio(n: number) {
+    clearInterval(relogio);
     resta = tempos[n];
     inicio = Date.now();
-    if (comGravador) { try { rec = await gravar(); } catch { rec = null; } }
-    clearInterval(relogio);
-    relogio = setInterval(() => { resta--; if (resta <= 0) void terminarRodada(); }, 1000);
+    relogio = setInterval(() => {
+      resta = Math.max(0, Math.ceil(tempos[n] - (Date.now() - inicio) / 1000));
+      if (!resta) void terminarRodada();
+    }, 250);
+  }
+  const falandoAgora = () => rodada === 0 || rodada === 1 || rodada === 2;
+
+  async function comecarRodada(n: number) {
+    if (falandoAgora()) return;
+    rodada = n;
+    // o relógio anda desde já; se o sistema parou para pedir o microfone, ele recomeça na resposta
+    ligarRelogio(n);
+    if (!comGravador) return;
+    const pedido = Date.now();
+    const g = await mic.gravar().catch(() => null);
+    if (!vivo || rodada !== n) { void g?.parar(); return; }
+    rec = g;
+    if (Date.now() - pedido > 500) ligarRelogio(n);
   }
 
   async function terminarRodada() {
+    // um segundo "terminar" (toque duplo, ou o relógio junto com o dedo) não fecha a volta seguinte
+    if (!falandoAgora()) return;
     clearInterval(relogio);
-    const blob = rec ? await rec.parar().catch(() => null) : null;
+    const n = rodada, durou = Date.now() - inicio, g = rec;
     rec = null;
+    rodada = n < 2 ? n + 0.5 : 3; // meia rodada = a pausa entre duas
+    const blob = g ? await g.parar().catch(() => null) : null;
     gravacoes = [...gravacoes, blob];
-    await somarTempo("fala", Date.now() - inicio);
-    if (rodada < 2) { rodada = rodada + 0.5; } // pausa entre rodadas (meia rodada = intervalo)
-    else {
-      rodada = 3;
+    await somarTempo("fala", durou);
+    if (n === 2) {
       if (tema) await registrar({ tipo: "fala", item: `432:${tema.id}`, ok: true, novo: true, detalhe: { modo: "4/3/2", curto } });
     }
   }
@@ -66,8 +86,8 @@
   const proxima = $derived(Math.ceil(rodada));
 </script>
 
-<Exercicio titulo="4/3/2" {onvoltar} progresso={rodada >= 0 && rodada < 3 ? `${Math.floor(rodada) + 1} de 3` : ""}
-  dica="Fale sobre o mesmo tema três vezes seguidas, cada vez com menos tempo. Na segunda e na terceira vez as palavras já estão à mão e saem mais rápido: é treino de fluência, não de vocabulário novo. Não pare para corrigir; anote depois o que faltou.">
+<Exercicio titulo="Falar três vezes" {onvoltar} progresso={rodada >= 0 && rodada < 3 ? `${Math.floor(rodada) + 1} de 3` : ""}
+  dica="Fale sobre o mesmo tema três vezes seguidas, cada vez com menos tempo: 2:00, 1:30 e 1:00, ou 4, 3 e 2 minutos (a técnica 4/3/2, de Paul Nation). Na segunda e na terceira vez as palavras já estão à mão e saem mais rápido: é treino de fluência, não de vocabulário novo. Não pare para corrigir; anote depois o que faltou.">
   {#if !tema}
     <p class="v-traducao" aria-busy="true">Escolhendo um tema…</p>
   {:else if rodada === 3}

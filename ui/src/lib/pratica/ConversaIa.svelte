@@ -11,7 +11,7 @@
   import { tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { respostaIa, temChaveIa } from "../idioma/ia";
-  import { falarIngles, temVozIngles } from "./audio";
+  import { falarEm, temVozNaLingua } from "./audio";
   import { guardarCandidato, registrar, registrarErro } from "./armazem";
   import { revisar, ROTULOS_PADRAO } from "./regras";
   import { lema } from "../idioma/conhecidas";
@@ -23,7 +23,7 @@
   let pensando = $state(false);
   let erro = $state("");
   let voz = $state(false);
-  void temVozIngles().then((v) => (voz = v));
+  void temVozNaLingua().then((v) => (voz = v));
 
   // conversa
   const CENAS = ["um café", "a recepção de um hotel", "uma entrevista de emprego", "uma conversa com um colega de trabalho", "pedir informação na rua", "conhecer alguém numa festa", "uma loja de roupas", "o médico"];
@@ -40,7 +40,7 @@
   async function comecarConversa() {
     msgs = [];
     const r = await pedir(`You are a friendly native English speaker role-playing ${cena}. The learner is Brazilian, CEFR ${nivel}. Speak only English at that level, 1-2 short sentences per turn, and always end with a question or prompt that keeps the conversation going.`, "Start the conversation.");
-    if (r) { msgs = [{ quem: "ia", en: r }]; if (voz) void falarIngles(r); }
+    if (r) { msgs = [{ quem: "ia", en: r }]; if (voz) void falarEm("en", r); }
   }
   async function enviar() {
     const t = entrada.trim();
@@ -58,7 +58,7 @@
       if (j.correcao) msgs[msgs.length - 1].correcao = j.correcao;
       msgs = [...msgs, { quem: "ia", en: j.reply ?? "" }];
       await registrar({ tipo: "fala", item: `ia:${cena}`, ok: !j.correcao, detalhe: { modo: "ia" } });
-      if (voz && j.reply) void falarIngles(j.reply);
+      if (voz && j.reply) void falarEm("en", j.reply);
     } catch { msgs = [...msgs, { quem: "ia", en: r }]; }
     await tick();
     document.querySelector(".chat li:last-child")?.scrollIntoView({ block: "nearest" });
@@ -87,6 +87,11 @@
     await guardarCandidato({ lema: lema(w), forma: w, frase: linha, fonte: "Diálogo da IA" });
     guardadas = new Set([...guardadas, lema(w)]);
   }
+  /** o App ouve "ritfer:ajustes" e abre a seção; sem quem ouça, vale o botão Ajustes da barra */
+  function abrirAjustes() {
+    const e = new CustomEvent("ritfer:ajustes", { detail: { secao: "ia" }, cancelable: true });
+    if (window.dispatchEvent(e)) document.querySelector<HTMLElement>("[data-tela=dados]")?.click();
+  }
   const MODOS: { id: Modo; t: string; d: string }[] = [
     { id: "conversa", t: "Conversar", d: "Uma conversa numa situação, no seu nível, com a correção das suas frases." },
     { id: "pergunta", t: "Perguntar sobre uma frase", d: "Cole uma frase e pergunte o que quiser sobre ela." },
@@ -102,7 +107,8 @@
       <h2 class="v-pergunta">Falta a chave da IA</h2>
       <p class="v-explica">Este exercício usa a Groq, com uma chave sua. Cole-a em Ajustes, na seção IA. Ela fica só neste aparelho.</p>
     </div>
-    <button class="v-contorno" onclick={onvoltar}>Voltar</button>
+    <button class="v-grande" onclick={abrirAjustes}>Abrir Ajustes</button>
+    <button class="v-quieto" onclick={onvoltar}>Voltar</button>
   {:else if !modo}
     <div>
       <h2 class="v-pergunta">O que você quer fazer?</h2>
@@ -118,7 +124,7 @@
       <ol class="chat" aria-live="polite">
         {#each msgs as m, k (k)}
           <li class={m.quem}>
-            {#if m.quem === "ia" && voz}<button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => falarIngles(m.en)}>{m.en}</button>{:else}<span class="v-fala" class:minha={m.quem === "eu"} lang="en">{m.en}</span>{/if}
+            {#if m.quem === "ia" && voz}<button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => falarEm("en", m.en)}>{m.en}</button>{:else}<span class="v-fala" class:minha={m.quem === "eu"} lang="en">{m.en}</span>{/if}
             {#if m.correcao}<span class="nota">{m.correcao}</span>{/if}
           </li>
         {/each}
@@ -147,7 +153,7 @@
           <li>
             <span class="quem">{l.a}</span>
             <span class="dito" lang="en">{#each l.en.split(/(\s+)/) as w, n (n)}{#if /[A-Za-z]/.test(w)}<span class="w" role="button" tabindex="0" class:guardada={guardadas.has(lema(w.replace(/[^A-Za-z'-]/g, "")))} onclick={() => guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)} onkeydown={(e) => e.key === "Enter" && guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)}>{w}</span>{:else}{w}{/if}{/each}</span>
-            {#if voz}<button class="ouve" onclick={() => falarIngles(l.en)} aria-label="Ouvir a fala {k + 1}"><Icone nome="som" tamanho={20} /></button>{/if}
+            {#if voz}<button class="ouve" onclick={() => falarEm("en", l.en)} aria-label="Ouvir a fala {k + 1}"><Icone nome="som" tamanho={20} /></button>{/if}
             <span class="pt">{l.pt}</span>
           </li>
         {/each}

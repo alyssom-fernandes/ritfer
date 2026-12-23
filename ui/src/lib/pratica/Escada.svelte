@@ -15,6 +15,7 @@
   import { compararVarias, normalizar, type Resultado } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
   import { ouvir } from "./audio";
+  import { fichaDaTecla, TECLAS } from "./fichas";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -103,7 +104,13 @@
   }
   function proximo() { i++; limpar(); }
   function tecla(e: KeyboardEvent) {
-    if (!atual || e.key !== "Enter") return;
+    if (!nivel || !atual) return;
+    if (!resultado && atual.degrau < 2) {
+      const k = fichaDaTecla(e, atual.degrau === 0 ? atual.opcoes.length : atual.blocos.length);
+      if (k >= 0) { e.preventDefault(); if (atual.degrau === 0) escolher(atual.opcoes[k]); else usar(atual.blocos[k]); return; }
+      if (e.key === "Backspace" && montada.length) { e.preventDefault(); tirar(montada.length - 1); return; }
+    }
+    if (e.key !== "Enter" || e.repeat) return;
     e.preventDefault();
     if (resultado) proximo(); else if (atual.degrau === 2) void conferirDigitado();
   }
@@ -148,16 +155,16 @@
       {/snippet}
       {#snippet pe()}
         {#if atual.degrau === 0}
-          <div class="v-ops" role="group" aria-label="Qual é a tradução?">{#each atual.opcoes as o (o)}<button lang="en" onclick={() => escolher(o)}>{o}</button>{/each}</div>
+          <div class="v-ops" role="group" aria-label="Qual é a tradução?">{#each atual.opcoes as o, n (o)}<button lang="en" onclick={() => escolher(o)}><kbd>{n + 1}</kbd>{o}</button>{/each}</div>
         {:else if atual.degrau === 1}
-          <div class="v-palavras banco" lang="en">{#each atual.blocos as b (b.id)}<button class="v-palavra" disabled={b.usado} onclick={() => usar(b)}>{b.w}</button>{/each}</div>
+          <div class="v-palavras banco" lang="en">{#each atual.blocos as b, n (b.id)}<button class="v-palavra" disabled={b.usado} aria-keyshortcuts={TECLAS[n]} onclick={() => usar(b)}>{b.w}{#if TECLAS[n]}<kbd>{TECLAS[n]}</kbd>{/if}</button>{/each}</div>
         {:else}
           <label class="v-campo"><span>Em inglês</span>
             <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
           <button class="v-grande" onclick={conferirDigitado} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
         {/if}
       {/snippet}
-      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
+      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR{atual.f.adaptada ? ", adaptada" : ""}</p>{/if}{/snippet}
     </Mesa>
   {:else}
     <Fim numero="{subiram} de {fila.length}" titulo="frases subiram um degrau" certas={subiram} total={fila.length}>

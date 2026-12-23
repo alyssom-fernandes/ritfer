@@ -7,7 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount, setContext, untrack } from "svelte";
+  import { onMount, setContext, tick, untrack } from "svelte";
   import Ditado from "./Ditado.svelte";
   import Reconstruir from "./Reconstruir.svelte";
   import Destaques from "./Destaques.svelte";
@@ -34,8 +34,9 @@
   import BancoErros from "./BancoErros.svelte";
   import ConversaIa from "./ConversaIa.svelte";
   import RevisaoTema from "./RevisaoTema.svelte";
-  import { candidatos, errosPendentes, resumoPorTipo, type TipoPratica } from "./armazem";
-  import { CHAVE_FILTROS, GRUPOS, lerFiltros, passa as passaFiltro, recomendar, type Cartao, type Filtro } from "./catalogo";
+  import { candidatos, errosPendentes } from "./armazem";
+  import { CHAVE_FILTROS, GRUPOS, lerFiltros, passa as passaFiltro, placar, recomendar, resumoPorExercicio, type Cartao, type Feito, type Filtro } from "./catalogo";
+  import { proximoPasso } from "./passos";
   import { temChaveIa } from "../idioma/ia";
 
   let { pedido = null, ontrilha, onler }: { pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" | "ler" } | null; ontrilha?: () => void; onler?: () => void } = $props();
@@ -45,22 +46,31 @@
   // o exercício aberto pelo leitor (Recontar este texto) volta para o texto
   let vindoDoLer = $state(!!inicial && inicial.de === "ler");
   // o exercício aberto pela Trilha volta para a Trilha (e o botão diz isso)
-  const origem = $state({ rotulo: "Praticar" });
-  $effect(() => { origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : vindoDoLer && onler ? "Texto" : "Praticar"; });
+  const origem = $state<{ rotulo: string; proximo?: () => Promise<{ nome: string; ir: () => void } | null> }>({ rotulo: "Praticar" });
+  $effect(() => {
+    origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : vindoDoLer && onler ? "Texto" : "Praticar";
+    origem.proximo = vindoDaTrilha ? async () => {
+      const x = await proximoPasso([aberto?.ex, aberto?.arg].filter(Boolean).join("/"));
+      return x && { nome: x.nome, ir: () => abrir(x.ex, x.arg) };
+    } : undefined;
+  });
   setContext("ritfer:origem-exercicio", origem);
 
   let pendentes = $state(0);
   let guardadas = $state(0);
   let destaquesHoje = $state(0);
-  let resumo = $state<Map<TipoPratica, { recente: [number, number]; antes: [number, number] }>>(new Map());
+  let resumo = $state<Map<string, Feito> | null>(null);
 
   async function atualizar() {
     [pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
-      errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorTipo(), destaquesVencidos().then((l) => l.length),
+      errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorExercicio(), destaquesVencidos().then((l) => l.length),
     ]);
   }
   onMount(atualizar);
-  function abrir(ex: string, arg?: string) { aberto = { ex, arg }; scrollTo(0, 0); }
+  // a volta de um exercício encontra o painel como ele estava: a rolagem e as gavetas abertas
+  let altura = 0;
+  let vez = $state(0);
+  function abrir(ex: string, arg?: string) { if (!aberto) altura = scrollY; aberto = { ex, arg }; vez++; scrollTo(0, 0); }
   // aberto de dentro de outra tela da prática (perfil de pronúncia, banco de erros): volta para ela
   let pilha: { ex: string; arg?: string }[] = [];
   function abrirDe(ex: string, arg?: string) { if (aberto) pilha.push(aberto); abrir(ex, arg); }
@@ -69,14 +79,10 @@
     if (antes) { aberto = antes; scrollTo(0, 0); return; }
     if (vindoDaTrilha && ontrilha) { ontrilha(); return; }
     if (vindoDoLer && onler) { onler(); return; }
-    aberto = null; vindoDaTrilha = false; vindoDoLer = false; void atualizar(); scrollTo(0, 0);
+    aberto = null; vindoDaTrilha = false; vindoDoLer = false; void atualizar();
+    void tick().then(() => scrollTo(0, altura));
   }
 
-  function numeros(tipos: TipoPratica[]): string {
-    let feitos = 0, certos = 0;
-    for (const t of tipos) { const r = resumo.get(t); if (r) { feitos += r.recente[1]; certos += r.recente[0]; } }
-    return feitos ? `${certos} de ${feitos} certos em 14 dias` : "";
-  }
   const semIa = !temChaveIa();
 
   // filtros deste aparelho: sem som agora (ônibus, biblioteca), sem microfone, só rodadas curtas
@@ -94,13 +100,21 @@
   ];
   const passa = (c: Cartao) => passaFiltro(c, filtros);
   const escondidos = $derived(GRUPOS.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
-  const recomendado = $derived(recomendar(resumo, filtros, semIa));
+  // só com a prática lida: antes dela, todo mundo pareceria nunca ter feito nada
+  const recomendado = $derived(resumo && recomendar(resumo, filtros, semIa));
   const grupos = $derived(GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length));
   // no computador os grupos já vêm abertos; no celular, só o primeiro
   const largo = matchMedia("(min-width: 68.75em)").matches;
+  const CHAVE_GAVETAS = "ritfer:praticar-gavetas";
+  let gavetas = $state<Record<string, boolean>>((() => { try { return JSON.parse(sessionStorage.getItem(CHAVE_GAVETAS) ?? "{}"); } catch { return {}; } })());
+  function gaveta(titulo: string, aberta: boolean) {
+    gavetas = { ...gavetas, [titulo]: aberta };
+    try { sessionStorage.setItem(CHAVE_GAVETAS, JSON.stringify(gavetas)); } catch { /* vale até sair da aba */ }
+  }
 </script>
 
 {#if aberto}
+  {#key vez}
   <div>
     {#if aberto.ex === "ditado"}<Ditado onvoltar={voltar} />
     {:else if aberto.ex === "reconstruir"}<Reconstruir onvoltar={voltar} />
@@ -130,8 +144,8 @@
     {:else if aberto.ex === "ia"}<ConversaIa onvoltar={voltar} />
     {:else if aberto.ex === "tema-rev"}<RevisaoTema onvoltar={voltar} />
     {/if}
-    {#if vindoDaTrilha}<p class="trilha-nota">Aberto pela trilha: na aba Trilha, o passo é recalculado pelo que você acertou aqui.</p>{/if}
   </div>
+  {/key}
 {:else}
   <div class="v-pagina praticar">
     <!-- o título visível é o da área (Inglês), em cima das abas -->
@@ -158,11 +172,11 @@
 
     <div class="v-secoes">
       {#each grupos as g, n (g.titulo)}
-        <details open={largo || n === 0}>
+        <details open={gavetas[g.titulo] ?? (largo || n === 0)} ontoggle={(e) => gaveta(g.titulo, e.currentTarget.open)}>
           <summary class="abre"><span>{g.titulo}<em>{g.dica}. {g.itens.length} {g.itens.length === 1 ? "exercício" : "exercícios"}</em></span></summary>
           <ul class="v-linhas">
             {#each g.itens as c (c.ex)}
-              <li><button class="ex" onclick={() => abrir(c.ex, c.arg)}><span>{c.titulo}<em>{c.ia && semIa ? "Precisa da chave da IA, em Ajustes" : c.texto}{#if numeros(c.tipos)}<br />{numeros(c.tipos)}{/if}</em></span><small>{c.min} min</small></button></li>
+              <li><button class="ex" onclick={() => abrir(c.ex, c.arg)}><span>{c.titulo}<em>{c.ia && semIa ? "Precisa da chave da IA, em Ajustes" : c.texto}{#if placar(c.ex, resumo?.get(c.ex))}<br />{placar(c.ex, resumo?.get(c.ex))}{/if}</em></span><small>{c.min} min</small></button></li>
             {/each}
           </ul>
         </details>
@@ -173,6 +187,4 @@
 
 <style>
   .escondidos { margin: -12px 0 14px; }
-  .trilha-nota { max-width: 560px; margin: 0 auto; padding: 0 22px 24px; font-size: 14px; color: var(--grafite); }
-  @media (min-width: 68.75em) { .trilha-nota { max-width: 760px; } }
 </style>

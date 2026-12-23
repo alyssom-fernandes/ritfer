@@ -13,6 +13,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import { GRUPOS } from "./pratica/catalogo";
+  import { camada } from "./voltar";
   let { acoes, onbuscar, onexercicio, onfechar }: {
     acoes: Acao[];
     onbuscar: (texto: string) => void;
@@ -37,7 +38,7 @@
   });
   $effect(() => { void texto; escolhida = 0; });
 
-  onMount(async () => { caixa?.showModal(); await tick(); campo?.focus(); });
+  onMount(() => { caixa?.showModal(); void tick().then(() => campo?.focus()); return camada(() => caixa?.close()); });
   function executar(a: Acao | undefined) { if (!a) return; onfechar(); a.fazer(); }
   function tecla(e: KeyboardEvent) {
     if (e.key === "ArrowDown") { e.preventDefault(); escolhida = Math.min(escolhida + 1, lista.length - 1); }

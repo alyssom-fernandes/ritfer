@@ -35,8 +35,8 @@ try {
   await pg.screenshot({ path: join(saida, "oclusao-editor.png") });
   await pg.fill(".oclusao .v-campo:has-text('Baralho') input", "Teste de oclusão");
   await pg.click("button:has-text('Criar 3 cartões')");
-  await pg.waitForSelector(".oclusao .feito");
-  console.log(await pg.textContent(".oclusao .feito"));
+  await pg.waitForSelector(".v-aviso.geral");
+  console.log(await pg.textContent(".v-aviso.geral"));
   // estudar o baralho novo
   await pg.click("[data-tela=baralhos]");
   await pg.waitForSelector(".baralho");

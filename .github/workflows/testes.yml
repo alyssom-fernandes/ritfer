@@ -114,6 +114,14 @@ jobs:
           - { nome: "exercícios 375", modo: dev, env: "RITFER_LARGURAS=375", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }
           - { nome: "regressão da interface", modo: dev, env: "RITFER_SO=ui", cmd: "node tools/regressao.mjs" }
           - { nome: "dados do PWA", modo: pwa, env: "RITFER_SO=dados", cmd: "node tools/regressao.mjs" }
+          - { nome: "service worker", modo: pwa, env: "RITFER_SO=sw", cmd: "node tools/regressao.mjs" }
+          - { nome: "gravação da prática", modo: dev, env: "RITFER_SO=pratica", cmd: "node tools/regressao.mjs" }
+          - { nome: "estudo 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-estudo.mjs" }
+          - { nome: "estudo 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-estudo.mjs" }
+          - { nome: "criação 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-criacao.mjs" }
+          - { nome: "criação 1536", modo: dev, env: "RITFER_LARGURAS=1536", cmd: "node tools/regressao-criacao.mjs" }
+          - { nome: "leitura 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-leitura.mjs" }
+          - { nome: "leitura 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-leitura.mjs" }
           - { nome: "cartões 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-cartoes.mjs" }
           - { nome: "cartões 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-cartoes.mjs" }
     name: ${{ matrix.parte.nome }} (${{ matrix.motor }})

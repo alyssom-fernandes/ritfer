@@ -23,6 +23,8 @@
 .v-grande:disabled { background: var(--superficie-2); color: var(--nevoa); cursor: default; }
 .v-contorno:disabled, .v-quieto:disabled { color: var(--nevoa); cursor: default; }
 .v-grande[aria-busy="true"] { cursor: progress; }
+/* o clarão azul do navegador ao tocar: os botões já respondem ao toque do jeito deles */
+html { -webkit-tap-highlight-color: transparent; }
 .v-perigo { color: var(--erro); }
 .v-grande.v-perigo { background: var(--erro); color: var(--papel); }
 .v-elo { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -183,6 +185,10 @@
 .v-palavra { min-width: 46px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 11px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 19px; font-weight: 620; cursor: pointer; }
 .v-montada .v-palavra { background: var(--marca); color: var(--marca-tinta); }
 .v-palavra:disabled { background: var(--superficie); color: transparent; cursor: default; }
+/* a tecla da ficha, como a das opções: só onde há teclado */
+.v-palavra kbd { margin-left: 8px; }
+.v-palavra:disabled kbd { visibility: hidden; }
+@media (pointer: coarse), (max-width: 45em) { .v-palavra kbd { display: none; } }
 /* o que veio da IA: uma caixa fina com o aviso */
 .v-ia { padding: 14px 16px; display: grid; gap: 6px; border: 1px solid var(--linha); border-radius: 13px; background: var(--superficie); }
 .v-ia p { margin: 0; font-size: 16px; line-height: 1.5; }

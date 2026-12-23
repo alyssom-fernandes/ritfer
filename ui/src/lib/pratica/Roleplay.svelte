@@ -11,7 +11,7 @@
   import Exercicio from "./Exercicio.svelte";
   import { audio, embaralhar, roleplays, type OpcaoRp, type Roleplay } from "./conteudo";
   import { eventos, registrar } from "./armazem";
-  import { parar, tocar } from "./audio";
+  import { ouvir, parar, tocar } from "./audio";
   import { revisar, type Achado } from "./regras";
 
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
@@ -49,10 +49,15 @@
     opcoes = n.opcoes ? embaralhar(n.opcoes) : [];
     escrito = ""; semPalavras = false;
     await tick();
-    document.querySelector(".conversa li:last-child")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    await tocar(audio.roleplay(r.id, chave));
+    // a fala nova fica logo acima das opções, que são o fim da página: "nearest" a deixava atrás delas
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    await tocarNo(chave);
     if (n.fim || (!n.opcoes && !n.livre)) await terminar();
     else if (n.livre) { await tick(); campo?.focus(); }
+  }
+  async function tocarNo(ch: string) {
+    const n = r!.nos[ch];
+    await (n.semAudio ? ouvir(null, n.en) : tocar(audio.roleplay(r!.id, ch)));
   }
   function escolher(o: OpcaoRp) {
     vezes++;
@@ -71,7 +76,9 @@
     if (!l || !escrito.trim()) return;
     const t = soPalavras(escrito);
     const achadas = l.aceita.filter((a) => tem(t, a));
-    const ok = escrito.trim().split(/\s+/).length >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
+    // "I don't want to move" tem a palavra-chave e diz o contrário
+    const contra = (l.recusa ?? []).some((a) => tem(t, a));
+    const ok = !contra && escrito.trim().split(/\s+/).length >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
     if (!ok) { semPalavras = true; return; }
     vezes++;
     const marcas = revisar(escrito).filter((a) => a.grau === "erro");
@@ -114,14 +121,14 @@
         {#each conversa as l, k (k)}
           <li class:meu={l.quem === "voce"}>
             {#if l.quem === "eles"}
-              <button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocar(audio.roleplay(r!.id, ch)); }}>{l.en}</button>
+              <button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocarNo(ch); }}>{l.en}</button>
               {#if mostrarPt}<span class="v-credito">{l.pt}</span>{/if}
             {:else}<span class="v-fala minha" lang="en">{l.en}</span>{/if}
             {#if l.marcas?.length || l.nota?.motivo}
               <div class="correcao">
                 {#each l.marcas ?? [] as m (m.inicio)}<p>“{m.trecho}”: {m.explica}</p>{/each}
                 {#if l.nota?.motivo && !l.marcas?.length}<p>{l.nota.motivo}</p>{/if}
-                {#if l.nota?.quase}<p class="diga"><span>{l.nota.motivo.startsWith("Um jeito") ? "Também" : "Diga"}</span> <b lang="en">{l.nota.quase}</b></p>{/if}
+                {#if l.nota?.quase}<p class="diga"><span>{l.nota.motivo.startsWith("Um jeito") ? "" : "Diga"}</span> <b lang="en">{l.nota.quase}</b></p>{/if}
               </div>
             {/if}
           </li>

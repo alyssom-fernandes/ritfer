@@ -18,13 +18,24 @@ const CHAVE = "ritfer:palavras-do-dia";
  *  alto (Tom, Mary, Boston). Estes, entre as 3.000 primeiras, não servem de cartão. */
 const NOMES = new Set(("tom mary john alice ken jim bob jack tony mike boston australia china japan york africa america " +
   "india europe france mars google mr mrs ms brazil tokyo washington paris asia canada korea mexico russia texas chicago " +
-  "jackson germany london spain italy harvard england angeles fuji nobel").split(" "));
+  "jackson germany london spain italy harvard england angeles fuji nobel " +
+  // os que apareciam entre as 12.000 primeiras: nas frases do acervo, quase só com maiúscula
+  "martin david virginia joe el maria jersey daniel george illinois hong mani sam william jack paul adams einstein apollo coco " +
+  "ghana jean miami johns tina louis shanghai joseph chan oscar albert alaska titan richard richards sudan leo peter alexander " +
+  "chad morocco ford facebook android twitter instagram youtube tiktok google hollywood benjamin jacob jacobs oliver caroline " +
+  "jonah edward edwards henry vietnam netherlands norway switzerland singapore mali zimbabwe mozambique bolivia panama laos " +
+  "iceland cameroon mississippi alabama austin hamilton lewis timothy steven nathan felix robin joshua brooks lee han bale " +
+  "beryl adam earl mason phoenix usa eu esa cnn cdc bmi rna mrna gale draco bani ti ma pa las danielle daniels pew dev ids mart " +
+  "jasmine amma tamil malik devi nina congo").split(" "));
 /** palavras gramaticais muito comuns: são sabidas cedo e rendem cartões ruins */
 const GRAMATICAIS = new Set(("a an the i you he she it we they me him her us them my your his its our their this that these " +
   "those is are was were be been am do does did have has had will would can could shall should may might must to of in on at " +
   "by for with from up down out over into about as and or but so if not no yes there here then than when where what who " +
   "which how why all some any very too also just only even oh ok").split(" "));
 const CLASSES_FORA = new Set(["det", "pron", "prep", "conj", "particle", "intj"]);
+
+/** nome de gente, de lugar ou de marca: não é vocabulário para sugerir nem para testar */
+export const ehNome = (w: string) => NOMES.has(w.toLowerCase());
 
 export interface PalavraDoDia { lema: string; posto: number }
 interface Guardado { dia: string; palavras: PalavraDoDia[] }

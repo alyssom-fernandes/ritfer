@@ -7,6 +7,7 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
+import { formulasNaLinha } from "./formulas";
 import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm, zipDaGuardadaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
@@ -19,8 +20,6 @@ export interface Cartao {
   /** as opções de áudio da predefinição do baralho (Opções, Áudio) */
   audio?: { tocar_sozinho: boolean; repetir_pergunta: boolean };
   lapsos?: number;
-  /** quantos dias o cartão esperou antes de cada volta, a última é a de hoje (vazio: nunca visto) */
-  voltas?: number[];
   fila: "novo" | "aprendizado" | "revisao";
   frente: string;
   verso: string;
@@ -52,6 +51,10 @@ export interface Fila { cartao: Cartao | null; contagens: Contagens }
 export interface Baralho {
   id: number; nome: string; novos: number; aprendizado: number; revisao: number;
   total: number; filtrado: boolean; recolhido: boolean; filhos: Baralho[];
+  /** quantos novos (com os subbaralhos) existem e o limite do dia segurou; 0 = nenhum */
+  novos_segurados?: number;
+  /** o mesmo para as revisões vencidas */
+  revisoes_seguradas?: number;
 }
 
 export interface Resumo {
@@ -62,6 +65,9 @@ export interface Resumo {
   cartoes: number;
   dia_do_anki: number;
   proximo_dia_ms: number;
+  /** na coleção toda: novos e revisões de hoje que ficaram de fora pelo limite do dia */
+  novos_segurados?: number;
+  revisoes_seguradas?: number;
 }
 
 export interface DiaHistorico { dias_atras: number; revisoes: number; ms: number }
@@ -90,7 +96,8 @@ export interface Estado {
   pode_importar: boolean;
 }
 
-export interface Backup { nome: string; quando_ms: number; bytes: number }
+/** `pratica`: o backup levou junto as palavras guardadas, os erros e o histórico dos exercícios. */
+export interface Backup { nome: string; quando_ms: number; bytes: number; pratica?: boolean }
 /** A lista de backups com o total ocupado e o limite deste aparelho (5 no PWA, 30 no app). */
 export interface Backups { itens: Backup[]; total_bytes: number; limite: number; teto_bytes: number | null }
 
@@ -149,7 +156,17 @@ async function transportar(pedido: Pedido): Promise<string> {
 
 export class ErroNucleo extends Error {}
 
+/** Os pedidos que fazem um backup antes (ou são um): levam a prática deste aparelho junto (D7). */
+const FAZEM_BACKUP = new Set(["backup_criar", "backup_restaurar", "sincronizar_completa", "importar_apkg", "importar_csv", "verificar_banco"]);
+
+/** A prática que não pôde ser lida não impede o backup da coleção: a resposta e a lista dizem se ela foi. */
+async function comPratica(pedido: Pedido): Promise<Pedido> {
+  const pratica = await import("./pratica/armazem").then((a) => a.praticaParaBackup()).catch(() => null);
+  return pratica ? { ...pedido, pratica } : pedido;
+}
+
 export async function pedir<T>(pedido: Pedido): Promise<T> {
+  if (FAZEM_BACKUP.has(pedido.m)) pedido = await comPratica(pedido);
   const resposta = JSON.parse(await transportar(pedido));
   if (resposta && typeof resposta === "object" && "erro" in resposta) {
     // as mensagens do Anki em pt-BR vêm com marcas de isolamento (U+2068/U+2069) em volta dos valores
@@ -259,6 +276,9 @@ export interface TipoNota { id: number; nome: string; campos: string[]; notas: n
 /** Uma nota candidata a ganhar áudio: o valor bruto do campo escolhido. */
 export interface Candidata { note_id: number; valor: string; tem_som: boolean }
 
+/** as células do Anki vêm com marcas de isolamento (U+2068/U+2069) em volta dos números */
+const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
+
 export const nucleo = {
   ttsTipos: async () => (await pedir<{ tipos: TipoNota[] }>({ m: "tts_tipos" })).tipos,
   ttsCandidatos: async (tipo: number, campo: number, busca: string) =>
@@ -271,8 +291,11 @@ export const nucleo = {
   baralhos: () => pedir<{ atual: number; baralhos: Baralho[]; voltas?: Record<string, number> }>({ m: "baralhos" }),
   escolherBaralho: (deck_id: number) => pedir({ m: "escolher_baralho", deck_id }),
   fila: () => pedir<Fila>({ m: "fila" }),
+  /** Se resolveu, a resposta FOI gravada. `proximo` é o que `fila()` devolveria. Só quando montar o
+   *  próximo cartão falhou depois da gravação ele vem nulo, com o motivo em `proximo_erro`: aí se
+   *  chama `fila()` de novo, nunca `responder`. Se rejeitou, a resposta não foi gravada. */
   responder: (card_id: number, nota: 1 | 2 | 3 | 4, tempo_ms: number) =>
-    pedir<{ ok: boolean; volta_ms: number | null }>({ m: "responder", card_id, nota, tempo_ms }),
+    pedir<{ ok: boolean; volta_ms: number | null; proximo: Fila | null; proximo_erro?: string }>({ m: "responder", card_id, nota, tempo_ms, proximo: true }),
   comparar: (card_id: number, digitado: string) =>
     pedir<{ verso: string; certo: boolean | null }>({ m: "comparar", card_id, digitado }),
   notaLer: (alvo: { card_id?: number; note_id?: number }) => pedir<Nota>({ m: "nota_ler", ...alvo }),
@@ -280,16 +303,19 @@ export const nucleo = {
     pedir<{ ok: boolean; mudou: boolean }>({ m: "nota_gravar", note_id, campos, etiquetas }),
   buscar: async (busca: string, limite = 100) => {
     const r = await pedir<Busca>({ m: "buscar", busca, limite });
-    // as células do Anki vêm com marcas de isolamento (U+2068/U+2069) em volta dos números
-    const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
-    r.itens = r.itens.map((i) => ({ ...i, pergunta: limpar(i.pergunta), resposta: limpar(i.resposta),
+    r.itens = r.itens.map((i) => ({ ...i, pergunta: formulasNaLinha(limpar(i.pergunta)), resposta: formulasNaLinha(limpar(i.resposta)),
                                      baralho: limpar(i.baralho), vence: limpar(i.vence),
                                      intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));
     return r;
   },
   adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
   suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
-  desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
+  /** Desfaz a última ação da coleção, seja qual for (responder, mover, etiquetar, suspender,
+   *  excluir, importar, editar, opções...). `acao` é o nome dela em português, do nosso
+   *  vocabulário ("Excluir cartões"); `desfeito` é o mesmo texto (nome antigo do campo). */
+  desfazer: () => pedir<{ ok: boolean; acao?: string; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
+  /** o que o próximo `desfazer` desfaria, em português; nulo = nada para desfazer */
+  desfazerEstado: () => pedirNovo<{ acao: string | null }>({ m: "desfazer_estado" }),
   historico: (dias: number) => pedir<{ dia_do_anki: number; dias: DiaHistorico[] }>({ m: "historico", dias }),
   resumo: () => pedir<Resumo>({ m: "resumo" }),
   relatorios: () => pedir<Relatorios>({ m: "relatorios" }),
@@ -315,6 +341,82 @@ export const nucleo = {
   oclusaoCriar: (p: { nome: string; dados: string; mascaras: { forma?: "rect" | "ellipse" | "polygon"; left: number; top: number; width: number; height: number; pontos?: [number, number][] }[];
                     cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) =>
     pedir<{ ok: boolean; cartoes: number; deck_id: number }>({ m: "oclusao_criar", ...p }),
+  // ------- onda 2, pacote C1 (crates/ritfer-core/src/{gestao,tabela,manutencao,tipos}.rs)
+  /** Troca só o último pedaço do nome ("A::B" com `nome` "C" vira "A::C"); "::" dentro de `nome`
+   *  é recusado (para mudar de lugar, `baralhoMover`). Nome repetido ganha "+", como no Anki. */
+  baralhoRenomear: (id: number, nome: string) => pedirNovo<{ ok: boolean; nome: string }>({ m: "baralho_renomear", deck_id: id, nome }),
+  /** Põe os baralhos dentro de `paiId`; `null` = no topo. */
+  baralhoMover: (ids: number[], paiId: number | null) => pedirNovo<{ ok: boolean; baralhos: number }>({ m: "baralho_mover", deck_ids: ids, pai_id: paiId }),
+  /** Exclui os baralhos, os subbaralhos e os cartões deles. O baralho padrão (id 1) é recusado.
+   *  Com `previa`, só conta. Num filtrado, os cartões voltam ao baralho de origem (cartoes: 0). */
+  baralhoExcluir: (ids: number[], previa = false) => pedirNovo<{ ok: boolean; cartoes: number; baralhos: number }>({ m: "baralho_excluir", deck_ids: ids, previa }),
+  /** Grava o arquivo na pasta temporária do núcleo. Para entregar, use `exportarArquivo` (logo
+   *  abaixo de `nucleo`), que devolve os bytes nos três jeitos de rodar. */
+  exportar: (o: OpcoesExportar) => pedirNovo<{ caminho: string; nome: string; bytes: number; cartoes: number }>({ m: "exportar", ...o }),
+  /** Todos os ids da busca, na ordem pedida (sem ordem: os mais novos primeiro). */
+  buscarIds: (busca: string, ordem: Ordem = {}) =>
+    pedirNovo<{ total: number; por: "cartao" | "nota"; ids: number[] }>({ m: "buscar", busca, so_ids: true, ...ordem }),
+  /** Uma linha por cartão, na ordem dos ids recebidos (até 500 por vez); id que não existe mais
+   *  não vem. Aceita ids de cartão; no modo de notas, passe `por: "nota"` e vem o primeiro cartão. */
+  linhas: async (ids: number[], por: "cartao" | "nota" = "cartao") =>
+    (await pedirNovo<{ linhas: LinhaCartao[] }>({ m: "linhas", ids, por })).linhas,
+  /** Uma ação em vários cartões, um só desfazer. */
+  lote: ((ids: number[], acao: AcaoLote, dados: Record<string, unknown> = {}) =>
+    pedirNovo<{ ok: boolean; cartoes: number }>({ m: "lote", card_ids: ids, acao, ...dados })) as Lote,
+  cartaoInfo: (id: number) => pedirNovo<CartaoInfo>({ m: "cartao_info", card_id: id }),
+  /** O "Somente hoje" das opções do Anki: o limite TOTAL de hoje deste baralho (não um acréscimo);
+   *  `null` volta ao limite normal; o que não vier fica como está. Para "liberar os N segurados",
+   *  `novosHoje(N, id)` é melhor: soma ao limite do baralho e dos pais dele. */
+  limiteHoje: (baralhoId: number, limites: { novos?: number | null; revisoes?: number | null }) =>
+    pedirNovo<LimitesHoje>({ m: "limite_hoje", deck_id: baralhoId, ...limites }),
+  /** os limites que valem hoje, sem mudar nada */
+  limiteHojeLer: (baralhoId: number) => pedirNovo<LimitesHoje>({ m: "limite_hoje", deck_id: baralhoId }),
+  /** Várias notas de uma vez, um só desfazer. As de primeiro campo vazio (ou sem lacuna, num tipo de
+   *  lacuna) ficam de fora e vêm em `recusadas`; as repetidas entram e vêm em `repetidas`, a não
+   *  ser com `pularRepetidas`. Os números são posições em `notas`, a partir de 0. */
+  notasCriar: (baralho: number | string, tipo: number | { estoque: number }, notas: NotaNova[], opcoes: { pularRepetidas?: boolean } = {}) =>
+    pedirNovo<{ ok: boolean; criadas: number; cartoes: number; note_ids: number[]; deck_id: number; tipo_id: number; recusadas: number[]; repetidas: number[] }>({
+      m: "notas_criar",
+      ...(typeof baralho === "number" ? { deck_id: baralho } : { baralho }),
+      ...(typeof tipo === "number" ? { tipo_id: tipo } : { estoque: tipo.estoque }),
+      notas, pular_repetidas: !!opcoes.pularRepetidas,
+    }),
+  /** Os ids das notas do mesmo tipo com o mesmo primeiro campo (o "duplicada" do Anki). */
+  notaRepetida: async (tipo: number, primeiroCampo: string) =>
+    (await pedirNovo<{ ids: number[] }>({ m: "nota_repetida", tipo_id: tipo, campo: primeiroCampo })).ids,
+  /** Localizar e substituir nas notas (todas, ou só as dos cartões ou notas de `alvo`). */
+  substituir: (o: { alvo?: Alvo; procurar: string; trocar: string; regex?: boolean; maiusculas?: boolean; campo?: string }) =>
+    pedirNovo<{ ok: boolean; notas: number }>({ m: "substituir", ...(o.alvo ?? {}), procurar: o.procurar, trocar: o.trocar, regex: !!o.regex, maiusculas: !!o.maiusculas, campo: o.campo ?? "" }),
+  // manutenção
+  /** Faz um backup, confere e conserta a coleção. Limpa o desfazer, como no Anki. */
+  verificarBanco: () => pedirNovo<{ ok: boolean; problemas: string[]; backup: string }>({ m: "verificar_banco" }),
+  /** Só confere: nada sai da pasta. */
+  verificarMidia: () => pedirNovo<RelatorioMidia>({ m: "verificar_midia" }),
+  /** para a lixeira da mídia (dá para restaurar); só aceita nomes que a verificação deu como sem uso */
+  midiaLixeira: (nomes: string[]) => pedirNovo<{ ok: boolean; arquivos: number }>({ m: "midia_lixeira", nomes }),
+  /** apaga de vez o que está na lixeira da mídia */
+  midiaLixeiraEsvaziar: () => pedirNovo<{ ok: boolean }>({ m: "midia_lixeira_esvaziar" }),
+  midiaLixeiraRestaurar: () => pedirNovo<{ ok: boolean }>({ m: "midia_lixeira_restaurar" }),
+  /** cartões sem frente (o modelo não gera mais nada); `apaga_nota`: era o último cartão dela */
+  cartoesVazios: () => pedirNovo<{ cartoes: number; notas: { note_id: number; card_ids: number[]; apaga_nota: boolean; texto: string }[] }>({ m: "cartoes_vazios" }),
+  cartoesVaziosExcluir: (card_ids: number[]) => pedirNovo<{ ok: boolean; cartoes: number }>({ m: "cartoes_vazios_excluir", card_ids }),
+  // tipos de nota
+  tipoLer: (id: number) => pedirNovo<TipoCompleto>({ m: "tipo_ler", tipo_id: id }),
+  /** Grava só o que vier. Mexer em nome, CSS e no texto dos modelos não muda a estrutura. Criar,
+   *  tirar ou reordenar campo ou modelo (e trocar `campo_ordem`) obriga a próxima sincronização a
+   *  ser completa: sem `aceitaCompleta`, nada é gravado e volta `{ ok: false, pede_completa: true }`. */
+  tipoGravar: (id: number, m: MudancaTipo, opcoes: { aceitaCompleta?: boolean } = {}) =>
+    pedirNovo<{ ok: boolean; pede_completa: boolean; tipo?: TipoCompleto }>({ m: "tipo_gravar", tipo_id: id, ...m, aceita_completa: !!opcoes.aceitaCompleta }),
+  /** Como um modelo ficaria, sem gravar: com os campos de `note_id`, ou de exemplo. */
+  tipoPrevia: (id: number, modelo: { ord: number; frente: string; verso: string; css: string; note_id?: number }) =>
+    pedirNovo<{ frente: string; verso: string; css: string }>({ m: "tipo_previa", tipo_id: id, ...modelo }),
+  /** Trocar o tipo das notas: o mapa que o Anki sugere (para cada campo e modelo novo, a posição do
+   *  antigo; -1 = vazio). Todas as notas têm de ser do mesmo tipo. */
+  tipoTrocaLer: (note_ids: number[], para: number) => pedirNovo<TrocaTipo>({ m: "tipo_troca_ler", note_ids, para }),
+  /** Obriga a próxima sincronização a ser completa. */
+  tipoTrocar: (note_ids: number[], para: number, mapa: { campos: number[]; modelos: number[] }) =>
+    pedirNovo<{ ok: boolean; notas: number }>({ m: "tipo_trocar", note_ids, para, ...mapa }),
+  // ------- fim do bloco C1
   ordenarNovos: (card_ids: number[]) => pedir<{ ok: boolean; mudou: number }>({ m: "ordenar_novos", card_ids }),
   marcasLer: async () => (await pedir<{ linhas: Marca[] }>({ m: "marcas_ler" })).linhas,
   marcasGravar: (aparelho: string, linhas: Marca[]) => pedir({ m: "marcas_gravar", aparelho, linhas }),
@@ -331,7 +433,13 @@ export const nucleo = {
   backups: async () => (await pedir<Backups>({ m: "backups" })).itens,
   /** a lista com o total ocupado e o limite deste aparelho */
   backupsTudo: () => pedir<Backups>({ m: "backups" }),
-  backupCriar: () => pedir<{ nome: string; bytes: number }>({ m: "backup_criar" }),
+  backupCriar: () => pedir<{ nome: string; bytes: number; pratica?: boolean }>({ m: "backup_criar" }),
+  /** Junta neste aparelho a prática guardada com o backup (nada do que já está aqui se perde).
+   *  Nulo: o backup não tem. Separado de `backupRestaurar`: a tela oferece um, outro ou os dois. */
+  backupRestaurarPratica: async (nome: string) => {
+    const { dados } = await pedirNovo<{ dados: string | null }>({ m: "backup_pratica_ler", nome });
+    return dados ? (await import("./pratica/armazem")).importarPratica(dados) : null;
+  },
   /** Funciona também sem coleção aberta (a tela de falha): aí a coleção que não abre fica
    *  guardada de lado, com outro nome (`guardada`), e `backup_anterior` vem nulo. */
   backupRestaurar: (nome: string) =>
@@ -365,6 +473,145 @@ export const nucleo = {
   },
 };
 let midiaAtiva = false;
+
+// ---------------------------------------------------------------- onda 2, pacote C1: os tipos
+
+export interface OpcoesExportar {
+  /** id do baralho (com os subbaralhos); sem ele e sem `busca`, a coleção inteira */
+  baralho?: number;
+  /** uma busca do Anki: só os cartões dela */
+  busca?: string;
+  formato: "apkg" | "txt";
+  /** levar o histórico e as datas (só no .apkg) */
+  agendamento?: boolean;
+  /** levar imagens e áudios (só no .apkg) */
+  midia?: boolean;
+}
+
+/** As colunas pelas quais a busca ordena. */
+export type Coluna =
+  | "criado" | "modificado" | "nota_modificada" | "frente" | "verso" | "primeiro_campo" | "baralho" | "tipo" | "modelo" | "vencimento"
+  | "intervalo" | "facilidade" | "dificuldade" | "estabilidade" | "lembranca" | "lapsos" | "revisoes" | "etiquetas" | "posicao";
+export interface Ordem { coluna?: Coluna; inversa?: boolean }
+
+export interface LinhaCartao {
+  id: number; note_id: number; deck_id: number; tipo_id: number;
+  /** texto corrido, sem HTML */
+  frente: string; verso: string;
+  baralho: string; tipo: string; modelo: string;
+  /** qual modelo (ou lacuna, ou parte da imagem), a partir de 0 */
+  ord: number;
+  /** cartão de imagem com partes escondidas */
+  oclusao: boolean;
+  estado: "novo" | "aprendendo" | "revisao" | "reaprendendo";
+  suspenso: boolean; adiado: boolean; marcado: boolean;
+  /** 0 = sem bandeira, 1 a 7 */
+  bandeira: number;
+  /** quando vence, pronto para a tela: "hoje", "em 3 dias", "há 2 dias", "novo, nº 12" */
+  vencimento: string;
+  /** o começo do dia (ou a hora, no aprendizado) em que vence; nulo nos novos */
+  vence_ms: number | null;
+  /** dias; 0 enquanto o cartão é novo ou está aprendendo */
+  intervalo: number;
+  /** % do SM-2 (250 = 250%); nula nos novos */
+  facilidade: number | null;
+  /** 0 a 100, só com o FSRS ligado e o cartão já estudado */
+  dificuldade: number | null;
+  lapsos: number; revisoes: number;
+  criado_ms: number; modificado_ms: number;
+  etiquetas: string[];
+}
+
+export type AcaoLote = "enterrar" | "suspender" | "reativar" | "bandeira" | "vencimento" | "zerar";
+export interface Lote {
+  (ids: number[], acao: "enterrar" | "suspender" | "reativar"): Promise<{ ok: boolean; cartoes: number }>;
+  /** 0 tira a bandeira; 1 vermelha, 2 laranja, 3 verde, 4 azul, 5 rosa, 6 turquesa, 7 roxa */
+  (ids: number[], acao: "bandeira", dados: { bandeira: number }): Promise<{ ok: boolean; cartoes: number }>;
+  /** a sintaxe do Anki: "3" (daqui a 3 dias), "1-7" (sorteado no intervalo), "5!" (muda também o intervalo) */
+  (ids: number[], acao: "vencimento", dados: { dias: string }): Promise<{ ok: boolean; cartoes: number }>;
+  /** volta a ser novo; `posicao`: no lugar de origem na fila; `contagens`: zera revisões e lapsos */
+  (ids: number[], acao: "zerar", dados?: { posicao?: boolean; contagens?: boolean }): Promise<{ ok: boolean; cartoes: number }>;
+}
+
+export interface CartaoInfo {
+  id: number; note_id: number;
+  baralho: string; baralho_origem: string | null; tipo: string; modelo: string; predefinicao: string;
+  criado_ms: number; primeira_ms: number | null; ultima_ms: number | null;
+  /** nulo nos novos, suspensos e adiados */
+  vence_ms: number | null;
+  /** a posição na fila dos novos */
+  posicao: number | null;
+  intervalo_dias: number; facilidade: number | null;
+  revisoes: number; lapsos: number;
+  media_s: number; total_s: number;
+  /** só com o FSRS: estabilidade em dias, dificuldade de 0 a 100, chance de lembrar hoje de 0 a 100 */
+  fsrs: { estabilidade: number; dificuldade: number; lembranca: number | null } | null;
+  /** do mais novo ao mais antigo; `nota` 0 = mudança à mão (sem botão) */
+  historico: { quando_ms: number; tipo: "aprender" | "revisar" | "reaprender" | "filtrado" | "manual" | "reagendado"; nota: number; intervalo_s: number; facilidade: number | null; tempo_s: number }[];
+}
+
+export interface LimitesHoje {
+  ok: boolean;
+  /** o limite que vale hoje */
+  novos: number; revisoes: number;
+  /** o limite de hoje foi posto à mão? */
+  novos_so_hoje: boolean; revisoes_so_hoje: boolean;
+  /** quantos ainda ficam de fora hoje, neste baralho e nos subbaralhos */
+  novos_segurados: number; revisoes_seguradas: number;
+}
+
+export interface NotaNova { campos: string[]; etiquetas?: string[] }
+
+export interface RelatorioMidia {
+  /** usados em cartões e ausentes da pasta */
+  faltando: string[];
+  /** as notas que usam os que faltam */
+  notas_faltando: number[];
+  sem_uso: string[];
+  tem_lixeira: boolean;
+}
+
+export interface TipoCompleto {
+  id: number; nome: string; cloze: boolean; oclusao: boolean; css: string;
+  /** quantas notas usam este tipo */
+  notas: number;
+  /** o campo pelo qual o navegador ordena (e que não pode sair) */
+  campo_ordem: number;
+  campos: { ord: number; nome: string }[];
+  modelos: { ord: number; nome: string; frente: string; verso: string }[];
+}
+/** `ord`: a posição de hoje (de `tipoLer`); sem ele, é novo. A ordem da lista é a ordem final, e
+ *  quem não vier na lista sai, com o conteúdo dele. */
+export interface MudancaTipo {
+  nome?: string; css?: string; campo_ordem?: number;
+  campos?: { ord?: number; nome: string }[];
+  modelos?: { ord?: number; nome: string; frente: string; verso: string }[];
+}
+export interface TrocaTipo {
+  de: { id: number; nome: string; campos: string[]; modelos: string[] };
+  para: { id: number; nome: string; campos: string[]; modelos: string[] };
+  campos: number[]; modelos: number[];
+}
+
+/** Exporta e devolve os bytes, prontos para `entregarArquivo` (noutro toque: o iPhone só abre a
+ *  folha de compartilhar dentro de um toque). O temporário do núcleo sai na hora. */
+export async function exportarArquivo(o: OpcoesExportar): Promise<{ nome: string; dados: Uint8Array; cartoes: number }> {
+  const r = await nucleo.exportar(o);
+  if (emPwa) return { nome: r.nome, dados: tirarTemporarioWasm(r.caminho), cartoes: r.cartoes };
+  const dados = new Uint8Array(r.bytes);
+  try {
+    for (let inicio = 0; inicio < r.bytes;) {
+      const p = await pedirNovo<{ dados: string }>({ m: "exportado_ler", nome: r.nome, inicio });
+      const pedaco = Uint8Array.from(atob(p.dados), (c) => c.charCodeAt(0));
+      if (!pedaco.length) throw new ErroNucleo("o arquivo exportado veio incompleto");
+      dados.set(pedaco, inicio);
+      inicio += pedaco.length;
+    }
+  } finally {
+    await pedirNovo({ m: "exportado_apagar", nome: r.nome }).catch(() => {});
+  }
+  return { nome: r.nome, dados, cartoes: r.cartoes };
+}
 
 // ---------------------------------------------------------------- importar .apkg e CSV
 // Rodada 3, pacote I (crates/ritfer-core/src/importar.rs). O arquivo vai ao núcleo em partes, em
@@ -403,7 +650,15 @@ export interface MetadadosCsv {
   alcance: "tipo" | "tipo_e_baralho";
   tipos: { id: number; nome: string; campos: string[] }[];
   baralhos: { id: number; nome: string }[];
+  /** as colunas (1 = a primeira) que não vão para lugar nenhum com este mapa: a tela mostra */
+  colunas_sobrando?: number[];
+  /** a primeira linha parece ser o cabeçalho ("Termo", "Definição"...) */
+  cabecalho_provavel?: boolean;
 }
+
+/** Uma coluna nova feita de outras. `campo`: o nome dela; `colunas`: quais (1 = a primeira), na
+ *  ordem; `rotular`: cada parte com o nome da coluna de origem na frente ("Onde fica: ..."). */
+export interface JuntarColunas { campo: string; colunas: number[]; rotular?: boolean }
 
 /** As escolhas da tela para importar a planilha. */
 export interface EscolhasCsv {
@@ -452,6 +707,12 @@ export const importacao = {
   /** Lê a planilha de novo com outro separador, tipo de nota ou baralho (o Anki refaz o mapeamento). */
   csvMetadados: (nome: string, opcoes: { delimitador?: Delimitador; tipo_id?: number; baralho_id?: number; html?: boolean } = {}) =>
     pedir<MetadadosCsv>({ m: "csv_metadados", nome, ...opcoes }),
+  /** Reescreve a planilha enviada: sem a primeira linha e com colunas juntas num campo só (a coluna
+   *  nova fica no lugar da primeira que entrou nela). Devolve os metadados do arquivo preparado e o
+   *  `nome` dele: é esse nome que vai em `csvMetadados`, `csv` e `descartar`. A planilha enviada
+   *  fica intacta: preparar de novo parte sempre dela (passe sempre o nome de `enviar`). */
+  csvPreparar: (nome: string, o: { pular_primeira?: boolean; juntar?: JuntarColunas[]; delimitador?: Delimitador; tipo_id?: number }) =>
+    pedirNovo<MetadadosCsv & { nome: string; linhas: number }>({ m: "csv_preparar", nome, ...o }),
   csv: (nome: string, escolhas: EscolhasCsv) => pedir<ResumoImportacao>({ m: "importar_csv", nome, ...escolhas }),
   /** A pessoa desistiu: o temporário sai do aparelho. */
   descartar: (nome: string) => pedir<{ ok: boolean }>({ m: "importar_descartar", nome }),
@@ -520,16 +781,15 @@ export const navegador = {
       campos, etiquetas,
     }),
   /** uma página da busca: `limite` linhas a partir de `inicio` */
-  buscarPagina: async (busca: string, inicio: number, limite: number) => {
-    const r = await pedir<Busca & { inicio?: number }>({ m: "buscar", busca, limite, inicio });
-    const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
-    r.itens = r.itens.map((i) => ({ ...i, pergunta: limpar(i.pergunta), resposta: limpar(i.resposta),
+  buscarPagina: async (busca: string, inicio: number, limite: number, ordem: Ordem = {}) => {
+    const r = await pedir<Busca & { inicio?: number }>({ m: "buscar", busca, limite, inicio, ...ordem });
+    r.itens = r.itens.map((i) => ({ ...i, pergunta: formulasNaLinha(limpar(i.pergunta)), resposta: formulasNaLinha(limpar(i.resposta)),
                                      baralho: limpar(i.baralho), vence: limpar(i.vence),
                                      intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));
     return r;
   },
   /** os ids de todos os resultados, sem as linhas ("Selecionar todos") */
-  buscarIds: (busca: string) => pedir<{ total: number; por: "cartao" | "nota"; ids: number[] }>({ m: "buscar", busca, so_ids: true }),
+  buscarIds: (busca: string, ordem: Ordem = {}) => nucleo.buscarIds(busca, ordem),
   /** só conta: quantas notas e quantos cartões (os irmãos também saem) */
   excluirPrevia: (alvo: Alvo) => pedirNovo<{ notas: number; cartoes: number }>({ m: "notas_excluir", ...alvo, previa: true }),
   excluir: (alvo: Alvo) => pedirNovo<{ ok: boolean; notas: number; cartoes: number }>({ m: "notas_excluir", ...alvo }),
@@ -547,9 +807,10 @@ export const navegador = {
 
 /** O motivo de um backup, que vem no fim do nome (ritfer-AAAAMMDD-HHMMSS[-N]-motivo.colpkg). */
 export function motivoDoBackup(nome: string): string {
-  const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar|antes-de-importar)\.colpkg$/)?.[1];
+  const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar|antes-de-importar|antes-de-verificar)\.colpkg$/)?.[1];
   return { manual: "Criado por você", "antes-da-completa": "Antes da sincronização completa",
-           "antes-de-restaurar": "Antes de restaurar", "antes-de-importar": "Antes de importar" }[m ?? ""] ?? "Backup";
+           "antes-de-restaurar": "Antes de restaurar", "antes-de-importar": "Antes de importar",
+           "antes-de-verificar": "Antes de verificar a coleção" }[m ?? ""] ?? "Backup";
 }
 
 /** Uma coleção que não abriu e ficou guardada de lado quando um backup foi restaurado. */

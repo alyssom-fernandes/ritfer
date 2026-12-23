@@ -5,7 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import type { Snippet } from "svelte";
+  import { getContext, onMount, type Snippet } from "svelte";
 
   let { numero, titulo, feitas, certas = 0, total = 0, rever = [], children, acoes }: {
     /** o resultado em destaque: "7 de 8" */
@@ -17,6 +17,15 @@
     rever?: string[];
     children?: Snippet; acoes?: Snippet;
   } = $props();
+  // aberto pela Trilha: o fim leva ao próximo passo dela, sem voltar para procurar
+  const origem = getContext<{ proximo?: () => Promise<{ nome: string; ir: () => void } | null> } | undefined>("ritfer:origem-exercicio");
+  let seguinte = $state<{ nome: string; ir: () => void } | null>(null);
+  onMount(() => {
+    let vivo = true;
+    // o resultado desta rodada ainda está sendo gravado quando o fim aparece
+    const t = setTimeout(() => void origem?.proximo?.().then((x) => { if (vivo) seguinte = x; }).catch(() => {}), 300);
+    return () => { vivo = false; clearTimeout(t); };
+  });
   const pecas = $derived(feitas ?? Array.from({ length: total }, (_, k) => k < certas));
   /** poucas peças ficam grandes; muitas, em fileiras de oito */
   const colunas = $derived(pecas.length <= 5 ? pecas.length : pecas.length <= 10 ? Math.ceil(pecas.length / 2) : 8);
@@ -34,7 +43,7 @@
     {/if}
     {#if children}<div class="texto">{@render children()}</div>{/if}
   </div>
-  {#if acoes}<div class="acoes-fim">{@render acoes()}</div>{/if}
+  {#if acoes}<div class="acoes-fim">{@render acoes()}{#if seguinte}<button class="v-contorno" onclick={seguinte.ir}>Próximo passo: {seguinte.nome}</button>{/if}</div>{/if}
 </section>
 
 <style>

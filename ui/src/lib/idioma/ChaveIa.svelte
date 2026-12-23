@@ -4,7 +4,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { apagarChaveIa, gravarChaveIa, lerChaveIa, MODELO } from "./ia";
+  import { apagarChaveIa, gravarChaveIa, lerChaveIa } from "./ia";
 
   let tem = $state(!!lerChaveIa());
   let nova = $state("");
@@ -22,12 +22,7 @@
 
 <section class="bloco" aria-labelledby="t-ia">
   <h2 id="t-ia" class="repete">IA (opcional)</h2>
-  <p class="linha-estado">
-    Com uma chave, a fábrica de cartões pede frases simples quando o acervo não tem a palavra, e a prática de inglês ganha
-    as ferramentas de IA: explicar um erro ou uma frase, corrigir um texto seu, conversar e montar diálogos. O Ritfer usa a
-    Groq ({MODELO}), que tem uso grátis com limite diário; crie a sua chave em console.groq.com. Vai para a Groq só o que
-    você pede em cada ferramenta (a palavra, a frase ou o texto que você escreveu), nunca a sua coleção.
-  </p>
+  <p class="linha-estado">Explica erros, corrige os seus textos e conversa em inglês. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Criar uma chave grátis na Groq</a></p>
   {#if tem}
     <p class="nota">Chave guardada neste aparelho.</p>
     <button class="discreto" onclick={apagar}>Apagar a chave</button>
@@ -37,7 +32,7 @@
       <button type="submit" disabled={!nova.trim()}>Guardar a chave</button>
     </form>
   {/if}
-  <p class="nota">A chave fica só neste aparelho e não vai para a coleção nem para o AnkiWeb. Segundo a política da Groq, os pedidos não são usados para treinar modelos; confira os termos atuais antes de usar.</p>
+  <p class="nota">A chave fica só neste aparelho. Vai para a Groq só o que você pede, nunca os seus cartões.</p>
 </section>
 
 <style>
@@ -47,4 +42,5 @@
   button:disabled { opacity: 0.5; }
   .nota { color: var(--grafite); font-size: var(--t-1); }
   .linha-estado { color: var(--grafite); max-width: 62ch; }
+  .linha-estado a { display: inline-block; padding: 10px 0; color: var(--tinta); text-decoration-color: var(--ritmo); text-underline-offset: 3px; }
 </style>

@@ -3,14 +3,15 @@
   (FaceCartao.svelte). O verso é uma folha inteira parada quase toda fora, à direita: o que se vê
   dela na pergunta é a dobra. Ao revelar, a folha desliza até cobrir a frente.
   Para ficar liso no celular, só se anima deslocamento e opacidade, que a placa de vídeo faz sem
-  redesenhar; a borda diagonal é fixa na folha. E o verso é desenhado assim que a frente fica
-  pronta, antes do toque (menos no cartão de digitar, que espera a comparação).
+  redesenhar; a borda diagonal é fixa na folha. E o verso é desenhado junto com a frente, antes do
+  toque (menos no cartão de digitar, que espera a comparação).
   Cartão com modelo personalizado fica em fundo neutro, porque a cor dele foi feita para isso.
 -->
 <script lang="ts">
   import FaceCartao from "./FaceCartao.svelte";
   import { visualDeFabrica, type Cores } from "./cartao";
-  import type { Cartao } from "./nucleo";
+  import AmpliarImagem from "./AmpliarImagem.svelte";
+  import { nucleo, type Cartao } from "./nucleo";
   import { tema } from "./tema.svelte";
 
   // A linha "Já voltou N vezes" saiu do pé do cartão (22/12/2026, pedido do dono: tirava o foco
@@ -23,6 +24,22 @@
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
   } = $props();
+
+  // fora do estudo (Consultar) não há o que digitar: a marca {{type:Campo}} vira a resposta, e não
+  // "[[type:Verso]]" na tela
+  const MARCA = /\[\[type:[^\]]*\]\]/g;
+  let comResposta = $state.raw<{ id: number; verso: string } | null>(null);
+  $effect(() => {
+    const c = cartao;
+    if (c.digitar || c.verso.search(MARCA) < 0) return;
+    nucleo.comparar(c.id, "").then((r) => (comResposta = { id: c.id, verso: r.verso })).catch(() => {});
+  });
+  const visto = $derived.by(() => {
+    if (cartao.verso.search(MARCA) < 0 && cartao.frente.search(MARCA) < 0) return cartao;
+    const verso = comResposta?.id === cartao.id ? comResposta.verso : cartao.verso;
+    return { ...cartao, frente: cartao.frente.replace(MARCA, ""), verso: verso.replace(MARCA, "") };
+  });
+  let ampliada = $state<string | null>(null);
 
   const ritfer = $derived(visualDeFabrica(cartao.css));
   /** as cores de cada face, lidas de tokens.css */
@@ -39,12 +56,9 @@
   });
 
   let alturaFrente = $state(200), alturaVerso = $state(200);
-  let frentePronta = $state(false), versoPronto = $state(false);
-  // depois que a troca de cartão termina, para as duas coisas não disputarem o processador
-  let espera: ReturnType<typeof setTimeout> | undefined;
-  function adiantarVerso() { clearTimeout(espera); espera = setTimeout(() => (frentePronta = true), 460); }
-  $effect(() => () => clearTimeout(espera));
-  const montarVerso = $derived(revelado || (frentePronta && !cartao.digitar));
+  let versoPronto = $state(false);
+  // as duas faces juntas: esperar a frente deixava os botões de nota na tela antes da resposta
+  const montarVerso = $derived(revelado || !cartao.digitar);
   $effect(() => { if (!montarVerso) versoPronto = false; });
   const virado = $derived(revelado && versoPronto);
   const altura = $derived(virado ? alturaVerso : alturaFrente);
@@ -52,18 +66,19 @@
 
 <div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px">
   <div class="face frente">
-    <FaceCartao {cartao} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} encaixar={cheio} bind:altura={alturaFrente} {ontocar} onpronto={adiantarVerso} />
+    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} encaixar={cheio} bind:altura={alturaFrente} {ontocar} onampliar={(h) => (ampliada = h)} />
   </div>
   <div class="verso">
     <div class="folha-verso">
       {#if montarVerso}
-        <FaceCartao {cartao} lado="verso" {ritfer} cores={cores.verso} ativo={virado} bind:altura={alturaVerso} onpronto={() => (versoPronto = true)} />
+        <FaceCartao cartao={visto} lado="verso" {ritfer} cores={cores.verso} ativo={virado} bind:altura={alturaVerso} onampliar={(h) => (ampliada = h)} onpronto={() => (versoPronto = true)} />
       {/if}
     </div>
     <i class="lombada" aria-hidden="true"></i>
     <i class="dobra" aria-hidden="true"></i>
   </div>
 </div>
+{#if ampliada !== null}<AmpliarImagem html={ampliada} onfechar={() => (ampliada = null)} />{/if}
 
 <style>
   .palco {

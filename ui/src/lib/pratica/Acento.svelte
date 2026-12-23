@@ -10,9 +10,12 @@
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import Fim from "./Fim.svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import { embaralhar } from "./conteudo";
   import { registrar } from "./armazem";
-  import { falar, temVoz } from "../voz";
+  import { ouvir as ouvirFala, parar, temVozNaLingua } from "./audio";
+  import { ondeInstalarVoz } from "../voz";
+  import { onDestroy } from "svelte";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -53,26 +56,36 @@
   const atual = $derived(fila[i]);
   const palavra = (p: { en: string[] }) => p.en.join("");
 
-  function ouvir() { if (atual) void falar([{ texto: palavra(atual), lang: "en-US" }], 0.85); }
-  $effect(() => { if (atual && escolha === null) ouvir(); });
+  // sem voz em inglês, a pergunta seria sobre uma palavra que não se ouviu
+  let voz = $state<boolean | null>(null);
+  void temVozNaLingua().then((v) => (voz = v));
+  onDestroy(parar);
+  function ouvir() { if (atual) void ouvirFala(null, palavra(atual), 0.85); }
+  $effect(() => { if (voz && atual && escolha === null) ouvir(); });
+  // as que têm resposta: a pulada, sem som, fica fora da conta
+  let respondidas = $state(0);
   async function escolher(n: number) {
-    if (escolha !== null || !atual) return;
+    if (escolha !== null || !atual || semSom.motivo) return;
     escolha = n;
     const ok = n === atual.forte;
+    respondidas++;
     if (ok) acertos++;
     await registrar({ tipo: "acento", item: palavra(atual), ok });
   }
   function proximo() { escolha = null; i++; }
-  function outra() { fila = embaralhar(PALAVRAS).slice(0, RODADA); i = 0; acertos = 0; escolha = null; }
+  function outra() { fila = embaralhar(PALAVRAS).slice(0, RODADA); i = 0; acertos = 0; respondidas = 0; escolha = null; }
 </script>
 
-<Exercicio titulo="Acento dos cognatos" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
+<Exercicio titulo="Acento dos cognatos" {onvoltar} pular={voz && atual && escolha === null ? proximo : undefined} progresso={atual && voz ? `${i + 1} de ${fila.length}` : ""}
   dica="Palavras parecidas com o português costumam levar o acento em outra sílaba. Ouça, escolha a sílaba forte e repita em voz alta, exagerando a forte e engolindo as fracas.">
-  {#if !temVoz()}
+  {#if voz === null}
+    <p class="v-traducao" aria-busy="true">Procurando a voz em inglês…</p>
+  {:else if !voz}
     <div>
-      <h2 class="v-pergunta">Falta a voz do sistema</h2>
-      <p class="v-explica">Este exercício usa a voz em inglês do aparelho, que não está disponível neste navegador.</p>
+      <h2 class="v-pergunta">Falta uma voz em inglês</h2>
+      <p class="v-explica">Este exercício lê as palavras com a voz do aparelho, e ele não tem nenhuma em inglês. {ondeInstalarVoz()}</p>
     </div>
+    <button class="v-contorno" onclick={onvoltar}>Voltar</button>
   {:else if atual}
     <Mesa retorno={escolha !== null ? { estado: escolha === atual.forte ? "certo" : "quase", titulo: escolha === atual.forte ? "Certo" : `Você marcou “${atual.en[escolha]}”`, anuncio: `A sílaba forte é ${atual.en[atual.forte]}.`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
       {#snippet frente()}
@@ -92,7 +105,7 @@
       {#snippet extra()}<button class="botao" onclick={ouvir}>Ouvir de novo</button>{/snippet}
     </Mesa>
   {:else}
-    <Fim numero="{acertos} de {fila.length}" titulo="sílabas certas" certas={acertos} total={fila.length}>
+    <Fim numero="{acertos} de {respondidas}" titulo="sílabas certas" certas={acertos} total={respondidas}>
       {#snippet acoes()}
         <button class="v-grande" onclick={outra}>Outra rodada</button>
         <button class="v-quieto" onclick={onvoltar}>Voltar</button>

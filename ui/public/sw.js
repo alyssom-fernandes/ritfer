@@ -25,9 +25,10 @@ const LEMBRETE = "ritfer-lembrete-v1";
  *  206 Partial Content (sem isso, o player não deixa avançar no áudio offline). */
 async function comFaixa(pedido, inteira) {
   const faixa = pedido.headers.get("range");
-  if (!faixa) return inteira;
+  const m = faixa && /^bytes=(\d*)-(\d*)$/.exec(faixa.trim());
+  // sem trecho, ou com um formato que não se atende (vários trechos): o arquivo inteiro
+  if (!m || (!m[1] && !m[2])) return inteira;
   const corpo = await inteira.blob();
-  const m = /bytes=(\d*)-(\d*)/.exec(faixa);
   const total = corpo.size;
   let ini = m && m[1] ? Number(m[1]) : 0;
   let fim = m && m[2] ? Number(m[2]) : total - 1;
@@ -44,11 +45,25 @@ async function comFaixa(pedido, inteira) {
     },
   });
 }
+/** Um áudio de verdade: inteiro e não a página do app (no Cloudflare, um arquivo que não existe
+ *  volta como o index.html, com 200). */
+const ehAudio = (r) => r.status === 200 && !/^text\//i.test(r.headers.get("Content-Type") || "");
 async function audio(pedido) {
-  const guardado = await caches.open(AUDIO).then((c) => c.match(pedido.url));
-  if (guardado) return comFaixa(pedido, guardado);
-  try { return await fetch(pedido); }
-  catch { return new Response("sem internet e sem este áudio baixado", { status: 504 }); }
+  const c = await caches.open(AUDIO);
+  const guardado = await c.match(pedido.url);
+  if (guardado) {
+    if (ehAudio(guardado)) return comFaixa(pedido, guardado);
+    // uma versão antiga guardou a página no lugar do áudio: sai, e vale o da internet
+    await c.delete(pedido.url).catch(() => {});
+  }
+  try {
+    // sem o Range: o Cloudflare não atende trecho de arquivo e manda o arquivo inteiro, com 200, e
+    // o player (o do iPhone sempre) espera o trecho que pediu. Quem corta é o app.
+    const r = await fetch(pedido.url, { credentials: "same-origin", signal: pedido.signal });
+    if (r.status !== 200) return r;
+    if (!ehAudio(r)) return new Response("este áudio não está mais no ar", { status: 404 });
+    return await comFaixa(pedido, r);
+  } catch { return new Response("sem internet e sem este áudio baixado", { status: 504 }); }
 }
 
 function paraBase64(bytes) {
@@ -65,13 +80,17 @@ function deBase64(texto) {
 async function telaAnki(pedido, metodo) {
   // a janela de cima (a interface), nunca a própria tela do Anki, que está num iframe
   const janelas = await self.clients.matchAll({ type: "window" });
-  const app = janelas.find((c) => c.frameType === "top-level" && !/^\/(graphs|deck-options\/)/.test(new URL(c.url).pathname));
-  if (!app) return new Response("o Ritfer não está aberto", { status: 503 });
+  const apps = janelas.filter((c) => c.frameType === "top-level" && !/^\/(graphs|deck-options\/)/.test(new URL(c.url).pathname));
+  if (!apps.length) return new Response("o Ritfer não está aberto", { status: 503 });
   const dados = paraBase64(new Uint8Array(await pedido.arrayBuffer()));
+  // com duas janelas, só uma tem o núcleo; a que espera a vez responde { outra: true }
   const r = await new Promise((ok) => {
-    const canal = new MessageChannel();
-    canal.port1.onmessage = (e) => ok(e.data);
-    app.postMessage({ tipo: "tela_anki", metodo, dados }, [canal.port2]);
+    let faltam = apps.length;
+    for (const app of apps) {
+      const canal = new MessageChannel();
+      canal.port1.onmessage = (e) => { if (!e.data.outra) ok(e.data); else if (!--faltam) ok({ erro: "o Ritfer está esperando a vez" }); };
+      app.postMessage({ tipo: "tela_anki", metodo, dados }, [canal.port2]);
+    }
     setTimeout(() => ok({ erro: "o núcleo não respondeu" }), 60000);
   });
   if (r.erro) return new Response(r.erro, { status: 500, headers: { "Content-Type": "text/plain; charset=utf-8" } });

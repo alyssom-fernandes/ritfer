@@ -1,0 +1,645 @@
+// Ritfer: o estudo e os exercícios pela interface: toque duplo, contagem do que falta, avisos no lugar,
+// rever os errados, resposta digitada, imagem com partes, fórmulas, falta de rede, microfone e fim.
+// Uso: node tools/regressao-estudo.mjs [URL do app de desenvolvimento]
+//   RITFER_LARGURAS=390 só o celular; RITFER_SO="toque duplo,fórmula" só os casos com esses textos no nome.
+// Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro cria baralhos e responde cartões.
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+import { join } from "node:path";
+import { motor } from "./motor.mjs";
+
+const FOTOS = process.env.RITFER_FOTOS;
+const SO = (process.env.RITFER_SO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
+const pedir = async (corpo) => {
+  const r = await (await fetch(`${URL0}/ritfer`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })).json();
+  if (r.erro) throw new Error(r.erro);
+  return r;
+};
+const marca = `e${Date.now().toString(36)}`;
+const FORMULAS = [
+  ["\\(DC = FC \\times VS\\)"], ["\\(x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}\\)"], ["\\[\\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}\\]"], ["\\(\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}\\)"],
+  ["\\[\\begin{pmatrix} a &amp; b \\\\ c &amp; d \\end{pmatrix}\\]"], ["\\(\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1\\)"], ["\\[f(x) = \\begin{cases} 1 &amp; x &gt; 0 \\\\ 0 &amp; x \\le 0 \\end{cases}\\]"], ["\\(E = mc^2\\)"],
+  ["\\(\\vec{F} = m\\vec{a}\\)"], ["\\(\\Delta x \\, \\Delta p \\geq \\frac{\\hbar}{2}\\)"], ["\\[\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}\\]"], ["\\(v = \\sqrt{\\frac{2GM}{r}}\\)"], ["\\(\\ce{2H2 + O2 -> 2H2O}\\)"],
+  ["\\(\\ce{H2SO4}\\)"], ["\\(\\ce{Fe^{3+} + 3OH- -> Fe(OH)3 v}\\)"], ["\\(\\ce{N2 + 3H2 <=> 2NH3}\\)"], ["<anki-mathjax>pH = -\\log[\\ce{H+}]</anki-mathjax>"], ["<anki-mathjax block=\"true\">PV = nRT</anki-mathjax>"],
+  ["[$]a^2 + b^2 = c^2[/$]"], ["[latex]$$\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I$$[/latex]"],
+];
+const SVG_IMG = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#cde"/><circle cx="250" cy="250" r="120" fill="#69c"/><rect x="480" y="320" width="200" height="140" fill="#c96"/></svg>`).toString("base64");
+
+const b = await motor.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+let falhas = 0, feitos = 0;
+const nomesCriados = [];
+const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
+for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
+  const cel = w < 720;
+  const erros = [];
+  let p;
+  /** uma página nova, com o armazenamento limpo; `antes` roda nela antes do app */
+  const abrir = async (antes, extra = {}) => {
+    await p?.context().close();
+    const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: cel, isMobile: cel, permissions: ["microphone"], ...extra });
+    p = await c.newPage();
+    p.setDefaultTimeout(8000);
+    p.on("pageerror", (e) => erros.push(e.message));
+    if (antes) await p.addInitScript(antes);
+    await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
+    await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
+  };
+  const espera = (ms) => p.waitForTimeout(ms);
+  const item = async (nome, fn) => {
+    if (SO.length && !SO.some((s) => nome.includes(s))) return;
+    feitos++;
+    try {
+      const antes = erros.length;
+      const r = await fn();
+      if (r) throw new Error(r);
+      if (erros.length > antes) throw new Error(`erro de script: ${erros.at(-1)}`);
+      console.log(`ok     ${w} ${nome}`);
+    } catch (e) {
+      falhas++; console.log(`FALHOU ${w} ${nome}: ${String(e.message ?? e).split("\n").slice(0, 3).join(" ").slice(0, 300)}`);
+      if (FOTOS) await p?.screenshot({ path: join(FOTOS, `falha-${w}-${nome.replace(/[^\p{L}\d]+/gu, "-").slice(0, 60)}.png`) }).catch(() => {});
+    }
+  };
+  let n = 0;
+  /** um baralho só deste caso, com estes cartões, já aberto no estudo */
+  const estudar = async (cartoes, tipo = "basico") => {
+    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13"
+    nomesCriados.push(nome);
+    for (const [f, v] of cartoes) await pedir({ m: "nota_criar", baralho: nome, frente: f, verso: v, etiquetas: [], tipo });
+    await entrar(nome);
+    return nome;
+  };
+  const noBaralho = async (nome) => {
+    await p.click("[data-tela=baralhos]:visible");
+    await p.locator(".baralho", { hasText: nome }).click();
+    // a folha abre debaixo do dedo: um clique imediato no mesmo lugar é o segundo toque, e é engolido
+    await espera(400);
+  };
+  const entrar = async (nome) => { await noBaralho(nome); await p.click("dialog button:has-text('Estudar agora')"); await p.waitForSelector(".mostrar, .digitar"); await verso(); };
+  /** o quadro com o texto da face à vista */
+  const quadro = (lado) => p.frameLocator(`.cartao:last-of-type iframe[title="${lado === "verso" ? "Resposta" : "Pergunta"} do cartão"]`).last();
+  const verso = () => espera(500);
+  const revelar = async () => { await p.click(".mostrar"); await p.waitForSelector(".notas"); await espera(400); };
+  const dois = async (sel, ms = 90) => {
+    const c = await p.locator(sel).first().boundingBox(), x = c.x + c.width / 2, y = c.y + c.height / 2;
+    const toque = () => (cel ? p.touchscreen.tap(x, y) : p.mouse.click(x, y));
+    await toque(); await espera(ms); await toque();
+  };
+  const praticar = async (nome) => {
+    await p.click("[data-tela=ler]:visible");
+    await p.locator("[role=radio], [role=tab], button", { hasText: /^Praticar$/ }).first().click();
+    await p.waitForSelector("details .ex, .ex");
+    const ex = p.locator(".ex", { hasText: nome }).first();
+    if (!(await ex.isVisible())) { await p.locator("details", { has: ex }).locator("summary").click(); await espera(400); }
+    await ex.click();
+    await p.waitForSelector(".v-ex");
+    await espera(400);
+  };
+  const eventos = () => p.evaluate(() => new Promise((ok) => {
+    const r = indexedDB.open("ritfer-pratica");
+    r.onerror = () => ok([]);
+    r.onsuccess = () => { try { const q = r.result.transaction("eventos").objectStore("eventos").getAll(); q.onsuccess = () => ok(q.result); q.onerror = () => ok([]); } catch { ok([]); } };
+  }));
+  const caixa = (sel) => p.locator(sel).first().boundingBox();
+
+  await item("toque duplo em Mostrar resposta não responde", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    await dois(".mostrar"); await espera(700);
+    if (!(await p.locator(".notas").count())) return "o cartão não ficou na resposta";
+    const r = await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 });
+    return r.total ? "o segundo toque respondeu" : "";
+  });
+  await item("toque duplo numa nota responde uma vez só", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    await revelar(); await espera(400);
+    await dois(".nota[data-nota='4']"); await espera(900);
+    if (await p.locator(".notas").count()) return "o segundo toque revelou o cartão seguinte";
+    return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total === 1 ? "" : "respondeu mais de um cartão";
+  });
+  await item("tecla segurada mostra a resposta e não responde", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"]]);
+    // com o foco no botão, cada repetição de Enter é um clique do próprio navegador
+    await p.locator(".mostrar").focus();
+    for (let k = 0; k < 3; k++) await p.keyboard.down("Enter");
+    await espera(450);
+    for (let k = 0; k < 5; k++) { await p.evaluate(() => document.activeElement === document.body && document.querySelector(".nota[data-nota='3']")?.focus()); await p.keyboard.down("Enter"); }
+    await p.keyboard.up("Enter"); await espera(500);
+    return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total ? "respondeu" : (await p.locator(".notas").count()) ? "" : "não mostrou a resposta";
+  });
+  await item("toque duplo na folha não atravessa para o que está embaixo", async () => {
+    await abrir();
+    await p.evaluate(() => {
+      window.__c = [];
+      const a = document.createElement("button"), c = document.createElement("button");
+      const s = "position:fixed;left:40px;top:300px;width:200px;height:60px;";
+      a.style.cssText = s + "z-index:9999"; c.style.cssText = s + "z-index:9998";
+      a.textContent = "Fechar"; c.textContent = "Embaixo"; a.id = "tt-a"; c.id = "tt-c";
+      a.onclick = () => { window.__c.push("a"); a.remove(); }; c.onclick = () => window.__c.push("c");
+      document.body.append(c, a);
+    });
+    await dois("#tt-a"); await espera(200);
+    const r = (await p.evaluate(() => window.__c)).join("");
+    await espera(500); await p.click("#tt-c");
+    const depois = (await p.evaluate(() => window.__c)).join("");
+    return r !== "a" ? `os toques deram ${r}` : depois !== "ac" ? "o toque seguinte, de propósito, não passou" : "";
+  });
+  await item("toque rápido em + e − continua valendo", async () => {
+    await abrir();
+    await p.evaluate(() => { const d = document.createElement("div"); d.className = "v-ex"; d.innerHTML = '<div class="v-numero" style="position:fixed;left:40px;top:300px;z-index:9999"><button id="mais">+</button></div>'; window.__n = 0; document.body.append(d); document.getElementById("mais").onclick = () => window.__n++; });
+    await dois("#mais"); await espera(100);
+    const v = await p.evaluate(() => window.__n);
+    return v === 2 ? "" : `contou ${v}`;
+  });
+
+  await item("o que falta: três números, sem total que cresce, e a barra não volta", async () => {
+    await abrir();
+    await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    const ler = () => p.evaluate(() => ({ t: document.querySelector(".trilho .n").textContent, f: Number(/scaleX\(([\d.e-]+)\)/.exec(document.querySelector(".trilho .fio i")?.style.transform ?? "")?.[1] ?? NaN), v: document.querySelector(".trilho").getAttribute("aria-valuetext") }));
+    let antes = await ler();
+    if (antes.t !== "3 novos") return `no começo diz "${antes.t}"`;
+    for (const nota of [1, 1, 3, 1, 3]) {
+      await revelar(); await p.click(`.nota[data-nota="${nota}"]`); await espera(700);
+      if (!(await p.locator(".trilho").count())) break;
+      const a = await ler();
+      if (/\d+ de \d+/.test(a.t)) return `diz "${a.t}"`;
+      if (!(a.f >= antes.f)) return `a barra voltou de ${antes.f} para ${a.f}`;
+      if (!/^Faltam? .*(novo|aprendendo|rever)/.test(a.v)) return `o leitor de tela ouve "${a.v}"`;
+      antes = a;
+    }
+    return antes.f > 0 ? "" : "a barra não andou";
+  });
+  await item("aviso não tapa as notas", async () => {
+    await abrir();
+    await estudar([["Um", "1"], ["Dois", "2"]]);
+    await revelar(); await p.keyboard.press("*"); await p.waitForSelector(".aviso"); await espera(300);
+    const a = await caixa(".aviso"), notas = await caixa(".notas");
+    return a.y + a.height <= notas.y + 0.5 ? "" : `o aviso (até ${Math.round(a.y + a.height)}) passa das notas (de ${Math.round(notas.y)})`;
+  });
+  await item("resposta gravada com o próximo cartão falhando: diz a verdade", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"]]);
+    let falhar = true;
+    await p.route("**/ritfer", async (r) => {
+      const m = JSON.parse(r.request().postData() ?? "{}").m;
+      if (m === "responder") { const x = await r.fetch(), j = await x.json(); return r.fulfill({ json: { ...j, proximo: null } }); }
+      if (m === "fila" && falhar) return r.fulfill({ json: { erro: "teste: a fila falhou" } });
+      return r.continue();
+    });
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700);
+    const t = await p.locator(".estudo").innerText();
+    if (/não foi gravada/.test(t)) return "diz que não foi gravada, e foi";
+    if (!/foi gravada/.test(t)) return "não diz que a resposta foi gravada";
+    falhar = false;
+    await p.click("button:has-text('Tentar de novo')"); await p.waitForSelector(".mostrar");
+    return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total === 1 ? "" : "a resposta não está no núcleo";
+  });
+  await item("frente e verso prontos juntos", async () => {
+    await abrir();
+    await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    await revelar(); await espera(300);
+    // medido dentro da página, a cada quadro, desde que o cartão novo entra (sem esperar a saída do outro)
+    const d = await p.evaluate(() => new Promise((ok) => {
+      const velho = document.querySelector(".cena .cartao"); let frente = 0; const fim = performance.now() + 5000;
+      const olhar = () => {
+        const novo = [...document.querySelectorAll(".cena .cartao")].find((c) => c !== velho), agora = performance.now();
+        if (novo && !frente && novo.querySelector(".frente .quadro.aparece")) frente = agora;
+        if (frente && novo?.querySelector(".folha-verso .quadro.aparece")) return ok(Math.round(agora - frente));
+        if (agora > fim) return ok(5000);
+        requestAnimationFrame(olhar);
+      };
+      document.querySelector(".nota[data-nota='4']").click(); olhar();
+    }));
+    return d < 250 ? "" : `o verso ficou pronto ${d} ms depois da frente`;
+  });
+  await item("fim: diz o que errei e deixa rever agora", async () => {
+    await abrir();
+    const nome = await estudar([["Capital da França", "Paris"], ["Capital da Itália", "Roma"]]);
+    for (let k = 0; k < 14 && !(await p.locator(".fim").count()); k++) {
+      await revelar(); await p.click(`.nota[data-nota="${k === 0 ? 1 : 4}"]`); await espera(700);
+    }
+    const lista = await p.locator(".errados li").allInnerTexts();
+    if (lista.length !== 1) return `a lista dos errados tem ${lista.length}`;
+    if (!/^Capital da .+\n+(Paris|Roma)$/.test(lista[0].trim())) return `a lista não diz a pergunta e a resposta: ${lista[0]}`;
+    const rev = async () => (await pedir({ m: "historico", dias: 1 })).dias.reduce((s, d) => s + d.revisoes, 0);
+    const antes = await rev();
+    await p.click("button:has-text('Rever agora')"); await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
+    await p.click(".rever button:has-text('Ainda não')"); await espera(500);
+    await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
+    await p.click(".rever button:has-text('Lembrei')"); await espera(400);
+    if (!(await p.locator(".fim h1").count())) return "não voltou ao fim";
+    return (await rev()) === antes ? "" : `contou como revisão em ${nome}`;
+  });
+  await item("teclas I e Ctrl+Delete", async () => {
+    await abrir();
+    await estudar([["Um", "1"], ["Dois", "2"]]);
+    await p.route("**/ritfer", async (r) => {
+      const c = JSON.parse(r.request().postData() ?? "{}");
+      if (c.m === "cartao_info") return r.fulfill({ json: { id: 1, note_id: 1, baralho: "Teste", baralho_origem: null, tipo: "Básico", modelo: "Cartão 1", predefinicao: "", criado_ms: Date.now(), primeira_ms: null, ultima_ms: null, vence_ms: null, posicao: 1, intervalo_dias: 0, facilidade: null, revisoes: 0, lapsos: 0, media_s: 0, total_s: 0, fsrs: null, historico: [] } });
+      if (c.m === "notas_excluir") return r.fulfill({ json: c.previa ? { notas: 1, cartoes: 2 } : { ok: true, notas: 1, cartoes: 2 } });
+      return r.continue();
+    });
+    await p.keyboard.press("i"); await p.waitForSelector("dialog .info");
+    if (!/Esquecido/.test(await p.locator("dialog").innerText())) return "faltam as informações";
+    await p.keyboard.press("Escape"); await espera(400);
+    if (await p.locator("dialog[open]").count()) return "o Esc não fechou as informações";
+    await p.keyboard.press("Control+Delete"); await p.waitForSelector("dialog .v-perigo");
+    if (await p.evaluate(() => document.activeElement?.classList.contains("v-perigo"))) return "o foco começa em Excluir";
+    await p.click("dialog .v-perigo"); await p.waitForSelector(".aviso:has-text('excluída')");
+    return "";
+  });
+  await item("resposta digitada: maiúscula, acento e ponto são detalhe", async () => {
+    await abrir();
+    await estudar([["Capital do Pará", "Belém"], ["Capital da França", "Paris"]], "digitar");
+    const certa = async (texto) => { await p.fill(".digitar input", texto); await p.keyboard.press("Enter"); await p.waitForSelector(".notas"); await espera(500); return quadro("verso").locator("#typeans").innerText(); };
+    const primeira = /Pará/.test(await quadro("frente").locator("body").innerText());
+    const t = await certa(primeira ? "belem." : "paris");
+    if (!/^Certo/.test(t.trim())) return `não diz certo: ${t.replace(/\s+/g, " ")}`;
+    if (!/Detalhe/.test(t)) return "não diz o detalhe";
+    if (await quadro("verso").locator(".typeBad").count()) return "pintou de erro";
+    await p.click(".nota[data-nota='4']"); await espera(800);
+    const u = await certa("Lisboa");
+    return /Certo/.test(u) ? "deu Lisboa como certa" : "";
+  });
+  await item("Consultar mostra a resposta de digitar, sem código", async () => {
+    await abrir();
+    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13" nomesCriados.push(nome);
+    await pedir({ m: "nota_criar", baralho: nome, frente: "Capital do Pará", verso: "Belém", etiquetas: [], tipo: "digitar" });
+    await noBaralho(nome); await p.click("dialog button:has-text('Consultar os cartões')"); await espera(900);
+    const frente = await p.frameLocator('iframe[title="Pergunta do cartão"]').locator("body").innerText();
+    await p.click("button:has-text('Mostrar resposta')"); await espera(700);
+    const v = await p.frameLocator('iframe[title="Resposta do cartão"]').locator("body").innerText();
+    return /\[\[type/.test(frente + v) ? "aparece [[type:…]]" : /Belém/.test(v) ? "" : `o verso diz ${v}`;
+  });
+  await item("imagem com partes: a perguntada tem ?, usa a largura e amplia", async () => {
+    await abrir();
+    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13" nomesCriados.push(nome);
+    await pedir({ m: "oclusao_criar", nome: `t-${marca}.svg`, dados: SVG_IMG, mascaras: [{ left: 0.16, top: 0.22, width: 0.3, height: 0.4 }, { forma: "polygon", left: 0.6, top: 0.53, width: 0.25, height: 0.24, pontos: [[0.6, 0.53], [0.85, 0.53], [0.85, 0.77], [0.6, 0.77]] }], cabecalho: "", extra: "", baralho: nome, etiquetas: [] });
+    await entrar(nome); await espera(600);
+    const f = quadro("frente");
+    if ((await f.locator(".ritfer-q").count()) !== 1) return `há ${await f.locator(".ritfer-q").count()} partes com "?"`;
+    const m = await f.locator(".ritfer-io").evaluate((e) => ({ l: e.getBoundingClientRect().width, i: e.querySelector("img").getBoundingClientRect().width, t: e.ownerDocument.documentElement.clientWidth }));
+    if (Math.abs(m.l - m.i) > 1) return `as partes saíram do lugar: caixa ${m.l}, imagem ${m.i}`;
+    if (cel && m.l < m.t * 0.9) return `a imagem usa ${Math.round(m.l)} de ${m.t} px`;
+    await f.locator(".ritfer-io img").click({ position: { x: 8, y: 8 } }); await p.waitForSelector("dialog[aria-label='Imagem ampliada']");
+    if (await p.locator(".notas").count()) return "o toque na imagem revelou o cartão";
+    await espera(500);
+    const g = await p.frameLocator("dialog iframe").locator(".ritfer-io").evaluate((e) => e.getBoundingClientRect().width);
+    if (g < m.l * 1.5) return `ampliada, tem ${Math.round(g)} px`;
+    await p.keyboard.press("Escape"); await espera(400);
+    if (await p.locator("dialog[open]").count()) return "o Esc não fechou";
+    await revelar();
+    return (await quadro("verso").locator(".ritfer-m.destaque").count()) === 1 ? "" : "a resposta não destaca a parte";
+  });
+  await item("tradução primeiro no cartão de palavra", async () => {
+    await abrir();
+    await estudar([["The <b>crocodile</b> slept.", "<b>crocodile</b> /ˈkɹɒkədaɪl/<br>(any of the (large) reptiles) crocodilo / jacaré"]]);
+    await revelar();
+    const v = quadro("verso");
+    const t = (await v.locator(".ritfer-resposta").innerText()).trim().split(/\n+/).map((x) => x.trim());
+    if (t[0] !== "crocodilo / jacaré") return `a primeira linha é "${t[0]}"`;
+    const [a, d] = await Promise.all([".ritfer-pt", ".ritfer-def"].map((s) => v.locator(s).evaluate((e) => parseFloat(getComputedStyle(e).fontSize))));
+    return a > d ? "" : `a tradução tem ${a} px e a definição ${d}`;
+  });
+  await item("fórmula: 20 desenhadas no estudo e em Consultar", async () => {
+    await abrir();
+    const nome = await estudar(FORMULAS.map(([f], k) => [`Fórmula ${k + 1}: ${f}`, f]));
+    await espera(1500);
+    const ver = async (q) => q.locator("body").evaluate((e) => ({ s: e.querySelectorAll(".ritfer-formula svg").length, erro: e.querySelectorAll(".ritfer-formula-crua, [data-mjx-error]").length, t: e.textContent, a: e.querySelector(".ritfer-formula svg")?.getBoundingClientRect().height ?? 0, c: getComputedStyle(e).fontSize, l: e.querySelector(".ritfer-formula")?.getAttribute("aria-label") }));
+    const x = await ver(quadro("frente"));
+    if (x.s !== 1) return `no estudo há ${x.s} desenhos: ${x.t.slice(0, 80)}`;
+    if (!x.l) return "a fórmula não tem nome para o leitor de tela";
+    await p.click(".voltar"); await noBaralho(nome); await p.click("dialog button:has-text('Consultar os cartões')");
+    const ruins = [];
+    for (let k = 0; k < 20; k++) {
+      await espera(450);
+      const y = await ver(p.frameLocator('iframe[title="Pergunta do cartão"]').last());
+      if (y.s !== 1 || y.erro || y.a < 8 || /\\\(|\\\[|anki-mathjax|\[\$/.test(y.t)) ruins.push(y.t.slice(0, 60));
+      if (k < 19) await p.keyboard.press("ArrowRight");
+    }
+    return ruins.length ? `${ruins.length} sem desenho: ${ruins.join(" | ")}` : "";
+  });
+
+  await item("pontuação depois da fórmula não cai sozinha na linha", async () => {
+    await abrir();
+    await estudar([["Débito cardíaco: \\(DC = FC \\times VS\\). E as raízes de \\(ax^2+bx+c\\)?", "Bhaskara"]]);
+    await espera(1500);
+    const r = await quadro("frente").locator("body").evaluate((e) => [...e.querySelectorAll(".ritfer-formula")].map((f) => {
+      const n = f.nextSibling; if (!n) return "sem pontuação";
+      const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1);
+      const c = r.getBoundingClientRect(), d = f.getBoundingClientRect();
+      return c.left >= d.right - 2 && c.right <= innerWidth + 1 ? "" : `"${n.textContent[0]}" em ${Math.round(c.left)}, fórmula até ${Math.round(d.right)}`;
+    }));
+    return r.length !== 2 ? `${r.length} fórmulas` : r.filter(Boolean).join("; ");
+  });
+  await item("movimento: Completo vale com o sistema pedindo menos; Reduzido não tem atraso", async () => {
+    await abrir(() => localStorage.setItem("ritfer:movimento", "completo"));
+    await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    const d = () => p.evaluate(() => { const e = getComputedStyle(document.querySelector(".palco")); return e.getPropertyValue("--vira").trim(); });
+    if ((await d()) !== "420ms") return `em Completo a virada dura ${await d()}`;
+    await abrir(() => localStorage.setItem("ritfer:movimento", "reduzido"), { reducedMotion: "no-preference" });
+    await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    const a = await p.evaluate(() => { const e = getComputedStyle(document.querySelector(".cartao")); return [e.animationDelay, getComputedStyle(document.querySelector(".dobra")).transitionDelay].join(" "); });
+    return /[1-9]/.test(a) ? `em Reduzido ainda há atraso: ${a}` : "";
+  });
+
+  const abrirOutro = async (nome) => { await p.reload(); await p.waitForSelector(".comecar, .em-dia"); await praticar(nome); };
+  await item("sem internet, o nivelamento de ouvir espera e não grava", async () => {
+    await abrir();
+    await praticar("Nivelamento");
+    let cair = false;
+    await p.route(/\.mp3/, (r) => (cair ? r.abort("internetdisconnected") : r.continue()));
+    cair = true;
+    await p.locator("button", { hasText: "Fazer o teste" }).first().click();
+    await p.waitForSelector(".sem-som, [role=alert]", { timeout: 6000 }).catch(() => {});
+    await espera(400);
+    for (let k = 0; k < 13; k++) { await p.locator("button", { hasText: /^Próxima$/ }).click({ timeout: 1500 }).catch(() => {}); await espera(k ? 60 : 300); }
+    const ev = (await eventos()).filter((e) => e.tipo === "nivel");
+    if (ev.length) return `gravou ${ev.length} respostas sem som`;
+    if (!/Sem internet/.test(await p.locator(".v-ex").innerText())) return "não diz que está sem internet";
+    cair = false;
+    await p.evaluate(() => dispatchEvent(new Event("online"))); await espera(1500);
+    return /Sem internet/.test(await p.locator(".v-ex").innerText()) ? "não voltou com a rede" : "";
+  });
+  await item("sem internet, a história não diz que falta o áudio", async () => {
+    await abrir();
+    await praticar("Histórias");
+    let cair = true;
+    await p.route(/\.mp3/, (r) => (cair ? r.abort("internetdisconnected") : r.continue()));
+    await p.locator(".v-ex .v-destaque, .v-ex .v-linhas button").first().click(); await espera(500);
+    const tocar = p.locator("[aria-label='Tocar'], button[aria-label^='Tocar'], button[aria-label^='Ouvir']").first();
+    await tocar.click(); await espera(1800);
+    const t = await p.locator(".v-ex").innerText();
+    if (/não tem áudio/.test(t)) return "diz que o texto não tem áudio";
+    if (!/Sem internet/.test(t)) return "não diz que está sem internet";
+    cair = false;
+    await p.evaluate(() => dispatchEvent(new Event("online"))); await espera(1500);
+    return /Sem internet/.test(await p.locator(".v-ex").innerText()) ? "não voltou com a rede" : "";
+  });
+  await item("pares sem o arquivo: não cobra nem conta erro", async () => {
+    await abrir();
+    await p.route(/\.mp3/, (r) => r.fulfill({ status: 404, body: "" }));
+    await praticar("Sons parecidos");
+    await p.locator(".v-linhas button").first().click(); await espera(1500);
+    await p.locator(".v-ops button").first().click(); await espera(300);
+    if ((await eventos()).some((e) => e.tipo === "pares")) return "gravou resposta de um som que não tocou";
+    await p.click("button:has-text('Pular sem contar')"); await espera(300);
+    return "";
+  });
+  await item("acento sem voz em inglês: avisa e não pergunta", async () => {
+    await abrir(() => { speechSynthesis.getVoices = () => []; });
+    await praticar("Acento dos cognatos"); await espera(1800);
+    const t = await p.locator(".v-ex").innerText();
+    return /voz em inglês/.test(t) && !(await p.locator(".v-ops button").count()) ? "" : "pergunta sem ter tocado";
+  });
+  await item("gramática: Não sei, e chutar não dá nível", async () => {
+    await abrir();
+    await praticar("Nivelamento"); await espera(400);
+    const t = await p.locator(".v-ex").innerText();
+    if (/Doze/.test(t)) return "diz Doze";
+    const anunciadas = Number(/(\d+) frases para completar/.exec(t)?.[1]);
+    await p.locator("button", { hasText: "Fazer o teste" }).last().click(); await espera(300);
+    if (!(await p.locator("button", { hasText: "Não sei" }).count())) return "falta Não sei";
+    let q = 0;
+    while ((await p.locator("button", { hasText: "Não sei" }).count()) && q < 20) { q++; await p.locator("button", { hasText: "Não sei" }).click(); await espera(420); }
+    return q === anunciadas ? "" : `anuncia ${anunciadas} e pergunta ${q}`;
+  });
+  await item("microfone solto ao sair, e o relógio da volta recomeça", async () => {
+    await abrir(() => {
+      window.__f = [];
+      const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async (c) => { const s = await g(c); window.__f.push(...s.getTracks()); return s; };
+    });
+    const vivas = () => p.evaluate(() => window.__f.filter((t) => t.readyState === "live").length);
+    await praticar(/4\/3\/2|Falar três vezes/);
+    await p.click("[aria-label='Começar a falar']"); await espera(1300);
+    if (!(await vivas())) return "não abriu o microfone";
+    await p.click("[aria-label='Terminar esta vez']"); await espera(600);
+    if (await vivas()) return "o microfone ficou aberto na pausa";
+    await p.click("[aria-label='Começar a 2ª vez']"); await espera(300);
+    const r = await p.locator(".relogio").innerText();
+    if (!/1:30|1:29/.test(r)) return `a segunda vez começou em ${r}`;
+    await espera(600);
+    await p.click(".v-ex .v-voltar, .v-ex button:has-text('Praticar')"); await espera(700);
+    if (await vivas()) return "o microfone ficou aberto depois de sair";
+    // Recontar: voltar aos temas com a gravação correndo
+    await abrirOutro("Falar sem modelo"); await p.locator(".v-ex .v-linhas button", { hasText: "Recontar" }).click();
+    await p.locator("button", { hasText: "Agora vou contar" }).click(); await espera(500);
+    await p.click("[aria-label='Gravar a resposta']"); await espera(1000);
+    if (!(await vivas())) return "Recontar não abriu o microfone";
+    await p.locator(".v-ex button", { hasText: "Temas" }).first().click(); await espera(700);
+    return (await vivas()) ? "voltar aos temas deixou o microfone aberto" : "";
+  });
+  await item("pergunta nova chega à vista, com o foco", async () => {
+    await abrir();
+    await praticar("Lição do seu material");
+    await p.fill("textarea", "My sister lives in a small town near the river. Every morning she walks to the old bridge and feeds the ducks. Last week a fisherman gave her a silver bucket. She keeps the bucket in the kitchen because it reminds her of the river. Her brother thinks the bucket is ugly. She laughs and fills it with flowers.");
+    await p.click("button:has-text('Montar a lição')"); await espera(1500);
+    await p.click("button:has-text('Responder às perguntas')"); await espera(700);
+    const v = await p.evaluate(() => { const e = document.querySelector(".perguntas"), r = e.getBoundingClientRect(); return { topo: r.top, pe: r.bottom, alto: innerHeight, foco: e.contains(document.activeElement) }; });
+    if (v.topo < -1 || (v.pe > v.alto + 1 && v.topo > 60)) return `a pergunta vai de ${Math.round(v.topo)} a ${Math.round(v.pe)} em ${v.alto}`;
+    return v.foco ? "" : "o foco não foi para a pergunta";
+  });
+  await item("lição: sem palavras de iniciante, cartões de uma vez, com desfazer", async () => {
+    await abrir();
+    await praticar("Lição do seu material");
+    await p.fill("textarea", "Yesterday Mary visited the harbor and the market for bread. The fisherman showed Mary a silver bucket and a rusty anchor for the boat. She painted the anchor and sold the bucket to a merchant in Boston.");
+    await p.click("button:has-text('Montar a lição')"); await espera(1500);
+    const fichas = await p.locator(".v-fichas button").allInnerTexts();
+    const ruins = fichas.filter((x) => ["the", "and", "for", "mary", "mare", "boston"].includes(x.toLowerCase()));
+    if (ruins.length) return `palavras "novas": ${ruins.join(", ")}`;
+    if (!fichas.length) return "nenhuma palavra nova";
+    const total = async () => (await pedir({ m: "buscar", busca: "deck:Ritfer::Lições", limite: 1 })).total;
+    const antes = await total();
+    await p.locator("button", { hasText: /^Criar \d+ cart/ }).click(); await p.waitForSelector(".previa");
+    if (!/harbor|bucket|anchor/.test(await p.locator(".previa ul").innerText())) return "a prévia não traz a frase do texto";
+    await p.locator(".previa .v-grande").click(); await p.waitForSelector("text=/criados? em/", { timeout: 20000 });
+    const criados = (await total()) - antes;
+    if (criados < 1) return "não criou";
+    const sobra = await p.locator(".v-fichas button").allInnerTexts();
+    if (sobra.length >= fichas.length) return "a palavra criada continua nova";
+    await p.click("button:has-text('Desfazer')"); await p.waitForSelector("text=Os cartões saíram", { timeout: 20000 });
+    return (await total()) === antes ? "" : "o desfazer não tirou todos";
+  });
+  await item("revisão por tema tem fim", async () => {
+    await abrir();
+    await p.route("**/ritfer", async (r) => {
+      const c = JSON.parse(r.request().postData() ?? "{}");
+      if (c.m === "fila_escuta") return r.fulfill({ json: { cartoes: [1, 2].map((id) => ({ id, frente: `F${id}`, verso: `F${id}<hr id=answer>V${id}`, css: "" })) } });
+      if (c.m === "buscar" && /tag:/.test(c.busca)) return r.fulfill({ json: { total: 2, itens: [], por: "cartao", inicio: 0 } });
+      return r.continue();
+    });
+    await praticar("Revisão por tema"); await espera(900);
+    await p.locator(".v-linhas button:not(:disabled)").first().click(); await espera(500);
+    for (let k = 0; k < 2; k++) { await p.click("button:has-text('Mostrar resposta')"); await espera(500); await p.click("button:has-text('Lembrei')", { timeout: 2000 }); await espera(500); }
+    return /cartões lembrados/.test(await p.locator(".v-ex").innerText()) ? "" : "não há fim";
+  });
+  await item("trilha volta aberta onde estava", async () => {
+    await abrir();
+    await p.click("[data-tela=ler]:visible"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
+    await p.waitForSelector(".cap .cabeca"); await p.locator(".cap .cabeca").nth(6).click(); await espera(300);
+    const titulo = await p.locator(".cap .cabeca[aria-expanded=true] b").innerText();
+    await p.locator(".passo").nth(1).scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
+    await p.locator(".passo").nth(1).click(); await p.waitForSelector(".v-ex"); await espera(400);
+    await p.locator(".v-ex header button, .v-ex .v-voltar").first().click(); await p.waitForSelector(".cap .cabeca[aria-expanded=true]"); await espera(400);
+    const t2 = await p.locator(".cap .cabeca[aria-expanded=true] b").innerText(), y2 = await p.evaluate(() => scrollY);
+    return t2 !== titulo ? `voltou em "${t2}"` : Math.abs(y - y2) > 40 ? `a página estava em ${y} e voltou em ${y2}` : "";
+  });
+  await item("IA sem chave leva aos Ajustes", async () => {
+    await abrir();
+    await praticar("Conversar com a IA").catch(async () => { await p.locator(".ex", { hasText: /IA/ }).first().click(); });
+    await p.click("button:has-text('Abrir Ajustes')"); await espera(500);
+    return (await p.locator(".v-ajustes").count()) ? "" : "não abriu os Ajustes";
+  });
+  await item("nível de palavras: escolhido uma vez, vale nos outros exercícios", async () => {
+    await abrir();
+    await praticar("Ditado"); await p.locator(".v-ex .v-linhas button").nth(2).click(); await p.waitForSelector(".mesa");
+    await abrirOutro("Tocar o que ouviu"); await espera(900);
+    return (await p.locator(".v-ex .mesa").count()) ? "" : "perguntou o nível de novo";
+  });
+  await item("montar a frase pelas teclas, e a peça posta sai", async () => {
+    await abrir(() => localStorage.setItem("ritfer:nivel-palavras", "1"));
+    await praticar("Tocar o que ouviu"); await espera(900);
+    if (!(await p.locator(".banco").count())) await p.locator(".v-ex .v-linhas button").first().click();
+    await p.waitForSelector(".banco .v-palavra"); await espera(300);
+    await p.keyboard.press("1"); await espera(100);
+    if ((await p.locator(".v-montada .v-palavra").count()) !== 1) return "a tecla 1 não pôs a primeira peça";
+    await p.locator(".v-montada .v-palavra").click(); await espera(400);
+    return (await p.locator(".v-montada .v-palavra").count()) ? "a peça posta não sai" : "";
+  });
+  await item("Travei: mostra um modelo e deixa tentar de novo", async () => {
+    await abrir();
+    await praticar("Falar sem modelo"); await p.locator(".v-linhas button").first().click(); await p.waitForSelector("button:has-text('Travei')");
+    const antes = await p.locator(".v-ex .v-frase").first().innerText();
+    await p.click("button:has-text('Travei')"); await espera(500);
+    if ((await p.locator(".v-ex .v-frase").first().innerText()) !== antes) return "pulou para outra pergunta";
+    if (!/Um jeito de responder:\s+\S+/.test(await p.locator(".v-ex").innerText())) return "não mostra um modelo";
+    return (await p.locator("button:has-text('Tentar de novo')").count()) ? "" : "não deixa tentar de novo";
+  });
+  await item("gravação que não coube avisa", async () => {
+    await abrir(() => { const add = IDBObjectStore.prototype.add, put = IDBObjectStore.prototype.put; const nega = (f) => function (...a) { if (this.name === "gravacoes") throw new DOMException("cheio", "QuotaExceededError"); return f.apply(this, a); }; IDBObjectStore.prototype.add = nega(add); IDBObjectStore.prototype.put = nega(put); });
+    await praticar("Falar sem modelo"); await p.locator(".v-linhas button").first().click();
+    await p.click("[aria-label='Gravar a resposta']"); await espera(900); await p.click("[aria-label='Parar a gravação']"); await espera(900);
+    return (await p.locator(".v-ex [role=alert]").count()) ? "" : "calou";
+  });
+  await item("texto digitado na lição volta depois de fechar", async () => {
+    await abrir();
+    await praticar("Lição do seu material"); await p.fill("textarea", "The old lighthouse was empty."); await espera(900);
+    await abrirOutro("Lição do seu material");
+    return (await p.inputValue("textarea")) === "The old lighthouse was empty." ? "" : "o texto se perdeu";
+  });
+  await item("legendas coladas: Repetir repete a fala tocada, e a legenda volta", async () => {
+    await abrir();
+    const taxa = 8000, n = taxa * 6, wav = Buffer.alloc(44 + n * 2);
+    wav.write("RIFF", 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(taxa, 24); wav.writeUInt32LE(taxa * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(n * 2, 40);
+    const srt = "1\n00:00:00,000 --> 00:00:01,000\nFirst line here.\n\n2\n00:00:01,000 --> 00:00:02,000\nSecond line here.\n\n3\n00:00:02,000 --> 00:00:03,000\nThird line here.\n";
+    await praticar("Vídeo com legenda");
+    await p.locator("input[type=file]").nth(0).setInputFiles({ name: "a.wav", mimeType: "audio/wav", buffer: wav });
+    await p.locator("input[type=file]").nth(1).setInputFiles({ name: "a.srt", mimeType: "text/plain", buffer: Buffer.from(srt) });
+    await p.click("[aria-label='Tocar a fala 1']"); await espera(2200);
+    const texto = await p.locator("[aria-current=true], .atual").first().innerText().catch(() => "");
+    const onde = await p.evaluate(() => { const m = document.querySelector("video, audio"); window.__s = []; const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime"); Object.defineProperty(m, "currentTime", { get() { return d.get.call(this); }, set(v) { window.__s.push(v); d.set.call(this, v); } }); return d.get.call(m); });
+    await p.keyboard.press("r"); await espera(300);
+    const foi = await p.evaluate(() => window.__s[0]);
+    if (!(foi < 0.5)) return `a fala 1 parou em ${onde.toFixed(2)} s, e Repetir foi para ${foi} s (${texto.slice(0, 30)})`;
+    await espera(1500); await abrirOutro("Vídeo com legenda"); await espera(500);
+    return /3 falas/.test(await p.locator(".v-ex").innerText()) ? "" : "esqueceu a legenda";
+  });
+  await item("Ouvir: conta cartões, cala a fonética e a definição, avisa sem voz", async () => {
+    await abrir(() => {
+      localStorage.setItem("ritfer:escuta", JSON.stringify({ graduado: true, pausaBase: 0 }));
+      window.__ditas = [];
+      const vozes = window.__semVoz ? [] : [{ lang: "en-US", name: "en", default: true, localService: true, voiceURI: "en" }, { lang: "pt-BR", name: "pt", default: false, localService: true, voiceURI: "pt" }];
+      speechSynthesis.getVoices = () => vozes;
+      window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } addEventListener(n, f) { this["on" + n] = f; } };
+      speechSynthesis.speak = (u) => { window.__ditas.push([u.lang ?? u.voice?.lang, u.text]); setTimeout(() => { u.onstart?.({}); u.onend?.({}); }, 5); };
+    });
+    await p.route("**/ritfer", async (r) => (JSON.parse(r.request().postData() ?? "{}").m === "fila_escuta"
+      ? r.fulfill({ json: { cartoes: [{ id: 1, frente: "The <b>crocodile</b> slept near the river.", verso: "The <b>crocodile</b> slept near the river.<hr id=answer><b>crocodile</b> /ˈkɹɒkədaɪl/<br>(a large reptile that lives in water) crocodilo", css: "" }] } }) : r.continue()));
+    await p.evaluate(() => { location.hash = ""; });
+    await p.locator("button", { hasText: /^Ouvir/ }).first().click(); await p.waitForSelector(".escuta .v-grava"); await espera(500);
+    const n = await p.locator(".escuta .n").innerText();
+    if (n !== "1 de 1") return `com um cartão, diz "${n}"`;
+    await p.click(".escuta .v-grava"); await espera(3500);
+    const d = await p.evaluate(() => window.__ditas);
+    if (!d.some(([l, t]) => /^pt/.test(l) && /crocodilo/.test(t))) return `não leu a tradução em português: ${JSON.stringify(d).slice(0, 160)}`;
+    if (d.some(([, t]) => /ɹ|reptile/.test(t))) return `leu a fonética ou a definição: ${JSON.stringify(d).slice(0, 200)}`;
+    return "";
+  });
+  await item("sem clarão ao tocar", async () => {
+    await abrir();
+    const c = await p.evaluate(() => getComputedStyle(document.querySelector("button")).webkitTapHighlightColor);
+    return /, 0\)$|transparent/.test(c) ? "" : c;
+  });
+  await item("fim do exercício oferece o próximo passo", async () => {
+    await abrir();
+    await p.click("[data-tela=ler]:visible"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
+    // o passo de falar tem uma pergunta só: "Consegui" já leva ao fim
+    await p.waitForSelector(".cap"); await espera(400);
+    if (!(await p.locator(".passo").count())) { await p.locator(".cabeca").first().click(); await espera(400); }
+    await p.locator(".passo", { has: p.locator("b[lang=en]") }).first().click(); await p.waitForSelector(".v-ex"); await espera(500);
+    await p.locator("button", { hasText: /^Consegui$/ }).click(); await espera(1500);
+    return (await p.locator("text=/Próximo passo:/").count()) ? "" : "não oferece";
+  });
+  await item("primeiro dia: nenhum prazo inventado na sugestão", async () => {
+    await abrir();
+    // a mesma conta que o Hoje e o Praticar mostram, sem nada feito
+    const r = await p.evaluate(async () => (await import("/src/lib/pratica/catalogo.ts")).recomendar(new Map(), new Set(), true));
+    return !r?.motivo ? "sem sugestão" : /há \d|semana|%/.test(r.motivo) ? `${r.c.titulo}: ${r.motivo}` : "";
+  });
+  await item("contraste: o assunto só depois da resposta, com a tradução", async () => {
+    await abrir();
+    await praticar("Contrastes para brasileiros"); await p.locator(".v-ex .v-grande, .v-ex .v-destaque").first().click(); await p.waitForSelector(".mesa .v-ops button"); await espera(500);
+    const temas = await p.evaluate(async () => { const j = await (await fetch("/pacotes/en/pratica/contrastes.json")).json(); return (Array.isArray(j) ? j : Object.values(j).find(Array.isArray)).map((x) => x.titulo); });
+    const antes = await p.locator(".mesa").innerText(), dado = temas.find((t) => antes.toLowerCase().includes(t.toLowerCase()));
+    if (dado) return `o cartão entrega o assunto: ${dado}`;
+    await p.locator(".mesa .v-ops button").first().click(); await espera(900);
+    return (await p.locator(".mesa .v-traducao").count()) ? "" : "sem tradução depois da resposta";
+  });
+  await item("diálogo, Montar: a fala fora da vez aparece na hora e sai", async () => {
+    await abrir();
+    await praticar("Diálogos"); await p.locator(".v-ex .v-linhas button, .v-ex .v-destaque").first().click(); await espera(500);
+    await p.locator("[role=tab]", { hasText: "Montar" }).click(); await p.waitForSelector(".v-ops button");
+    for (let k = 0; k < 12 && !(await p.locator(".conversa .fora").count()); k++) { await espera(420); await p.locator(".v-ops button").last().click(); await espera(120); }
+    if (!(await p.locator(".conversa .fora").count())) return "não marca a fala fora da vez";
+    const n = await p.locator(".conversa li").count(); await espera(420);
+    await p.locator(".conversa .fora").click(); await espera(200);
+    return (await p.locator(".conversa li").count()) === n - 1 ? "" : "a fala posta não sai";
+  });
+  await item("correção do ditado: want fica embaixo de wanted", async () => {
+    await abrir();
+    const ops = await p.evaluate(async () => (await (await import("/src/lib/pratica/comparar.ts")).comparar("I wanted to ask you about something", "I want ask you")).ops);
+    const w = ops.find((o) => o.esperado === "wanted"), to = ops.find((o) => o.esperado === "to");
+    return w?.digitado === "want" && to?.tipo === "falta" ? "" : JSON.stringify([w, to]);
+  });
+  await item("história: tocar na palavra diz o que é", async () => {
+    await abrir();
+    await praticar("Histórias com perguntas"); await p.locator(".v-ex .v-destaque").click(); await p.waitForSelector(".tocador"); await espera(900);
+    const onde = await p.evaluate(() => {
+      for (const no of (function* () { const w = document.createTreeWalker(document.querySelector(".tocador"), 4); while (w.nextNode()) yield w.currentNode; })()) {
+        const m = /\b(house|day|went|people|good|time|home|small|friend|water|big|old|new|morning|work)\b/.exec(no.textContent); if (!m) continue;
+        const r = document.createRange(); r.setStart(no, m.index); r.setEnd(no, m.index + m[0].length); no.parentElement.scrollIntoView({ block: "center" });
+        const c = r.getBoundingClientRect(); return { x: c.x + c.width / 2, y: c.y + c.height / 2, w: m[0] };
+      }
+    });
+    if (!onde) return "nenhuma palavra comum no texto";
+    await p.mouse.click(onde.x, onde.y); await espera(1200);
+    const t = await p.locator(".sentido").innerText({ timeout: 1500 }).catch(() => "");
+    return t.startsWith(`${onde.w}:`) && !/não está/.test(t) ? "" : `${onde.w}: nada aparece ${t}`;
+  });
+  await p?.context().close();
+}
+await b.close();
+// os baralhos dos testes saem (num núcleo que ainda não exclui baralho, saem as notas)
+for (const nome of nomesCriados) {
+  const { baralhos } = await pedir({ m: "baralhos" }).catch(() => ({ baralhos: [] }));
+  const d = baralhos.find((x) => x.nome === nome);
+  if (!d) continue;
+  const r = await pedir({ m: "buscar", busca: `deck:"${nome}"`, limite: 200 }).catch(() => ({ itens: [] }));
+  if (r.itens.length) await pedir({ m: "notas_excluir", card_ids: r.itens.map((i) => i.id) }).catch(() => {});
+  await pedir({ m: "baralho_excluir", deck_ids: [d.id] }).catch(() => {});
+}
+console.log(falhas ? `${falhas} de ${feitos} falharam` : `${feitos} passaram`);
+process.exit(falhas ? 1 : 0);

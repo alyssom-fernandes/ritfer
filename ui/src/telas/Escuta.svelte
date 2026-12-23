@@ -15,7 +15,9 @@
   import { onMount, untrack } from "svelte";
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia } from "../lib/nucleo";
-  import { calar, falar, parteDaResposta, textoFalado } from "../lib/voz";
+  import { calar, falar, ondeInstalarVoz, parteDaResposta, textoFalado } from "../lib/voz";
+  import { trechos } from "../lib/trechos";
+  import { quantoHoje } from "../lib/hoje";
   import { frequencia, palavras } from "../lib/idioma/pacote";
 
   let { onsair, modoInicial }: { onsair: () => void; modoInicial?: "vencidos" | "hoje" } = $props();
@@ -42,12 +44,14 @@
     carregando = true;
     terminou = false;
     i = 0;
-    itens = (await nucleo.filaEscuta(modo, 80).catch(() => ({ cartoes: [] as Item[] }))).cartoes;
+    // "De hoje" é a mesma conta do Hoje (lib/conta.ts), sem os novos, que ainda não foram vistos
+    const limite = modo !== "vencidos" ? 80 : await quantoHoje().then(({ conta }) => Math.max(1, conta.total - conta.novos)).catch(() => 80);
+    itens = (await nucleo.filaEscuta(modo, limite).catch(() => ({ cartoes: [] as Item[] }))).cartoes;
     carregando = false;
   }
   // cartões invertidos têm o português na frente: o idioma de cada lado sai das palavras
   let freqEn = new Map<string, number>();
-  function idioma(html: string): string {
+  function idioma(html: string): "en-US" | "pt-BR" {
     const ws = palavras(textoFalado(html)).filter((w) => w.length > 2);
     if (!ws.length || !freqEn.size) return "en-US";
     const ingles = ws.filter((w) => (freqEn.get(w) ?? Infinity) <= 8000).length / ws.length;
@@ -60,6 +64,8 @@
     return () => parar();
   });
 
+  /** idiomas sem voz neste aparelho: sem o aviso, a tela andava calada */
+  let semVoz = $state<string[]>([]);
   let audio: HTMLAudioElement | null = null;
   let geracao = 0;
   const esperar = (ms: number, g: number) => new Promise<void>((ok) => {
@@ -79,11 +85,14 @@
     });
   }
   /** Fala um lado: os arquivos de áudio do cartão; sem eles, o texto com a voz do sistema. */
-  async function lado(html: string, lang: string, g: number) {
+  async function lado(html: string, g: number) {
     const arquivos = sons(html);
     if (arquivos.length) { for (const a of arquivos) await tocarArquivo(a, g); return; }
-    const t = textoFalado(html);
-    if (t && g === geracao) await falar([{ texto: t, lang }], pref.velocidade);
+    for (const t of trechos(html, textoFalado, (x) => idioma(x) === "en-US")) {
+      if (g !== geracao) return;
+      const faltam = await falar([t], pref.velocidade);
+      if (faltam.length && g === geracao) semVoz = [...new Set([...semVoz, ...faltam])];
+    }
   }
 
   /** Recall graduado: cada cartão volta duas vezes, depois de 2 e de 6 outros, com o
@@ -118,7 +127,7 @@
       anunciar(it);
       fase = "frase";
       for (let r = 0; r < pref.repetir && g === geracao; r++) {
-        await lado(primeiro, idioma(primeiro), g);
+        await lado(primeiro, g);
         if (r + 1 < pref.repetir) await esperar(700, g);
       }
       if (g !== geracao) break;
@@ -128,7 +137,7 @@
       if (g !== geracao) break;
       if (pref.resposta === "ler") {
         fase = "resposta";
-        await lado(segundo, idioma(segundo), g);
+        await lado(segundo, g);
         await esperar(900, g);
       }
       if (g === geracao) i++;
@@ -165,7 +174,7 @@
   let ultimoVoltar = 0;
   function anunciar(it: Item) {
     if (!("mediaSession" in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: textoFalado(it.frente).slice(0, 90), artist: "Ritfer · escuta", album: `${i + 1} de ${seq.length}` });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: textoFalado(it.frente).slice(0, 90), artist: "Ritfer · escuta", album: `${posicao} de ${itens.length}` });
     navigator.mediaSession.setActionHandler("play", () => tocar());
     navigator.mediaSession.setActionHandler("pause", () => parar());
     navigator.mediaSession.setActionHandler("nexttrack", () => pular(1));
@@ -177,6 +186,8 @@
     });
   }
   const atual = $derived(itens[seq[i]]);
+  // conta cartões, não vezes: na lembrança espaçada cada um toca três vezes, e 3 cartões viravam "1 de 9"
+  const posicao = $derived((seq[Math.min(i, seq.length - 1)] ?? 0) + 1);
   const ladosAtuais = $derived(atual ? ordemDosLados(atual) : ["", ""]);
 </script>
 
@@ -184,7 +195,7 @@
   <header class="cab">
     <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Hoje</button>
     <h1 tabindex="-1">Ouvir <Dica rotulo="Como funciona a escuta" texto="O app lê a frase, faz uma pausa para você lembrar e repetir em voz baixa, e lê a resposta. Ouvir não conta como revisão e não muda quando os cartões voltam. No fone: avançar pula, voltar repete, voltar duas vezes seguidas marca para rever." /></h1>
-    <span class="n">{itens.length && !terminou ? `${Math.min(i + 1, seq.length)} de ${seq.length}` : ""}</span>
+    <span class="n">{itens.length && !terminou ? `${posicao} de ${itens.length}` : ""}</span>
   </header>
 
   <div class="corpo">
@@ -203,6 +214,7 @@
         {#if modo !== "revisados"}<button class="v-contorno" onclick={() => { modo = "revisados"; carregar(); }}>Ouvir os estudados</button>{/if}
       </div>
     {:else}
+      {#if semVoz.length}<p class="v-apoio" role="alert">Este aparelho não tem voz para {semVoz.join(", ")}. {ondeInstalarVoz()}</p>{/if}
       <!-- a frase é a frente; na resposta o verso desliza por cima, no tempo da voz -->
       <Mesa outro={fase === "resposta" && !terminou} tempo={fase === "pausa" ? 0 : 1}>
         {#snippet frente()}
@@ -220,10 +232,10 @@
         {/snippet}
         {#snippet pe()}
           <div class="controles">
-            <button class="lado" onclick={() => pular(-1)} aria-label="Cartão anterior" disabled={i === 0}><Icone nome="voltar" tamanho={28} /></button>
+            <button class="lado" data-rapido onclick={() => pular(-1)} aria-label="Cartão anterior" disabled={i === 0}><Icone nome="voltar" tamanho={28} /></button>
             {#if tocando}<button class="v-grava" onclick={parar} aria-label="Pausar"><Icone nome="pausar" tamanho={36} /></button>
             {:else}<button class="v-grava" onclick={() => { if (terminou) { i = 0; terminou = false; } tocar(); }} aria-label={terminou ? "Ouvir de novo" : i ? "Continuar" : "Começar"}><Icone nome={terminou ? "desfazer" : "tocar"} tamanho={36} /></button>{/if}
-            <button class="lado" onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= seq.length - 1}><Icone nome="seta" tamanho={28} /></button>
+            <button class="lado" data-rapido onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= seq.length - 1}><Icone nome="seta" tamanho={28} /></button>
           </div>
           <button class="v-quieto" onclick={esqueci} disabled={!atual || terminou || esquecidos.includes(atual.id)}>{atual && esquecidos.includes(atual.id) ? "Marcado para rever" : "Marcar para rever depois"}</button>
         {/snippet}

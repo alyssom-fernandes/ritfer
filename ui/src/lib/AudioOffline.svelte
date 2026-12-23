@@ -21,9 +21,34 @@
   const disponivel = typeof caches !== "undefined" && "serviceWorker" in navigator && !("__TAURI_INTERNALS__" in window);
   const mb = (b: number) => `${(b / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`;
 
+  /** Os áudios guardados de verdade: uma versão antiga podia guardar a página do app no lugar de um
+   *  arquivo que saiu do ar (no Cloudflare, ela vem com 200), e o item ficava "baixado" e mudo. */
+  async function guardados(c: Cache): Promise<Set<string>> {
+    const [pedidos, respostas] = [await c.keys(), await c.matchAll()];
+    const caminho = (r: Request) => new URL(r.url).pathname;
+    if (pedidos.length !== respostas.length) return new Set(pedidos.map(caminho));
+    return new Set(pedidos.filter((_, i) => !paginaNoLugar(respostas[i])).map(caminho));
+  }
+  const paginaNoLugar = (r: Response) => /^text\//i.test(r.headers.get("Content-Type") ?? "");
+  /** O arquivo inteiro e com cara de áudio (MP3, M4A, Ogg ou WAV), ou um erro que a pessoa entende. */
+  async function buscarAudio(url: string): Promise<Response> {
+    const r = await fetch(url, { cache: "no-store" });
+    if (r.status !== 200 || paginaNoLugar(r)) throw new Error("um áudio não está mais no ar");
+    const corpo = await r.blob();
+    const diz = Number(r.headers.get("Content-Length") ?? 0);
+    // com compressão no caminho, o Content-Length é o do que viajou, não o do arquivo
+    if (!corpo.size || (diz && !r.headers.get("Content-Encoding") && diz !== corpo.size)) throw new Error("um áudio chegou pela metade");
+    const b = new Uint8Array(await corpo.slice(0, 12).arrayBuffer());
+    const texto = String.fromCharCode(...b);
+    if (!(texto.startsWith("ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0) || texto.slice(4, 8) === "ftyp" || texto.startsWith("OggS") || texto.startsWith("RIFF"))) {
+      throw new Error("um arquivo não é áudio");
+    }
+    return new Response(corpo, { headers: { "Content-Type": r.headers.get("Content-Type") || "audio/mpeg", "Content-Length": String(corpo.size) } });
+  }
+
   async function contar() {
     const c = await caches.open(AUDIO);
-    const urls = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
+    const urls = await guardados(c);
     baixados = new Map(pacotes.map((p) => [p.id, p.arquivos.filter((a) => urls.has(base + a)).length]));
     const e = await navigator.storage?.estimate?.();
     espaco = e ? { usado: e.usage ?? 0, cota: e.quota ?? 0 } : null;
@@ -40,20 +65,21 @@
   async function baixar(p: Pacote) {
     erro = "";
     const c = await caches.open(AUDIO);
-    const ja = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
+    const ja = await guardados(c);
     const falta = p.arquivos.filter((a) => !ja.has(base + a));
     progresso = { id: p.id, feitos: 0, total: falta.length };
     try {
       // de 6 em 6, para não engasgar a conexão do celular
       for (let k = 0; k < falta.length; k += 6) {
         await Promise.all(falta.slice(k, k + 6).map(async (a) => {
-          const r = await fetch(base + a, { cache: "no-store" });
-          if (r.status !== 200) throw new Error(`${a}: ${r.status}`);
-          await c.put(base + a, r);
+          await c.put(base + a, await buscarAudio(base + a));
           progresso = progresso && { ...progresso, feitos: progresso.feitos + 1 };
         }));
       }
-    } catch (e) { erro = `O download parou: ${(e as Error).message}. O que já baixou fica guardado; tente de novo para continuar.`; }
+    } catch (e) {
+      const motivo = /quota/i.test(`${(e as Error).name} ${(e as Error).message}`) ? "o aparelho está sem espaço" : e instanceof TypeError ? "a internet caiu" : (e as Error).message;
+      erro = `O download parou: ${motivo}. O que já baixou fica guardado; tente de novo para continuar.`;
+    }
     progresso = null;
     await contar();
   }

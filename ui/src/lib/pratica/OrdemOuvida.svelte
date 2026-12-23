@@ -9,11 +9,16 @@
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import Fim from "./Fim.svelte";
+  import Correcao from "./Correcao.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { eventos, registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
+  import { comparar, type Resultado } from "./comparar";
+  import { fichaDaTecla, TECLAS } from "./fichas";
+  import { guardarNivel, NIVEIS, nivelGuardado } from "./nivel";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -24,6 +29,7 @@
   let blocos = $state<{ w: string; id: number; usado: boolean }[]>([]);
   let montada = $state<{ w: string; id: number }[]>([]);
   let conferido = $state<boolean | null>(null);
+  let resultado = $state<Resultado | null>(null);
   let acertos = $state(0);
   /** as frases que escaparam, para reler no fim da rodada */
   let erradas = $state<string[]>([]);
@@ -34,10 +40,14 @@
   onMount(async () => {
     todas = await ditado();
     vistos = new Set((await eventos({ tipo: "ordem-ouvida" })).map((e) => e.item));
+    const n = await nivelGuardado();
+    if (n) comecar(n);
+    pronto = true;
   });
+  let pronto = $state(false);
 
   function comecar(n: number) {
-    nivel = n;
+    nivel = n; guardarNivel(n);
     const doNivel = todas.filter((f) => f.nivel === n);
     fila = [...embaralhar(doNivel.filter((f) => !vistos.has(f.id))), ...embaralhar(doNivel.filter((f) => vistos.has(f.id)))].slice(0, 10);
     i = 0; acertos = 0; erradas = [];
@@ -45,7 +55,7 @@
   }
   const atual = $derived(fila[i]);
   function preparar() {
-    conferido = null; montada = [];
+    conferido = null; resultado = null; montada = [];
     if (!atual) return;
     const ws = palavrasDe(atual.en);
     // duas palavras de outra frase do mesmo nível, que não estão nesta
@@ -67,24 +77,40 @@
     if (b) b.usado = false;
   }
   async function conferir() {
-    if (!atual) return;
+    if (!atual || conferido !== null || !montada.length || semSom.motivo) return;
+    const minha = montada.map((m) => m.w).join(" ");
     const certo = montada.map((m) => m.w.toLowerCase()).join(" ") === palavrasDe(atual.en).map((w) => w.toLowerCase()).join(" ");
+    // o que faltou, sobrou ou trocou de lugar, palavra a palavra
+    if (!certo) resultado = await comparar(atual.en, minha);
     conferido = certo;
     if (certo) acertos++; else erradas = [...erradas, atual.en];
     await registrar({ tipo: "ordem-ouvida", item: atual.id, ok: certo, novo: !vistos.has(atual.id), detalhe: { nivel } });
     vistos.add(atual.id);
   }
   function proximo() { parar(); i++; preparar(); }
+  function tecla(e: KeyboardEvent) {
+    if (!nivel || !atual) return;
+    if (e.ctrlKey && e.key === " ") { e.preventDefault(); void ouvir(audio.ditado(atual.id), atual.en); return; }
+    if (conferido !== null) return;
+    const k = fichaDaTecla(e, blocos.length);
+    if (k >= 0) { e.preventDefault(); usar(blocos[k]); }
+    else if (e.key === "Backspace" && montada.length) { e.preventDefault(); tirar(montada.length - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); void conferir(); }
+  }
 </script>
+
+<svelte:window onkeydown={tecla} />
 
 <Exercicio titulo="Tocar o que ouviu" onvoltar={nivel ? () => { parar(); nivel = 0; } : onvoltar} voltar={nivel ? "Níveis" : "Praticar"}
   progresso={nivel && atual ? `${i + 1} de ${fila.length}` : ""}
-  dica="Ouça a frase e toque nas palavras na ordem em que ouviu. Duas palavras não estão na frase. Treina separar as palavras da fala ligada, antes do ditado.">
-  {#if !nivel}
+  dica="Ouça a frase e toque nas palavras na ordem em que ouviu. Duas palavras não estão na frase. Treina separar as palavras da fala ligada, antes do ditado. No teclado, cada ficha tem a sua tecla; Backspace tira a última e Ctrl+Espaço toca de novo.">
+  {#if !nivel && !pronto}
+    <p class="v-traducao" aria-busy="true">Preparando as frases…</p>
+  {:else if !nivel}
     <div>
       <h2 class="v-pergunta">Quantas palavras você já conhece?</h2>
       <ul class="v-linhas">
-        {#each ["As 300 palavras mais comuns", "Até 800 palavras", "Até 2.000 palavras", "Até 5.000 palavras"] as rotulo, n (n)}
+        {#each NIVEIS as rotulo, n (n)}
           <li><button onclick={() => comecar(n + 1)}><span>{rotulo}</span><small>Nível {n + 1}</small></button></li>
         {/each}
       </ul>
@@ -102,15 +128,15 @@
         </div>
       {/snippet}
       {#snippet verso()}
-        <p class="v-frase" lang="en">{atual.en}</p>
+        {#if resultado}<Correcao ops={resultado.ops} />{:else}<p class="v-frase" lang="en">{atual.en}</p>{/if}
         <p class="v-traducao">{atual.pt}</p>
-        {#if !conferido}<p class="v-credito">Você montou: <span lang="en">{montada.map((m) => m.w).join(" ")}</span></p>{/if}
+        {#if resultado}<p class="v-credito">Embaixo de cada palavra, a que você pôs no lugar dela.</p>{/if}
       {/snippet}
       {#snippet pe()}
         <div class="v-palavras banco" lang="en">
-          {#each blocos as b (b.id)}<button class="v-palavra" disabled={b.usado} onclick={() => usar(b)}>{b.w}</button>{/each}
+          {#each blocos as b, n (b.id)}<button class="v-palavra" disabled={b.usado} aria-keyshortcuts={TECLAS[n]} onclick={() => usar(b)}>{b.w}{#if TECLAS[n]}<kbd>{TECLAS[n]}</kbd>{/if}</button>{/each}
         </div>
-        <button class="v-grande" onclick={conferir} disabled={!montada.length}>Conferir</button>
+        <button class="v-grande" onclick={conferir} disabled={!montada.length}>Conferir <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}
         <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir</button>

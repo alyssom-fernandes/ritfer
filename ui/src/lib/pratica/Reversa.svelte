@@ -16,6 +16,7 @@
   import { comparar, type Resultado } from "./comparar";
   import { registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
+  import { guardarNivel, nivelGuardado } from "./nivel";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
   let nivel = $state(1);
@@ -26,7 +27,7 @@
   let resultado = $state<Resultado | null>(null);
   let campo = $state<HTMLTextAreaElement>();
 
-  onMount(async () => { todas = await ditado(); comecar(1); });
+  onMount(async () => { todas = await ditado(); await comecar((await nivelGuardado()) ?? 1); });
   async function comecar(n: number) {
     nivel = n; i = 0; escrito = ""; resultado = null;
     fila = embaralhar(todas.filter((f) => f.nivel === n && f.pt)).slice(0, 10);
@@ -54,7 +55,7 @@
       {#snippet topo()}
         {#if i === 0 && !resultado}
           <div class="v-niveis" role="radiogroup" aria-label="Dificuldade">
-            {#each NIVEIS as r, n (n)}<button role="radio" aria-checked={nivel === n + 1} onclick={() => comecar(n + 1)}>{r}</button>{/each}
+            {#each NIVEIS as r, n (n)}<button role="radio" aria-checked={nivel === n + 1} onclick={() => { guardarNivel(n + 1); void comecar(n + 1); }}>{r}</button>{/each}
           </div>
         {/if}
       {/snippet}
@@ -69,7 +70,7 @@
         <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}<button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir a original</button>{/snippet}
-      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}) e #{atual.ptId} ({atual.ptAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
+      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}) e #{atual.ptId} ({atual.ptAutor}), CC BY 2.0 FR{atual.adaptada ? ", adaptada" : ""}</p>{/if}{/snippet}
     </Mesa>
   {:else if fila.length}
     <Fim numero={String(fila.length)} titulo="frases escritas" certas={fila.length} total={fila.length}>

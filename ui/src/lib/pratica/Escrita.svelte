@@ -9,8 +9,9 @@
 <script lang="ts">
   import Icone from "../Icone.svelte";
   import { onMount } from "svelte";
+  import { levarAVista } from "./vista";
   import Exercicio from "./Exercicio.svelte";
-  import { revisar, ROTULOS_PADRAO, type Achado } from "./regras";
+  import { QUANTOS_ERROS, revisar, ROTULOS_PADRAO, type Achado } from "./regras";
   import { gravarKv, lerKv, registrar, registrarErro, acertoNoPadrao } from "./armazem";
   import QuisDizer from "./QuisDizer.svelte";
   import { comparar, type Resultado } from "./comparar";
@@ -35,6 +36,7 @@
   let texto = $state("");
   let ignoradas = $state<string[]>([]);
   let concluido = $state<{ erros: number } | null>(null);
+  let resultado = $state<HTMLElement>();
   let corrigido = $state("");
   let diff = $state<Resultado | null>(null);
   let pensando = $state(false);
@@ -94,6 +96,8 @@
     await gravarKv("escrita-historico", $state.snapshot(historico));
     concluido = { erros: erros.length };
     semOlhar = null;
+    // o resultado nasce embaixo do texto: sem isto, "Concluir" parecia não fazer nada
+    await levarAVista(() => resultado);
   }
   async function corrigirIa() {
     pensando = true; erroIa = "";
@@ -118,11 +122,11 @@
 </script>
 
 <Exercicio titulo="Escrever" {onvoltar}
-  dica="As marcas vêm de regras sobre os erros mais comuns de brasileiros. Elas não pegam tudo e às vezes marcam o que está certo: por isso dá para ignorar. Os erros que ficarem ao concluir vão para o banco de erros.">
+  dica="As marcas vêm de regras sobre os erros mais comuns de brasileiros. Elas não conferem a frase inteira: sem marcas não quer dizer sem erros. E às vezes marcam o que está certo: por isso dá para ignorar. Os erros que ficarem ao concluir vão para o banco de erros.">
   {#snippet lado()}
     <section class="v-secao">
       <h2>{achados.length ? `${achados.length} ${achados.length === 1 ? "ponto para olhar" : "pontos para olhar"}` : "Pontos para olhar"}</h2>
-      {#if !achados.length}<p class="v-traducao">{texto.trim() ? "Nenhum erro comum até aqui." : "Aparecem enquanto você escreve."}</p>{/if}
+      {#if !achados.length}<p class="v-traducao">{texto.trim() ? `O app confere ${QUANTOS_ERROS} erros comuns de brasileiros. Até aqui, não achou nenhum deles; outros podem ter passado.` : `O app confere ${QUANTOS_ERROS} erros comuns de brasileiros enquanto você escreve. Não confere o resto da frase.`}</p>{/if}
       <ul class="marcas">
         {#each achados as a (a.inicio)}
           <li class={a.grau}>
@@ -170,8 +174,9 @@
     {#if texto.trim()}<button class="v-quieto" onclick={novo}>Começar outro texto</button>{/if}
   </div>
   {#if concluido}
-    <div class="v-ia" role="status">
-      <p><b>{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "ponto foi" : "pontos foram"} para o banco de erros.` : "Concluído, sem marcas."}</b></p>
+    <div class="v-ia" role="status" tabindex="-1" bind:this={resultado}>
+      <p><b>{concluido.erros ? `Texto guardado. ${concluido.erros} ${concluido.erros === 1 ? "ponto foi" : "pontos foram"} para o banco de erros.` : "Texto guardado."}</b></p>
+      <p>{concluido.erros ? "O app só confere os erros comuns: outros podem ter passado." : `Nenhum dos ${QUANTOS_ERROS} erros comuns que o app confere apareceu. Isso não quer dizer que está tudo certo: ${temChaveIa() ? "para a frase inteira, use Corrigir com IA." : "peça a alguém que leia, ou ligue a IA em Ajustes."}`}</p>
       {#if concluido.erros || corrigido}<button class="botao pequeno" onclick={reescreverSemOlhar}>Reescrever sem olhar</button>{/if}
     </div>
   {/if}

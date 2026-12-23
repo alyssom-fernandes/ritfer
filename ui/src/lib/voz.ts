@@ -11,6 +11,8 @@
 //   pelo Ritfer a um serviço de voz.
 // - Preferências deste aparelho (localStorage), como o som da batida.
 
+import { semFormulas } from "./formulas";
+
 export interface Fala { texto: string; lang?: string; vozes?: string[]; velocidade?: number }
 
 export const TTS = /\[anki:tts([^\]]*)\]([\s\S]*?)\[\/anki:tts\]/g;
@@ -37,7 +39,7 @@ export function semFalas(html: string): string {
 
 /** O texto que se ouve: sem HTML, sem marcas de áudio, a lacuna vira uma pausa. */
 export function textoFalado(html: string): string {
-  const limpo = html
+  const limpo = semFormulas(html)
     .replace(/\[sound:[^\]]+\]/g, " ")
     .replace(TTS, " ")
     .replace(/<br\s*\/?>/gi, ". ")
@@ -215,14 +217,52 @@ export async function gravar(): Promise<Gravacao> {
   rec.start();
   return {
     parar: () => new Promise<Blob>((ok) => {
-      rec.onstop = () => {
+      const fim = () => {
         fluxo.getTracks().forEach((t) => t.stop());
         ok(new Blob(pedacos, { type: rec.mimeType || "audio/webm" }));
       };
+      // o microfone desligado no meio já encerrou o gravador
+      if (rec.state === "inactive") return fim();
+      rec.onstop = fim;
       rec.stop();
     }),
   };
 }
+
+/** O microfone de uma tela. `gravar` abre uma gravação por vez (um segundo toque enquanto o sistema
+ *  pede a permissão devolve nulo); `soltar` para o que estiver gravando e também o que ainda estiver
+ *  abrindo. A tela chama `soltar` ao desmontar e ao trocar de vista: o microfone não fica ligado. */
+export function microfone() {
+  let atual: Gravacao | null = null;
+  let abrindo = false;
+  let vez = 0;
+  return {
+    async gravar(): Promise<Gravacao | null> {
+      if (abrindo || atual) return null;
+      const minha = vez;
+      abrindo = true;
+      try {
+        const g = await gravar();
+        // a tela saiu durante a espera pela permissão
+        if (minha !== vez) { void g.parar(); return null; }
+        const desta: Gravacao = { parar: () => { if (atual === desta) atual = null; return g.parar(); } };
+        atual = desta;
+        return desta;
+      } finally {
+        if (minha === vez) abrindo = false;
+      }
+    },
+    soltar(): void {
+      vez++;
+      abrindo = false;
+      void atual?.parar();
+      atual = null;
+    },
+  };
+}
+export const MICROFONE_FECHADO = "O microfone não abriu. Confira a permissão do microfone para o Ritfer.";
+/** a gravação foi feita e dá para ouvir, mas não ficou guardada (quase sempre, falta de espaço) */
+export const GRAVACAO_NAO_GUARDADA = "Esta gravação não foi guardada: falta espaço no aparelho. Dá para ouvir agora; ao sair daqui, ela some.";
 
 /** Toca um áudio gravado e resolve quando ele termina. */
 export function tocarGravacao(audio: Blob): Promise<void> {

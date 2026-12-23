@@ -5,12 +5,16 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { getContext, onMount, type Snippet } from "svelte";
+  import { getContext, onMount, tick, type Snippet } from "svelte";
   import Dica from "../Dica.svelte";
   import Icone from "../Icone.svelte";
   import { parar } from "./audio";
   import { gravarNivelSom, nivelSom, type NivelSom } from "../sons";
   import { imersao } from "../imersao.svelte";
+  import { camada } from "../voltar";
+  import { ondeInstalarVoz } from "../voz";
+  import { lingua } from "../lingua/atual.svelte";
+  import { semSom } from "./semSom.svelte";
 
   onMount(() => imersao.entrar());
   // com o teclado do celular aberto, a altura útil é a da parte à vista, e não a da tela
@@ -24,11 +28,25 @@
     return () => v.removeEventListener("resize", medir);
   });
 
-  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", children, lado }: {
+  onMount(() => { semSom.limpar(); return () => semSom.limpar(); });
+  let tentando = $state(false);
+  async function tentarSom() { tentando = true; await semSom.tentar().catch(() => {}); tentando = false; }
+
+  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, children, lado }: {
+    /** a pergunta de agora só existe com o som: sem ele, dá para passar adiante sem contar */
+    pular?: () => void;
     titulo: string; dica?: string; voltar?: string; onvoltar: () => void; progresso?: string;
     children: Snippet; lado?: Snippet;
   } = $props();
   function sair() { parar(); onvoltar(); }
+  // o voltar do sistema faz o mesmo que o botão do topo; se ele só saiu de uma vista de dentro (dos
+  // níveis para a rodada, por exemplo), o exercício continua aberto e volta a ser uma camada
+  onMount(() => {
+    let vivo = true, fechar: () => void;
+    const abrir = () => { fechar = camada(() => { sair(); void tick().then(() => { if (vivo) abrir(); }); }); };
+    abrir();
+    return () => { vivo = false; fechar(); };
+  });
   // aberto pela Trilha: o "voltar" para o hub diz Trilha (e o Praticar devolve à Trilha)
   const origem = getContext<{ rotulo: string } | undefined>("ritfer:origem-exercicio");
   const rotuloVoltar = $derived(voltar === "Praticar" && origem ? origem.rotulo : voltar);
@@ -50,7 +68,7 @@
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
     <h1 tabindex="-1">{titulo}{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>
-    <button class="som" onclick={trocarSom} title="{ROTULO[som]}. Só os toques de acerto e erro; o áudio em inglês não muda."
+    <button class="som" onclick={trocarSom} title="{ROTULO[som]}. Só os toques de acerto e erro; a voz não muda."
       aria-label="{ROTULO[som]}. Trocar o nível dos sons de acerto e erro"><Icone nome={som === "desligado" ? "sem-som" : "som"} tamanho={22} /></button>
   </header>
   {#if progresso}
@@ -61,6 +79,14 @@
         <span class="fio" aria-hidden="true"><i style:transform="scaleX({passo.feitos / passo.total})"></i></span>
       {/if}
       <span class="n" aria-live="polite">{progresso}</span>
+    </div>
+  {/if}
+  {#if semSom.motivo}
+    <div class="sem-som" role="alert">
+      <p>{semSom.motivo === "rede" ? `Sem internet: o áudio não chegou.${pular ? " O exercício continua quando ela voltar." : ""}`
+        : semSom.motivo === "voz" ? `Este aparelho não tem voz em ${lingua.nome}. ${ondeInstalarVoz()}` : "Falta o áudio desta frase."}{#if pular && semSom.motivo !== "rede"}{" "}Esta pergunta não conta.{/if}</p>
+      <div><button class="v-elo" onclick={tentarSom} disabled={tentando}>Tentar de novo</button>
+        {#if pular && semSom.motivo !== "rede"}<button class="v-elo" onclick={() => { semSom.limpar(); pular!(); }}>Pular sem contar</button>{/if}</div>
     </div>
   {/if}
   {#if lado}
@@ -89,6 +115,9 @@
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
   .n { margin-left: auto; padding-left: 8px; font-size: 14px; color: var(--grafite); white-space: nowrap; }
+  .sem-som { margin: 14px 22px 0; padding: 12px 16px 6px; border-radius: 13px; background: var(--superficie); font-size: 16px; line-height: 1.4; }
+  .sem-som p { margin: 0; }
+  .sem-som div { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .corpo-ex { flex: 1; padding: 26px 22px 0; }
   .coluna-ex { display: grid; gap: 22px; align-content: start; min-width: 0; }
   /* a mesa e o fim da rodada ocupam a tela inteira */

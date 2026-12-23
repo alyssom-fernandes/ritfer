@@ -345,8 +345,10 @@ main p { max-width: 64ch; }
 :root.sem-movimento { --d-rapida: 0ms; --d-media: 0ms; --d-lenta: 0ms; --d-toque: 0ms; --d-retorno: 0ms; }
 :root.sem-movimento *, :root.sem-movimento *::before, :root.sem-movimento *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
   scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {

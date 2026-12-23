@@ -57,13 +57,17 @@ export function perguntasDoTexto(frases: string[], outros: string[][], quantas =
     ps.push({ tipo: "lacuna", frase: f, antes: [...ws.slice(0, k), pre].join(" "), depois: [pos, ...ws.slice(k + 1)].join(" ").trimEnd(), certa: w, opcoes: embaralhar([w, ...dist]) });
   }
   // três frases seguidas, fora de ordem
+  const usadas = new Set(ps.flatMap((p) => (p.tipo === "lacuna" ? [p.frase] : [])));
   if (frases.length >= 4) {
     const k = Math.floor(Math.random() * (frases.length - 2));
-    ps.push({ tipo: "ordem", frases: frases.slice(k, k + 3) });
+    const tres = frases.slice(k, k + 3);
+    // frase repetida no texto não tem uma ordem só
+    if (new Set(tres).size === 3) { ps.push({ tipo: "ordem", frases: tres }); tres.forEach((f) => usadas.add(f)); }
   }
   // qual frase está no texto
   const falsas = embaralhar(outros.flat().filter((f) => f.split(/\s+/).length >= 4 && !frases.includes(f))).slice(0, 2);
-  const verdadeira = embaralhar(frases.filter((f) => f.split(/\s+/).length >= 4))[0];
+  // uma que as outras perguntas não mostraram: vista há um minuto, ela se responde sozinha
+  const verdadeira = embaralhar(frases.filter((f) => f.split(/\s+/).length >= 4 && !usadas.has(f)))[0];
   if (verdadeira && falsas.length === 2) ps.push({ tipo: "esta", certa: verdadeira, opcoes: embaralhar([verdadeira, ...falsas]) });
   return embaralhar(ps).slice(0, quantas);
 }

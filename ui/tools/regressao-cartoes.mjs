@@ -29,6 +29,10 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   const erros = [];
   p.on("pageerror", (e) => erros.push(e.message));
   const espera = (ms) => p.waitForTimeout(ms);
+  // o filtro de toque duplo (lib/toqueDuplo.ts) engole um segundo toque no mesmo ponto antes de 350 ms:
+  // o roteiro clica no passo de uma pessoa
+  const clicar = p.click.bind(p);
+  p.click = async (...a) => { await espera(360); return clicar(...a); };
   const suf = String(w), DA = `${A} ${suf}`, DB = `${B} ${suf}`, palavra = `${marca}${suf}`;
   const item = async (nome, fn) => {
     feitos++;
@@ -81,13 +85,15 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.waitForSelector("dialog select");
     await p.selectOption("dialog select", { label: "Lacunas no texto" });
     await p.fill("#campo-0", `A capital ${palavra} Paris`);
-    await p.evaluate(() => { const t = document.querySelector("#campo-0"); t.focus(); t.setSelectionRange(t.value.length - 5, t.value.length); });
-    await p.click("button:has-text('Lacuna')");
-    const v = await p.inputValue("#campo-0");
-    if (!v.endsWith("{{c1::Paris}}")) return `o texto ficou ${v}`;
+    // o campo agora mostra a lacuna marcada, e não {{c1::…}}: o código se confere no núcleo, no fim
+    await p.click("#campo-0"); await p.keyboard.press("Control+End"); for (let i = 0; i < 5; i++) await p.keyboard.press("Shift+ArrowLeft");
+    await p.getByRole("button", { name: "Lacuna", exact: true }).click();
+    const v = await p.locator("#campo-0 .lacuna").innerText();
+    if (v !== "Paris") return `a lacuna ficou ${v}`;
     await p.fill("dialog input[list]", DA);
     await p.click("dialog .acima"); await p.waitForSelector(".criado");
     await p.click("dialog .texto"); await espera(300);
+    const g = igual(await quantos(`"*{{c1\\:\\:Paris}}*" ${palavra}`), 1, "a lacuna gravada"); if (g) return g;
     return igual(await quantos(`deck:"${DA}"`), 3, "cartões no baralho");
   });
   await item("editar pela busca e sublinhar o termo", async () => {
@@ -105,7 +111,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await abrir();
     // o cursor no começo da palavra pega ela, e não a anterior
     await verso.click(); await p.keyboard.press("Control+Home");
-    await p.locator(".v-escreve .negrito").nth(1).click();
+    await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "<b>Dois</b> e meio.") return `o campo ficou ${await verso.innerHTML()}`;
     await p.click("dialog .acima"); await espera(900);
     const g = igual(await quantos(`"Verso:<b>Dois</b> e meio." ${palavra}`) + await quantos(`"Back:<b>Dois</b> e meio." ${palavra}`), 1, "nota com o negrito"); if (g) return g;
@@ -113,12 +119,12 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if ((await verso.innerText()).includes("<")) return "o código aparece no campo";
     if (!(await p.locator("dialog .acima").isDisabled())) return "abrir já conta como mudança";
     await verso.click(); await p.keyboard.press("Control+Home"); await p.keyboard.press("ArrowRight");
-    await p.locator(".v-escreve .negrito").nth(1).click();
+    await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "Dois e meio.") return `sem o negrito, ficou ${await verso.innerHTML()}`;
     // pôr de novo, escrever em seguida e apagar o que escreveu: a palavra continua lá
-    await p.locator(".v-escreve .negrito").nth(1).click(); await p.keyboard.type("s");
+    await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click(); await p.keyboard.type("s");
     if ((await verso.innerText()) !== "Doiss e meio.") return `escrever depois do negrito deixou ${await verso.innerText()}`;
-    await p.keyboard.press("Backspace"); await p.locator(".v-escreve .negrito").nth(1).click();
+    await p.keyboard.press("Backspace"); await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "Dois e meio.") return `na segunda vez, ficou ${await verso.innerHTML()}`;
     await p.keyboard.press("End"); await p.keyboard.press("Enter"); await p.keyboard.type("a < b & c");
     await p.click("dialog .acima"); await espera(900);

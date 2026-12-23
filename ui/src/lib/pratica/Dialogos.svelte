@@ -10,12 +10,12 @@
   import Mesa from "./Mesa.svelte";
   import Fim from "./Fim.svelte";
   import Icone from "../Icone.svelte";
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { audio, dialogos, embaralhar, type Dialogo } from "./conteudo";
   import { eventos, registrar, guardarGravacao } from "./armazem";
-  import { esperar, parar, tocar } from "./audio";
-  import { gravar, temGravador, tocarGravacao, type Gravacao } from "../voz";
+  import { esperar, ouvir, parar, tocar } from "./audio";
+  import { GRAVACAO_NAO_GUARDADA, MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao } from "../voz";
 
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
 
@@ -31,37 +31,50 @@
     feitos = new Set((await eventos({ tipo: "dialogo" })).filter((e) => e.ok).map((e) => e.item));
     if (id) { const x = lista.find((y) => y.id === id); if (x) abrir(x); }
   });
+  onDestroy(() => { pararTudo(); mic.soltar(); });
+  /** a fala com o mp3 gravado; a que mudou e ainda não tem mp3, pela voz do sistema */
+  const tocarFala = (k: number) => { const f = d!.falas[k]; return f.semAudio ? ouvir(null, f.en) : tocar(audio.dialogo(d!.id, k)); };
   function abrir(x: Dialogo) { d = x; etapa = "ouvir"; tocando = -1; comPt = false; }
 
   // ------------------------------------------------ ouvir
-  let parado = false;
+  // cada tocada tem a sua vez: a que ficou para trás para sozinha, mesmo no meio de uma espera
+  let vezSom = 0;
   async function ouvirTudo(desde = 0) {
     if (!d) return;
-    parado = false;
-    for (let k = desde; k < d.falas.length && !parado; k++) {
+    const minhaVez = ++vezSom;
+    for (let k = desde; k < d.falas.length; k++) {
       tocando = k;
-      await tocar(audio.dialogo(d.id, k));
+      await tocarFala(k);
+      if (minhaVez !== vezSom) return;
       await esperar(250);
+      if (minhaVez !== vezSom) return;
     }
     tocando = -1;
   }
-  function pararTudo() { parado = true; parar(); tocando = -1; }
+  function pararTudo() { vezSom++; parar(); mic.soltar(); rec = null; tocando = -1; }
 
   // ------------------------------------------------ montar
   let pilha = $state<{ k: number; usado: boolean }[]>([]);
   let ordem = $state<number[]>([]);
   let montou = $state<boolean | null>(null);
+  /** a fala que acabou de entrar fora da vez: fica marcada até sair ou dar lugar à próxima */
+  let errada = $state(false);
+  let erros = 0;
   function comecarMontar() {
     pararTudo();
     etapa = "montar";
     pilha = embaralhar(d!.falas.map((_, k) => ({ k, usado: false })));
-    ordem = []; montou = null;
+    ordem = []; montou = null; errada = false; erros = 0;
   }
   async function pegar(p: { k: number; usado: boolean }) {
     if (p.usado || montou !== null) return;
+    if (errada) desfazer();
     p.usado = true; ordem = [...ordem, p.k];
+    // o erro aparece no lugar e na hora, e não só depois da conversa inteira
+    errada = p.k !== ordem.length - 1;
+    if (errada) { erros++; return; }
     if (ordem.length === d!.falas.length) {
-      montou = ordem.every((k, n) => k === n);
+      montou = erros === 0;
       await registrar({ tipo: "dialogo", item: `${d!.id}:montar`, ok: montou });
     }
   }
@@ -69,41 +82,54 @@
     if (montou !== null || !ordem.length) return;
     const k = ordem.at(-1)!; ordem = ordem.slice(0, -1);
     const p = pilha.find((x) => x.k === k); if (p) p.usado = false;
+    errada = false;
   }
 
   // ------------------------------------------------ papel
   let papel = $state<"A" | "B">("B");
   let vez = $state(0);
   let mostrarEn = $state(false);
+  let pista = $state(false);
+  const mic = microfone();
+  let avisoVoz = $state("");
   let rec = $state<Gravacao | null>(null);
   let minha = $state<Blob | null>(null);
   let notas = $state<boolean[]>([]);
   function comecarPapel(p: "A" | "B") {
     pararTudo();
-    etapa = "papel"; papel = p; vez = 0; notas = []; mostrarEn = false; minha = null;
+    etapa = "papel"; papel = p; vez = 0; notas = []; mostrarEn = false; pista = false; minha = null; avisoVoz = "";
     void avancar();
   }
   /** toca as falas da outra pessoa até chegar a sua vez */
   async function avancar() {
     if (!d) return;
+    const minhaVez = ++vezSom;
     while (vez < d.falas.length && d.falas[vez].q !== papel) {
       tocando = vez;
-      await tocar(audio.dialogo(d.id, vez));
+      await tocarFala(vez);
+      if (minhaVez !== vezSom) return;
       await esperar(200);
+      if (minhaVez !== vezSom) return;
       vez++;
     }
     tocando = -1;
     if (vez >= d.falas.length) await terminar();
   }
   async function alternarGravacao() {
-    if (rec) { minha = await rec.parar(); rec = null; await guardarGravacao({ chave: `dialogo:${d!.id}:${vez}`, tipo: "dialogo", blob: minha }).catch(() => {}); }
-    else { parar(); rec = await gravar(); }
+    if (rec) {
+      const g = rec; rec = null;
+      minha = await g.parar();
+      await guardarGravacao({ chave: `dialogo:${d!.id}:${vez}`, tipo: "dialogo", blob: minha }).catch(() => { avisoVoz = GRAVACAO_NAO_GUARDADA; });
+    } else {
+      parar(); avisoVoz = "";
+      try { rec = await mic.gravar(); } catch { avisoVoz = MICROFONE_FECHADO; }
+    }
   }
-  async function ouvirModelo() { await tocar(audio.dialogo(d!.id, vez)); }
+  async function ouvirModelo() { await tocarFala(vez); }
   async function compararComModelo() { if (minha) { await tocarGravacao(minha); await esperar(300); } await ouvirModelo(); }
   async function avaliar(ok: boolean) {
     notas = [...notas, ok];
-    mostrarEn = false; minha = null;
+    mostrarEn = false; pista = false; minha = null; avisoVoz = "";
     vez++;
     await avancar();
   }
@@ -112,6 +138,10 @@
     await registrar({ tipo: "dialogo", item: d!.id, ok: notas.length > 0 && certos / notas.length >= 0.8, detalhe: { papel, certos, total: notas.length } });
     if (notas.length && certos / notas.length >= 0.8) feitos = new Set([...feitos, d!.id]);
   }
+  const minhas = $derived(d ? d.falas.filter((f) => f.q === papel).length : 0);
+  const saiuTudo = $derived(notas.filter(Boolean).length / (notas.length || 1) >= 0.8);
+  /** as duas primeiras palavras da fala: o empurrão antes de ver a frase inteira */
+  const comeco = (en: string) => `${en.split(" ").slice(0, 2).join(" ")}…`;
   const fimDoPapel = $derived(etapa === "papel" && d && vez >= d.falas.length);
 </script>
 
@@ -128,8 +158,10 @@
     </div>
   {:else if etapa === "papel" && fimDoPapel}
     <Fim numero="{notas.filter(Boolean).length} de {notas.length}" titulo="falas saíram" feitas={notas}>
+      {#if !saiuTudo}<p>A conversa conta como feita quando 8 em cada 10 falas saem. Faça este papel mais uma vez.</p>{/if}
       {#snippet acoes()}
-        <button class="v-grande" onclick={() => comecarPapel(papel === "A" ? "B" : "A")}>Fazer o outro papel</button>
+        {#if !saiuTudo}<button class="v-grande" onclick={() => comecarPapel(papel)}>Fazer este papel de novo</button>{/if}
+        <button class={saiuTudo ? "v-grande" : "v-contorno"} onclick={() => comecarPapel(papel === "A" ? "B" : "A")}>Fazer o outro papel</button>
         <button class="v-quieto" onclick={() => (d = null)}>Escolher outra conversa</button>
       {/snippet}
     </Fim>
@@ -141,9 +173,11 @@
     <Mesa outro={!suaVez}>
       {#snippet topo()}{@render etapas()}{/snippet}
       {#snippet frente()}
-        <p class="v-rot">Sua vez, em inglês</p>
+        <p class="v-rot">Sua vez, em inglês. Fala {Math.min(minhas, notas.length + 1)} de {minhas}</p>
         {#if f}<p class="v-frase">{f.pt}</p>
-          {#if mostrarEn}<p class="modelo" lang="en">{f.en}</p>{/if}{/if}
+          {#if mostrarEn}<p class="modelo" lang="en">{f.en}</p>{#if f.nota}<p class="v-credito">{f.nota}</p>{/if}
+          {:else if pista}<p class="modelo" lang="en">{comeco(f.en)}</p>
+          {:else}<button class="v-elo" onclick={() => (pista = true)}>Ver uma pista</button>{/if}{/if}
       {/snippet}
       {#snippet verso()}
         <p class="v-rot">{dele.q} está falando</p>
@@ -155,6 +189,7 @@
             {#if temGravador()}
               <button class="v-grava" class:feita={!!minha && !rec} onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
               <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado" : "Gravar é opcional"}</p>
+              {#if avisoVoz}<p class="v-traducao" role="alert">{avisoVoz}</p>{/if}
             {/if}
             <button class={minha || !temGravador() ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => { mostrarEn = true; void (minha ? compararComModelo() : ouvirModelo()); }}>{minha ? "Comparar com o modelo" : "Já disse. Ouvir o modelo"}</button>
           {:else}
@@ -171,8 +206,8 @@
       <ol class="conversa">
         {#each d.falas as f, k (k)}
           <li class:meu={f.q === "B"} class:apagada={tocando >= 0 && tocando !== k}>
-            <button class="v-fala" class:minha={f.q === "B"} onclick={() => { pararTudo(); void tocar(audio.dialogo(d!.id, k)); }} title="Ouvir esta fala" lang="en">{f.en}</button>
-            {#if comPt}<span class="v-credito">{f.pt}</span>{/if}
+            <button class="v-fala" class:minha={f.q === "B"} onclick={() => { pararTudo(); void tocarFala(k); }} title="Ouvir esta fala" lang="en">{f.en}</button>
+            {#if comPt}<span class="v-credito">{f.pt}{#if f.nota}<br />{f.nota}{/if}</span>{/if}
           </li>
         {/each}
       </ol>
@@ -183,18 +218,18 @@
       </div>
     {:else}
       <div>
-        <h2 class="v-pergunta">{montou === null ? "Ponha a conversa em ordem" : montou ? "Na ordem certa" : "Algumas fora do lugar"}</h2>
-        {#if montou === null}<p class="v-explica">Toque nas falas, da primeira à última.</p>
-        {:else if !montou}<p class="v-explica">São as que têm a borda tracejada. A ordem certa está em Ouvir.</p>{/if}
+        <h2 class="v-pergunta">{montou === null ? "Ponha a conversa em ordem" : montou ? "Na ordem certa, de primeira" : "Na ordem certa"}</h2>
+        {#if montou === null}<p class="v-explica" role="status">{errada ? "Esta não vem agora. Toque em outra, e ela sai daqui." : "Toque nas falas, da primeira à última."}</p>
+        {:else if !montou}<p class="v-explica">Algumas entraram fora da vez no caminho.</p>{/if}
       </div>
       {#if ordem.length}
         <ol class="conversa">
-          {#each ordem as k, n (k)}<li class:meu={d.falas[k].q === "B"}><span class="v-fala" class:minha={d.falas[k].q === "B"} class:fora={montou !== null && k !== n} lang="en">{d.falas[k].en}</span></li>{/each}
+          {#each ordem as k, n (k)}{@const fora = errada && n === ordem.length - 1}<li class:meu={d.falas[k].q === "B"}>{#if fora}<button class="v-fala fora" class:minha={d.falas[k].q === "B"} onclick={desfazer} title="Tirar esta fala" lang="en">{d.falas[k].en}</button>{:else}<span class="v-fala" class:minha={d.falas[k].q === "B"} lang="en">{d.falas[k].en}</span>{/if}</li>{/each}
         </ol>
       {/if}
       {#if montou === null}
         <div class="v-ops">{#each pilha as p (p.k)}{#if !p.usado}<button lang="en" onclick={() => pegar(p)}>{d.falas[p.k].en}</button>{/if}{/each}</div>
-        {#if ordem.length}<button class="v-quieto" onclick={desfazer}>Desfazer a última</button>{/if}
+        {#if ordem.length}<button class="v-quieto" onclick={desfazer}>Tirar a última</button>{/if}
       {:else}
         <div class="fazer"><button class="v-grande" onclick={() => comecarPapel("B")}>Fazer um dos papéis</button><button class="v-quieto" onclick={comecarMontar}>Montar de novo</button></div>
       {/if}

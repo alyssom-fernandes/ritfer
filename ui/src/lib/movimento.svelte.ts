@@ -28,7 +28,44 @@ let pref = $state<PrefMovimento>(ler());
 function aplicarClasse() {
   if (typeof document === "undefined") return;
   document.documentElement.classList.toggle("sem-movimento", pref === "reduzido");
+  acertarFolhas();
 }
+
+// "Completo" com o sistema pedindo menos movimento: o CSS olha só para o sistema, e o ajuste do app
+// valia pela metade. Os blocos @media (prefers-reduced-motion) das folhas do app passam a obedecer ao
+// ajuste: a condição vira "sempre" ou "nunca", e volta a ser a do sistema em "Sistema".
+const CONDICAO = /\(\s*prefers-reduced-motion\s*(?::\s*(reduce|no-preference)\s*)?\)/gi;
+const originais = new WeakMap<CSSMediaRule, string>();
+function acertarRegras(regras: CSSRuleList) {
+  for (const r of regras) {
+    if (r instanceof CSSMediaRule) {
+      const era = originais.get(r) ?? r.media.mediaText;
+      if (/prefers-reduced-motion/i.test(era)) {
+        originais.set(r, era);
+        const quer = pref === "sistema" ? era : era.replace(CONDICAO, (_t, v?: string) =>
+          (v === "no-preference") === (pref === "completo") ? "(min-width: 0px)" : "(max-width: 0px)");
+        if (r.media.mediaText !== quer) r.media.mediaText = quer;
+      }
+    }
+    if ("cssRules" in r) acertarRegras((r as CSSGroupingRule).cssRules);
+  }
+}
+let olhando = false;
+function acertarFolhas() {
+  // em "Sistema" desde o começo não há o que mudar: nada é lido
+  if (pref === "sistema" && !olhando) return;
+  for (const f of document.styleSheets) { try { acertarRegras(f.cssRules); } catch { /* de outra origem */ } }
+  if (olhando) return;
+  olhando = true;
+  // as telas trazem o CSS delas quando abrem
+  const de = new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) if (n instanceof HTMLLinkElement) n.addEventListener("load", acertarFolhas, { once: true });
+    acertarFolhas();
+  });
+  de.observe(document.head, { childList: true });
+  addEventListener("load", acertarFolhas, { once: true });
+}
+
 aplicarClasse();
 
 export const movimento = {
@@ -47,12 +84,12 @@ export const dur = (ms: number) => (movimento.reduzido ? 0 : ms);
 
 /** `fly` do Svelte que vira um corte (sem deslocamento) com o movimento reduzido. */
 export function fly(node: Element, params: FlyParams = {}) {
-  return fly0(node, movimento.reduzido ? { ...params, x: 0, y: 0, duration: 0 } : params);
+  return fly0(node, movimento.reduzido ? { ...params, x: 0, y: 0, duration: 0, delay: 0 } : params);
 }
 
 /** `fade` do Svelte; com o movimento reduzido, um corte. */
 export function fade(node: Element, params: FadeParams = {}) {
-  return fade0(node, movimento.reduzido ? { ...params, duration: 0 } : params);
+  return fade0(node, movimento.reduzido ? { ...params, duration: 0, delay: 0 } : params);
 }
 
 /** Uma tremida curta e adulta (4 px, −3 px, 0) num elemento, para o erro; nada com o movimento reduzido. */

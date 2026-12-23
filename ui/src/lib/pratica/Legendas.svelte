@@ -9,12 +9,12 @@
 -->
 <script lang="ts">
   import Icone from "../Icone.svelte";
-  import { onDestroy, tick } from "svelte";
+  import { onDestroy, onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
   import { lerLegenda, parDe, type Fala } from "./legendas";
   import { tocarTrecho } from "./audio";
-  import { guardarCandidato, registrar, cronometro } from "./armazem";
+  import { cronometro, gravarKv, guardarCandidato, lerKv, registrar } from "./armazem";
   import { lema } from "../idioma/conhecidas";
   import { dicionario, tokens, type Verbete } from "../idioma/pacote";
 
@@ -43,6 +43,7 @@
     if (!f) return;
     if (midia) URL.revokeObjectURL(midia);
     midia = URL.createObjectURL(f); nomeMidia = f.name; ehVideo = f.type.startsWith("video") || /\.(mp4|webm|mkv|mov|m4v)$/i.test(f.name);
+    if (falas.length) guardarLegenda();
   }
   async function abrirLegenda(e: Event, pt = false) {
     const f = (e.target as HTMLInputElement).files?.[0];
@@ -51,13 +52,26 @@
     if (!lidas.length) { erro = `Não achei falas em ${f.name}. O arquivo precisa ser .srt ou .vtt.`; return; }
     erro = "";
     if (pt) { falasPt = lidas; mostrarPt = true; } else { falas = lidas; atual = -1; revelada = new Set(); }
+    guardarLegenda();
   }
+  // as legendas voltam na próxima vez; o vídeo o navegador não deixa reabrir sozinho, e a tela pede só ele
+  interface Guardada { nome: string; falas: Fala[]; falasPt: Fala[] }
+  let nomeAntes = $state("");
+  function guardarLegenda() { void gravarKv("legenda-ultima", $state.snapshot({ nome: nomeMidia || nomeAntes, falas, falasPt }) as Guardada); }
+  onMount(async () => {
+    const g = await lerKv<Guardada | null>("legenda-ultima", null);
+    if (g && !midia && !falas.length) { falas = g.falas; falasPt = g.falasPt; mostrarPt = g.falasPt.length > 0; nomeAntes = g.nome; }
+  });
   onDestroy(() => { if (midia) URL.revokeObjectURL(midia); pararCronometro?.(); });
 
   let tocandoTrecho = false;
+  /** onde parou a fala tocada: com legendas coladas, esse ponto já é da fala seguinte, e quem manda é
+   *  a que a pessoa tocou ("Repetir" repetia a próxima) */
+  let parouEm = -1;
   function aoTempo() {
     if (!el || tocandoTrecho) return;
     const t = el.currentTime;
+    if (el.paused && Math.abs(t - parouEm) < 0.4) return;
     const k = falas.findIndex((f) => t >= f.inicio && t < f.fim + 0.05);
     if (k >= 0 && k !== atual) { atual = k; void tick().then(() => document.getElementById(`fala-${k}`)?.scrollIntoView({ block: "nearest" })); }
     if (pausarNoFim && atual >= 0 && t >= falas[atual].fim - 0.02 && !el.paused) el.pause();
@@ -66,6 +80,7 @@
     if (!el || !falas[k]) return;
     atual = k; tocandoTrecho = true; palavra = null;
     await tocarTrecho(el, falas[k].inicio, falas[k].fim + 0.15, vel);
+    parouEm = el?.currentTime ?? -1;
     tocandoTrecho = false;
   }
   function continuar() {
@@ -101,7 +116,7 @@
 
 {#snippet arquivos()}
   <ul class="v-linhas">
-    <li><label class="v-linha v-arquivo"><span>{midia ? "Trocar o vídeo ou áudio" : "Abrir o vídeo ou áudio"}{#if nomeMidia}<em>{nomeMidia}</em>{/if}</span><Icone nome={midia ? "certo" : "seta"} tamanho={18} /><input type="file" accept="video/*,audio/*,.mkv" onchange={abrirMidia} /></label></li>
+    <li><label class="v-linha v-arquivo"><span>{midia ? "Trocar o vídeo ou áudio" : "Abrir o vídeo ou áudio"}{#if nomeMidia}<em>{nomeMidia}</em>{:else if nomeAntes}<em>Da última vez: {nomeAntes}</em>{/if}</span><Icone nome={midia ? "certo" : "seta"} tamanho={18} /><input type="file" accept="video/*,audio/*,.mkv" onchange={abrirMidia} /></label></li>
     <li><label class="v-linha v-arquivo"><span>{falas.length ? "Trocar a legenda em inglês" : "Abrir a legenda em inglês"}<em>{falas.length ? `${falas.length} falas` : ".srt ou .vtt"}</em></span><Icone nome={falas.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e)} /></label></li>
     <li><label class="v-linha v-arquivo"><span>Legenda em português<em>{falasPt.length ? `${falasPt.length} falas` : "Opcional"}</em></span><Icone nome={falasPt.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e, true)} /></label></li>
   </ul>

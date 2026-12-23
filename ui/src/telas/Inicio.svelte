@@ -1,23 +1,28 @@
-<!-- Hoje: um cartão com o que fazer agora, a semana com a sequência pequena embaixo e o que vem
+<!-- Hoje: um cartão com tudo o que há para hoje (lib/conta.ts: novos no limite, aprendendo e para
+     rever, no total e em cada baralho), o que o limite segurou, com como liberar, e, só para quem
+     escolheu, a cota do plano de atrasados. Depois, a semana com a sequência pequena embaixo e o que vem
      depois das revisões. O ano de estudo, o recorde e o total ficam em Progresso; a árvore
      inteira, com a busca, em Baralhos. -->
 <script lang="ts">
-  import { onMount, tick } from "svelte";
-  import Plano, { calcularPlano } from "../lib/Plano.svelte";
+  import { onMount, tick, untrack } from "svelte";
+  import Plano from "../lib/Plano.svelte";
+  import { avisaNovosDemais, minutosDe, type PlanoDeAtrasados } from "../lib/conta";
+  import { desfazerPlanoSozinho, gravarPlanoDeAtrasados, quantoHoje, type Hoje } from "../lib/hoje";
   import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
   import Chama from "../lib/Chama.svelte";
   import Carga from "../lib/Carga.svelte";
-  import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
+  import { nucleo, type Saude } from "../lib/nucleo";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
   import { descansoDe, lerDias, semanaDe, sequenciaDe, type Dias } from "../lib/dias";
+  import { sequenciaQueAcabou } from "../lib/sequencia";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
+  let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, onbuscar, mudou = 0, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: { meta: number; antes: number }) => void;
     onbaralhos: () => void;
     ondados: () => void;
@@ -28,6 +33,10 @@
     /** abre um exercício da prática (a continuação da sessão do dia) */
     onpraticar?: (ex: string) => void;
     onnovo?: () => void;
+    /** abre os cartões de uma busca do Anki */
+    onbuscar?: (busca: string) => void;
+    /** cresce quando algo muda por fora (cartão criado, sincronização, desfazer): relê no lugar */
+    mudou?: number;
     /** veio do "Estudar agora" de outra área: começa a sessão assim que o Hoje carrega */
     comecarJa?: boolean;
     /** a sincronização está ligada: o Hoje diz, numa linha, quando foi a última */
@@ -35,11 +44,10 @@
     online?: boolean;
   } = $props();
 
-  let resumo = $state<Resumo | null>(null);
-  let dias = $state<DiaHistorico[]>([]);
-  let baralhos = $state<Baralho[]>([]);
-  let atual = $state<number | null>(null);
-  let plano = $state<TPlano>({ modo: "prazo", dias: 14, minutos: 15 });
+  let hoje = $state<Hoje | null>(null);
+  const resumo = $derived(hoje?.resumo ?? null);
+  const conta = $derived(hoje?.conta ?? null);
+  const feitasHoje = $derived(hoje?.feitasHoje ?? 0);
   let erro = $state("");
   let saude = $state<Saude | null>(null);
   let avisoPlano = $state("");
@@ -82,8 +90,6 @@
     const d = Math.round(h / 24);
     return d === 1 ? "ontem" : `há ${d} dias`;
   }
-  let planoCarregado = false;
-  let planoGravado = "";
 
   const numero = new Intl.NumberFormat("pt-BR");
 
@@ -119,6 +125,21 @@
   const metaSemana = $derived(habito.semana ?? 4);
   // na espera da volta, esta frase toma o lugar da frase da semana: é a que pede algo hoje
   const esperaTexto = $derived(mostrarSeq && seq?.espera && diasEst ? "Estudar hoje mantém a sequência." : "");
+  /** O que aconteceu com a sequência enquanto a pessoa esteve fora, dito uma vez (no dia da volta) e
+   *  sem culpa: a folga que cobriu ontem, ou a contagem que recomeça. */
+  const daVolta = $derived.by(() => {
+    const d = diasEst;
+    if (!d || !seq || !mostrarSeq || seq.espera) return "";
+    if (seq.dias && seq.estados.get(d.hoje - 1) === "folga") return "Uma folga cobriu ontem.";
+    const fim = sequenciaQueAcabou({ hoje: d.hoje, estudados: d.estudados, descanso: descansoDe(habito, d) });
+    if (!fim) return "";
+    try {
+      const v = JSON.parse(localStorage.getItem("ritfer:sequencia-fim") ?? "null") as { fim: number; dito: number } | null;
+      if (v?.fim === fim.ultimo && v.dito !== d.hoje) return "";
+      localStorage.setItem("ritfer:sequencia-fim", JSON.stringify({ fim: fim.ultimo, dito: d.hoje }));
+    } catch { /* sem armazenamento: diz */ }
+    return `Você fez ${fim.dias.toLocaleString("pt-BR")} dias seguidos. A contagem recomeça hoje.`;
+  });
 
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
   let proximos = $state<{ nome: string; n: number }[]>([]);
@@ -130,8 +151,8 @@
       const r = await nucleo.buscar(i ? `prop:due=${i} -is:suspended` : "is:due -is:suspended -is:buried", 1);
       if (r.por !== "cartao") return;
       const t = new Date(); t.setDate(t.getDate() + i);
-      // hoje conta a cota do plano, que é o que se vai fazer, e não o atraso inteiro
-      lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i ? r.total : Math.min(r.total, calculo?.falta ?? r.total) });
+      // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
+      lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.rever + conta.aprendendo });
     }
     proximos = lista;
   }
@@ -143,46 +164,42 @@
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
   });
   onMount(carregar);
+  // criar um cartão, sincronizar ou desfazer não remonta a tela: só os números mudam
+  let visto = untrack(() => mudou);
+  $effect(() => { if (mudou !== visto) { visto = mudou; void carregar(); } });
   async function carregar() {
     erro = "";
+    nome = lerObjetivo()?.nome ?? "";
     // as notas de idioma soltam o próximo cartão quando o anterior chega a 7 dias. O pedido sai
     // junto com as leituras (não antes delas): na fila do núcleo ele é atendido primeiro, e no
     // servidor de desenvolvimento, se algo foi solto, o resumo e os baralhos são relidos
     const liberar = nucleo.liberarIrmaos().catch(() => null);
     try {
       // o histórico inteiro (até 3.650 dias): a sequência e o recorde olham a história toda
-      const [r, h, b, p] = await Promise.all([
-        nucleo.resumo(), nucleo.historico(3650), nucleo.baralhos(), nucleo.lerPlano(),
-      ]);
-      void liberar.then(async (x) => {
-        if (!x?.liberados) return;
-        const [r2, b2] = await Promise.all([nucleo.resumo(), nucleo.baralhos()]);
-        resumo = r2; baralhos = b2.baralhos; atual = b2.atual;
-      }).catch(() => {});
-      resumo = r;
-      dias = h.dias;
-      baralhos = b.baralhos;
-      atual = b.atual;
-      if (p) plano = { ...plano, ...p };
-      planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
-      planoCarregado = true;
+      let l = await quantoHoje();
+      // sem plano escolhido, o baralho que o app montava sozinho se desfaz e os cartões voltam
+      if (!l.conta.plano && await desfazerPlanoSozinho().catch(() => false)) l = await quantoHoje();
+      if (l.plano && !l.conta.plano) await gravarPlanoDeAtrasados({ ...l.plano, modo: "tudo" }).catch(() => {}); // acabaram os atrasados
+      else if (l.plano && l.plano.inicio_dia === undefined) await gravarPlanoDeAtrasados({ ...l.plano, inicio_dia: l.resumo.dia_do_anki }).catch(() => {});
+      void liberar.then(async (x) => { if (x?.liberados) hoje = await quantoHoje(); }).catch(() => {});
+      hoje = l;
+      const r = l.resumo;
       void verProximos().catch(() => {});
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
-      nucleo.lerConfig("ritfer:recuperacao").then((v) => {
-        const did = (v as { did?: unknown } | null)?.did;
-        idPlano = typeof did === "number" && did > 0 ? did : null;
-      }).catch(() => {});
       lerHabito().then(async (x) => { habito = x; contaData = await contaDoPlano(x).catch(() => null); }).catch(() => {});
       // os dias de estudo (cartões e prática) para a semana e a sequência; depois, o lembrete da
       // noite fica sabendo se hoje já teve estudo
-      Promise.all([lerDias(r, h), lerHabito()]).then(([d, x]) => {
+      Promise.all([lerDias(r, { dia_do_anki: r.dia_do_anki, dias: l.dias }), lerHabito()]).then(([d, x]) => {
         diasEst = d;
         void atualizarLembrete({ dias: d, seq: sequenciaDe(d, x), habito: x });
       }).catch(() => {});
-      // novos rápido demais: na última semana, mais cartões começados do que cartões antigos revistos
+      // novos rápido demais: a regra é de lib/conta.ts
       Promise.all([nucleo.buscar("introduced:7", 1), nucleo.buscar("rated:7 -introduced:7", 1)]).then(([a, b]) => {
-        if (a.total >= 30 && a.total > b.total) novosRapido = { novos: a.total, antigos: b.total };
+        novosRapido = avisaNovosDemais({ novos7: a.total, antigos7: b.total, diasComEstudo: l.dias.filter((d) => d.revisoes > 0).length, atrasados: l.conta.atrasados, mediaPorDia: l.mediaPorDia })
+          ? { novos: a.total, antigos: b.total } : null;
       }).catch(() => {});
+      erradosHoje = 0;
+      if (l.conta.feito && l.feitasHoje) nucleo.buscar("rated:1:1 -is:suspended", 1).then((x) => (erradosHoje = x.total)).catch(() => {});
       if (sincroniza) nucleo.historicoSync().then((h) => {
         ultimaSync = h.find((i) => i.resultado === "feita")?.quando_ms ?? null;
         falhou = h[0]?.resultado === "erro";
@@ -199,105 +216,102 @@
     tentando = false;
   }
 
-  // grava o plano na coleção só quando ele muda de fato: cada gravação marca a
-  // coleção como modificada, e na sincronização a tabela config vai inteira (docs/SYNC.md)
-  let temporizador: ReturnType<typeof setTimeout> | undefined;
-  $effect(() => {
-    const p = { modo: plano.modo, dias: plano.dias, minutos: plano.minutos };
-    const texto = JSON.stringify(p);
-    if (!planoCarregado || texto === planoGravado) return;
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => {
-      const anterior = planoGravado;
-      planoGravado = texto;
-      // a falha não fica calada: o ritmo escolhido valeria só até fechar o app
-      nucleo.gravarPlano(p).then(() => {
-        if (avisoPlano.startsWith("O ritmo não foi salvo")) avisoPlano = "";
-      }).catch((e) => {
-        planoGravado = anterior;
-        avisoPlano = `O ritmo não foi salvo: ${e instanceof Error ? e.message : e}. Tente escolher de novo.`;
-      });
-    }, 400);
-  });
-
-  // O filtrado do plano, pelo id que o núcleo guarda em "ritfer:recuperacao": se o nome estiver
-  // ocupado por um baralho comum, o Anki o chama "Recuperação+". Sem a chave (coleção de antes
-  // dela), pelo nome, como o núcleo faz.
-  let idPlano = $state<number | null>(null);
-  const ehDoPlano = (b: Baralho) => (idPlano ? b.id === idPlano : b.nome === "Recuperação");
-  // só os baralhos com algo para hoje, os maiores primeiro; o resto fica na tela Baralhos
-  const paraHoje = $derived(
-    baralhos
-      .map((b) => ({ b, n: b.novos + b.aprendizado + b.revisao }))
-      .filter((x) => x.n > 0 && !(x.b.filtrado && ehDoPlano(x.b)))
-      .sort((a, b) => b.n - a.n)
-      .slice(0, 4),
-  );
-  const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
+  let erradosHoje = $state(0);
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
+  let nome = $state(lerObjetivo()?.nome ?? "");
+  $effect(() => { if (conta) atualizarEmblema(conta.total); });
 
-  const nome = lerObjetivo()?.nome ?? "";
-
-  // a mesma conta do cartão da Sessão de hoje: o topo diz só o estado, e o número fica lá
-  const calculo = $derived(resumo ? calcularPlano(resumo, plano, feitasHoje) : null);
-  // sem revisões vencidas, o "Estudar agora" abre os novos: o baralho atual, se tiver algo
-  // para hoje, ou o que tem mais
-  const alvoNovos = $derived.by(() => {
-    const doAtual = paraHoje.find((x) => x.b.id === atual);
-    return doAtual ?? paraHoje[0] ?? null;
-  });
-  // o número no ícone do app: o que falta da sessão; sem vencidos, os novos que o botão abre
-  const faltamHoje = $derived(!resumo || !calculo ? null : resumo.vencidos > 0 ? calculo.falta : (alvoNovos?.n ?? 0));
-  $effect(() => { if (faltamHoje !== null) atualizarEmblema(faltamHoje); });
-
-  // o tempo estudado hoje (o revlog, como o Anki conta), para o plano por tempo
-  const msHoje = $derived(dias.find((d) => d.dias_atras === 0)?.ms ?? 0);
-  type Dia = { titulo: string; sub: string; botao: string; meta: number; tempo?: { meta: number; antes: number } };
-  /** o cartão do dia: o que ele diz e o que o botão faz (um número só na tela) */
+  const folha = (b: { nome: string }) => b.nome.split("::").at(-1)!;
+  /** o baralho por onde a sessão começa: o atual, se tem algo para hoje, ou o que tem mais */
+  const primeiro = $derived(conta?.baralhos.find((b) => b.id === hoje!.atual) ?? conta?.baralhos[0] ?? null);
+  const contar = (n: number, s1: string, sn: string) => `${numero.format(n)} ${n === 1 ? s1 : sn}`;
+  const juntar = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : l[0] ?? "");
+  type Dia = { titulo: string; sub: string; onde?: string; botao?: string; meta: number; tempo?: { meta: number; antes: number } };
+  /** o cartão do dia: o que ele diz e o que o botão faz */
   const dia = $derived.by((): Dia | null => {
-    if (!resumo || !calculo) return null;
-    const c = (n: number, s1: string, sn: string) => `${numero.format(n)} ${n === 1 ? s1 : sn}`;
-    const min = (n: number) => { const m = Math.max(1, Math.ceil((n * calculo.segPorResposta) / 60)); return `Cerca de ${m} ${m === 1 ? "minuto" : "minutos"}`; };
-    const novos = alvoNovos?.n ?? 0;
+    if (!conta || !hoje) return null;
+    const partes = juntar([conta.rever && `${numero.format(conta.rever)} para rever`, conta.aprendendo && `${numero.format(conta.aprendendo)} aprendendo`,
+      conta.novos && contar(conta.novos, "novo", "novos")].filter(Boolean) as string[]);
     // Plano por tempo: a cota é o tempo estudado hoje, contado enquanto se estuda; o baralho do
     // plano leva cartões de sobra para o tempo (1,5 vez o que cabe no seu ritmo), e a sessão fecha
-    // pelo relógio. Quem é mais rápido que a média e esvazia o lote segue com "Estudar mais um pouco".
-    if (plano.modo === "tempo" && resumo.vencidos > 0) {
-      const metaMs = plano.minutos * 60_000;
-      const faltaMs = metaMs - msHoje;
-      if (faltaMs > 0) {
-        const m = Math.max(1, Math.ceil(faltaMs / 60_000));
-        const lote = Math.min(resumo.vencidos, Math.max(10, Math.ceil((faltaMs / 1000 / calculo.segPorResposta) * 1.5)));
-        const tempo = { meta: metaMs, antes: msHoje };
-        return msHoje < 60_000
-          ? { titulo: `${c(plano.minutos, "minuto", "minutos")} para hoje`, sub: "O tempo conta enquanto você estuda.", botao: "Estudar", meta: lote, tempo }
-          : { titulo: m === 1 ? "Falta 1 minuto" : `Faltam ${m} minutos`, sub: `Você já estudou ${c(Math.floor(msHoje / 60_000), "minuto", "minutos")} hoje.`, botao: "Continuar", meta: lote, tempo };
-      }
-    } else if (resumo.vencidos > 0 && calculo.falta > 0) {
-      return feitasHoje === 0
-        ? { titulo: `${c(calculo.falta, "cartão", "cartões")} para hoje`, sub: min(calculo.falta), botao: "Estudar", meta: calculo.falta }
-        : { titulo: calculo.falta === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(calculo.falta)} cartões`, sub: `Você já fez ${numero.format(feitasHoje)}. ${min(calculo.falta)}`, botao: "Continuar", meta: calculo.falta };
+    // pelo relógio.
+    if (conta.plano?.modo === "tempo" && conta.plano.falta) {
+      const { faltaMs, falta } = conta.plano, meta = hoje.plano!.minutos * 60_000, antes = meta - faltaMs;
+      const m = Math.max(1, Math.ceil(faltaMs / 60_000)), lote = Math.min(hoje.resumo.vencidos, Math.max(10, Math.ceil(falta * 1.5)));
+      return antes < 60_000
+        ? { titulo: `${contar(hoje.plano!.minutos, "minuto", "minutos")} para hoje`, sub: "O tempo conta enquanto você estuda.", botao: "Estudar", meta: lote, tempo: { meta, antes } }
+        : { titulo: m === 1 ? "Falta 1 minuto" : `Faltam ${m} minutos`, sub: `Você já estudou ${contar(Math.floor(antes / 60_000), "minuto", "minutos")} hoje.`, botao: "Continuar", meta: lote, tempo: { meta, antes } };
     }
-    // o botão já diz que dá para seguir: embaixo do título, só o que foi feito
-    if (resumo.vencidos > 0) return { titulo: "Feito por hoje", sub: `${c(feitasHoje, "resposta", "respostas")} hoje.`, botao: "Estudar mais um pouco", meta: calculo.cota };
-    if (novos > 0) return { titulo: `${c(novos, "cartão", "cartões")} em ${alvoNovos!.b.nome.split("::").at(-1)}`, sub: feitasHoje ? "As revisões de hoje estão feitas." : "Nada vence hoje.", botao: "Estudar", meta: calculo.cota };
+    if (conta.total) {
+      const varios = !conta.plano && conta.baralhos.length > 1;
+      const l = conta.baralhos, resto = l.length > 4 ? l.slice(3).reduce((s, b) => s + b.n, 0) : 0;
+      return {
+        titulo: !feitasHoje ? `${contar(conta.total, "cartão", "cartões")} para hoje` : conta.total === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(conta.total)} cartões`,
+        sub: `${partes}. Cerca de ${conta.minutos} min.`,
+        onde: varios ? `${juntar([...l.slice(0, resto ? 3 : 4).map((b) => `${numero.format(b.n)} em ${folha(b)}`), ...(resto ? [`${numero.format(resto)} em outros ${l.length - 3}`] : [])])}.` : undefined,
+        botao: varios ? `Começar por ${folha(primeiro!)}` : feitasHoje ? "Continuar" : "Estudar",
+        meta: conta.plano && conta.rever ? conta.rever : primeiro?.n ?? conta.total,
+      };
+    }
+    // o que está aprendendo ainda volta: o dia não acabou
+    if (conta.maisTarde) return { titulo: "Feito por agora", sub: `${contar(conta.maisTarde, "cartão volta", "cartões voltam")} ainda hoje.`, meta: 0 };
+    // com plano, o resto dos atrasados está à mão para quem quer seguir
+    if (conta.plano && hoje.resumo.vencidos) return { titulo: "Feito por hoje", sub: `${contar(feitasHoje, "resposta", "respostas")} hoje.`, botao: "Estudar mais um pouco", meta: Math.max(10, conta.plano.fatia) };
+    if (feitasHoje) return { titulo: "Feito por hoje", sub: `${contar(feitasHoje, "resposta", "respostas")} hoje.`, meta: 0 };
     return null;
   });
+
+  // ---- o que o limite do dia segurou
+  let liberando = $state(false);
+  async function liberarHoje(oque: "novos" | "revisoes") {
+    if (liberando || !hoje) return;
+    liberando = true;
+    avisoPlano = "";
+    try {
+      for (const b of hoje.baralhos) {
+        if (oque === "novos" && b.novos_segurados) await nucleo.novosHoje(b.novos_segurados, b.id);
+        else if (oque === "revisoes" && b.revisoes_seguradas) {
+          const l = await nucleo.limiteHojeLer(b.id);
+          await nucleo.limiteHoje(b.id, { revisoes: l.revisoes + b.revisoes_seguradas });
+        }
+      }
+      hoje = await quantoHoje();
+    } catch (e) {
+      avisoPlano = `Não deu para liberar: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      liberando = false;
+    }
+  }
+
+  // ---- o plano de atrasados, só por escolha
+  async function escolherPlano(p: PlanoDeAtrasados) {
+    ritmoAberto = false;
+    avisoPlano = "";
+    try {
+      await gravarPlanoDeAtrasados({ ...p, inicio_dia: resumo!.dia_do_anki });
+      if (p.modo === "tudo") await desfazerPlanoSozinho();
+      hoje = await quantoHoje();
+    } catch (e) {
+      avisoPlano = `O plano não foi salvo: ${e instanceof Error ? e.message : e}`;
+    }
+  }
+  const quando = (dias: number) => { const d = new Date(); d.setDate(d.getDate() + dias - 1); return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d); };
+
   let voltamAmanha = $state<number | null>(null);
   $effect(() => {
-    if (!resumo || dia || voltamAmanha !== null) return;
+    if (!conta?.feito || voltamAmanha !== null) return;
     nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
   });
   let ritmoAberto = $state(false);
 
   let comecando = $state(false);
-  async function estudarBaralho(b: Baralho, meta?: number) {
+  async function estudarBaralho(b: { id: number; nome: string }, meta: number) {
     if (comecando) return;
     comecando = true;
     avisoPlano = "";
     try {
       await nucleo.escolherBaralho(b.id);
-      onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+      onestudar(meta, b.nome, "baralho");
     } catch (e) {
       avisoPlano = `O baralho não abriu: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -305,23 +319,21 @@
     }
   }
 
-  // o plano monta o baralho filtrado "Recuperação" com a cota que falta hoje (escopo 17.2)
+  // sem plano, a sessão é a de um baralho, com tudo o que ele tem para hoje; com o plano, um baralho
+  // filtrado com a cota que falta (escopo 17.2)
   async function comecar(meta: number, tempo?: { meta: number; antes: number }) {
-    if (comecando) return;
-    // nada vencido: o plano não tem o que montar; a sessão são os novos (uma coleção recém-criada)
-    if (resumo && resumo.vencidos === 0) {
-      if (alvoNovos) await estudarBaralho(alvoNovos.b);
-      else avisoPlano = "Nada para estudar agora. As próximas revisões aparecem amanhã.";
+    if (comecando || !conta) return;
+    if (!conta.plano || (!tempo && conta.total && !conta.rever)) {
+      if (primeiro) await estudarBaralho(primeiro, primeiro.n);
       return;
     }
     comecando = true;
     avisoPlano = "";
     try {
       const r = await nucleo.planoAplicar(meta);
-      if (r.deck_id) idPlano = r.deck_id;
       if (r.encerrado) {
         comecando = false;
-        if (alvoNovos) return await estudarBaralho(alvoNovos.b);
+        if (primeiro) return await estudarBaralho(primeiro, primeiro.n);
         avisoPlano = "Nada vencido agora. As próximas revisões aparecem amanhã.";
         return;
       }
@@ -385,7 +397,7 @@
         <p class="faixa">Ainda não sincronizou neste aparelho. <button class="elo" onclick={ondados}>Ver</button></p>
       {/if}
       {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
-        <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if calculo && calculo.falta > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
+        <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
       {:else if habito.porque}
         <p class="recado">{habito.porque}</p>
       {/if}
@@ -395,8 +407,9 @@
           <i class="monte" aria-hidden="true"></i><i class="monte perto" aria-hidden="true"></i>
           <div class="cartao">
             <h1 tabindex="-1">{dia.titulo}</h1>
-            <p>{dia.sub}</p>
-            <button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}>{comecando ? "Abrindo…" : dia.botao} <kbd>Enter</kbd></button>
+            <p>{dia.sub}{#if dia.onde}<span class="onde">{dia.onde}</span>{/if}</p>
+            {#if dia.botao}<button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}><span>{comecando ? "Abrindo…" : dia.botao}</span> <kbd>Enter</kbd></button>
+            {:else if voltamAmanha && conta?.feito}<p class="amanha">Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.</p>{/if}
           </div>
         </div>
       {:else}
@@ -406,8 +419,16 @@
         </div>
       {/if}
       {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
-      {#if calculo && resumo.vencidos > calculo.falta && resumo.vencidos > 0}
-        <div class="atraso"><span>Sem atrasados por volta de <b>{calculo.termino}</b></span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
+      {#if conta?.novosSegurados}
+        <div class="atraso"><span>{conta.novosSegurados === 1 ? "Mais 1 novo espera" : `Mais ${numero.format(conta.novosSegurados)} novos esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("novos")}>Liberar hoje</button></div>
+      {/if}
+      {#if conta?.revisoesSeguradas}
+        <div class="atraso"><span>{conta.revisoesSeguradas === 1 ? "Mais 1 para rever espera" : `Mais ${numero.format(conta.revisoesSeguradas)} para rever esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("revisoes")}>Liberar hoje</button></div>
+      {/if}
+      {#if conta?.plano}
+        <div class="atraso"><span>{#if conta.plano.diasRestantes}Sem atrasados por volta de <b>{quando(conta.plano.diasRestantes)}</b>{:else}Neste ritmo os atrasados não diminuem{/if}</span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
+      {:else if conta?.oferecePlano}
+        <div class="atraso"><span>{numero.format(conta.atrasados)} atrasados: tudo hoje são cerca de {minutosDe(conta.atrasados, resumo.media_ms_resposta)} min</span><button class="elo" onclick={() => (ritmoAberto = true)}>Fazer aos poucos</button></div>
       {/if}
 
       <!-- a semana e, na mesma linha, os dias seguidos: um número com o rótulo na altura dos dias,
@@ -427,7 +448,7 @@
       </div>
       <!-- embaixo da semana, uma linha curta: o que pede algo hoje (a sequência à espera) ou a meta
            da semana, que as peças não dizem. A data do plano, quando há, vem numa linha própria. -->
-      <p class="semana-diz">{#if esperaTexto}{esperaTexto}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
+      <p class="semana-diz">{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
       {#if contaData && habito.data}
         <p class="semana-diz data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia` : ""}.</p>
       {/if}
@@ -443,6 +464,9 @@
       {/if}
       <h2>Depois dos cartões</h2>
       <ul class="linhas">
+        {#if erradosHoje && onbuscar}
+          <li><button onclick={() => onbuscar("rated:1:1 -is:suspended")}><span>{erradosHoje === 1 ? "Repassar o que você errou hoje" : `Repassar os ${erradosHoje} que você errou hoje`}</span><Icone nome="seta" tamanho={18} /></button></li>
+        {/if}
         {#if recomendada && onpraticar}
           <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
         {/if}
@@ -463,8 +487,8 @@
       {/if}
     </div>
   </div>
-  {#if ritmoAberto}
-    <Plano {resumo} {plano} {feitasHoje} onescolher={(p) => (plano = p)} onfechar={() => (ritmoAberto = false)} />
+  {#if ritmoAberto && hoje}
+    <Plano {hoje} onescolher={escolherPlano} onfechar={() => (ritmoAberto = false)} />
   {/if}
 {:else}
   <div class="carregando" aria-busy="true"><span class="so-leitor">Abrindo a coleção</span></div>
@@ -480,9 +504,12 @@
   .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-3.5deg); }
   .cartao { grid-area: 1 / 1; position: relative; overflow: hidden; padding: 26px 48px 22px 24px; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
-  h1 { margin: 0; font-size: clamp(34px, 11vw, 43px); line-height: 1.02; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { margin: 0; font-size: clamp(34px, 11vw, 43px); line-height: 1.02; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
   .cartao p { margin: 12px 0 26px; font-size: 16px; }
   .comecar { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 13px; background: var(--ir); color: var(--ir-texto); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
+  .comecar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cartao .onde { display: block; margin-top: 4px; overflow-wrap: break-word; }
+  .cartao .amanha { margin: -14px 0 4px; }
   .comecar:focus-visible { outline-color: var(--frente-texto); }
   .comecar:active { transform: scale(0.98); }
   .comecar:disabled { cursor: progress; opacity: 0.8; }

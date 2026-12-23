@@ -29,22 +29,25 @@ export const audio = {
   texto: (id: string, j: number) => `${BASE}audio/textos/${id}/${String(j + 1).padStart(3, "0")}.mp3`,
 };
 
-export interface ItemContraste { f: string; o: string[]; c: number; e: string }
+export interface ItemContraste { f: string; o: string[]; c: number; e: string; pt: string }
 /** "I ___ to travel next year. (pretendo)": entre parênteses vem a pista em português, que não é parte da frase */
 export const pista = (f: string) => /\(([^)]+)\)\s*$/.exec(f)?.[1] ?? "";
 export const semPista = (f: string) => f.replace(/\s*\([^)]+\)\s*$/, "");
 export interface Padrao { id: string; titulo: string; regra: string; contraste: string[]; itens: ItemContraste[] }
 export const contrastes = () => json<{ padroes: Padrao[] }>("contrastes.json").then((d) => d.padroes);
 
-export interface ContrastePar { id: string; titulo: string; dica: string; prioridade: number; pares: string[][] }
+/** `vozes`: "a" = só as americanas (na britânica a vogal do par também muda) */
+export interface ContrastePar { id: string; vozes?: string; titulo: string; dica: string; prioridade: number; pares: string[][] }
 export const pares = () => json<{ vozes: string[]; contrastes: ContrastePar[] }>("pares.json");
 
-export interface Fala { q: string; en: string; pt: string }
+/** `semAudio`: a frase mudou e o mp3 novo ainda não foi gravado; quem lê é a voz do sistema */
+export interface Fala { q: string; en: string; pt: string; nota?: string; semAudio?: boolean }
 export interface Dialogo { id: string; titulo: string; objetivo: string; nivel: string; vozes: Record<string, string>; falas: Fala[] }
 export const dialogos = () => json<{ dialogos: Dialogo[] }>("dialogos.json").then((d) => d.dialogos);
 
 export interface OpcaoRp { en: string; vai: string; quase?: string; motivo?: string }
-export interface NoRp { en: string; pt: string; opcoes?: OpcaoRp[]; livre?: { pede: string; aceita: string[]; modelo: string; vai: string }; fim?: boolean }
+/** `recusa`: o contrário do que foi pedido ("I don't want to move"), mesmo com a palavra-chave */
+export interface NoRp { en: string; pt: string; semAudio?: boolean; opcoes?: OpcaoRp[]; livre?: { pede: string; aceita: string[]; recusa?: string[]; modelo: string; vai: string }; fim?: boolean }
 export interface Roleplay { id: string; titulo: string; objetivo: string; nivel: string; voz: string; papel: string; inicio: string; nos: Record<string, NoRp> }
 export const roleplays = () => json<{ roleplays: Roleplay[] }>("roleplays.json").then((d) => d.roleplays);
 
@@ -53,14 +56,15 @@ export interface Corrigir { f: string; r: string[]; padrao: string; e: string }
 export interface Natural { a: string; b: string; c: "a" | "b"; e: string }
 export const sistema = () => json<{ transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }>("sistema.json");
 
-export interface FraseConectada { fala: string; r: string[]; reducao: string }
+export interface FraseConectada { fala: string; r: string[]; reducao: string; pt: string }
 export const conectada = () => json<{ frases: FraseConectada[] }>("conectada.json").then((d) => d.frases);
 
-export interface Pergunta { id: string; nivel: string; en: string; pt: string; ajuda: string }
+export interface Pergunta { id: string; nivel: string; en: string; pt: string; ajuda: string; modelo: string }
 export const perguntas = () => json<{ perguntas: Pergunta[] }>("fala.json").then((d) => d.perguntas);
 
-export interface FraseDitado { id: string; nivel: number; en: string; pt: string; enId: string; enAutor: string; ptId: string; ptAutor: string; voz: string }
-export const ditado = () => json<{ frases: FraseDitado[] }>("ditado.json").then((d) => d.frases);
+export interface FraseDitado { id: string; nivel: number; en: string; pt: string; enId: string; enAutor: string; ptId: string; ptAutor: string; voz: string; adaptada?: boolean; nota?: string; audio?: boolean }
+/** as frases com áudio; `audio: false` espera a gravação da frase nova */
+export const ditado = () => json<{ frases: FraseDitado[] }>("ditado.json").then((d) => d.frases.filter((f) => f.audio !== false));
 
 export type PassoTrilha =
   | { tipo: "dialogo" | "roleplay" | "contraste" | "fala" | "pares"; id: string }

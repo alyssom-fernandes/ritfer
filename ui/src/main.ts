@@ -2,11 +2,15 @@ import "@fontsource-variable/mona-sans/wdth.css";
 import "./tokens.css";
 import "./controles.css";
 import "./ajustes.css";
+import "./linguas.css";
 import "./lib/tema.svelte";
-import { mount } from "svelte";
+import { mount, unmount } from "svelte";
 import App from "./App.svelte";
+import OutraJanela from "./lib/OutraJanela.svelte";
 import { emPwa } from "./lib/nucleo";
-import { iniciarWasm, recarregarParaAtualizar, registrarServiceWorker } from "./lib/wasm";
+import { guardarComposicao } from "./lib/lingua/ime";
+import { instalarToqueDuplo } from "./lib/toqueDuplo";
+import { acompanharVez, iniciarWasm, recarregarParaAtualizar, registrarServiceWorker } from "./lib/wasm";
 
 // Um pedaço da interface carregado sob demanda (Praticar, Trilha) não veio: com o app aberto
 // durante uma publicação, o nome antigo já não existe. Recarregar pega a versão nova inteira.
@@ -27,7 +31,25 @@ function iniciar() {
   }
   // o esqueleto estático do index.html sai: a interface monta no lugar
   const alvo = document.getElementById("app")!;
-  alvo.replaceChildren();
-  mount(App, { target: alvo });
+  // antes de todos: o Enter que só confirma os kanji não chega a tela nenhuma
+  guardarComposicao();
+  instalarToqueDuplo();
+  const montar = () => { alvo.replaceChildren(); mount(App, { target: alvo }); };
+  if (!emPwa) { montar(); return; }
+  // no PWA, uma janela por vez: a interface só monta na que tem a coleção (em geral, na hora);
+  // na outra, o aviso com "Usar aqui" (lib/wasm.ts, "uma janela por vez")
+  let aviso: Record<string, unknown> | null = null;
+  let montada = false;
+  acompanharVez((v) => {
+    if (montada || v === "vendo") return;
+    if (v === "minha") {
+      montada = true;
+      if (aviso) void unmount(aviso);
+      montar();
+    } else if (!aviso) {
+      alvo.replaceChildren();
+      aviso = mount(OutraJanela, { target: alvo });
+    }
+  });
 }
 iniciar();

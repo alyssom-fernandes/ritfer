@@ -5,7 +5,8 @@
   (urlTelaAnki); no PWA, na mesma origem, com o service worker levando /_anki/ ao núcleo.
   O roteiro ui/telas-anki/ritfer-anki.js, posto na página do Anki pela cópia
   (ui/tools/telas-anki.mjs), manda a altura do conteúdo: o iframe cresce com ele e a página
-  de Relatórios rola inteira, sem uma segunda barra de rolagem.
+  de Relatórios rola inteira, sem uma segunda barra de rolagem. O mesmo roteiro veste a tela com a
+  letra, as cores e as palavras do app, que vão daqui por mensagem.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
@@ -13,8 +14,9 @@
   import { tema } from "./tema.svelte";
   import { onMount } from "svelte";
   import { emPwa, urlTelaAnki } from "./nucleo";
+  import { roupa } from "./vestirAnki";
 
-  let { rota = "graphs", titulo = "Gráficos do Anki", carregando = "Carregando os gráficos…", onbuscar, onsalvo }: {
+  let { rota = "graphs", titulo = "Gráficos do Anki", carregando = "Carregando os gráficos…", onbuscar, onsalvo, baralho }: {
     rota?: string;
     titulo?: string;
     carregando?: string;
@@ -22,6 +24,8 @@
     onbuscar?: (consulta: string) => void;
     /** as opções do baralho foram salvas */
     onsalvo?: () => void;
+    /** o nome do baralho atual, para o filtro dos gráficos dizer qual é */
+    baralho?: string;
   } = $props();
 
   let iframe = $state<HTMLIFrameElement>();
@@ -71,6 +75,8 @@
         return;
       }
       if (d?.ritferTela === "salvo") { onsalvo?.(); return; }
+      // a tela chegou e pede a letra, as cores e as palavras do app (lib/vestirAnki.ts)
+      if (d?.ritferTela === "pronta") { (e.source as Window).postMessage(roupa({ colecao: rota === "graphs", baralho }), "*"); return; }
       if (d?.ritferTela === "altura" && typeof d.altura === "number" && d.altura > 0) {
         altura = Math.ceil(d.altura);
         estado = "pronto";

@@ -15,6 +15,7 @@
     emPwa, entregarArquivo, exportarParaAnki, guardadas, importarColecao, lerBackup, motivoDoBackup, nucleo, podeBaixarBackup, podeImportar,
     type Backup, type Backups, type Guardada, type Estado, type EstadoMidia, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
+  import { camada } from "../lib/voltar";
   import { gravarSom, somLigado, tique } from "../lib/som";
   import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
   import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
@@ -304,16 +305,28 @@
     }
   });
 
+  /** o que volta de um backup que também tem a prática: os cartões, as palavras e exercícios, ou os dois */
+  let voltaCartoes = $state(true);
+  let voltaPratica = $state(true);
   const restaurar = (b: Backup) => tarefa("restaurar", async () => {
+    const cartoes = !b.pratica || voltaCartoes, pratica = !!b.pratica && voltaPratica;
     restaurando = b;
+    let juntou = "";
     try {
-      await nucleo.backupRestaurar(b.nome);
+      // a prática primeiro: restaurar os cartões cria outro backup, e o limite pode tirar este da lista
+      if (pratica) {
+        const n = await nucleo.backupRestaurarPratica(b.nome);
+        const total = n ? n.eventos + n.erros + n.candidatos + n.valores : 0;
+        juntou = total ? "Palavras e exercícios do backup juntados aos deste aparelho." : "As palavras e os exercícios deste backup já estavam aqui.";
+      }
+      if (cartoes) await nucleo.backupRestaurar(b.nome);
     } finally {
       restaurando = null;
     }
     confirmar = null;
-    aviso = "Coleção restaurada. A versão de antes ficou guardada como backup.";
-    onmudou();
+    aviso = [cartoes && "Coleção restaurada. A versão de antes ficou guardada como backup.", juntou].filter(Boolean).join(" ");
+    // só a prática: a coleção é a mesma, e a pessoa fica aqui para ler o aviso
+    if (cartoes) onmudou();
   });
 
   let seletor = $state<HTMLInputElement>();
@@ -430,6 +443,10 @@
   }
   // no celular, com uma seção aberta, o título é o da seção, e o voltar leva um nível acima (07-16)
   const tituloAberto = $derived(subVoz ? SUBVOZ[subVoz] : SECOES.find((x) => x.id === secao)?.rotulo ?? "Ajustes");
+  // no celular, o voltar do sistema sobe um nível, como o botão (no computador o menu fica à vista)
+  const estreito = () => !matchMedia("(min-width: 68.75em)").matches;
+  $effect(() => (secaoAberta && !inicial && estreito() ? camada(() => { if (secaoAberta && !subVoz) voltarUmNivel(); }) : undefined));
+  $effect(() => (subVoz && estreito() ? camada(() => { if (subVoz) voltarUmNivel(); }) : undefined));
   function voltarUmNivel() {
     if (subVoz) subVoz = null;
     else secaoAberta = false;
@@ -455,7 +472,7 @@
         </button></li>
       {/each}
     </ul>
-    {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com "{busca}".</p>{/if}
+    {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com “{busca}”. Procure também na Ajuda.</p>{/if}
   </nav>
   <div class="conteudo">
   <!-- o resultado de uma ação fica junto da seção em que ela aconteceu (no computador, ao lado do menu) -->
@@ -625,8 +642,15 @@
                 <button class="discreto" onclick={largarBaixar}>Cancelar</button>
               </span>
             {:else if confirmar === b.nome}
+              {#if b.pratica}
+                <fieldset class="o-que-volta">
+                  <legend>O que restaurar</legend>
+                  <label><input type="checkbox" bind:checked={voltaCartoes} />Cartões</label>
+                  <label><input type="checkbox" bind:checked={voltaPratica} />Palavras e exercícios</label>
+                </fieldset>
+              {/if}
               <span class="confirmar">
-                <button class="perigo" onclick={() => restaurar(b)} disabled={!!ocupado}>Restaurar mesmo</button>
+                <button class="perigo" onclick={() => restaurar(b)} disabled={!!ocupado || (!!b.pratica && !voltaCartoes && !voltaPratica)}>Restaurar mesmo</button>
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
               </span>
             {:else if apagando === b.nome}
@@ -637,14 +661,15 @@
             {:else}
               <span class="linha-acoes">
                 {#if podeBaixarBackup}<button class="discreto" onclick={() => { largarBaixar(); prepararBaixar(b); }} disabled={!!ocupado}>{lendo === b.nome ? "Lendo…" : "Baixar"}</button>{/if}
-                <button class="discreto" onclick={() => { apagando = null; confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
+                <button class="discreto" onclick={() => { apagando = null; confirmar = b.nome; voltaCartoes = voltaPratica = true; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
                 <button class="discreto" onclick={() => { confirmar = null; apagando = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Apagar</button>
               </span>
             {/if}
             {#if confirmar === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
-                A coleção deste aparelho{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela deste backup,
-                de {quando.format(new Date(b.quando_ms))}. Antes, o Ritfer guarda um backup da atual.
+                {#if !b.pratica || voltaCartoes}A coleção deste aparelho{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela deste backup,
+                de {quando.format(new Date(b.quando_ms))}. Antes, o Ritfer guarda um backup da atual.{/if}
+                {#if b.pratica && voltaPratica}As palavras e os exercícios do backup se juntam aos daqui; nada se perde.{/if}
               </p>
             {:else if apagando === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
@@ -847,7 +872,7 @@
         </select>
       </label>
     </div>
-    <p class="nota">Quanto lembrar, o FSRS e os limites ficam nas Opções de cada baralho.</p>
+    <p class="nota">Quantos cartões por dia e quanto você quer lembrar ficam em Baralhos, nas Opções de cada um.</p>
 
   </section>
   {/if}
@@ -996,6 +1021,10 @@
   .linha-acoes, .confirmar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
   .confirmar { gap: 10px 18px; margin-top: 8px; }
   .o-que-muda { grid-column: 1 / -1; }
+  .o-que-volta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 22px; margin: 8px 0 0; padding: 0; border: 0; }
+  .o-que-volta legend { padding: 0; font-size: 14.5px; color: var(--grafite); }
+  .o-que-volta label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+  .o-que-volta input { width: 20px; height: 20px; accent-color: var(--marca); }
   .mais-backups { justify-self: start; }
   .tecnico { font-size: 14px; color: var(--grafite); }
   .tecnico p { margin: 4px 0 0; overflow-wrap: anywhere; }

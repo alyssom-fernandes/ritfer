@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
-import { resumoPorTipo, type TipoPratica } from "./armazem";
+import { eventos, type Evento, type TipoPratica } from "./armazem";
 import { GRUPOS_DO_FOCO, lerObjetivo } from "../objetivo";
 
 /** min: duração típica de uma rodada; som: precisa ouvir; mic: usa o microfone (com alternativa);
@@ -29,7 +29,7 @@ export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
   { titulo: "Falar", dica: "Em voz alta, com o modelo ao lado", itens: [
     { ex: "dialogos", titulo: "Diálogos", texto: "Ouça, monte e faça um dos papéis", tipos: ["dialogo"], min: 8, som: true, mic: true },
     { ex: "roleplay", titulo: "Situações", texto: "Café, hotel, atraso, entrevista", tipos: ["roleplay"], min: 8, mic: true },
-    { ex: "432", titulo: "4/3/2", texto: "O mesmo tema, cada vez mais rápido", tipos: ["fala"], min: 5, mic: true },
+    { ex: "432", titulo: "Falar três vezes", texto: "O mesmo tema em 2:00, 1:30 e 1:00", tipos: ["fala"], min: 5, mic: true },
     { ex: "fala", titulo: "Falar sem modelo", texto: "Responda, descreva, reconte", tipos: ["fala"], min: 5, mic: true },
     { ex: "acento", titulo: "Acento dos cognatos", texto: "COMfortable, deVELop", tipos: ["acento"], min: 4, som: true },
   ] },
@@ -59,10 +59,47 @@ export function lerFiltros(): Set<Filtro> {
   try { return new Set(JSON.parse(localStorage.getItem(CHAVE_FILTROS) ?? "[]") as Filtro[]); } catch { return new Set(); }
 }
 
+/** O exercício de que um registro veio. Alguns gravam no mesmo tipo (Palavras fracas no do Ditado, Do
+ *  português de volta no da Escada, 4/3/2 e a conversa com a IA no de Falar): contar pelo tipo dava a um
+ *  exercício nunca feito o placar do outro. */
+export function exercicioDe(e: Pick<Evento, "tipo" | "item" | "detalhe">): string | null {
+  if (e.tipo === "ditado") return e.item.startsWith("fracas:") ? "fracas" : "ditado";
+  if (e.tipo === "escada") return e.item.startsWith("reversa:") ? "reversa" : "escada";
+  if (e.tipo === "fala") return e.item.startsWith("432:") ? "432" : e.detalhe?.modo === "ia" ? "ia" : "fala";
+  return DO_TIPO.get(e.tipo) ?? null;
+}
+const DO_TIPO = new Map<TipoPratica, string>(GRUPOS.flatMap((g) => g.itens).flatMap((c) => c.tipos.map((t) => [t, c.ex] as [TipoPratica, string])));
+
+/** O que já se fez em cada exercício. `certos` e `feitos`: os últimos 14 dias; `ultima`: quando foi a
+ *  última vez, em qualquer data. Quem não está no mapa nunca foi feito. */
+export interface Feito { certos: number; feitos: number; ultima: number }
+export function resumir(lista: Evento[], agora = Date.now()): Map<string, Feito> {
+  const m = new Map<string, Feito>();
+  for (const e of lista) {
+    const ex = exercicioDe(e);
+    if (!ex) continue;
+    const f = m.get(ex) ?? { certos: 0, feitos: 0, ultima: 0 };
+    if (e.em > agora - 14 * 86_400_000) { f.feitos++; if (e.ok) f.certos++; }
+    f.ultima = Math.max(f.ultima, e.em);
+    m.set(ex, f);
+  }
+  return m;
+}
+export const resumoPorExercicio = async () => resumir(await eventos());
+/** falar em voz alta não tem acerto medido: só conta quantas vezes */
+const SEM_NOTA = new Set(["432", "fala", "ia"]);
+const dias = (desde: number, agora: number) => Math.max(1, Math.round((agora - desde) / 86_400_000));
+export function placar(ex: string, f: Feito | undefined): string {
+  if (!f?.feitos) return "";
+  if (SEM_NOTA.has(ex)) return `${f.feitos} ${f.feitos === 1 ? "vez" : "vezes"} em 14 dias`;
+  return `${f.certos} de ${f.feitos} ${f.feitos === 1 ? "certo" : "certos"} em 14 dias`;
+}
+
 /** Recomendado agora: o exercício com acerto mais baixo (abaixo de 70 % em 14 dias, com 3 ou mais
  *  itens); sem nenhum assim, um que não foi feito nas duas semanas (muda a cada dia); senão, o
- *  menos feito. Sempre com o motivo, e respeitando os filtros. */
-export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] }>, filtros: Set<Filtro>, semIa: boolean): { c: Cartao; motivo: string } | null {
+ *  menos feito. Quem nunca praticou nada começa por uma história curta. Sempre com o motivo, que só
+ *  diz o que está registrado, e respeitando os filtros. */
+export function recomendar(resumo: Map<string, Feito>, filtros: Set<Filtro>, semIa: boolean, agora = Date.now()): { c: Cartao; motivo: string } | null {
   // o foco do objetivo (Ajustes): entre os que nunca ou menos foram feitos, os do foco vêm primeiro
   const foco = new Set(GRUPOS_DO_FOCO[lerObjetivo()?.foco ?? "tudo"]);
   const doFoco = new Set(GRUPOS.filter((g) => foco.has(g.titulo)).flatMap((g) => g.itens.map((c) => c.ex)));
@@ -70,26 +107,27 @@ export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] 
   // fora: os que pedem material próprio (no iPhone quase nunca há um vídeo com legenda à mão)
   const todos = GRUPOS.flatMap((g) => g.itens).filter((c) => c.tipos.length && !c.material && passa(c, filtros) && !(c.ia && semIa));
   if (!todos.length) return null;
+  const historia = !resumo.size && todos.find((c) => c.ex === "historias");
+  if (historia) return { c: historia, motivo: "Um bom primeiro exercício" };
   const medidas = todos.map((c) => {
-    let feitos = 0, certos = 0;
-    for (const t of c.tipos) { const r = resumo.get(t); if (r) { feitos += r.recente[1]; certos += r.recente[0]; } }
-    return { c, feitos, taxa: feitos ? certos / feitos : 1 };
+    const f = resumo.get(c.ex);
+    return { c, certos: f?.certos ?? 0, feitos: f?.feitos ?? 0, ultima: f?.ultima ?? 0, taxa: f?.feitos && !SEM_NOTA.has(c.ex) ? f.certos / f.feitos : 1 };
   });
   const fracos = medidas.filter((m) => m.feitos >= 3 && m.taxa < 0.7).sort((a, b) => a.taxa - b.taxa);
-  if (fracos.length) return { c: fracos[0].c, motivo: `${Math.round(fracos[0].taxa * 100)}% de acerto em 2 semanas` };
+  if (fracos.length) return { c: fracos[0].c, motivo: `Você acertou ${fracos[0].certos} de ${fracos[0].feitos}` };
   // e, entre os nunca feitos, os que cabem nos minutos do objetivo
   const minutos = lerObjetivo()?.minutos ?? 0;
   const cabem = <T extends { c: Cartao }>(l: T[]) => (minutos && l.some((m) => m.c.min <= minutos) ? l.filter((m) => m.c.min <= minutos) : l);
   const nunca = preferir(cabem(medidas.filter((m) => !m.feitos)));
   if (nunca.length) {
-    const dia = Math.floor(Date.now() / 86_400_000);
-    return { c: nunca[dia % nunca.length].c, motivo: "Sem fazer há 2 semanas" };
+    const x = nunca[Math.floor(agora / 86_400_000) % nunca.length];
+    return { c: x.c, motivo: x.ultima ? `Sem fazer há ${dias(x.ultima, agora)} dias` : "Você ainda não fez" };
   }
   const menos = [...preferir(medidas)].sort((a, b) => a.feitos - b.feitos)[0];
-  return { c: menos.c, motivo: "O menos praticado em 2 semanas" };
+  return { c: menos.c, motivo: "O que você menos praticou nos últimos 14 dias" };
 }
 
 /** A recomendação lida do armazém (para o Hoje). */
 export async function recomendacaoAgora(semIa: boolean) {
-  return recomendar(await resumoPorTipo(), lerFiltros(), semIa);
+  return recomendar(await resumoPorExercicio(), lerFiltros(), semIa);
 }

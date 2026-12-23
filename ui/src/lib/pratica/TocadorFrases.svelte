@@ -6,9 +6,13 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onDestroy, onMount } from "svelte";
+  import { onDestroy, onMount, untrack } from "svelte";
+  import { guardarCandidato } from "./armazem";
+  import { semSom } from "./semSom.svelte";
+  import { glosas, verbete } from "../idioma/fabrica";
+  import { lema } from "../idioma/conhecidas";
   import Icone from "../Icone.svelte";
-  import { ouvir, parar, esperar, temVozIngles } from "./audio";
+  import { ouvir, parar, esperar, temVozNaLingua } from "./audio";
   import { somarTempo } from "./armazem";
   import type { FraseTexto } from "./leitura";
 
@@ -18,8 +22,26 @@
   let velocidade = $state(1);
   let tocandoTudo = $state(false);
   let semAudio = $state(false);
+  /** o arquivo existe, mas não chegou (sem rede): não é o mesmo que não ter sido gravado */
+  let semRede = $state(false);
+  /** tocava tudo quando a rede caiu: volta de onde parou */
+  let retomar = false;
+  function faltou(k: number, seguia: boolean) {
+    // este tocador tem o aviso dele
+    const m = semSom.motivo;
+    semSom.limpar();
+    // interrompida (a pessoa tocou uma palavra no meio): é pausa, não falta de áudio
+    if (!m) return;
+    if (m === "rede" && frases[k]?.url) { semRede = true; retomar = seguia; } else semAudio = !frases[k]?.url;
+  }
+  function tentar() { semRede = false; if (retomar) void tudo(Math.max(0, atual)); else void uma(Math.max(0, atual)); }
+  onMount(() => {
+    const voltou = () => { if (semRede) tentar(); };
+    addEventListener("online", voltou);
+    return () => removeEventListener("online", voltou);
+  });
   const temArquivo = $derived(frases.some((f) => f.url));
-  $effect(() => { if (!temArquivo) void temVozIngles().then((v) => (semAudio = !v)); });
+  $effect(() => { if (!temArquivo) void temVozNaLingua().then((v) => (semAudio = !v)); });
 
   let geracao = 0;
   async function tocarUma(k: number): Promise<boolean> {
@@ -38,13 +60,52 @@
       if (g !== geracao) return;
       const ok = await tocarUma(k);
       if (g !== geracao) return;
-      if (!ok) { semAudio = true; break; }
+      if (!ok) {
+        // parou no meio: quem espera o fim (o rádio) não pode achar que a história acabou
+        faltou(k, true);
+        tocandoTudo = false;
+        return;
+      }
+      semRede = false;
       await esperar(frases[k + 1]?.p !== frases[k].p ? 450 : 150);
     }
     if (g === geracao) { tocandoTudo = false; onfim?.(); }
   }
   function pausar() { geracao++; tocandoTudo = false; parar(); }
-  function uma(k: number) { geracao++; tocandoTudo = false; void tocarUma(k); }
+  async function uma(k: number) {
+    const g = ++geracao;
+    tocandoTudo = false;
+    const ok = await tocarUma(k);
+    if (g !== geracao) return;
+    if (ok) semRede = false; else faltou(k, false);
+  }
+  // ------------------------------------------------ a palavra tocada, com o sentido
+  let sentido = $state<{ k: number; forma: string; pt: string[]; guardada: boolean } | null>(null);
+  $effect(() => { void frases; untrack(() => (sentido = null)); });
+  /** a palavra debaixo do dedo, pelo ponto do toque no texto da frase */
+  function palavraNoPonto(e: MouseEvent): string | null {
+    if (!e.detail) return null; // pelo teclado não há ponto
+    const d = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null; caretRangeFromPoint?: (x: number, y: number) => Range | null };
+    const c = d.caretPositionFromPoint?.(e.clientX, e.clientY);
+    const r = c ? null : d.caretRangeFromPoint?.(e.clientX, e.clientY);
+    const no = c?.offsetNode ?? r?.startContainer, em = c?.offset ?? r?.startOffset ?? 0;
+    if (!no || no.nodeType !== 3 || !(e.currentTarget as Node).contains(no)) return null;
+    const t = no.textContent ?? "";
+    const antes = /[A-Za-z][A-Za-z'’-]*$/.exec(t.slice(0, em))?.[0] ?? "", depois = /^[A-Za-z'’-]*/.exec(t.slice(em))![0];
+    return (antes + depois).replace(/['’-]+$/, "").replace(/['’]s$/, "") || null;
+  }
+  async function tocarFrase(e: MouseEvent, k: number) {
+    const w = palavraNoPonto(e);
+    void uma(k);
+    if (!w) { sentido = null; return; }
+    const pt = glosas(await verbete(w).catch(() => null), 3, 2);
+    sentido = { k, forma: w, pt, guardada: false };
+  }
+  async function guardarPalavra() {
+    const s = sentido;
+    if (!s) return;
+    if (await guardarCandidato({ lema: lema(s.forma), forma: s.forma, frase: frases[s.k].t, fonte: "Texto" })) sentido = { ...s, guardada: true };
+  }
   onDestroy(pausar);
   onMount(() => { if (comecar) void tudo(0); });
   /** "Maria: Hi." abre a fala de alguém */
@@ -66,10 +127,15 @@
     <button class="vel" onclick={() => (velocidade = [1, 1.15, 0.75, 0.9][([1, 1.15, 0.75, 0.9].indexOf(velocidade) + 1) % 4])} aria-label="Velocidade {velocidade.toLocaleString('pt-BR')} vezes. Trocar">{velocidade.toLocaleString("pt-BR")}×</button>
   </div>
   {:else}<p class="aviso">Este texto não tem áudio gravado, e este aparelho não tem voz em inglês para lê-lo.</p>{/if}
+  {#if semRede}<p class="aviso" role="status">Sem internet: o áudio parou aqui e continua quando ela voltar. <button class="v-elo" onclick={tentar}>Tentar de novo</button></p>{/if}
   {#if mostrarTexto}
     <div class="texto" lang="en">
       {#each paragrafos as par, n (n)}
-        <p>{#each par as { f, k }, n (k)}{#if n && FALA.test(f.t)}<br />{/if}<button class="frase" class:agora={atual === k} onclick={() => uma(k)}>{f.t}</button>{" "}{/each}</p>
+        <p>{#each par as { f, k }, n (k)}{#if n && FALA.test(f.t)}<br />{/if}<button class="frase" class:agora={atual === k} onclick={(e) => tocarFrase(e, k)}>{f.t}</button>{" "}{/each}</p>
+        {#if sentido && par.some((x) => x.k === sentido!.k)}
+          <div class="sentido" role="status"><span><b lang="en">{sentido.forma}</b>{sentido.pt.length ? `: ${sentido.pt.join(", ")}` : ": não está no dicionário do app"}</span>
+            <button class="v-elo" disabled={sentido.guardada} onclick={guardarPalavra}>{sentido.guardada ? "Guardada" : "Guardar"}</button></div>
+        {/if}
       {/each}
     </div>
   {/if}
@@ -85,6 +151,7 @@
   .aviso { color: var(--grafite); margin: 0; font-size: var(--t-1); }
   .texto { font-size: var(--t1); line-height: 1.75; max-width: 70ch; }
   .texto p { margin: 0 0 var(--e3); }
+  .sentido { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; margin: 0 0 var(--e3); padding: 6px 16px; border-radius: 13px; background: var(--superficie); font-size: 17px; line-height: 1.4; }
   .frase { font: inherit; color: inherit; background: none; border: 0; padding: 1px 2px; margin: 0 -2px; border-radius: 4px; cursor: pointer; text-align: left; display: inline; }
   .frase:hover { background: var(--ritmo-suave); }
   .frase.agora { background: var(--marca-suave); box-shadow: 0 0 0 2px var(--marca-suave); }

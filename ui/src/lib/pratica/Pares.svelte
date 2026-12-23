@@ -13,6 +13,7 @@
   import Fim from "./Fim.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
   import { audio, embaralhar, pares, type ContrastePar } from "./conteudo";
   import { registrar } from "./armazem";
@@ -21,7 +22,7 @@
 
   let { contraste: idInicial, onvoltar }: { contraste?: string; onvoltar: () => void } = $props();
 
-  let vozes: string[] = [];
+  let vozes: string[] = [], todasVozes: string[] = [];
   let lista = $state<ContrastePar[]>([]);
   let c = $state<ContrastePar | null>(null);
   interface Tentativa { par: string[]; certa: string; voz: string; teste: boolean }
@@ -31,17 +32,17 @@
   let acertos = $state({ treino: 0, treinoN: 0, teste: 0, testeN: 0 });
   let certeza = $state(false);
   let certezas = $state({ n: 0, ok: 0 });
-  let semAudio = $state(false);
 
   onMount(async () => {
     const d = await pares();
-    vozes = d.vozes;
+    todasVozes = d.vozes;
     lista = [...d.contrastes].sort((a, b) => a.prioridade - b.prioridade);
     if (idInicial) { const x = lista.find((y) => y.id === idInicial); if (x) comecar(x); }
   });
 
   function comecar(x: ContrastePar) {
     c = x;
+    if (x.vozes) vozes = todasVozes.filter((v) => v.startsWith(x.vozes!)); else vozes = todasVozes;
     const treino = x.pares.filter((p) => p[2] !== "controle");
     const teste = x.pares.filter((p) => p[2] === "controle");
     const tentativa = (p: string[], t: boolean): Tentativa => ({ par: [p[0], p[1]], certa: p[Math.random() < 0.5 ? 0 : 1], voz: vozes[Math.floor(Math.random() * vozes.length)], teste: t });
@@ -56,10 +57,10 @@
   const atual = $derived(fila[i]);
   async function tocarAtual() {
     if (!atual) return;
-    semAudio = !(await tocar(audio.par(atual.voz, atual.certa)));
+    await tocar(audio.par(atual.voz, atual.certa));
   }
   async function escolher(w: string) {
-    if (!atual || resposta || !c) return;
+    if (!atual || resposta || !c || semSom.motivo) return;
     resposta = w;
     const ok = w === atual.certa;
     if (atual.teste) { acertos.testeN++; if (ok) acertos.teste++; } else { acertos.treinoN++; if (ok) acertos.treino++; }
@@ -83,7 +84,7 @@
 <svelte:window onkeydown={tecla} />
 
 <Exercicio titulo={c ? c.titulo : "Sons parecidos"} onvoltar={c && !idInicial ? () => (c = null) : onvoltar} voltar={c && !idInicial ? "Sons" : "Praticar"}
-  progresso={c && atual ? `${i + 1} de ${fila.length}${atual.teste ? ", teste" : ""}` : ""}
+  pular={c && atual && !resposta ? proximo : undefined} progresso={c && atual ? `${i + 1} de ${fila.length}${atual.teste ? ", teste" : ""}` : ""}
   dica="Ouça e escolha a palavra que foi dita. As vozes mudam a cada vez. As 4 últimas são um teste com um par que não foi treinado: mostram se o ouvido aprendeu o som, e não as palavras.">
   {#if !c}
     <div>
@@ -98,7 +99,6 @@
     <Mesa retorno={resposta ? { estado: resposta === atual.certa ? "certo" : "quase", titulo: resposta === atual.certa ? "Você ouviu certo" : certeza ? `Você tinha certeza de “${resposta}”: vale treinar este som` : `Você marcou “${resposta}”`, anuncio: `A palavra dita foi ${atual.certa}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
       {#snippet frente()}
         <BotaoOuvir ontocar={tocarAtual} />
-        {#if semAudio}<p class="v-traducao" role="alert">O áudio desta palavra não foi encontrado.</p>{/if}
       {/snippet}
       {#snippet verso()}
         <p class="palavra" lang="en">{atual.certa}</p>

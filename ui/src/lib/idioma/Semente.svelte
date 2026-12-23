@@ -12,31 +12,35 @@
   import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { marcar, type Conhecimento } from "./conhecidas";
-  import { frequencia, dicionario } from "./pacote";
+  import { PALAVRAS_DO_TESTE } from "./palavrasDoTeste";
 
   let { onfim }: { onfim: (k: Conhecimento | null) => void } = $props();
 
   const FAIXAS = [250, 500, 1000, 2000, 3000, 4500, 6500, 9000];
-  // palavras inventadas com cara de inglês (não existem no dicionário; conferido ao montar)
+  // palavras inventadas com cara de inglês (fora do dicionário e da lista de frequência): o controle
   const INVENTADAS = ["plimber", "drossle", "quorble", "fendish", "stravel", "mungle", "brintor", "sploven"];
   interface Item { w: string; faixa: number | null }
   let itens = $state<Item[]>([]);
   let sei = $state(new Set<string>());
   let resultado = $state<number | null>(null);
+  let guardando = $state(false);
+  let erro = $state("");
 
-  onMount(async () => {
-    const [freq, dic] = await Promise.all([frequencia(), dicionario()]);
-    const lista = [...freq.keys()];
-    const escolhidos: Item[] = [];
-    let ini = 0;
-    for (const f of FAIXAS) {
-      const pool = lista.slice(ini, f).filter((w) => w.length >= 4 && dic[w]);
-      for (let n = 0; n < 5 && pool.length; n++) escolhidos.push({ w: pool.splice(Math.floor(Math.random() * pool.length), 1)[0], faixa: f });
-      ini = f;
-    }
-    for (const w of INVENTADAS.filter((w) => !dic[w]).slice(0, 6)) escolhidos.push({ w, faixa: null });
-    itens = escolhidos.sort(() => Math.random() - 0.5);
-  });
+  /** `n` da lista, ao acaso, sem repetir */
+  function sortear<T>(lista: T[], n: number): T[] {
+    const l = [...lista];
+    for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+    return l.slice(0, n);
+  }
+  function montar() {
+    resultado = null;
+    sei = new Set();
+    itens = sortear([
+      ...FAIXAS.flatMap((f) => sortear(PALAVRAS_DO_TESTE[f], 5).map((w): Item => ({ w, faixa: f }))),
+      ...sortear(INVENTADAS, 6).map((w): Item => ({ w, faixa: null })),
+    ], Infinity);
+  }
+  onMount(montar);
 
   function alternar(w: string) {
     const s = new Set(sei);
@@ -56,14 +60,18 @@
   }
   async function guardar() {
     if (resultado === null) return;
-    onfim(await marcar([{ t: "semente", faixa: resultado }]));
+    guardando = true;
+    erro = "";
+    try { onfim(await marcar([{ t: "semente", faixa: resultado }])); }
+    catch (e) { erro = `O resultado não foi guardado: ${(e as Error).message}. Tente de novo.`; }
+    finally { guardando = false; }
   }
 </script>
 
 <div class="v-pagina semente">
   <button class="v-voltar" onclick={() => onfim(null)}><Icone nome="voltar" tamanho={20} />Ler</button>
   {#if resultado === null}
-    <h1 tabindex="-1" class="com-dica">Quais você conhece? <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Seja honesto; leva um minuto." /></h1>
+    <h1 tabindex="-1" class="com-dica">Quais você conhece? <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Marque só o que você sabe mesmo." /></h1>
     <p class="v-intro">Toque só nas palavras que você sabe o que significam.</p>
     <div class="v-fichas" lang="en">
       {#each itens as it (it.w)}
@@ -74,24 +82,29 @@
   {:else}
     <!-- a resposta do teste é um verso, como em todo o app -->
     <section class="verso">
-      <h1 tabindex="-1" class:n={!!resultado}>{resultado ? resultado.toLocaleString("pt-BR") : "Você está começando"}</h1>
-      <p class="diz">{resultado ? "Você deve conhecer boa parte das palavras mais comuns do inglês até aqui." : "O app vai contar só o que estiver nos seus cartões."}</p>
+      {#if resultado}<h1 tabindex="-1"><small>Cerca de</small><span class="n">{resultado.toLocaleString("pt-BR")}</span></h1>
+        <p class="diz">das palavras mais comuns do inglês você já deve conhecer.</p>
+      {:else}<h1 tabindex="-1">Você está começando</h1>
+        <p class="diz">O app vai contar só o que estiver nos seus cartões.</p>{/if}
     </section>
     <p class="v-apoio">É uma estimativa, usada para ordenar frases e textos. Nada conta como aprendido por causa dela, e o “Já sei” ajusta palavra por palavra.</p>
+    {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     <div class="acoes">
-      <button class="v-grande" onclick={guardar}>Usar este resultado</button>
-      <button class="v-quieto" onclick={() => { resultado = null; sei = new Set(); }}>Refazer o teste</button>
+      <button class="v-grande" onclick={guardar} disabled={guardando}>Usar este resultado</button>
+      <button class="v-quieto" onclick={montar}>Refazer o teste</button>
     </div>
   {/if}
 </div>
 
 <style>
+  .v-fichas { padding-bottom: 14px; }
   .v-fichas button { min-height: 48px; font-size: 17px; }
   .pe { position: sticky; bottom: 0; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
   .verso { position: relative; overflow: hidden; min-height: min(340px, 44dvh); margin: 6px 0 18px; padding: 28px 28px 28px 50px; display: flex; flex-direction: column; justify-content: center; border-radius: 22px; background: var(--verso); color: var(--verso-texto); box-shadow: var(--sombra-cartao); }
   .verso::after { content: ""; position: absolute; inset: 0; background: var(--lombada); clip-path: polygon(0 0, 8px 0, 17px 100%, 0 100%); }
   .verso h1 { margin: 0 0 12px; font-size: 33px; line-height: 1.06; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
-  .semente .n { margin-bottom: 8px; font-size: clamp(64px, 20vw, 96px); line-height: 0.95; letter-spacing: -0.04em; }
+  .verso small { display: block; font-size: 20px; font-weight: 640; letter-spacing: 0; }
+  .semente .n { display: block; margin-bottom: 8px; font-size: clamp(64px, 20vw, 96px); line-height: 0.95; letter-spacing: -0.04em; }
   .diz { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
   .acoes { display: grid; gap: 4px; margin-top: 22px; }
 </style>

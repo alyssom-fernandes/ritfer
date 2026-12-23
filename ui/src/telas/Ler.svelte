@@ -18,7 +18,7 @@
   import Folha from "../lib/Folha.svelte";
   import { imersao } from "../lib/imersao.svelte";
   import Dica from "../lib/Dica.svelte";
-  import { CONHECIDOS, cobertura, conhecimento, faltamPara, lema, marcar, recalcular, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
+  import { appConhece, CONHECIDOS, cobertura, conhecimento, lema, marcar, recalcular, testeFeito, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
   import { dicionario, formas, frequencia, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
   import TocadorFrases from "../lib/pratica/TocadorFrases.svelte";
   import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
@@ -27,7 +27,10 @@
   import { destacar } from "../lib/pratica/destaques";
   import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
   import { camposIdioma, frenteHtml, usarNotaIdioma, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
-  import { nucleo } from "../lib/nucleo";
+  import { nucleo, type Baralho } from "../lib/nucleo";
+  import { camada } from "../lib/voltar";
+  import { rascunho } from "../lib/rascunho";
+  import AvisoRascunho from "../lib/AvisoRascunho.svelte";
   import { lerObjetivo } from "../lib/objetivo";
   import { registrarMarco } from "../lib/marcos";
 
@@ -41,6 +44,8 @@
   let k = $state<Conhecimento | null>(null);
   let lista = $state<Texto[]>([]);
   let erro = $state("");
+  /** os textos e o que a pessoa sabe já chegaram: a biblioteca aparece inteira, de uma vez */
+  let carregado = $state(false);
   onMount(async () => {
     // o texto de fora abre já, antes do pacote: as palavras ganham as cores quando o conhecimento chega
     const fora = untrack(() => deFora);
@@ -54,6 +59,7 @@
       // a volta de um exercício que saiu do leitor: o mesmo texto aberto de novo
       const t = abrirTexto ? lista.find((x) => x.id === abrirTexto) : undefined;
       if (t) abrir(t);
+      carregado = true;
     } catch (e) {
       erro = `Não consegui carregar o pacote de inglês: ${(e as Error).message}`;
     }
@@ -76,17 +82,41 @@
   // a cobertura de cada texto, calculada uma vez por conhecimento (para ordenar e mostrar)
   const coberturas = $derived(k ? new Map(lista.map((t) => [t.id, cobertura(t.texto_en, k!).pct])) : new Map<string, number>());
   const NIVEIS = ["A1", "A2", "B1", "B2+"];
+  const NOME_NIVEL: Record<string, string> = { A1: "iniciante", A2: "básico", B1: "intermediário", "B2+": "avançado" };
+  const nivelDito = (n: string) => (NOME_NIVEL[n] ? `${n} (${NOME_NIVEL[n]})` : n);
+  /** sem o teste e sem cartões que bastem, "17% conhecido" fala do app, não da pessoa: vale o nível */
+  const conhece = $derived(!!k && appConhece(k));
+  const teste = $derived(k ? testeFeito(k) : null);
+  /** o nível mais alto em que ao menos metade dos textos tem 90% das palavras conhecidas */
+  const combina = $derived.by(() => {
+    if (!teste) return null;
+    let bom = "A1";
+    for (const n of NIVEIS) {
+      const l = lista.filter((t) => t.nivel === n);
+      if (!l.length) continue;
+      if (l.filter((t) => (coberturas.get(t.id) ?? 0) >= 90).length * 2 < l.length) break;
+      bom = n;
+    }
+    return bom;
+  });
+  const porNivel = (a: Texto, b: Texto) => NIVEIS.indexOf(a.nivel) - NIVEIS.indexOf(b.nivel);
+  /** do mais fácil ao mais difícil: pelo que a pessoa conhece ou, sem saber isso, pelo nível e tamanho */
+  const maisFacil = (a: Texto, b: Texto) => conhece ? (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) : porNivel(a, b) || a.num_palavras - b.num_palavras;
   const filtrados = $derived(lista.filter((t) =>
     (nivel === "todos" || t.nivel === nivel) && FONTES[fonte](t) &&
     (!busca.trim() || `${t.titulo} ${t.tema ?? ""} ${t.situacao ?? ""}`.toLowerCase().includes(busca.trim().toLowerCase())))
-    .sort((a, b) => ordem === "facil" ? (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0)
-      : NIVEIS.indexOf(a.nivel) - NIVEIS.indexOf(b.nivel) || a.titulo.localeCompare(b.titulo)));
+    .sort((a, b) => ordem === "facil" ? maisFacil(a, b) : porNivel(a, b) || a.titulo.localeCompare(b.titulo)));
   const visiveis = $derived(filtrados.slice(0, pagina * 24));
   $effect(() => { void nivel; void fonte; void busca; pagina = 1; });
   const coberturaDe = (t: Texto) => coberturas.get(t.id) ?? null;
   const contagem = $derived(k?.contagem());
   /** o texto sugerido: o que ele mais entende entre os que ainda não leu */
-  const sugerido = $derived(!k || busca ? null : [...filtrados].filter((t) => !lidos.has(t.id)).sort((a, b) => (coberturaDe(b) ?? 0) - (coberturaDe(a) ?? 0))[0] ?? null);
+  const sugerido = $derived.by(() => {
+    if (!k || busca) return null;
+    const l = filtrados.filter((t) => !lidos.has(t.id)).sort(maisFacil);
+    // feito o teste, o convite é do nível que combina, e não o mais fácil de todos
+    return l.find((t) => t.nivel === combina) ?? l[0] ?? null;
+  });
   /** as primeiras palavras do texto, para o cartão mostrar o que se vai ler */
   const comeco = (t: string) => { const l = t.replace(/\s+/g, " ").trim(); return l.length <= 110 ? l : `${l.slice(0, 110).replace(/\s+\S*$/, "")}…`; };
   const minutosDe = (t: Texto) => Math.max(1, Math.round(t.num_palavras / 120));
@@ -95,9 +125,19 @@
   let maisPalavra = $state(false);
   $effect(() => { void escolhida?.lema; maisPalavra = false; });
   $effect(() => (vista.nome === "biblioteca" ? undefined : imersao.entrar()));
-  /** nenhum texto passa de 85% de cobertura: a tela começa pelo teste, que marca as palavras comuns já sabidas */
+  // o voltar do sistema: primeiro fecha a palavra, depois a vista
+  $effect(() => (vista.nome === "biblioteca" ? undefined : camada(sairDaVista)));
+  /** onde a lista estava, para voltar ao mesmo lugar */
+  let alturaLista = 0;
+  function sairDaVista() {
+    escolhida = null;
+    if (vista.nome === "fabrica" && vista.de === "palavras") { vista = { nome: "palavras" }; return; }
+    vista = { nome: "biblioteca" };
+    void tick().then(() => scrollTo({ top: alturaLista, behavior: "instant" }));
+  }
+  /** nenhum texto passa de 90% de cobertura e o teste nunca foi feito: a tela começa por ele */
   let avisoDispensado = $state((() => { try { return !!localStorage.getItem("ritfer:aviso-nivel"); } catch { return false; } })());
-  const nadaAlcancavel = $derived(!avisoDispensado && !!k && !k.semente && coberturas.size > 0 && Math.max(...coberturas.values()) < 90);
+  const nadaAlcancavel = $derived(!avisoDispensado && !!k && !teste && coberturas.size > 0 && Math.max(...coberturas.values()) < 90);
   function dispensarAviso() {
     avisoDispensado = true;
     try { localStorage.setItem("ritfer:aviso-nivel", "1"); } catch { /* vale só agora */ }
@@ -109,6 +149,8 @@
   // ---------------------------------------------------------------- leitor
   let destacadas = $state(new Set<string>());
   let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null; pos: number } | null>(null);
+  const temPalavra = $derived(vista.nome === "leitor" && !!escolhida);
+  $effect(() => (temPalavra ? camada(() => (escolhida = null)) : undefined));
   let separadas = $state<string[]>([]);
   let guardadas = $state(new Set<string>());
   let mostrarTraducao = $state(false);
@@ -140,16 +182,25 @@
     const l = lema(w);
     const d = await dicionario();
     escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase, pos };
-    if (el) void mostrarAcimaDoPainel(el);
+    tocada = el;
+    void manterAVista();
   }
-  /** no celular o painel da palavra sobe de baixo: a linha tocada sobe para ficar à vista acima dele */
-  async function mostrarAcimaDoPainel(el: HTMLElement) {
+  /** a definição em inglês fica à vista sem tradução ou em texto de B1 para cima; senão, em "Mais sobre a palavra" */
+  const defAVista = $derived(!escolhida?.verbete?.sentidos[0]?.pt.length || (vista.nome === "leitor" && !["A1", "A2"].includes(vista.texto.nivel)));
+  let tocada: HTMLElement | null = null;
+  /** A palavra tocada nunca sai da tela. No celular o painel ocupa a parte de baixo: a linha sobe
+   *  até ficar acima dele. No computador ele fica ao lado, e só há o que rolar se a linha já
+   *  estava cortada. A conta usa a coluna do painel (.lado), que não se mexe na animação dele. */
+  async function manterAVista() {
     await tick();
-    const painel = document.querySelector<HTMLElement>(".palavra-painel");
-    if (!painel || getComputedStyle(painel).position !== "fixed") return;
-    const topoPainel = painel.getBoundingClientRect().top;
-    const r = el.getBoundingClientRect();
-    if (r.bottom > topoPainel - 12) scrollBy({ top: r.bottom - topoPainel + 48, behavior: "smooth" });
+    const lado = document.querySelector<HTMLElement>(".lado");
+    if (!tocada?.isConnected || !lado) return;
+    const r = tocada.getBoundingClientRect(), l = lado.getBoundingClientRect();
+    const embaixo = l.left < r.right && l.right > r.left;
+    const teto = (document.querySelector(".cab")?.getBoundingClientRect().bottom ?? 0) + 6;
+    const chao = innerHeight - (embaixo ? lado.offsetHeight : 0) - 14;
+    const anda = r.bottom > chao ? r.bottom - chao : r.top < teto ? r.top - teto : 0;
+    if (anda) scrollBy({ top: anda, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   /** toque entre duas palavras (no espaço ou na margem da linha): vale a palavra mais próxima,
    *  se estiver a até 20 px; palavras curtas como "I" e "is" têm poucos px de largura no celular */
@@ -171,8 +222,18 @@
   function ouvir(texto: string) { void ouvirPratica(null, texto); }
   // o cartão com um toque: a frase do próprio texto, a palavra em negrito, o significado do
   // dicionário (nível 2) e o áudio da frase, quando o texto tem; vai para o baralho da fábrica
-  let criadasJa = $state(new Set<string>());
+  /** palavra -> o aviso de quando o cartão dela aparece */
+  let criadasJa = $state(new Map<string, string>());
+  let criadasAqui = $state(0);
   let avisoCartao = $state("");
+  /** O cartão novo entra hoje? Só se o limite de novos do baralho cobre todos os que esperam nele. */
+  async function quandoAparece(deck: number): Promise<string> {
+    try {
+      const achar = (l: Baralho[]): Baralho | undefined => { for (const x of l) { const y = x.id === deck ? x : achar(x.filhos); if (y) return y; } };
+      const [b, esperam] = await Promise.all([nucleo.baralhos(), nucleo.buscar(`did:${deck} is:new -is:suspended -is:buried`, 1)]);
+      return (achar(b.baralhos)?.novos ?? 0) >= esperam.total ? "Guardada. Aparece no estudo de hoje." : "Guardada. Entra nos próximos dias, com os cartões novos.";
+    } catch { return "Guardada."; }
+  }
   let criandoJa = $state(false);
   async function cartaoJa() {
     if (!escolhida || escolhida.frase === null || vista.nome !== "leitor") return;
@@ -201,18 +262,16 @@
       const baralho = localStorage.getItem("ritfer:fabrica-baralho") || "Ritfer::Fábrica";
       const tema = vista.texto.tema;
       const etq = ["ritfer-fabrica", "fonte::leitor", "nivel-2", ...(tema ? [etiquetaDoTema(tema)] : [])];
-      const idioma = usarNotaIdioma();
-      if (idioma) await nucleo.notaIdiomaCriar(baralho, camposIdioma(r, som), etq);
-      else await nucleo.notaCriar(baralho, frenteHtml(r, som), versoHtml(r), etq);
-      criadasJa = new Set(criadasJa).add(escolhida.lema);
-      avisoCartao = idioma
-        ? `Nota criada em ${baralho}${som ? ", com o áudio da frase" : ""}. O cartão de reconhecer entra agora; lacuna, ouvir e produzir entram um de cada vez, quando o anterior chegar a 7 dias.`
-        : `Cartão criado em ${baralho}${som ? ", com o áudio da frase" : ""}. Ele entra nos novos do baralho.`;
+      const criada = usarNotaIdioma() ? await nucleo.notaIdiomaCriar(baralho, camposIdioma(r, som), etq)
+        : await nucleo.notaCriar(baralho, frenteHtml(r, som), versoHtml(r), etq);
+      criadasJa = new Map(criadasJa).set(r.alvo, await quandoAparece(criada.deck_id));
+      criadasAqui++;
       k = await recalcular();
     } catch (e) {
       avisoCartao = `O cartão não foi criado: ${(e as Error).message}`;
     } finally {
       criandoJa = false;
+      void manterAVista();
     }
   }
   async function guardarEscolhida() {
@@ -282,11 +341,21 @@
 
   // ---------------------------------------------------------------- colar
   let colado = $state("");
+  // o que foi colado e ainda não virou leitura volta ao reabrir (lib/rascunho.ts)
+  const guardaColado = rascunho<string>("ler-colar");
+  let coladoVoltou = $state(false);
+  $effect(() => {
+    if (vista.nome !== "colar") return;
+    untrack(() => { const antes = colado ? null : guardaColado.ler(); if (antes) { colado = antes; coladoVoltou = true; } });
+    return () => { coladoVoltou = false; guardaColado.soltar(); };
+  });
+  $effect(() => { const c = colado; if (untrack(() => vista.nome) === "colar") guardaColado.guardar(c.trim() ? c : null); });
   /** o aviso do texto colado ou recebido (vazio, cortado no limite, estragado no caminho) */
   let avisoEntrada = $state("");
   function lerColado() {
     if (!colado.trim()) return;
     const r = prepararTexto(colado);
+    guardaColado.apagar();
     abrirColado(r.texto, "Texto colado", r.aviso);
   }
   function abrirColado(texto: string, titulo: string, aviso = "") {
@@ -320,9 +389,26 @@
     const mesmos = lista.filter((x) => x.id !== t.id && x.tema === t.tema && x.fonte === t.fonte);
     if (!mesmos.length) return null;
     // os ainda não lidos primeiro; entre eles, o mais fácil
-    return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) || a.num_palavras - b.num_palavras)[0];
+    return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || maisFacil(a, b) || a.num_palavras - b.num_palavras)[0];
+  }
+  /** o que ler depois: o mesmo tema ou, sem tema, o mais fácil ainda não lido do mesmo nível */
+  const proximo = $derived.by(() => {
+    if (vista.nome !== "leitor") return null;
+    const t = vista.texto, tema = proximoDoTema(t);
+    if (tema) return { t: tema, tema: true };
+    const n = NIVEIS.includes(t.nivel) ? t.nivel : combina ?? "A1";
+    const outro = lista.filter((x) => x.id !== t.id && x.nivel === n && !lidos.has(x.id)).sort(maisFacil)[0];
+    return outro ? { t: outro, tema: false } : null;
+  });
+  let terminou = $state(false);
+  function terminar(id: string) {
+    terminou = true;
+    if (id !== "colado") marcarLido(id);
+    escolhida = null;
   }
   function abrir(t: Texto) {
+    if (vista.nome === "biblioteca") alturaLista = scrollY;
+    terminou = false; criadasAqui = 0; avisoCartao = "";
     vista = { nome: "leitor", texto: t }; escolhida = null; avisoEntrada = ""; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
     frasesLeitor = dividir(t.texto_en).map((f) => ({ ...f, url: null }));
     if (t.fonte === "Ritfer") void frasesDoTexto(t).then((fs) => { if (vista.nome === "leitor" && vista.texto.id === t.id) frasesLeitor = fs; });
@@ -334,6 +420,12 @@
     <p class="v-erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
     <h2 class="so-leitor">Ler em inglês</h2>
+    {#if !carregado}<p class="v-apoio" aria-busy="true">Carregando os textos…</p>{:else}
+    {#if teste}
+      <!-- o resultado do teste fica: quantas palavras, que texto combina e como refazer -->
+      <p class="resultado"><span>{teste.faixa ? `Você conhece cerca de ${teste.faixa.toLocaleString("pt-BR")} palavras em inglês.` : "Você está começando."} Textos {combina} combinam com você.</span>
+        <button class="v-elo" onclick={() => (vista = { nome: "semente" })}>Refazer</button></p>
+    {/if}
     {#if nadaAlcancavel}
       <div class="convite" role="status">
         <strong>Quais palavras você já conhece?</strong>
@@ -342,7 +434,7 @@
           <button class="v-quieto" onclick={dispensarAviso}>Agora não</button></div>
       </div>
     {:else if sugerido}
-      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang="en">{comeco(sugerido.texto_en)}</q><span>{Math.round(coberturaDe(sugerido) ?? 0)}% conhecido, {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
+      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang="en">{comeco(sugerido.texto_en)}</q><span>{conhece ? `${Math.round(coberturaDe(sugerido) ?? 0)}% conhecido` : `Nível ${nivelDito(sugerido.nivel)}`}, {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
     {/if}
 
     <div class="v-niveis" role="radiogroup" aria-label="Nível">
@@ -362,7 +454,7 @@
     <ul class="v-linhas textos">
       {#each visiveis as t (t.id)}
         {@const pct = coberturaDe(t)}
-        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{t.nivel}, {t.num_palavras} palavras{t.fonte === "Ritfer" && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
+        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{nivelDito(t.nivel)}, {t.num_palavras} palavras{t.fonte === "Ritfer" && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if conhece && pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
       {/each}
     </ul>
     {#if !filtrados.length}<p class="v-apoio">Nenhum texto com esse filtro.</p>{/if}
@@ -370,38 +462,40 @@
 
     <h2 class="solto">Ferramentas</h2>
     <ul class="v-linhas">
-      <li><button onclick={colarELer} disabled={colando}><span>Colar e ler um texto seu<em>O texto não é guardado</em></span><Icone nome="seta" tamanho={18} /></button></li>
+      <li><button onclick={colarELer} disabled={colando}><span>Colar e ler um texto seu<em>O texto fica só neste aparelho</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "palavras" })}><span>Palavras do dia<em>{listaGuardada()?.map((p) => p.lema).join(", ") || "As mais comuns que você ainda não sabe"}</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "producao" })}><span>Treinar verbos<em>Do português para o inglês</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "ordenar" })}><span>Ordenar os cartões novos<em>Os mais úteis primeiro</em></span><Icone nome="seta" tamanho={18} /></button></li>
-      <li><button onclick={() => (vista = { nome: "semente" })}><span>Teste de vocabulário<em>{contagem ? `Você já sabe ${(contagem.aprendida + contagem.sei).toLocaleString("pt-BR")} palavras e estuda ${contagem.estudando.toLocaleString("pt-BR")}` : "2 minutos"}</em></span><Icone nome="seta" tamanho={18} /></button></li>
+      <li><button onclick={() => (vista = { nome: "semente" })}><span>{teste ? "Refazer o teste de palavras" : "Teste de palavras"}<em>{teste ? `Feito em ${new Date(teste.em).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}` : contagem && contagem.aprendida + contagem.sei > 0 ? `Você já sabe ${(contagem.aprendida + contagem.sei).toLocaleString("pt-BR")} palavras e estuda ${contagem.estudando.toLocaleString("pt-BR")}` : "Cerca de 2 minutos"}</em></span><Icone nome="seta" tamanho={18} /></button></li>
     </ul>
-    <p class="v-apoio">“Conhecido” é uma estimativa: a parte das palavras do texto que os seus cartões e o teste indicam que você sabe. Com 95% dá para ler bem; com 98%, sem esforço.</p>
+    {#if conhece}<p class="v-apoio">“Conhecido” é uma estimativa: a parte das palavras do texto que os seus cartões e o teste indicam que você sabe. Com 95% dá para ler bem; com 98%, sem esforço.</p>{/if}
+    {/if}
 
   {:else if vista.nome === "colar"}
     <button class="v-voltar" onclick={() => (vista = { nome: "biblioteca" })}><Icone nome="voltar" tamanho={20} />Ler</button>
     <h1 tabindex="-1">Colar um texto</h1>
-    <p class="v-intro">Em inglês. O texto não é guardado.</p>
+    <p class="v-intro">Em inglês. O texto fica só neste aparelho.</p>
+    {#if coladoVoltou}<AvisoRascunho texto="O texto que você tinha colado voltou." ondescartar={() => { colado = ""; coladoVoltou = false; guardaColado.apagar(); }} />{/if}
     {#if avisoEntrada}<p class="v-erro" role="status">{avisoEntrada}</p>{/if}
     <label class="v-campo"><span class="so-leitor">Texto em inglês</span><textarea bind:value={colado} rows="10" placeholder="Cole aqui"></textarea></label>
     {#if k && colado.trim()}
       {@const c = cobertura(colado, k)}
-      <p class="v-apoio conhece" aria-live="polite">Você conhece <b>{Math.round(c.pct)}%</b> das {c.total} palavras.{#if c.novasLista.length}{" "}Novas: {c.novasLista.slice(0, 12).join(", ")}{c.novasLista.length > 12 ? "…" : ""}{/if}</p>
+      <p class="v-apoio conhece" aria-live="polite">{#if conhece}Você conhece <b>{Math.round(c.pct)}%</b> das {c.total} palavras.{:else}{c.total} {c.total === 1 ? "palavra" : "palavras"}.{/if}{#if conhece && c.novasLista.length}{" "}Novas: {c.novasLista.slice(0, 12).join(", ")}{c.novasLista.length > 12 ? "…" : ""}{/if}</p>
     {/if}
     <button class="v-grande" onclick={lerColado} disabled={!colado.trim()}>Ler este texto</button>
 
   {:else if vista.nome === "leitor"}
     {@const t = vista.texto}
     {@const c = k ? cobertura(t.texto_en, k) : null}
-    <div class="mesa-leitura" class:com-palavra={!!escolhida}>
+    <div class="mesa-leitura">
       <header class="cab">
-        <button onclick={() => { escolhida = null; vista = { nome: "biblioteca" }; }}><Icone nome="voltar" tamanho={20} />Ler</button>
+        <button onclick={sairDaVista}><Icone nome="voltar" tamanho={20} />Ler</button>
         <button class="aa" onclick={() => (ajustando = true)} aria-label="Ajustar a letra">Aa</button>
       </header>
       <article class="leitor">
         <h1 tabindex="-1">{t.titulo}</h1>
         {#if avisoEntrada && t.id === "colado"}<p class="v-erro" role="status">{avisoEntrada}</p>{/if}
-        <p class="v-apoio sobre">{t.nivel !== "?" ? `${t.nivel}, ` : ""}{t.num_palavras} palavras{#if c}. Você conhece {Math.round(c.pct)}%{/if}.{#if prefLeitura.marcar}{" "}<span class="ex-nova">Sublinhada</span> é nova; <span class="ex-estudo">pontilhada</span>, em estudo.{/if}</p>
+        <p class="v-apoio sobre">{t.nivel !== "?" ? `Nível ${nivelDito(t.nivel)}, ` : ""}{t.num_palavras} palavras{#if c && conhece}. Você conhece {Math.round(c.pct)}%{/if}.{#if prefLeitura.marcar}{" "}<span class="ex-nova">Sublinhada</span> é nova; <span class="ex-estudo">pontilhada</span>, em estudo.{/if}</p>
         {#if t.audio_mp3}<audio controls preload="none" src={t.audio_mp3}><track kind="captions" /></audio>{/if}
         <!-- o estado de cada palavra, lido pelo leitor de tela só na palavra com foco (aria-describedby);
              no rótulo, ele interrompia a leitura corrida em cada palavra -->
@@ -429,12 +523,14 @@
           <button class="v-elo" onclick={() => (mostrarTraducao = !mostrarTraducao)} aria-expanded={mostrarTraducao}>{mostrarTraducao ? "Esconder a tradução" : "Ver a tradução"}</button>
           {#if mostrarTraducao}<div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>{/if}
         {/if}
-        <ul class="v-linhas depois">
+        {#if terminou}<p class="feito" role="status">Texto lido.{criadasAqui ? ` ${criadasAqui} ${criadasAqui === 1 ? "palavra guardada" : "palavras guardadas"}.` : ""}</p>
+        {:else}<button class="v-contorno terminei" onclick={() => terminar(t.id)}>Terminei de ler</button>{/if}
+        <ul class="v-linhas depois" aria-label="O que fazer depois">
           {#if onpraticar && t.palavras_chave.length >= 3}<li><button onclick={() => onpraticar("fala", `recontar:${t.id}`, t.id)}><span>Recontar com as minhas palavras<em>Em voz alta, com as palavras do texto</em></span><Icone nome="seta" tamanho={18} /></button></li>{/if}
-          {#if proximoDoTema(t)}
-            {@const prox = proximoDoTema(t)!}
-            {@const sr = serie(t)}
-            <li><button onclick={() => abrir(prox)}><span>{prox.titulo}<em>Próximo de “{t.tema}”{sr ? `, ${sr.lidos} de ${sr.total} lidos` : ""}</em></span><Icone nome="seta" tamanho={18} /></button></li>
+          {#if proximo}
+            {@const prox = proximo.t}
+            {@const sr = proximo.tema ? serie(t) : null}
+            <li><button onclick={() => abrir(prox)}><span>{prox.titulo}<em>{proximo.tema ? `Próximo de “${t.tema}”${sr ? `, ${sr.lidos} de ${sr.total} lidos` : ""}` : `Próximo texto, nível ${nivelDito(prox.nivel)}`}</em></span><Icone nome="seta" tamanho={18} /></button></li>
           {/if}
         </ul>
         {#if t.creditos.length || t.licenca}
@@ -460,25 +556,26 @@
               <!-- só a primeira tradução à vista: a ordem do dicionário põe gíria em segundo ("ball":
                    bola / testículo); as outras ficam em "Mais sobre a palavra" -->
               {#if sentidos[0].pt.length}<p class="sentido">{sentidos[0].pt[0].replace(/\s*\([^)]*\)/g, "") || sentidos[0].pt[0]}</p>{/if}
-              <p class="v-apoio" lang="en">{sentidos[0].defs[0]}</p>
+              {#if defAVista}<p class="v-apoio" lang="en">{sentidos[0].defs[0]}</p>{/if}
             {:else}
               <p class="v-apoio">Esta palavra não está no dicionário do app.</p>
             {/if}
             <p class="v-apoio estado-palavra">{ROTULO[e]}{k?.alvos.get(escolhida.lema) ? `, em ${k.alvos.get(escolhida.lema)} ${k.alvos.get(escolhida.lema)! > 1 ? "cartões" : "cartão"}` : ""}.</p>
 
-            {#if criadasJa.has(escolhida.lema)}<p class="feito" role="status">Cartão criado</p>
+            {#if criadasJa.has(escolhida.lema)}<p class="feito" role="status">{criadasJa.get(escolhida.lema)}</p>
             {:else if escolhida.frase !== null && escolhida.verbete?.sentidos[0]}
               <button class="v-grande" onclick={cartaoJa} disabled={criandoJa} title="Com esta frase do texto, o significado do dicionário e o áudio">{criandoJa ? "Criando…" : "Criar o cartão"}</button>
             {/if}
             <div class="par">
               {#if e === "sei"}<button class="v-quieto" onclick={() => jaSei(escolhida!.lema, false)}>Não sei ainda</button>
               {:else if !CONHECIDOS.includes(e)}<button class="v-quieto" onclick={() => jaSei(escolhida!.lema, true)}>Já sei</button>{/if}
-              <button class="v-quieto" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Guardada" : "Ver depois"}</button>
+              <button class="v-quieto" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Na lista" : "Ver depois"}</button>
             </div>
-            {#if avisoCartao}<p class="v-apoio" role="status">{avisoCartao}</p>{/if}
+            {#if avisoCartao}<p class="v-erro" role="alert">{avisoCartao}</p>{/if}
 
-            <button class="mais-palavra" onclick={() => (maisPalavra = !maisPalavra)} aria-expanded={maisPalavra}>Mais sobre a palavra</button>
+            <button class="mais-palavra" onclick={() => { maisPalavra = !maisPalavra; void manterAVista(); }} aria-expanded={maisPalavra}>Mais sobre a palavra</button>
             {#if maisPalavra}
+              {#if !defAVista && escolhida.verbete}<p class="v-apoio" lang="en">{escolhida.verbete.sentidos[0].defs[0]}</p>{/if}
               {#if escolhida.verbete && (escolhida.verbete.sentidos.length > 1 || escolhida.verbete.sentidos[0].pt.length > 1)}
                 <ul class="sentidos">
                   {#if escolhida.verbete.sentidos[0].pt.length > 1}<li>{escolhida.verbete.sentidos[0].pt.slice(1, 4).join(", ")}</li>{/if}
@@ -502,11 +599,13 @@
             {/if}
           </section>
         {:else}
+          <p class="v-apoio so-largo convida">Toque numa palavra do texto para ver o que ela quer dizer.</p>
           {#if separadas.length}
             <button class="v-grande separadas" onclick={() => (vista = { nome: "fabrica", alvos: [...separadas] })}>Criar {separadas.length === 1 ? "o cartão" : `os ${separadas.length} cartões`} de {separadas.slice(0, 2).join(", ")}{separadas.length > 2 ? "…" : ""}</button>
           {/if}
-          {#if frasesLeitor.length}<div class="toca"><TocadorFrases frases={frasesLeitor} bind:atual={fraseAtual} mostrarTexto={false} /></div>{/if}
         {/if}
+        <!-- o tocador fica, com ou sem palavra aberta: o áudio não para ao consultar uma palavra -->
+        {#if frasesLeitor.length}<div class="toca"><TocadorFrases frases={frasesLeitor} bind:atual={fraseAtual} mostrarTexto={false} /></div>{/if}
       </aside>
     </div>
 
@@ -541,7 +640,7 @@
     <Producao conhecimento={k} onvoltar={() => (vista = { nome: "biblioteca" })} />
 
   {:else if vista.nome === "semente"}
-    <Semente onfim={(k2) => { if (k2) k = k2; vista = { nome: "biblioteca" }; }} />
+    <Semente onfim={(k2) => { if (k2) { k = k2; nivel = combina ?? nivel; alturaLista = 0; } sairDaVista(); }} />
   {/if}
 </div>
 
@@ -555,6 +654,8 @@
   @media (min-width: 45em) { .convite { padding: 28px 80px 28px 32px; } }
   .convite strong { display: block; font-size: 29px; line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
   .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
+  .resultado { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 18px; margin: 0 0 18px; color: var(--grafite); }
+  .resultado span { flex: 1 1 16em; }
   .ler .v-busca { min-height: 48px; }
   .procura { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; margin-bottom: 8px; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
@@ -592,6 +693,7 @@
   .frase-l.agora { background: var(--superficie-2); box-shadow: 0 0 0 4px var(--superficie-2); }
   .traducao { margin: 10px 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--grafite); }
   .traducao p { margin: 0 0 1em; }
+  .terminei { margin-top: 10px; }
   .depois { margin: 18px 0 10px; }
   .creditos { margin: 14px 0 0; font-size: 14px; color: var(--grafite); }
   .ler a { color: var(--tinta); text-decoration-color: var(--ritmo); text-underline-offset: 3px; }
@@ -599,7 +701,7 @@
   .lado { position: sticky; bottom: 0; z-index: 5; }
   .toca { padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
   .separadas { width: calc(100% - 28px); min-height: 54px; margin: 0 14px 10px; }
-  .palavra-painel { max-height: 58dvh; overflow: auto; overscroll-behavior: contain; padding: 18px 22px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--campo); border-radius: 22px 22px 0 0; background: var(--folha); }
+  .palavra-painel { max-height: 48dvh; overflow: auto; overscroll-behavior: contain; padding: 18px 22px; border-top: 1px solid var(--campo); border-radius: 22px 22px 0 0; background: var(--folha); }
   @media (prefers-reduced-motion: no-preference) { .palavra-painel { animation: sobe 220ms var(--mola); } @keyframes sobe { from { transform: translateY(40px); opacity: 0; } } }
   .cab-palavra { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
   .cab-palavra strong { font-size: 29px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; overflow-wrap: anywhere; }
@@ -623,10 +725,11 @@
     .cab { padding: 24px clamp(30px, 4vw, 70px) 4px; }
     .leitor { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 40px 40px; }
     .leitor h1 { font-size: 38px; }
-    .com-palavra { padding-right: 400px; }
-    .palavra-painel { position: fixed; inset: 0 0 0 auto; width: 400px; max-height: none; padding-top: 26px; border: 0; border-left: 1px solid var(--linha); border-radius: 0; animation: none; }
-    .toca { padding-inline: 28px; }
-    .toca :global(.controles) { max-width: 680px; margin: 0 auto; }
-    .separadas { width: auto; margin-inline: auto; padding-inline: 28px; }
+    /* o lugar do painel existe sempre: tocar numa palavra não empurra o texto */
+    .mesa-leitura { padding-right: 400px; }
+    .lado { position: fixed; inset: 0 0 0 auto; width: 400px; display: flex; flex-direction: column; border-left: 1px solid var(--linha); background: var(--folha); }
+    .palavra-painel { flex: 1; min-height: 0; max-height: none; padding-top: 26px; border: 0; border-radius: 0; animation: none; }
+    .convida { margin: 0; padding: 32px 28px; }
+    .toca { margin-top: auto; padding-inline: 22px; background: none; }
   }
 </style>

@@ -30,6 +30,8 @@
   // confiança antes da resposta (opcional): "certeza e errou" é o erro que mais vale rever
   let certeza = $state(false);
   let certezas = $state({ n: 0, ok: 0 });
+  /** a frase em português, a pedido, antes de responder (depois, ela aparece sempre) */
+  let verPt = $state(false);
 
   onMount(async () => {
     todos = await contrastes();
@@ -45,7 +47,7 @@
     const novos = embaralhar(itens.filter((x) => !vistos.has(`${x.p.id}:${x.item.f}`)));
     const velhos = embaralhar(itens.filter((x) => vistos.has(`${x.p.id}:${x.item.f}`)));
     fila = [...novos, ...velhos].slice(0, 8).map((x) => ({ ...x, opcoes: embaralhar(x.item.o) }));
-    i = 0; acertos = 0; erradas = []; escolha = null; emSessao = true; certeza = false; certezas = { n: 0, ok: 0 };
+    i = 0; acertos = 0; erradas = []; escolha = null; emSessao = true; certeza = false; verPt = false; certezas = { n: 0, ok: 0 };
   }
 
   const atual = $derived(fila[i]);
@@ -68,7 +70,7 @@
       await registrarErro(atual.p.id, atual.p.titulo, { errado: preenchida(atual.item.f, o), certo: preenchida(atual.item.f, certa) });
     }
   }
-  function proximo() { escolha = null; certeza = false; i++; }
+  function proximo() { escolha = null; certeza = false; verPt = false; i++; }
   function tecla(e: KeyboardEvent) {
     if (!emSessao || !atual) return;
     const n = Number(e.key);
@@ -97,11 +99,14 @@
     <Mesa retorno={escolha !== null ? { estado: escolha === certa ? "certo" : "quase", titulo: escolha === certa ? "Certo" : certeza ? "Você tinha certeza: este vale rever" : `Você marcou ${escolha === "—" ? "nada" : `“${escolha}”`}`, anuncio: escolha === certa ? atual.item.e : `A forma certa é ${certa === "—" ? "nenhuma palavra" : certa}. ${atual.item.e}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
       {#snippet frente()}
         <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
-        <p class="v-traducao">{pista(atual.item.f) || atual.p.titulo}</p>
+        <!-- o nome do ponto não aparece aqui: "for, since e ago" já dizia o que estava em jogo -->
+        {#if pista(atual.item.f)}<p class="v-traducao">{pista(atual.item.f)}</p>{/if}
+        {#if verPt}<p class="v-traducao em-pt" role="status">{atual.item.pt}</p>
+        {:else}<button class="v-elo" onclick={() => (verPt = true)}>Em português</button>{/if}
       {/snippet}
       {#snippet verso()}
         <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<b>{certa === "—" ? "∅" : certa}</b>{/if}{/each}</p>
-        {#if pista(atual.item.f)}<p class="v-traducao">{pista(atual.item.f)}</p>{/if}
+        <p class="v-traducao">{atual.item.pt}</p>
         <p class="porque">{atual.item.e}</p>
         {#if escolha !== certa}
           <p class="v-credito">{atual.p.regra}</p>

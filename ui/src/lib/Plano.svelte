@@ -1,101 +1,83 @@
 <!--
-  Pôr os atrasados em dia (escopo 6 e 17.2): a pessoa escolhe "terminar em N dias" ou "M minutos por
-  dia"; a cota sai do acúmulo real e do tempo médio medido no revlog. A data é estimativa, nunca
-  promessa. O plano fica na coleção (chave ritfer:plano), para valer em todos os aparelhos (17.9).
+  Pôr os atrasados em dia, por escolha (escopo 6 e 17.2): "terminar em N dias" ou "M minutos por dia".
+  Cada dia fica com o que vence nele mais uma fatia dos atrasados; a conta é de conta.ts, a mesma do
+  Hoje, sobre o tempo médio medido no revlog. A data é estimativa, nunca promessa. Só vale ao tocar no
+  botão do rodapé; "Estudar tudo hoje" desliga. O plano fica na coleção (chave ritfer:plano), para
+  valer em todos os aparelhos (17.9).
 -->
-<script lang="ts" module>
-  import type { Plano, Resumo } from "./nucleo";
-
-  /** A conta do plano, também usada no Hoje (o estado do topo e o número no ícone do app). */
-  export function calcularPlano(resumo: Resumo, plano: Plano, feitasHoje: number) {
-    const segPorResposta = (resumo.media_ms_resposta ?? 8000) / 1000;
-    // o que já foi feito hoje conta: a cota do dia não encolhe enquanto se estuda
-    const v = Math.max(resumo.vencidos, 0) + feitasHoje;
-    let cota: number, dias: number, minutos: number;
-    if (plano.modo === "prazo") {
-      cota = Math.ceil(v / plano.dias);
-      dias = plano.dias;
-      minutos = Math.max(1, Math.ceil((cota * segPorResposta) / 60));
-    } else {
-      // a cota por tempo é o que cabe nos minutos, mas nunca mais do que há para revisar:
-      // com 5 vencidos, a sessão é de 5, não de 112
-      const cabe = Math.max(1, Math.floor((plano.minutos * 60) / segPorResposta));
-      cota = Math.min(cabe, v);
-      dias = Math.max(1, Math.ceil(v / cabe));
-      minutos = cota < cabe ? Math.max(1, Math.ceil((cota * segPorResposta) / 60)) : plano.minutos;
-    }
-    const d = new Date();
-    d.setDate(d.getDate() + dias - 1);
-    const termino = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d);
-    return { v, cota, dias, minutos, termino, segPorResposta, falta: Math.max(0, cota - feitasHoje) };
-  }
-</script>
-
 <script lang="ts">
   import Folha from "./Folha.svelte";
+  import { contaDoPlano, minutosDe, type PlanoDeAtrasados } from "./conta";
+  import type { Hoje } from "./hoje";
 
-  let { resumo, plano, feitasHoje, onescolher, onfechar }: {
-    resumo: Resumo;
-    plano: Plano;
-    feitasHoje: number;
-    onescolher: (p: Plano) => void;
-    onfechar: () => void;
-  } = $props();
+  let { hoje, onescolher, onfechar }: { hoje: Hoje; onescolher: (p: PlanoDeAtrasados) => void; onfechar: () => void } = $props();
 
   const PRAZOS = [7, 14, 21, 30];
   const TEMPOS = [10, 15, 20, 30];
   // um número livre além dos quatro: de 1 a 365 dias, de 1 a 240 minutos
   const LIMITE = { prazo: 365, tempo: 240 };
-  // a escolha vale na hora: não há o que confirmar
-  const calculo = $derived(calcularPlano(resumo, plano, feitasHoje));
-  const opcoes = $derived(plano.modo === "prazo" ? PRAZOS : TEMPOS);
-  const valor = $derived(plano.modo === "prazo" ? plano.dias : plano.minutos);
-  const unidade = $derived(plano.modo === "prazo" ? "dias" : "min");
+  // svelte-ignore state_referenced_locally
+  let modo = $state<"prazo" | "tempo">(hoje.plano?.modo === "tempo" ? "tempo" : "prazo");
+  // svelte-ignore state_referenced_locally
+  let dias = $state(hoje.plano?.dias ?? 14);
+  // svelte-ignore state_referenced_locally
+  let minutos = $state(hoje.plano?.minutos ?? 15);
+  const media = $derived(hoje.resumo.media_ms_resposta);
+  const atrasados = $derived(hoje.conta.atrasados);
+  // um plano novo começa hoje
+  const escolha = $derived<PlanoDeAtrasados>({ modo, dias, minutos, inicio_dia: hoje.resumo.dia_do_anki });
+  const previa = $derived(contaDoPlano({ baralhos: [], atrasados, vencidas: hoje.resumo.vencidos, feitasHoje: 0, msHoje: 0, mediaMs: media,
+    mediaPorDia: 0, plano: null, diaAnki: hoje.resumo.dia_do_anki }, escolha));
+  const termino = $derived.by(() => {
+    if (!previa?.diasRestantes) return "";
+    const d = new Date();
+    d.setDate(d.getDate() + previa.diasRestantes - 1);
+    return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d);
+  });
+  const opcoes = $derived(modo === "prazo" ? PRAZOS : TEMPOS);
+  const valor = $derived(modo === "prazo" ? dias : minutos);
+  const unidade = $derived(modo === "prazo" ? "dias" : "min");
   // "Outro": o campo aparece ao tocar e fica enquanto o valor não for um dos quatro
   let editando = $state(false);
   const livre = $derived(editando || !opcoes.includes(valor));
-  function escolher(v: number) {
-    editando = false;
-    onescolher(plano.modo === "prazo" ? { ...plano, dias: v } : { ...plano, minutos: v });
-  }
+  function por(v: number) { if (modo === "prazo") dias = v; else minutos = v; }
   function digitar(e: Event) {
     const n = Math.round(Number((e.currentTarget as HTMLInputElement).value));
-    if (!Number.isFinite(n) || n < 1) return;
-    const v = Math.min(n, LIMITE[plano.modo]);
-    onescolher(plano.modo === "prazo" ? { ...plano, dias: v } : { ...plano, minutos: v });
+    if (Number.isFinite(n) && n >= 1) por(Math.min(n, LIMITE[modo]));
   }
   const numero = (n: number) => new Intl.NumberFormat("pt-BR").format(n);
 </script>
 
-<!-- o que muda a escolha e nada mais: quantos são, o resultado e a data. Como a conta é feita
-     (o tempo médio por resposta; o tempo contado como no Anki) fica na Ajuda (rodada 12, 22/12/2026) -->
+<!-- o que muda a escolha e nada mais. Como a conta é feita (o tempo médio por resposta; o tempo
+     contado como no Anki) fica na Ajuda (rodada 12, 22/12/2026) -->
 <Folha titulo="Pôr os atrasados em dia" {onfechar}>
-  <p class="intro">{numero(resumo.vencidos)} {resumo.vencidos === 1 ? "atrasado" : "atrasados"}.</p>
+  <p class="intro">{numero(atrasados)} {atrasados === 1 ? "atrasado" : "atrasados"}: tudo hoje são cerca de {minutosDe(atrasados, media)} min.</p>
   <div class="seg" role="radiogroup" aria-label="Como dividir">
-    <button role="radio" aria-checked={plano.modo === "prazo"} onclick={() => { editando = false; onescolher({ ...plano, modo: "prazo" }); }}>Terminar em</button>
-    <button role="radio" aria-checked={plano.modo === "tempo"} onclick={() => { editando = false; onescolher({ ...plano, modo: "tempo" }); }}>Estudar por dia</button>
+    <button role="radio" aria-checked={modo === "prazo"} onclick={() => { editando = false; modo = "prazo"; }}>Terminar em</button>
+    <button role="radio" aria-checked={modo === "tempo"} onclick={() => { editando = false; modo = "tempo"; }}>Estudar por dia</button>
   </div>
-  <div class="seg" role="radiogroup" aria-label={plano.modo === "prazo" ? "Terminar em" : "Minutos por dia"}>
+  <div class="seg" role="radiogroup" aria-label={modo === "prazo" ? "Terminar em" : "Minutos por dia"}>
     {#each opcoes as v (v)}
-      <button role="radio" aria-checked={!livre && valor === v} onclick={() => escolher(v)}>{v} {unidade}</button>
+      <button role="radio" aria-checked={!livre && valor === v} onclick={() => { editando = false; por(v); }}>{v} {unidade}</button>
     {/each}
     <button role="radio" aria-checked={livre} onclick={() => (editando = true)}>Outro</button>
   </div>
   {#if livre}
-    <!-- o modo já está escrito no seletor de cima: aqui, só o número e a unidade -->
     <label class="livre">
-      <input type="number" inputmode="numeric" min="1" max={LIMITE[plano.modo]} value={valor} oninput={digitar}
-        aria-label={plano.modo === "prazo" ? "Terminar em quantos dias" : "Minutos por dia"} />
-      {plano.modo === "prazo" ? "dias" : "minutos por dia"}</label>
+      <input type="number" inputmode="numeric" min="1" max={LIMITE[modo]} value={valor} oninput={digitar}
+        aria-label={modo === "prazo" ? "Terminar em quantos dias" : "Minutos por dia"} />
+      {modo === "prazo" ? "dias" : "minutos por dia"}</label>
   {/if}
-  {#if plano.modo === "tempo"}
-    <!-- por tempo, a sessão acaba quando o tempo estudado hoje chega aos minutos, não num número de cartões -->
-    <p class="conta" aria-live="polite">Sem atrasados por volta de <b>{calculo.termino}</b>.</p>
+  {#if modo === "prazo" && previa}
+    <p class="conta" aria-live="polite"><b>{numero(previa.fatia)} {previa.fatia === 1 ? "atrasado" : "atrasados"} por dia</b>, além do que vence em cada um.</p>
+    <p class="apoio">Sem atrasados por volta de {termino}.</p>
   {:else}
-    <p class="conta" aria-live="polite"><b>{numero(calculo.cota)} {calculo.cota === 1 ? "cartão" : "cartões"} por dia</b>, cerca de {calculo.minutos} min.</p>
-    <p class="apoio">Sem atrasados por volta de {calculo.termino}.</p>
+    <p class="conta" aria-live="polite">{#if termino}Sem atrasados por volta de <b>{termino}</b>.{:else}Neste ritmo os atrasados não diminuem.{/if}</p>
   {/if}
-  {#snippet rodape()}<button class="grande" onclick={onfechar}>{plano.modo === "prazo" ? `Espalhar em ${plano.dias} dias` : `Estudar ${plano.minutos} min por dia`}</button>{/snippet}
+  {#snippet rodape()}
+    <button class="grande" onclick={() => onescolher(escolha)}>{modo === "prazo" ? `Espalhar em ${dias} ${dias === 1 ? "dia" : "dias"}` : `Estudar ${minutos} min por dia`}</button>
+    <button class="v-quieto" onclick={() => (hoje.conta.plano ? onescolher({ ...escolha, modo: "tudo" }) : onfechar())}>Estudar tudo hoje</button>
+  {/snippet}
 </Folha>
 
 <style>

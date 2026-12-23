@@ -7,13 +7,14 @@
   trocaria o cartão pela página) e um toque fora dos controles revela a resposta (`ontocar`).
 -->
 <script lang="ts">
-  import { documento, ehVideo, imagensAMedir, medirImagens, sons, type Cores } from "./cartao";
+  import { documento, ehVideo, esperaDaLetra, imagensAMedir, medirImagens, sons, type Cores } from "./cartao";
   import type { Cartao } from "./nucleo";
+  import { comFormulas, temFormula } from "./formulas";
   import { tema } from "./tema.svelte";
   import { letra } from "./letra.svelte";
   import { somDoEstudo } from "./somDoEstudo.svelte";
 
-  let { cartao, lado, ritfer, cores, ativo = true, encaixar = false, altura = $bindable(200), ontocar, onpronto }: {
+  let { cartao, lado, ritfer, cores, ativo = true, encaixar = false, altura = $bindable(200), ontocar, onpronto, onampliar }: {
     cartao: Cartao;
     lado: "frente" | "verso";
     /** a letra do Ritfer, no cartão com o visual de fábrica */
@@ -29,6 +30,8 @@
     onpronto?: () => void;
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
+    /** toque na imagem com partes (nas duas faces) ou em qualquer imagem do verso: o HTML dela */
+    onampliar?: (html: string) => void;
   } = $props();
 
   const revelado = $derived(lado === "verso");
@@ -72,6 +75,13 @@
       abrirFora(link.href);
       return;
     }
+    const imagem = el?.closest<HTMLElement>(".ritfer-io, .ritfer-ampliavel");
+    if (imagem && onampliar) {
+      const copia = imagem.cloneNode(true) as HTMLElement;
+      copia.removeAttribute("style");
+      onampliar(copia.matches("img") ? `<div class="so-imagem">${copia.outerHTML}</div>` : copia.outerHTML);
+      return;
+    }
     if (revelado || !ontocar || el?.closest(INTERATIVO)) return;
     // quem arrasta para selecionar um trecho não quer revelar
     const sel = doc.getSelection();
@@ -95,9 +105,22 @@
     if (faltam.length) medirImagens(faltam).then(() => medidas++);
   });
 
+  // fórmulas: o cartão espera o desenho delas (o MathJax carrega uma vez); se ele não vier, aparece como foi escrito
+  const cru = $derived(revelado ? cartao.verso : cartao.frente);
+  let desenhado = $state.raw<{ de: string; html: string } | null>(null);
+  $effect(() => {
+    const de = cru;
+    if (!temFormula(de)) return;
+    const desistir = setTimeout(() => { if (desenhado?.de !== de) desenhado = { de, html: de }; }, 6000);
+    comFormulas(de).then((h) => (desenhado = { de, html: h }), () => (desenhado = { de, html: de })).finally(() => clearTimeout(desistir));
+    return () => clearTimeout(desistir);
+  });
+  const esperaFormula = $derived(temFormula(cru) && desenhado?.de !== cru);
+  const conteudo = $derived(esperaFormula ? "" : desenhado?.de === cru ? desenhado.html : cru);
+
   const html = $derived.by(() => {
     void medidas;
-    return documento(revelado ? cartao.verso : cartao.frente, cartao.css, revelado ? "verso" : "frente", {
+    return documento(conteudo, cartao.css, revelado ? "verso" : "frente", {
       escuro: tema.escuro,
       cores,
       ritfer,
@@ -124,7 +147,7 @@
       // o cartão ficou mais alto ou mais baixo (a janela, o teclado): a frase se ajusta de novo
       const h = quadro?.clientHeight ?? 0;
       const doc = quadro?.contentDocument;
-      if (Math.abs(h - alturaVista) > 8 && doc && mostrados.has(doc)) { alturaVista = h; encaixarFrase(doc); }
+      if (Math.abs(h - alturaVista) > 8 && doc && mostrados.has(doc)) { alturaVista = h; encaixarFrase(doc); ajustarImagem(doc); }
     });
     ro.observe(quadro);
     return () => ro.disconnect();
@@ -159,6 +182,16 @@
       cabe(baixo);
     }
     corpo.style.overflowWrap = "";
+  }
+  /** A imagem com partes no maior tamanho em que cabe inteira no cartão: a largura toda no celular.
+   *  A caixa e a imagem têm sempre a mesma medida, senão as partes tapadas saem do lugar. */
+  function ajustarImagem(doc: Document) {
+    const caixa = doc.querySelector<HTMLElement>(".ritfer-io"), img = caixa?.querySelector("img"), raiz = doc.documentElement;
+    const zoom = doc.querySelector<HTMLElement>(".ritfer-zoom");
+    if (!caixa || !img?.naturalWidth || !raiz || !zoom) return;
+    const z = Number(doc.defaultView?.getComputedStyle(zoom).zoom) || 1;
+    const largo = (raiz.clientWidth - 12) / z, alto = Math.max(160, raiz.clientHeight - 56) / z;
+    caixa.style.width = `${Math.floor(Math.min(largo, img.naturalWidth * Math.min(alto / img.naturalHeight, 3)))}px`;
   }
   // quando o cartão é maior que o palco, ele rola por dentro; o degradê embaixo avisa
   let temMais = $state(false);
@@ -209,7 +242,7 @@
       // lido até o fim: o documento recém-criado chega a dizer "complete" antes de o HTML entrar, ainda sem corpo
       if (doc?.body && doc.URL === "about:srcdoc" && doc.readyState !== "loading" && !(doc === anterior && mostrados.has(doc))) {
         if (!preparados.has(doc)) preparar(doc);
-        if (performance.now() - inicio >= 250) mostrar(doc);
+        if (performance.now() - inicio >= esperaDaLetra()) mostrar(doc);
         if (doc !== anterior && mostrados.has(doc)) return;
       }
       if (performance.now() - inicio < 10_000) id = requestAnimationFrame(olhar);
@@ -248,9 +281,11 @@
 
   /** a face aparece uma vez por documento, já medida */
   function mostrar(doc: Document) {
-    if (doc !== quadro?.contentDocument || mostrados.has(doc)) return;
+    if (doc !== quadro?.contentDocument || mostrados.has(doc) || esperaFormula) return;
     mostrados.add(doc);
+    if (revelado && onampliar) for (const i of doc.querySelectorAll("img")) if (!i.closest(".ritfer-io, a")) i.classList.add("ritfer-ampliavel");
     encaixarFrase(doc);
+    ajustarImagem(doc);
     medir();
     ajustarVerso(doc);
     aparece = true;
@@ -289,11 +324,12 @@
     const doc = quadro?.contentDocument;
     if (!doc?.body || doc.URL !== "about:srcdoc") return;
     if (!preparados.has(doc)) preparar(doc);
+    if (mostrados.has(doc)) ajustarImagem(doc);
     medir();
     ajustarVerso(doc);
-    // a face espera a letra (ou 250 ms), para o texto não trocar de forma à vista
+    // a face espera a letra (ou 250 ms; no primeiro cartão, até 1 s), para o texto não trocar de forma à vista
     const pronto = () => mostrar(doc);
-    void Promise.race([doc.fonts?.ready, new Promise((ok) => setTimeout(ok, 250))]).then(pronto, pronto);
+    void Promise.race([doc.fonts?.ready, new Promise((ok) => setTimeout(ok, esperaDaLetra()))]).then(pronto, pronto);
   }
   $effect(() => () => observador?.disconnect());
 </script>
@@ -331,6 +367,6 @@
   }
   .quadro::after { content: "mais abaixo ↓"; bottom: 10px; }
   .tem-mais::after { opacity: 1; }
-  .quadro::before { content: "↑"; top: 10px; }
+  .quadro::before { content: "mais acima ↑"; top: 10px; }
   .tem-antes::before { opacity: 1; }
 </style>

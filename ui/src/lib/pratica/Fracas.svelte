@@ -12,10 +12,12 @@
   import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import { semSom } from "./semSom.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
   import { tremer } from "../movimento.svelte";
+  import { nivelGuardado } from "./nivel";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -32,11 +34,17 @@
   let bloco = $state<HTMLElement>();
 
   onMount(async () => {
-    const todas = await ditado();
-    // frases com 2 a 5 palavras fracas, dos níveis 1 a 3
-    fila = embaralhar(todas.filter((f) => f.nivel <= 3 && contar(f.en) >= 2 && contar(f.en) <= 5)).slice(0, 10);
+    [todas, teto] = await Promise.all([ditado(), nivelGuardado().then((n) => Math.min(3, n ?? 1))]);
+    sortear();
     preparar();
   });
+  let todas: FraseDitado[] = [];
+  let teto = 1;
+  /** frases com 2 a 5 palavras fracas (até 3 no primeiro nível), até o nível da pessoa */
+  function sortear() {
+    const max = teto === 1 ? 3 : 5;
+    fila = embaralhar(todas.filter((f) => f.nivel <= teto && contar(f.en) >= 2 && contar(f.en) <= max)).slice(0, 10);
+  }
   const contar = (en: string) => en.split(/\s+/).filter((w) => FRACAS.has(limpa(w))).length;
   const limpa = (w: string) => w.toLowerCase().replace(/[^a-z']/g, "");
 
@@ -57,7 +65,7 @@
   const todasCertas = $derived(conferido && lacunas.every(certa));
 
   async function conferir() {
-    if (!atual || conferido) return;
+    if (!atual || conferido || semSom.motivo) return;
     conferido = true;
     if (todasCertas) acertos++;
     else { erradas = [...erradas, atual.en]; tremer(bloco); }
@@ -73,7 +81,7 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Exercicio titulo="Palavras fracas" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
+<Exercicio titulo="Palavras fracas" {onvoltar} pular={atual && !conferido ? proximo : undefined} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
   dica="A frase já está escrita; faltam só as palavrinhas que a fala rápida engole (a, to, have, them). Ouça e preencha. É onde o ouvido do brasileiro mais perde, e o que mais ajuda a entender inglês falado de verdade.">
   {#if atual}
     <Mesa retorno={conferido ? { estado: todasCertas ? "certo" : "quase", titulo: todasCertas ? "Você ouviu todas" : `Você ouviu ${lacunas.filter(certa).length} de ${lacunas.length}`, anuncio: todasCertas ? "" : `A frase é: ${atual.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" } : null}>
@@ -100,13 +108,13 @@
         <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir</button>
         <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)}>Devagar</button>
       {/snippet}
-      {#snippet depois()}{#if conferido}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
+      {#snippet depois()}{#if conferido}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}), CC BY 2.0 FR{atual.adaptada ? ", adaptada" : ""}</p>{/if}{/snippet}
     </Mesa>
   {:else if fila.length}
     <Fim numero="{acertos} de {fila.length}" titulo="frases sem erro" certas={acertos} total={fila.length} rever={erradas}>
       <p>Repetir com frases novas mostra se o ouvido está pegando as palavrinhas.</p>
       {#snippet acoes()}
-        <button class="v-grande" onclick={() => { i = 0; acertos = 0; erradas = []; fila = embaralhar(fila); void preparar(); }}>Outra rodada</button>
+        <button class="v-grande" onclick={() => { i = 0; acertos = 0; erradas = []; sortear(); void preparar(); }}>Outra rodada</button>
         <button class="v-quieto" onclick={onvoltar}>Voltar</button>
       {/snippet}
     </Fim>
@@ -121,10 +129,11 @@
   .lacuna { width: auto; min-width: 58px; min-height: 46px; margin: 0 2px; padding: 0 6px; border: 0; border-bottom: 2.5px solid var(--dobra); border-radius: 9px 9px 0 0; background: var(--superficie); color: var(--tinta); font: inherit; font-size: inherit; line-height: 1.2; text-align: center; }
   .lacuna:focus-visible { outline: 0; border-color: var(--ir); background: var(--superficie-2); }
   .solta { margin-bottom: 8px; line-height: 2.25 !important; }
-  .resp { position: relative; white-space: nowrap; }
+  /* a palavra digitada fica embaixo da certa e ocupa lugar: solta, ela caía na linha de baixo */
+  .resp { display: inline-grid; justify-items: start; vertical-align: top; line-height: 1.25; white-space: nowrap; }
   .resp b { font-weight: 780; text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
   /* dois "faltou" seguidos, embaixo de palavras curtas, não se encostam */
   .faltou { display: inline-block; min-width: 48px; }
   .faltou b { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; }
-  .resp small { position: absolute; left: 0; top: 114%; font-size: 14px; line-height: 1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .resp small { padding-top: 5px; font-size: 14px; line-height: 1.1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
 </style>

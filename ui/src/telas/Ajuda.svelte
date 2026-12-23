@@ -10,18 +10,21 @@
 
   let { onir }: { onir?: (area: "inicio" | "ler" | "baralhos" | "relatorios" | "dados", secao?: string) => void } = $props();
 
-  type Item = { p: string; r: string; ir?: { rotulo: string; area: "inicio" | "ler" | "baralhos" | "relatorios" | "dados"; secao?: string } };
+  /** `chaves`: outras palavras com que se procura isto; `teclas`: a resposta traz a lista de atalhos */
+  type Item = { p: string; r: string; chaves?: string; teclas?: boolean; ir?: { rotulo: string; area: "inicio" | "ler" | "baralhos" | "relatorios" | "dados"; secao?: string } };
   const GRUPOS: { tema: string; itens: Item[] }[] = [
     { tema: "Começar", itens: [
       { p: "O que é o Ritfer?", r: "Um app de cartões de memória compatível com o Anki: usa o mesmo núcleo, abre a mesma coleção e sincroniza com o AnkiWeb. Por cima, tem leitura e prática de inglês." },
-      { p: "Como eu estudo?", r: "Em Hoje, toque em Estudar. A sessão junta as revisões do dia; quando há muito atraso, ela espalha o atraso por alguns dias, e embaixo do cartão aparece a data em que você fica em dia.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
+      { p: "Como eu estudo?", r: "Em Hoje, toque em Estudar. A sessão traz os cartões que voltam hoje, os que ficaram para trás e alguns novos.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
       { p: "O que significam De novo, Difícil, Bom e Fácil?", r: "De novo: não lembrou, o cartão volta logo. Difícil: lembrou com esforço. Bom: lembrou. Fácil: lembrou sem esforço, o intervalo cresce mais. Se preferir, Ajustes, Estudo troca para dois botões (não lembrei e lembrei).", ir: { rotulo: "Abrir Ajustes, Estudo", area: "dados", secao: "estudo" } },
       { p: "Posso estudar um baralho só?", r: "Pode. Em Hoje, escolha o baralho na lista, ou abra Baralhos, toque nele e em Estudar agora." },
       { p: "Dá para aumentar a letra dos cartões?", r: "Dá. Em Ajustes, Aparência, o Tamanho vai de 80% a 150% e vale para todos os cartões deste aparelho. Ali também fica Usar a letra do Ritfer: desligada, os cartões com o visual padrão do Anki ficam com a letra do próprio modelo, como no Anki.", ir: { rotulo: "Abrir Aparência", area: "dados", secao: "aparencia" } },
       { p: "Como funciona a sequência de dias?", r: "Um cartão ou um exercício de inglês faz o dia contar, e o foguinho acende. Cada 7 dias de estudo guardam uma folga, até 2: um dia sem estudo gasta uma. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada 30 dias. O recorde e o total de dias estudados nunca zeram. Cada marco dá um título, que fica mesmo quando a sequência recomeça: Faísca (3 dias seguidos), Chama (7), Labareda (14), Fogueira (30), Forja (100), Farol (180), Sol (365), Estrela (500) e Constelação (1.000).", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
-      { p: "Como o plano dos atrasados faz a conta?", r: "Por prazo, divide os atrasados pelos dias e estima o tempo com o seu tempo médio por resposta. Por tempo, conta o tempo de cada resposta enquanto você estuda, como o Anki (até 1 minuto por cartão). A data de ficar em dia sai do seu ritmo: é uma estimativa.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
+      { p: "Juntei muitos atrasados. Preciso fazer tudo hoje?", chaves: "plano recuperar acumulado prazo", r: "Não. Quando os atrasados são muitos, Hoje oferece um plano: terminar em alguns dias ou estudar alguns minutos por dia. O plano só existe se você escolher, e dá para mudar. A data de ficar em dia sai do seu ritmo: é uma estimativa.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
       { p: "Posso descansar num dia fixo da semana?", r: "Pode. Em Ajustes, Metas e sequência, marque os dias de descanso: eles não contam nem quebram a sequência, de hoje em diante. Se quiser, o Ritfer também marca menos revisões nesses dias, em todas as predefinições (são os dias leves do Anki).", ir: { rotulo: "Abrir Metas e sequência", area: "dados", secao: "metas" } },
       { p: "Dá para ser lembrado à noite no iPhone?", r: "Dá, no Ritfer instalado na tela de início: em Ajustes, Lembretes, Lembrete à noite. O aviso chega na hora escolhida só nos dias sem estudo, um por dia, e para depois de 7 dias seguidos sem estudo. Para isso, um servidor do Ritfer guarda o endereço de aviso do aparelho, a hora, o fuso e a data do último dia com estudo; nada dos cartões. Desligar apaga o registro, e sem uso por 60 dias ele some sozinho.", ir: { rotulo: "Abrir Lembretes", area: "dados", secao: "lembretes" } },
+      { p: "Tenho prova. Dá para estudar tudo de uma vez?", chaves: "prova concurso limite novos por dia hoje liberar data", r: "Dá. Os cartões novos entram aos poucos, com um limite por dia em cada baralho. Quando o limite segura algum, Hoje diz quantos esperam e libera com um toque, só naquele dia. O Ritfer ainda não tem uma data de prova para dividir o estudo até lá.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
+      { p: "Quais são os atalhos de teclado?", chaves: "atalho teclas tecla computador", teclas: true, r: "Em qualquer tela, a tecla ? mostra esta lista." },
     ] },
     { tema: "Sincronização", itens: [
       { p: "Como ligo a sincronização?", r: "Em Ajustes, Conta e sincronização, entre com a sua conta do AnkiWeb (a mesma do Anki e do AnkiDroid). A senha não fica gravada: o aparelho guarda só a chave de sessão.", ir: { rotulo: "Abrir a Conta", area: "dados", secao: "conta" } },
@@ -30,15 +33,22 @@
       { p: "A prática de inglês sincroniza?", r: "Não: exercícios, erros e palavras guardadas ficam neste aparelho. Só os números dos dias com prática vão com a coleção, para a semana e a sequência serem as mesmas nos aparelhos. Para levar a prática a outro aparelho, use Exportar toda a prática, em Progresso, Prática de inglês, e importe no outro.", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
     ] },
     { tema: "Cartões e baralhos", itens: [
-      { p: "Como crio um cartão?", r: "No + do alto da tela; no computador, em Novo cartão (ou Alt N). Para esconder partes de uma imagem, use Cartão com imagem, em Baralhos." },
-      { p: "Como acho um cartão?", r: "Na busca de Baralhos. Ela aceita a sintaxe de busca do Anki, como deck:Frases ou tag:verbo.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
-      { p: "Onde mudo os limites diários, a retenção e o FSRS?", r: "Em Baralhos, toque no baralho e em Opções. As principais ficam ali; Todas as opções do Anki abre a tela completa, com o simulador de carga e a otimização do FSRS." },
-      { p: "Quanto eu deveria lembrar?", r: "Perto de 90 em cada 100 cartões. Bem acima disso, você revisa mais do que precisa; abaixo de 85, ajustar o FSRS nas opções do baralho costuma ajudar. O seu número fica no alto de Progresso.", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
+      { p: "Como crio um cartão?", chaves: "criar novo adicionar imagem lacuna", r: "No + do alto da tela; no computador, em Novo cartão ou na tecla A. Para esconder partes de uma imagem, use Cartão com imagem, em Baralhos." },
+      { p: "Fiz algo sem querer. Como desfaço?", chaves: "desfazer voltar atrás ctrl z apaguei excluí errado", r: "Toque em Desfazer no aviso que aparece depois da ação. No computador, Ctrl Z desfaz a última ação em qualquer tela: responder, mover, suspender, excluir ou importar." },
+      { p: "Onde mudo quantos cartões novos por dia?", chaves: "novos por dia limite diário quantidade máximo opções", r: "Em Baralhos, toque no baralho e em Opções. O número vale para os próximos dias; para hoje só, use o que aparece em Hoje quando há cartões esperando.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
+      { p: "Dá para renomear, mover ou excluir um baralho?", chaves: "renomear nome mover apagar excluir baralho organizar", r: "Dá. Em Baralhos, toque no baralho: as três ações ficam ali. Excluir leva os cartões junto, e dá para desfazer.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
+      { p: "Como trago uma planilha ou um baralho de outra pessoa?", chaves: "importar planilha csv excel apkg colpkg arquivo lista", r: "Em Ajustes, Dados e backups, Importar. A planilha (CSV ou texto) mostra uma prévia antes de entrar, e um baralho .apkg se junta aos seus.", ir: { rotulo: "Abrir Dados e backups", area: "dados", secao: "dados" } },
+      { p: "Como mando um baralho para alguém?", chaves: "exportar compartilhar enviar apkg txt baralho colega", r: "Em Baralhos, toque no baralho e em Exportar: sai um arquivo que o Anki e o Ritfer abrem. A coleção inteira sai em Ajustes, Dados e backups.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
+      { p: "Posso mudar o tipo de nota, os campos ou o modelo?", chaves: "tipo de nota modelo campo campos html css template", r: "Ainda não aqui. O Ritfer usa os tipos que vieram do Anki do jeito que estão. Para criar campos ou mexer no modelo, mude no Anki do computador e sincronize." },
+      { p: "Como acho um cartão?", chaves: "buscar procurar pesquisar", r: "Na busca de Baralhos; no computador, a tecla B abre direto. Escreva uma palavra do cartão. Quem vem do Anki pode usar a busca dele, como deck:Frases ou tag:verbo.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
+      { p: "O que é o FSRS e como ligo?", chaves: "retenção algoritmo agendamento otimizar opções avançadas", r: "É um jeito de marcar o dia de cada cartão que aprende com as suas respostas. Para ligar ou ajustar: Baralhos, toque num baralho, Opções, Todas as opções do Anki, FSRS. Vale para todos os baralhos.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
+      { p: "Quanto eu deveria lembrar?", r: "Perto de 90 em cada 100 cartões. Bem acima disso, você revisa mais do que precisa; abaixo de 85, vale rever os cartões que mais escapam. O seu número fica no alto de Progresso.", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
       { p: "Um cartão vive dando errado. O que faço?", r: "Progresso mostra os que mais escapam. Costuma ser o cartão: frase longa, duas palavras novas, sentido ambíguo. Reescreva (E no estudo edita) ou suspenda os que não valem o custo." },
     ] },
     { tema: "Inglês", itens: [
-      { p: "O que é a porcentagem em cada texto?", r: "A parte das palavras do texto que o app estima que você já sabe, pelos seus cartões, pelo teste de vocabulário e pelas palavras marcadas como já sei. Perto de 95%, a leitura flui; abaixo de 90%, pede consultas." },
-      { p: "Como transformo uma palavra do texto em cartão?", r: "No leitor, toque na palavra para ver o significado e em Criar o cartão: a frase do texto vai junto." },
+      { p: "O que querem dizer A1, A2, B1 e B2?", chaves: "nível iniciante básico intermediário avançado", r: "São os níveis de inglês mais usados no mundo: A1 é iniciante, A2 básico, B1 intermediário e B2 avançado. Não sabe o seu? Em Inglês, Ler, o teste de palavras diz que textos combinam com você.", ir: { rotulo: "Ir para Inglês", area: "ler" } },
+      { p: "O que é a porcentagem em cada texto?", r: "Ela aparece depois do teste de palavras ou quando os seus cartões já bastam para estimar. É a parte das palavras do texto que o app estima que você já sabe, pelos seus cartões, pelo teste e pelas palavras marcadas como já sei. Perto de 95%, a leitura flui; abaixo de 90%, pede consultas." },
+      { p: "Como transformo uma palavra do texto em cartão?", r: "No leitor, toque na palavra para ver o significado e em Criar o cartão: a frase do texto vai junto. O aviso diz se ela aparece no estudo de hoje." },
       { p: "A prática mexe nas minhas revisões?", r: "Não. Os exercícios de Praticar ficam fora do baralho; os erros voltam até você acertar três vezes seguidas." },
       { p: "Para que serve a Trilha?", r: "Mostra o que você já consegue fazer em inglês, capacidade por capacidade, com o domínio medido pelos exercícios. Dá para começar por qualquer uma." },
     ] },
@@ -54,9 +64,13 @@
   const semAcento = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   let busca = $state("");
   const visiveis = $derived.by(() => {
-    const q = semAcento(busca.trim());
-    if (!q) return GRUPOS;
-    return GRUPOS.map((g) => ({ ...g, itens: g.itens.filter((i) => semAcento(`${i.p} ${i.r}`).includes(q)) })).filter((g) => g.itens.length);
+    // todas as palavras, em qualquer ordem; o plural acha o singular ("atalhos", "atalho")
+    const q = semAcento(busca).split(/[^\p{L}\d]+/u).filter(Boolean).map((x) => (x.length > 4 ? x.replace(/s$/, "") : x));
+    if (!q.length) return GRUPOS;
+    const nota = (i: Item) => { const t = semAcento(`${i.p} ${i.chaves ?? ""}`); return q.every((x) => t.includes(x)) ? 2 : q.every((x) => `${t} ${semAcento(i.r)}`.includes(x)) ? 1 : 0; };
+    // quem fala disso na pergunta vem antes de quem só cita na resposta
+    return GRUPOS.map((g) => ({ ...g, melhor: Math.max(...g.itens.map(nota)), itens: g.itens.filter((i) => nota(i)).sort((a, b) => nota(b) - nota(a)) }))
+      .filter((g) => g.itens.length).sort((a, b) => b.melhor - a.melhor);
   });
 </script>
 
@@ -73,13 +87,14 @@
             <details open={!!busca.trim()}>
               <summary><span>{i.p.replace("De novo", "De\u00a0novo")}</span></summary>
               <p>{i.r}</p>
+              {#if i.teclas && busca.trim()}<div class="atalhos-na-busca"><Atalhos /></div>{/if}
               {#if i.ir && onir}<button class="v-contorno" onclick={() => onir(i.ir!.area, i.ir!.secao)}>{i.ir.rotulo}<Icone nome="seta" tamanho={18} /></button>{/if}
             </details>
           {/each}
         </div>
       </section>
     {/each}
-    {#if !visiveis.length}<p class="v-apoio">Nenhuma dúvida com “{busca}”. Tente uma palavra só.</p>{/if}
+    {#if !visiveis.length}<p class="v-apoio">Nada com “{busca}”. Tente uma palavra só.</p>{/if}
   </div>
 
   {#if !busca.trim()}
@@ -98,6 +113,9 @@
   summary { text-wrap: balance; }
   details p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.55; color: var(--grafite); text-wrap: pretty; }
   details .v-contorno { width: auto; min-height: 48px; margin-bottom: 18px; padding: 0 18px; font-size: 15.5px; }
+  .atalhos-na-busca { margin-bottom: 18px; }
+  /* no toque as teclas somem do app todo (tokens.css); aqui a pessoa procurou por elas */
+  .atalhos-na-busca :global(kbd) { display: inline-block !important; }
   .atalhos { margin-top: 40px; }
   .atalhos :global(.atalhos) { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
   /* no toque não há teclado: a lista de atalhos só alongaria a página no celular */

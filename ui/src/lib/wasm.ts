@@ -41,6 +41,9 @@ const SO_LEITURA = new Set([
   "buscar", "comparar", "nota_ler", "calibracao", "tts_tipos", "tts_candidatos", "guardadas",
   // partes de importação vão para /tmp, fora do IndexedDB; metadados e opções só leem
   "importar_parte", "importar_descartar", "csv_metadados", "novo_cartao_opcoes", "opcoes_ler",
+  // onda 2, C1: consultas, e exportações, que vão para /tmp
+  "desfazer_estado", "linhas", "cartao_info", "nota_repetida", "csv_preparar", "exportar", "exportado_ler", "exportado_apagar",
+  "verificar_midia", "cartoes_vazios", "tipo_ler", "tipo_previa", "tipo_troca_ler", "backup_pratica_ler",
 ]);
 
 let M: any = null;
@@ -56,18 +59,31 @@ export interface FalhaArmazenamento {
   /** sem espaço no aparelho (QuotaExceededError) */
   cota: boolean;
   detalhe: string;
+  /** o que não está sendo salvo: a coleção (sem o campo) ou a prática de língua */
+  origem?: "pratica";
 }
 let falha: FalhaArmazenamento | null = null;
 const ouvintes = new Set<(f: FalhaArmazenamento | null) => void>();
 function mudarFalha(f: FalhaArmazenamento | null) {
   falha = f;
-  for (const o of ouvintes) o(f);
+  for (const o of ouvintes) o(falha ?? falhaPratica);
 }
 /** A interface acompanha aqui as falhas de leitura e de gravação do aparelho. */
 export function acompanharArmazenamento(o: (f: FalhaArmazenamento | null) => void): () => void {
   ouvintes.add(o);
-  o(falha);
+  o(falha ?? falhaPratica);
   return () => { ouvintes.delete(o); };
+}
+// A prática de língua tem banco próprio (pratica/armazem.ts), nos três jeitos de rodar. Quando ela
+// não grava, a faixa é a mesma, "Tentar salvar" (`persistir`) tenta as duas, e o app não recarrega
+// com ela só na memória.
+let falhaPratica: FalhaArmazenamento | null = null;
+let salvarPratica: (() => Promise<boolean>) | null = null;
+export function ligarPratica(salvar: () => Promise<boolean>) { salvarPratica = salvar; }
+export function avisarFalhaDaPratica(f: { cota: boolean; detalhe: string } | null) {
+  if (!f && !falhaPratica) return;
+  falhaPratica = f && { tipo: "gravacao", origem: "pratica", ...f };
+  mudarFalha(falha);
 }
 const textoDoErro = (e: unknown) => (e instanceof Error || e instanceof DOMException ? `${e.name}: ${e.message}` : String(e));
 const ehCota = (e: unknown) => /quota/i.test(textoDoErro(e));
@@ -78,9 +94,29 @@ const ehCota = (e: unknown) => /quota/i.test(textoDoErro(e));
  *  foto é de um instante só, como depois de uma queda de energia, que o SQLite aguenta. */
 function syncfsDeUmMomento(mod: any) {
   const I = mod.IDBFS;
+  // o que cada gravação já fez, para a vigia de syncfsUmaVez: a transação, para poder cancelar, e
+  // quantos arquivos entraram. Se um arquivo falhar, a transação inteira é desfeita: o IDBFS
+  // deixaria os outros entrarem, e o banco ficaria com metade de cada momento.
+  for (const nome of ["storeRemoteEntry", "removeRemoteEntry"]) {
+    const original = I[nome];
+    I[nome] = (loja: IDBObjectStore, ...resto: any[]) => {
+      const g = emCurso;
+      const cb = resto.pop() as (e?: unknown) => void;
+      if (g && !g.transacao) {
+        g.transacao = loja.transaction;
+        g.transacao.addEventListener("abort", () => g.abortada?.(loja.transaction.error));
+      }
+      original(loja, ...resto, (e?: unknown) => {
+        if (e) { try { loja.transaction.abort(); } catch { /* já terminou */ } } else if (g) g.feitos++;
+        cb(e);
+      });
+    };
+  }
   I.syncfs = (mount: any, populate: boolean, cb: (e: unknown) => void) => {
+    const g = populate ? null : emCurso;
     I.getRemoteSet(mount, (e: unknown, remoto: any) => {
       if (e) return cb(e);
+      if (g?.cancelada) return cb(new Error("gravação cancelada"));
       I.getLocalSet(mount, (e2: unknown, local: any) => {
         if (e2) return cb(e2);
         I.reconcile(populate ? remoto : local, populate ? local : remoto, cb);
@@ -109,6 +145,8 @@ if (import.meta.env.VITE_RITFER_MODO === "pwa" && typeof navigator !== "undefine
     const d = e.data as { tipo?: string; metodo?: string; dados?: string } | null;
     const porta = e.ports[0];
     if (!d || d.tipo !== "tela_anki" || !porta) return;
+    // esta janela só espera a vez: quem tem o núcleo é a outra (o service worker pergunta às duas)
+    if (vez !== "minha") { porta.postMessage({ outra: true }); return; }
     try {
       const r = JSON.parse(await pedirWasm(JSON.stringify({ m: "tela_anki", metodo: d.metodo, dados: d.dados })));
       porta.postMessage(r.erro ? { erro: String(r.erro) } : { dados: r.dados });
@@ -166,6 +204,8 @@ function baseDoNucleo(): string {
 
 export function iniciarWasm(): Promise<void> {
   pronto ??= (async () => {
+    // uma janela por vez, antes de qualquer leitura (bloco "uma janela por vez")
+    await minhaVez();
     let erroLeitura: unknown = null;
     // os backups das versões antigas saem do IDBFS antes de ele ir para a memória
     const migrados = await migrarBackupsAntigos().catch(() => 0);
@@ -228,6 +268,8 @@ export function iniciarWasm(): Promise<void> {
     // o iPhone pode matar o app sem passar pelo "hidden" (arrastar para cima no seletor de apps)
     addEventListener("pagehide", () => void persistir());
   })();
+  // enquanto não termina, quem pede a vez espera: não há o que gravar pela metade
+  pronto.then(() => { iniciado = true; }, () => { iniciado = true; });
   return pronto;
 }
 
@@ -278,6 +320,7 @@ export async function pedirWasm(json: string): Promise<string> {
   // passam pelo núcleo; para restaurar, o backup volta antes para /backups, onde o núcleo lê
   try {
     if (p.m === "backups") return JSON.stringify(await infoBackups());
+    if (p.m === "backup_pratica_ler") return JSON.stringify({ dados: await praticaDoBackup(String(p.nome ?? "")) });
     if (p.m === "backup_apagar") return JSON.stringify(await apagarBackupWasm(String(p.nome ?? "")));
     if (p.m === "backup_restaurar") await prepararRestauracao(String(p.nome ?? ""));
   } catch (e) {
@@ -350,11 +393,39 @@ export function acompanharGravacao(o: (pendente: boolean) => void): () => void {
   return () => { ouvintesGravacao.delete(o); };
 }
 
+/** A gravação em curso, para a vigia. */
+interface EmCurso { transacao: IDBTransaction | null; feitos: number; cancelada: boolean; abortada?: (e: unknown) => void }
+let emCurso: EmCurso | null = null;
+/** Segundos sem andar para desistir de uma gravação. */
+const SEM_ANDAR = 20;
+
+/** Uma transação que nunca termina não pode prender as gravações seguintes para sempre. O prazo
+ *  conta só o tempo parado: uma primeira gravação grande num iPhone lento passa de 20 s andando, e
+ *  desistir dela faria todas falharem. Quem desiste cancela a transação: a tentativa seguinte nunca
+ *  corre junto com ela. Conta por batidas, porque o relógio pula quando o app fica suspenso. */
 function syncfsUmaVez(): Promise<void> {
   return new Promise<void>((ok, erro) => {
-    // uma transação que nunca termina não pode prender as gravações seguintes para sempre
-    const t = setTimeout(() => erro(new Error("a gravação passou de 20 s")), 20_000);
-    M.FS.syncfs(false, (e: unknown) => { clearTimeout(t); if (e) erro(e); else ok(); });
+    const g: EmCurso = { transacao: null, feitos: 0, cancelada: false };
+    emCurso = g;
+    const fim = (e?: unknown) => {
+      clearInterval(vigia);
+      if (emCurso === g) emCurso = null;
+      if (e) erro(e); else ok();
+    };
+    let vistos = 0, parada = 0, desistiu = false;
+    const vigia = setInterval(() => {
+      if (g.feitos !== vistos) { vistos = g.feitos; parada = 0; return; }
+      if (++parada < SEM_ANDAR) return;
+      if (g.transacao && !desistiu) {
+        // o evento "abort" termina a promessa. Se não dá mais para cancelar, os arquivos já
+        // entraram e o navegador está terminando: isso pode levar mais, e espera até 2 min
+        try { g.transacao.abort(); desistiu = true; return; } catch { if (parada < 120) return; }
+      }
+      g.cancelada = true;
+      fim(new Error(`a gravação ficou ${parada} s sem andar`));
+    }, 1000);
+    g.abortada = (e) => fim(e ?? new Error(desistiu ? `a gravação ficou ${SEM_ANDAR} s sem andar` : "a gravação foi interrompida"));
+    M.FS.syncfs(false, (e: unknown) => fim(e ?? undefined));
   });
 }
 
@@ -374,6 +445,7 @@ async function gravarDeVerdade(): Promise<void> {
 /** Grava o sistema de arquivos da página no IndexedDB. Resolve com true quando o que mudou até
  *  agora está gravado, e com false quando não deu (a falha fica em acompanharArmazenamento). */
 export function persistir(): Promise<boolean> {
+  if (falhaPratica) void salvarPratica?.();
   if (!M || somenteLeitura) return Promise.resolve(false);
   if (!gravando) {
     const ate = escritas;
@@ -680,17 +752,41 @@ export async function registrarServiceWorker(): Promise<void> {
     procurouEm = Date.now();
     reg.update().catch(() => { /* sem rede: na próxima volta */ });
   });
-  sw.addEventListener("controllerchange", () => { if (aplicando) location.reload(); });
+  // entre ativar e trocar ainda pode ter entrado uma resposta: grava de novo antes de recarregar
+  sw.addEventListener("controllerchange", () => { if (aplicando) void recarregarGravado(); });
 }
 
-/** Põe a versão nova no lugar: grava o que falta, ativa o service worker novo e recarrega. */
-export async function aplicarVersaoNova(): Promise<void> {
-  if (aplicando) return;
-  const w = registro?.waiting;
-  await persistir();
-  if (!w) { location.reload(); return; }
+const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
+
+/** Verdadeiro quando recarregar agora não perde nada: tudo o que mudou está gravado, na coleção e
+ *  na prática (ou não há o que gravar: o núcleo não abriu ou parou). */
+async function tudoGravado(): Promise<boolean> {
+  if (salvarPratica && !(await salvarPratica())) return false;
+  if (!M || somenteLeitura) return true;
+  do { if (!(await persistir())) return false; } while (gravadasAte < escritas);
+  return true;
+}
+/** Recarrega assim que tudo estiver gravado. Enquanto não dá, a faixa "não está salvando" fica na
+ *  tela, e a tentativa se repete. */
+async function recarregarGravado(): Promise<void> {
+  while (!(await tudoGravado())) await espera(4000);
+  location.reload();
+}
+
+/** Põe a versão nova no lugar: grava o que falta, ativa o service worker novo e recarrega. Se não
+ *  der para gravar (tenta três vezes), fica na versão de agora, com a faixa na tela, e devolve
+ *  falso: recarregar jogaria fora o que só está na memória (onda 2, D2). */
+export async function aplicarVersaoNova(): Promise<boolean> {
+  if (aplicando) return true;
   aplicando = true;
-  w.postMessage({ tipo: "ativar" });
+  for (let n = 0; !(await tudoGravado()); n++) {
+    if (n === 2) { aplicando = false; return false; }
+    await espera(1500);
+  }
+  const w = registro?.waiting;
+  if (w) w.postMessage({ tipo: "ativar" });
+  else location.reload();
+  return true;
 }
 
 let recarregando = false;
@@ -706,9 +802,164 @@ export function recarregarParaAtualizar(): boolean {
   } catch { /* sem sessionStorage: recarrega mesmo assim */ }
   recarregando = true;
   // com uma versão nova já baixada, é ela que entra; senão, a mesma versão, pela rede de novo
-  if (registro?.waiting) void aplicarVersaoNova();
-  else void persistir().finally(() => location.reload());
+  // só depois de tudo gravado: com o aparelho sem espaço, espera (a faixa explica)
+  if (registro?.waiting) void aplicarVersaoNova().then((foi) => { if (!foi) void recarregarGravado(); });
+  else void recarregarGravado();
   return true;
+}
+
+// ---------------------------------------------------------------- uma janela por vez (onda 2, D1)
+//
+// Cada janela carrega a coleção inteira na memória e grava a cópia dela por cima do IndexedDB. Com
+// duas abertas, a mais velha apagava as respostas da outra só por ser escondida. Por isso, só a
+// janela que tem a trava monta o sistema de arquivos; a outra mostra "O Ritfer está aberto em outra
+// janela" (lib/OutraJanela.svelte) com "Usar aqui": a primeira grava, solta a trava e recarrega, e
+// passa a ser ela quem espera. Se a primeira fechar, a que espera abre sozinha.
+//
+// `navigator.locks` solta a trava sozinho quando a janela morre. Sem ele (iPhone anterior ao 15.4),
+// as janelas perguntam umas às outras antes de abrir; a de nome menor ganha se abrirem juntas.
+
+export type Vez = "vendo" | "espera" | "passando" | "nao-gravou" | "sem-resposta" | "minha";
+let vez: Vez = "vendo";
+let iniciado = false;
+const ouvintesVez = new Set<(v: Vez) => void>();
+function mudarVez(v: Vez) {
+  if (vez === v) return;
+  vez = v;
+  for (const o of ouvintesVez) o(v);
+}
+export function acompanharVez(o: (v: Vez) => void): () => void {
+  ouvintesVez.add(o);
+  o(vez);
+  return () => { ouvintesVez.delete(o); };
+}
+
+const TRAVA = "ritfer-colecao";
+const RECADO = "ritfer:recado-entre-janelas";
+const EU = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+type Recado = { de: string; tipo: "tem-alguem" | "estou-aqui" | "quero-a-vez" | "gravando" | "nao-gravou" | "soltei" };
+let canal: BroadcastChannel | null = null;
+const ouvintesRecado = new Set<(r: Recado) => void>();
+function ligarCanal() {
+  const chegou = (r: Recado | null) => { if (r && r.de !== EU) for (const o of [...ouvintesRecado]) o(r); };
+  if (typeof BroadcastChannel !== "undefined") {
+    canal = new BroadcastChannel(RECADO);
+    canal.onmessage = (e) => chegou(e.data as Recado);
+  } else {
+    addEventListener("storage", (e) => { if (e.key === RECADO && e.newValue) chegou(JSON.parse(e.newValue) as Recado); });
+  }
+}
+function falar(tipo: Recado["tipo"]) {
+  const r = { de: EU, tipo } as Recado;
+  if (canal) canal.postMessage(r);
+  // o evento "storage" só dispara se o valor mudar: a hora vai junto
+  else try { localStorage.setItem(RECADO, JSON.stringify({ ...r, em: Date.now() + Math.random() })); } catch { /* sem localStorage: não há como falar */ }
+}
+
+let soltar: (() => void) | null = null;
+/** Guarda a trava até `soltar`. `roubar`: tira de uma janela que não responde. */
+function pegarTrava(roubar = false): Promise<void> {
+  return new Promise((ok, erro) => {
+    navigator.locks.request(TRAVA, roubar ? { steal: true } : {}, () => new Promise<void>((solta) => { soltar = solta; ok(); }))
+      // depois de concedida, só rejeita se outra janela tirou a trava desta
+      .catch((e) => { erro(e); if (vez === "minha") perdiAVez(); });
+  });
+}
+/** Outra janela tomou a vez sem esperar (esta não respondia): nada daqui pode ser gravado mais. */
+function perdiAVez() {
+  somenteLeitura = true;
+  location.reload();
+}
+
+let concedida: (() => void) | null = null;
+/** Resolve quando esta janela é a única com a coleção. */
+async function minhaVez(): Promise<void> {
+  ligarCanal();
+  ouvintesRecado.add(ouvirRecado);
+  if (navigator.locks) {
+    const minha = new Promise<void>((ok) => {
+      concedida = ok;
+      // o navegador recusou a trava (contexto sem permissão): vale a pergunta entre as janelas
+      pegarTrava().then(ok, async () => { if (await temOutra()) mudarVez("espera"); else ok(); });
+    });
+    // ao recarregar, a página velha ainda pode estar soltando a trava: um instante antes de avisar
+    await Promise.race([minha, espera(1200).then(() => { if (vez === "vendo") mudarVez("espera"); })]);
+    await minha;
+  } else {
+    while (await temOutra()) {
+      mudarVez("espera");
+      await new Promise<void>((ok) => { concedida = ok; });
+    }
+  }
+  mudarVez("minha");
+}
+/** Sem `navigator.locks`: alguém responde em 700 ms? */
+function temOutra(): Promise<boolean> {
+  return new Promise((ok) => {
+    const o = (r: Recado) => {
+      // duas perguntando ao mesmo tempo: a de nome menor fica com a vez
+      if (r.tipo === "estou-aqui" || (r.tipo === "tem-alguem" && r.de < EU)) fim(true);
+      // a que chegou depois precisa ouvir isto: a pergunta desta saiu antes de ela existir
+      else if (r.tipo === "tem-alguem") falar("estou-aqui");
+    };
+    const t = setTimeout(() => fim(false), 700);
+    const fim = (sim: boolean) => { clearTimeout(t); ouvintesRecado.delete(o); ok(sim); };
+    ouvintesRecado.add(o);
+    falar("tem-alguem");
+  });
+}
+
+let semResposta: ReturnType<typeof setTimeout> | undefined;
+function esperarResposta(ms: number) {
+  clearTimeout(semResposta);
+  semResposta = setTimeout(() => { if (vez === "passando") mudarVez("sem-resposta"); }, ms);
+}
+function ouvirRecado(r: Recado) {
+  if (vez === "minha") {
+    // já passou a vez e está recarregando: responder faria a outra esperar por quem não tem mais nada
+    if (passou) return;
+    if (r.tipo === "tem-alguem") falar("estou-aqui");
+    if (r.tipo === "quero-a-vez") void passarAVez();
+    return;
+  }
+  if (r.tipo === "gravando") esperarResposta(6000);
+  if (r.tipo === "nao-gravou" && vez === "passando") { clearTimeout(semResposta); mudarVez("nao-gravou"); }
+  // com a trava do navegador, é ela que concede; sem, é este recado
+  if (r.tipo === "soltei" && !navigator.locks) concedida?.();
+}
+
+let passando = false;
+let passou = false;
+/** Outra janela pediu a vez: termina o que está em curso, grava tudo, solta e recarrega. */
+async function passarAVez(): Promise<void> {
+  if (passando) return;
+  passando = true;
+  falar("gravando");
+  const vivo = setInterval(() => falar("gravando"), 2000);
+  try {
+    while (!iniciado || (pendentes.size && !parado)) await espera(100);
+    if (!(await tudoGravado())) { falar("nao-gravou"); return; }
+    // daqui até recarregar, nada desta janela vai para o aparelho
+    somenteLeitura = passou = true;
+    falar("soltei");
+    soltar?.();
+    location.reload();
+  } finally { clearInterval(vivo); passando = false; }
+}
+
+/** O botão "Usar aqui" da janela que espera. */
+export function usarAqui() {
+  if (vez === "minha") return;
+  mudarVez("passando");
+  esperarResposta(4000);
+  falar("quero-a-vez");
+}
+/** A outra janela não respondeu (o navegador a congelou): toma a vez. O que ela não gravou se perde. */
+export function abrirMesmoAssim() {
+  if (vez !== "sem-resposta") return;
+  mudarVez("passando");
+  if (navigator.locks) void pegarTrava(true).then(() => concedida?.(), () => mudarVez("sem-resposta"));
+  else concedida?.();
 }
 
 // ---------------------------------------------------------------- backups fora da memória (01-C4)
@@ -718,6 +969,9 @@ export function recarregarParaAtualizar(): boolean {
 // IDBFS), e daqui cada backup vai, logo depois do pedido que o criou, para um banco próprio do
 // IndexedDB ("ritfer-backups"), como Blob. Esse banco só é lido ao baixar, restaurar ou apagar um
 // backup; a lista vem de um store separado, só com nome, data e tamanho.
+//
+// A prática de língua que o núcleo deixou ao lado (<nome>.pratica.json, D7) vai no mesmo store dos
+// arquivos, com o nome dela por chave: o banco continua na versão 1, e um app antigo o abre.
 //
 // Os backups das versões antigas (em /dados/app/backups, dentro do IDBFS) mudam para o banco
 // próprio antes de o núcleo carregar, um por vez: grava no banco novo, e só depois de gravado
@@ -732,7 +986,9 @@ const LIMITE_BACKUPS = 5;
 const TETO_BACKUPS = 256 * 1024 * 1024;
 const nomeDeBackupValido = (nome: string) => /^[\w.-]+\.colpkg$/.test(nome) && !nome.includes("..");
 
-interface MetaBackup { nome: string; quando_ms: number; bytes: number }
+interface MetaBackup { nome: string; quando_ms: number; bytes: number; pratica?: boolean }
+const daPratica = (nome: string) => `${nome}.pratica.json`;
+const existe = (caminho: string): boolean => M.FS.analyzePath(caminho).exists;
 
 function pedidoIdb<T>(q: IDBRequest<T>): Promise<T> {
   return new Promise((ok, erro) => { q.onsuccess = () => ok(q.result); q.onerror = () => erro(q.error); });
@@ -776,10 +1032,11 @@ const listaGuardada = () =>
   comBanco((db) => pedidoIdb(db.transaction("lista").objectStore("lista").getAll() as IDBRequest<MetaBackup[]>));
 
 /** Grava um backup no banco próprio (a lista e o arquivo na mesma transação). */
-function guardarNoBanco(meta: MetaBackup, dados: Uint8Array): Promise<void> {
+function guardarNoBanco(meta: MetaBackup, dados: Uint8Array, pratica?: Uint8Array): Promise<void> {
   return comBanco(async (db) => {
     const t = db.transaction(["lista", "arquivos"], "readwrite");
     t.objectStore("arquivos").put(new Blob([dados as BlobPart]), meta.nome);
+    if (pratica) t.objectStore("arquivos").put(new Blob([pratica as BlobPart]), daPratica(meta.nome));
     t.objectStore("lista").put(meta);
     await fimDaTransacao(t);
   });
@@ -789,6 +1046,7 @@ function apagarDoBanco(nome: string): Promise<void> {
   return comBanco(async (db) => {
     const t = db.transaction(["lista", "arquivos"], "readwrite");
     t.objectStore("arquivos").delete(nome);
+    t.objectStore("arquivos").delete(daPratica(nome));
     t.objectStore("lista").delete(nome);
     await fimDaTransacao(t);
   });
@@ -805,7 +1063,7 @@ function backupsNaPasta(pasta: string): MetaBackup[] {
     if (!nomeDeBackupValido(nome)) continue;
     try {
       const st = M.FS.stat(`${pasta}/${nome}`);
-      if (!M.FS.isDir(st.mode)) lista.push({ nome, quando_ms: Number(st.mtime), bytes: st.size });
+      if (!M.FS.isDir(st.mode)) lista.push({ nome, quando_ms: Number(st.mtime), bytes: st.size, pratica: nomes.includes(daPratica(nome)) });
     } catch { /* sumiu no meio */ }
   }
   return lista;
@@ -862,10 +1120,11 @@ function recolherBackups(): Promise<{ nome: string; erro: unknown }[]> {
           const ja = guardados.get(b.nome);
           // o arquivo posto em /backups para uma restauração já está no banco: só sai da memória
           if (!ja || ja.bytes !== b.bytes) {
-            await guardarNoBanco(b, bytesDaMemoria(caminho));
+            await guardarNoBanco(b, bytesDaMemoria(caminho), b.pratica ? M.FS.readFile(daPratica(caminho)) : undefined);
             guardados.set(b.nome, b);
           }
           M.FS.unlink(caminho);
+          if (b.pratica) M.FS.unlink(daPratica(caminho));
           if (pasta === PASTA_ANTIGA) tirouDoIdbfs = true;
         } catch (erro) {
           console.warn("ritfer: o backup não foi para o banco próprio", b.nome, erro);
@@ -914,13 +1173,23 @@ export async function lerBackupWasm(nome: string): Promise<Uint8Array> {
   return new Uint8Array(await blob.arrayBuffer());
 }
 
+/** A prática guardada com um backup (o JSON), ou nulo. */
+async function praticaDoBackup(nome: string): Promise<string | null> {
+  if (!nomeDeBackupValido(nome)) throw new Error("nome de backup inválido");
+  const chave = daPratica(nome);
+  if (existe(`${PASTA_BACKUPS}/${chave}`)) return M.FS.readFile(`${PASTA_BACKUPS}/${chave}`, { encoding: "utf8" });
+  const blob = await naFila(() => comBanco((db) => pedidoIdb(db.transaction("arquivos").objectStore("arquivos").get(chave) as IDBRequest<Blob | undefined>)));
+  return blob ? blob.text() : null;
+}
+
 /** Apaga um backup do banco e da memória. */
 async function apagarBackupWasm(nome: string): Promise<{ ok: boolean; apagado: string }> {
   if (!nomeDeBackupValido(nome)) throw new Error("nome de backup inválido");
   let doIdbfs = false;
   for (const pasta of [PASTA_BACKUPS, PASTA_ANTIGA]) {
     const c = `${pasta}/${nome}`;
-    if (M.FS.analyzePath(c).exists) { M.FS.unlink(c); doIdbfs ||= pasta === PASTA_ANTIGA; }
+    if (existe(c)) { M.FS.unlink(c); doIdbfs ||= pasta === PASTA_ANTIGA; }
+    if (existe(daPratica(c))) M.FS.unlink(daPratica(c));
   }
   await naFila(() => apagarDoBanco(nome));
   if (doIdbfs) void persistir();

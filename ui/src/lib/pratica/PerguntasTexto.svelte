@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import Mesa from "./Mesa.svelte";
+  import { levarAVista } from "./vista";
   import { embaralhar } from "./conteudo";
   import type { Pergunta } from "./leitura";
 
@@ -16,15 +17,26 @@
   let ordem = $state<number[]>([]);
   let pilha = $state<number[]>([]);
   const atual = $derived(perguntas[i]);
+  let caixa = $state<HTMLElement>();
+  // cada pergunta chega inteira à vista, com o foco: ela nascia embaixo do texto
+  $effect(() => { void i; void perguntas; void levarAVista(() => caixa); });
   $effect(() => {
     const p = perguntas[i];
-    if (p?.tipo === "ordem") { pilha = embaralhar(p.frases.map((_, k) => k)); ordem = []; }
+    if (p?.tipo === "ordem") {
+      // nunca já na ordem certa: tocar de cima para baixo acertava sem ler
+      do { pilha = embaralhar(p.frases.map((_, k) => k)); } while (pilha.every((k, n) => k === n));
+      ordem = [];
+    }
   });
 
   function responder(o: string) {
     if (resposta !== null || !atual || atual.tipo === "ordem") return;
     resposta = o;
     if (o === atual.certa) acertos++;
+  }
+  function tirar(k: number) {
+    if (resposta !== null) return;
+    ordem = ordem.filter((x) => x !== k); pilha = [...pilha, k];
   }
   function pegar(k: number) {
     if (resposta !== null || !atual || atual.tipo !== "ordem") return;
@@ -40,7 +52,7 @@
 
 {#if atual}
   {@const acertou = resposta === "ok" || (atual.tipo !== "ordem" && resposta === atual.certa)}
-  <section class="perguntas" aria-label="Pergunta {i + 1} de {perguntas.length}">
+  <section class="perguntas" bind:this={caixa} aria-label="Pergunta {i + 1} de {perguntas.length}">
     <Mesa retorno={resposta !== null ? { estado: acertou ? "certo" : "quase", titulo: acertou ? "Certo" : "No texto está assim", acao: proximo, rotulo: i + 1 >= perguntas.length ? "Ver o resultado" : "Próxima pergunta" } : null}>
       {#snippet frente()}
         <p class="v-rot">Pergunta {i + 1} de {perguntas.length}</p>
@@ -49,7 +61,7 @@
         {:else if atual.tipo === "esta"}
           <p class="v-frase">Qual destas frases está no texto?</p>
         {:else}
-          {#if ordem.length}<ol class="montadas" lang="en">{#each ordem as k (k)}<li>{atual.frases[k]}</li>{/each}</ol>
+          {#if ordem.length}<ol class="montadas" lang="en">{#each ordem as k (k)}<li><button onclick={() => tirar(k)} title="Tirar esta frase">{atual.frases[k]}</button></li>{/each}</ol>
           {:else}<p class="v-frase">Ponha as frases na ordem do texto</p>{/if}
         {/if}
       {/snippet}
@@ -79,5 +91,6 @@
   .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .montadas { margin: 0; padding: 0 0 0 1.4em; font-size: 18px; line-height: 1.4; font-weight: 580; }
   .montadas li { padding: 7px 0 7px 4px; }
+  .montadas button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .montadas li::marker { color: var(--grafite); }
 </style>

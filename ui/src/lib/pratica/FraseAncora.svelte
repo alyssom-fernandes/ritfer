@@ -21,7 +21,7 @@
 <script lang="ts">
   import { formas, frases, type Frase } from "../idioma/pacote";
   import { registrar } from "./armazem";
-  import { falarIngles } from "./audio";
+  import { falarEm } from "./audio";
 
   let { frente, verso, abrir = false }: { frente: string; verso: string; abrir?: boolean } = $props();
 
@@ -74,7 +74,7 @@
       {:else if frase === null}<p class="nota">Não achei outra frase com “{alvo}” no acervo.</p>
       {:else}
         <p class="en" lang="en">{#each destacar(frase.en) as p, n (n)}{#if p.d}<strong>{p.t}</strong>{:else}{p.t}{/if}{/each}
-          <button class="mini" onclick={() => falarIngles(frase!.en)} aria-label="Ouvir a frase">Ouvir</button></p>
+          <button class="mini" onclick={() => falarEm("en", frase!.en)} aria-label="Ouvir a frase">Ouvir</button></p>
         {#if verPt || respondeu !== null}<p class="pt">{frase.pt}</p>{/if}
         <div class="linha">
           {#if respondeu === null}

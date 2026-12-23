@@ -3,7 +3,12 @@
 <script lang="ts">
   import { criarColecao, emPwa, importarColecao, podeImportar } from "../lib/nucleo";
 
-  let { onimportou }: { onimportou: (destino?: "dados") => void } = $props();
+  let { onimportou }: {
+    /** `recibo`: veio um backup do Anki, e a tela seguinte diz o que chegou */
+    onimportou: (destino?: "dados", recibo?: boolean) => void;
+  } = $props();
+  // só no celular o arquivo com a mídia pesa
+  const noCelular = emPwa && matchMedia("(pointer: coarse)").matches;
   let ocupado = $state<"" | "importar" | "criar" | "sincronizar">("");
   let erro = $state("");
 
@@ -19,7 +24,7 @@
     ocupado = "importar";
     try {
       const r = await importarColecao(arquivo);
-      if (!r.cancelado) onimportou();
+      if (!r.cancelado) onimportou(undefined, true);
     } catch (e) {
       erro = e instanceof Error ? e.message : String(e);
     } finally {
@@ -56,7 +61,7 @@
         <div class="anki">
           <button class="v-contorno" onclick={() => criar("dados")} disabled={!!ocupado || !podeImportar}>{ocupado === "sincronizar" ? "Preparando…" : "Entrar com o AnkiWeb"}</button>
           <button class="v-contorno" onclick={escolher} disabled={!!ocupado || !podeImportar}>{ocupado === "importar" ? "Importando…" : "Escolher um arquivo .colpkg"}</button>
-          <p class="v-apoio">O arquivo sai do Anki do computador, em Arquivo, Exportar, Pacote de coleção.{#if emPwa}{" "}Sem a mídia ele fica bem mais leve para o celular.{/if}</p>
+          <p class="v-apoio">O arquivo sai do Anki do computador, em Arquivo, Exportar, Pacote de coleção.{#if noCelular}{" "}Sem a mídia ele fica bem mais leve para o celular.{/if}</p>
         </div>
       </details>
     </div>
