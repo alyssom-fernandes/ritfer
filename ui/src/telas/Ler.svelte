@@ -33,6 +33,7 @@
   import { EM_INGLES } from "../lib/idioma/ia";
   import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
   import { corridoDe, dividir, etiquetaDoTema, frasesDoTexto, type FraseTexto } from "../lib/pratica/leitura";
+  import { NOME_NIVEL } from "../lib/pratica/conteudo";
   import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
   import { destacar } from "../lib/pratica/destaques";
   import { parar as pararAudio } from "../lib/pratica/audio";
@@ -94,7 +95,6 @@
   // a cobertura de cada texto, calculada uma vez por conhecimento (para ordenar e mostrar)
   const coberturas = $derived(k ? new Map(lista.map((t) => [t.id, cobertura(corridoDe(t), k!).pct])) : new Map<string, number>());
   const NIVEIS = ["A1", "A2", "B1", "B2"];
-  const NOME_NIVEL: Record<string, string> = { A1: "iniciante", A2: "básico", B1: "intermediário", B2: "avançado" };
   const nivelDito = (n: string) => (NOME_NIVEL[n] ? `${n} (${NOME_NIVEL[n]})` : n);
   /** sem o teste e sem cartões que bastem, "17% conhecido" fala do app, não da pessoa: vale o nível */
   const conhece = $derived(!!k && appConhece(k));

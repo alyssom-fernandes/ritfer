@@ -1046,7 +1046,7 @@
         <!-- (com a lista ao lado, "Ver a lista" não leva a lugar nenhum) -->
         <li><button onclick={() => { consultando = { nome: nomeCurto(b.nome), dids: idsDe(b) }; aberto = null; scrollTo(0, 0); }}><Icone nome="olho" tamanho={22} /><span>Consultar os cartões<em>Só olhar. Não conta como revisão</em></span></button></li>
       {/if}
-      {#if !b.filtrado}<li><button onclick={() => { aberto = null; erroNovo = ""; dentroDe = caminho(b.id) ?? ""; criando = true; }}><Icone nome="mais" tamanho={22} /><span>Novo baralho<em>Dentro deste</em></span></button></li>
+      {#if !b.filtrado}<li><button onclick={() => { dentroDe = caminho(b.id) ?? ""; aberto = null; erroNovo = ""; criando = true; }}><Icone nome="mais" tamanho={22} /><span>Novo baralho<em>Dentro deste</em></span></button></li>
         <li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos e revisões por dia</em></span></button></li>
         <li><button onclick={() => { renomeando = { b, nome: nomeCurto(b.nome), erro: "" }; aberto = null; }}><Icone nome="lapis" tamanho={22} /><span>Renomear</span></button></li>
         <li><button onclick={() => { movendo = b; aberto = null; }}><Icone nome="baralhos" tamanho={22} /><span>Mover<em>Para dentro de outro baralho</em></span></button></li>

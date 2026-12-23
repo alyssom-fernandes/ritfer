@@ -49,7 +49,8 @@ try {
     const m = `c${Date.now().toString(36)}${w}`, D1 = `Direito ${m}`, D2 = `Anatomia ${m}`;
     const igual = (tem, quer, oque) => (tem === quer ? "" : `${oque}: ${JSON.stringify(tem)}, esperava ${JSON.stringify(quer)}`);
     const abrir = async () => {
-      await p.goto("about:blank");
+      // o Vite pode estar recarregando a página bem agora: a segunda tentativa já o encontra parado
+      await p.goto("about:blank").catch(() => p.goto("about:blank"));
       await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
       await p.waitForSelector(".hoje h1", { timeout: 40000 });
       await espera(500);
@@ -227,9 +228,11 @@ try {
       return igual(l.novos, 11, "novos só hoje") || igual(l.novos_so_hoje, true, "só hoje");
     });
     if (w > 720) await item("teclas: Enter na folha estuda, setas, Shift e Ctrl marcam, letras do Anki", async () => {
-      await folhaDe(D1); await p.keyboard.press("Enter"); await p.waitForSelector(".palco"); await p.goBack(); await espera(500);
+      await folhaDe(D1); await p.keyboard.press("Enter"); await p.waitForSelector(".palco"); await p.goBack();
+      // o WebKit do teste é mais lento: espera a página, e depois a lista, em vez de um tempo fixo
+      await p.waitForSelector(".palco", { state: "detached" }); await p.waitForSelector(".baralhos, .mesa"); await espera(500);
       await p.keyboard.press("b"); await p.waitForSelector(".topo-busca, .mesa .v-busca:focus");
-      await p.keyboard.type(m); await espera(1000); await p.keyboard.press("ArrowDown");
+      await p.keyboard.type(m); await espera(1000); await p.waitForSelector(LINHA); await p.keyboard.press("ArrowDown"); await espera(150);
       if (!(await p.evaluate(() => document.activeElement.matches(".achado, .fila")))) return "a seta não desce do campo para a lista";
       await p.locator(LINHA).nth(0).click({ modifiers: ["Control"] }); await p.locator(LINHA).nth(2).click({ modifiers: ["Shift"] });
       const s = igual(await p.locator(MARCADA).count(), 3, "marcados com Shift"); if (s) return s;

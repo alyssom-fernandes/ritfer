@@ -103,7 +103,8 @@ const TELAS = [
   ["progresso, tudo aberto", async (p) => { await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
   ["baralhos", async (p) => { await irParaMaterias(p); await p.waitForSelector(".baralho"); }],
   ["nova matéria", async (p) => { await p.click(".baralhos button:has-text('Nova matéria')"); await p.waitForSelector("dialog .linguas"); }],
-  ["matéria", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await p.locator(".baralhos.raiz .baralho:not([data-tela])").first().click(); await p.waitForSelector(LINHA); await p.waitForTimeout(500); }],
+  // (a coleção de teste pode só ter línguas: aí não há esta tela)
+  ["matéria", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); const m = p.locator(".baralhos.raiz .baralho:not([data-tela])"); if (!(await m.count())) return false; await m.first().click(); await p.waitForSelector(LINHA); await p.waitForTimeout(500); }],
   ["ações do baralho", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await folhaDoBaralho(p, "Frases"); }],
   // a página dos cartões com os assuntos em fita (celular) ou na lateral (computador)
   ["cartões da língua", async (p) => { await p.keyboard.press("Escape"); await p.waitForSelector(LINHA); await p.waitForTimeout(400); }],
@@ -129,7 +130,7 @@ const TELAS = [
   ["fábrica, frases", async (p) => { await p.click(".mesa .pe button:has-text('Outra frase')"); await p.waitForSelector(".fabrica .frases button"); }],
   ["fábrica, cartão", async (p) => { await p.locator(".fabrica .frases button").first().click(); await p.waitForSelector(".fabrica .v-escreve"); }],
   ["fábrica, definição", async (p) => { await p.click(".fabrica .formato button >> nth=1"); await p.click(".fabrica summary"); }],
-  ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.click(".producao form button"); await p.waitForSelector(".producao .frases li"); }],
+  ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.click(".producao form button"); await p.waitForSelector(".producao .frases li", { timeout: 25000 }); }], // lê o banco inteiro de frases
   ["treinar verbos, minha frase", async (p) => { await p.click(".producao .origem button >> nth=1"); await p.fill(".producao .v-campo input >> nth=0", "I have built two systems."); await p.locator(".producao .v-palavra").nth(1).click(); }],
   ["ordenar os novos", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Ordenar os cart')"); await p.waitForSelector(".ordenar .previa li"); }],
   ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('este de palavras')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
@@ -156,6 +157,15 @@ const TELAS = [
 const INICIOS = ["hoje", "progresso", "baralhos", "ler", "fábrica, palavras do dia", "praticar", "ajuda"].map((n) => TELAS.findIndex((t) => t[0] === n));
 const GRUPOS = INICIOS.map((i, k) => TELAS.slice(i, INICIOS[k + 1] ?? TELAS.length));
 const [G0, G1] = (process.env.RITFER_GRUPO ?? `0-${GRUPOS.length - 1}`).split("-").map(Number);
+// a coleção de demonstração só tem línguas: a tela de uma matéria qualquer precisa de uma, que sai no fim
+const pedir = async (q) => (await fetch(`${URL0}/ritfer`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) })).json();
+let daProva = null;
+if (!SO || "matéria".includes(SO)) {
+  const nome = "Direito Constitucional (prova)";
+  daProva = (await pedir({ m: "baralho_criar", nome })).id;
+  for (const [parte, frente, verso] of [["Direitos fundamentais", "O que é o habeas corpus?", "A ação que protege a liberdade de ir e vir."], ["Direitos fundamentais", "Quem pode propor ação popular?", "Qualquer cidadão, com o título de eleitor em dia."],
+    ["Poderes", "Quem julga o presidente nos crimes comuns?", "O Supremo Tribunal Federal, depois da autorização da Câmara."], ["Poderes", "Quantos senadores cada estado elege?", "Três, com dois suplentes cada um."]]) await pedir({ m: "nota_criar", baralho: `${nome}::${parte}`, frente, verso, etiquetas: [] });
+}
 const b = await motor.launch();
 let ruins = 0, vistas = 0;
 const erros = new Set();
@@ -242,6 +252,7 @@ await Promise.all([[320, 568], [800, 1000]].filter(quer).map(largura));
 await Promise.all([[375, 667], [1536, 864]].filter(quer).map(largura));
 await Promise.all([[1920, 1080]].filter(quer).map(largura));
 await Promise.all([[2560, 1440]].filter(quer).map(largura));
+if (daProva) await pedir({ m: "baralho_excluir", deck_ids: [daProva] });
 console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
 await b.close();
 process.exit(ruins || erros.size ? 1 : 0);

@@ -14,7 +14,8 @@ export type Motor = "escolha" | "duplo" | "pares" | "tocar" | "montar";
 /** a palavra que a pessoa queria dizer, com a frase dela (falsos amigos) */
 export interface ParItem { t?: string; pt?: string; f?: string; a?: string }
 interface Base { id: string; nivel?: Nivel; motor: Motor; a?: string }
-export interface ItemEscolhaP extends Base { motor: "escolha"; f?: string; palavra?: string; pergunta?: string; o: string[]; c: number; pt: string; e: string; par?: ParItem }
+export interface ItemEscolhaP extends Base { motor: "escolha"; f?: string; palavra?: string; pergunta?: string; o: string[]; c: number; pt: string; e: string; par?: ParItem;
+  /** a fala que prova a resposta de uma pergunta de sentido: aparece no verso */ prova?: string; /** a pergunta é só o som de `a` */ ouvido?: boolean; /** as opções estão em português (sem isto, a frase diz) */ emPt?: boolean }
 export interface ItemDuplo extends Base { motor: "duplo"; f: string; o: string[]; c: number; o2: string[]; c2: number; pt: string; e: string }
 export interface ItemTocar extends Base { motor: "tocar"; palavra?: string; f?: string; partes: string[]; certas: number[]; pt: string; e: string; /** o áudio da palavra sozinha */ ap?: string }
 export interface ItemMontar extends Base { motor: "montar"; pt: string; f?: string; pecas: string[]; r: string[]; /** a gravação de cada resposta aceita */ ar?: string[]; e: string; /** lugares marcados na frase, a partir de 0; -1 é o último */ casas?: number[] }
@@ -105,7 +106,7 @@ export function rodadaDePares(g: GrupoPares, vozes: number, acaso: () => number 
 // ---------------------------------------------------------------- frases, peças e respostas
 export { NADA, completar as completa };
 /** Em que língua estão as opções: numa frase inteira, o que se escolhe é o sentido, em português. */
-export const opcoesEmPortugues = (x: ItemEscolhaP): boolean => !!x.f && !x.f.includes("___") && !x.o.some((o) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(o));
+export const opcoesEmPortugues = (x: ItemEscolhaP): boolean => x.emPt ?? (!!x.f && !x.f.includes("___") && !x.o.some((o) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(o)));
 
 /** "Compro [el pan] hoy." → o texto limpo e os trechos marcados, em posições do texto. */
 export function trechos(f: string): { t: string; marcas: [number, number][] } {
@@ -142,6 +143,7 @@ export function erroDeMontar(l: string, montadas: string[], r: string[]): "ordem
 export function fraseDe(x: Item): string {
   if (x.motor === "montar") return x.r[0];
   if (x.motor === "tocar") return x.f ?? x.palavra ?? "";
+  if (x.motor === "escolha" && x.prova) return x.prova;
   return x.f ? (x.f.includes("___") ? completar(x.f, x.o[x.c]) : x.f) : (x as ItemEscolhaP).palavra ?? x.o[x.c];
 }
 /** As partes de uma palavra ou frase, com o espaço que havia antes de cada uma. */

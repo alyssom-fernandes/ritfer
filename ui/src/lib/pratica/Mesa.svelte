@@ -41,6 +41,26 @@
     tempo?: number | null;
   } = $props();
 
+  /** A frase curta enche o cartão, como no estudo, e a comprida encolhe (controles.css usa --n). Palavra que não
+   *  caiba na linha encolhe a frase, em vez de partir. */
+  function medida(el: HTMLElement) {
+    let largura = 0;
+    const ajustar = () => {
+      largura = el.clientWidth;
+      for (const f of el.querySelectorAll<HTMLElement>(".v-frase")) {
+        f.style.setProperty("--n", String((f.textContent ?? "").trim().length));
+        f.style.fontSize = ""; f.style.overflowWrap = "normal";
+        if (f.clientWidth && f.scrollWidth > f.clientWidth + 1) f.style.fontSize = `${Math.max(20, Math.floor((parseFloat(getComputedStyle(f).fontSize) * f.clientWidth) / f.scrollWidth))}px`;
+        f.style.overflowWrap = "";
+      }
+    };
+    ajustar();
+    const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); });
+    o.observe(el, { childList: true, subtree: true, characterData: true }); r.observe(el);
+    void document.fonts?.ready.then(ajustar);
+    return { destroy() { o.disconnect(); r.disconnect(); } };
+  }
+
   let botao = $state<HTMLButtonElement>();
   let visto = false;
   $effect(() => {
@@ -56,7 +76,7 @@
 
 <div class="mesa">
   {#if topo}{@render topo()}{/if}
-  <div class="cartao" class:virado={!!retorno || outro}>
+  <div class="cartao" class:virado={!!retorno || outro} use:medida>
     <div class="lado frente" inert={!!retorno || outro}>{@render frente()}</div>
     <div class="folha" aria-hidden={!retorno && !outro}>
       <div class="lado verso">
@@ -97,7 +117,7 @@
     min-height: 100%; padding: 26px 34px 26px 50px; background: var(--verso); color: var(--tinta);
   }
   .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
-  .folha { position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
+  .folha { display: grid; position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
   .virado .folha { transform: translate3d(-13px, 0, 0); transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }
   .lombada { position: absolute; inset: 0 auto 0 0; width: 31px; background: var(--lombada); clip-path: polygon(0 0, 20px 0, 30px 100%, 0 100%); }
   .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); transform-origin: 0 100%; transition: transform 1s linear; }
@@ -117,6 +137,15 @@
     .frente { margin-right: 34px; padding: 36px 28px 36px 40px; }
     .verso { padding: 36px 52px 36px 66px; }
     .extra :global(.botao) { flex: none; padding-inline: 18px; }
+  }
+  /* no computador, o mesmo palco do estudo: o cartão largo no meio, e tudo cabe sem rolar */
+  @media (min-width: 68.75em) {
+    .mesa { max-width: clamp(720px, 37.5vw, 1040px); max-height: calc(100dvh - 108px); }
+    .cartao { flex: 0 1 min(clamp(300px, 56dvh, 900px), 620px); min-height: max-content; }
+    .lado { min-height: 250px; }
+    .frente { margin-right: 40px; padding: 40px 34px 40px 52px; }
+    .verso { padding: 40px 56px 40px 78px; }
+    .pe, .depois { flex: none; }
   }
   @media (prefers-reduced-motion: reduce) { .virado .folha, .virado .dobra, .virado .frente, .dobra { transition: none; } }
   :global(.sem-movimento) :is(.folha, .dobra, .frente) { transition: none !important; }

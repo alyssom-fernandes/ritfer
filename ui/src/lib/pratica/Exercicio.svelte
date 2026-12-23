@@ -5,7 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { getContext, onMount, tick, type Snippet } from "svelte";
+  import { getContext, onMount, tick, untrack, type Snippet } from "svelte";
   import Dica from "../Dica.svelte";
   import Icone from "../Icone.svelte";
   import { parar } from "./audio";
@@ -16,7 +16,6 @@
   import { lingua } from "../lingua/atual.svelte";
   import { semSom } from "./semSom.svelte";
 
-  onMount(() => imersao.entrar());
   // com o teclado do celular aberto, a altura útil é a da parte à vista, e não a da tela
   let alto = $state(0);
   onMount(() => {
@@ -28,20 +27,26 @@
     return () => v.removeEventListener("resize", medir);
   });
 
-  onMount(() => { semSom.limpar(); return () => semSom.limpar(); });
+  onMount(() => { if (naLicao) return; semSom.limpar(); return () => semSom.limpar(); });
   let tentando = $state(false);
   async function tentarSom() { tentando = true; await semSom.tentar().catch(() => {}); tentando = false; }
 
-  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, children, lado }: {
+  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, raiz = false, children, lado }: {
+    /** a própria lição pronta, e não um exercício dentro dela */
+    raiz?: boolean;
     /** a pergunta de agora só existe com o som: sem ele, dá para passar adiante sem contar */
     pular?: () => void;
     titulo: string; dica?: string; voltar?: string; onvoltar: () => void; progresso?: string;
     children: Snippet; lado?: Snippet;
   } = $props();
+  // dentro da lição pronta, a moldura é a dela: daqui fica só o miolo
+  const naLicao = getContext<boolean | undefined>("ritfer:licao") && !untrack(() => raiz);
+  onMount(() => (naLicao ? undefined : imersao.entrar()));
   function sair() { parar(); onvoltar(); }
   // o voltar do sistema faz o mesmo que o botão do topo; se ele só saiu de uma vista de dentro (dos
   // níveis para a rodada, por exemplo), o exercício continua aberto e volta a ser uma camada
   onMount(() => {
+    if (naLicao) return;
     let vivo = true, fechar: () => void;
     const abrir = () => { fechar = camada(() => { sair(); void tick().then(() => { if (vivo) abrir(); }); }); };
     abrir();
@@ -64,6 +69,7 @@
   function trocarSom() { som = PROXIMO[som]; gravarNivelSom(som); }
 </script>
 
+{#if naLicao}{@render children()}{:else}
 <div class="v-ex" style:--alto={alto ? `${alto}px` : undefined}>
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
@@ -98,6 +104,7 @@
     <div class="coluna-ex corpo-ex unica">{@render children()}</div>
   {/if}
 </div>
+{/if}
 
 <style>
   .v-ex { max-width: 560px; min-height: var(--alto, 100dvh); margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
@@ -124,10 +131,17 @@
   .coluna-ex:has(> :global(:is(.mesa, .fim):only-child)) { align-content: stretch; grid-template-rows: 1fr; }
   .corpo-ex:has(> :global(.mesa)) { padding: 14px 22px 0; }
   @media (max-width: 22.5em) { .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-inline: 14px; } }
+  /* no computador, a tela inteira é do exercício: o topo vai de ponta a ponta, com o andamento à direita */
   @media (min-width: 68.75em) {
-    .v-ex { max-width: 760px; min-height: 0; padding-bottom: 60px; }
-    .v-ex:has(> .com-painel) { max-width: 1080px; }
-    .cab { padding: 22px 12px 0; }
-    .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-top: 34px; }
+    .v-ex { position: relative; max-width: none; min-height: 100dvh; padding: 0 0 32px; }
+    .cab { grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; padding: 14px 32px 0; }
+    h1 { justify-content: flex-start; padding-right: 480px; font-size: 16px; font-weight: 700; text-align: left; }
+    .trilho { position: absolute; top: 14px; right: 88px; min-height: 44px; padding: 0; }
+    .muitas .peca { flex: none; width: 11px; height: 16px; }
+    .fio { flex: none; width: 200px; }
+    .corpo-ex { width: 100%; max-width: 764px; margin: 0 auto; padding: 34px 22px 0; }
+    .corpo-ex:has(:global(.mesa)) { max-width: clamp(764px, 37.5vw + 44px, 1084px); padding-top: 28px; }
+    .com-painel { max-width: 1124px; }
+    .sem-som { width: calc(100% - 44px); max-width: 720px; margin: 14px auto 0; }
   }
 </style>

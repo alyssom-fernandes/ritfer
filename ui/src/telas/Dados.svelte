@@ -991,6 +991,8 @@
   .secoes { display: grid; gap: 14px; }
   .conteudo > .aviso, .conteudo > .erro { margin-bottom: 16px; }
   .so-celular, .titulo-aberto { display: none; }
+  /* sem a lateral, a Ajuda mora aqui */
+  @media (max-width: 68.74em) { .menu li.so-celular { display: list-item; } }
   .secoes .v-seg { margin: 0; }
   .bloco .primeiro { margin-top: 0 !important; }
   .midia.ruim, .tipo.ruim { color: var(--quase-texto); }
@@ -1050,7 +1052,6 @@
   .cartaz p { margin: 0; color: var(--grafite); }
   @media (max-width: 44.9375em) {
     .secao-aberta .so-celular { display: inline-flex; }
-    .menu li.so-celular { display: list-item; }
     .so-largo { display: none; }
     .secao-aberta .titulo-geral { display: none; }
     .secao-aberta .titulo-aberto { display: inline; }

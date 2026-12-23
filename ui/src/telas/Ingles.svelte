@@ -36,10 +36,11 @@
   // a primeira chave é de quando só havia inglês, e ainda diz que a pessoa já estudava (lib/lingua/migracao.ts)
   const chave = () => `ritfer:aba:${lingua.id}`;
   const lerAba = () => { try { return (localStorage.getItem(chave()) ?? (lingua.id === "en" ? localStorage.getItem("ritfer-ingles-aba") : null)) as Aba | null; } catch { return null; } };
-  let { abaInicial = null, exercicio = null, deFora = null, onrecebido, onestudar, onnovo, onoclusao, mudou = 0 }: {
+  let { abaInicial = null, exercicio = null, deFora = null, onrecebido, onhoje, onestudar, onnovo, onoclusao, mudou = 0 }: {
     abaInicial?: Aba | null; exercicio?: string | null;
     /** um texto que chegou de fora (#ler=): abre direto no leitor */
     deFora?: TextoDeFora | null; onrecebido?: () => void;
+    /** volta ao Hoje, quando foi ele que abriu o exercício */ onhoje?: () => void;
     onestudar: import("svelte").ComponentProps<typeof Baralhos>["onestudar"]; onnovo?: () => void; onoclusao?: () => void; mudou?: number;
   } = $props();
   let escolhendo = $state(false);
@@ -59,6 +60,13 @@
       pacote = tem;
       if (tem !== "aqui" && !exercicio && !deFora && !abaInicial && !guardada && (tem === "nenhum" || materias.achar(l)?.total)) aba = "cartoes";
     })();
+  });
+  /** o nível de palavras da pessoa, quando ela já fez o teste ou escolheu um */
+  let nivel = $state("");
+  $effect(() => {
+    const l = lingua.id;
+    if (pacote !== "aqui") { nivel = ""; return; }
+    void Promise.all([import("../lib/pratica/nivel"), import("../lib/pratica/conteudo")]).then(async ([n, c]) => { const x = await n.nivelGuardado(); if (l === lingua.id) nivel = x ? c.nivelDe(x) : ""; }).catch(() => {});
   });
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
   // um exercício pedido de fora (a sessão do dia, no Hoje) abre direto na aba Praticar
@@ -96,7 +104,7 @@
 
 <div class="ingles">
   <header class="faixa">
-    <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}</h1>
+    <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}{#if nivel && !escolhendo}{" "}<span>{nivel}</span>{/if}</h1>
     {#if !escolhendo && pacote !== "nenhum"}<div class="abas" role="tablist" aria-label={lingua.titulo}>
       {#each ABAS as a (a.id)}
         <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
@@ -113,7 +121,7 @@
       <Ler abrirTexto={textoDoLer} {deFora} {onrecebido} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
     {:else if aba === "praticar"}
       {#key pedido?.n}
-        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{:catch}{@render semAba()}{/await}
+        {#await carregarPraticar() then m}<m.default {pedido} {onhoje} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{:catch}{@render semAba()}{/await}
       {/key}
     {:else}
       {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{:catch}{@render semAba()}{/await}
@@ -127,6 +135,7 @@
   /* o título da área e as abas; o conteúdo começa logo abaixo */
   .faixa { max-width: var(--coluna); margin: 0 auto; padding: 14px 22px 0; }
   .faixa h1 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .faixa h1 span { font-weight: 420; color: var(--grafite); }
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */
   :global(.app.imersivo) .faixa { display: none; }

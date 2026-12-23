@@ -25,6 +25,7 @@ export const proprio = async (ex: string, l: IdLingua = lingua.id) => (await pro
 
 /** Os quatro níveis, do 1 ao 4 que a pessoa escolhe nos exercícios de frase. */
 export const NIVEIS: Nivel[] = ["A1", "A2", "B1", "B2"];
+export const NOME_NIVEL: Record<string, string> = { A1: "iniciante", A2: "básico", B1: "intermediário", B2: "avançado" };
 export const nivelDe = (n: number): Nivel => NIVEIS[Math.min(4, Math.max(1, n)) - 1];
 export const numeroDo = (n: Nivel): number => NIVEIS.indexOf(n) + 1;
 

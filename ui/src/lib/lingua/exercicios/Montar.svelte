@@ -107,7 +107,7 @@
       <div class="px">
         <Frase {ap} f={veredito.r} marcas={novas} />
         <p class="v-traducao">{x.pt}</p>
-        <p class="px-porque">{x.e}</p>
+        {#if x.e}<p class="px-porque">{x.e}</p>{/if}
         {#if !veredito.ok}<p class="v-credito">Você montou: <span lang={tag}>{montada}</span></p>{/if}
         {#if outras.length}<p class="v-credito">Também vale: {#each outras.slice(0, 2) as r, k (r)}{k ? " ou " : ""}<TextoLingua a={ap} t={r} />{/each}</p>{/if}
       </div>

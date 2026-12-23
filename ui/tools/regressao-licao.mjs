@@ -1,0 +1,207 @@
+// Ritfer: a Trilha e a lição pronta, usadas pela interface: a lição inteira no toque e no teclado, o erro que volta,
+// sair no meio, não poder falar e não ter som. As respostas certas vêm da própria lição, guardada no aparelho.
+// Uso: node tools/regressao-licao.mjs [URL do app de desenvolvimento]
+//   RITFER_LARGURAS=390 roda só o celular; RITFER_SO="metade" roda só os itens com esse texto no nome;
+//   RITFER_FOTOS=pasta guarda cada tela da primeira lição (RITFER_TEMA=claro|escuro); RITFER_LINGUA=es troca a língua.
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { irPara, irParaMaterias } from "./ir.mjs";
+import { motor, MOTOR, pagina } from "./motor.mjs";
+import "./ts-no-node.mjs";
+const { passoDe, semPecasAMais } = await import("../src/lib/pratica/licao.ts");
+
+const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, ""), FOTOS = process.env.RITFER_FOTOS, SO = process.env.RITFER_SO, L = process.env.RITFER_LINGUA ?? "en";
+if (FOTOS) mkdirSync(FOTOS, { recursive: true });
+const LARGURAS = [[390, 844], [320, 568], [1280, 720], [1536, 864]].filter(([w]) => (process.env.RITFER_LARGURAS ?? "390,1280").split(",").includes(String(w)));
+// um microfone de mentira: grava silêncio, e o navegador não pergunta
+const nav = await motor.launch(MOTOR === "chromium" ? { args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"] } : {});
+let falhas = 0, feitos = 0;
+const letras = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+/** as peças, na ordem, que fazem a resposta */
+function ordem(pecas, r) {
+  const anda = (resto, feitas) => { if (!resto) return feitas; for (let k = 0; k < pecas.length; k++) { const y = letras(pecas[k]); if (y && !feitas.includes(k) && resto.startsWith(y)) { const m = anda(resto.slice(y.length), [...feitas, k]); if (m) return m; } } return null; };
+  return anda(letras(r), []);
+}
+
+for (const [w, h] of LARGURAS) {
+  const celular = w < 720, modo = celular ? "toque" : "teclas";
+  let ctx, p, erros;
+  const espera = (ms) => p.waitForTimeout(ms);
+  async function abrir({ som = true, tema = process.env.RITFER_TEMA } = {}) {
+    await ctx?.close();
+    ctx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS && celular ? 2 : 1 }), hasTouch: celular, reducedMotion: "reduce", colorScheme: tema === "escuro" ? "dark" : "light" });
+    p = await ctx.newPage(); p.setDefaultTimeout(9000); erros = [];
+    p.on("pageerror", (e) => erros.push(e.message));
+    if (!som) await p.route(/\.(mp3|ogg|wav|bin|sons?)(\?|$)|\/audio\/|\/falas/, (r) => r.abort());
+    await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
+    await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+  }
+  const trilha = async () => {
+    if (L === "en") await irPara(p, "ler");
+    else { await irParaMaterias(p); await p.locator(`[data-tela=ler][data-materia=${L}]:visible, .baralho[data-materia=${L}]:visible`).first().click(); }
+    await p.getByRole("tab", { name: "Trilha" }).click(); await p.waitForSelector(".trilha .licao"); await espera(400);
+  };
+  const doBanco = (loja, chave) => p.evaluate(([nome, loja, chave]) => new Promise((ok, no) => {
+    const r = indexedDB.open(nome); r.onerror = () => no(r.error);
+    r.onsuccess = () => { const db = r.result, s = db.transaction(loja).objectStore(loja), q = chave ? s.get(chave) : s.getAll(); q.onsuccess = () => { ok(q.result ?? null); db.close(); }; q.onerror = () => no(q.error); };
+  }), [L === "en" ? "ritfer-pratica" : `ritfer-pratica-${L}`, loja, chave]);
+  const licao = async () => { const x = await doBanco("kv", "licao"); return x?.licao ? x : x?.valor ?? null; };
+  const clicar = async (l) => { await espera(360); if (celular) await l.tap(); else await l.click(); };
+  const grande = () => p.locator(".v-ex .pe .v-grande:visible").last();
+  /** o que não cabe: a página larga, o botão fora da tela, a mesa que rola */
+  const medir = (rola) => p.evaluate((rola) => {
+    const d = document.documentElement, o = [];
+    if (d.scrollWidth > innerWidth + 1) o.push(`página larga: ${d.scrollWidth}`);
+    if (!rola && d.scrollHeight > innerHeight + 1) o.push(`a tela rola: ${d.scrollHeight} em ${innerHeight}`);
+    for (const b of document.querySelectorAll(".v-ex button")) { const r = b.getBoundingClientRect(); if (!r.width || b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue; if (r.right > innerWidth + 1 || r.left < -1) o.push(`fora da tela "${b.textContent.trim().slice(0, 24)}"`); if (!rola && b.matches(".v-grande") && r.bottom > innerHeight + 1) o.push(`botão abaixo da tela "${b.textContent.trim().slice(0, 24)}"`); }
+    return o;
+  }, rola);
+
+  /** Faz o passo de agora. Devolve o que achou de errado na tela. */
+  async function passo({ certo = true, foto = "", ficar = false } = {}) {
+    const a = await licao(), x = a && semPecasAMais(a, passoDe(a)), ruim = [];
+    if (!x) throw new Error("não há passo");
+    await p.waitForSelector(".v-ex .pe, .v-ex .cena"); await espera(120);
+    const ver = async (parte, rola) => { if (foto) { await espera(500); await p.screenshot({ path: join(FOTOS, `${foto}-${parte}.png`) }); } for (const y of await medir(rola)) ruim.push(`${x.id} (${x.tela}) ${parte}: ${y}`); };
+    const onde = (await p.locator(".v-ex").first().innerText()).slice(0, 200);
+    await ver("frente", x.tela === "situacao");
+    if (ficar) return ruim;
+    const virou = async () => { await p.waitForSelector(".cartao.virado"); await ver("verso"); };
+    const adiante = async () => { if (modo === "teclas") { await espera(80); await p.keyboard.press("Enter"); } else await clicar(grande()); };
+    if (x.tela === "ouvir") {
+      await adiante(); await p.waitForSelector(".conversa li:not(.falta)"); await espera(300);
+      const tudo = p.getByRole("button", { name: "Mostrar tudo" });
+      if (await tudo.count()) { if (modo === "teclas") await p.keyboard.press("Space"); else await clicar(tudo); }
+      await p.waitForSelector(".conversa li.falta", { state: "detached" }); await ver("verso", true);
+      await adiante();
+    } else if (x.tela === "item") {
+      const y = x.x, m = y.motor, opcao = async (k) => { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await clicar(p.locator(".v-ops > button").nth(k)); };
+      if (m === "escolha") await opcao(certo ? y.c : (y.c + 1) % y.o.length);
+      else if (m === "duplo") { await opcao(certo ? y.c : (y.c + 1) % y.o.length); await espera(200); await opcao(y.c2); }
+      else if (m === "tocar") {
+        for (const k of certo ? y.certas : [[...y.partes.keys()].find((k) => !y.certas.includes(k))]) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await clicar(p.locator("[data-parte]").nth(k)); }
+        if (y.certas.length > 1) { if (modo === "teclas") await p.keyboard.press("Enter"); else await clicar(p.getByRole("button", { name: "Conferir" })); }
+      } else {
+        const l = ordem(y.pecas, y.r[0]); if (!l) throw new Error(`peças não montam: ${JSON.stringify([y.pecas, y.r])}`);
+        for (const k of certo ? l : [...l].reverse()) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".banco button").nth(k).tap(); await espera(40); }
+        if (modo === "teclas") await p.keyboard.press("Enter"); else await clicar(p.getByRole("button", { name: "Conferir" }));
+      }
+      await virou(); await adiante();
+    } else if (x.tela === "escrever") {
+      await p.locator(".escreve input").fill(certo ? x.x.r[0] : "zzz"); await p.keyboard.press("Enter"); await virou(); await adiante();
+    } else if (x.tela === "repetir") {
+      const g = p.locator(".v-grava");
+      if (await g.count() && MOTOR === "chromium") {
+        await clicar(g); await p.waitForSelector(".v-parar", { timeout: 6000 }); await espera(500); await clicar(g);
+        await p.getByRole("button", { name: /^Continuar/ }).waitFor(); await ver("gravado"); await clicar(p.getByRole("button", { name: /^Continuar/ }));
+      } else await clicar(p.getByRole("button", { name: "Já repeti" }));
+    } else if (x.tela === "responder") {
+      const campo = p.locator(".v-ex .escreve input");
+      if (await campo.count()) { await campo.fill("I am fine."); await campo.press("Enter"); }
+      else if (modo === "teclas") await p.keyboard.press("Enter"); else await clicar(p.getByRole("button", { name: "Já respondi" }));
+      await virou(); await adiante();
+    } else if (x.tela === "situacao") {
+      for (let k = 0; k < 14; k++) {
+        await espera(500);
+        const segue = p.locator(".fixo .v-grande", { hasText: "Continuar" }), ops = p.locator(".fixo .v-ops button"), campo = p.locator(".fixo .v-campo input");
+        if (await segue.count()) { await ver("fim", true); await clicar(segue); break; }
+        if (await ops.count()) await clicar(ops.first());
+        else if (await campo.count()) { const modelo = p.locator(".fixo [role=alert] b"); await campo.fill(await modelo.count() ? await modelo.innerText() : "ok"); await campo.press("Enter"); }
+      }
+    }
+    // o passo só acabou quando a lição andou
+    for (let k = 0; k < 40; k++) { const b = await licao(); if (!b || b.i !== a.i) return ruim; await espera(100); }
+    throw new Error(`parou em ${x.id} (${x.tela}): ${onde.replace(/\s+/g, " ")}`);
+  }
+  const comecar = async () => { if (celular) await clicar(p.locator(".licao .v-ir")); else { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press("Enter"); } await p.waitForSelector(".v-ex .pe"); await espera(300); };
+  const item = async (nome, fn) => {
+    if (SO && !nome.includes(SO)) return;
+    feitos++; let r = "";
+    try { r = (await fn()) || ""; } catch (e) { r = String(e.message ?? e).split("\n").slice(0, 3).join(" "); }
+    if (erros?.length) r = `${r} erros de script: ${[...new Set(erros)].slice(0, 3).join("; ")}`.trim();
+    if (r) { falhas++; if (FOTOS) await p.screenshot({ path: join(FOTOS, `falha-${w}-${feitos}.png`) }).catch(() => {}); }
+    console.log(`${r ? "FALHOU" : "ok    "} ${w} ${nome}${r ? ": " + r.slice(0, 700) : ""}`);
+  };
+
+  await item("a lição inteira, do começo ao fim", async () => {
+    await abrir(); await trilha();
+    if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-00-trilha.png`) });
+    const titulo = await p.locator(".licao h4").innerText();
+    await comecar();
+    const total = (await licao()).licao.passos.length, ruim = [];
+    for (let k = 1; k <= total; k++) ruim.push(...await passo({ foto: FOTOS ? `${w}-${String(k).padStart(2, "0")}` : "" }));
+    await p.waitForSelector(".fecho-acoes"); await p.waitForSelector(".cartao.virado"); await espera(500); if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-99-fim.png`) });
+    const fim = (await p.locator(".v-ex").innerText()).replace(/\s+/g, " "); ruim.push(...(await medir(true)).map((x) => `fim: ${x}`));
+    if (!/tudo certo de primeira/.test(fim)) ruim.push(`o fim diz: ${fim.slice(0, 160)}`);
+    if (!/Consigo /.test(fim)) ruim.push("o fim não diz o que a pessoa consegue");
+    await clicar(p.locator(".guardar").first()); if (!(await p.locator(".guardar[aria-pressed=true]").count())) ruim.push("guardar a frase não marcou");
+    const ev = await doBanco("eventos"), pronta = ev.filter((e) => e.tipo === "licao-pronta");
+    if (pronta.length !== 1 || !pronta[0].ok) ruim.push(`registro da lição: ${JSON.stringify(pronta)}`);
+    if (ev.filter((e) => e.detalhe?.licao).length < total) ruim.push(`só ${ev.length} registros em ${total} passos`);
+    if (await licao()) ruim.push("a lição terminada continua guardada");
+    await clicar(p.getByRole("button", { name: "Terminar" })); await p.waitForSelector(".trilha .licao");
+    if (!(await p.locator(".trilha .meio").count())) ruim.push("a trilha não mostra que a capacidade começou");
+    return ruim.length ? `${titulo}: ${ruim.join(" | ")}` : "";
+  });
+  await item("o que se erra volta depois de três e a conta é a da primeira", async () => {
+    await abrir(); await trilha(); await comecar();
+    const a = await licao(), n = a.licao.passos.length; let errei = null, voltou = -1, desde = 0;
+    for (let k = 0; k < n + 4; k++) {
+      const b = await licao(); if (!b) break;
+      const x = passoDe(b), agora = b.licao.passos[b.fila[b.i].k];
+      if (errei && voltou < 0) { desde++; if (agora.id === errei) voltou = desde; }
+      const erra = !errei && x.tela === "item" && x.bloco === "montar"; if (erra) errei = x.id;
+      await passo({ certo: !erra });
+    }
+    if (voltou !== 4) return `voltou depois de ${voltou - 1} passos`;
+    const r = await p.locator(".v-ex").innerText(), c = r.match(/(\d+) de (\d+)/);
+    return c && +c[2] - +c[1] === 1 ? "" : `o fim diz ${c?.[0] ?? r.slice(0, 100)}`;
+  });
+  await item("sair no meio volta no mesmo passo, e a Trilha avisa", async () => {
+    await abrir(); await trilha(); await comecar();
+    for (let k = 0; k < 4; k++) await passo();
+    const antes = passoDe(await licao()).id, n = (await licao()).licao.passos.length;
+    await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+    if (!/Você parou no 5 de/.test(await p.locator("main").innerText())) return "o Hoje não diz onde parou";
+    await trilha();
+    const t = await p.locator(".licao").innerText(); if (!t.includes(`Você parou no 5 de ${n}`) || !/Continuar a lição/.test(t)) return `o cartão diz: ${t.replace(/\s+/g, " ")}`;
+    await comecar();
+    const depois = passoDe(await licao()).id;
+    return antes === depois ? (await passo()).join(" | ") : `parou em ${antes}, voltou em ${depois}`;
+  });
+  await item("sem poder falar, repetir vira escrever", async () => {
+    await abrir(); await trilha(); await comecar();
+    for (let k = 0; k < 20 && passoDe(await licao()).tela !== "repetir"; k++) await passo();
+    await clicar(p.getByRole("button", { name: "Agora não posso falar" })); await p.waitForSelector(".escreve input");
+    const ruim = []; for (let k = 0; k < 6 && await licao(); k++) ruim.push(...await passo());
+    return ruim.join(" | ") || (/de primeira/.test(await p.locator(".v-ex").innerText()) ? "" : "não chegou ao fim");
+  });
+  await item("sem som, a lição segue até o fim", async () => {
+    await abrir({ som: false }); await trilha(); await comecar();
+    const ruim = []; for (let k = 0; k < 20 && await licao(); k++) {
+      const x = passoDe(await licao());
+      // o ditado sem som não se responde: pula-se
+      if (x.tela === "escrever" && x.x.modo === "ditado") { const pula = p.getByRole("button", { name: /Pular|Seguir sem/ }); if (await pula.count()) { await clicar(pula.first()); await espera(400); continue; } }
+      ruim.push(...await passo());
+    }
+    return ruim.join(" | ") || (/de primeira/.test(await p.locator(".v-ex").innerText()) ? "" : "não chegou ao fim");
+  });
+  await item("escolher outra capacidade põe o cartão no lugar dela", async () => {
+    await abrir(); await trilha();
+    const linha = p.locator(".caminho .linha").nth(3), nome = await linha.innerText(), topo = (await linha.boundingBox()).y;
+    await clicar(linha); await espera(500);
+    const h4 = p.locator(".licao h4"); if (await h4.innerText() !== nome) return `o cartão é de "${await h4.innerText()}", e não de "${nome}"`;
+    const foco = await p.evaluate(() => document.activeElement?.className ?? ""); if (!/v-ir/.test(foco)) return `o foco ficou em "${foco}"`;
+    const y = (await p.locator(".licao").boundingBox()).y; if (Math.abs(y - topo) > h * 0.6) return `o cartão pulou de ${Math.round(topo)} para ${Math.round(y)}`;
+    if (!celular) { await p.keyboard.press("ArrowDown"); if (!(await p.evaluate(() => document.activeElement?.matches(".linha")))) return "a seta não desce do cartão para a linha seguinte"; }
+    if (celular) { await clicar(p.locator(".escolher summary")); if (!(await p.locator(".escolher .passos button").count())) return "sem os exercícios da capacidade"; }
+    else if (!(await p.locator("aside .passos button").count()) || !(await p.locator("aside .texto").count())) return "sem os exercícios e o texto ao lado";
+    return (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) ? "a página ficou larga" : "";
+  });
+  await ctx?.close();
+}
+await nav.close();
+console.log(falhas ? `${falhas} de ${feitos} falharam` : `${feitos} de ${feitos} ok`);
+process.exit(falhas ? 1 : 0);

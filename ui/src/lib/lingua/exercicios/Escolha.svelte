@@ -12,17 +12,19 @@
   import Frase from "./Frase.svelte";
   import Opcoes from "./Opcoes.svelte";
   import Som from "./Som.svelte";
+  import BotaoOuvir from "../../pratica/BotaoOuvir.svelte";
+  import { LINGUAS } from "../linguas";
   import { fraseDe, NADA, opcoesEmPortugues, type ItemEscolhaP } from "./rodada";
   import { entre, teclado, type PropsTela } from "./tela";
 
   let { ap, x, como, rotulo, verPt = false, ouvir, aoResponder, seguir }: PropsTela<ItemEscolhaP> = $props();
   let marcada = $state<number | null>(null), traduz = $state(false);
-  onMount(() => { traduz = verPt; });
+  onMount(() => { traduz = verPt; if (x.ouvido) tocar(); });
 
   const lacuna = $derived(!!x.f?.includes("___")), emPt = $derived(opcoesEmPortugues(x)), frase = $derived(fraseDe(x));
   const ok = $derived(marcada === x.c), dita = $derived(marcada === null ? "" : x.o[marcada] === NADA ? "nada" : x.o[marcada]);
   /** ouvir antes só quando não entrega a resposta */
-  const podeOuvir = $derived(!!x.f && !lacuna);
+  const podeOuvir = $derived((!!x.f && !lacuna) || !!x.prova || !!x.ouvido);
   // na tradução, o sentido da palavra marcada fica à vista
   const pedacos = $derived.by(() => {
     const i = emPt && x.palavra ? x.pt.toLowerCase().indexOf(x.o[x.c].toLowerCase()) : -1, n = x.o[x.c].length;
@@ -47,10 +49,11 @@
   {#snippet topo()}<p class="px-como">{como}</p>{/snippet}
   {#snippet frente()}
     <div class="px-frente" tabindex="-1">
-      {#if x.pergunta}<p class="v-frase" class:px-situacao={!x.f}>{x.pergunta}</p>{/if}
+      {#if x.pergunta}<p class="v-frase" class:px-situacao={!x.f} lang={x.emPt === false ? LINGUAS[ap.l].tag : undefined}>{x.pergunta}</p>{/if}
       {#if x.f}<Frase {ap} f={x.f} aberta={lacuna} resposta={lacuna ? x.o[x.c] : undefined} palavra={x.palavra} />
       {:else if x.palavra}<Frase {ap} f={x.palavra} classe="px-palavra" />{/if}
-      {#if podeOuvir}<button class="px-ouve" onclick={() => tocar()}><Icone nome="som" tamanho={22} />Ouvir</button>{/if}
+      {#if x.ouvido}<BotaoOuvir ontocar={() => tocar()} />
+      {:else if podeOuvir}<button class="px-ouve" onclick={() => tocar()}><Icone nome="som" tamanho={22} />{x.prova ? "Ouvir a fala" : "Ouvir"}</button>{/if}
       {#if lacuna}{#if traduz}<p class="v-traducao" role="status">{x.pt}</p>{:else}<button class="v-elo" onclick={() => (traduz = true)}>Em português</button>{/if}{/if}
     </div>
   {/snippet}
@@ -58,7 +61,7 @@
     <div class="px">
       <Frase {ap} f={x.f ?? frase} resposta={lacuna ? x.o[x.c] : undefined} palavra={x.palavra} />
       <p class="v-traducao">{pedacos[0]}{#if pedacos[1]}<b>{pedacos[1]}</b>{/if}{pedacos[2]}</p>
-      <p class="px-porque">{x.e}</p>
+      {#if x.e}<p class="px-porque">{x.e}</p>{/if}
       {#if x.par?.t}
         {@const par = x.par}
         <button class="px-par" onclick={() => void ouvir(par.a, par.f ?? par.t!)} aria-label="Ouvir: {par.f ?? par.t}">

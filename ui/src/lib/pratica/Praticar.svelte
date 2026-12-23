@@ -28,25 +28,28 @@
   import Legendas from "./Legendas.svelte";
   import Candidatos from "./Candidatos.svelte";
   import Licao from "./Licao.svelte";
+  import LicaoPronta from "./LicaoPronta.svelte";
   import Nivelamento from "./Nivelamento.svelte";
   import BancoErros from "./BancoErros.svelte";
   import ConversaIa from "./ConversaIa.svelte";
   import RevisaoTema from "./RevisaoTema.svelte";
   import { candidatos, errosPendentes } from "./armazem";
   import { CHAVE_FILTROS, gruposDaLingua, lerFiltros, type Grupo, passa as passaFiltro, placar, recomendar, resumoPorExercicio, type Cartao, type Feito, type Filtro } from "./catalogo";
+  import { licaoDeAgora, type LicaoDeAgora } from "./licaoDeAgora";
   import { proximoPasso } from "./passos";
   import { temChaveIa } from "../idioma/ia";
 
-  let { pedido = null, ontrilha, onler }: { pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" | "ler" } | null; ontrilha?: () => void; onler?: () => void } = $props();
+  let { pedido = null, ontrilha, onler, onhoje }: { /** aberto pelo Hoje: a volta é para lá */ onhoje?: () => void; pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" | "ler" } | null; ontrilha?: () => void; onler?: () => void } = $props();
   const inicial = untrack(() => pedido);
   let aberto = $state<{ ex: string; arg?: string } | null>(inicial ? { ...inicial } : null);
   let vindoDaTrilha = $state(!!inicial && inicial.de !== "hoje" && inicial.de !== "ler");
   // o exercício aberto pelo leitor (Recontar este texto) volta para o texto
   let vindoDoLer = $state(!!inicial && inicial.de === "ler");
+  let vindoDoHoje = $state(!!inicial && inicial.de === "hoje");
   // o exercício aberto pela Trilha volta para a Trilha (e o botão diz isso)
   const origem = $state<{ rotulo: string; proximo?: () => Promise<{ nome: string; ir: () => void } | null> }>({ rotulo: "Praticar" });
   $effect(() => {
-    origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : vindoDoLer && onler ? "Texto" : "Praticar";
+    origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : vindoDoLer && onler ? "Texto" : vindoDoHoje && onhoje ? "Hoje" : "Praticar";
     origem.proximo = vindoDaTrilha ? async () => {
       const x = await proximoPasso([aberto?.ex, aberto?.arg].filter(Boolean).join("/"));
       return x && { nome: x.nome, ir: () => abrir(x.ex, x.arg) };
@@ -59,10 +62,11 @@
   let destaquesHoje = $state(0);
   let resumo = $state<Map<string, Feito> | null>(null);
   let todos = $state.raw<Grupo[]>([]);
+  let licao = $state.raw<LicaoDeAgora | null>(null);
 
   async function atualizar() {
-    [todos, pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
-      gruposDaLingua(), errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorExercicio(), destaquesVencidos().then((l) => l.length),
+    [licao, todos, pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
+      licaoDeAgora().catch(() => null), gruposDaLingua(), errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorExercicio(), destaquesVencidos().then((l) => l.length),
     ]);
   }
   onMount(atualizar);
@@ -78,7 +82,8 @@
     if (antes) { aberto = antes; scrollTo(0, 0); return; }
     if (vindoDaTrilha && ontrilha) { ontrilha(); return; }
     if (vindoDoLer && onler) { onler(); return; }
-    aberto = null; vindoDaTrilha = false; vindoDoLer = false; void atualizar();
+    if (vindoDoHoje && onhoje) { onhoje(); return; }
+    aberto = null; vindoDaTrilha = false; vindoDoLer = false; vindoDoHoje = false; void atualizar();
     void tick().then(() => scrollTo(0, altura));
   }
 
@@ -115,7 +120,8 @@
 {#if aberto}
   {#key vez}
   <div>
-    {#if aberto.ex === "ditado"}<Ditado onvoltar={voltar} />
+    {#if aberto.ex === "pronta"}<LicaoPronta capacidade={aberto.arg} onvoltar={voltar} onabrir={abrirDe} />
+    {:else if aberto.ex === "ditado"}<Ditado onvoltar={voltar} />
     {:else if aberto.ex === "reconstruir"}<Reconstruir onvoltar={voltar} />
     {:else if aberto.ex === "destaques"}<Destaques onvoltar={voltar} />
     {:else if aberto.ex === "432"}<QuatroTresDois onvoltar={voltar} />
@@ -148,7 +154,10 @@
     <!-- o título visível é o da área, em cima das abas -->
     <h2 class="so-leitor">Praticar</h2>
 
-    {#if recomendado}
+    {#if licao}
+      <button class="v-destaque" onclick={() => abrir("pronta", licao!.capacidade.id)}>
+        <strong>{licao.capacidade.titulo}</strong><span>{licao.passo ? `Você parou no ${licao.passo} de ${licao.total}` : `Ouvir, montar, completar e falar. Cerca de ${licao.minutos ?? 5} min`}</span><b class="ir">{licao.passo ? "Continuar a lição" : "Começar a lição"}</b></button>
+    {:else if recomendado}
       <button class="v-destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
         <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto}. {recomendado.c.min} min</span><b class="ir">Começar</b></button>
     {/if}

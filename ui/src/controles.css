@@ -220,7 +220,9 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 
 /* a frase dentro do cartão, no tamanho da do estudo */
-.v-ex .cartao .v-frase { font-size: clamp(24px, 7.6vw, 31px); line-height: 1.22; font-weight: 660; letter-spacing: -0.018em; }
+/* --n é o tamanho da frase (Mesa.svelte): "Good morning!" enche o cartão, a comprida cabe inteira */
+.v-ex .cartao .v-frase { --maior: 42px; font-size: min(clamp(24px, calc(var(--maior) + 3px - var(--n, 60) * 0.21px), var(--maior)), max(24px, calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
+@media (max-width: 22.5em) { .v-ex .cartao .v-frase { --maior: 34px; } }
 .v-ex .cartao .v-frase.longa { font-size: 21px; line-height: 1.5; }
 .v-ex .cartao .v-apoio, .v-ex .cartao .v-traducao { font-size: 16px; }
 /* escrever no pé: o campo e o conferir formam um bloco só */
@@ -242,7 +244,7 @@ button.v-fala { cursor: pointer; }
 /* gravar: o botão redondo do pé, o objeto dos exercícios de falar */
 .v-grava { justify-self: center; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--marca); color: var(--marca-tinta); cursor: pointer; }
 .v-grava .v-parar { width: 26px; height: 26px; border-radius: 6px; }
-.v-grava-rotulo { margin: -2px 0 0; text-align: center; font-size: 15px; font-weight: 640; color: var(--grafite); }
+.v-grava-rotulo { justify-self: center; margin: -2px 0 0; text-align: center; font-size: 15px; font-weight: 640; color: var(--grafite); }
 /* já gravou: o próximo passo é outro, e o microfone deixa de ser o botão cheio */
 .v-grava.feita { background: var(--superficie-2); color: var(--tinta); }
 /* vazio: uma peça grande, vazada como tudo que falta fazer, uma frase e uma ação */
@@ -259,7 +261,22 @@ button.v-fala { cursor: pointer; }
 /* no computador, as áreas de lista usam a largura: o cartão no alto e as listas em duas colunas */
 @media (min-width: 68.75em) {
   .v-ex .mesa .pe :is(.v-grande, .v-contorno, .v-quieto) { max-width: none; }
+  /* o botão principal, do tamanho do "Mostrar resposta" do estudo, com o som ao lado */
+  .v-ex .mesa .pe > .v-grande { justify-self: center; width: auto; min-width: 300px; }
+  .v-ex .mesa .pe:has(> .extra) { display: flex; justify-content: center; }
   .v-ex .mesa .pe .v-par { grid-template-columns: 1fr 1fr; }
+  .v-ex .cartao .v-frase { font-size: min(clamp(30px, calc(66px - var(--n, 60) * 0.32px), 58px), max(30px, 7.2dvh)); line-height: 1.12; }
+  .v-ex .cartao .v-frase.longa { font-size: 26px; line-height: 1.45; }
+  .v-ex .cartao .v-traducao { font-size: 19px; }
+  .v-ex .mesa .px-como { font-size: 18px; }
+  /* três respostas curtas, lado a lado, como as notas do estudo */
+  .v-ex .mesa .v-ops.curtas { max-width: none; }
+  .v-ex .mesa .v-ops.curtas > button { padding: 12px 24px; font-size: 21px; line-height: 1.2; text-wrap: balance; }
+  .v-ex .mesa .v-ops.curtas kbd { position: absolute; inset: 6px 10px auto auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 14px; line-height: 1.2; color: var(--grafite); }
+  .v-ex .mesa .v-ops.curtas.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v-ex .mesa .v-ops.curtas.tres > button { min-height: 72px; }
+  .v-ex .mesa .v-ops.curtas.tres > button:first-child { border-radius: 20px 6px 6px 20px; }
+  .v-ex .mesa .v-ops.curtas.tres > button:last-child { border-radius: 6px 20px 20px 6px; }
   .v-pagina.ler > *, .v-pagina.praticar > *, .v-pagina.trilha > * { max-width: 1040px; }
   .v-pagina.ler .textos, .v-pagina.praticar .v-secoes, .v-pagina.trilha .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
   .v-destaque { min-height: 190px; padding: 28px 80px 28px 32px; }

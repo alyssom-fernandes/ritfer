@@ -1,130 +1,270 @@
 <!--
-  Ritfer: a Trilha, uma sequência de capacidades ("consigo me apresentar", "consigo pedir no
-  café"...). Cada capacidade tem passos (um diálogo, um contraste, uma fala, uma história) e só
-  conta como dominada com evidência: 80% de acerto nas últimas tentativas de cada passo. A
-  trilha é aberta: dá para pular para qualquer capacidade.
+  A Trilha: as capacidades da língua em ordem ("pedir comida e bebida", "contar o meu dia"…), por nível. A de agora
+  é um cartão com a lição pronta; tocar em outra põe o cartão no lugar dela, e nada fica trancado. No computador, os
+  exercícios e o texto da capacidade escolhida ficam ao lado. A peça de cada uma só enche com prova: 80% de acerto
+  nas últimas tentativas de cada exercício.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Dica from "../Dica.svelte";
-  import Icone from "../Icone.svelte";
+  import { appConhece, cobertura, conhecimento, type Conhecimento } from "../idioma/conhecidas";
   import { lingua } from "../lingua/atual.svelte";
+  import { textos } from "../lingua/conteudo";
   import NaLingua from "../lingua/NaLingua.svelte";
-  import { capacidades, type Capacidade, type Passo } from "./conteudo";
-  import { destinoDoPasso, estadosDaTrilha, nomeDoPasso, nomesDosPassos, passoNaLingua, primeiroAberto, TIPO } from "./passos";
+  import { teclado } from "../lingua/exercicios/tela";
   import { registrarMarco } from "../marcos";
+  import { capacidades, NIVEIS, NOME_NIVEL, type Capacidade, type Nivel, type Passo } from "./conteudo";
   import { feito, PONTOS, type EstadoPasso } from "./dominio";
+  import { corridoDe } from "./leitura";
+  import type { Bloco } from "./licao";
+  import { licaoDeAgora, passadoDe, type LicaoDeAgora } from "./licaoDeAgora";
+  import { destinoDoPasso, nomeDoPasso, nomesDosPassos, passoNaLingua, TIPO } from "./passos";
 
   let { onabrir }: { onabrir: (ex: string, arg?: string) => void } = $props();
-  let caps = $state<Capacidade[]>([]);
-  let estados = $state<Map<string, EstadoPasso[]>>(new Map());
-  let nomes = $state<Map<string, string>>(new Map());
-  let aberta = $state<string | null>(null);
-  let erro = $state("");
+  type Texto = Awaited<ReturnType<typeof textos>>[number];
+  let caps = $state.raw<Capacidade[]>([]), estados = $state.raw<Map<string, EstadoPasso[]>>(new Map()), nomes = $state.raw<Map<string, string>>(new Map());
+  let lista = $state.raw<Texto[]>([]), saber = $state.raw<Conhecimento | null>(null), agora = $state.raw<LicaoDeAgora | null>(null);
+  let aberta = $state<string | null>(null), abertos = $state<Partial<Record<Nivel, boolean>>>({}), erro = $state(""), mudou = $state(false);
+  const larga = matchMedia("(min-width: 68.75em)");
+  let aoLado = $state(larga.matches);
 
-  onMount(async () => {
-    try {
-      const [cs, ns] = await Promise.all([capacidades(), nomesDosPassos()]);
-      caps = cs;
-      nomes = ns;
-      estados = await estadosDaTrilha(cs);
-      const ests = cs.map((c) => estados.get(c.id) ?? []);
-      // marco real: a primeira vez que cada capacidade aparece com todos os passos feitos
-      cs.forEach((c, n) => { if (ests[n].length && ests[n].every(feito)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`); });
-      // de volta de um passo: a mesma capacidade aberta e a mesma altura da página
-      const g = guardada();
-      aberta = g && cs.some((c) => c.id === g.aberta) ? g.aberta : cs.find((c) => !(ests[cs.indexOf(c)].every(feito)))?.id ?? null;
-      if (g) { sessionStorage.removeItem(CHAVE); await tick(); scrollTo(0, g.altura); }
-    } catch (e) { erro = (e as Error).message; }
-  });
-
-  const rotulo = (p: Passo) => nomeDoPasso(p, nomes);
   const CHAVE = "ritfer:trilha-onde";
-  function guardada(): { aberta: string; altura: number } | null {
-    try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; }
+  function guardada(): { aberta: string; altura: number } | null { try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; } }
+  onMount(() => {
+    const troca = () => (aoLado = larga.matches);
+    larga.addEventListener("change", troca);
+    void abrir();
+    return () => larga.removeEventListener("change", troca);
+  });
+  async function abrir() {
+    try {
+      const cs = await capacidades(), [ns, h, tx] = await Promise.all([nomesDosPassos(), passadoDe(cs), textos(lingua.id)]);
+      const l = await licaoDeAgora(h), g = guardada();
+      nomes = ns; estados = h.estados; lista = tx; agora = l;
+      // marco real: a primeira vez que cada capacidade aparece com todos os exercícios feitos
+      for (const c of cs) if (firme(c)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`);
+      const qual = cs.find((c) => c.id === g?.aberta) ?? l?.capacidade ?? cs[0];
+      aberta = qual?.id ?? null; abertos = qual ? { [qual.nivel]: true } : {};
+      caps = cs;
+      await tick();
+      // de volta de um exercício, a mesma altura; senão, o cartão da lição à vista
+      if (g) { sessionStorage.removeItem(CHAVE); scrollTo(0, g.altura); }
+      else { const e = document.querySelector(".licao"), b = e?.getBoundingClientRect(); if (b && b.bottom > innerHeight - 70) e!.scrollIntoView({ block: "center" }); }
+      saber = await conhecimento().catch(() => null);
+    } catch (e) { erro = (e as Error).message; }
   }
-  function abrirPasso(p: Passo, c: Capacidade) {
-    try { sessionStorage.setItem(CHAVE, JSON.stringify({ aberta: c.id, altura: scrollY })); } catch { /* volta ao topo */ }
-    onabrir(...destinoDoPasso(p, c));
+  const de = (c: Capacidade) => estados.get(c.id) ?? [];
+  const firme = (c: Capacidade) => c.passos.length > 0 && c.passos.every((_, k) => feito(de(c)[k]));
+  const comecou = (c: Capacidade) => de(c).some((e) => e && e !== "nao-iniciado");
+  const niveis = $derived(NIVEIS.map((n) => ({ n, caps: caps.filter((c) => c.nivel === n) })).filter((x) => x.caps.length));
+  const escolhida = $derived(caps.find((c) => c.id === aberta) ?? null);
+
+  const guardar = () => { try { sessionStorage.setItem(CHAVE, JSON.stringify({ aberta, altura: scrollY })); } catch { /* volta ao topo */ } };
+  function comecar(c: Capacidade) { guardar(); onabrir("pronta", c.id); }
+  function abrirPasso(p: Passo, c: Capacidade) { guardar(); onabrir(...destinoDoPasso(p, c)); }
+  /** O cartão muda de lugar, mas a linha tocada não sai de debaixo do dedo. */
+  async function escolher(c: Capacidade, linha: HTMLElement) {
+    const antes = linha.getBoundingClientRect().top;
+    mudou = true; aberta = c.id;
+    await tick();
+    const e = document.querySelector<HTMLElement>(".licao");
+    if (!e) return;
+    scrollBy(0, e.getBoundingClientRect().top - antes);
+    const b = e.getBoundingClientRect(), pe = innerHeight - (aoLado ? 24 : 96);
+    if (b.bottom > pe) scrollBy({ top: Math.min(b.bottom - pe, b.top - 70), behavior: "smooth" });
+    e.querySelector<HTMLElement>(".v-ir")?.focus({ preventScroll: true });
   }
-  // o estado diz também o que falta para o passo contar
-  const FALTA: Record<Passo["tipo"], string> = {
-    dialogo: "conta quando 8 em cada 10 falas saem", situacao: "conta com 8 em cada 10 respostas no jeito comum", contraste: "conta com 5 respostas ou mais e 80% certas",
-    fala: "conta quando você consegue responder", texto: "conta quando você acerta 70% das perguntas", proprio: "conta com 6 respostas ou mais e 80% certas",
-  };
-  function estadoDe(p: Passo, e: EstadoPasso | undefined): string {
-    if (e === "dominado") return "dominado";
-    if (e === "proficiente") return "firme";
-    if (e === "familiar") return `quase lá: ${FALTA[p.tipo]}`;
-    if (e === "tentou") return `começado: ${FALTA[p.tipo]}`;
-    return "não começado";
+  /** as setas andam pelas capacidades à vista */
+  function andar(e: KeyboardEvent) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const l = [...document.querySelectorAll<HTMLElement>(".caminho .nivel, .caminho .linha, .caminho .v-ir")], i = l.indexOf(document.activeElement as HTMLElement);
+    if (i < 0) return;
+    e.preventDefault(); l[Math.min(l.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
   }
-  const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every(feito)).length);
-  /** o próximo passo: o primeiro que ainda não está firme, na ordem da trilha */
-  const proximo = $derived(estados.size ? primeiroAberto(caps, estados) : null);
+
+  const PARTES: { nome: string; blocos: Bloco[] }[] = [{ nome: "Ouvir", blocos: ["aquecer", "ouvir"] }, { nome: "Montar", blocos: ["montar"] }, { nome: "Completar", blocos: ["notar"] }, { nome: "Falar", blocos: ["falar", "fechar"] }];
+  /** a lição que ficou pela metade hoje, se for a desta capacidade */
+  const meia = $derived(agora?.passo && agora.capacidade.id === aberta ? agora : null);
+  const parteDeAgora = $derived(meia ? PARTES.findIndex((p) => p.blocos.includes(meia.bloco!)) : -1);
+  const tempo = $derived(`Cerca de ${agora?.minutos ?? 5} min`);
+  const rotulo = (p: Passo) => nomeDoPasso(p, nomes);
+  const ESTADO: Record<EstadoPasso, string> = { dominado: "dominado", proficiente: "firme", familiar: "quase lá", tentou: "começado", "nao-iniciado": "" };
   const cheio = (e: EstadoPasso | undefined) => (e === "tentou" ? 25 : PONTOS[e ?? "nao-iniciado"]);
+  /** o texto da capacidade: o primeiro que ainda não foi lido */
+  const paraLer = $derived.by(() => {
+    if (!escolhida) return null;
+    const l = escolhida.passos.map((p, k) => ({ p, e: de(escolhida)[k] })).filter((x) => x.p.tipo === "texto"), x = l.find((y) => !feito(y.e)) ?? l[0];
+    const t = x && lista.find((y) => x.p.tipo === "texto" && y.id === x.p.id);
+    if (!t) return null;
+    const corrido = corridoDe(t).replace(/\s+/g, " "), trecho = corrido.length <= 130 ? corrido : `${corrido.slice(0, 130).replace(/[\s,;:]+\S*$/, "")}…`;
+    return { p: x.p, t, trecho, pct: saber && appConhece(saber) ? Math.round(cobertura(corrido, saber).pct) : null };
+  });
+  const exercicios = $derived(escolhida ? escolhida.passos.map((p, k) => ({ p, e: de(escolhida)[k] })).filter((x) => !(aoLado && x.p === paraLer?.p)) : []);
 </script>
+
+<svelte:window onkeydown={(e) => teclado(e, { enter: escolhida && !document.querySelector("dialog[open]") ? () => comecar(escolhida!) : undefined })} />
+
+{#snippet avulsos(c: Capacidade)}
+  <ul class="passos">
+    {#each exercicios as x, k (k)}
+      <li><button onclick={() => abrirPasso(x.p, c)}>
+        <i class="gota" class:toda={x.e === "dominado"} style:--p="{cheio(x.e)}%" aria-hidden="true"></i>
+        <span><b lang={passoNaLingua(x.p) ? lingua.id : undefined}>{#if passoNaLingua(x.p)}<NaLingua t={rotulo(x.p)} />{:else}{rotulo(x.p)}{/if}</b><small>{TIPO[x.p.tipo]}{x.e && ESTADO[x.e] ? `, ${ESTADO[x.e]}` : ""}</small></span>
+      </button></li>
+    {/each}
+  </ul>
+{/snippet}
+{#snippet comoConta()}<Dica rotulo="Quando um exercício fica firme" texto="A peça enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais e inteira quando isso se repete em outro dia. A capacidade fica firme quando todos os exercícios dela ficam." />{/snippet}
 
 <div class="v-pagina trilha">
   <h2 class="so-leitor">Trilha</h2>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
-  {#if proximo && estados.size}
-    <button class="v-destaque" onclick={() => abrirPasso(proximo.p, proximo.c)}><strong lang={passoNaLingua(proximo.p) ? lingua.id : undefined}>{#if passoNaLingua(proximo.p)}<NaLingua t={rotulo(proximo.p)} />{:else}{rotulo(proximo.p)}{/if}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span><b class="ir">Começar</b></button>
-  {/if}
-  <h2 class="com-dica">{dominadas ? "O que você já consegue" : "O que você vai conseguir"} <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
-  {#if caps.length}
-    <!-- a trilha inteira de uma vez: cada peça é uma capacidade -->
-    <div class="resumo"><strong>{dominadas || caps.length}</strong><span>{dominadas ? `de ${caps.length} capacidades firmes` : "capacidades para construir"}</span></div>
-    <div class="todas" aria-hidden="true">{#each caps as c (c.id)}{@const es = estados.get(c.id) ?? []}<i class="peca" class:feita={c.passos.length > 0 && es.filter(feito).length === c.passos.length} class:meio={es.some(feito)}></i>{/each}</div>
-  {/if}
-  <ol class="caps">
-    {#each caps as c (c.id)}
-      {@const es = estados.get(c.id) ?? []}
-      <li class="cap">
-        <button class="cabeca" onclick={() => (aberta = aberta === c.id ? null : c.id)} aria-expanded={aberta === c.id}>
-          <span class="dentro"><b>{c.titulo}</b><em>{c.nivel}, {es.filter(feito).length} de {c.passos.length} passos firmes</em></span>
-          <span class="pecas" aria-hidden="true">{#each c.passos as _, k (k)}<i style:--p="{cheio(es[k])}%" class:toda={es[k] === "dominado"}></i>{/each}</span>
-        </button>
-        {#if aberta === c.id}
-          <ul class="passos">
-            {#each c.passos as p, k (k)}
-              <li><button class="passo" onclick={() => abrirPasso(p, c)}>
-                <span class="pecas" aria-hidden="true"><i style:--p="{cheio(es[k])}%" class:toda={es[k] === "dominado"}></i></span>
-                <span class="dentro"><b lang={passoNaLingua(p) ? lingua.id : undefined}>{#if passoNaLingua(p)}<NaLingua t={rotulo(p)} />{:else}{rotulo(p)}{/if}</b><em>{TIPO[p.tipo]}, {estadoDe(p, es[k])}</em></span>
-                <Icone nome="seta" tamanho={18} />
-              </button></li>
-            {/each}
-          </ul>
+  <div class="lados">
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="caminho" onkeydown={andar}>
+      {#each niveis as { n, caps: doNivel } (n)}
+        {@const firmes = doNivel.filter(firme).length}
+        <section>
+          <h3><button class="nivel" aria-expanded={!!abertos[n]} onclick={() => (abertos = { ...abertos, [n]: !abertos[n] })}>
+            <b>{n}</b><span>{NOME_NIVEL[n]}</span><span class="so-leitor">, {firmes} de {doNivel.length} capacidades firmes</span>
+            <i class="fita" aria-hidden="true">{#each doNivel as c (c.id)}<i class="peca" class:cheia={firme(c)} class:meio={!firme(c) && comecou(c)}></i>{/each}</i>
+          </button></h3>
+          {#if abertos[n]}
+            <ol>
+              {#each doNivel as c, k (c.id)}
+                <li>
+                  {#if c.id === aberta}
+                    <article class="licao" class:pousa={mudou} aria-labelledby="licao-{c.id}">
+                      <h4 id="licao-{c.id}">{c.titulo}</h4>
+                      <p>{meia ? `Você parou no ${meia.passo} de ${meia.total}` : firme(c) ? `Já está firme. ${tempo}` : tempo}</p>
+                      <ol class="partes" aria-label="O que tem na lição">
+                        {#each PARTES as p, j (p.nome)}<li><i class="peca" class:cheia={j < parteDeAgora} class:agora={j === parteDeAgora} aria-hidden="true"></i>{p.nome}</li>{/each}
+                      </ol>
+                      <button class="v-ir" aria-describedby="licao-{c.id}" onclick={() => comecar(c)}>{meia ? "Continuar a lição" : "Começar a lição"} <kbd>Enter</kbd></button>
+                    </article>
+                    {#if !aoLado}
+                      <details class="escolher"><summary>Escolher um exercício</summary>{@render avulsos(c)}</details>
+                    {/if}
+                  {:else}
+                    <button class="linha" class:firme={firme(c)} onclick={(e) => void escolher(c, e.currentTarget)}>
+                      <i class="peca" class:cheia={firme(c)} class:meio={!firme(c) && comecou(c)} style:--g="{[9, -7, 12, -10, 6][k % 5]}deg" aria-hidden="true"></i><span>{c.titulo}</span>{#if firme(c)}<span class="so-leitor">, firme</span>{:else if comecou(c)}<span class="so-leitor">, começada</span>{/if}
+                    </button>
+                  {/if}
+                </li>
+              {/each}
+            </ol>
+          {/if}
+        </section>
+      {/each}
+    </div>
+    {#if aoLado && escolhida}
+      <aside aria-label="Exercícios de “{escolhida.titulo}”">
+        <div>
+          <h3 class="com-dica">Exercícios {@render comoConta()}</h3>
+          {@render avulsos(escolhida)}
+        </div>
+        {#if paraLer}
+          <button class="texto" onclick={() => abrirPasso(paraLer!.p, escolhida!)}>
+            <b lang={lingua.id}><NaLingua t={paraLer.t.titulo} /></b>
+            <span lang={lingua.id}><NaLingua t={paraLer.trecho} /></span>
+            <small>{paraLer.t.n.toLocaleString("pt-BR")} {lingua.id === "ja" ? "letras" : "palavras"}{paraLer.pct === null ? "" : `, você conhece ${paraLer.pct}%`}</small>
+          </button>
         {/if}
-      </li>
-    {/each}
-  </ol>
+      </aside>
+    {/if}
+  </div>
 </div>
 
 <style>
-  .resumo { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 14px; font-size: 17px; font-weight: 640; }
-  .resumo strong { font-size: 60px; line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
-  .todas { display: grid; grid-template-columns: repeat(15, minmax(0, 17px)); gap: 6px; margin-bottom: 18px; }
-  .todas .peca { width: auto; height: auto; aspect-ratio: 17 / 24; border-width: 2px; border-radius: 4.5px; border-color: var(--campo); transform: none; }
-  .todas .meio { border-color: var(--peca); }
-  .todas .feita { background: var(--peca); border-color: var(--peca); }
-  .caps, .passos { list-style: none; margin: 0; padding: 0; }
-  .cap { border-bottom: 1px solid var(--linha); }
-  .cabeca, .passo { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 0; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
-  .cabeca { min-height: 84px; }
-  .dentro { flex: 1; min-width: 0; }
-  .dentro b { display: block; font-size: 18px; line-height: 1.25; font-weight: 660; text-wrap: balance; }
-  .dentro em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: var(--grafite); }
-  .passos { padding: 0 0 12px 8px; }
-  .passo { min-height: 58px; padding: 8px 0; }
-  .passo b { font-size: 16px; font-weight: 600; }
-  .passo em { margin-top: 1px; }
-  .passo :global(.icone) { color: var(--grafite); }
-  .pecas { flex: none; display: flex; gap: 4px; }
-  .pecas i { width: 13px; height: 18px; border: 1.5px solid var(--grafite); border-radius: 3.5px; background: linear-gradient(var(--grafite), var(--grafite)) 0 100% / 100% var(--p) no-repeat; }
-  .pecas .toda { background: var(--marca); border-color: var(--marca); }
-  @media (hover: hover) { .cabeca:hover, .passo:hover { background: var(--ritmo-suave); } }
-  @media (max-width: 21.9em) { .cabeca .pecas { gap: 3px; } .cabeca .pecas i { width: 10px; height: 14px; } }
+  h3, h4, ol, ul { margin: 0; padding: 0; list-style: none; }
+  .nivel { width: 100%; min-height: 56px; padding: 0; display: flex; align-items: baseline; gap: 8px; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .nivel b { align-self: center; font-size: 21px; font-weight: 740; font-stretch: 110%; letter-spacing: -0.015em; }
+  .nivel span { align-self: center; font-size: 16px; font-weight: 500; color: var(--grafite); }
+  section + section { border-top: 1px solid var(--linha); }
+  section:has(ol) { padding-bottom: 14px; }
+  .fita { align-self: center; margin-left: auto; display: flex; gap: 4px; }
+  .peca { border-color: var(--nevoa); }
+  .fita .peca { width: 9px; height: 13px; border-radius: 2.5px; border-width: 1.5px; }
+  .meio { border-color: var(--peca); }
+  .cheia { background: var(--peca); border-color: var(--peca); }
+
+  .linha { width: 100%; min-height: 50px; padding: 6px 0; display: flex; align-items: center; gap: 16px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font: inherit; font-size: 17px; line-height: 1.25; font-weight: 600; text-align: left; cursor: pointer; }
+  .linha .peca { width: 20px; height: 28px; border-radius: 5px; transform: rotate(var(--g)); transition: transform 180ms var(--mola, ease-out); }
+  .linha.firme, .linha:has(.meio) { color: var(--tinta); }
+  .linha .cheia { transform: none; }
+
+  .licao { position: relative; margin: 10px 0 12px; padding: 24px 50px 24px 24px; overflow: hidden; border-radius: 18px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .licao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
+  .licao h4 { font-size: 33px; line-height: 1.06; font-weight: 750; font-stretch: 110%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+  .licao p { margin: 10px 0 0; font-size: 16px; line-height: 1.35; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
+  .partes { margin-top: 22px; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 20px; }
+  .partes li { display: grid; gap: 9px; font-size: 15px; font-weight: 600; }
+  .partes .peca { width: 20px; height: 28px; border-radius: 5px; border-color: var(--dobra); }
+  .partes .cheia { background: var(--dobra); }
+  .partes .agora { background: var(--ir); border-color: var(--ir); transform: rotate(12deg); }
+  .v-ir { width: 100%; min-height: 56px; margin-top: 24px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 13px; background: var(--ir); color: var(--ir-texto); font: inherit; font-size: 18px; font-weight: 720; cursor: pointer; }
+  .v-ir:active { transform: scale(0.985); }
+  .v-ir:focus-visible { outline: 3px solid var(--dobra); outline-offset: 3px; }
+  .v-ir kbd { display: none; }
+
+  .escolher { margin: 0 0 12px; }
+  .escolher summary { min-height: 48px; display: flex; align-items: center; font-size: 16px; font-weight: 660; color: var(--grafite); cursor: pointer; list-style: none; }
+  .escolher summary::-webkit-details-marker { display: none; }
+  .escolher summary::after { content: ""; width: 8px; height: 8px; margin: -4px 0 0 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 180ms; }
+  .escolher[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+
+  .passos button { width: 100%; min-height: 56px; padding: 7px 0; display: flex; align-items: center; gap: 14px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .passos b { display: block; font-size: 16px; line-height: 1.28; font-weight: 620; text-wrap: pretty; }
+  .passos small, .texto small { display: block; margin-top: 1px; font-size: 14px; color: var(--grafite); }
+  .gota { flex: none; width: 13px; height: 18px; border: 1.5px solid var(--grafite); border-radius: 3.5px; background: linear-gradient(var(--grafite), var(--grafite)) 0 100% / 100% var(--p) no-repeat; }
+  .gota.toda { background: var(--peca); border-color: var(--peca); }
+
+  @media (hover: hover) {
+    .linha:hover, .nivel:hover b, .passos button:hover b { color: var(--tinta); }
+    .linha:hover .peca:not(.cheia) { transform: none; border-color: var(--grafite); }
+    .linha:hover, .passos button:hover { background: var(--ritmo-suave); box-shadow: -8px 0 0 var(--ritmo-suave), 8px 0 0 var(--ritmo-suave); }
+    .texto:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pousa { animation: pousa 220ms cubic-bezier(0.2, 0.8, 0.25, 1); }
+    @keyframes pousa { from { transform: translateY(-6px) scale(0.985); opacity: 0.4; } }
+  }
+  @media (max-width: 22.5em) { .licao { padding: 20px 42px 20px 18px; } .licao h4 { font-size: 28px; } .partes { gap: 8px 13px; } .partes li { font-size: 14px; } .fita { gap: 3px; } .fita .peca { width: 7px; height: 10px; } }
+
+  /* no computador: o caminho à esquerda e, ao lado, o que a capacidade escolhida tem dentro */
+  @media (min-width: 68.75em) {
+    .trilha > .lados { max-width: none; display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr); gap: clamp(36px, 4.6vw, 76px); align-items: start; }
+    .nivel { min-height: 48px; }
+    .linha { min-height: 44px; padding: 4px 0; font-size: 16.5px; }
+    .licao { padding: 28px 58px 28px 30px; }
+    .licao::after { clip-path: polygon(calc(100% - 28px) 0, 100% 0, 100% 100%, calc(100% - 14px) 100%); }
+    .licao h4 { font-size: 40px; }
+    .partes { gap: 8px 20px; }
+    .partes li { display: flex; align-items: center; gap: 8px; }
+    .partes .peca { width: 18px; height: 25px; }
+    .v-ir { width: auto; min-height: 52px; padding: 0 22px; font-size: 17px; }
+    .v-ir kbd { display: inline-block; background: color-mix(in srgb, var(--ir-texto) 12%, transparent); color: inherit; }
+    aside { position: sticky; top: 28px; display: grid; gap: 30px; }
+    aside h3 { margin-bottom: 6px; font-size: 17px; font-weight: 700; }
+    .passos button { min-height: 50px; padding: 5px 0; }
+    .texto { padding: 0; display: grid; gap: 8px; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+    .texto b { font-size: 17px; font-weight: 700; }
+    .texto span { font-size: 24px; line-height: 1.36; font-weight: 480; letter-spacing: -0.01em; text-wrap: pretty; }
+  }
+  /* cabendo, o botão e as partes ficam na mesma linha */
+  @media (min-width: 90em) {
+    .licao { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; }
+    .licao h4, .licao p { grid-column: 1 / -1; }
+    .licao h4 { font-size: 44px; }
+    .partes { grid-row: 3; grid-column: 2; margin-top: 26px; gap: 8px 16px; }
+    .v-ir { grid-row: 3; grid-column: 1; margin-top: 26px; }
+  }
+  /* com folga de sobra, o texto ganha a coluna dele */
+  @media (min-width: 118em) {
+    .trilha > .lados { grid-template-columns: minmax(0, 820px) minmax(720px, 1100px); }
+    aside { grid-template-columns: minmax(320px, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+    .texto span { font-size: 28px; }
+  }
 </style>

@@ -17,7 +17,7 @@
   import { parar } from "./audio";
   import { revisar, type Achado } from "./regras";
 
-  let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
+  let { id, onvoltar, aoTerminar }: { id?: string; onvoltar: () => void; /** na lição pronta: a conversa fica à vista e o botão segue */ aoTerminar?: () => void } = $props();
 
   type OpcaoRp = NonNullable<NoSituacao["opcoes"]>[number];
   let lista = $state<Situacao[]>([]);
@@ -113,7 +113,7 @@
         <li><button onclick={() => comecar(x)}><span>{x.titulo}</span><small>{feitos.has(x.id) ? "Feito" : x.nivel}</small></button></li>
       {/each}
     </ul>
-  {:else if fim}
+  {:else if fim && !aoTerminar}
     <Fim numero="{boas} de {vezes}" titulo="respostas no jeito comum" certas={boas} total={vezes}>
       {#snippet acoes()}
         <button class="v-grande" onclick={() => comecar(r!)}>Fazer de novo</button>
@@ -141,7 +141,8 @@
         {/each}
       </ol>
       <div class="fixo">
-        {#if opcoes.length}
+        {#if fim}<button class="v-grande" onclick={aoTerminar}>Continuar</button>
+        {:else if opcoes.length}
           <div class="v-ops" role="group" aria-label="O que você diz?">
             {#each opcoes as o (o.t)}<button lang={lingua.id} onclick={() => escolher(o)}>{o.t}</button>{/each}
           </div>

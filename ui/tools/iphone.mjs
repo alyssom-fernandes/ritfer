@@ -65,9 +65,11 @@ try {
   await req("POST", `${S}/timeouts`, { pageLoad: 120000, script: 60000, implicit: 0 });
   await item("abre do zero", async () => { await req("POST", `${S}/url`, { url: URL0 }); await achar("Começar do zero", 90); await conferir("01-boas-vindas"); });
   await item("primeiras perguntas", async () => { await tocar("Começar do zero"); await conferir("02-objetivo"); await tocar("Agora não"); });
-  for (const [t, n] of [["inicio", "03-hoje"], ["ler", "04-linguas"], ["baralhos", "05-baralhos"], ["relatorios", "06-progresso"]]) await item(`tela ${t}`, async () => { await tocar(t); await esperar(1500); await conferir(n); });
+  for (const [t, n] of [["inicio", "03-hoje"], ["baralhos", "05-materias"], ["relatorios", "06-progresso"]]) await item(`tela ${t}`, async () => { await tocar(t); await esperar(1500); await conferir(n); });
+  // quem começa do zero ainda não tem língua: ela se escolhe em "Nova matéria"
+  await item("nova matéria", async () => { await tocar("baralhos"); await tocar("Nova matéria"); await esperar(800); await conferir("04-nova-materia"); await tocar("Fechar"); });
   await item("teclado aberto não esconde o campo", async () => {
-    await tocar("Novo cartão"); await esperar(800);
+    await tocar("Criar cartão"); await esperar(800);
     const e = await js(() => document.querySelector("dialog[open] textarea, dialog[open] [contenteditable=true], textarea, [contenteditable=true]"));
     if (!e) throw new Error("sem campo de texto no novo cartão");
     await req("POST", `${S}/element/${Object.values(e)[0]}/click`); await esperar(1500); foto("07-teclado");

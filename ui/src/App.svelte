@@ -586,7 +586,7 @@
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
+        <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
       {/key}
     {:else if tela.nome === "ajuda"}
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
@@ -728,5 +728,8 @@
   @media (min-width: 68.75em) {
     .topo, .abas-celular { display: none; }
     .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 236px; }
+    /* fazer um exercício é como estudar: a lateral sai, e volta com o "voltar" */
+    .app.com-navegacao:has(:global(.v-ex)) { padding-left: 0; }
+    .app:has(:global(.v-ex)) > :global(nav.coluna) { display: none; }
   }
 </style>

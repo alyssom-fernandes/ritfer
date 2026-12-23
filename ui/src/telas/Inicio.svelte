@@ -20,6 +20,7 @@
   import { navegador, nucleo, type Baralho, type Cartao, type Saude } from "../lib/nucleo";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
+  import { licaoDeAgora, type LicaoDeAgora } from "../lib/pratica/licaoDeAgora";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
@@ -100,6 +101,8 @@
 
   // a sessão do dia continua depois das revisões: uma prática recomendada e os destaques que voltam
   let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(null);
+  /** a lição pronta da língua: com ela, a prática solta não aparece aqui */
+  let licao = $state.raw<LicaoDeAgora | null>(null);
   let destaquesHoje = $state(0);
   // os dias de estudo pelo dia do Anki (cartões ou prática; lib/dias.ts) e a sequência
   let diasEst = $state<Dias | null>(null);
@@ -164,7 +167,8 @@
   }
   onMount(async () => {
     try {
-      const [r, d] = await Promise.all([recomendacaoAgora(!temChaveIa()), destaquesVencidos()]);
+      const [l, r, d] = await Promise.all([licaoDeAgora().catch(() => null), recomendacaoAgora(!temChaveIa()), destaquesVencidos()]);
+      licao = l;
       recomendada = r ? { ex: r.c.ex, titulo: r.c.titulo, min: r.c.min, motivo: r.motivo } : null;
       destaquesHoje = d.length;
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
@@ -559,7 +563,9 @@
           {#if erradosHoje && onbuscar}
             <li><button onclick={() => onbuscar("rated:1:1 -is:suspended")}><span>{erradosHoje === 1 ? "Repassar o que você errou hoje" : `Repassar os ${erradosHoje} que você errou hoje`}</span><Icone nome="seta" tamanho={18} /></button></li>
           {/if}
-          {#if recomendada && onpraticar}
+          {#if licao && onpraticar}
+            <li><button onclick={() => onpraticar("pronta")}><span>{licao.capacidade.titulo}<em>{licao.passo ? `Lição de ${lingua.nome}. Você parou no ${licao.passo} de ${licao.total}` : `Lição de ${lingua.nome}: ouvir, montar e falar`}</em></span><small>uns {licao.minutos ?? 5} min</small></button></li>
+          {:else if recomendada && onpraticar}
             <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
           {/if}
           {#if destaquesHoje && onpraticar}
