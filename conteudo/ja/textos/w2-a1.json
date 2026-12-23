@@ -1,290 +1,2299 @@
 [
-  {
-    "id": "familia-a1-01", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "dialogo",
-    "titulo": "たこなし3個", "titulo_pt": "Três sem polvo", "lugar": "大阪", "nomes": ["麻衣"],
-    "vozes": { "麻衣": "f", "店員": "m" },
-    "paragrafos": [
-      { "q": "店員", "f": [["いらっしゃい！", "Pode chegar!"], ["何個にしましょう？", "Quantos vão ser?"]] },
-      { "q": "麻衣", "f": [["家族は4人です。", "Lá em casa somos quatro."], ["父と母と弟と私です。", "Meu pai, minha mãe, meu irmão e eu."]] },
-      { "q": "店員", "f": [["弟さんは何歳ですか。", "Quantos anos tem o seu irmão?"]] },
-      { "q": "麻衣", "f": [["3歳です。", "Três."]] },
-      { "q": "店員", "f": [["じゃあ、弟さんのは、たこなしにしましょう。", "Então o dele a gente faz sem polvo."], ["小さい子には、たこはかたいですから。", "Para criança pequena, polvo é duro."]] },
-      { "q": "麻衣", "f": [["あの、弟はたこが大好きです。", "Então... o meu irmão adora polvo."], ["たこだけ食べます。", "Ele só come o polvo."]] }
-    ],
-    "palavras": [{ "t": "家族", "pt": "família" }, { "t": "弟", "pt": "irmão mais novo" }, { "t": "何歳", "pt": "quantos anos" }, { "t": "大好き", "pt": "adora" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Mai está fazendo?", "o": ["Comprando takoyaki para a família", "Cozinhando com a mãe", "Procurando o irmão na rua"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "Quantos anos tem o irmão de Mai?", "o": ["Quatro", "Três", "Treze"], "c": 1, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que o takoyaki sem polvo é má ideia?", "o": ["A mãe não come massa", "Fica caro demais para quatro", "O que o menino quer é o polvo"], "c": 2, "onde": 9 }
-    ]
+ {
+  "id": "familia-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "たこなしのたこ焼き",
+  "titulo_pt": "Takoyaki sem polvo",
+  "lugar": "大阪",
+  "nomes": [
+   "麻衣"
+  ],
+  "vozes": {
+   "麻衣": "f",
+   "店員": "m"
   },
-  {
-    "id": "familia-a1-02", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "dialogo",
-    "titulo": "市場の主人", "titulo_pt": "O marido do mercado", "lugar": "金沢", "nomes": ["幸子", "稔"],
-    "vozes": { "隣の人": "f", "幸子": "f", "稔": "m" },
-    "paragrafos": [
-      { "q": "隣の人", "f": [["あら、幸子さん、おはようございます。", "Olha, dona Sachiko, bom dia."], ["こちらはご主人ですか。", "Este é o seu marido?"]] },
-      { "q": "幸子", "f": [["いいえ、息子の稔です。", "Não, é o meu filho, Minoru."]] },
-      { "q": "隣の人", "f": [["えっ、息子さん？", "O quê? Seu filho?"], ["大きいですね。", "Que grandão."]] },
-      { "q": "稔", "f": [["はじめまして。", "Muito prazer."], ["19歳です。", "Tenho 19 anos."]] },
-      { "q": "隣の人", "f": [["じゃあ、ご主人は？", "E o seu marido, então?"]] },
-      { "q": "幸子", "f": [["あそこの魚屋にいます。", "Está ali na peixaria."], ["毎朝います。", "Está lá toda manhã."]] },
-      { "f": [["魚屋の男の人が、大きい声で言います。", "O homem da peixaria fala bem alto."], ["「お母さん、今日はぶりが安いよ！」", "“Mãe, hoje o olho-de-boi está barato!”"]] }
-    ],
-    "palavras": [{ "t": "ご主人", "pt": "seu marido" }, { "t": "息子", "pt": "filho" }, { "t": "魚屋", "pt": "peixaria" }, { "t": "ぶり", "pt": "olho-de-boi" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que as duas mulheres conversam?", "o": ["O preço do peixe", "A família de Sachiko", "A casa nova da vizinha"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quem é Minoru?", "o": ["O marido de Sachiko", "O irmão de Sachiko", "O filho de Sachiko"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Quem é o homem que grita na peixaria?", "o": ["O marido de Sachiko", "O filho da vizinha", "Um freguês de Minoru"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "店員",
+    "f": [
+     [
+      "いらっしゃい！",
+      "Pode chegar!"
+     ],
+     [
+      "何個にしましょう？",
+      "Quantos vão ser?"
+     ]
     ]
+   },
+   {
+    "q": "麻衣",
+    "f": [
+     [
+      "家族は4人です。",
+      "Lá em casa somos quatro."
+     ],
+     [
+      "父と母と弟と私です。",
+      "Meu pai, minha mãe, meu irmão e eu."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "弟さんは何歳ですか。",
+      "Quantos anos tem o seu irmão?"
+     ]
+    ]
+   },
+   {
+    "q": "麻衣",
+    "f": [
+     [
+      "3歳です。",
+      "Três."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "じゃあ、弟さんのは、たこなしにしましょう。",
+      "Então o dele a gente faz sem polvo."
+     ],
+     [
+      "小さい子には、たこはかたいですから。",
+      "Para criança pequena, polvo é duro."
+     ]
+    ]
+   },
+   {
+    "q": "麻衣",
+    "f": [
+     [
+      "あの、弟はたこが大好きです。",
+      "Então... o meu irmão adora polvo."
+     ],
+     [
+      "たこだけ食べます。",
+      "Ele só come o polvo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "家族",
+    "pt": "família"
+   },
+   {
+    "t": "弟",
+    "pt": "irmão mais novo"
+   },
+   {
+    "t": "何歳",
+    "pt": "quantos anos"
+   },
+   {
+    "t": "大好き",
+    "pt": "adora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Mai está fazendo?",
+    "o": [
+     "Comprando takoyaki para a família",
+     "Cozinhando com a mãe",
+     "Procurando o irmão na rua"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos tem o irmão de Mai?",
+    "o": [
+     "Quatro",
+     "Três",
+     "Treze"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o takoyaki sem polvo é má ideia?",
+    "o": [
+     "A mãe não come massa",
+     "Fica caro demais para quatro",
+     "O que o menino quer é o polvo"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "市場の主人",
+  "titulo_pt": "O marido do mercado",
+  "lugar": "金沢",
+  "nomes": [
+   "幸子",
+   "稔"
+  ],
+  "vozes": {
+   "隣の人": "f",
+   "幸子": "f",
+   "稔": "m"
   },
-  {
-    "id": "familia-a1-03", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "dialogo",
-    "titulo": "10冊のカード", "titulo_pt": "Uma carteirinha, dez livros", "lugar": "富山", "nomes": ["凛"],
-    "vozes": { "係の人": "m", "女の人": "f", "凛": "f" },
-    "paragrafos": [
-      { "q": "係の人", "f": [["お子さんのカードですね。", "É a carteirinha da sua filha, certo?"], ["お母さんですか。", "A senhora é a mãe?"]] },
-      { "q": "女の人", "f": [["いいえ、おばです。", "Não, sou a tia."], ["この子は姉の娘です。", "Ela é filha da minha irmã mais velha."]] },
-      { "q": "係の人", "f": [["お名前と年をお願いします。", "Nome e idade, por favor."]] },
-      { "q": "凛", "f": [["凛です。", "Rin."], ["8歳です。", "Tenho 8 anos."]] },
-      { "q": "係の人", "f": [["本は10冊まで借りられます。", "Dá para pegar até dez livros."]] },
-      { "q": "凛", "f": [["じゃあ、10冊！", "Então dez!"]] },
-      { "q": "女の人", "f": [["一人で10冊も読みますか。", "Você lê dez sozinha?"]] },
-      { "q": "凛", "f": [["5冊はおばちゃんのです。", "Cinco são seus, tia."], ["寝る時、読んでください。", "Lê para mim na hora de dormir."]] }
-    ],
-    "palavras": [{ "t": "おば", "pt": "tia" }, { "t": "姉", "pt": "irmã mais velha" }, { "t": "娘", "pt": "filha" }, { "t": "10冊", "pt": "dez livros" }, { "t": "借りられます", "pt": "pode pegar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que estão fazendo?", "o": ["Comprando um livro de presente", "Devolvendo livros atrasados", "Fazendo a carteirinha de uma menina"], "c": 2, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que a mulher é da menina?", "o": ["Tia", "Mãe", "Irmã mais velha"], "c": 0, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que a menina quer dez livros?", "o": ["A mãe pediu cinco", "A tia vai ler metade para ela", "Ela lê dez toda noite"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "隣の人",
+    "f": [
+     [
+      "あら、幸子さん、おはようございます。",
+      "Olha, dona Sachiko, bom dia."
+     ],
+     [
+      "こちらはご主人ですか。",
+      "Este é o seu marido?"
+     ]
     ]
+   },
+   {
+    "q": "幸子",
+    "f": [
+     [
+      "いいえ、息子の稔です。",
+      "Não, é o meu filho, Minoru."
+     ]
+    ]
+   },
+   {
+    "q": "隣の人",
+    "f": [
+     [
+      "えっ、息子さん？",
+      "O quê? Seu filho?"
+     ],
+     [
+      "大きいですね。",
+      "Que grandão."
+     ]
+    ]
+   },
+   {
+    "q": "稔",
+    "f": [
+     [
+      "はじめまして。",
+      "Muito prazer."
+     ],
+     [
+      "19歳です。",
+      "Tenho 19 anos."
+     ]
+    ]
+   },
+   {
+    "q": "隣の人",
+    "f": [
+     [
+      "じゃあ、ご主人は？",
+      "E o seu marido, então?"
+     ]
+    ]
+   },
+   {
+    "q": "幸子",
+    "f": [
+     [
+      "あそこの魚屋にいます。",
+      "Está ali na peixaria."
+     ],
+     [
+      "毎朝います。",
+      "Está lá toda manhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "魚屋の男の人が、大きい声で言います。",
+      "O homem da peixaria fala bem alto."
+     ],
+     [
+      "「お母さん、今日はぶりが安いよ！」",
+      "“Mãe, hoje o olho-de-boi está barato!”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ご主人",
+    "pt": "seu marido"
+   },
+   {
+    "t": "息子",
+    "pt": "filho"
+   },
+   {
+    "t": "魚屋",
+    "pt": "peixaria"
+   },
+   {
+    "t": "ぶり",
+    "pt": "olho-de-boi"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que as duas mulheres conversam?",
+    "o": [
+     "O preço do peixe",
+     "A família de Sachiko",
+     "A casa nova da vizinha"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem é Minoru?",
+    "o": [
+     "O marido de Sachiko",
+     "O irmão de Sachiko",
+     "O filho de Sachiko"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o homem que grita na peixaria?",
+    "o": [
+     "O marido de Sachiko",
+     "O filho da vizinha",
+     "Um freguês de Minoru"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "10冊のカード",
+  "titulo_pt": "Uma carteirinha, dez livros",
+  "lugar": "富山",
+  "nomes": [
+   "凛"
+  ],
+  "vozes": {
+   "係の人": "m",
+   "女の人": "f",
+   "凛": "f"
   },
-  {
-    "id": "familia-a1-04", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "cena",
-    "titulo": "ふたをください", "titulo_pt": "Cadê a tampa", "lugar": "盛岡", "nomes": ["航"],
-    "vozes": { "航": "m" },
-    "paragrafos": [
-      { "f": [["わんこそばの店です。", "Restaurante de wanko soba."], ["航の家族は5人います。", "A família de Wataru tem cinco pessoas."]] },
-      { "f": [["父は50杯でふたをします。", "O pai fecha a tampa com 50 tigelinhas."], ["母は30杯です。", "A mãe, com 30."], ["妹は6歳です。", "A irmãzinha tem 6 anos."], ["15杯でおなかがいっぱいです。", "Com 15 já está cheia."]] },
-      { "f": [["でも、祖父はまだ食べています。", "Mas o avô ainda está comendo."], ["祖父は78歳です。", "Ele tem 78 anos."]] },
-      { "f": [["お店の人は「はい、どんどん」と言います。", "A garçonete diz: “Lá vai, mais uma, mais uma”."], ["そばがまた入ります。", "E cai mais soba."]] },
-      { "q": "航", "f": [["おじいちゃん、もう101杯です。", "Vô, já são 101."], ["ふたはどこですか。", "Cadê a sua tampa?"]] }
-    ],
-    "palavras": [{ "t": "ふた", "pt": "tampa" }, { "t": "祖父", "pt": "avô" }, { "t": "妹", "pt": "irmã mais nova" }, { "t": "おなか", "pt": "barriga" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a família está fazendo?", "o": ["Comendo soba em tigelinhas", "Preparando soba em casa", "Comprando tigelas novas"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quem come 30 tigelinhas?", "o": ["O pai", "A mãe", "A irmã"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Quem come mais na família?", "o": ["O pai, que tem pressa", "Wataru, que conta as tigelas", "O avô, mesmo aos 78 anos"], "c": 2, "onde": 6 }
+  "paragrafos": [
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "お子さんのカードですね。",
+      "É a carteirinha da sua filha, certo?"
+     ],
+     [
+      "お母さんですか。",
+      "A senhora é a mãe?"
+     ]
     ]
+   },
+   {
+    "q": "女の人",
+    "f": [
+     [
+      "いいえ、おばです。",
+      "Não, sou a tia."
+     ],
+     [
+      "この子は姉の娘です。",
+      "Ela é filha da minha irmã mais velha."
+     ]
+    ]
+   },
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "お名前と年をお願いします。",
+      "Nome e idade, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "凛",
+    "f": [
+     [
+      "凛です。",
+      "Rin."
+     ],
+     [
+      "8歳です。",
+      "Tenho 8 anos."
+     ]
+    ]
+   },
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "本は10冊まで借りられます。",
+      "Dá para pegar até dez livros."
+     ]
+    ]
+   },
+   {
+    "q": "凛",
+    "f": [
+     [
+      "じゃあ、10冊！",
+      "Então dez!"
+     ]
+    ]
+   },
+   {
+    "q": "女の人",
+    "f": [
+     [
+      "一人で10冊も読むの？",
+      "Você lê dez sozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "凛",
+    "f": [
+     [
+      "5冊はおばちゃんの。",
+      "Cinco são seus, tia."
+     ],
+     [
+      "寝る時、読んでね。",
+      "Lê para mim na hora de dormir."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "おば",
+    "pt": "tia"
+   },
+   {
+    "t": "姉",
+    "pt": "irmã mais velha"
+   },
+   {
+    "t": "娘",
+    "pt": "filha"
+   },
+   {
+    "t": "10冊",
+    "pt": "dez livros"
+   },
+   {
+    "t": "借りられます",
+    "pt": "pode pegar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que estão fazendo?",
+    "o": [
+     "Comprando um livro de presente",
+     "Devolvendo livros atrasados",
+     "Fazendo a carteirinha de uma menina"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a mulher é da menina?",
+    "o": [
+     "Tia",
+     "Mãe",
+     "Irmã mais velha"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a menina quer dez livros?",
+    "o": [
+     "A mãe pediu cinco",
+     "A tia vai ler metade para ela",
+     "Ela lê dez toda noite"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "cena",
+  "titulo": "ふたはどこ？",
+  "titulo_pt": "Cadê a tampa",
+  "lugar": "盛岡",
+  "nomes": [
+   "航"
+  ],
+  "vozes": {
+   "航": "m"
   },
-  {
-    "id": "familia-a1-05", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "relato",
-    "titulo": "祖母の時計", "titulo_pt": "O relógio da minha avó", "lugar": "鎌倉", "nomes": ["結衣"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["私は結衣です。", "Meu nome é Yui."], ["家は江ノ電の線路の前です。", "Minha casa fica de frente para os trilhos do Enoden, o trenzinho daqui."]] },
-      { "f": [["祖母は91歳です。", "Minha avó tem 91 anos."], ["2階に住んでいます。", "Ela mora no andar de cima."], ["祖母の部屋に時計はありません。", "No quarto dela não tem relógio."]] },
-      { "f": [["電車が来ます。", "Vem o trem."], ["窓が鳴ります。", "A janela treme e faz barulho."], ["祖母は「4時12分」と言います。", "Minha avó diz: “Quatro e doze”."], ["いつも同じ時間です。", "É sempre a hora certa."]] },
-      { "f": [["今日は風が強いです。", "Hoje o vento está forte."], ["電車は来ません。", "O trem não vem."], ["祖母は下へ来ます。", "Minha avó desce."], ["「結衣、今、何時？」", "“Yui, que horas são?”"]] }
-    ],
-    "palavras": [{ "t": "線路", "pt": "trilhos" }, { "t": "祖母", "pt": "avó" }, { "t": "時計", "pt": "relógio" }, { "t": "窓", "pt": "janela" }, { "t": "風", "pt": "vento" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "De quem Yui está falando?", "o": ["Do motorista do trem", "Da avó que mora com ela", "De uma vizinha de 91 anos"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Onde a avó mora?", "o": ["Perto da praia, sozinha", "Na estação do Enoden", "No andar de cima da casa"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que hoje a avó pergunta as horas?", "o": ["Sem trem, ela fica sem relógio", "O relógio do quarto parou", "Ela quer pegar o trem das quatro"], "c": 0, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "わんこそばの店です。",
+      "Restaurante de wanko soba."
+     ],
+     [
+      "航の家族は5人です。",
+      "A família de Wataru tem cinco pessoas."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "父は50杯でふたをします。",
+      "O pai fecha a tampa com 50 tigelinhas."
+     ],
+     [
+      "母は30杯です。",
+      "A mãe, com 30."
+     ],
+     [
+      "妹は6歳です。",
+      "A irmãzinha tem 6 anos."
+     ],
+     [
+      "15杯でおなかがいっぱいです。",
+      "Com 15 já está cheia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、祖父はまだ食べています。",
+      "Mas o avô ainda está comendo."
+     ],
+     [
+      "祖父は78歳です。",
+      "Ele tem 78 anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お店の人は「はい、どんどん」と言います。",
+      "A garçonete diz: “Lá vai, mais uma, mais uma”."
+     ],
+     [
+      "そばがまた入ります。",
+      "E cai mais soba."
+     ]
+    ]
+   },
+   {
+    "q": "航",
+    "f": [
+     [
+      "おじいちゃん、もう101杯だよ。",
+      "Vô, já são 101."
+     ],
+     [
+      "ふたはどこ？",
+      "Cadê a sua tampa?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ふた",
+    "pt": "tampa"
+   },
+   {
+    "t": "祖父",
+    "pt": "avô"
+   },
+   {
+    "t": "妹",
+    "pt": "irmã mais nova"
+   },
+   {
+    "t": "おなか",
+    "pt": "barriga"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a família está fazendo?",
+    "o": [
+     "Comendo soba em tigelinhas",
+     "Preparando soba em casa",
+     "Comprando tigelas novas"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem come 30 tigelinhas?",
+    "o": [
+     "O pai",
+     "A mãe",
+     "A irmã"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem come mais na família?",
+    "o": [
+     "O pai, que tem pressa",
+     "Wataru, que conta as tigelas",
+     "O avô, mesmo aos 78 anos"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "relato",
+  "titulo": "祖母の時計",
+  "titulo_pt": "O relógio da minha avó",
+  "lugar": "鎌倉",
+  "nomes": [
+   "結衣"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "私は結衣です。",
+      "Meu nome é Yui."
+     ],
+     [
+      "家は江ノ電の線路の前です。",
+      "Minha casa fica de frente para os trilhos do Enoden, o trenzinho daqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "祖母は91歳です。",
+      "Minha avó tem 91 anos."
+     ],
+     [
+      "2階に住んでいます。",
+      "Ela mora no andar de cima."
+     ],
+     [
+      "祖母の部屋に時計はありません。",
+      "No quarto dela não tem relógio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "電車が来ます。",
+      "Vem o trem."
+     ],
+     [
+      "窓が鳴ります。",
+      "A janela treme e faz barulho."
+     ],
+     [
+      "祖母は「4時12分」と言います。",
+      "Minha avó diz: “Quatro e doze”."
+     ],
+     [
+      "いつも同じ時間です。",
+      "É sempre no mesmo horário."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日は風が強いです。",
+      "Hoje o vento está forte."
+     ],
+     [
+      "電車は来ません。",
+      "O trem não vem."
+     ],
+     [
+      "祖母は1階に来ます。",
+      "Minha avó desce."
+     ],
+     [
+      "「結衣、今、何時？」",
+      "“Yui, que horas são?”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "線路",
+    "pt": "trilhos"
+   },
+   {
+    "t": "祖母",
+    "pt": "avó"
+   },
+   {
+    "t": "時計",
+    "pt": "relógio"
+   },
+   {
+    "t": "窓",
+    "pt": "janela"
+   },
+   {
+    "t": "風",
+    "pt": "vento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quem Yui está falando?",
+    "o": [
+     "Do motorista do trem",
+     "Da avó que mora com ela",
+     "De uma vizinha de 91 anos"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde a avó mora?",
+    "o": [
+     "Perto da praia, sozinha",
+     "Na estação do Enoden",
+     "No andar de cima da casa"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que hoje a avó pergunta as horas?",
+    "o": [
+     "Sem trem, ela fica sem relógio",
+     "O relógio do quarto parou",
+     "Ela quer pegar o trem das quatro"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "mensagem",
+  "titulo": "姉さんへ",
+  "titulo_pt": "Para a minha irmã",
+  "lugar": "別府",
+  "nomes": [
+   "博"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "姉さん、元気ですか。",
+      "Mana, tudo bem?"
+     ],
+     [
+      "週末、別府に来ませんか。",
+      "Não quer vir para Beppu no fim de semana?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "土曜日に父と母が来ます。",
+      "O pai e a mãe chegam no sábado."
+     ],
+     [
+      "妻のお母さんも来ます。",
+      "A mãe da minha mulher também vem."
+     ],
+     [
+      "妻の兄と子ども2人も来ます。",
+      "E o irmão dela, com as duas crianças."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "みんなで温泉に行きましょう。",
+      "Vamos todo mundo para as águas termais."
+     ],
+     [
+      "タオルを持ってきてください。",
+      "Traga toalha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "うちの部屋は3つです。",
+      "Aqui em casa são três quartos."
+     ],
+     [
+      "姉さんの部屋は、もうありません。",
+      "Para você já não sobrou nenhum."
+     ],
+     [
+      "ねこの部屋でいいですか。",
+      "Pode ser o quarto do gato?"
+     ],
+     [
+      "博",
+      "Hiroshi"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "姉さん",
+    "pt": "mana"
+   },
+   {
+    "t": "妻",
+    "pt": "minha mulher"
+   },
+   {
+    "t": "温泉",
+    "pt": "águas termais"
+   },
+   {
+    "t": "部屋",
+    "pt": "quarto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Hiroshi escreve?",
+    "o": [
+     "Para pedir toalhas emprestadas",
+     "Para avisar que vai viajar",
+     "Para convidar a irmã para o fim de semana"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a irmã precisa levar?",
+    "o": [
+     "Toalha",
+     "Comida para o gato",
+     "Um colchão"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele oferece o quarto do gato?",
+    "o": [
+     "A irmã gosta muito do gato",
+     "A família enche a casa toda",
+     "A casa está em obra"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "aviso",
+  "titulo": "家族の日",
+  "titulo_pt": "Dia da família",
+  "lugar": "鹿児島",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "市民プールからお知らせです。",
+      "Aviso da piscina municipal."
+     ],
+     [
+      "毎月、第3日曜日は「家族の日」です。",
+      "Todo terceiro domingo do mês é o “Dia da Família”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大人は300円です。",
+      "Adulto paga 300 ienes."
+     ],
+     [
+      "子どもは100円です。",
+      "Criança, 100 ienes."
+     ],
+     [
+      "おじいさんとおばあさんは無料です。",
+      "Avô e avó não pagam."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お父さん、お母さん、お子さんは一緒に来てください。",
+      "Pai, mãe e filhos devem vir juntos."
+     ],
+     [
+      "おじさんとおばさんも家族です。",
+      "Tio e tia também contam como família."
+     ],
+     [
+      "いとこもどうぞ。",
+      "Primo também pode."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "犬も大切な家族です。",
+      "Cachorro também é um membro querido da família."
+     ],
+     [
+      "でも、プールには入れません。",
+      "Mas na piscina ele não entra."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お知らせ",
+    "pt": "aviso"
+   },
+   {
+    "t": "無料",
+    "pt": "de graça"
+   },
+   {
+    "t": "いとこ",
+    "pt": "primo"
+   },
+   {
+    "t": "大切な",
+    "pt": "querido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "Um dia com preço para famílias",
+     "O fechamento da piscina",
+     "Aulas de natação para avós"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem entra sem pagar?",
+    "o": [
+     "As crianças",
+     "Os avós",
+     "Os primos"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece com quem leva o cachorro para nadar?",
+    "o": [
+     "Paga 100 ienes por ele",
+     "Ele entra, porque é família",
+     "O cachorro fica de fora da água"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "descricao",
+  "titulo": "ベルが2回",
+  "titulo_pt": "Dois toques de sino",
+  "lugar": "富山",
+  "nomes": [
+   "颯太"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "ぼくの名前は颯太です。",
+      "Meu nome é Sota."
+     ],
+     [
+      "7歳です。",
+      "Tenho 7 anos."
+     ],
+     [
+      "父は市電の運転手です。",
+      "Meu pai é motorneiro do bonde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "母は看護師です。",
+      "Minha mãe é enfermeira."
+     ],
+     [
+      "兄は高校生です。",
+      "Meu irmão mais velho está no ensino médio."
+     ],
+     [
+      "朝、父は5時に家を出ます。",
+      "De manhã, meu pai sai de casa às cinco."
+     ],
+     [
+      "ぼくはまだ寝ています。",
+      "Eu ainda estou dormindo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "8時に、ぼくは学校へ行きます。",
+      "Às oito eu vou para a escola."
+     ],
+     [
+      "駅の前で父の電車を待ちます。",
+      "Na frente da estação, espero o bonde do meu pai."
+     ],
+     [
+      "父は手をふりません。",
+      "Meu pai não acena."
+     ],
+     [
+      "仕事中ですから。",
+      "Porque está trabalhando."
+     ],
+     [
+      "でも、ベルを2回鳴らします。",
+      "Mas ele toca o sino duas vezes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "市電",
+    "pt": "bonde"
+   },
+   {
+    "t": "運転手",
+    "pt": "motorneiro"
+   },
+   {
+    "t": "看護師",
+    "pt": "enfermeira"
+   },
+   {
+    "t": "兄",
+    "pt": "irmão mais velho"
+   },
+   {
+    "t": "鳴らします",
+    "pt": "toca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre quem o menino fala mais?",
+    "o": [
+     "Sobre o irmão",
+     "Sobre o pai",
+     "Sobre a professora"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas o pai sai de casa?",
+    "o": [
+     "Às sete",
+     "Às oito",
+     "Às cinco"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que os dois toques do sino querem dizer?",
+    "o": [
+     "O pai está cumprimentando o filho",
+     "O bonde vai se atrasar",
+     "O menino precisa subir logo"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "黄色いぼうし",
+  "titulo_pt": "O boné amarelo",
+  "lugar": "大阪",
+  "nomes": [
+   "蓮",
+   "大和"
+  ],
+  "vozes": {
+   "蓮": "m",
+   "大和": "m"
   },
-  {
-    "id": "familia-a1-06", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "mensagem",
-    "titulo": "姉さんへ", "titulo_pt": "Para a minha irmã", "lugar": "別府", "nomes": ["博"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["姉さん、元気ですか。", "Mana, tudo bem?"], ["週末、別府に来ませんか。", "Não quer vir para Beppu no fim de semana?"]] },
-      { "f": [["土曜日に父と母が来ます。", "O pai e a mãe chegam no sábado."], ["妻のお母さんも来ます。", "A mãe da minha mulher também vem."], ["妻の兄と子ども2人も来ます。", "E o irmão dela, com as duas crianças."]] },
-      { "f": [["みんなで温泉に行きましょう。", "Vamos todo mundo para as águas termais."], ["タオルを持ってきてください。", "Traga toalha."]] },
-      { "f": [["うちの部屋は3つです。", "Aqui em casa são três quartos."], ["姉さんの部屋は、もうありません。", "Para você já não sobrou nenhum."], ["ねこの部屋でいいですか。", "Pode ser o quarto do gato?"], ["博", "Hiroshi"]] }
-    ],
-    "palavras": [{ "t": "姉さん", "pt": "mana (mais velha)" }, { "t": "妻", "pt": "minha mulher" }, { "t": "温泉", "pt": "águas termais" }, { "t": "部屋", "pt": "quarto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que Hiroshi escreve?", "o": ["Para pedir toalhas emprestadas", "Para avisar que vai viajar", "Para convidar a irmã para o fim de semana"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que a irmã precisa levar?", "o": ["Toalha", "Comida para o gato", "Um colchão"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que ele oferece o quarto do gato?", "o": ["A irmã gosta muito do gato", "A família enche a casa toda", "A casa está em obra"], "c": 1, "onde": 8 }
+  "paragrafos": [
+   {
+    "q": "蓮",
+    "f": [
+     [
+      "もしもし、大和さん？",
+      "Alô, Yamato?"
+     ],
+     [
+      "今、駅の前にいます。",
+      "Estou aqui na frente da estação."
+     ],
+     [
+      "どんな服ですか。",
+      "Que roupa você está usando?"
+     ]
     ]
+   },
+   {
+    "q": "大和",
+    "f": [
+     [
+      "黒いシャツを着ています。",
+      "Uma camisa preta."
+     ]
+    ]
+   },
+   {
+    "q": "蓮",
+    "f": [
+     [
+      "黒いシャツの人は20人います。",
+      "Tem umas vinte pessoas de camisa preta."
+     ],
+     [
+      "背は高いですか。",
+      "Você é alto?"
+     ]
+    ]
+   },
+   {
+    "q": "大和",
+    "f": [
+     [
+      "高くないです。",
+      "Não sou."
+     ],
+     [
+      "あ、黄色いぼうしをかぶっています。",
+      "Ah, estou de boné amarelo."
+     ],
+     [
+      "とらの顔があります。",
+      "Tem uma cara de tigre."
+     ]
+    ]
+   },
+   {
+    "q": "蓮",
+    "f": [
+     [
+      "とらのぼうしですか。",
+      "Boné de tigre?"
+     ],
+     [
+      "ぼくもです。",
+      "Eu também."
+     ]
+    ]
+   },
+   {
+    "q": "大和",
+    "f": [
+     [
+      "えっ。",
+      "Hein?"
+     ],
+     [
+      "あ、となりの人ですか。",
+      "Ah... é você aqui do lado?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "服",
+    "pt": "roupa"
+   },
+   {
+    "t": "背",
+    "pt": "estatura"
+   },
+   {
+    "t": "ぼうし",
+    "pt": "boné"
+   },
+   {
+    "t": "とら",
+    "pt": "tigre"
+   },
+   {
+    "t": "となり",
+    "pt": "do lado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Ren pergunta sobre a roupa?",
+    "o": [
+     "Quer comprar uma igual",
+     "Está tentando achar Yamato",
+     "Acha a camisa engraçada"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Yamato tem na cabeça?",
+    "o": [
+     "Um capacete preto",
+     "Uma faixa de tigre",
+     "Um boné amarelo"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Onde Ren estava o tempo todo?",
+    "o": [
+     "Bem ao lado de Yamato",
+     "Dentro do trem",
+     "Do outro lado da cidade"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "赤い父",
+  "titulo_pt": "Um pai vermelho",
+  "lugar": "別府",
+  "nomes": [
+   "静香"
+  ],
+  "vozes": {
+   "静香": "f",
+   "番台の人": "m"
   },
-  {
-    "id": "familia-a1-07", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "aviso",
-    "titulo": "家族の日", "titulo_pt": "Dia da família", "lugar": "鹿児島", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["市民プールからお知らせです。", "Aviso da piscina municipal."], ["毎月、第3日曜日は「家族の日」です。", "Todo terceiro domingo do mês é o “Dia da Família”."]] },
-      { "f": [["大人は300円です。", "Adulto paga 300 ienes."], ["子どもは100円です。", "Criança, 100 ienes."], ["おじいさんとおばあさんは無料です。", "Avô e avó não pagam."]] },
-      { "f": [["お父さん、お母さん、お子さんは一緒に来てください。", "Pai, mãe e filhos devem vir juntos."], ["おじさんとおばさんも家族です。", "Tio e tia também contam como família."], ["いとこもいいです。", "Primo também pode."]] },
-      { "f": [["犬も大切な家族です。", "Cachorro também é um membro querido da família."], ["でも、プールには入れません。", "Mas na piscina ele não entra."]] }
-    ],
-    "palavras": [{ "t": "お知らせ", "pt": "aviso" }, { "t": "無料", "pt": "de graça" }, { "t": "いとこ", "pt": "primo" }, { "t": "大切な", "pt": "querido" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso anuncia?", "o": ["Um dia com preço para famílias", "O fechamento da piscina", "Aulas de natação para avós"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quem entra sem pagar?", "o": ["As crianças", "Os avós", "Os primos"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "O que acontece com quem leva o cachorro para nadar?", "o": ["Paga 100 ienes por ele", "Ele entra, porque é família", "O cachorro fica de fora da água"], "c": 2, "onde": 9 }
+  "paragrafos": [
+   {
+    "q": "静香",
+    "f": [
+     [
+      "すみません。",
+      "Com licença."
+     ],
+     [
+      "父は中にいますか。",
+      "O meu pai está lá dentro?"
+     ]
     ]
+   },
+   {
+    "q": "番台の人",
+    "f": [
+     [
+      "どんな人ですか。",
+      "Como ele é?"
+     ]
+    ]
+   },
+   {
+    "q": "静香",
+    "f": [
+     [
+      "背が高いです。",
+      "É alto."
+     ],
+     [
+      "髪は白いです。",
+      "Tem o cabelo branco."
+     ],
+     [
+      "めがねをかけています。",
+      "Usa óculos."
+     ]
+    ]
+   },
+   {
+    "q": "番台の人",
+    "f": [
+     [
+      "お風呂では、みんなめがねを取りますよ。",
+      "No banho todo mundo tira os óculos."
+     ],
+     [
+      "ほかには？",
+      "O que mais?"
+     ]
+    ]
+   },
+   {
+    "q": "静香",
+    "f": [
+     [
+      "声が大きいです。",
+      "Fala alto."
+     ],
+     [
+      "熱いお湯が好きです。",
+      "E gosta de água bem quente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ドアが開きます。",
+      "A porta se abre."
+     ],
+     [
+      "顔の赤いおじいさんが出てきます。",
+      "Sai um senhor de cara vermelha."
+     ]
+    ]
+   },
+   {
+    "q": "静香",
+    "f": [
+     [
+      "あ、あのゆでだこです。",
+      "Ah, é aquele polvo cozido ali."
+     ],
+     [
+      "父です。",
+      "É o meu pai."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "髪",
+    "pt": "cabelo"
+   },
+   {
+    "t": "めがね",
+    "pt": "óculos"
+   },
+   {
+    "t": "お風呂",
+    "pt": "banho"
+   },
+   {
+    "t": "声",
+    "pt": "voz"
+   },
+   {
+    "t": "ゆでだこ",
+    "pt": "polvo cozido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Shizuka quer saber?",
+    "o": [
+     "Quanto custa o banho",
+     "Se o pai está no banho público",
+     "Onde deixou os óculos"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o cabelo do pai?",
+    "o": [
+     "Preto",
+     "Curto",
+     "Branco"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela chama o pai de polvo cozido?",
+    "o": [
+     "Ele saiu vermelho da água quente",
+     "Ele trabalha cozinhando polvo",
+     "Ele grita quando fica bravo"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "静かな店員",
+  "titulo_pt": "O atendente caladinho",
+  "lugar": "金沢",
+  "nomes": [],
+  "vozes": {
+   "客": "f",
+   "店の人": "m"
   },
-  {
-    "id": "familia-a1-08", "nivel": "A1", "tema": "gente", "capacidade": "familia", "genero": "descricao",
-    "titulo": "ベルが2回", "titulo_pt": "Dois toques de sino", "lugar": "富山", "nomes": ["颯太"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["ぼくの名前は颯太です。", "Meu nome é Sota."], ["7歳です。", "Tenho 7 anos."], ["父は市電の運転手です。", "Meu pai é motorneiro do bonde."]] },
-      { "f": [["母は看護師です。", "Minha mãe é enfermeira."], ["兄は高校生です。", "Meu irmão mais velho está no ensino médio."], ["朝、父は5時に家を出ます。", "De manhã, meu pai sai de casa às cinco."], ["ぼくはまだ寝ています。", "Eu ainda estou dormindo."]] },
-      { "f": [["8時に、ぼくは学校へ行きます。", "Às oito eu vou para a escola."], ["駅の前で父の電車を待ちます。", "Na frente da estação, espero o bonde do meu pai."], ["父は手をふりません。", "Meu pai não acena."], ["仕事中ですから。", "Porque está trabalhando."], ["でも、ベルを2回鳴らします。", "Mas ele toca o sino duas vezes."]] }
-    ],
-    "palavras": [{ "t": "市電", "pt": "bonde" }, { "t": "運転手", "pt": "motorneiro" }, { "t": "看護師", "pt": "enfermeira" }, { "t": "兄", "pt": "irmão mais velho" }, { "t": "鳴らします", "pt": "toca" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre quem o menino fala mais?", "o": ["Sobre o irmão", "Sobre o pai", "Sobre a professora"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "A que horas o pai sai de casa?", "o": ["Às sete", "Às oito", "Às cinco"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que os dois toques do sino querem dizer?", "o": ["O pai está cumprimentando o filho", "O bonde vai se atrasar", "O menino precisa subir logo"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "客",
+    "f": [
+     [
+      "すみません、昨日の店員さんはいますか。",
+      "Com licença, o atendente de ontem está?"
+     ],
+     [
+      "お菓子の名前を聞きたいです。",
+      "Queria perguntar o nome de um doce."
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-01", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "dialogo",
-    "titulo": "黄色いぼうし", "titulo_pt": "O boné amarelo", "lugar": "大阪", "nomes": ["蓮", "大和"],
-    "vozes": { "蓮": "m", "大和": "m" },
-    "paragrafos": [
-      { "q": "蓮", "f": [["もしもし、大和さん？", "Alô, Yamato?"], ["今、駅の前にいます。", "Estou aqui na frente da estação."], ["どんな服ですか。", "Que roupa você está usando?"]] },
-      { "q": "大和", "f": [["黒いシャツを着ています。", "Uma camisa preta."]] },
-      { "q": "蓮", "f": [["黒いシャツの人は20人います。", "Tem umas vinte pessoas de camisa preta."], ["背は高いですか。", "Você é alto?"]] },
-      { "q": "大和", "f": [["高くないです。", "Não sou."], ["あ、黄色いぼうしをかぶっています。", "Ah, estou de boné amarelo."], ["とらの顔があります。", "Tem uma cara de tigre."]] },
-      { "q": "蓮", "f": [["とらのぼうしですか。", "Boné de tigre?"], ["ぼくもです。", "Eu também."]] },
-      { "q": "大和", "f": [["えっ。", "Hein?"], ["あ、となりの人ですか。", "Ah... é você aqui do lado?"]] }
-    ],
-    "palavras": [{ "t": "服", "pt": "roupa" }, { "t": "背", "pt": "estatura" }, { "t": "ぼうし", "pt": "boné" }, { "t": "とら", "pt": "tigre" }, { "t": "となり", "pt": "do lado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Ren pergunta sobre a roupa?", "o": ["Quer comprar uma igual", "Está tentando achar Yamato", "Acha a camisa engraçada"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que Yamato tem na cabeça?", "o": ["Um capacete preto", "Uma faixa de tigre", "Um boné amarelo"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "Onde Ren estava o tempo todo?", "o": ["Bem ao lado de Yamato", "Dentro do trem", "Do outro lado da cidade"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "どんな人でしたか。",
+      "Como ele era?"
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-02", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "dialogo",
-    "titulo": "赤い父", "titulo_pt": "Um pai vermelho", "lugar": "別府", "nomes": ["静香"],
-    "vozes": { "静香": "f", "番台の人": "m" },
-    "paragrafos": [
-      { "q": "静香", "f": [["すみません。", "Com licença."], ["父は中にいますか。", "O meu pai está lá dentro?"]] },
-      { "q": "番台の人", "f": [["どんな人ですか。", "Como ele é?"]] },
-      { "q": "静香", "f": [["背が高いです。", "É alto."], ["髪は白いです。", "Tem o cabelo branco."], ["めがねをかけています。", "Usa óculos."]] },
-      { "q": "番台の人", "f": [["お風呂では、みんなめがねを取りますよ。", "No banho todo mundo tira os óculos."], ["ほかには？", "O que mais?"]] },
-      { "q": "静香", "f": [["声が大きいです。", "Fala alto."], ["熱いお湯が好きです。", "E gosta de água bem quente."]] },
-      { "f": [["ドアが開きます。", "A porta se abre."], ["顔の赤いおじいさんが出ます。", "Sai um senhor de cara vermelha."]] },
-      { "q": "静香", "f": [["あ、あのゆでだこです。", "Ah, é aquele polvo cozido ali."], ["父です。", "É o meu pai."]] }
-    ],
-    "palavras": [{ "t": "髪", "pt": "cabelo" }, { "t": "めがね", "pt": "óculos" }, { "t": "お風呂", "pt": "banho" }, { "t": "声", "pt": "voz" }, { "t": "ゆでだこ", "pt": "polvo cozido" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Shizuka quer saber?", "o": ["Quanto custa o banho", "Se o pai está no banho público", "Onde deixou os óculos"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Como é o cabelo do pai?", "o": ["Preto", "Curto", "Branco"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que ela chama o pai de polvo cozido?", "o": ["Ele saiu vermelho da água quente", "Ele trabalha cozinhando polvo", "Ele grita quando fica bravo"], "c": 0, "onde": 11 }
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "若い男の人です。",
+      "Um rapaz novo."
+     ],
+     [
+      "短い髪です。",
+      "Cabelo curto."
+     ],
+     [
+      "丸いめがねです。",
+      "Óculos redondos."
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-03", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "dialogo",
-    "titulo": "静かな店員", "titulo_pt": "O atendente caladinho", "lugar": "金沢", "nomes": [],
-    "vozes": { "客": "f", "店の人": "m" },
-    "paragrafos": [
-      { "q": "客", "f": [["すみません、昨日の店員さんはいますか。", "Com licença, o atendente de ontem está?"], ["お菓子の名前を聞きたいです。", "Queria perguntar o nome de um doce."]] },
-      { "q": "店の人", "f": [["どんな人でしたか。", "Como ele era?"]] },
-      { "q": "客", "f": [["若い男の人です。", "Um rapaz novo."], ["短い髪です。", "Cabelo curto."], ["丸いめがねです。", "Óculos redondos."]] },
-      { "q": "店の人", "f": [["私も短い髪です。", "Eu também tenho cabelo curto."], ["めがねも丸いですよ！", "E os meus óculos são redondos!"]] },
-      { "q": "客", "f": [["でも、とても静かな人でした。", "Mas ele era muito quieto."], ["声が小さかったです。", "Tinha a voz baixinha."]] },
-      { "q": "店の人", "f": [["ああ、それは弟です。", "Ah, então é o meu irmão."], ["ぼくたちは双子です。", "Somos gêmeos."], ["弟は静かです。", "Ele é o quieto."], ["ぼくは静かじゃないです！", "Eu não sou nem um pouco!"]] }
-    ],
-    "palavras": [{ "t": "店員さん", "pt": "atendente" }, { "t": "丸い", "pt": "redondos" }, { "t": "静かな", "pt": "quieto" }, { "t": "双子", "pt": "gêmeos" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Quem a cliente procura?", "o": ["O dono da fábrica de doces", "O atendente de ontem", "O próprio irmão"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Como são os óculos do rapaz?", "o": ["Escuros", "Quadrados", "Redondos"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Como dá para saber qual gêmeo é qual?", "o": ["Pelo jeito e pela voz", "Pelo tamanho do cabelo", "Pela cor dos óculos"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "私も短い髪です。",
+      "Eu também tenho cabelo curto."
+     ],
+     [
+      "めがねも丸いですよ！",
+      "E os meus óculos são redondos!"
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-04", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "cena",
-    "titulo": "雪の中のマフラー", "titulo_pt": "Cachecol na neve", "lugar": "盛岡", "nomes": ["葵"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["朝の盛岡駅です。", "Estação de Morioka, de manhã."], ["雪がたくさん降っています。", "Está nevando muito."], ["葵は新しい同僚を待っています。", "Aoi está esperando um colega novo."]] },
-      { "f": [["同僚の顔は知りません。", "Ela não sabe como é o rosto dele."], ["メールには「赤いマフラーをしています」とあります。", "O e-mail diz: “Estou de cachecol vermelho”."]] },
-      { "f": [["みんなのコートは黒いです。", "Os casacos de todo mundo são pretos."], ["ぼうしも黒いです。", "Os gorros também."]] },
-      { "f": [["あ、赤いマフラーです！", "Olha, um cachecol vermelho!"], ["でも、背が低いです。", "Mas é baixinho."], ["体は白くて丸いです。", "O corpo é branco e redondo."], ["雪だるまです。", "É um boneco de neve."]] },
-      { "f": [["その時、雪だるまの後ろから手が出ます。", "Nessa hora, uma mão aparece atrás do boneco de neve."], ["「葵さんですか。寒いですね」", "“Você é a Aoi? Que frio, né?”"]] }
-    ],
-    "palavras": [{ "t": "同僚", "pt": "colega" }, { "t": "マフラー", "pt": "cachecol" }, { "t": "雪だるま", "pt": "boneco de neve" }, { "t": "後ろ", "pt": "atrás" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Quem Aoi está esperando?", "o": ["Um amigo de infância", "Um colega que ela não conhece", "O irmão que volta de viagem"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "De que cor são os casacos das pessoas?", "o": ["Vermelhos", "Brancos", "Pretos"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Onde o colega estava?", "o": ["Atrás do boneco de neve", "Dentro de um carro branco", "Na plataforma do trem"], "c": 0, "onde": 11 }
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "でも、とても静かな人でした。",
+      "Mas ele era muito quieto."
+     ],
+     [
+      "声が小さかったです。",
+      "Tinha a voz baixinha."
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-05", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "relato",
-    "titulo": "みかんどろぼう", "titulo_pt": "O ladrão de mikan", "lugar": "鎌倉", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["今朝、うちにどろぼうが来ました。", "Hoje de manhã entrou ladrão lá em casa."], ["みかんがありません。", "As mikan sumiram."]] },
-      { "f": [["私は交番へ行きました。", "Fui ao posto policial do bairro."], ["おまわりさんは「どんな人でしたか」と聞きました。", "O guarda perguntou: “Como era a pessoa?”"]] },
-      { "f": [["背は低いです。", "É baixinho."], ["とても低いです。", "Baixinho mesmo."], ["茶色い服です。", "Está de roupa marrom."], ["目は黒くて丸いです。", "Olhos pretos e redondos."], ["しっぽは長いです。", "Rabo comprido."]] },
-      { "f": [["おまわりさんはペンを置きました。", "O guarda largou a caneta."], ["そして、窓の外の電線を見ました。", "E olhou para os fios de luz lá fora."], ["「あの方ですか」", "“Seria aquele senhor ali?”"], ["リスはみかんを持っていました。", "O esquilo estava com uma mikan."]] }
-    ],
-    "palavras": [{ "t": "どろぼう", "pt": "ladrão" }, { "t": "交番", "pt": "posto policial" }, { "t": "しっぽ", "pt": "rabo" }, { "t": "電線", "pt": "fios de luz" }, { "t": "リス", "pt": "esquilo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que a pessoa vai à polícia?", "o": ["Perdeu a chave de casa", "Sumiram as mikan dela", "Viu uma briga na rua"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "De que cor é a “roupa” do ladrão?", "o": ["Preta", "Laranja", "Marrom"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Quem levou as mikan?", "o": ["Um esquilo", "Uma criança baixinha", "O próprio guarda"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "ああ、それは弟です。",
+      "Ah, então é o meu irmão."
+     ],
+     [
+      "ぼくたちは双子です。",
+      "Somos gêmeos."
+     ],
+     [
+      "弟は静かです。",
+      "Ele é o quieto."
+     ],
+     [
+      "ぼくは静かじゃないです！",
+      "Eu não sou nem um pouco!"
+     ]
     ]
-  },
-  {
-    "id": "descrever-pessoa-a1-06", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "mensagem",
-    "titulo": "母をお願いします", "titulo_pt": "Cuida da minha mãe", "lugar": "富山", "nomes": ["智子"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["山田さん、急にすみません。", "Yamada, desculpa pedir assim em cima da hora."], ["私は会議があります。", "Estou com uma reunião."], ["3時に富山駅で母に会ってください。", "Encontra a minha mãe às três na estação de Toyama, por favor."]] },
-      { "f": [["母は小さいです。", "Ela é pequena."], ["70歳ですが、歩くのは速いです。", "Tem 70 anos, mas anda depressa."], ["紫のぼうしをかぶっています。", "Está de chapéu roxo."], ["緑のくつをはいています。", "E de sapato verde."], ["大きいかばんも持っています。", "Leva também uma bolsa grande."]] },
-      { "f": [["明るい人です。", "É bem animada."], ["よく話します。", "Fala muito."], ["名前は聞かないでください。", "Não pergunte o nome dela."], ["名前の話は30分です。", "A história do nome leva meia hora."], ["智子", "Tomoko"]] }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "店員さん",
+    "pt": "atendente"
+   },
+   {
+    "t": "丸い",
+    "pt": "redondos"
+   },
+   {
+    "t": "静かな",
+    "pt": "quieto"
+   },
+   {
+    "t": "双子",
+    "pt": "gêmeos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem a cliente procura?",
+    "o": [
+     "O dono da fábrica de doces",
+     "O atendente de ontem",
+     "O próprio irmão"
     ],
-    "palavras": [{ "t": "会議", "pt": "reunião" }, { "t": "紫", "pt": "roxo" }, { "t": "はいています", "pt": "está calçando" }, { "t": "かばん", "pt": "bolsa" }, { "t": "明るい", "pt": "animada" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Tomoko pede?", "o": ["Que Yamada vá à reunião no lugar dela", "Que Yamada encontre a mãe dela na estação", "Que Yamada compre um chapéu"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "De que cor é o sapato da mãe?", "o": ["Roxo", "Preto", "Verde"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que é melhor não perguntar o nome?", "o": ["A resposta não acaba tão cedo", "Ela não gosta do próprio nome", "Ela não ouve bem"], "c": 0, "onde": 11 }
-    ]
-  },
-  {
-    "id": "descrever-pessoa-a1-07", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "aviso",
-    "titulo": "ガイドの見つけ方", "titulo_pt": "Como achar o guia", "lugar": "鹿児島", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["町歩きに参加する皆さんへ。", "Para quem vai participar do passeio a pé."], ["ガイドは港の入り口にいます。", "O guia fica na entrada do porto."]] },
-      { "f": [["黄色いベストを着ています。", "Usa um colete amarelo."], ["青いぼうしをかぶっています。", "E um boné azul."], ["背は高くないです。", "Não é alto."], ["小さい旗も持っています。", "Também leva uma bandeirinha."]] },
-      { "f": [["今日は桜島の灰が降っています。", "Hoje está caindo cinza do vulcão Sakurajima."], ["皆さんもマスクをしてください。", "Usem máscara também."], ["町の人はみんなマスクです。", "Todo mundo na cidade está de máscara."], ["ガイドの顔はよく見えません。", "Não dá para ver direito o rosto do guia."]] },
-      { "f": [["でも、大丈夫です。", "Mas não tem problema."], ["ガイドのマスクには、桜島の絵があります。", "A máscara dele tem um desenho do Sakurajima."]] }
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como são os óculos do rapaz?",
+    "o": [
+     "Escuros",
+     "Quadrados",
+     "Redondos"
     ],
-    "palavras": [{ "t": "港", "pt": "porto" }, { "t": "ベスト", "pt": "colete" }, { "t": "旗", "pt": "bandeira" }, { "t": "灰", "pt": "cinza" }, { "t": "絵", "pt": "desenho" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que serve o aviso?", "o": ["Para vender máscaras no porto", "Para os participantes acharem o guia", "Para cancelar o passeio"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "De que cor é o colete do guia?", "o": ["Azul", "Cinza", "Amarelo"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Com todos de máscara, o que ajuda a reconhecer o guia?", "o": ["O desenho na máscara dele", "O rosto descoberto", "A altura fora do comum"], "c": 0, "onde": 11 }
-    ]
-  },
-  {
-    "id": "descrever-pessoa-a1-08", "nivel": "A1", "tema": "gente", "capacidade": "descrever-pessoa", "genero": "descricao",
-    "titulo": "5時の人", "titulo_pt": "A pessoa das cinco", "lugar": "金沢", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["冬の金沢は雪の朝が多いです。", "No inverno de Kanazawa são muitas as manhãs de neve."], ["でも、うちの前の道には雪がありません。", "Mas na rua da minha casa não tem neve nenhuma."], ["誰ですか。", "Quem será?"]] },
-      { "f": [["今朝5時に、窓から見ました。", "Hoje às cinco eu olhei pela janela."], ["大きい黒いコートの人です。", "É alguém de casacão preto."], ["赤い長ぐつをはいています。", "De galochas vermelhas."], ["毛糸のぼうしをかぶっています。", "E gorro de lã."]] },
-      { "f": [["力が強いです。", "Tem muita força."], ["仕事も速いです。", "E trabalha rápido."], ["若い男の人でしょうか。", "Será um rapaz?"]] },
-      { "f": [["その人はぼうしを取りました。", "A pessoa tirou o gorro."], ["白い髪です。", "Cabelo branco."], ["となりの80歳のおばあさんでした。", "Era a vizinha de 80 anos."]] }
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como dá para saber qual gêmeo é qual?",
+    "o": [
+     "Pelo jeito e pela voz",
+     "Pelo tamanho do cabelo",
+     "Pela cor dos óculos"
     ],
-    "palavras": [{ "t": "道", "pt": "rua" }, { "t": "長ぐつ", "pt": "galochas" }, { "t": "毛糸", "pt": "lã" }, { "t": "力", "pt": "força" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a pessoa que conta quer descobrir?", "o": ["Por que neva tanto", "Quem limpa a neve da rua", "De quem é o casaco preto"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que é vermelho?", "o": ["O casaco", "O gorro", "As galochas"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Em que o palpite estava errado?", "o": ["Não era um rapaz, e sim uma senhora", "Não era a vizinha, e sim o filho dela", "Não era de manhã, e sim à noite"], "c": 0, "onde": 12 }
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "cena",
+  "titulo": "雪の中のマフラー",
+  "titulo_pt": "Cachecol na neve",
+  "lugar": "盛岡",
+  "nomes": [
+   "葵"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝の盛岡駅です。",
+      "Estação de Morioka, de manhã."
+     ],
+     [
+      "雪がたくさん降っています。",
+      "Está nevando muito."
+     ],
+     [
+      "葵は新しい同僚を待っています。",
+      "Aoi está esperando um colega novo."
+     ]
     ]
-  }
+   },
+   {
+    "f": [
+     [
+      "同僚の顔は知りません。",
+      "Ela não sabe como é o rosto dele."
+     ],
+     [
+      "メールには「赤いマフラーをしています」とあります。",
+      "O e-mail diz: “Estou de cachecol vermelho”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "みんなのコートは黒いです。",
+      "Os casacos de todo mundo são pretos."
+     ],
+     [
+      "ぼうしも黒いです。",
+      "Os gorros também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "あ、赤いマフラーです！",
+      "Olha, um cachecol vermelho!"
+     ],
+     [
+      "でも、背が低いです。",
+      "Mas é baixinho."
+     ],
+     [
+      "体は白くて丸いです。",
+      "O corpo é branco e redondo."
+     ],
+     [
+      "雪だるまです。",
+      "É um boneco de neve."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その時、雪だるまの後ろから手が出ます。",
+      "Nessa hora, uma mão aparece atrás do boneco de neve."
+     ],
+     [
+      "「葵さんですか。寒いですね」",
+      "“Você é a Aoi? Que frio, né?”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "同僚",
+    "pt": "colega"
+   },
+   {
+    "t": "マフラー",
+    "pt": "cachecol"
+   },
+   {
+    "t": "雪だるま",
+    "pt": "boneco de neve"
+   },
+   {
+    "t": "後ろ",
+    "pt": "atrás"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem Aoi está esperando?",
+    "o": [
+     "Um amigo de infância",
+     "Um colega que ela não conhece",
+     "O irmão que volta de viagem"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor são os casacos das pessoas?",
+    "o": [
+     "Vermelhos",
+     "Brancos",
+     "Pretos"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Onde o colega estava?",
+    "o": [
+     "Atrás do boneco de neve",
+     "Dentro de um carro branco",
+     "Na plataforma do trem"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "relato",
+  "titulo": "みかんどろぼう",
+  "titulo_pt": "O ladrão de mikan",
+  "lugar": "鎌倉",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "今朝、うちにどろぼうが来ました。",
+      "Hoje de manhã entrou ladrão lá em casa."
+     ],
+     [
+      "みかんがありません。",
+      "As mikan sumiram."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "私は交番へ行きました。",
+      "Fui ao posto policial do bairro."
+     ],
+     [
+      "おまわりさんは「どんな人でしたか」と聞きました。",
+      "O guarda perguntou: “Como era a pessoa?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "背は低いです。",
+      "É baixinho."
+     ],
+     [
+      "とても低いです。",
+      "Baixinho mesmo."
+     ],
+     [
+      "茶色い服です。",
+      "Está de roupa marrom."
+     ],
+     [
+      "目は黒くて丸いです。",
+      "Olhos pretos e redondos."
+     ],
+     [
+      "しっぽは長いです。",
+      "Rabo comprido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "おまわりさんはペンを置きました。",
+      "O guarda largou a caneta."
+     ],
+     [
+      "そして、窓の外の電線を見ました。",
+      "E olhou para os fios de luz lá fora."
+     ],
+     [
+      "「あの方ですか」",
+      "“Seria aquele senhor ali?”"
+     ],
+     [
+      "リスはみかんを持っていました。",
+      "O esquilo estava com uma mikan."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "どろぼう",
+    "pt": "ladrão"
+   },
+   {
+    "t": "交番",
+    "pt": "posto policial"
+   },
+   {
+    "t": "しっぽ",
+    "pt": "rabo"
+   },
+   {
+    "t": "電線",
+    "pt": "fios de luz"
+   },
+   {
+    "t": "リス",
+    "pt": "esquilo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a pessoa vai à polícia?",
+    "o": [
+     "Perdeu a chave de casa",
+     "Sumiram as mikan dela",
+     "Viu uma briga na rua"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é a “roupa” do ladrão?",
+    "o": [
+     "Preta",
+     "Laranja",
+     "Marrom"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem levou as mikan?",
+    "o": [
+     "Um esquilo",
+     "Uma criança baixinha",
+     "O próprio guarda"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "mensagem",
+  "titulo": "母をお願いします",
+  "titulo_pt": "Cuida da minha mãe",
+  "lugar": "富山",
+  "nomes": [
+   "智子"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "山田さん、急にすみません。",
+      "Yamada, desculpa pedir assim em cima da hora."
+     ],
+     [
+      "私は会議があります。",
+      "Estou com uma reunião."
+     ],
+     [
+      "3時に富山駅で母に会ってください。",
+      "Encontra a minha mãe às três na estação de Toyama, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "母は小さいです。",
+      "Ela é pequena."
+     ],
+     [
+      "70歳ですが、歩くのは速いです。",
+      "Tem 70 anos, mas anda depressa."
+     ],
+     [
+      "紫のぼうしをかぶっています。",
+      "Está de chapéu roxo."
+     ],
+     [
+      "緑の靴をはいています。",
+      "E de sapato verde."
+     ],
+     [
+      "大きいかばんも持っています。",
+      "Leva também uma bolsa grande."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "明るい人です。",
+      "É bem animada."
+     ],
+     [
+      "よく話します。",
+      "Fala muito."
+     ],
+     [
+      "名前は聞かないでください。",
+      "Não pergunte o nome dela."
+     ],
+     [
+      "名前の話は30分です。",
+      "A história do nome leva meia hora."
+     ],
+     [
+      "智子",
+      "Tomoko"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "会議",
+    "pt": "reunião"
+   },
+   {
+    "t": "紫",
+    "pt": "roxo"
+   },
+   {
+    "t": "はいています",
+    "pt": "está calçando"
+   },
+   {
+    "t": "かばん",
+    "pt": "bolsa"
+   },
+   {
+    "t": "明るい",
+    "pt": "animada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Tomoko pede?",
+    "o": [
+     "Que Yamada vá à reunião no lugar dela",
+     "Que Yamada encontre a mãe dela na estação",
+     "Que Yamada compre um chapéu"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é o sapato da mãe?",
+    "o": [
+     "Roxo",
+     "Preto",
+     "Verde"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é melhor não perguntar o nome?",
+    "o": [
+     "A resposta não acaba tão cedo",
+     "Ela não gosta do próprio nome",
+     "Ela não ouve bem"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "aviso",
+  "titulo": "ガイドの見つけ方",
+  "titulo_pt": "Como achar o guia",
+  "lugar": "鹿児島",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町歩きに参加する皆さんへ。",
+      "Para quem vai participar do passeio a pé."
+     ],
+     [
+      "ガイドは港の入り口にいます。",
+      "O guia fica na entrada do porto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "黄色いベストを着ています。",
+      "Usa um colete amarelo."
+     ],
+     [
+      "青いぼうしをかぶっています。",
+      "E um boné azul."
+     ],
+     [
+      "背は高くないです。",
+      "Não é alto."
+     ],
+     [
+      "小さい旗も持っています。",
+      "Também leva uma bandeirinha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日は桜島の灰が降っています。",
+      "Hoje está caindo cinza do vulcão Sakurajima."
+     ],
+     [
+      "皆さんもマスクをしてください。",
+      "Usem máscara também."
+     ],
+     [
+      "町の人はみんなマスクです。",
+      "Todo mundo na cidade está de máscara."
+     ],
+     [
+      "ガイドの顔はよく見えません。",
+      "Não dá para ver direito o rosto do guia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、大丈夫です。",
+      "Mas não tem problema."
+     ],
+     [
+      "ガイドのマスクには、桜島の絵があります。",
+      "A máscara dele tem um desenho do Sakurajima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "港",
+    "pt": "porto"
+   },
+   {
+    "t": "ベスト",
+    "pt": "colete"
+   },
+   {
+    "t": "旗",
+    "pt": "bandeira"
+   },
+   {
+    "t": "灰",
+    "pt": "cinza"
+   },
+   {
+    "t": "絵",
+    "pt": "desenho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o aviso?",
+    "o": [
+     "Para vender máscaras no porto",
+     "Para os participantes acharem o guia",
+     "Para cancelar o passeio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é o colete do guia?",
+    "o": [
+     "Azul",
+     "Cinza",
+     "Amarelo"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Com todos de máscara, o que ajuda a reconhecer o guia?",
+    "o": [
+     "O desenho na máscara dele",
+     "O rosto descoberto",
+     "A altura fora do comum"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "descricao",
+  "titulo": "5時の人",
+  "titulo_pt": "A pessoa das cinco",
+  "lugar": "金沢",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "冬の金沢は雪の朝が多いです。",
+      "No inverno de Kanazawa são muitas as manhãs de neve."
+     ],
+     [
+      "でも、うちの前の道には雪がありません。",
+      "Mas na rua da minha casa não tem neve nenhuma."
+     ],
+     [
+      "誰でしょうか。",
+      "Quem será?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今朝5時に、窓から見ました。",
+      "Hoje às cinco eu olhei pela janela."
+     ],
+     [
+      "大きくて黒いコートの人です。",
+      "É alguém de casacão preto."
+     ],
+     [
+      "赤い長ぐつをはいています。",
+      "De galochas vermelhas."
+     ],
+     [
+      "毛糸のぼうしをかぶっています。",
+      "E gorro de lã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "力が強いです。",
+      "Tem muita força."
+     ],
+     [
+      "仕事も速いです。",
+      "E trabalha rápido."
+     ],
+     [
+      "若い男の人でしょうか。",
+      "Será um rapaz?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その人はぼうしを取りました。",
+      "A pessoa tirou o gorro."
+     ],
+     [
+      "白い髪です。",
+      "Cabelo branco."
+     ],
+     [
+      "となりの80歳のおばあさんでした。",
+      "Era a vizinha de 80 anos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "道",
+    "pt": "rua"
+   },
+   {
+    "t": "長ぐつ",
+    "pt": "galochas"
+   },
+   {
+    "t": "毛糸",
+    "pt": "lã"
+   },
+   {
+    "t": "力",
+    "pt": "força"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a pessoa que conta quer descobrir?",
+    "o": [
+     "Por que neva tanto",
+     "Quem limpa a neve da rua",
+     "De quem é o casaco preto"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que é vermelho?",
+    "o": [
+     "O casaco",
+     "O gorro",
+     "As galochas"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Em que o palpite estava errado?",
+    "o": [
+     "Não era um rapaz, e sim uma senhora",
+     "Não era a vizinha, e sim o filho dela",
+     "Não era de manhã, e sim à noite"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ }
 ]

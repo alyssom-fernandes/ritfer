@@ -1,332 +1,2631 @@
 [
-  {
-    "id": "fim-de-semana-a2-01", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "dialogo",
-    "titulo": "302号室", "titulo_pt": "Apartamento 302", "lugar": "大阪", "nomes": ["慎一"],
-    "vozes": { "同僚": "f", "慎一": "m" },
-    "paragrafos": [
-      { "q": "同僚", "f": [["慎一さん、週末はどうでした？", "Shinichi, como foi o fim de semana?"]] },
-      { "q": "慎一", "f": [["友達の引っ越しを手伝いました。", "Ajudei na mudança de um amigo."], ["いや、手伝ったと思っていました。", "Quer dizer, eu achei que tinha ajudado."]] },
-      { "q": "同僚", "f": [["え、どういうことですか。", "Hã? Como assim?"]] },
-      { "q": "慎一", "f": [["マンションに着いたら、302号室の前に箱がたくさんあったんです。", "Quando cheguei no prédio, tinha um monte de caixas na frente do 302."], ["若い男の人が「助かります！」と言ったので、すぐ運びました。", "Um rapaz disse “que bom que você veio!”, aí saí carregando."]] },
-      { "q": "同僚", "f": [["へえ。", "Sei."], ["友達は？", "E o seu amigo?"]] },
-      { "q": "慎一", "f": [["いませんでした。", "Não estava."], ["買い物に行ったと思って、気にしませんでした。", "Achei que tinha ido comprar alguma coisa e nem liguei."], ["2時間運んで、ピザももらいました。", "Carreguei por duas horas e ainda ganhei pizza."]] },
-      { "q": "同僚", "f": [["いい週末じゃないですか。", "Um belo fim de semana, hein."]] },
-      { "q": "慎一", "f": [["そのあと、友達から電話が来ました。", "Depois meu amigo ligou."], ["「今どこ？ずっと202号室で待ってるんだけど」", "“Cadê você? Tô esperando no 202 esse tempo todo.”"]] }
-    ],
-    "palavras": [{ "t": "引っ越し", "pt": "mudança" }, { "t": "手伝いました", "pt": "ajudei" }, { "t": "運びました", "pt": "carreguei" }, { "t": "号室", "pt": "número do apartamento" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que os colegas conversam?", "o": ["O que Shinichi fez no fim de semana", "A mudança da própria colega", "Um restaurante de pizza novo"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que Shinichi ganhou enquanto carregava?", "o": ["Dinheiro", "Pizza", "Um móvel"], "c": 1, "onde": 10 },
-      { "tipo": "conclusao", "q": "O que aconteceu de verdade?", "o": ["O amigo desistiu de se mudar", "O rapaz era irmão do amigo", "Ele ajudou um desconhecido no andar errado"], "c": 2, "onde": 13 }
-    ]
+ {
+  "id": "fim-de-semana-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "302号室",
+  "titulo_pt": "Apartamento 302",
+  "lugar": "大阪",
+  "nomes": [
+   "慎一"
+  ],
+  "vozes": {
+   "同僚": "f",
+   "慎一": "m"
   },
-  {
-    "id": "fim-de-semana-a2-02", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "dialogo",
-    "titulo": "知らない人の指", "titulo_pt": "O dedo de um desconhecido", "lugar": "富山", "nomes": ["友美", "裕子"],
-    "vozes": { "友美": "f", "裕子": "f" },
-    "paragrafos": [
-      { "q": "裕子", "f": [["週末、何してた？", "O que você fez no fim de semana?"]] },
-      { "q": "友美", "f": [["立山を見に行った。", "Fui ver o monte Tateyama."]] },
-      { "q": "裕子", "f": [["いいなあ。", "Que inveja."], ["きれいだった？", "Estava bonito?"]] },
-      { "q": "友美", "f": [["ううん、雲しか見えなかった。", "Nada, só dava para ver nuvem."], ["寒い中で3時間待ったんだけど。", "E olha que esperei três horas no frio."]] },
-      { "q": "裕子", "f": [["3時間も？", "Três horas?"], ["大変だったね。", "Que sofrimento."]] },
-      { "q": "友美", "f": [["指が冷たくて、パンも持てなかった。", "Meus dedos gelaram tanto que nem o pão eu segurava."]] },
-      { "q": "友美", "f": [["あきらめて、帰りのバスに乗ったら、すぐ寝ちゃった。", "Desisti, peguei o ônibus de volta e apaguei na hora."]] },
-      { "q": "裕子", "f": [["あ、その間に晴れたんでしょ。", "Ah, aposto que o céu abriu bem aí."]] },
-      { "q": "友美", "f": [["そう。", "Isso."], ["起きたとき、となりのおじさんが写真を見せてくれた。", "Quando acordei, o senhor do lado me mostrou uma foto."], ["真っ白な山と青い空。", "A montanha branquinha e o céu azul."]] },
-      { "q": "裕子", "f": [["で、その写真は？", "E cadê essa foto?"]] },
-      { "q": "友美", "f": [["送ってもらった。", "Ele me mandou."], ["ほら、これ。", "Olha aqui."], ["端におじさんの指も入ってるけど。", "O dedo dele saiu no cantinho."]] }
-    ],
-    "palavras": [{ "t": "雲", "pt": "nuvem" }, { "t": "あきらめて", "pt": "desisti" }, { "t": "晴れた", "pt": "o céu abriu" }, { "t": "指", "pt": "dedo" }, { "t": "端", "pt": "canto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Do que as duas falam?", "o": ["De uma viagem de ônibus que Yuko fez", "Do passeio de Tomomi para ver a montanha", "De um curso de fotografia"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quanto tempo Tomomi esperou no frio?", "o": ["Uma hora", "A noite toda", "Três horas"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Como Tomomi conseguiu uma foto da montanha?", "o": ["Um passageiro mandou a dele", "Ela esperou o céu abrir lá no alto", "Yuko tirou e enviou"], "c": 0, "onde": 15 }
+  "paragrafos": [
+   {
+    "q": "同僚",
+    "f": [
+     [
+      "慎一さん、週末はどうでした？",
+      "Shinichi, como foi o fim de semana?"
+     ]
     ]
+   },
+   {
+    "q": "慎一",
+    "f": [
+     [
+      "友達の引っ越しを手伝いました。",
+      "Ajudei na mudança de um amigo."
+     ],
+     [
+      "いや、手伝ったと思っていました。",
+      "Quer dizer, eu achei que tinha ajudado."
+     ]
+    ]
+   },
+   {
+    "q": "同僚",
+    "f": [
+     [
+      "え、どういうことですか。",
+      "Hã? Como assim?"
+     ]
+    ]
+   },
+   {
+    "q": "慎一",
+    "f": [
+     [
+      "マンションに着いたら、302号室の前に箱がたくさんあったんです。",
+      "Quando cheguei no prédio, tinha um monte de caixas na frente do 302."
+     ],
+     [
+      "若い男の人が「助かります！」と言ったので、すぐ運びました。",
+      "Um rapaz disse “que bom que você veio!”, aí saí carregando."
+     ]
+    ]
+   },
+   {
+    "q": "同僚",
+    "f": [
+     [
+      "へえ。",
+      "Sei."
+     ],
+     [
+      "友達は？",
+      "E o seu amigo?"
+     ]
+    ]
+   },
+   {
+    "q": "慎一",
+    "f": [
+     [
+      "いませんでした。",
+      "Não estava."
+     ],
+     [
+      "買い物に行ったと思って、気にしませんでした。",
+      "Achei que tinha ido comprar alguma coisa e nem liguei."
+     ],
+     [
+      "2時間運んで、ピザももらいました。",
+      "Carreguei por duas horas e ainda ganhei pizza."
+     ]
+    ]
+   },
+   {
+    "q": "同僚",
+    "f": [
+     [
+      "いい週末じゃないですか。",
+      "Um belo fim de semana, hein."
+     ]
+    ]
+   },
+   {
+    "q": "慎一",
+    "f": [
+     [
+      "そのあと、友達から電話が来ました。",
+      "Depois meu amigo ligou."
+     ],
+     [
+      "「今どこ？ずっと202号室で待ってるんだけど」",
+      "“Cadê você? Tô esperando no 202 esse tempo todo.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "引っ越し",
+    "pt": "mudança"
+   },
+   {
+    "t": "手伝いました",
+    "pt": "ajudei"
+   },
+   {
+    "t": "運びました",
+    "pt": "carreguei"
+   },
+   {
+    "t": "気にしませんでした",
+    "pt": "nem liguei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os colegas conversam?",
+    "o": [
+     "O que Shinichi fez no fim de semana",
+     "A mudança da própria colega",
+     "Um restaurante de pizza novo"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Shinichi ganhou enquanto carregava?",
+    "o": [
+     "Dinheiro",
+     "Pizza",
+     "Um móvel"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que aconteceu de verdade?",
+    "o": [
+     "O amigo desistiu de se mudar",
+     "O rapaz era irmão do amigo",
+     "Ele ajudou um desconhecido no andar errado"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "知らない人の指",
+  "titulo_pt": "O dedo de um desconhecido",
+  "lugar": "富山",
+  "nomes": [
+   "友美",
+   "裕子"
+  ],
+  "vozes": {
+   "友美": "f",
+   "裕子": "f"
   },
-  {
-    "id": "fim-de-semana-a2-03", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "dialogo",
-    "titulo": "4つ目の地獄", "titulo_pt": "O quarto inferno", "lugar": "別府", "nomes": [],
-    "vozes": { "美容師": "m", "客": "f" },
-    "paragrafos": [
-      { "q": "美容師", "f": [["今日は短くしますか。", "Hoje vamos cortar curto?"]] },
-      { "q": "客", "f": [["はい、お願いします。", "Sim, por favor."], ["首が暑いので。", "Estou sentindo muito calor no pescoço."]] },
-      { "q": "美容師", "f": [["週末はどこかに行きましたか。", "Foi a algum lugar no fim de semana?"]] },
-      { "q": "客", "f": [["娘と地獄めぐりをしました。", "Fiz o passeio dos “infernos” com a minha filha."]] },
-      { "q": "美容師", "f": [["地元なのに？", "Mesmo sendo daqui?"]] },
-      { "q": "客", "f": [["20年住んでいますけど、行ったことがなかったんです。", "Moro aqui há vinte anos e nunca tinha ido."], ["娘が一度見たいと言ったので。", "Aí minha filha quis ver pelo menos uma vez."]] },
-      { "q": "美容師", "f": [["へえ、そうなんですか。", "Ah, é?"], ["どうでした？", "E que tal?"]] },
-      { "q": "客", "f": [["赤いお湯や青いお湯を3つ見て、足湯にも入りました。", "Vimos três, com água vermelha, água azul, e ainda fizemos escalda-pés."], ["でも、4つ目の地獄が大変でした。", "Mas o quarto inferno foi puxado."]] },
-      { "q": "美容師", "f": [["4つ目は何ですか。", "Qual foi o quarto?"]] },
-      { "q": "客", "f": [["帰りのバスです。", "O ônibus da volta."], ["満員で暑くて、娘はずっと「お腹すいた」と言っていました。", "Lotado, um calorão, e minha filha repetindo “tô com fome” o caminho inteiro."]] }
-    ],
-    "palavras": [{ "t": "地獄めぐり", "pt": "passeio pelas fontes “infernos”" }, { "t": "地元", "pt": "daqui" }, { "t": "足湯", "pt": "escalda-pés" }, { "t": "満員", "pt": "lotado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a cliente conta ao cabeleireiro?", "o": ["Um passeio que fez com a filha", "Um problema com o último corte", "A mudança para outra cidade"], "c": 0, "onde": 4 },
-      { "tipo": "detalhe", "q": "Há quanto tempo ela mora em Beppu?", "o": ["Três anos", "Vinte anos", "Quatro anos"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "O que era o “quarto inferno”?", "o": ["Uma fonte mais quente que as outras", "A fila do escalda-pés", "A viagem de volta, cheia e barulhenta"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "裕子",
+    "f": [
+     [
+      "週末、何してた？",
+      "O que você fez no fim de semana?"
+     ]
     ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "立山を見に行った。",
+      "Fui ver o monte Tateyama."
+     ]
+    ]
+   },
+   {
+    "q": "裕子",
+    "f": [
+     [
+      "いいなあ。",
+      "Que inveja."
+     ],
+     [
+      "きれいだった？",
+      "Estava bonito?"
+     ]
+    ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "ううん、雲しか見えなかった。",
+      "Nada, só dava para ver nuvem."
+     ],
+     [
+      "寒い中で3時間待ったんだけど。",
+      "E olha que esperei três horas no frio."
+     ]
+    ]
+   },
+   {
+    "q": "裕子",
+    "f": [
+     [
+      "3時間も？",
+      "Três horas?"
+     ],
+     [
+      "大変だったね。",
+      "Que sofrimento."
+     ]
+    ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "指が冷たくて、パンも持てなかった。",
+      "Meus dedos gelaram tanto que nem o pão eu segurava."
+     ]
+    ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "あきらめて、帰りのバスに乗ったら、すぐ寝ちゃった。",
+      "Desisti, peguei o ônibus de volta e apaguei na hora."
+     ]
+    ]
+   },
+   {
+    "q": "裕子",
+    "f": [
+     [
+      "あ、その間に晴れたんでしょ。",
+      "Ah, aposto que o céu abriu bem aí."
+     ]
+    ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "そう。",
+      "Isso."
+     ],
+     [
+      "起きたとき、となりのおじさんが写真を見せてくれた。",
+      "Quando acordei, o senhor do lado me mostrou uma foto."
+     ],
+     [
+      "真っ白な山と青い空。",
+      "A montanha branquinha e o céu azul."
+     ]
+    ]
+   },
+   {
+    "q": "裕子",
+    "f": [
+     [
+      "で、その写真は？",
+      "E cadê essa foto?"
+     ]
+    ]
+   },
+   {
+    "q": "友美",
+    "f": [
+     [
+      "送ってもらった。",
+      "Ele me mandou."
+     ],
+     [
+      "ほら、これ。",
+      "Olha aqui."
+     ],
+     [
+      "端におじさんの指も入ってるけど。",
+      "O dedo dele saiu no cantinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "雲",
+    "pt": "nuvem"
+   },
+   {
+    "t": "あきらめて",
+    "pt": "desisti"
+   },
+   {
+    "t": "晴れた",
+    "pt": "o céu abriu"
+   },
+   {
+    "t": "指",
+    "pt": "dedo"
+   },
+   {
+    "t": "端",
+    "pt": "canto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que as duas falam?",
+    "o": [
+     "De uma viagem de ônibus que Yuko fez",
+     "Do passeio de Tomomi para ver a montanha",
+     "De um curso de fotografia"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo Tomomi esperou no frio?",
+    "o": [
+     "Uma hora",
+     "A noite toda",
+     "Três horas"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Tomomi conseguiu uma foto da montanha?",
+    "o": [
+     "Um passageiro mandou a dele",
+     "Ela esperou o céu abrir lá no alto",
+     "Yuko tirou e enviou"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "4つ目の地獄",
+  "titulo_pt": "O quarto inferno",
+  "lugar": "別府",
+  "nomes": [],
+  "vozes": {
+   "美容師": "m",
+   "客": "f"
   },
-  {
-    "id": "fim-de-semana-a2-04", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "cena",
-    "titulo": "背中のくしゃみ", "titulo_pt": "O espirro nas costas", "lugar": "鎌倉", "nomes": ["京子", "達也"],
-    "vozes": { "京子": "f", "達也": "m" },
-    "paragrafos": [
-      { "f": [["月曜日の昼休み、京子は写真を見ながら弁当を食べています。", "Segunda, na hora do almoço, Kyoko come a marmita olhando fotos."]] },
-      { "q": "達也", "f": [["それ、しらす丼ですか。", "Isso é tigela de arroz com shirasu?"], ["おいしそうですね。", "Que cara boa."]] },
-      { "q": "京子", "f": [["はい、土曜日に海の近くの店で食べました。", "É, comi no sábado num restaurante perto do mar."], ["1時間も並びましたよ。", "Fiquei uma hora na fila."]] },
-      { "q": "達也", "f": [["もしかして、青いのれんの店？", "Por acaso é o da cortininha azul na porta?"]] },
-      { "q": "京子", "f": [["そうです！", "Esse mesmo!"], ["知っているんですか。", "Você conhece?"]] },
-      { "q": "達也", "f": [["僕も土曜日の1時ごろにいました。", "Eu também estava lá no sábado, lá pela uma."]] },
-      { "q": "京子", "f": [["えっ、私も1時です。", "Ué, eu também, à uma."], ["どこに座っていましたか。", "Onde você sentou?"]] },
-      { "q": "達也", "f": [["窓の席です。", "Na janela."], ["海が見える席。", "A mesa que dá para o mar."]] },
-      { "q": "京子", "f": [["じゃあ、私のすぐ後ろだ。", "Então era bem atrás de mim."], ["あの大きいくしゃみで、私のお茶がこぼれたんですけど。", "Teve um espirrão que derrubou o meu chá."]] },
-      { "f": [["達也は静かに、おはしを置きました。", "Tatsuya largou os palitinhos, bem quieto."]] },
-      { "q": "達也", "f": [["……今日のお茶は、僕が買います。", "...O chá de hoje é por minha conta."]] }
-    ],
-    "palavras": [{ "t": "昼休み", "pt": "hora do almoço" }, { "t": "並びました", "pt": "fiz fila" }, { "t": "のれん", "pt": "cortina de porta" }, { "t": "くしゃみ", "pt": "espirro" }, { "t": "こぼれた", "pt": "derramou" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que os dois descobrem?", "o": ["Que são vizinhos de rua", "Que almoçaram no mesmo lugar no sábado", "Que o restaurante fechou"], "c": 1, "onde": 8 },
-      { "tipo": "detalhe", "q": "Onde Tatsuya sentou?", "o": ["No balcão", "Do lado de fora", "Numa mesa junto à janela"], "c": 2, "onde": 11 },
-      { "tipo": "conclusao", "q": "Por que Tatsuya vai pagar o chá?", "o": ["Foi o espirro dele que derrubou o dela", "Ele perdeu uma aposta sobre a fila", "Kyoko pagou o almoço dele"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "美容師",
+    "f": [
+     [
+      "今日は短くしますか。",
+      "Hoje vamos cortar curto?"
+     ]
     ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "はい、お願いします。",
+      "Sim, por favor."
+     ],
+     [
+      "首が暑いので。",
+      "Estou sentindo muito calor no pescoço."
+     ]
+    ]
+   },
+   {
+    "q": "美容師",
+    "f": [
+     [
+      "週末はどこかに行きましたか。",
+      "Foi a algum lugar no fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "娘と地獄めぐりをしました。",
+      "Fiz o passeio dos “infernos” com a minha filha."
+     ]
+    ]
+   },
+   {
+    "q": "美容師",
+    "f": [
+     [
+      "地元なのに？",
+      "Mesmo sendo daqui?"
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "20年住んでいますけど、行ったことがなかったんです。",
+      "Moro aqui há vinte anos e nunca tinha ido."
+     ],
+     [
+      "娘が一度見たいと言ったので。",
+      "Aí minha filha quis ver pelo menos uma vez."
+     ]
+    ]
+   },
+   {
+    "q": "美容師",
+    "f": [
+     [
+      "へえ、そうなんですか。",
+      "Ah, é?"
+     ],
+     [
+      "どうでした？",
+      "E que tal?"
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "赤いお湯や青いお湯を3つ見て、足湯にも入りました。",
+      "Vimos três, com água vermelha, água azul, e ainda fizemos escalda-pés."
+     ],
+     [
+      "でも、4つ目の地獄が大変でした。",
+      "Mas o quarto inferno foi puxado."
+     ]
+    ]
+   },
+   {
+    "q": "美容師",
+    "f": [
+     [
+      "4つ目は何ですか。",
+      "Qual foi o quarto?"
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "帰りのバスです。",
+      "O ônibus da volta."
+     ],
+     [
+      "満員で暑くて、娘はずっと「お腹すいた」と言っていました。",
+      "Lotado, um calorão, e minha filha repetindo “tô com fome” o caminho inteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "地獄めぐり",
+    "pt": "passeio pelas fontes “infernos”"
+   },
+   {
+    "t": "地元",
+    "pt": "daqui"
+   },
+   {
+    "t": "足湯",
+    "pt": "escalda-pés"
+   },
+   {
+    "t": "満員",
+    "pt": "lotado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a cliente conta ao cabeleireiro?",
+    "o": [
+     "Um passeio que fez com a filha",
+     "Um problema com o último corte",
+     "A mudança para outra cidade"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Há quanto tempo ela mora em Beppu?",
+    "o": [
+     "Três anos",
+     "Vinte anos",
+     "Quatro anos"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que era o “quarto inferno”?",
+    "o": [
+     "Uma fonte mais quente que as outras",
+     "A fila do escalda-pés",
+     "A viagem de volta, cheia e barulhenta"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "cena",
+  "titulo": "背中のくしゃみ",
+  "titulo_pt": "O espirro nas costas",
+  "lugar": "鎌倉",
+  "nomes": [
+   "京子",
+   "達也"
+  ],
+  "vozes": {
+   "京子": "f",
+   "達也": "m"
   },
-  {
-    "id": "fim-de-semana-a2-05", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "relato",
-    "titulo": "最後の一口", "titulo_pt": "A última bocada", "lugar": "盛岡", "nomes": ["太郎"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["週末、太郎は父と盛岡へ行った。", "No fim de semana, Taro foi com o pai a Morioka."], ["昼ご飯はじゃじゃ麺だった。", "O almoço foi jajamen, um macarrão com pasta de missô."]] },
-      { "f": [["父は「食べ方を知ってる？」と聞いた。", "O pai perguntou: “Sabe como se come?”"], ["太郎は「麺でしょ？知ってるよ」と言って、よく混ぜて食べた。", "Taro disse “É macarrão, né? Sei, sim”, misturou bem e comeu."]] },
-      { "f": [["とてもおいしかったので、全部食べた。", "Estava tão bom que ele comeu tudo."], ["皿には何も残っていない。", "Não sobrou nada no prato."]] },
-      { "f": [["そのとき、父は皿に卵を割った。", "Aí o pai quebrou um ovo dentro do prato dele."], ["父の皿には、肉とみそが少し残っている。", "No prato do pai tinha sobrado um pouco de carne e missô."], ["店の人がお湯を入れると、スープになった。", "A moça do restaurante pôs água quente e virou sopa."]] },
-      { "f": [["「これが一番おいしいんだよ」と父は言った。", "“Essa é a melhor parte”, disse o pai."]] },
-      { "f": [["太郎はきれいな皿を見た。", "Taro olhou para o próprio prato, limpinho."], ["店の人は笑って、みそを少し足してくれた。", "A moça riu e pôs um tantinho de missô nele."]] }
-    ],
-    "palavras": [{ "t": "混ぜて", "pt": "misturando" }, { "t": "残っていない", "pt": "não sobrou" }, { "t": "割った", "pt": "quebrou" }, { "t": "みそ", "pt": "missô" }, { "t": "足して", "pt": "acrescentando" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Taro aprende no passeio?", "o": ["A fazer macarrão em casa", "O jeito certo de comer um prato local", "A pedir a conta sozinho"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que o pai põe no prato antes da sopa?", "o": ["Arroz", "Pimenta", "Um ovo"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que a moça põe mais missô para Taro?", "o": ["Ele não deixou nada para fazer a sopa", "Ele reclamou que estava sem gosto", "O pai tinha pedido porção dupla"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "月曜日の昼休み、京子は写真を見ながら弁当を食べています。",
+      "Segunda, na hora do almoço, Kyoko come a marmita olhando fotos."
+     ]
     ]
+   },
+   {
+    "q": "達也",
+    "f": [
+     [
+      "それ、しらす丼ですか。",
+      "Isso é tigela de arroz com shirasu?"
+     ],
+     [
+      "おいしそうですね。",
+      "Que cara boa."
+     ]
+    ]
+   },
+   {
+    "q": "京子",
+    "f": [
+     [
+      "はい、土曜日に海の近くの店で食べました。",
+      "É, comi no sábado num restaurante perto do mar."
+     ],
+     [
+      "1時間も並びましたよ。",
+      "Fiquei uma hora na fila."
+     ]
+    ]
+   },
+   {
+    "q": "達也",
+    "f": [
+     [
+      "もしかして、青いのれんの店？",
+      "Por acaso é o da cortininha azul na porta?"
+     ]
+    ]
+   },
+   {
+    "q": "京子",
+    "f": [
+     [
+      "そうです！",
+      "Esse mesmo!"
+     ],
+     [
+      "知っているんですか。",
+      "Você conhece?"
+     ]
+    ]
+   },
+   {
+    "q": "達也",
+    "f": [
+     [
+      "僕も土曜日の1時ごろにいました。",
+      "Eu também estava lá no sábado, lá pela uma."
+     ]
+    ]
+   },
+   {
+    "q": "京子",
+    "f": [
+     [
+      "えっ、私も1時です。",
+      "Ué, eu também, à uma."
+     ],
+     [
+      "どこに座っていましたか。",
+      "Onde você sentou?"
+     ]
+    ]
+   },
+   {
+    "q": "達也",
+    "f": [
+     [
+      "窓の席です。",
+      "Na janela."
+     ],
+     [
+      "海が見える席。",
+      "A mesa que dá para o mar."
+     ]
+    ]
+   },
+   {
+    "q": "京子",
+    "f": [
+     [
+      "じゃあ、私のすぐ後ろですね。",
+      "Então era bem atrás de mim."
+     ],
+     [
+      "あの大きいくしゃみで、私のお茶がこぼれたんですけど。",
+      "Teve um espirrão que derrubou o meu chá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "達也は静かに、おはしを置きました。",
+      "Tatsuya largou os palitinhos, bem quieto."
+     ]
+    ]
+   },
+   {
+    "q": "達也",
+    "f": [
+     [
+      "……今日のお茶は、僕が買います。",
+      "...O chá de hoje é por minha conta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "昼休み",
+    "pt": "hora do almoço"
+   },
+   {
+    "t": "並びました",
+    "pt": "fiz fila"
+   },
+   {
+    "t": "のれん",
+    "pt": "cortina de porta"
+   },
+   {
+    "t": "くしゃみ",
+    "pt": "espirro"
+   },
+   {
+    "t": "こぼれた",
+    "pt": "derramou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois descobrem?",
+    "o": [
+     "Que são vizinhos de rua",
+     "Que almoçaram no mesmo lugar no sábado",
+     "Que o restaurante fechou"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Tatsuya sentou?",
+    "o": [
+     "No balcão",
+     "Do lado de fora",
+     "Numa mesa junto à janela"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Tatsuya vai pagar o chá?",
+    "o": [
+     "Foi o espirro dele que derrubou o dela",
+     "Ele perdeu uma aposta sobre a fila",
+     "Kyoko pagou o almoço dele"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "relato",
+  "titulo": "最後の一口",
+  "titulo_pt": "A última bocada",
+  "lugar": "盛岡",
+  "nomes": [
+   "太郎"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "週末、太郎は父と盛岡へ行った。",
+      "No fim de semana, Taro foi com o pai a Morioka."
+     ],
+     [
+      "昼ご飯はじゃじゃ麺だった。",
+      "O almoço foi jajamen, um macarrão com pasta de missô."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "父は「食べ方を知ってる？」と聞いた。",
+      "O pai perguntou: “Sabe como se come?”"
+     ],
+     [
+      "太郎は「麺でしょ？知ってるよ」と言って、よく混ぜて食べた。",
+      "Taro disse “É macarrão, né? Sei, sim”, misturou bem e comeu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "とてもおいしかったので、全部食べた。",
+      "Estava tão bom que ele comeu tudo."
+     ],
+     [
+      "皿には何も残っていない。",
+      "Não sobrou nada no prato."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、父は皿に卵を割った。",
+      "Aí o pai quebrou um ovo dentro do prato dele."
+     ],
+     [
+      "父の皿には、肉とみそが少し残っている。",
+      "No prato do pai tinha sobrado um pouco de carne e missô."
+     ],
+     [
+      "店の人がお湯を入れると、スープになった。",
+      "A moça do restaurante pôs água quente e virou sopa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「これが一番おいしいんだよ」と父は言った。",
+      "“Essa é a melhor parte”, disse o pai."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "太郎はきれいな皿を見た。",
+      "Taro olhou para o próprio prato, limpinho."
+     ],
+     [
+      "店の人は笑って、みそを少し足してくれた。",
+      "A moça riu e pôs um tantinho de missô nele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "混ぜて",
+    "pt": "misturando"
+   },
+   {
+    "t": "残っていない",
+    "pt": "não sobrou"
+   },
+   {
+    "t": "割った",
+    "pt": "quebrou"
+   },
+   {
+    "t": "みそ",
+    "pt": "missô"
+   },
+   {
+    "t": "足して",
+    "pt": "acrescentando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Taro aprende no passeio?",
+    "o": [
+     "A fazer macarrão em casa",
+     "O jeito certo de comer um prato local",
+     "A pedir a conta sozinho"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o pai põe no prato antes da sopa?",
+    "o": [
+     "Arroz",
+     "Pimenta",
+     "Um ovo"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a moça põe mais missô para Taro?",
+    "o": [
+     "Ele não deixou nada para fazer a sopa",
+     "Ele reclamou que estava sem gosto",
+     "O pai tinha pedido porção dupla"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "mensagem",
+  "titulo": "雪の前に",
+  "titulo_pt": "Antes da neve",
+  "lugar": "金沢",
+  "nomes": [
+   "舞",
+   "沙織"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "舞、元気？",
+      "Mai, tudo bem?"
+     ],
+     [
+      "最近、会ってないね。",
+      "A gente não se vê há um tempo."
+     ],
+     [
+      "今週末は何をするの？",
+      "O que você vai fazer neste fim de semana?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "兼六園の雪吊りが終わったらしいから、見に行かない？",
+      "Parece que já terminaram de amarrar as cordas de neve no jardim Kenrokuen. Vamos ver?"
+     ],
+     [
+      "木の上から縄がたくさん下がっていて、きれいだよ。",
+      "Fica um monte de corda descendo do alto das árvores, é lindo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "土曜日は仕事だから、日曜日がいいな。",
+      "Sábado eu trabalho, então prefiro domingo."
+     ],
+     [
+      "それから、母が大阪から来るので、一緒に行ってもいい？",
+      "Ah, e minha mãe vem de Osaka. Ela pode ir com a gente?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "寒くなったから、手袋を忘れないでね。",
+      "Esfriou, então não esqueça as luvas."
+     ],
+     [
+      "母はお弁当を作るつもりみたい。",
+      "Pelo jeito, ela quer levar marmita."
+     ],
+     [
+      "母の卵焼きは、ケーキより甘いよ。",
+      "A omelete enrolada dela é mais doce que bolo."
+     ],
+     [
+      "苦手だったら、今言ってね。",
+      "Se você não gosta, fale agora."
+     ],
+     [
+      "あとで断るのは無理だから。",
+      "Porque depois não tem como recusar."
+     ],
+     [
+      "沙織",
+      "Saori"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "雪吊り",
+    "pt": "cordas contra a neve"
+   },
+   {
+    "t": "縄",
+    "pt": "cordas"
+   },
+   {
+    "t": "卵焼き",
+    "pt": "omelete enrolada"
+   },
+   {
+    "t": "苦手",
+    "pt": "não gosta"
+   },
+   {
+    "t": "断る",
+    "pt": "recusar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Saori propõe?",
+    "o": [
+     "Um jantar em Osaka",
+     "Um passeio ao jardim no fim de semana",
+     "Uma aula de culinária"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Saori não quer ir no sábado?",
+    "o": [
+     "Vai nevar muito",
+     "A mãe só chega domingo",
+     "Ela vai estar trabalhando"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela avisa sobre a omelete antes?",
+    "o": [
+     "A mãe vai insistir, e não dará para dizer não",
+     "Mai tem de levar os ovos",
+     "O jardim não deixa entrar com doce"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "aviso",
+  "titulo": "週末の灰そうじ",
+  "titulo_pt": "Mutirão da cinza",
+  "lugar": "鹿児島",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町内の皆さんへ。",
+      "Aos moradores do bairro."
+     ],
+     [
+      "今週は灰がたくさん降ったので、日曜日にみんなでそうじをします。",
+      "Como caiu muita cinza esta semana, no domingo vamos fazer um mutirão de limpeza."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "朝8時に公園の前に集まってください。",
+      "Encontro às oito da manhã na frente da praça."
+     ],
+     [
+      "ほうきと袋は町内会が用意します。",
+      "A associação de moradores leva vassouras e sacos."
+     ],
+     [
+      "マスクは自分で持ってきてください。",
+      "A máscara cada um traz a sua."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "袋は重くなるので、半分までにしたほうがいいです。",
+      "O saco fica pesado, então é melhor encher só até a metade."
+     ],
+     [
+      "子どもも参加できますが、道路では大人と一緒にいてください。",
+      "Criança pode participar, mas na rua fique junto de um adulto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "手伝ってくれた方には、温泉の券をあげます。",
+      "Quem ajudar ganha um vale para as águas termais."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "日曜日の朝にまた灰が降ったら、そうじは次の週にします。",
+      "Se cair cinza de novo no domingo de manhã, o mutirão fica para a outra semana."
+     ],
+     [
+      "いつ降るかは、町内会長も知りません。",
+      "Quando vai cair, nem o presidente da associação sabe."
+     ],
+     [
+      "桜島に聞いてください。",
+      "Perguntem ao Sakurajima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "町内会",
+    "pt": "associação de moradores"
+   },
+   {
+    "t": "ほうき",
+    "pt": "vassouras"
+   },
+   {
+    "t": "用意します",
+    "pt": "providencia"
+   },
+   {
+    "t": "券",
+    "pt": "vale"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que é o aviso?",
+    "o": [
+     "Para chamar gente para limpar a cinza no domingo",
+     "Para vender sacos e máscaras",
+     "Para fechar a praça aos domingos"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que cada um precisa levar?",
+    "o": [
+     "Vassoura",
+     "Máscara",
+     "Sacos"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que mandam perguntar ao vulcão?",
+    "o": [
+     "Há um escritório com esse nome",
+     "O presidente mora na montanha",
+     "Ninguém consegue prever a próxima cinza"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "entrevista",
+  "titulo": "肉屋の火曜日",
+  "titulo_pt": "A terça do açougueiro",
+  "lugar": "大阪",
+  "nomes": [],
+  "vozes": {
+   "記者": "f",
+   "肉屋": "m"
   },
-  {
-    "id": "fim-de-semana-a2-06", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "mensagem",
-    "titulo": "雪の前に", "titulo_pt": "Antes da neve", "lugar": "金沢", "nomes": ["舞", "沙織"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["舞、元気？", "Mai, tudo bem?"], ["最近、会ってないね。", "A gente não se vê há um tempo."], ["今週末は何をするの？", "O que você vai fazer neste fim de semana?"]] },
-      { "f": [["兼六園の雪吊りが終わったらしいから、見に行かない？", "Parece que já terminaram de amarrar as cordas de neve no jardim Kenrokuen. Vamos ver?"], ["木の上から縄がたくさん下がっていて、きれいだよ。", "Fica um monte de corda descendo do alto das árvores, é lindo."]] },
-      { "f": [["土曜日は仕事だから、日曜日がいいな。", "Sábado eu trabalho, então prefiro domingo."], ["それから、母が大阪から来るので、一緒に行ってもいい？", "Ah, e minha mãe vem de Osaka. Ela pode ir com a gente?"]] },
-      { "f": [["寒くなったから、手袋を忘れないでね。", "Esfriou, então não esqueça as luvas."], ["母はお弁当を作るつもりみたい。", "Pelo jeito, ela quer levar marmita."], ["母の卵焼きは、ケーキより甘いです。", "A omelete enrolada dela é mais doce que bolo."], ["苦手だったら、今言ってね。", "Se você não gosta, fale agora."], ["あとで断るのは無理だから。", "Porque depois não tem como recusar."], ["沙織", "Saori"]] }
-    ],
-    "palavras": [{ "t": "雪吊り", "pt": "cordas contra a neve" }, { "t": "縄", "pt": "cordas" }, { "t": "卵焼き", "pt": "omelete enrolada" }, { "t": "苦手", "pt": "não gosta" }, { "t": "断る", "pt": "recusar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Saori propõe?", "o": ["Um jantar em Osaka", "Um passeio ao jardim no fim de semana", "Uma aula de culinária"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "Por que Saori não quer ir no sábado?", "o": ["Vai nevar muito", "A mãe só chega domingo", "Ela vai estar trabalhando"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que ela avisa sobre a omelete antes?", "o": ["A mãe vai insistir, e não dará para dizer não", "Mai tem de levar os ovos", "O jardim não deixa entrar com doce"], "c": 0, "onde": 9 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "商店街の新聞「今月の顔」は、肉屋のご主人です。",
+      "Na seção “Cara do mês” do jornalzinho da rua comercial: o dono do açougue."
+     ]
     ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "週末はいつも何をしていますか。",
+      "O que o senhor costuma fazer no fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "肉屋",
+    "f": [
+     [
+      "週末？",
+      "Fim de semana?"
+     ],
+     [
+      "土曜日と日曜日は一番忙しいですよ。",
+      "Sábado e domingo é quando mais tem serviço."
+     ],
+     [
+      "朝からコロッケを300個あげています。",
+      "Desde cedo estou fritando croquete, são 300."
+     ],
+     [
+      "昼前に全部なくなることもあります。",
+      "Tem dia que acaba tudo antes do meio-dia."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "300個も！",
+      "Trezentos!"
+     ],
+     [
+      "じゃあ、お休みは？",
+      "E a folga?"
+     ]
+    ]
+   },
+   {
+    "q": "肉屋",
+    "f": [
+     [
+      "火曜日です。",
+      "Terça."
+     ],
+     [
+      "だから、私の週末は火曜日です。",
+      "Então meu fim de semana é a terça."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "へえ。",
+      "Olha só."
+     ],
+     [
+      "火曜日は何をするんですか。",
+      "E o que o senhor faz na terça?"
+     ]
+    ]
+   },
+   {
+    "q": "肉屋",
+    "f": [
+     [
+      "午前中は寝て、午後は料理をします。",
+      "De manhã durmo, de tarde cozinho."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "やっぱりお肉ですか。",
+      "Carne, claro?"
+     ]
+    ]
+   },
+   {
+    "q": "肉屋",
+    "f": [
+     [
+      "いいえ、魚です。",
+      "Não, peixe."
+     ],
+     [
+      "妻に「肉屋の料理はもうあきた」と言われる前に、やめました。",
+      "Parei antes que minha mulher dissesse “cansei de comida de açougueiro”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "商店街",
+    "pt": "rua comercial"
+   },
+   {
+    "t": "忙しい",
+    "pt": "corrido"
+   },
+   {
+    "t": "あげています",
+    "pt": "estou fritando"
+   },
+   {
+    "t": "あきた",
+    "pt": "enjoei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a entrevista?",
+    "o": [
+     "A receita do croquete",
+     "Como é a folga do açougueiro",
+     "O fechamento do açougue"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele faz de manhã na folga?",
+    "o": [
+     "Frita croquetes",
+     "Compra peixe",
+     "Dorme"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o “fim de semana” dele é na terça?",
+    "o": [
+     "Sábado e domingo são os dias de mais trabalho",
+     "A mulher dele só folga na terça",
+     "O jornal só sai na terça"
+    ],
+    "c": 0,
+    "onde": 3
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "フェリーで勉強",
+  "titulo_pt": "Estudando na balsa",
+  "lugar": "鹿児島",
+  "nomes": [
+   "裕太"
+  ],
+  "vozes": {
+   "母": "f",
+   "裕太": "m"
   },
-  {
-    "id": "fim-de-semana-a2-07", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "aviso",
-    "titulo": "週末の灰そうじ", "titulo_pt": "Mutirão da cinza", "lugar": "鹿児島", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["町内の皆さんへ。", "Aos moradores do bairro."], ["今週は灰がたくさん降ったので、日曜日にみんなでそうじをします。", "Como caiu muita cinza esta semana, no domingo vamos fazer um mutirão de limpeza."]] },
-      { "f": [["朝8時に公園の前に集まってください。", "Encontro às oito da manhã na frente da praça."], ["ほうきと袋は町内会が用意します。", "A associação de moradores leva vassouras e sacos."], ["マスクは自分で持ってきてください。", "A máscara cada um traz a sua."]] },
-      { "f": [["袋は重くなるので、半分まで入れたほうがいいです。", "O saco fica pesado, então é melhor encher só até a metade."], ["子どもも参加してもいいですが、道路では大人と一緒にいてください。", "Criança pode participar, mas na rua fique junto de um adulto."]] },
-      { "f": [["手伝ってくれた方には、温泉の券をあげます。", "Quem ajudar ganha um vale para as águas termais."]] },
-      { "f": [["日曜日の朝にまた灰が降ったら、そうじは次の週にします。", "Se cair cinza de novo no domingo de manhã, o mutirão fica para a outra semana."], ["いつ降るかは、町内会長も知りません。", "Quando vai cair, nem o presidente da associação sabe."], ["桜島に聞いてください。", "Perguntem ao Sakurajima."]] }
-    ],
-    "palavras": [{ "t": "町内会", "pt": "associação de moradores" }, { "t": "ほうき", "pt": "vassouras" }, { "t": "用意します", "pt": "providencia" }, { "t": "券", "pt": "vale" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que é o aviso?", "o": ["Para chamar gente para limpar a cinza no domingo", "Para vender sacos e máscaras", "Para fechar a praça aos domingos"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que cada um precisa levar?", "o": ["Vassoura", "Máscara", "Sacos"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que mandam perguntar ao vulcão?", "o": ["Há um escritório com esse nome", "O presidente mora na montanha", "Ninguém consegue prever a próxima cinza"], "c": 2, "onde": 9 }
+  "paragrafos": [
+   {
+    "q": "母",
+    "f": [
+     [
+      "裕太、昨日は何をしていたの？",
+      "Yuta, o que você fez ontem?"
+     ]
     ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "勉強してたよ。",
+      "Estudei, ué."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "どこで？",
+      "Onde?"
+     ]
+    ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "えっと、図書館。",
+      "Hum... na biblioteca."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "図書館は昨日、休みだったけど。",
+      "A biblioteca estava fechada ontem."
+     ],
+     [
+      "それに、靴が灰だらけよ。",
+      "E o seu sapato está cheio de cinza."
+     ]
+    ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "……本当は、桜島のフェリー。",
+      "...Na verdade foi na balsa do Sakurajima."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "フェリー？",
+      "Balsa?"
+     ],
+     [
+      "15分で着くでしょ。",
+      "Ela chega em quinze minutos."
+     ]
+    ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "だから、何回も乗った。",
+      "Por isso andei várias vezes."
+     ],
+     [
+      "行って帰って、行って帰って。",
+      "Ia e voltava, ia e voltava."
+     ],
+     [
+      "海の上は静かで、勉強しやすいんだよ。",
+      "No meio do mar é sossegado, dá para estudar bem."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "それだけ？",
+      "Só isso?"
+     ],
+     [
+      "船のうどんは食べなかった？",
+      "E não comeu o udon do barco?"
+     ],
+     [
+      "あの船の上、いいにおいがするでしょう。",
+      "Naquele barco fica um cheirinho bom, né?"
+     ]
+    ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "食べた。",
+      "Comi."
+     ],
+     [
+      "2杯。",
+      "Duas tigelas."
+     ],
+     [
+      "行きに1杯、帰りに1杯。",
+      "Uma na ida, outra na volta."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "ふうん。",
+      "Sei."
+     ],
+     [
+      "で、勉強は何ページ？",
+      "E quantas páginas você estudou?"
+     ]
+    ]
+   },
+   {
+    "q": "裕太",
+    "f": [
+     [
+      "……1ページ。",
+      "...Uma."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "図書館",
+    "pt": "biblioteca"
+   },
+   {
+    "t": "休み",
+    "pt": "fechada"
+   },
+   {
+    "t": "フェリー",
+    "pt": "balsa"
+   },
+   {
+    "t": "船",
+    "pt": "barco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a mãe quer saber?",
+    "o": [
+     "O que o filho fez ontem",
+     "Quanto custa a balsa",
+     "Onde o filho comprou udon"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que não podia ser na biblioteca?",
+    "o": [
+     "Era longe demais",
+     "Estava fechada ontem",
+     "Lá não se pode comer"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como foi o estudo dele?",
+    "o": [
+     "Rendeu muito, pelo sossego",
+     "Não abriu o livro nenhuma vez",
+     "Passou o dia no mar e avançou bem pouco"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "大きすぎる机",
+  "titulo_pt": "Uma mesa grande demais",
+  "lugar": "金沢",
+  "nomes": [
+   "実",
+   "久美子"
+  ],
+  "vozes": {
+   "久美子": "f",
+   "実": "m"
   },
-  {
-    "id": "fim-de-semana-a2-08", "nivel": "A2", "tema": "gente", "capacidade": "fim-de-semana", "genero": "entrevista",
-    "titulo": "肉屋の火曜日", "titulo_pt": "A terça do açougueiro", "lugar": "大阪", "nomes": [],
-    "vozes": { "記者": "f", "肉屋": "m" },
-    "paragrafos": [
-      { "f": [["商店街の新聞「今月の顔」は、肉屋のご主人です。", "Na seção “Cara do mês” do jornalzinho da rua comercial: o dono do açougue."]] },
-      { "q": "記者", "f": [["週末はいつも何をしていますか。", "O que o senhor costuma fazer no fim de semana?"]] },
-      { "q": "肉屋", "f": [["週末？", "Fim de semana?"], ["土曜日と日曜日は一番忙しいですよ。", "Sábado e domingo é quando mais tem serviço."], ["朝からコロッケを300個あげています。", "Desde cedo estou fritando croquete, são 300."], ["昼前に全部なくなることもあります。", "Tem dia que acaba tudo antes do meio-dia."]] },
-      { "q": "記者", "f": [["300個も！", "Trezentos!"], ["じゃあ、お休みは？", "E a folga?"]] },
-      { "q": "肉屋", "f": [["火曜日です。", "Terça."], ["だから、私の週末は火曜日です。", "Então meu fim de semana é a terça."]] },
-      { "q": "記者", "f": [["へえ。", "Olha só."], ["火曜日は何をするんですか。", "E o que o senhor faz na terça?"]] },
-      { "q": "肉屋", "f": [["午前中は寝て、午後は料理をします。", "De manhã durmo, de tarde cozinho."]] },
-      { "q": "記者", "f": [["やっぱりお肉ですか。", "Carne, claro?"]] },
-      { "q": "肉屋", "f": [["いいえ、魚です。", "Não, peixe."], ["妻に「肉屋の料理はもうあきた」と言われる前に、やめました。", "Parei antes que minha mulher dissesse “cansei de comida de açougueiro”."]] }
-    ],
-    "palavras": [{ "t": "商店街", "pt": "rua comercial" }, { "t": "忙しい", "pt": "corrido" }, { "t": "あげています", "pt": "estou fritando" }, { "t": "あきた", "pt": "enjoei" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que é a entrevista?", "o": ["A receita do croquete", "Como é a folga do açougueiro", "O fechamento do açougue"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ele faz de manhã na folga?", "o": ["Frita croquetes", "Compra peixe", "Dorme"], "c": 2, "onde": 12 },
-      { "tipo": "conclusao", "q": "Por que o “fim de semana” dele é na terça?", "o": ["Sábado e domingo são os dias de mais trabalho", "A mulher dele só folga na terça", "O jornal só sai na terça"], "c": 0, "onde": 3 }
+  "paragrafos": [
+   {
+    "q": "久美子",
+    "f": [
+     [
+      "実さん、昨日は電話に出ませんでしたね。",
+      "Minoru, você não atendeu o telefone ontem."
+     ]
     ]
+   },
+   {
+    "q": "実",
+    "f": [
+     [
+      "すみません。",
+      "Desculpa."
+     ],
+     [
+      "一日中、机を作っていました。",
+      "Passei o dia inteiro montando uma mesa."
+     ]
+    ]
+   },
+   {
+    "q": "久美子",
+    "f": [
+     [
+      "自分で？",
+      "Sozinho?"
+     ],
+     [
+      "すごいですね。",
+      "Que beleza."
+     ]
+    ]
+   },
+   {
+    "q": "実",
+    "f": [
+     [
+      "朝、木を買って、2階の部屋で切りました。",
+      "De manhã comprei a madeira e cortei no quarto de cima."
+     ],
+     [
+      "夜の11時にやっとできました。",
+      "Só às onze da noite ficou pronta."
+     ]
+    ]
+   },
+   {
+    "q": "久美子",
+    "f": [
+     [
+      "おつかれさまでした。",
+      "Que trabalheira."
+     ],
+     [
+      "写真はありますか。",
+      "Tem foto?"
+     ]
+    ]
+   },
+   {
+    "q": "実",
+    "f": [
+     [
+      "これです。",
+      "Aqui."
+     ],
+     [
+      "長さは2メートルあります。",
+      "Tem dois metros de comprimento."
+     ]
+    ]
+   },
+   {
+    "q": "久美子",
+    "f": [
+     [
+      "立派ですね。",
+      "Ficou ótima."
+     ],
+     [
+      "でも、古い町家の階段は狭いでしょう。",
+      "Mas escada de casa antiga não é estreita?"
+     ]
+    ]
+   },
+   {
+    "q": "実",
+    "f": [
+     [
+      "はい、とても。",
+      "É, bem estreita."
+     ]
+    ]
+   },
+   {
+    "q": "久美子",
+    "f": [
+     [
+      "それに、来週引っ越すと言っていませんでしたか。",
+      "E você não tinha dito que se muda na semana que vem?"
+     ]
+    ]
+   },
+   {
+    "q": "実",
+    "f": [
+     [
+      "……言いました。",
+      "...Tinha."
+     ],
+     [
+      "久美子さん、のこぎりを持っていますか。",
+      "Kumiko, você tem um serrote?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "机",
+    "pt": "mesa"
+   },
+   {
+    "t": "町家",
+    "pt": "casa antiga de madeira"
+   },
+   {
+    "t": "階段",
+    "pt": "escada"
+   },
+   {
+    "t": "狭い",
+    "pt": "estreita"
+   },
+   {
+    "t": "のこぎり",
+    "pt": "serrote"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Minoru fez ontem?",
+    "o": [
+     "Procurou um apartamento",
+     "Construiu uma mesa em casa",
+     "Consertou a escada"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ele terminou?",
+    "o": [
+     "Ao meio-dia",
+     "Às duas da tarde",
+     "Às onze da noite"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que ele quer um serrote agora?",
+    "o": [
+     "A mesa não vai passar pela escada na mudança",
+     "Falta cortar a madeira do segundo pé",
+     "Kumiko também quer uma mesa"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "右と左",
+  "titulo_pt": "Direito e esquerdo",
+  "lugar": "富山",
+  "nomes": [],
+  "vozes": {
+   "客": "m",
+   "店員": "f"
   },
-  {
-    "id": "ontem-a2-01", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "dialogo",
-    "titulo": "フェリーで勉強", "titulo_pt": "Estudando na balsa", "lugar": "鹿児島", "nomes": ["裕太"],
-    "vozes": { "母": "f", "裕太": "m" },
-    "paragrafos": [
-      { "q": "母", "f": [["裕太、昨日は何をしていたの？", "Yuta, o que você fez ontem?"]] },
-      { "q": "裕太", "f": [["勉強してたよ。", "Estudei, ué."]] },
-      { "q": "母", "f": [["どこで？", "Onde?"]] },
-      { "q": "裕太", "f": [["えっと、図書館。", "Hum... na biblioteca."]] },
-      { "q": "母", "f": [["図書館は昨日、休みだったけど。", "A biblioteca estava fechada ontem."], ["それに、靴が灰だらけよ。", "E o seu sapato está cheio de cinza."]] },
-      { "q": "裕太", "f": [["……本当は、桜島のフェリー。", "...Na verdade foi na balsa do Sakurajima."]] },
-      { "q": "母", "f": [["フェリー？", "Balsa?"], ["15分で着くでしょ。", "Ela chega em quinze minutos."]] },
-      { "q": "裕太", "f": [["だから、何回も乗った。", "Por isso andei várias vezes."], ["行って帰って、行って帰って。", "Ia e voltava, ia e voltava."], ["海の上は静かで、勉強しやすいんだよ。", "No meio do mar é sossegado, dá para estudar bem."]] },
-      { "q": "母", "f": [["それだけ？", "Só isso?"], ["船のうどんは食べなかった？", "E não comeu o udon do barco?"], ["あの船の上、いいにおいがするでしょう。", "Naquele barco fica um cheirinho bom, né?"]] },
-      { "q": "裕太", "f": [["食べた。", "Comi."], ["2杯。", "Duas tigelas."], ["行きに1杯、帰りに1杯。", "Uma na ida, outra na volta."]] },
-      { "q": "母", "f": [["ふうん。", "Sei."], ["で、勉強は何ページ？", "E quantas páginas você estudou?"]] },
-      { "q": "裕太", "f": [["……1ページ。", "...Uma."]] }
-    ],
-    "palavras": [{ "t": "図書館", "pt": "biblioteca" }, { "t": "休み", "pt": "fechada" }, { "t": "フェリー", "pt": "balsa" }, { "t": "船", "pt": "barco" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a mãe quer saber?", "o": ["O que o filho fez ontem", "Quanto custa a balsa", "Onde o filho comprou udon"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Por que não podia ser na biblioteca?", "o": ["Era longe demais", "Estava fechada ontem", "Lá não se pode comer"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "Como foi o estudo dele?", "o": ["Rendeu muito, pelo sossego", "Não abriu o livro nenhuma vez", "Passou o dia no mar e avançou bem pouco"], "c": 2, "onde": 19 }
+  "paragrafos": [
+   {
+    "q": "客",
+    "f": [
+     [
+      "あの、すみません。",
+      "Oi, com licença."
+     ],
+     [
+      "昨日、ここで靴を買ったんですが。",
+      "Comprei um sapato aqui ontem."
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-02", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "dialogo",
-    "titulo": "大きすぎる机", "titulo_pt": "Uma mesa grande demais", "lugar": "金沢", "nomes": ["実", "久美子"],
-    "vozes": { "久美子": "f", "実": "m" },
-    "paragrafos": [
-      { "q": "久美子", "f": [["実さん、昨日は電話に出ませんでしたね。", "Minoru, você não atendeu o telefone ontem."]] },
-      { "q": "実", "f": [["すみません。", "Desculpa."], ["一日中、机を作っていました。", "Passei o dia inteiro montando uma mesa."]] },
-      { "q": "久美子", "f": [["自分で？", "Sozinho?"], ["すごいですね。", "Que beleza."]] },
-      { "q": "実", "f": [["朝、木を買って、2階の部屋で切りました。", "De manhã comprei a madeira e cortei no quarto de cima."], ["夜の11時にやっとできました。", "Só às onze da noite ficou pronta."]] },
-      { "q": "久美子", "f": [["おつかれさまでした。", "Que trabalheira."], ["写真はありますか。", "Tem foto?"]] },
-      { "q": "実", "f": [["これです。", "Aqui."], ["長さは2メートルあります。", "Tem dois metros de comprimento."]] },
-      { "q": "久美子", "f": [["立派ですね。", "Ficou ótima."], ["でも、古い町家の階段は狭いでしょう。", "Mas escada de casa antiga não é estreita?"]] },
-      { "q": "実", "f": [["はい、とても。", "É, bem estreita."]] },
-      { "q": "久美子", "f": [["それに、来週引っ越すと言っていませんでしたか。", "E você não tinha dito que se muda na semana que vem?"]] },
-      { "q": "実", "f": [["……言いました。", "...Tinha."], ["久美子さん、のこぎりを持っていますか。", "Kumiko, você tem um serrote?"]] }
-    ],
-    "palavras": [{ "t": "机", "pt": "mesa" }, { "t": "町家", "pt": "casa antiga de madeira" }, { "t": "階段", "pt": "escada" }, { "t": "狭い", "pt": "estreita" }, { "t": "のこぎり", "pt": "serrote" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Minoru fez ontem?", "o": ["Procurou um apartamento", "Construiu uma mesa em casa", "Consertou a escada"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "A que horas ele terminou?", "o": ["Ao meio-dia", "Às duas da tarde", "Às onze da noite"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Para que ele quer um serrote agora?", "o": ["A mesa não vai passar pela escada na mudança", "Falta cortar a madeira do segundo pé", "Kumiko também quer uma mesa"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "ありがとうございます。",
+      "Obrigada."
+     ],
+     [
+      "何かありましたか。",
+      "Aconteceu alguma coisa?"
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-03", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "dialogo",
-    "titulo": "右と左", "titulo_pt": "Direito e esquerdo", "lugar": "富山", "nomes": [],
-    "vozes": { "客": "m", "店員": "f" },
-    "paragrafos": [
-      { "q": "客", "f": [["あの、すみません。", "Oi, com licença."], ["昨日、ここで靴を買ったんですが。", "Comprei um sapato aqui ontem."]] },
-      { "q": "店員", "f": [["ありがとうございます。", "Obrigada."], ["何かありましたか。", "Aconteceu alguma coisa?"]] },
-      { "q": "客", "f": [["うちで箱を開けたら、右と左の色が違いました。", "Abri a caixa em casa e o pé direito e o esquerdo eram de cores diferentes."], ["右は黒で、左は茶色です。", "O direito é preto, o esquerdo é marrom."]] },
-      { "q": "店員", "f": [["大変申し訳ございません。", "Mil desculpas."], ["すぐ調べます。", "Vou verificar agora mesmo."]] },
-      { "f": [["店員は奥へ行って、ノートを持ってきました。", "A vendedora foi aos fundos e voltou com um caderno."]] },
-      { "q": "店員", "f": [["同じ靴を昨日買った女の方がいます。", "Uma senhora comprou o mesmo sapato ontem."], ["きっと、その方の靴も右と左が違います。", "O dela com certeza também está trocado."]] },
-      { "q": "客", "f": [["じゃあ、電話してもらえますか。", "Então pode ligar para ela?"]] },
-      { "f": [["店員は電話をかけて、少し話して、切りました。", "A vendedora ligou, falou um pouco e desligou."]] },
-      { "q": "店員", "f": [["その方は今朝、その靴で仕事に行ったそうです。", "Disse que hoje de manhã foi trabalhar com ele."], ["みんなに「おしゃれですね」と言われたので、交換したくないと……。", "Todo mundo elogiou o estilo, então não quer trocar..."]] }
-    ],
-    "palavras": [{ "t": "靴", "pt": "sapato" }, { "t": "違いました", "pt": "eram diferentes" }, { "t": "調べます", "pt": "vou verificar" }, { "t": "奥", "pt": "fundos" }, { "t": "交換", "pt": "trocar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que o cliente volta à loja?", "o": ["O sapato ficou apertado", "Os dois pés vieram de cores diferentes", "Ele pagou duas vezes"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "O que a vendedora busca nos fundos?", "o": ["Outra caixa", "Um par novo", "Um caderno"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Por que a outra cliente não quer trocar?", "o": ["Recebeu elogios usando o par assim", "Ela mora longe da loja", "Já jogou a caixa fora"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "うちで箱を開けたら、右と左の色が違いました。",
+      "Abri a caixa em casa e o pé direito e o esquerdo eram de cores diferentes."
+     ],
+     [
+      "右は黒で、左は茶色です。",
+      "O direito é preto, o esquerdo é marrom."
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-04", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "diario",
-    "titulo": "歩いて帰った日", "titulo_pt": "O dia em que voltei a pé", "lugar": "盛岡", "nomes": ["薫"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["12月20日、雪。", "20 de dezembro, neve."]] },
-      { "f": [["昨日は大雪で、バスが止まった。", "Ontem nevou demais e os ônibus pararam."], ["仕事のあと、1時間歩いて帰らなければならなかった。", "Depois do trabalho tive de voltar a pé, uma hora andando."]] },
-      { "f": [["途中で、同じアパートの男の人に会った。", "No caminho encontrei um homem do meu prédio."], ["3年も住んでいるのに、話したのは初めてだ。", "Faz três anos que moro lá e foi a primeira vez que conversamos."]] },
-      { "f": [["彼はパン屋で、毎朝2時に起きるそうだ。", "Ele disse que é padeiro e acorda às duas toda madrugada."], ["私がいつも夜中に洗濯するので、「起きる時間がわかって便利です」と言った。", "Como eu sempre lavo roupa de madrugada, falou: “É útil, assim sei a hora de levantar”."]] },
-      { "f": [["恥ずかしかった。", "Morri de vergonha."], ["これからは昼に洗濯するつもりだ。", "De agora em diante vou lavar de dia."]] },
-      { "f": [["今朝、ドアに食パンがかけてあった。", "Hoje de manhã tinha um pão de forma pendurado na minha porta."], ["紙に「目覚まし時計のお礼です。薫さん、今夜も洗濯してください」と書いてあった。", "No papel estava escrito: “Pelo despertador. Kaoru, lave roupa hoje também”."]] }
-    ],
-    "palavras": [{ "t": "大雪", "pt": "nevasca" }, { "t": "洗濯", "pt": "lavar roupa" }, { "t": "恥ずかしかった", "pt": "fiquei com vergonha" }, { "t": "食パン", "pt": "pão de forma" }, { "t": "目覚まし時計", "pt": "despertador" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que aconteceu na volta para casa?", "o": ["Kaoru se perdeu na neve", "Kaoru conheceu de verdade um vizinho", "Kaoru arrumou um emprego na padaria"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "A que horas o vizinho acorda?", "o": ["Às cinco", "Ao meio-dia", "Às duas da madrugada"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que ele chama Kaoru de despertador?", "o": ["O barulho da máquina de madrugada o acorda", "Kaoru toca a campainha toda manhã", "Kaoru deu um relógio a ele"], "c": 0, "onde": 6 }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "大変申し訳ございません。",
+      "Mil desculpas."
+     ],
+     [
+      "すぐ調べます。",
+      "Vou verificar agora mesmo."
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-05", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "relato",
-    "titulo": "となりの庭", "titulo_pt": "O quintal do lado", "lugar": "鎌倉", "nomes": ["節子"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["昨日、節子は有名なお寺へあじさいを見に行きました。", "Ontem Setsuko foi ver as hortênsias num templo famoso."]] },
-      { "f": [["朝9時に着いたのに、もう長い列がありました。", "Chegou às nove da manhã e a fila já estava enorme."], ["2時間待って、やっと中に入りました。", "Esperou duas horas até conseguir entrar."]] },
-      { "f": [["でも、人の頭ばかりで、花はあまり見えません。", "Mas era cabeça de gente para todo lado, e flor quase não se via."], ["前の人のぼうしの写真が10枚もとれました。", "Saiu com dez fotos do chapéu da pessoa da frente."]] },
-      { "f": [["帰りは足が痛かったので、いつもと違う道を歩きました。", "Na volta, com os pés doendo, pegou um caminho diferente."], ["家のすぐ裏の細い道です。", "Um beco bem atrás da casa dela."]] },
-      { "f": [["そのとき、となりの家の庭が見えました。", "Foi aí que viu o quintal do vizinho."], ["青やむらさきのあじさいでいっぱいでした。", "Estava lotado de hortênsias azuis e roxas."], ["ベンチもあって、誰もいません。", "Tinha até banco, e ninguém por lá."]] },
-      { "f": [["節子はそこに30年住んでいます。", "Setsuko mora ali há trinta anos."], ["今朝、おかしを持って、となりのベルを押しました。", "Hoje de manhã pegou uns doces e tocou a campainha do vizinho."]] }
-    ],
-    "palavras": [{ "t": "あじさい", "pt": "hortênsias" }, { "t": "列", "pt": "fila" }, { "t": "裏", "pt": "atrás" }, { "t": "庭", "pt": "quintal" }, { "t": "押しました", "pt": "tocou" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Setsuko foi fazer ontem?", "o": ["Visitar um vizinho doente", "Ver hortênsias num templo", "Comprar um banco para o jardim"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quanto tempo ela esperou na fila?", "o": ["Meia hora", "Nove horas", "Duas horas"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que ela toca a campainha do vizinho?", "o": ["Quer ver de perto as flores que tinha ao lado sem saber", "Quer reclamar do barulho de ontem", "Quer pedir o chapéu de volta"], "c": 0, "onde": 11 }
+   },
+   {
+    "f": [
+     [
+      "店員は奥へ行って、ノートを持ってきました。",
+      "A vendedora foi aos fundos e voltou com um caderno."
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-06", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "mensagem",
-    "titulo": "昨日の音", "titulo_pt": "O barulho de ontem", "lugar": "大阪", "nomes": ["純子"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["となりの奥さんへ。", "Para a vizinha do lado."], ["503号室の純子です。", "Aqui é a Junko, do 503."]] },
-      { "f": [["昨日の夜はうるさくして、すみませんでした。", "Me desculpe pelo barulho de ontem à noite."], ["会社の人が8人来て、たこ焼きパーティーをしました。", "Vieram oito pessoas do trabalho e fizemos uma festa de takoyaki."], ["1人が歌を歌い始めて、みんなも歌いました。", "Uma começou a cantar e todo mundo foi junto."]] },
-      { "f": [["11時までに終わるつもりでしたが、終わったのは1時でした。", "A ideia era acabar até as onze, mas acabou à uma."], ["本当にごめんなさい。", "Desculpe mesmo."]] },
-      { "f": [["今度はぜひ、お宅も来てください。", "Da próxima vez venham vocês também, faço questão."], ["たこ焼き器は2台あるので、大丈夫です。", "Tenho duas chapas de takoyaki, dá com folga."]] },
-      { "f": [["1台は昨日、お宅のご主人が貸してくれました。", "Uma delas quem me emprestou ontem foi o seu marido."], ["ご主人は歌がとてもお上手ですね。", "Como o seu marido canta bem, hein."]] }
-    ],
-    "palavras": [{ "t": "うるさくして", "pt": "fazendo barulho" }, { "t": "お宅", "pt": "vocês aí" }, { "t": "たこ焼き器", "pt": "chapa de takoyaki" }, { "t": "貸して", "pt": "emprestando" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Junko escreve?", "o": ["Para pedir uma chapa emprestada", "Para se desculpar pelo barulho", "Para avisar que vai se mudar"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "A que horas a festa terminou?", "o": ["Às onze", "À meia-noite", "À uma"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que a vizinha descobre no fim?", "o": ["Que o marido dela estava na festa", "Que Junko vai se casar", "Que a chapa dela quebrou"], "c": 0, "onde": 9 }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "同じ靴を昨日買った女の方がいます。",
+      "Uma senhora comprou o mesmo sapato ontem."
+     ],
+     [
+      "きっと、その方の靴も右と左が違います。",
+      "O dela com certeza também está trocado."
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-07", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "aviso",
-    "titulo": "長ぐつのお知らせ", "titulo_pt": "Aviso sobre umas galochas", "lugar": "別府", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["ご利用の皆さまへ。", "Prezados frequentadores."], ["昨日の夜、お風呂を閉めたあと、長ぐつが1足残っていました。", "Ontem à noite, depois de fechar o banho, sobrou um par de galochas."]] },
-      { "f": [["色は黄色で、大きさは27センチです。", "São amarelas, tamanho 27 centímetros."], ["右の足は男湯の入り口にありました。", "O pé direito estava na entrada do banho masculino."], ["左の足は女湯の入り口にありました。", "O pé esquerdo estava na entrada do feminino."]] },
-      { "f": [["昨日は朝から雨でした。", "Ontem choveu desde cedo."], ["片方だけ忘れる方はいますが、こんな忘れ方は初めてです。", "Já teve quem esquecesse um pé só, mas desse jeito é a primeira vez."], ["どうやって帰ったのか、みんな心配しています。", "Está todo mundo preocupado em saber como a pessoa voltou para casa."]] },
-      { "f": [["長ぐつは番台で預かっています。", "As galochas estão guardadas no balcão da entrada."], ["取りに来る方は、はだしでもかまいません。", "Quem vier buscar pode até vir sem sapato."], ["でも、話を聞かせてください。", "Mas tem de contar o que houve."]] }
-    ],
-    "palavras": [{ "t": "1足", "pt": "um par" }, { "t": "男湯", "pt": "banho masculino" }, { "t": "番台", "pt": "balcão da casa de banhos" }, { "t": "預かっています", "pt": "está guardando" }, { "t": "はだし", "pt": "descalço" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso comunica?", "o": ["Novo horário de fechamento", "Umas galochas esquecidas de um jeito estranho", "Proibição de entrar de galocha"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde estava o pé esquerdo?", "o": ["No balcão", "Na entrada masculina", "Na entrada feminina"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que estão preocupados com a volta do dono?", "o": ["Chovia e as galochas ficaram lá", "O banho fechou com alguém dentro", "A pessoa é muito idosa"], "c": 0, "onde": 5 }
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "じゃあ、電話してもらえますか。",
+      "Então pode ligar para ela?"
+     ]
     ]
-  },
-  {
-    "id": "ontem-a2-08", "nivel": "A2", "tema": "gente", "capacidade": "ontem", "genero": "diario",
-    "titulo": "30個のスタンプ", "titulo_pt": "Trinta figurinhas", "lugar": "盛岡", "nomes": ["昭"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["1月8日、晴れ。", "8 de janeiro, sol."]] },
-      { "f": [["昨日、近所の人にスマホのスタンプの送り方を教えてもらった。", "Ontem um vizinho me ensinou a mandar figurinha no celular."], ["昭、72歳、まだまだ勉強できる。", "Akira, 72 anos: ainda dá para aprender muita coisa."]] },
-      { "f": [["夜、練習するつもりで、泣いている猫を押した。", "De noite, só para treinar, apertei um gato chorando."], ["何も起きないと思って、30回押した。", "Achei que nada acontecia e apertei trinta vezes."]] },
-      { "f": [["全部、東京にいる孫に送っていた。", "Foi tudo para o meu neto, que mora em Tóquio."], ["すぐ電話が来た。", "O telefone tocou na hora."], ["「おじいちゃん、大丈夫？」", "“Vô, você está bem?”"]] },
-      { "f": [["正月に帰れなかった孫と、1時間も話した。", "Fiquei uma hora conversando com o menino, que não pôde vir no Ano-Novo."], ["大学のこと、アルバイトのこと、好きな人のことも聞いた。", "Soube da faculdade, do bico e até da pessoa de quem ele gosta."]] },
-      { "f": [["今日は犬のスタンプを練習する。", "Hoje vou treinar a figurinha do cachorro."], ["もちろん、30回だ。", "Trinta vezes, claro."]] }
-    ],
-    "palavras": [{ "t": "送り方", "pt": "jeito de mandar" }, { "t": "スタンプ", "pt": "figurinhas" }, { "t": "孫", "pt": "neto" }, { "t": "正月", "pt": "Ano-Novo" }, { "t": "練習する", "pt": "treinar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Akira conta no diário?", "o": ["A visita do neto no Ano-Novo", "Um engano no celular que rendeu uma boa conversa", "O primeiro celular que comprou"], "c": 1, "onde": 5 },
-      { "tipo": "detalhe", "q": "Qual figurinha ele mandou ontem?", "o": ["Um cachorro", "Um velhinho", "Um gato chorando"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que ele quer mandar trinta de novo?", "o": ["Para o neto ligar outra vez", "Para aprender o nome de cada animal", "Porque o vizinho mandou repetir"], "c": 0, "onde": 8 }
+   },
+   {
+    "f": [
+     [
+      "店員は電話をかけて、少し話して、切りました。",
+      "A vendedora ligou, falou um pouco e desligou."
+     ]
     ]
-  }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "その方は今朝、その靴で仕事に行ったそうです。",
+      "Disse que hoje de manhã foi trabalhar com ele."
+     ],
+     [
+      "みんなに「おしゃれですね」と言われたので、交換したくないと……。",
+      "Todo mundo elogiou o estilo, então não quer trocar..."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "靴",
+    "pt": "sapato"
+   },
+   {
+    "t": "違いました",
+    "pt": "eram diferentes"
+   },
+   {
+    "t": "調べます",
+    "pt": "vou verificar"
+   },
+   {
+    "t": "奥",
+    "pt": "fundos"
+   },
+   {
+    "t": "交換",
+    "pt": "trocar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o cliente volta à loja?",
+    "o": [
+     "O sapato ficou apertado",
+     "Os dois pés vieram de cores diferentes",
+     "Ele pagou duas vezes"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a vendedora busca nos fundos?",
+    "o": [
+     "Outra caixa",
+     "Um par novo",
+     "Um caderno"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a outra cliente não quer trocar?",
+    "o": [
+     "Recebeu elogios usando o par assim",
+     "Ela mora longe da loja",
+     "Já jogou a caixa fora"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "diario",
+  "titulo": "歩いて帰った日",
+  "titulo_pt": "O dia em que voltei a pé",
+  "lugar": "盛岡",
+  "nomes": [
+   "薫"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "12月20日、雪。",
+      "20 de dezembro, neve."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日は大雪で、バスが止まった。",
+      "Ontem nevou demais e os ônibus pararam."
+     ],
+     [
+      "仕事のあと、1時間歩いて帰らなければならなかった。",
+      "Depois do trabalho tive de voltar a pé, uma hora andando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "途中で、同じアパートの男の人に会った。",
+      "No caminho encontrei um homem do meu prédio."
+     ],
+     [
+      "3年も住んでいるのに、話したのは初めてだ。",
+      "Faz três anos que moro lá e foi a primeira vez que conversamos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その人はパン屋で、毎朝2時に起きるそうだ。",
+      "Ele disse que é padeiro e acorda às duas toda madrugada."
+     ],
+     [
+      "私がいつも夜中に洗濯するので、「起きる時間がわかって便利です」と言った。",
+      "Como eu sempre lavo roupa de madrugada, falou: “É útil, assim sei a hora de levantar”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "恥ずかしかった。",
+      "Morri de vergonha."
+     ],
+     [
+      "これからは昼に洗濯するつもりだ。",
+      "De agora em diante vou lavar de dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今朝、ドアに食パンがかけてあった。",
+      "Hoje de manhã tinha um pão de forma pendurado na minha porta."
+     ],
+     [
+      "紙に「目覚まし時計のお礼です。薫さん、今夜も洗濯してください」と書いてあった。",
+      "No papel estava escrito: “Pelo despertador. Kaoru, lave roupa hoje também”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "大雪",
+    "pt": "nevasca"
+   },
+   {
+    "t": "洗濯",
+    "pt": "lavar roupa"
+   },
+   {
+    "t": "恥ずかしかった",
+    "pt": "fiquei com vergonha"
+   },
+   {
+    "t": "食パン",
+    "pt": "pão de forma"
+   },
+   {
+    "t": "目覚まし時計",
+    "pt": "despertador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu na volta para casa?",
+    "o": [
+     "Kaoru se perdeu na neve",
+     "Kaoru conheceu de verdade um vizinho",
+     "Kaoru arrumou um emprego na padaria"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas o vizinho acorda?",
+    "o": [
+     "Às cinco",
+     "Ao meio-dia",
+     "Às duas da madrugada"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele chama Kaoru de despertador?",
+    "o": [
+     "O barulho da máquina de madrugada o acorda",
+     "Kaoru toca a campainha toda manhã",
+     "Kaoru deu um relógio a ele"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "となりの庭",
+  "titulo_pt": "O quintal do lado",
+  "lugar": "鎌倉",
+  "nomes": [
+   "節子"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "昨日、節子は有名なお寺へあじさいを見に行きました。",
+      "Ontem Setsuko foi ver as hortênsias num templo famoso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "朝9時に着いたのに、もう長い列がありました。",
+      "Chegou às nove da manhã e a fila já estava enorme."
+     ],
+     [
+      "2時間待って、やっと中に入りました。",
+      "Esperou duas horas até conseguir entrar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、人の頭ばかりで、花はあまり見えません。",
+      "Mas era cabeça de gente para todo lado, e flor quase não se via."
+     ],
+     [
+      "前の人のぼうしの写真が10枚も撮れました。",
+      "Saiu com dez fotos do chapéu da pessoa da frente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "帰りは足が痛かったので、いつもと違う道を歩きました。",
+      "Na volta, com os pés doendo, pegou um caminho diferente."
+     ],
+     [
+      "家のすぐ裏の細い道です。",
+      "Um beco bem atrás da casa dela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、となりの家の庭が見えました。",
+      "Foi aí que viu o quintal do vizinho."
+     ],
+     [
+      "青や紫のあじさいでいっぱいでした。",
+      "Estava lotado de hortênsias azuis e roxas."
+     ],
+     [
+      "ベンチもあって、誰もいません。",
+      "Tinha até banco, e ninguém por lá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "節子はそこに30年住んでいます。",
+      "Setsuko mora ali há trinta anos."
+     ],
+     [
+      "今朝、お菓子を持って、となりのベルを押しました。",
+      "Hoje de manhã pegou uns doces e tocou a campainha do vizinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "あじさい",
+    "pt": "hortênsias"
+   },
+   {
+    "t": "列",
+    "pt": "fila"
+   },
+   {
+    "t": "裏",
+    "pt": "atrás"
+   },
+   {
+    "t": "庭",
+    "pt": "quintal"
+   },
+   {
+    "t": "押しました",
+    "pt": "tocou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Setsuko foi fazer ontem?",
+    "o": [
+     "Visitar um vizinho doente",
+     "Ver hortênsias num templo",
+     "Comprar um banco para o jardim"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo ela esperou na fila?",
+    "o": [
+     "Meia hora",
+     "Nove horas",
+     "Duas horas"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela toca a campainha do vizinho?",
+    "o": [
+     "Quer ver de perto as flores que tinha ao lado sem saber",
+     "Quer reclamar do barulho de ontem",
+     "Quer pedir o chapéu de volta"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "mensagem",
+  "titulo": "昨日の音",
+  "titulo_pt": "O barulho de ontem",
+  "lugar": "大阪",
+  "nomes": [
+   "純子"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "お隣の奥さんへ。",
+      "Para a vizinha do lado."
+     ],
+     [
+      "503号室の純子です。",
+      "Aqui é a Junko, do 503."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日の夜はうるさくして、すみませんでした。",
+      "Me desculpe pelo barulho de ontem à noite."
+     ],
+     [
+      "会社の人が8人来て、たこ焼きパーティーをしました。",
+      "Vieram oito pessoas do trabalho e fizemos uma festa de takoyaki."
+     ],
+     [
+      "1人が歌を歌い始めて、みんなも歌いました。",
+      "Uma começou a cantar e todo mundo foi junto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "11時までに終わるつもりでしたが、終わったのは1時でした。",
+      "A ideia era acabar até as onze, mas acabou à uma."
+     ],
+     [
+      "本当にごめんなさい。",
+      "Desculpe mesmo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今度はぜひ、皆さんで来てください。",
+      "Da próxima vez venham vocês também, faço questão."
+     ],
+     [
+      "たこ焼き器は2台あるので、大丈夫です。",
+      "Tenho duas chapas de takoyaki, dá com folga."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1台は昨日、お宅のご主人が貸してくれました。",
+      "Uma delas quem me emprestou ontem foi o seu marido."
+     ],
+     [
+      "ご主人は歌がとてもお上手ですね。",
+      "Como o seu marido canta bem, hein."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "うるさくして",
+    "pt": "fazendo barulho"
+   },
+   {
+    "t": "お宅",
+    "pt": "sua casa"
+   },
+   {
+    "t": "たこ焼き器",
+    "pt": "chapa de takoyaki"
+   },
+   {
+    "t": "貸して",
+    "pt": "emprestando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Junko escreve?",
+    "o": [
+     "Para pedir uma chapa emprestada",
+     "Para se desculpar pelo barulho",
+     "Para avisar que vai se mudar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas a festa terminou?",
+    "o": [
+     "Às onze",
+     "À meia-noite",
+     "À uma"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a vizinha descobre no fim?",
+    "o": [
+     "Que o marido dela estava na festa",
+     "Que Junko vai se casar",
+     "Que a chapa dela quebrou"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "aviso",
+  "titulo": "長ぐつのお知らせ",
+  "titulo_pt": "Aviso sobre umas galochas",
+  "lugar": "別府",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "ご利用の皆さまへ。",
+      "Prezados frequentadores."
+     ],
+     [
+      "昨日の夜、お風呂を閉めたあと、長ぐつが1足残っていました。",
+      "Ontem à noite, depois de fechar o banho, sobrou um par de galochas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "色は黄色で、大きさは27センチです。",
+      "São amarelas, tamanho 27 centímetros."
+     ],
+     [
+      "右の足は男湯の入り口にありました。",
+      "O pé direito estava na entrada do banho masculino."
+     ],
+     [
+      "左の足は女湯の入り口にありました。",
+      "O pé esquerdo estava na entrada do feminino."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日は朝から雨でした。",
+      "Ontem choveu desde cedo."
+     ],
+     [
+      "片方だけ忘れる方はいますが、こんな忘れ方は初めてです。",
+      "Já teve quem esquecesse um pé só, mas desse jeito é a primeira vez."
+     ],
+     [
+      "どうやって帰ったのか、みんな心配しています。",
+      "Está todo mundo preocupado em saber como a pessoa voltou para casa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "長ぐつは番台で預かっています。",
+      "As galochas estão guardadas no balcão da entrada."
+     ],
+     [
+      "取りに来る方は、はだしでもかまいません。",
+      "Quem vier buscar pode até vir sem sapato."
+     ],
+     [
+      "でも、話を聞かせてください。",
+      "Mas tem de contar o que houve."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "1足",
+    "pt": "um par"
+   },
+   {
+    "t": "男湯",
+    "pt": "banho masculino"
+   },
+   {
+    "t": "番台",
+    "pt": "balcão da casa de banhos"
+   },
+   {
+    "t": "預かっています",
+    "pt": "está guardando"
+   },
+   {
+    "t": "はだし",
+    "pt": "descalço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso comunica?",
+    "o": [
+     "Novo horário de fechamento",
+     "Umas galochas esquecidas de um jeito estranho",
+     "Proibição de entrar de galocha"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde estava o pé esquerdo?",
+    "o": [
+     "No balcão",
+     "Na entrada masculina",
+     "Na entrada feminina"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que estão preocupados com a volta do dono?",
+    "o": [
+     "Chovia e as galochas ficaram lá",
+     "O banho fechou com alguém dentro",
+     "A pessoa é muito idosa"
+    ],
+    "c": 0,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "diario",
+  "titulo": "30個のスタンプ",
+  "titulo_pt": "Trinta figurinhas",
+  "lugar": "盛岡",
+  "nomes": [
+   "昭"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "1月8日、晴れ。",
+      "8 de janeiro, sol."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日、近所の人にスマホのスタンプの送り方を教えてもらった。",
+      "Ontem um vizinho me ensinou a mandar figurinha no celular."
+     ],
+     [
+      "昭、72歳、まだまだ勉強できる。",
+      "Akira, 72 anos: ainda dá para aprender muita coisa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "夜、練習するつもりで、泣いている猫を押した。",
+      "De noite, só para treinar, apertei um gato chorando."
+     ],
+     [
+      "何も起きないと思って、30回押した。",
+      "Achei que nada acontecia e apertei trinta vezes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "全部、東京にいる孫に送っていた。",
+      "Foi tudo para o meu neto, que mora em Tóquio."
+     ],
+     [
+      "すぐ電話が来た。",
+      "O telefone tocou na hora."
+     ],
+     [
+      "「おじいちゃん、大丈夫？」",
+      "“Vô, você está bem?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "正月に帰れなかった孫と、1時間も話した。",
+      "Fiquei uma hora conversando com o menino, que não pôde vir no Ano-Novo."
+     ],
+     [
+      "大学のこと、アルバイトのこと、好きな人のことも聞いた。",
+      "Soube da faculdade, do bico e até da pessoa de quem ele gosta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日は犬のスタンプを練習する。",
+      "Hoje vou treinar a figurinha do cachorro."
+     ],
+     [
+      "もちろん、30回だ。",
+      "Trinta vezes, claro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "送り方",
+    "pt": "jeito de mandar"
+   },
+   {
+    "t": "スタンプ",
+    "pt": "figurinhas"
+   },
+   {
+    "t": "孫",
+    "pt": "neto"
+   },
+   {
+    "t": "正月",
+    "pt": "Ano-Novo"
+   },
+   {
+    "t": "練習する",
+    "pt": "treinar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Akira conta no diário?",
+    "o": [
+     "A visita do neto no Ano-Novo",
+     "Um engano no celular que rendeu uma boa conversa",
+     "O primeiro celular que comprou"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual figurinha ele mandou ontem?",
+    "o": [
+     "Um cachorro",
+     "Um velhinho",
+     "Um gato chorando"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele quer mandar trinta de novo?",
+    "o": [
+     "Para o neto ligar outra vez",
+     "Para aprender o nome de cada animal",
+     "Porque o vizinho mandou repetir"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ }
 ]

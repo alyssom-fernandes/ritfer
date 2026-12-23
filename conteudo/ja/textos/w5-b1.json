@@ -673,7 +673,7 @@
      "病院で長く待たされた"
     ],
     "c": 1,
-    "onde": 7
+    "onde": 10
    },
    {
     "tipo": "detalhe",
@@ -747,7 +747,7 @@
       "Liguei três vezes, mas o responsável só volta segunda e não há o que fazer."
      ],
      [
-      "ほかの部屋も全部うまっていました。",
+      "ほかの部屋も全部埋まっていました。",
       "As outras salas também estão todas ocupadas."
      ],
      [
@@ -1149,7 +1149,7 @@
     "q": "母",
     "f": [
      [
-      "お金はどうするの。",
+      "お金はどうするの？",
       "E o dinheiro?"
      ]
     ]
@@ -1175,7 +1175,7 @@
       "Você pensou direitinho, hein."
      ],
      [
-      "じゃあ、ねぶたはどうするの。",
+      "じゃあ、ねぶたはどうするの？",
       "E o Nebuta, como fica?"
      ],
      [
@@ -1479,10 +1479,10 @@
     "o": [
      "高かったら1キロだけ買う",
      "今年は作らないで母にもらう",
-     "佐々木さんの分も作る"
+     "隣のおばあちゃんの分だけ作る"
     ],
     "c": 0,
-    "onde": 1
+    "onde": 14
    },
    {
     "tipo": "conclusao",
@@ -1503,8 +1503,8 @@
   "tema": "cidade",
   "capacidade": "planos",
   "genero": "relato",
-  "titulo": "とろろまで15キロ",
-  "titulo_pt": "Quinze quilômetros até o tororo",
+  "titulo": "とろろまで歩く",
+  "titulo_pt": "A pé até o tororo",
   "lugar": "静岡",
   "nomes": [
    "伸也"
@@ -1517,7 +1517,7 @@
     "f": [
      [
       "伸也は前から、昔の街道を歩いてみたいと思っていた。",
-      "Fazia tempo que o Shin'ya queria percorrer a antiga estrada real."
+      "Fazia tempo que o Shin'ya queria percorrer uma antiga estrada de viajantes."
      ],
      [
       "今年の目標は、静岡の町から丸子まで歩いて、名物のとろろ汁を食べることだ。",
@@ -1729,8 +1729,8 @@
       "O plano era fazer todos em dez dias."
      ],
      [
-      "今のペースだと10年かかる。",
-      "No ritmo atual, vai levar dez anos."
+      "でも、一度行った町に、また何度も行きたくなった。",
+      "Só que ela já queria voltar várias vezes ao bairro que visitou."
      ],
      [
       "恵美は手帳の「10日」を消して、うれしそうに「10年」と書いた。",

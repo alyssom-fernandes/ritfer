@@ -1,340 +1,2702 @@
 [
-  {
-    "id": "saudar-a1-01", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "朝のゴミ置き場", "titulo_pt": "No ponto do lixo, de manhã", "lugar": "横浜", "nomes": ["健太", "和子"],
-    "vozes": { "健太": "m", "和子": "f" },
-    "paragrafos": [
-      { "f": [["朝7時、健太さんはゴミ置き場へ行きます。", "Sete da manhã, Kenta vai até o ponto do lixo."]] },
-      { "q": "健太", "f": [["おはようございます。", "Bom dia."], ["303号室の健太です。", "Sou o Kenta, do apartamento 303."], ["よろしくお願いします。", "Muito prazer, conto com a senhora."]] },
-      { "q": "和子", "f": [["おはようございます。", "Bom dia."], ["こちらこそ、よろしくお願いします。", "O prazer é meu."], ["あら、それは燃えるゴミですか。", "Ah, esse aí é lixo queimável?"]] },
-      { "q": "健太", "f": [["はい、そうです。", "É, sim."]] },
-      { "q": "和子", "f": [["燃えるゴミは明日ですよ。", "O lixo queimável é amanhã."], ["今日はびんと缶の日です。", "Hoje é dia de garrafa e lata."]] },
-      { "q": "健太", "f": [["えっ、明日ですか。", "Hã, amanhã?"], ["ありがとうございます。", "Muito obrigado."]] },
-      { "f": [["健太さんは頭を下げます。", "Kenta faz uma reverência com a cabeça."], ["そして、大きいゴミ袋を持って帰ります。", "E volta para casa com o sacão de lixo."]] }
-    ],
-    "palavras": [{ "t": "ゴミ置き場", "pt": "ponto do lixo" }, { "t": "燃えるゴミ", "pt": "lixo queimável" }, { "t": "缶", "pt": "lata" }, { "t": "ゴミ袋", "pt": "saco de lixo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde os dois vizinhos se falam?", "o": ["No ponto do lixo", "No elevador do prédio", "Na porta do 303"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Que lixo se joga fora hoje?", "o": ["Lixo queimável", "Garrafas e latas", "Jornais e caixas"], "c": 1, "onde": 9 },
-      { "tipo": "conclusao", "q": "Por que Kenta volta com o saco?", "o": ["O saco estava rasgado", "O ponto já fechou", "Ele errou o dia"], "c": 2, "onde": 8 }
-    ]
+ {
+  "id": "saudar-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "朝のゴミ置き場",
+  "titulo_pt": "No ponto do lixo, de manhã",
+  "lugar": "横浜",
+  "nomes": [
+   "健太",
+   "和子"
+  ],
+  "vozes": {
+   "健太": "m",
+   "和子": "f"
   },
-  {
-    "id": "saudar-a1-02", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "三回目のいってきます", "titulo_pt": "O terceiro “tô indo”", "lugar": "仙台", "nomes": ["早紀"],
-    "vozes": { "早紀": "f", "母": "f" },
-    "paragrafos": [
-      { "q": "早紀", "f": [["お母さん、おはよう。", "Bom dia, mãe."], ["いってきます！", "Tô indo!"]] },
-      { "q": "母", "f": [["いってらっしゃい。", "Vai com cuidado."]] },
-      { "f": [["ドアがまた開きます。", "A porta se abre de novo."]] },
-      { "q": "早紀", "f": [["かぎ、かぎ。", "A chave, a chave."], ["いってきます！", "Tô indo!"]] },
-      { "q": "母", "f": [["はい、いってらっしゃい。", "Tá, vai com cuidado."]] },
-      { "f": [["ドアがもう一度開きます。", "A porta se abre mais uma vez."]] },
-      { "q": "早紀", "f": [["お弁当はどこ？", "Cadê a marmita?"]] },
-      { "q": "母", "f": [["テーブルの上。", "Em cima da mesa."], ["でも早紀、今日は日曜日よ。", "Mas, Saki, hoje é domingo."]] },
-      { "f": [["早紀さんはカレンダーを見ます。", "Saki olha o calendário."], ["そして、靴をぬぎます。", "E tira os sapatos."]] },
-      { "q": "早紀", "f": [["……ただいま。", "… Cheguei."]] },
-      { "q": "母", "f": [["おかえり。", "Que bom que voltou."]] }
-    ],
-    "palavras": [{ "t": "かぎ", "pt": "chave" }, { "t": "お弁当", "pt": "marmita" }, { "t": "日曜日", "pt": "domingo" }, { "t": "靴", "pt": "sapato" }, { "t": "ぬぎます", "pt": "tira" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Saki tenta fazer?", "o": ["Fazer uma marmita", "Sair de casa", "Arrumar a mesa"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde está a marmita?", "o": ["Perto da porta", "Dentro da bolsa", "Em cima da mesa"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "Por que ela diz “cheguei” no fim?", "o": ["Descobriu que não precisava sair", "Voltou do trabalho de noite", "Esqueceu de dar bom-dia"], "c": 0, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝7時、健太さんはゴミ置き場へ行きます。",
+      "Sete da manhã, Kenta vai até o ponto do lixo."
+     ]
     ]
+   },
+   {
+    "q": "健太",
+    "f": [
+     [
+      "おはようございます。",
+      "Bom dia."
+     ],
+     [
+      "303号室の健太です。",
+      "Sou o Kenta, do apartamento 303."
+     ],
+     [
+      "よろしくお願いします。",
+      "Muito prazer, conto com a senhora."
+     ]
+    ]
+   },
+   {
+    "q": "和子",
+    "f": [
+     [
+      "おはようございます。",
+      "Bom dia."
+     ],
+     [
+      "こちらこそ、よろしくお願いします。",
+      "O prazer é meu."
+     ],
+     [
+      "あら、それは燃えるゴミですか。",
+      "Ah, esse aí é lixo queimável?"
+     ]
+    ]
+   },
+   {
+    "q": "健太",
+    "f": [
+     [
+      "はい、そうです。",
+      "É, sim."
+     ]
+    ]
+   },
+   {
+    "q": "和子",
+    "f": [
+     [
+      "燃えるゴミは明日ですよ。",
+      "O lixo queimável é amanhã."
+     ],
+     [
+      "今日はびんと缶の日です。",
+      "Hoje é dia de garrafa e lata."
+     ]
+    ]
+   },
+   {
+    "q": "健太",
+    "f": [
+     [
+      "えっ、明日ですか。",
+      "Hã, amanhã?"
+     ],
+     [
+      "ありがとうございます。",
+      "Muito obrigado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "健太さんは頭を下げます。",
+      "Kenta faz uma reverência com a cabeça."
+     ],
+     [
+      "そして、大きいゴミ袋を持って帰ります。",
+      "E volta para casa com o sacão de lixo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ゴミ置き場",
+    "pt": "ponto do lixo"
+   },
+   {
+    "t": "燃えるゴミ",
+    "pt": "lixo queimável"
+   },
+   {
+    "t": "缶",
+    "pt": "lata"
+   },
+   {
+    "t": "ゴミ袋",
+    "pt": "saco de lixo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde os dois vizinhos se falam?",
+    "o": [
+     "No ponto do lixo",
+     "No elevador do prédio",
+     "Na porta do 303"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que lixo se joga fora hoje?",
+    "o": [
+     "Lixo queimável",
+     "Garrafas e latas",
+     "Jornais e caixas"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Kenta volta com o saco?",
+    "o": [
+     "O saco estava rasgado",
+     "O ponto já fechou",
+     "Ele errou o dia"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "三回目のいってきます",
+  "titulo_pt": "O terceiro “tô indo”",
+  "lugar": "仙台",
+  "nomes": [
+   "早紀"
+  ],
+  "vozes": {
+   "早紀": "f",
+   "母": "f"
   },
-  {
-    "id": "saudar-a1-03", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "重いお米", "titulo_pt": "O arroz pesado", "lugar": "川越", "nomes": ["理恵"],
-    "vozes": { "配達員": "m", "理恵": "f" },
-    "paragrafos": [
-      { "q": "配達員", "f": [["こんにちは。", "Boa tarde."], ["お荷物です。", "Entrega para a senhora."]] },
-      { "q": "理恵", "f": [["こんにちは。", "Boa tarde."], ["わあ、大きいですね。", "Nossa, que grande."]] },
-      { "q": "配達員", "f": [["お米です。", "É arroz."], ["10キロあります。", "São 10 quilos."], ["ここにサインをお願いします。", "Assine aqui, por favor."]] },
-      { "q": "理恵", "f": [["あの、すみません。", "Olha, desculpe."], ["これは901号室の荷物です。", "Esta encomenda é do apartamento 901."], ["ここは106号室です。", "Aqui é o 106."]] },
-      { "f": [["配達員は紙を逆さにします。", "O entregador vira o papel de cabeça para baixo."]] },
-      { "q": "配達員", "f": [["あっ、本当だ。", "Ah, é mesmo."], ["すみませんでした。", "Me desculpe."]] },
-      { "q": "理恵", "f": [["いいえ。", "Imagina."], ["9階までがんばってください。", "Força até o nono andar."]] },
-      { "q": "配達員", "f": [["ありがとうございます。", "Muito obrigado."], ["失礼します。", "Com licença."]] }
-    ],
-    "palavras": [{ "t": "お荷物", "pt": "encomenda" }, { "t": "お米", "pt": "arroz cru" }, { "t": "逆さ", "pt": "de ponta-cabeça" }, { "t": "失礼します", "pt": "com licença" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Quem está na porta?", "o": ["Um vizinho do nono andar", "O zelador do prédio", "Um entregador"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que tem no pacote?", "o": ["Arroz", "Livros", "Frutas"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que o entregador errou de porta?", "o": ["Rie mudou de apartamento", "Leu o número de cabeça para baixo", "O prédio não tem nono andar"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "早紀",
+    "f": [
+     [
+      "お母さん、おはよう。",
+      "Bom dia, mãe."
+     ],
+     [
+      "いってきます！",
+      "Tô indo!"
+     ]
     ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "いってらっしゃい。",
+      "Vai com cuidado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ドアがまた開きます。",
+      "A porta se abre de novo."
+     ]
+    ]
+   },
+   {
+    "q": "早紀",
+    "f": [
+     [
+      "かぎ、かぎ。",
+      "A chave, a chave."
+     ],
+     [
+      "いってきます！",
+      "Tô indo!"
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "はい、いってらっしゃい。",
+      "Tá, vai com cuidado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ドアがもう一度開きます。",
+      "A porta se abre mais uma vez."
+     ]
+    ]
+   },
+   {
+    "q": "早紀",
+    "f": [
+     [
+      "お弁当はどこ？",
+      "Cadê a marmita?"
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "テーブルの上。",
+      "Em cima da mesa."
+     ],
+     [
+      "でも早紀、今日は日曜日よ。",
+      "Mas, Saki, hoje é domingo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "早紀さんはカレンダーを見ます。",
+      "Saki olha o calendário."
+     ],
+     [
+      "そして、靴をぬぎます。",
+      "E tira os sapatos."
+     ]
+    ]
+   },
+   {
+    "q": "早紀",
+    "f": [
+     [
+      "……ただいま。",
+      "… Cheguei."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "おかえり。",
+      "Que bom que voltou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "かぎ",
+    "pt": "chave"
+   },
+   {
+    "t": "お弁当",
+    "pt": "marmita"
+   },
+   {
+    "t": "日曜日",
+    "pt": "domingo"
+   },
+   {
+    "t": "靴",
+    "pt": "sapato"
+   },
+   {
+    "t": "ぬぎます",
+    "pt": "tira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Saki tenta fazer?",
+    "o": [
+     "Fazer uma marmita",
+     "Sair de casa",
+     "Arrumar a mesa"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está a marmita?",
+    "o": [
+     "Perto da porta",
+     "Dentro da bolsa",
+     "Em cima da mesa"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela diz “cheguei” no fim?",
+    "o": [
+     "Descobriu que não precisava sair",
+     "Voltou do trabalho de noite",
+     "Esqueceu de dar bom-dia"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "重いお米",
+  "titulo_pt": "O arroz pesado",
+  "lugar": "川越",
+  "nomes": [
+   "理恵"
+  ],
+  "vozes": {
+   "配達員": "m",
+   "理恵": "f"
   },
-  {
-    "id": "saudar-a1-04", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "cena",
-    "titulo": "一人のいただきます", "titulo_pt": "Um itadakimasu sozinho", "lugar": "尾道", "nomes": ["清", "恵子"],
-    "vozes": { "清": "m", "恵子": "f" },
-    "paragrafos": [
-      { "f": [["夜8時です。", "São oito da noite."], ["テーブルの上に魚のてんぷらがあります。", "Na mesa há tempurá de peixe."]] },
-      { "f": [["清さんは手を合わせます。", "Kiyoshi junta as mãos."]] },
-      { "q": "清", "f": [["いただきます。", "Itadakimasu, bom apetite."], ["うん、おいしい！", "Hum, que delícia!"]] },
-      { "f": [["一つ、二つ、三つ。", "Um, dois, três."], ["てんぷらは本当においしいです。", "O tempurá está bom de verdade."]] },
-      { "q": "恵子", "f": [["ただいま。", "Cheguei."], ["ああ、おなかがすきました。", "Ai, que fome."]] },
-      { "q": "清", "f": [["おかえりなさい。", "Bem-vinda."]] },
-      { "f": [["恵子さんはお皿を見ます。", "Keiko olha o prato."], ["お皿にはレモンが一つあります。", "No prato há um limão."]] },
-      { "q": "恵子", "f": [["私のてんぷらは？", "E o meu tempurá?"]] },
-      { "q": "清", "f": [["……ごちそうさまでした。", "… Gochisousama, estava ótimo."]] }
-    ],
-    "palavras": [{ "t": "手を合わせます", "pt": "junta as mãos" }, { "t": "お皿", "pt": "prato" }, { "t": "おなかがすきました", "pt": "estou com fome" }, { "t": "ごちそうさまでした", "pt": "obrigado pela comida" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Kiyoshi faz às oito da noite?", "o": ["Ele janta", "Ele lava a louça", "Ele compra peixe"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que sobrou no prato?", "o": ["Um peixe", "Um limão", "Três tempurás"], "c": 1, "onde": 11 },
-      { "tipo": "conclusao", "q": "O que aconteceu com a parte de Keiko?", "o": ["Ela jantou fora", "Esfriou na cozinha", "Kiyoshi comeu"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "配達員",
+    "f": [
+     [
+      "こんにちは。",
+      "Boa tarde."
+     ],
+     [
+      "お荷物です。",
+      "Entrega para a senhora."
+     ]
     ]
+   },
+   {
+    "q": "理恵",
+    "f": [
+     [
+      "こんにちは。",
+      "Boa tarde."
+     ],
+     [
+      "わあ、大きいですね。",
+      "Nossa, que grande."
+     ]
+    ]
+   },
+   {
+    "q": "配達員",
+    "f": [
+     [
+      "お米です。",
+      "É arroz."
+     ],
+     [
+      "10キロあります。",
+      "São 10 quilos."
+     ],
+     [
+      "ここにサインをお願いします。",
+      "Assine aqui, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "理恵",
+    "f": [
+     [
+      "あの、すみません。",
+      "Olha, desculpe."
+     ],
+     [
+      "これは901号室の荷物です。",
+      "Esta encomenda é do apartamento 901."
+     ],
+     [
+      "ここは106号室です。",
+      "Aqui é o 106."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "配達員は紙を逆さにします。",
+      "O entregador vira o papel de cabeça para baixo."
+     ]
+    ]
+   },
+   {
+    "q": "配達員",
+    "f": [
+     [
+      "あっ、本当だ。",
+      "Ah, é mesmo."
+     ],
+     [
+      "すみませんでした。",
+      "Me desculpe."
+     ]
+    ]
+   },
+   {
+    "q": "理恵",
+    "f": [
+     [
+      "いいえ。",
+      "Imagina."
+     ],
+     [
+      "9階までがんばってください。",
+      "Força até o nono andar."
+     ]
+    ]
+   },
+   {
+    "q": "配達員",
+    "f": [
+     [
+      "ありがとうございます。",
+      "Muito obrigado."
+     ],
+     [
+      "失礼します。",
+      "Com licença."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お荷物",
+    "pt": "encomenda"
+   },
+   {
+    "t": "お米",
+    "pt": "arroz cru"
+   },
+   {
+    "t": "逆さ",
+    "pt": "de ponta-cabeça"
+   },
+   {
+    "t": "失礼します",
+    "pt": "com licença"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem está na porta?",
+    "o": [
+     "Um vizinho do nono andar",
+     "O zelador do prédio",
+     "Um entregador"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que tem no pacote?",
+    "o": [
+     "Arroz",
+     "Livros",
+     "Frutas"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o entregador errou de porta?",
+    "o": [
+     "Rie mudou de apartamento",
+     "Leu o número de cabeça para baixo",
+     "O prédio não tem nono andar"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "cena",
+  "titulo": "一人のいただきます",
+  "titulo_pt": "Um itadakimasu sozinho",
+  "lugar": "尾道",
+  "nomes": [
+   "清",
+   "恵子"
+  ],
+  "vozes": {
+   "清": "m",
+   "恵子": "f"
   },
-  {
-    "id": "saudar-a1-05", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "relato",
-    "titulo": "雪の朝のあいさつ", "titulo_pt": "Bom-dia na manhã de neve", "lugar": "函館", "nomes": ["真由美"],
-    "vozes": { "となりの人": "m" },
-    "paragrafos": [
-      { "f": [["真由美さんのとなりにおじいさんが住んでいます。", "Ao lado de Mayumi mora um senhor."], ["毎朝、家の前で会います。", "Todo dia de manhã eles se encontram na frente de casa."], ["「おはようございます」と言います。", "Ela diz “bom dia”."]] },
-      { "f": [["今日は雪です。", "Hoje tem neve."], ["とても寒いです。", "Faz muito frio."], ["家の前に、赤いぼうしが見えます。", "Na frente da casa aparece um gorro vermelho."]] },
-      { "f": [["真由美さんは頭を下げます。", "Mayumi inclina a cabeça."], ["「おはようございます。今日は寒いですね」", "“Bom dia. Que frio hoje, né?”"]] },
-      { "f": [["返事はありません。", "Não vem resposta."], ["よく見ます。", "Ela olha direito."], ["雪だるまです！", "É um boneco de neve!"]] },
-      { "f": [["そのとき、2階の窓が開きます。", "Nessa hora, abre-se a janela do andar de cima."]] },
-      { "q": "となりの人", "f": [["おはようございます！", "Bom dia!"], ["その人は返事をしませんよ。", "Esse aí não responde, não."]] },
-      { "f": [["真由美さんの顔は、ぼうしと同じ色です。", "O rosto de Mayumi fica da cor do gorro."]] }
-    ],
-    "palavras": [{ "t": "ぼうし", "pt": "gorro" }, { "t": "返事", "pt": "resposta" }, { "t": "雪だるま", "pt": "boneco de neve" }, { "t": "窓", "pt": "janela" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Mayumi faz toda manhã?", "o": ["Tira a neve da rua", "Abre a janela do vizinho", "Cumprimenta o vizinho"], "c": 2, "onde": 2 },
-      { "tipo": "detalhe", "q": "Que cor é o gorro?", "o": ["Vermelho", "Branco", "Azul"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Com quem ela falou na neve?", "o": ["Com o vizinho calado", "Com um boneco de neve", "Com um menino de gorro"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夜8時です。",
+      "São oito da noite."
+     ],
+     [
+      "テーブルの上に魚のてんぷらがあります。",
+      "Na mesa há tempurá de peixe."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "清さんは手を合わせます。",
+      "Kiyoshi junta as mãos."
+     ]
+    ]
+   },
+   {
+    "q": "清",
+    "f": [
+     [
+      "いただきます。",
+      "Itadakimasu, bom apetite."
+     ],
+     [
+      "うん、おいしい！",
+      "Hum, que delícia!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "一つ、二つ、三つ。",
+      "Um, dois, três."
+     ],
+     [
+      "てんぷらは本当においしいです。",
+      "O tempurá está bom de verdade."
+     ]
+    ]
+   },
+   {
+    "q": "恵子",
+    "f": [
+     [
+      "ただいま。",
+      "Cheguei."
+     ],
+     [
+      "ああ、おなかすいた。",
+      "Ai, que fome."
+     ]
+    ]
+   },
+   {
+    "q": "清",
+    "f": [
+     [
+      "おかえりなさい。",
+      "Bem-vinda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "恵子さんはお皿を見ます。",
+      "Keiko olha o prato."
+     ],
+     [
+      "お皿にはレモンが一つあります。",
+      "No prato há um limão."
+     ]
+    ]
+   },
+   {
+    "q": "恵子",
+    "f": [
+     [
+      "私のてんぷらは？",
+      "E o meu tempurá?"
+     ]
+    ]
+   },
+   {
+    "q": "清",
+    "f": [
+     [
+      "……ごちそうさまでした。",
+      "… Gochisousama, estava ótimo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "手を合わせます",
+    "pt": "junta as mãos"
+   },
+   {
+    "t": "お皿",
+    "pt": "prato"
+   },
+   {
+    "t": "おなかすいた",
+    "pt": "estou com fome"
+   },
+   {
+    "t": "ごちそうさまでした",
+    "pt": "obrigado pela comida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Kiyoshi faz às oito da noite?",
+    "o": [
+     "Ele janta",
+     "Ele lava a louça",
+     "Ele compra peixe"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que sobrou no prato?",
+    "o": [
+     "Um peixe",
+     "Um limão",
+     "Três tempurás"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que aconteceu com a parte de Keiko?",
+    "o": [
+     "Ela jantou fora",
+     "Esfriou na cozinha",
+     "Kiyoshi comeu"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "relato",
+  "titulo": "雪の朝のあいさつ",
+  "titulo_pt": "Bom-dia na manhã de neve",
+  "lugar": "函館",
+  "nomes": [
+   "真由美"
+  ],
+  "vozes": {
+   "となりの人": "m"
   },
-  {
-    "id": "saudar-a1-06", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "mensagem",
-    "titulo": "りんごと手紙", "titulo_pt": "Maçãs e um bilhete", "lugar": "松本", "nomes": ["陽子", "茂"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["茂さんへ", "Para o seu Shigeru"]] },
-      { "f": [["こんばんは。", "Boa noite."], ["となりの陽子です。", "É a Yoko, do apartamento ao lado."], ["明日、引っ越します。", "Amanhã eu me mudo."]] },
-      { "f": [["2年間、本当にお世話になりました。", "Muito obrigada por tudo nesses dois anos."], ["茂さんの「おはよう」はいつも元気です。", "O seu “bom dia” é sempre animado."], ["私の朝の楽しみです。", "É a alegria das minhas manhãs."]] },
-      { "f": [["ドアの前にりんごがあります。", "Há umas maçãs na frente da sua porta."], ["どうぞ食べてください。", "Coma, por favor."]] },
-      { "f": [["新しい部屋は、向かいのアパートの3階です。", "O apartamento novo é no terceiro andar do prédio da frente."], ["茂さんの窓から見えます。", "Dá para ver da sua janela."]] },
-      { "f": [["ですから、さようならは言いません。", "Por isso, não vou dizer adeus."], ["明日の朝も「おはよう」をお願いします。", "Amanhã de manhã também quero o seu “bom dia”."]] },
-      { "f": [["陽子より", "Da Yoko"]] }
-    ],
-    "palavras": [{ "t": "引っ越します", "pt": "vou me mudar" }, { "t": "お世話になりました", "pt": "obrigada por tudo" }, { "t": "楽しみ", "pt": "alegria" }, { "t": "元気", "pt": "animado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que Yoko escreve?", "o": ["Para se despedir antes da mudança", "Para pedir silêncio de manhã", "Para vender um apartamento"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que ela deixa na porta?", "o": ["Uma chave", "Uma carta de Shigeru", "Maçãs"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que ela não diz adeus?", "o": ["Ela volta daqui a dois anos", "Vai morar logo ali na frente", "Shigeru vai se mudar com ela"], "c": 1, "onde": 9 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "真由美さんのとなりにおじいさんが住んでいます。",
+      "Ao lado de Mayumi mora um senhor."
+     ],
+     [
+      "毎朝、家の前で会います。",
+      "Todo dia de manhã eles se encontram na frente de casa."
+     ],
+     [
+      "「おはようございます」と言います。",
+      "Ela diz “bom dia”."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "今日は雪です。",
+      "Hoje tem neve."
+     ],
+     [
+      "とても寒いです。",
+      "Faz muito frio."
+     ],
+     [
+      "家の前に、赤いぼうしが見えます。",
+      "Na frente da casa aparece um gorro vermelho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "真由美さんは頭を下げます。",
+      "Mayumi inclina a cabeça."
+     ],
+     [
+      "「おはようございます。今日は寒いですね」",
+      "“Bom dia. Que frio hoje, né?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "返事はありません。",
+      "Não vem resposta."
+     ],
+     [
+      "よく見ます。",
+      "Ela olha direito."
+     ],
+     [
+      "雪だるまです！",
+      "É um boneco de neve!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、2階の窓が開きます。",
+      "Nessa hora, abre-se a janela do andar de cima."
+     ]
+    ]
+   },
+   {
+    "q": "となりの人",
+    "f": [
+     [
+      "おはようございます！",
+      "Bom dia!"
+     ],
+     [
+      "その人は返事をしませんよ。",
+      "Esse aí não responde, não."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "真由美さんの顔は、ぼうしと同じ色です。",
+      "O rosto de Mayumi fica da cor do gorro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ぼうし",
+    "pt": "gorro"
+   },
+   {
+    "t": "返事",
+    "pt": "resposta"
+   },
+   {
+    "t": "雪だるま",
+    "pt": "boneco de neve"
+   },
+   {
+    "t": "窓",
+    "pt": "janela"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Mayumi faz toda manhã?",
+    "o": [
+     "Tira a neve da rua",
+     "Abre a janela do vizinho",
+     "Cumprimenta o vizinho"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que cor é o gorro?",
+    "o": [
+     "Vermelho",
+     "Branco",
+     "Azul"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Com quem ela falou na neve?",
+    "o": [
+     "Com o vizinho calado",
+     "Com um boneco de neve",
+     "Com um menino de gorro"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "mensagem",
+  "titulo": "りんごと手紙",
+  "titulo_pt": "Maçãs e um bilhete",
+  "lugar": "松本",
+  "nomes": [
+   "陽子",
+   "茂"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "茂さんへ",
+      "Para o seu Shigeru"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "こんばんは。",
+      "Boa noite."
+     ],
+     [
+      "となりの陽子です。",
+      "É a Yoko, do apartamento ao lado."
+     ],
+     [
+      "明日、引っ越します。",
+      "Amanhã eu me mudo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "2年間、本当にお世話になりました。",
+      "Muito obrigada por tudo nesses dois anos."
+     ],
+     [
+      "茂さんの「おはよう」はいつも元気です。",
+      "O seu “bom dia” é sempre animado."
+     ],
+     [
+      "毎朝の楽しみです。",
+      "É a alegria das minhas manhãs."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ドアの前にりんごがあります。",
+      "Há umas maçãs na frente da sua porta."
+     ],
+     [
+      "どうぞ食べてください。",
+      "Coma, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "新しい部屋は、向かいのアパートの3階です。",
+      "O apartamento novo é no terceiro andar do prédio da frente."
+     ],
+     [
+      "茂さんの窓から見えます。",
+      "Dá para ver da sua janela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ですから、さようならは言いません。",
+      "Por isso, não vou dizer adeus."
+     ],
+     [
+      "明日の朝も「おはよう」をお願いします。",
+      "Amanhã de manhã também quero o seu “bom dia”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "陽子より",
+      "Da Yoko"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "引っ越します",
+    "pt": "vou me mudar"
+   },
+   {
+    "t": "お世話になりました",
+    "pt": "obrigada por tudo"
+   },
+   {
+    "t": "楽しみ",
+    "pt": "alegria"
+   },
+   {
+    "t": "元気",
+    "pt": "animado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Yoko escreve?",
+    "o": [
+     "Para se despedir antes da mudança",
+     "Para pedir silêncio de manhã",
+     "Para vender um apartamento"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela deixa na porta?",
+    "o": [
+     "Uma chave",
+     "Uma carta de Shigeru",
+     "Maçãs"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela não diz adeus?",
+    "o": [
+     "Ela volta daqui a dois anos",
+     "Vai morar logo ali na frente",
+     "Shigeru vai se mudar com ela"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "aviso",
+  "titulo": "あいさつのお願い",
+  "titulo_pt": "Um pedido: cumprimentem-se",
+  "lugar": "高知",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "住んでいる皆さんへ",
+      "Aos moradores"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今週はあいさつの週です。",
+      "Esta é a semana do cumprimento."
+     ],
+     [
+      "ろうかやエレベーターであいさつをしましょう。",
+      "Vamos nos cumprimentar no corredor e no elevador."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "朝は「おはようございます」。",
+      "De manhã, “ohayou gozaimasu”."
+     ],
+     [
+      "昼は「こんにちは」。",
+      "De dia, “konnichiwa”."
+     ],
+     [
+      "夜は「こんばんは」です。",
+      "À noite, “konbanwa”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "あいさつは短いです。",
+      "Um cumprimento é curtinho."
+     ],
+     [
+      "でも、町が明るくなります。",
+      "Mas deixa o bairro mais alegre."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "夜10時からは、小さい声でお願いします。",
+      "Depois das dez da noite, em voz baixa, por favor."
+     ],
+     [
+      "赤ちゃんがいます。",
+      "Temos um bebê no prédio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昼は大きい声でお願いします。",
+      "De dia, falem alto, por favor."
+     ],
+     [
+      "管理人の私は、耳が少し遠いです。",
+      "Eu, o zelador, ouço um pouco mal."
+     ],
+     [
+      "昨日も、3人の方にあいさつをしませんでした。",
+      "Ontem mesmo deixei de cumprimentar três pessoas."
+     ],
+     [
+      "すみません。",
+      "Me desculpem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "管理人より",
+      "O zelador"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ろうか",
+    "pt": "corredor"
+   },
+   {
+    "t": "声",
+    "pt": "voz"
+   },
+   {
+    "t": "管理人",
+    "pt": "zelador"
+   },
+   {
+    "t": "耳が少し遠い",
+    "pt": "ouve meio mal"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso pede?",
+    "o": [
+     "Que consertem o elevador",
+     "Que os moradores se cumprimentem",
+     "Que ninguém saia à noite"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A partir de que horas se fala baixo?",
+    "o": [
+     "Das oito",
+     "Das nove",
+     "Das dez"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o zelador não cumprimentou três pessoas?",
+    "o": [
+     "Não ouviu direito",
+     "Não conhece os moradores",
+     "Estava cuidando do bebê"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "descricao",
+  "titulo": "おやすみの時間",
+  "titulo_pt": "Hora do boa-noite",
+  "lugar": "川越",
+  "nomes": [
+   "奈々"
+  ],
+  "vozes": {
+   "奈々": "f",
+   "父": "m"
   },
-  {
-    "id": "saudar-a1-07", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "aviso",
-    "titulo": "あいさつのお願い", "titulo_pt": "Um pedido: cumprimentem-se", "lugar": "高知", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["住んでいる皆さんへ", "Aos moradores"]] },
-      { "f": [["今週はあいさつの週です。", "Esta é a semana do cumprimento."], ["ろうかやエレベーターであいさつをしましょう。", "Vamos nos cumprimentar no corredor e no elevador."]] },
-      { "f": [["朝は「おはようございます」。", "De manhã, “ohayou gozaimasu”."], ["昼は「こんにちは」。", "De dia, “konnichiwa”."], ["夜は「こんばんは」です。", "À noite, “konbanwa”."]] },
-      { "f": [["あいさつは短いです。", "Um cumprimento é curtinho."], ["でも、町が明るくなります。", "Mas deixa o bairro mais alegre."]] },
-      { "f": [["夜10時からは、小さい声でお願いします。", "Depois das dez da noite, em voz baixa, por favor."], ["赤ちゃんがいます。", "Temos um bebê no prédio."]] },
-      { "f": [["昼は大きい声でお願いします。", "De dia, falem alto, por favor."], ["管理人の私は、耳が少し遠いです。", "Eu, o zelador, ouço um pouco mal."], ["昨日も、3人の方にあいさつをしませんでした。", "Ontem mesmo deixei de cumprimentar três pessoas."], ["すみません。", "Me desculpem."]] },
-      { "f": [["管理人より", "O zelador"]] }
-    ],
-    "palavras": [{ "t": "ろうか", "pt": "corredor" }, { "t": "声", "pt": "voz" }, { "t": "管理人", "pt": "zelador" }, { "t": "耳が少し遠い", "pt": "ouve meio mal" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso pede?", "o": ["Que consertem o elevador", "Que os moradores se cumprimentem", "Que ninguém saia à noite"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "A partir de que horas se fala baixo?", "o": ["Das oito", "Das nove", "Das dez"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Por que o zelador não cumprimentou três pessoas?", "o": ["Não ouviu direito", "Não conhece os moradores", "Estava cuidando do bebê"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "奈々ちゃんは3歳です。",
+      "Nana tem três anos."
+     ],
+     [
+      "夜、寝る前のあいさつは長いです。",
+      "À noite, o boa-noite antes de dormir demora."
+     ]
     ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "テレビさん、おやすみなさい。",
+      "Boa noite, dona televisão."
+     ],
+     [
+      "冷蔵庫さん、おやすみなさい。",
+      "Boa noite, dona geladeira."
+     ],
+     [
+      "お風呂さんも、おやすみ。",
+      "Boa noite pra você também, banheira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お父さんは時計を見ます。",
+      "O pai olha o relógio."
+     ],
+     [
+      "もう9時です。",
+      "Já são nove horas."
+     ]
+    ]
+   },
+   {
+    "q": "父",
+    "f": [
+     [
+      "奈々、お父さんにもおやすみは？",
+      "Nana, e o boa-noite do papai?"
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "お父さんは最後。",
+      "O papai é o último."
+     ],
+     [
+      "次は洗濯機さん。",
+      "Agora é a vez da máquina de lavar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "奈々ちゃんは洗濯機の前で頭を下げます。",
+      "Nana faz uma reverência diante da máquina de lavar."
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "おやすみなさい。",
+      "Boa noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、洗濯機が「ピー、ピー」と言います。",
+      "Nessa hora, a máquina faz “pii, pii”."
+     ],
+     [
+      "奈々ちゃんはうれしい顔でお父さんを見ます。",
+      "Nana olha para o pai, toda contente."
+     ]
+    ]
+   },
+   {
+    "q": "父",
+    "f": [
+     [
+      "……返事、したね。",
+      "… Ela respondeu, né."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "冷蔵庫",
+    "pt": "geladeira"
+   },
+   {
+    "t": "お風呂",
+    "pt": "banheira"
+   },
+   {
+    "t": "洗濯機",
+    "pt": "máquina de lavar"
+   },
+   {
+    "t": "最後",
+    "pt": "o último"
+   },
+   {
+    "t": "返事",
+    "pt": "resposta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Nana faz antes de dormir?",
+    "o": [
+     "Lava a roupa com o pai",
+     "Assiste televisão até tarde",
+     "Dá boa-noite às coisas da casa"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o pai vai ganhar o boa-noite?",
+    "o": [
+     "Por último",
+     "Antes da geladeira",
+     "Só amanhã"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Nana acha que o apito significa?",
+    "o": [
+     "Que já são nove horas",
+     "Que a máquina respondeu",
+     "Que o pai está chamando"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "コンビニはどこ",
+  "titulo_pt": "Qual loja de conveniência?",
+  "lugar": "横浜",
+  "nomes": [
+   "拓也",
+   "美咲"
+  ],
+  "vozes": {
+   "拓也": "m",
+   "美咲": "f"
   },
-  {
-    "id": "saudar-a1-08", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "descricao",
-    "titulo": "おやすみの時間", "titulo_pt": "Hora do boa-noite", "lugar": "川越", "nomes": ["奈々"],
-    "vozes": { "奈々": "f", "父": "m" },
-    "paragrafos": [
-      { "f": [["奈々ちゃんは3歳です。", "Nana tem três anos."], ["夜、寝る前のあいさつは長いです。", "À noite, o boa-noite antes de dormir demora."]] },
-      { "q": "奈々", "f": [["テレビさん、おやすみなさい。", "Boa noite, dona televisão."], ["冷蔵庫さん、おやすみなさい。", "Boa noite, dona geladeira."], ["お風呂さんも、おやすみ。", "Boa noite pra você também, banheira."]] },
-      { "f": [["お父さんは時計を見ます。", "O pai olha o relógio."], ["もう9時です。", "Já são nove horas."]] },
-      { "q": "父", "f": [["奈々、お父さんにもおやすみは？", "Nana, e o boa-noite do papai?"]] },
-      { "q": "奈々", "f": [["お父さんは最後です。", "O papai é o último."], ["次は洗濯機さんです。", "Agora é a vez da máquina de lavar."]] },
-      { "f": [["奈々ちゃんは洗濯機の前で頭を下げます。", "Nana faz uma reverência diante da máquina de lavar."]] },
-      { "q": "奈々", "f": [["おやすみなさい。", "Boa noite."]] },
-      { "f": [["そのとき、洗濯機が「ピー、ピー」と言います。", "Nessa hora, a máquina faz “pii, pii”."], ["奈々ちゃんはうれしい顔でお父さんを見ます。", "Nana olha para o pai, toda contente."]] },
-      { "q": "父", "f": [["……返事ですね。", "… Ela respondeu, né."]] }
-    ],
-    "palavras": [{ "t": "冷蔵庫", "pt": "geladeira" }, { "t": "お風呂", "pt": "banheira" }, { "t": "洗濯機", "pt": "máquina de lavar" }, { "t": "最後", "pt": "o último" }, { "t": "返事", "pt": "resposta" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Nana faz antes de dormir?", "o": ["Lava a roupa com o pai", "Assiste televisão até tarde", "Dá boa-noite às coisas da casa"], "c": 2, "onde": 2 },
-      { "tipo": "detalhe", "q": "Quando o pai vai ganhar o boa-noite?", "o": ["Por último", "Antes da geladeira", "Só amanhã"], "c": 0, "onde": 8 },
-      { "tipo": "conclusao", "q": "O que Nana acha que o apito significa?", "o": ["Que já são nove horas", "Que a máquina respondeu", "Que o pai está chamando"], "c": 1, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "拓也さんは美咲さんに電話します。",
+      "Takuya liga para Misaki."
+     ]
     ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "今、駅の前にいます。",
+      "Estou na frente da estação."
+     ],
+     [
+      "美咲さんの家はどこですか。",
+      "Onde fica a sua casa?"
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "駅の前にコンビニがありますね。",
+      "Tem uma loja de conveniência na frente da estação, né?"
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "はい、あります。",
+      "Tem, sim."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "そのとなりに白いアパートがあります。",
+      "Do lado dela tem um prédio branco."
+     ],
+     [
+      "私の部屋は2階です。",
+      "Meu apartamento é no segundo andar."
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "白いアパートはありません。",
+      "Não tem prédio branco, não."
+     ],
+     [
+      "となりは銀行です。",
+      "Do lado é um banco."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "銀行？",
+      "Banco?"
+     ],
+     [
+      "拓也さん、そこは西口ですか、東口ですか。",
+      "Takuya, essa é a saída oeste ou a leste?"
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "西口です。",
+      "A oeste."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "私の家は東口ですよ。",
+      "Minha casa é na saída leste."
+     ],
+     [
+      "そこで待ってください。",
+      "Espere aí."
+     ],
+     [
+      "今、行きます。",
+      "Estou indo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "となり",
+    "pt": "lado"
+   },
+   {
+    "t": "銀行",
+    "pt": "banco"
+   },
+   {
+    "t": "西口",
+    "pt": "saída oeste"
+   },
+   {
+    "t": "東口",
+    "pt": "saída leste"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Takuya telefona?",
+    "o": [
+     "Procura um banco aberto",
+     "Não acha a casa de Misaki",
+     "Quer marcar outro dia"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que andar Misaki mora?",
+    "o": [
+     "No primeiro",
+     "No terceiro",
+     "No segundo"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi o erro?",
+    "o": [
+     "Takuya saiu pelo lado errado",
+     "Misaki se mudou para outro prédio",
+     "A loja de conveniência fechou"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "山が見える部屋",
+  "titulo_pt": "O apartamento com vista para a montanha",
+  "lugar": "松本",
+  "nomes": [
+   "大輔",
+   "瞳"
+  ],
+  "vozes": {
+   "大輔": "m",
+   "瞳": "f"
   },
-  {
-    "id": "onde-moro-a1-01", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "コンビニはどこ", "titulo_pt": "Qual loja de conveniência?", "lugar": "横浜", "nomes": ["拓也", "美咲"],
-    "vozes": { "拓也": "m", "美咲": "f" },
-    "paragrafos": [
-      { "f": [["拓也さんは美咲さんに電話します。", "Takuya liga para Misaki."]] },
-      { "q": "拓也", "f": [["今、駅の前にいます。", "Estou na frente da estação."], ["美咲さんの家はどこですか。", "Onde fica a sua casa?"]] },
-      { "q": "美咲", "f": [["駅の前にコンビニがありますね。", "Tem uma loja de conveniência na frente da estação, né?"]] },
-      { "q": "拓也", "f": [["はい、あります。", "Tem, sim."]] },
-      { "q": "美咲", "f": [["そのとなりに白いアパートがあります。", "Do lado dela tem um prédio branco."], ["私の部屋は2階です。", "Meu apartamento é no segundo andar."]] },
-      { "q": "拓也", "f": [["白いアパートはありません。", "Não tem prédio branco, não."], ["となりは銀行です。", "Do lado é um banco."]] },
-      { "q": "美咲", "f": [["銀行？", "Banco?"], ["拓也さん、そこは西口ですか、東口ですか。", "Takuya, essa é a saída oeste ou a leste?"]] },
-      { "q": "拓也", "f": [["西口です。", "A oeste."]] },
-      { "q": "美咲", "f": [["私の家は東口ですよ。", "Minha casa é na saída leste."], ["そこで待ってください。", "Espere aí."], ["今、行きます。", "Estou indo."]] }
-    ],
-    "palavras": [{ "t": "となり", "pt": "lado" }, { "t": "銀行", "pt": "banco" }, { "t": "西口", "pt": "saída oeste" }, { "t": "東口", "pt": "saída leste" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Takuya telefona?", "o": ["Procura um banco aberto", "Não acha a casa de Misaki", "Quer marcar outro dia"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Em que andar Misaki mora?", "o": ["No primeiro", "No terceiro", "No segundo"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Qual foi o erro?", "o": ["Takuya saiu pelo lado errado", "Misaki se mudou para outro prédio", "A loja de conveniência fechou"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "昼休みです。",
+      "É hora do almoço."
+     ]
     ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "大輔さんはどこに住んでいますか。",
+      "Onde você mora, Daisuke?"
+     ]
+    ]
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "松本城の近くです。",
+      "Perto do castelo de Matsumoto."
+     ],
+     [
+      "小さい部屋です。",
+      "É um apartamento pequeno."
+     ]
+    ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "どんな部屋ですか。",
+      "Como é o apartamento?"
+     ]
+    ]
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "部屋は一つです。",
+      "Tem um cômodo só."
+     ],
+     [
+      "台所も小さいです。",
+      "A cozinha também é pequena."
+     ],
+     [
+      "でも、窓から山が見えます。",
+      "Mas da janela se vê a montanha."
+     ]
+    ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "いいですね！",
+      "Que ótimo!"
+     ],
+     [
+      "朝ご飯のテーブルから見えますか。",
+      "Dá para ver da mesa do café?"
+     ]
+    ]
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ]
+    ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "じゃあ、ベッドからですか。",
+      "Então é da cama?"
+     ]
+    ]
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "山が見える窓は、トイレの窓です。",
+      "A janela com vista para a montanha é a do banheiro."
+     ]
+    ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "それは……トイレが長くなりますね。",
+      "Aí… as idas ao banheiro ficam demoradas, né."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "昼休み",
+    "pt": "almoço"
+   },
+   {
+    "t": "城",
+    "pt": "castelo"
+   },
+   {
+    "t": "台所",
+    "pt": "cozinha"
+   },
+   {
+    "t": "近く",
+    "pt": "perto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os dois conversam?",
+    "o": [
+     "Sobre uma viagem à montanha",
+     "Sobre o almoço no castelo",
+     "Sobre o apartamento de Daisuke"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Perto de que Daisuke mora?",
+    "o": [
+     "Do castelo",
+     "Da estação",
+     "Da escola"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quando ele consegue ver a montanha?",
+    "o": [
+     "Enquanto toma café",
+     "Quando vai ao banheiro",
+     "Deitado na cama"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "大きい木の後ろ",
+  "titulo_pt": "Atrás da árvore grande",
+  "lugar": "高知",
+  "nomes": [
+   "和也"
+  ],
+  "vozes": {
+   "和也": "m",
+   "運転手": "f"
   },
-  {
-    "id": "onde-moro-a1-02", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "山が見える部屋", "titulo_pt": "O apartamento com vista para a montanha", "lugar": "松本", "nomes": ["大輔", "瞳"],
-    "vozes": { "大輔": "m", "瞳": "f" },
-    "paragrafos": [
-      { "f": [["昼休みです。", "É hora do almoço."]] },
-      { "q": "瞳", "f": [["大輔さんはどこに住んでいますか。", "Onde você mora, Daisuke?"]] },
-      { "q": "大輔", "f": [["松本城の近くです。", "Perto do castelo de Matsumoto."], ["小さい部屋です。", "É um apartamento pequeno."]] },
-      { "q": "瞳", "f": [["どんな部屋ですか。", "Como é o apartamento?"]] },
-      { "q": "大輔", "f": [["部屋は一つです。", "Tem um cômodo só."], ["台所も小さいです。", "A cozinha também é pequena."], ["でも、窓から山が見えます。", "Mas da janela se vê a montanha."]] },
-      { "q": "瞳", "f": [["いいですね！", "Que ótimo!"], ["朝ご飯のテーブルから見えますか。", "Dá para ver da mesa do café?"]] },
-      { "q": "大輔", "f": [["いいえ。", "Não."]] },
-      { "q": "瞳", "f": [["じゃあ、ベッドからですか。", "Então é da cama?"]] },
-      { "q": "大輔", "f": [["いいえ。", "Não."], ["山が見える窓は、トイレの窓です。", "A janela com vista para a montanha é a do banheiro."]] },
-      { "q": "瞳", "f": [["それは……トイレが長くなりますね。", "Aí… as idas ao banheiro ficam demoradas, né."]] }
-    ],
-    "palavras": [{ "t": "昼休み", "pt": "almoço" }, { "t": "城", "pt": "castelo" }, { "t": "台所", "pt": "cozinha" }, { "t": "近く", "pt": "perto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que os dois conversam?", "o": ["Sobre uma viagem à montanha", "Sobre o almoço no castelo", "Sobre o apartamento de Daisuke"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "Perto de que Daisuke mora?", "o": ["Do castelo", "Da estação", "Da escola"], "c": 0, "onde": 2 },
-      { "tipo": "conclusao", "q": "Quando ele consegue ver a montanha?", "o": ["Enquanto toma café", "Quando vai ao banheiro", "Deitado na cama"], "c": 1, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "和也さんは5年ぶりに高知の家へ帰ります。",
+      "Kazuya volta à casa de Kochi depois de cinco anos."
+     ],
+     [
+      "駅でタクシーに乗ります。",
+      "Na estação, pega um táxi."
+     ]
     ]
+   },
+   {
+    "q": "運転手",
+    "f": [
+     [
+      "どちらまでですか。",
+      "Para onde?"
+     ]
+    ]
+   },
+   {
+    "q": "和也",
+    "f": [
+     [
+      "川の近くの小学校へお願いします。",
+      "Para a escola perto do rio, por favor."
+     ],
+     [
+      "学校の前に大きい木があります。",
+      "Na frente da escola tem uma árvore grande."
+     ],
+     [
+      "家はその木の後ろです。",
+      "A casa é atrás dessa árvore."
+     ]
+    ]
+   },
+   {
+    "q": "運転手",
+    "f": [
+     [
+      "大きい木……。",
+      "Árvore grande…"
+     ],
+     [
+      "お客さん、あの木はもうありませんよ。",
+      "Moço, aquela árvore não existe mais."
+     ]
+    ]
+   },
+   {
+    "q": "和也",
+    "f": [
+     [
+      "えっ、本当ですか。",
+      "Como, é sério?"
+     ]
+    ]
+   },
+   {
+    "q": "運転手",
+    "f": [
+     [
+      "今は駐車場です。",
+      "Agora é um estacionamento."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "和也さんは少し静かになります。",
+      "Kazuya fica um pouco calado."
+     ]
+    ]
+   },
+   {
+    "q": "和也",
+    "f": [
+     [
+      "じゃあ、駐車場の後ろの家へ。",
+      "Então, para a casa atrás do estacionamento."
+     ],
+     [
+      "青いドアの家です。",
+      "É a casa da porta azul."
+     ]
+    ]
+   },
+   {
+    "q": "運転手",
+    "f": [
+     [
+      "青いドアは、まだありますよ。",
+      "A porta azul ainda está lá."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "後ろ",
+    "pt": "atrás"
+   },
+   {
+    "t": "駐車場",
+    "pt": "estacionamento"
+   },
+   {
+    "t": "川",
+    "pt": "rio"
+   },
+   {
+    "t": "お客さん",
+    "pt": "o passageiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Kazuya está fazendo?",
+    "o": [
+     "Procurando vaga para o carro",
+     "Indo para a casa de Kochi",
+     "Levando uma criança à escola"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é a porta da casa?",
+    "o": [
+     "Verde",
+     "Vermelha",
+     "Azul"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mudou na frente da escola?",
+    "o": [
+     "A árvore deu lugar a um estacionamento",
+     "A escola foi para perto da estação",
+     "O rio passou para trás da casa"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "cena",
+  "titulo": "私の家の絵",
+  "titulo_pt": "O desenho da minha casa",
+  "lugar": "仙台",
+  "nomes": [
+   "陸"
+  ],
+  "vozes": {
+   "陸": "m",
+   "母": "f"
   },
-  {
-    "id": "onde-moro-a1-03", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "大きい木の後ろ", "titulo_pt": "Atrás da árvore grande", "lugar": "高知", "nomes": ["和也"],
-    "vozes": { "和也": "m", "運転手": "f" },
-    "paragrafos": [
-      { "f": [["和也さんは5年ぶりに高知の家へ帰ります。", "Kazuya volta à casa de Kochi depois de cinco anos."], ["駅でタクシーに乗ります。", "Na estação, pega um táxi."]] },
-      { "q": "運転手", "f": [["どちらまでですか。", "Para onde?"]] },
-      { "q": "和也", "f": [["川の近くの小学校へお願いします。", "Para a escola perto do rio, por favor."], ["学校の前に大きい木があります。", "Na frente da escola tem uma árvore grande."], ["家はその木の後ろです。", "A casa é atrás dessa árvore."]] },
-      { "q": "運転手", "f": [["大きい木……。", "Árvore grande…"], ["お客さん、あの木はもうありませんよ。", "Moço, aquela árvore não existe mais."]] },
-      { "q": "和也", "f": [["えっ、ありませんか。", "Como, não existe?"]] },
-      { "q": "運転手", "f": [["今は駐車場です。", "Agora é um estacionamento."]] },
-      { "f": [["和也さんは少し静かになります。", "Kazuya fica um pouco calado."]] },
-      { "q": "和也", "f": [["じゃあ、駐車場の後ろの家へ。", "Então, para a casa atrás do estacionamento."], ["青いドアの家です。", "É a casa da porta azul."]] },
-      { "q": "運転手", "f": [["青いドアは、まだありますよ。", "A porta azul ainda está lá."]] }
-    ],
-    "palavras": [{ "t": "後ろ", "pt": "atrás" }, { "t": "駐車場", "pt": "estacionamento" }, { "t": "川", "pt": "rio" }, { "t": "お客さん", "pt": "o passageiro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Kazuya está fazendo?", "o": ["Procurando vaga para o carro", "Indo para a casa de Kochi", "Levando uma criança à escola"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "De que cor é a porta da casa?", "o": ["Verde", "Vermelha", "Azul"], "c": 2, "onde": 12 },
-      { "tipo": "conclusao", "q": "O que mudou na frente da escola?", "o": ["A árvore deu lugar a um estacionamento", "A escola foi para perto da estação", "O rio passou para trás da casa"], "c": 0, "onde": 9 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "陸くんは小学校1年生です。",
+      "Riku está no primeiro ano da escola."
+     ],
+     [
+      "今日の宿題は家の絵です。",
+      "O dever de hoje é desenhar a casa."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "1階に玄関と台所とお風呂があります。",
+      "No térreo há a entrada, a cozinha e o banheiro."
+     ],
+     [
+      "2階に陸くんの部屋があります。",
+      "No andar de cima fica o quarto de Riku."
+     ],
+     [
+      "庭には赤い自転車があります。",
+      "No quintal há uma bicicleta vermelha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "真ん中に大きいこたつがあります。",
+      "No meio há um kotatsu enorme."
+     ],
+     [
+      "こたつは家と同じぐらい大きいです。",
+      "O kotatsu é quase do tamanho da casa."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "上手だね。",
+      "Que desenho bonito."
+     ],
+     [
+      "これはお父さんの部屋？",
+      "Este é o quarto do papai?"
+     ]
+    ]
+   },
+   {
+    "q": "陸",
+    "f": [
+     [
+      "うん。",
+      "É."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "お母さんの部屋はどこ？",
+      "E o quarto da mamãe, cadê?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "陸くんはこたつを指します。",
+      "Riku aponta para o kotatsu."
+     ]
+    ]
+   },
+   {
+    "q": "陸",
+    "f": [
+     [
+      "ここ。",
+      "Aqui."
+     ],
+     [
+      "お母さんはいつもここ。",
+      "A mamãe está sempre aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お母さんは何も言いません。",
+      "A mãe não diz nada."
+     ],
+     [
+      "こたつの中で、みかんをもう一つ食べます。",
+      "Debaixo do kotatsu, come mais uma mexerica."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "宿題",
+    "pt": "dever de casa"
+   },
+   {
+    "t": "玄関",
+    "pt": "entrada"
+   },
+   {
+    "t": "庭",
+    "pt": "quintal"
+   },
+   {
+    "t": "こたつ",
+    "pt": "mesa com aquecedor"
+   },
+   {
+    "t": "みかん",
+    "pt": "mexerica"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Riku está fazendo?",
+    "o": [
+     "Arrumando o quarto do pai",
+     "Procurando a bicicleta",
+     "Desenhando a casa"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há no quintal?",
+    "o": [
+     "Uma bicicleta vermelha",
+     "Uma mexeriqueira",
+     "Um kotatsu velho"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o “quarto” da mãe é o kotatsu?",
+    "o": [
+     "Ela costura em cima dele",
+     "Ela vive enfiada nele",
+     "A casa não tem cama para ela"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "relato",
+  "titulo": "海の見える二階",
+  "titulo_pt": "O andar de cima com vista para o mar",
+  "lugar": "函館",
+  "nomes": [
+   "千夏"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "千夏さんは朝市の近くに住んでいます。",
+      "Chinatsu mora perto da feira da manhã."
+     ],
+     [
+      "古い家の2階です。",
+      "No andar de cima de uma casa velha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1階は魚の店です。",
+      "Embaixo há uma peixaria."
+     ],
+     [
+      "朝は、いかを焼くにおいがします。",
+      "De manhã, vem o cheiro de lula grelhada."
+     ],
+     [
+      "目覚まし時計はいりません。",
+      "Não precisa de despertador."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "部屋は6畳です。",
+      "O quarto tem seis tatames."
+     ],
+     [
+      "ベッドと机と小さい本棚があります。",
+      "Há uma cama, uma mesa e uma estante pequena."
+     ],
+     [
+      "駅まで歩いて5分です。",
+      "São cinco minutos a pé até a estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "窓の前は海です。",
+      "Em frente à janela é o mar."
+     ],
+     [
+      "夏の夜、海にたくさんの光が見えます。",
+      "Nas noites de verão, dá para ver um monte de luzes no mar."
+     ],
+     [
+      "いかをとる船の光です。",
+      "São as luzes dos barcos de pesca de lula."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "とても明るいです。",
+      "É muito claro."
+     ],
+     [
+      "千夏さんは部屋の電気を消します。",
+      "Chinatsu apaga a luz do quarto."
+     ],
+     [
+      "そして、船の光で本を読みます。",
+      "E lê com a luz dos barcos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "朝市",
+    "pt": "feira da manhã"
+   },
+   {
+    "t": "いか",
+    "pt": "lula"
+   },
+   {
+    "t": "畳",
+    "f": "6畳",
+    "pt": "tatames"
+   },
+   {
+    "t": "本棚",
+    "pt": "estante"
+   },
+   {
+    "t": "船",
+    "pt": "barco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O texto fala de quê?",
+    "o": [
+     "Do lugar onde Chinatsu mora",
+     "Do trabalho na peixaria",
+     "De um passeio de barco"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há no andar de baixo?",
+    "o": [
+     "Um restaurante",
+     "Uma peixaria",
+     "Uma livraria"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela apaga a luz para ler?",
+    "o": [
+     "A lâmpada está queimada",
+     "O cheiro piora com a luz",
+     "As luzes do mar já bastam"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "mensagem",
+  "titulo": "坂の上の家まで",
+  "titulo_pt": "Como chegar à casa no alto da ladeira",
+  "lugar": "尾道",
+  "nomes": [
+   "直樹",
+   "翔"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "翔、土曜日を楽しみにしています。",
+      "Sho, estou esperando ansioso pelo sábado."
+     ],
+     [
+      "道を書きます。",
+      "Vou escrever o caminho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "駅を出て、右へ行ってください。",
+      "Saindo da estação, vá para a direita."
+     ],
+     [
+      "パン屋と郵便局の間に、長い階段があります。",
+      "Entre a padaria e o correio há uma escadaria comprida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "階段は180段あります。",
+      "A escada tem 180 degraus."
+     ],
+     [
+      "ゆっくり来てください。",
+      "Suba com calma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "真ん中に小さいお寺があります。",
+      "No meio há um templo pequeno."
+     ],
+     [
+      "お寺の前には、いつも猫がいます。",
+      "Na frente do templo sempre há gatos."
+     ],
+     [
+      "白い猫はとても親切です。",
+      "O gato branco é muito prestativo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お寺の上の、緑の屋根の家が私の家です。",
+      "A casa de telhado verde acima do templo é a minha."
+     ],
+     [
+      "庭から海と橋が見えます。",
+      "Do quintal se veem o mar e a ponte."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お土産はいりません。",
+      "Não precisa trazer presente."
+     ],
+     [
+      "特に、すいかはやめてください。",
+      "Principalmente melancia, por favor não."
+     ],
+     [
+      "直樹",
+      "Naoki"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "階段",
+    "pt": "escadaria"
+   },
+   {
+    "t": "郵便局",
+    "pt": "correio"
+   },
+   {
+    "t": "お寺",
+    "pt": "templo"
+   },
+   {
+    "t": "屋根",
+    "pt": "telhado"
+   },
+   {
+    "t": "すいか",
+    "pt": "melancia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Naoki escreve?",
+    "o": [
+     "Para ensinar o caminho até a casa",
+     "Para oferecer um gato a Sho",
+     "Para desmarcar o sábado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há no meio da escadaria?",
+    "o": [
+     "Uma padaria",
+     "Um correio",
+     "Um templo"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede para não trazer melancia?",
+    "o": [
+     "Os gatos comem a fruta",
+     "É pesada para subir a escada",
+     "Ele tem um pé de melancia"
+    ],
+    "c": 1,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "anuncio",
+  "titulo": "鐘の近くの部屋",
+  "titulo_pt": "Quarto perto do sino",
+  "lugar": "川越",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "部屋を貸します。",
+      "Alugo quarto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "場所は「時の鐘」の近くです。",
+      "Fica perto do Toki no Kane, a torre do sino."
+     ],
+     [
+      "駅から歩いて12分です。",
+      "Doze minutos a pé da estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "古い家の2階、8畳の部屋です。",
+      "Andar de cima de uma casa antiga, quarto de oito tatames."
+     ],
+     [
+      "大きい押し入れがあります。",
+      "Tem um armário embutido grande."
+     ],
+     [
+      "台所とお風呂は1階です。",
+      "A cozinha e o banheiro ficam embaixo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "家の前にお菓子の店があります。",
+      "Em frente há uma loja de doces."
+     ],
+     [
+      "いもの甘いにおいがします。",
+      "Vem um cheiro doce de batata-doce."
+     ],
+     [
+      "近くにスーパーと病院もあります。",
+      "Perto há também mercado e hospital."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "家賃は1か月38,000円です。",
+      "O aluguel é de 38.000 ienes por mês."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "静かな人をさがしています。",
+      "Procuro uma pessoa tranquila."
+     ],
+     [
+      "でも、朝寝坊の人には難しいです。",
+      "Mas para quem acorda tarde é complicado."
+     ],
+     [
+      "鐘は毎朝6時に鳴ります。",
+      "O sino toca todo dia às seis da manhã."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "鐘",
+    "pt": "sino"
+   },
+   {
+    "t": "押し入れ",
+    "pt": "armário embutido"
+   },
+   {
+    "t": "家賃",
+    "pt": "aluguel"
+   },
+   {
+    "t": "朝寝坊",
+    "pt": "dorminhoco"
+   },
+   {
+    "t": "鳴ります",
+    "pt": "toca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio oferece?",
+    "o": [
+     "Uma loja de doces",
+     "Um quarto para alugar",
+     "Um emprego no mercado"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica a cozinha?",
+    "o": [
+     "No quarto",
+     "No andar de cima",
+     "No térreo"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é difícil para quem acorda tarde?",
+    "o": [
+     "O sino toca cedo todo dia",
+     "A loja abre de madrugada",
+     "A estação fica longe"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "entrevista",
+  "titulo": "5階の生活",
+  "titulo_pt": "A vida no quinto andar",
+  "lugar": "横浜",
+  "nomes": [
+   "浩"
+  ],
+  "vozes": {
+   "記者": "f",
+   "浩": "m"
   },
-  {
-    "id": "onde-moro-a1-04", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "cena",
-    "titulo": "私の家の絵", "titulo_pt": "O desenho da minha casa", "lugar": "仙台", "nomes": ["陸"],
-    "vozes": { "陸": "m", "母": "f" },
-    "paragrafos": [
-      { "f": [["陸くんは小学校1年生です。", "Riku está no primeiro ano da escola."], ["今日の宿題は家の絵です。", "O dever de hoje é desenhar a casa."]] },
-      { "f": [["1階に玄関と台所とお風呂があります。", "No térreo há a entrada, a cozinha e o banheiro."], ["2階に陸くんの部屋があります。", "No andar de cima fica o quarto de Riku."], ["庭には赤い自転車があります。", "No quintal há uma bicicleta vermelha."]] },
-      { "f": [["真ん中に大きいこたつがあります。", "No meio há um kotatsu enorme."], ["こたつは家と同じぐらい大きいです。", "O kotatsu é quase do tamanho da casa."]] },
-      { "q": "母", "f": [["上手ですね。", "Que desenho bonito."], ["これはお父さんの部屋？", "Este é o quarto do papai?"]] },
-      { "q": "陸", "f": [["うん。", "É."]] },
-      { "q": "母", "f": [["お母さんの部屋はどこ？", "E o quarto da mamãe, cadê?"]] },
-      { "f": [["陸くんはこたつを指します。", "Riku aponta para o kotatsu."]] },
-      { "q": "陸", "f": [["ここ。", "Aqui."], ["お母さんはいつもここにいます。", "A mamãe está sempre aqui."]] },
-      { "f": [["お母さんは何も言いません。", "A mãe não diz nada."], ["こたつの中で、みかんをもう一つ食べます。", "Debaixo do kotatsu, come mais uma mexerica."]] }
-    ],
-    "palavras": [{ "t": "宿題", "pt": "dever de casa" }, { "t": "玄関", "pt": "entrada" }, { "t": "庭", "pt": "quintal" }, { "t": "こたつ", "pt": "mesa com aquecedor" }, { "t": "みかん", "pt": "mexerica" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Riku está fazendo?", "o": ["Arrumando o quarto do pai", "Procurando a bicicleta", "Desenhando a casa"], "c": 2, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que há no quintal?", "o": ["Uma bicicleta vermelha", "Uma mexeriqueira", "Um kotatsu velho"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que o “quarto” da mãe é o kotatsu?", "o": ["Ela costura em cima dele", "Ela vive enfiada nele", "A casa não tem cama para ela"], "c": 1, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町の新聞の「私の家」です。",
+      "Seção “Minha casa”, do jornal do bairro."
+     ],
+     [
+      "今週は78歳の浩さんです。",
+      "Nesta semana, o seu Hiroshi, de 78 anos."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-05", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "relato",
-    "titulo": "海の見える二階", "titulo_pt": "O andar de cima com vista para o mar", "lugar": "函館", "nomes": ["千夏"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["千夏さんは朝市の近くに住んでいます。", "Chinatsu mora perto da feira da manhã."], ["古い家の2階です。", "No andar de cima de uma casa velha."]] },
-      { "f": [["1階は魚の店です。", "Embaixo há uma peixaria."], ["朝は、いかを焼くにおいがします。", "De manhã, vem o cheiro de lula grelhada."], ["目覚まし時計はいりません。", "Não precisa de despertador."]] },
-      { "f": [["部屋は6畳です。", "O quarto tem seis tatames."], ["ベッドと机と小さい本棚があります。", "Há uma cama, uma mesa e uma estante pequena."], ["駅まで歩いて5分です。", "São cinco minutos a pé até a estação."]] },
-      { "f": [["窓の前は海です。", "Em frente à janela é o mar."], ["夏の夜、海にたくさんの光があります。", "Nas noites de verão, há um monte de luzes no mar."], ["いかをとる船の光です。", "São as luzes dos barcos de pesca de lula."]] },
-      { "f": [["とても明るいです。", "É muito claro."], ["千夏さんは部屋の電気を消します。", "Chinatsu apaga a luz do quarto."], ["そして、船の光で本を読みます。", "E lê com a luz dos barcos."]] }
-    ],
-    "palavras": [{ "t": "朝市", "pt": "feira da manhã" }, { "t": "いか", "pt": "lula" }, { "t": "畳", "f": "6畳", "pt": "tatames" }, { "t": "本棚", "pt": "estante" }, { "t": "船", "pt": "barco" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O texto fala de quê?", "o": ["Do lugar onde Chinatsu mora", "Do trabalho na peixaria", "De um passeio de barco"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que há no andar de baixo?", "o": ["Um restaurante", "Uma peixaria", "Uma livraria"], "c": 1, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que ela apaga a luz para ler?", "o": ["A lâmpada está queimada", "O cheiro piora com a luz", "As luzes do mar já bastam"], "c": 2, "onde": 13 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "どこに住んでいますか。",
+      "Onde o senhor mora?"
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-06", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "mensagem",
-    "titulo": "坂の上の家まで", "titulo_pt": "Como chegar à casa no alto da ladeira", "lugar": "尾道", "nomes": ["直樹", "翔"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["翔、土曜日を楽しみにしています。", "Sho, estou esperando ansioso pelo sábado."], ["道を書きます。", "Vou escrever o caminho."]] },
-      { "f": [["駅を出て、右へ行ってください。", "Saindo da estação, vá para a direita."], ["パン屋と郵便局の間に、長い階段があります。", "Entre a padaria e o correio há uma escadaria comprida."]] },
-      { "f": [["階段は180段あります。", "A escada tem 180 degraus."], ["ゆっくり来てください。", "Suba com calma."]] },
-      { "f": [["真ん中に小さいお寺があります。", "No meio há um templo pequeno."], ["お寺の前には、いつも猫がいます。", "Na frente do templo sempre há gatos."], ["白い猫はとても親切です。", "O gato branco é muito prestativo."]] },
-      { "f": [["お寺の上の、緑の屋根の家が私の家です。", "A casa de telhado verde acima do templo é a minha."], ["庭から海と橋が見えます。", "Do quintal se veem o mar e a ponte."]] },
-      { "f": [["お土産はいりません。", "Não precisa trazer presente."], ["特に、すいかはやめてください。", "Principalmente melancia, por favor não."], ["直樹", "Naoki"]] }
-    ],
-    "palavras": [{ "t": "階段", "pt": "escadaria" }, { "t": "郵便局", "pt": "correio" }, { "t": "お寺", "pt": "templo" }, { "t": "屋根", "pt": "telhado" }, { "t": "すいか", "pt": "melancia" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que Naoki escreve?", "o": ["Para ensinar o caminho até a casa", "Para oferecer um gato a Sho", "Para desmarcar o sábado"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que há no meio da escadaria?", "o": ["Uma padaria", "Um correio", "Um templo"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que ele pede para não trazer melancia?", "o": ["Os gatos comem a fruta", "É pesada para subir a escada", "Ele tem um pé de melancia"], "c": 1, "onde": 4 }
+   },
+   {
+    "q": "浩",
+    "f": [
+     [
+      "港の近くの団地です。",
+      "Num conjunto habitacional perto do porto."
+     ],
+     [
+      "私の部屋は5階です。",
+      "Meu apartamento é no quinto andar."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-07", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "anuncio",
-    "titulo": "鐘の近くの部屋", "titulo_pt": "Quarto perto do sino", "lugar": "川越", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["部屋を貸します。", "Alugo quarto."]] },
-      { "f": [["場所は「時の鐘」の近くです。", "Fica perto do Toki no Kane, a torre do sino."], ["駅から歩いて12分です。", "Doze minutos a pé da estação."]] },
-      { "f": [["古い家の2階、8畳の部屋です。", "Andar de cima de uma casa antiga, quarto de oito tatames."], ["大きい押し入れがあります。", "Tem um armário embutido grande."], ["台所とお風呂は1階です。", "A cozinha e o banheiro ficam embaixo."]] },
-      { "f": [["家の前にお菓子の店があります。", "Em frente há uma loja de doces."], ["いもの甘いにおいがします。", "Vem um cheiro doce de batata-doce."], ["近くにスーパーと病院もあります。", "Perto há também mercado e hospital."]] },
-      { "f": [["家賃は1か月38,000円です。", "O aluguel é de 38.000 ienes por mês."]] },
-      { "f": [["静かな人をさがしています。", "Procuro uma pessoa tranquila."], ["でも、朝寝坊の人には難しいです。", "Mas para quem acorda tarde é complicado."], ["鐘は毎朝6時に鳴ります。", "O sino toca todo dia às seis da manhã."]] }
-    ],
-    "palavras": [{ "t": "鐘", "pt": "sino" }, { "t": "押し入れ", "pt": "armário embutido" }, { "t": "家賃", "pt": "aluguel" }, { "t": "朝寝坊", "pt": "dorminhoco" }, { "t": "鳴ります", "pt": "toca" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o anúncio oferece?", "o": ["Uma loja de doces", "Um quarto para alugar", "Um emprego no mercado"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Onde fica a cozinha?", "o": ["No quarto", "No andar de cima", "No térreo"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que é difícil para quem acorda tarde?", "o": ["O sino toca cedo todo dia", "A loja abre de madrugada", "A estação fica longe"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "エレベーターはありますか。",
+      "Tem elevador?"
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-08", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "entrevista",
-    "titulo": "5階の生活", "titulo_pt": "A vida no quinto andar", "lugar": "横浜", "nomes": ["浩"],
-    "vozes": { "記者": "f", "浩": "m" },
-    "paragrafos": [
-      { "f": [["町の新聞の「私の家」です。", "Seção “Minha casa”, do jornal do bairro."], ["今週は78歳の浩さんです。", "Nesta semana, o seu Hiroshi, de 78 anos."]] },
-      { "q": "記者", "f": [["どこに住んでいますか。", "Onde o senhor mora?"]] },
-      { "q": "浩", "f": [["港の近くの団地です。", "Num conjunto habitacional perto do porto."], ["私の部屋は5階です。", "Meu apartamento é no quinto andar."]] },
-      { "q": "記者", "f": [["エレベーターはありますか。", "Tem elevador?"]] },
-      { "q": "浩", "f": [["ありません。", "Não tem."]] },
-      { "q": "記者", "f": [["大変ですね。", "Puxado, hein."], ["この家のいい所は何ですか。", "O que sua casa tem de bom?"]] },
-      { "q": "浩", "f": [["階段です。", "A escada."]] },
-      { "q": "記者", "f": [["階段？", "A escada?"]] },
-      { "q": "浩", "f": [["2階でお茶を飲みます。", "No segundo andar eu tomo um chá."], ["3階で野球の話をします。", "No terceiro falo de beisebol."], ["4階の人は、ときどき漬物をくれます。", "A pessoa do quarto às vezes me dá picles."]] },
-      { "q": "記者", "f": [["5階まで何分ですか。", "Quantos minutos até o quinto?"]] },
-      { "q": "浩", "f": [["早い日は40分です。", "Num dia rápido, quarenta."]] }
-    ],
-    "palavras": [{ "t": "団地", "pt": "conjunto habitacional" }, { "t": "港", "pt": "porto" }, { "t": "漬物", "pt": "picles" }, { "t": "野球", "pt": "beisebol" }, { "t": "大変", "pt": "puxado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Do que trata a entrevista?", "o": ["De onde e como Hiroshi vive", "De um time de beisebol", "De uma obra no elevador"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que ele faz no segundo andar?", "o": ["Pega o jornal", "Toma chá", "Come picles"], "c": 1, "onde": 11 },
-      { "tipo": "conclusao", "q": "Por que a subida demora tanto?", "o": ["Ele sobe com compras pesadas", "A escada tem gelo no inverno", "Ele para e conversa nos andares"], "c": 2, "onde": 11 }
+   },
+   {
+    "q": "浩",
+    "f": [
+     [
+      "ありません。",
+      "Não tem."
+     ]
     ]
-  }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "大変ですね。",
+      "Puxado, hein."
+     ],
+     [
+      "この家のいい所は何ですか。",
+      "O que sua casa tem de bom?"
+     ]
+    ]
+   },
+   {
+    "q": "浩",
+    "f": [
+     [
+      "階段です。",
+      "A escada."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "階段？",
+      "A escada?"
+     ]
+    ]
+   },
+   {
+    "q": "浩",
+    "f": [
+     [
+      "2階でお茶を飲みます。",
+      "No segundo andar eu tomo um chá."
+     ],
+     [
+      "3階で野球の話をします。",
+      "No terceiro falo de beisebol."
+     ],
+     [
+      "4階の人は、ときどき漬物をくれます。",
+      "A pessoa do quarto às vezes me dá picles."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "5階まで何分ですか。",
+      "Quantos minutos até o quinto?"
+     ]
+    ]
+   },
+   {
+    "q": "浩",
+    "f": [
+     [
+      "早い日は40分です。",
+      "Num dia rápido, quarenta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "団地",
+    "pt": "conjunto habitacional"
+   },
+   {
+    "t": "港",
+    "pt": "porto"
+   },
+   {
+    "t": "漬物",
+    "pt": "picles"
+   },
+   {
+    "t": "野球",
+    "pt": "beisebol"
+   },
+   {
+    "t": "大変",
+    "pt": "puxado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata a entrevista?",
+    "o": [
+     "De onde e como Hiroshi vive",
+     "De um time de beisebol",
+     "De uma obra no elevador"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele faz no segundo andar?",
+    "o": [
+     "Pega o jornal",
+     "Toma chá",
+     "Come picles"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a subida demora tanto?",
+    "o": [
+     "Ele sobe com compras pesadas",
+     "A escada tem gelo no inverno",
+     "Ele para e conversa nos andares"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ }
 ]

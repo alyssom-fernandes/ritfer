@@ -1,0 +1,431 @@
+{
+ "ex": "formalidade",
+ "titulo": "Com quem você fala",
+ "exemplo": "行く？, 行きますか",
+ "motor": "escolha",
+ "frente": "produzir",
+ "como": "Escolha a frase que combina.",
+ "itens": [
+  {
+   "id": "f11-01",
+   "nivel": "A1",
+   "pergunta": "De manhã, você encontra a vizinha idosa.",
+   "pt": "Bom dia.",
+   "o": [
+    "おはようございます。",
+    "おはよう。",
+    "やあ、元気？"
+   ],
+   "c": 0,
+   "e": "Com a vizinha mais velha, a forma inteira: おはようございます."
+  },
+  {
+   "id": "f11-02",
+   "nivel": "A1",
+   "pergunta": "De manhã, você encontra um amigo na escola.",
+   "pt": "Bom dia.",
+   "o": [
+    "ごきげんよう。",
+    "おはよう。",
+    "お会いできて光栄です。"
+   ],
+   "c": 1,
+   "e": "Entre amigos basta おはよう; as outras soam solenes."
+  },
+  {
+   "id": "f11-03",
+   "nivel": "A1",
+   "pergunta": "Você não entendeu o que o atendente disse.",
+   "pt": "Desculpe, pode repetir, por favor?",
+   "o": [
+    "すみません、もう一度お願いします。",
+    "え、何？",
+    "もう一回言って。"
+   ],
+   "c": 0,
+   "e": "Com quem você não conhece: すみません e お願いします."
+  },
+  {
+   "id": "f11-04",
+   "nivel": "A1",
+   "pergunta": "Primeiro dia no trabalho: você se apresenta.",
+   "pt": "Sou a Ana. Muito prazer.",
+   "o": [
+    "アナ。よろしく。",
+    "アナです。よろしくお願いします。",
+    "アナだよ。よろしくね。"
+   ],
+   "c": 1,
+   "e": "No trabalho, です e よろしくお願いします."
+  },
+  {
+   "id": "f11-05",
+   "nivel": "A1",
+   "pergunta": "No café, você pede a conta.",
+   "pt": "A conta, por favor.",
+   "o": [
+    "お会計、お願いします。",
+    "お金、払うよ。",
+    "会計して。"
+   ],
+   "c": 0,
+   "e": "お願いします pede sem mandar."
+  },
+  {
+   "id": "f11-06",
+   "nivel": "A1",
+   "pergunta": "Você agradece ao professor pela ajuda.",
+   "pt": "Muito obrigado.",
+   "o": [
+    "ありがとう。",
+    "どうもね。",
+    "ありがとうございました。"
+   ],
+   "c": 2,
+   "e": "Ao professor, a forma inteira, no passado: a ajuda já terminou."
+  },
+  {
+   "id": "f11-07",
+   "nivel": "A1",
+   "pergunta": "À mesa, um amigo lhe passa o sal.",
+   "pt": "Obrigado.",
+   "o": [
+    "誠にありがとうございます。",
+    "感謝申し上げます。",
+    "ありがとう。"
+   ],
+   "c": 2,
+   "e": "Entre amigos, ありがとう; as outras são de empresa para cliente."
+  },
+  {
+   "id": "f11-08",
+   "nivel": "A1",
+   "pergunta": "Você sai do escritório antes dos colegas.",
+   "pt": "Já vou indo, com licença.",
+   "o": [
+    "じゃあね。",
+    "お先に失礼します。",
+    "バイバイ。"
+   ],
+   "c": 1,
+   "e": "É a despedida de quem sai primeiro do trabalho."
+  },
+  {
+   "id": "f11-09",
+   "nivel": "A2",
+   "pergunta": "Você pergunta a um amigo próximo se ele vai amanhã.",
+   "pt": "Você vai amanhã?",
+   "o": [
+    "明日、行く？",
+    "明日、行きなさい。",
+    "明日、いらっしゃいますか。"
+   ],
+   "c": 0,
+   "e": "Entre amigos, forma simples; いらっしゃいますか é para cliente ou superior."
+  },
+  {
+   "id": "f11-10",
+   "nivel": "A2",
+   "pergunta": "Na rua, você pergunta a um desconhecido onde fica a estação.",
+   "pt": "Com licença, onde fica a estação?",
+   "o": [
+    "駅はどこだ。",
+    "すみません、駅はどこですか。",
+    "ねえ、駅どこ？"
+   ],
+   "c": 1,
+   "e": "Com desconhecido, すみません abre e ですか fecha."
+  },
+  {
+   "id": "f11-11",
+   "nivel": "A2",
+   "pergunta": "Você chama uma amiga para comer.",
+   "pt": "Vamos sair para comer?",
+   "o": [
+    "お食事はいかがでしょうか。",
+    "食事に行きなさい。",
+    "ご飯、食べに行かない？"
+   ],
+   "c": 2,
+   "e": "Entre amigos, o convite é a negativa simples: 行かない？"
+  },
+  {
+   "id": "f11-12",
+   "nivel": "A2",
+   "pergunta": "Você chama para almoçar um colega que mal conhece.",
+   "pt": "Quer almoçar comigo?",
+   "o": [
+    "昼ご飯、食べようぜ。",
+    "昼ご飯、食べない？",
+    "昼ご飯、一緒に食べませんか。"
+   ],
+   "c": 2,
+   "e": "Com colega pouco próximo, 〜ませんか: gentil, sem exagero."
+  },
+  {
+   "id": "f11-13",
+   "nivel": "A2",
+   "pergunta": "Na loja, você quer um tamanho maior.",
+   "pt": "Tem um tamanho maior?",
+   "o": [
+    "大きいサイズはありますか。",
+    "大きいの、出して。",
+    "大きいの、ある？"
+   ],
+   "c": 0,
+   "e": "Com vendedor que você não conhece, ありますか."
+  },
+  {
+   "id": "f11-14",
+   "nivel": "A2",
+   "pergunta": "Seu irmão mais novo está com a sua caneta. Você a quer de volta.",
+   "pt": "Devolve a minha caneta.",
+   "o": [
+    "ペンを返していただけますか。",
+    "ペン、返して。",
+    "ペンをご返却ください。"
+   ],
+   "c": 1,
+   "e": "Em família, 返して basta; ご返却 é de biblioteca e loja."
+  },
+  {
+   "id": "f11-15",
+   "nivel": "A2",
+   "pergunta": "Uma colega de trabalho convida você para amanhã, e não dá.",
+   "pt": "Desculpe, amanhã fica difícil.",
+   "o": [
+    "明日は無理。",
+    "すみません、明日はちょっと。",
+    "行きたくない。"
+   ],
+   "c": 1,
+   "e": "ちょっと recusa sem dizer não, e a colega entende."
+  },
+  {
+   "id": "f11-16",
+   "nivel": "A2",
+   "pergunta": "Você chega atrasado a uma reunião de trabalho.",
+   "pt": "Desculpem o atraso.",
+   "o": [
+    "遅れてすみません。",
+    "ごめん、遅れた。",
+    "遅刻しちゃった。"
+   ],
+   "c": 0,
+   "e": "No trabalho, すみません; ごめん é para amigos e família."
+  },
+  {
+   "id": "f11-17",
+   "nivel": "A2",
+   "pergunta": "Você chega atrasado ao encontro com o seu melhor amigo.",
+   "pt": "Foi mal, me atrasei.",
+   "o": [
+    "お待たせいたしました。",
+    "遅れて申し訳ございません。",
+    "ごめん、遅れた。"
+   ],
+   "c": 2,
+   "e": "Com amigo, ごめん; 申し訳ございません é de empresa para cliente."
+  },
+  {
+   "id": "f11-18",
+   "nivel": "A2",
+   "pergunta": "No trem, você oferece o lugar a uma senhora.",
+   "pt": "Por favor, sente-se.",
+   "o": [
+    "ここ、座って。",
+    "座りなさい。",
+    "どうぞ、座ってください。"
+   ],
+   "c": 2,
+   "e": "どうぞ e ください oferecem; 座りなさい dá ordem."
+  },
+  {
+   "id": "f11-19",
+   "nivel": "A2",
+   "pergunta": "Uma amiga pergunta se você já comeu.",
+   "pt": "Já comi, sim.",
+   "o": [
+    "うん、食べた。",
+    "はい、いただきました。",
+    "はい、食べました。"
+   ],
+   "c": 0,
+   "e": "Com amigos, うん e a forma simples."
+  },
+  {
+   "id": "f11-20",
+   "nivel": "A2",
+   "pergunta": "O professor pergunta se você entendeu.",
+   "pt": "Sim, entendi.",
+   "o": [
+    "オーケー。",
+    "はい、わかりました。",
+    "うん、わかった。"
+   ],
+   "c": 1,
+   "e": "Com professor, はい e ました; うん é para amigos."
+  },
+  {
+   "id": "f11-21",
+   "nivel": "B1",
+   "pergunta": "Você pede à professora um livro emprestado.",
+   "pt": "A senhora poderia me emprestar este livro?",
+   "o": [
+    "この本、貸して。",
+    "この本を貸しなさい。",
+    "この本を貸していただけませんか。"
+   ],
+   "c": 2,
+   "e": "〜ていただけませんか pede um favor a quem está acima."
+  },
+  {
+   "id": "f11-22",
+   "nivel": "B1",
+   "pergunta": "Você pede a um amigo ajuda na mudança.",
+   "pt": "Me ajuda na mudança?",
+   "o": [
+    "引っ越し、手伝ってくれない？",
+    "引っ越しを手伝え。",
+    "引っ越しを手伝っていただけますか。"
+   ],
+   "c": 0,
+   "e": "くれない？ pede entre amigos; 手伝え é ordem seca."
+  },
+  {
+   "id": "f11-23",
+   "nivel": "B1",
+   "pergunta": "Você precisa de folga amanhã e fala com a chefe.",
+   "pt": "Eu poderia folgar amanhã?",
+   "o": [
+    "明日、休みたい。",
+    "明日、休むね。",
+    "明日、休ませていただけませんか。"
+   ],
+   "c": 2,
+   "e": "〜せていただけませんか pede licença a quem decide."
+  },
+  {
+   "id": "f11-24",
+   "nivel": "B1",
+   "pergunta": "Você trabalha numa loja, e entra um cliente.",
+   "pt": "Seja bem-vindo.",
+   "o": [
+    "よく来たね。",
+    "いらっしゃいませ。",
+    "やあ、いらっしゃい。"
+   ],
+   "c": 1,
+   "e": "いらっしゃいませ é a saudação de loja a qualquer cliente."
+  },
+  {
+   "id": "f11-25",
+   "nivel": "B1",
+   "pergunta": "Você pergunta ao professor se ele leu o artigo.",
+   "pt": "O senhor leu este artigo?",
+   "o": [
+    "この記事をお読みになりましたか。",
+    "この記事を拝読しましたか。",
+    "この記事、読んだ？"
+   ],
+   "c": 0,
+   "e": "お読みになる eleva o professor; 拝読 é para a própria leitura."
+  },
+  {
+   "id": "f11-26",
+   "nivel": "B1",
+   "pergunta": "Por mensagem, você avisa uma amiga de que vai atrasar.",
+   "pt": "Desculpa, vou atrasar um pouco.",
+   "o": [
+    "遅れる見込みでございます。",
+    "ごめん、ちょっと遅れる。",
+    "遅れますことをお詫びします。"
+   ],
+   "c": 1,
+   "e": "Entre amigos, forma simples e frase curta."
+  },
+  {
+   "id": "f11-27",
+   "nivel": "B1",
+   "pergunta": "Com cuidado, você pergunta a idade a uma senhora.",
+   "pt": "Desculpe a pergunta: quantos anos a senhora tem?",
+   "o": [
+    "年はいくつ？",
+    "何歳？",
+    "失礼ですが、おいくつですか。"
+   ],
+   "c": 2,
+   "e": "失礼ですが amacia, e おいくつ é a forma de respeito."
+  },
+  {
+   "id": "f11-28",
+   "nivel": "B2",
+   "pergunta": "Um cliente liga e pergunta pelo seu chefe, Tanaka, que saiu da mesa.",
+   "pt": "Tanaka não está na mesa no momento.",
+   "o": [
+    "田中さんはいらっしゃいません。",
+    "田中は席を外しております。",
+    "田中はいないよ。"
+   ],
+   "c": 1,
+   "e": "Para fora da empresa, o chefe perde o さん, e o verbo é humilde."
+  },
+  {
+   "id": "f11-29",
+   "nivel": "B2",
+   "pergunta": "Você avisa um cliente de que vai à empresa dele amanhã.",
+   "pt": "Amanhã vou à sua empresa.",
+   "o": [
+    "明日、御社に伺います。",
+    "明日、会社に行くよ。",
+    "明日、御社にいらっしゃいます。"
+   ],
+   "c": 0,
+   "e": "伺う é humilde, para a própria ida; いらっしゃる é para a do outro.",
+   "le": "あした、おんしゃにうかがいます。",
+   "cortes": {
+    "明日、御社に伺います。": "明日[あした]|、|御社[おんしゃ]|に|伺[うかが]います>伺う|。",
+    "明日、御社にいらっしゃいます。": "明日[あした]|、|御社[おんしゃ]|に|いらっしゃいます>いらっしゃる|。"
+   }
+  },
+  {
+   "id": "f11-30",
+   "nivel": "B2",
+   "pergunta": "Você mostra um documento a um cliente.",
+   "pt": "Veja aqui, por favor.",
+   "o": [
+    "これ、見て。",
+    "こちらを拝見してください。",
+    "こちらをご覧ください。"
+   ],
+   "c": 2,
+   "e": "ご覧 é para o olhar do cliente; 拝見, para o próprio."
+  },
+  {
+   "id": "f11-31",
+   "nivel": "B2",
+   "pergunta": "Por e-mail, você confirma à cliente que o material chegou.",
+   "pt": "Recebemos o material.",
+   "o": [
+    "資料をお受け取りになりました。",
+    "資料を受領いたしました。",
+    "資料、もらったよ。"
+   ],
+   "c": 1,
+   "e": "いたしました é humilde; お受け取りになる falaria da ação dela."
+  },
+  {
+   "id": "f11-32",
+   "nivel": "B2",
+   "pergunta": "Você recusa a proposta de uma empresa parceira.",
+   "pt": "Desta vez, vamos declinar.",
+   "o": [
+    "今回は見送らせていただきます。",
+    "今回はやめとく。",
+    "今回はお断りだ。"
+   ],
+   "c": 0,
+   "e": "見送らせていただきます recusa e deixa a porta aberta."
+  }
+ ]
+}

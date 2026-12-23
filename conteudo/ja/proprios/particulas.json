@@ -1,0 +1,695 @@
+{
+ "ex": "particulas",
+ "titulo": "A peça que liga",
+ "exemplo": "コーヒーを, 図書館で",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Escolha a partícula que dá este sentido.",
+ "verPt": true,
+ "itens": [
+  {
+   "id": "p10-01",
+   "nivel": "A1",
+   "f": "コーヒー___飲みます。",
+   "pt": "Bebo café.",
+   "o": [
+    "で",
+    "に",
+    "へ",
+    "を"
+   ],
+   "c": 3,
+   "e": "Objeto: を marca o que se bebe."
+  },
+  {
+   "id": "p10-02",
+   "nivel": "A1",
+   "f": "図書館___勉強します。",
+   "pt": "Estudo na biblioteca.",
+   "o": [
+    "を",
+    "が",
+    "に",
+    "で"
+   ],
+   "c": 3,
+   "e": "Lugar da ação: é lá que se estuda."
+  },
+  {
+   "id": "p10-03",
+   "nivel": "A1",
+   "f": "部屋に猫___います。",
+   "pt": "Tem um gato no quarto.",
+   "o": [
+    "を",
+    "で",
+    "が",
+    "へ"
+   ],
+   "c": 2,
+   "e": "Existência: quem está ali leva が."
+  },
+  {
+   "id": "p10-04",
+   "nivel": "A1",
+   "f": "毎朝七時___起きます。",
+   "pt": "Acordo às sete toda manhã.",
+   "o": [
+    "に",
+    "が",
+    "で",
+    "を"
+   ],
+   "c": 0,
+   "e": "Hora: o ponto no relógio leva に."
+  },
+  {
+   "id": "p10-05",
+   "nivel": "A1",
+   "f": "これは私___本です。",
+   "pt": "Este é o meu livro.",
+   "o": [
+    "で",
+    "の",
+    "に",
+    "を"
+   ],
+   "c": 1,
+   "e": "Dono: ele vem antes da coisa, com の."
+  },
+  {
+   "id": "p10-06",
+   "nivel": "A1",
+   "f": "明日、京都___行きます。",
+   "pt": "Amanhã vou para Quioto.",
+   "o": [
+    "が",
+    "を",
+    "へ",
+    "で"
+   ],
+   "c": 2,
+   "e": "Direção: へ aponta para onde se vai."
+  },
+  {
+   "id": "p10-07",
+   "nivel": "A1",
+   "f": "バス___会社に行きます。",
+   "pt": "Vou de ônibus para a empresa.",
+   "o": [
+    "で",
+    "が",
+    "を",
+    "に"
+   ],
+   "c": 0,
+   "e": "Meio: o transporte que se usa leva で."
+  },
+  {
+   "id": "p10-08",
+   "nivel": "A1",
+   "f": "パン___卵を買いました。",
+   "pt": "Comprei pão e ovos.",
+   "o": [
+    "に",
+    "と",
+    "が",
+    "で"
+   ],
+   "c": 1,
+   "e": "Lista: と junta as duas coisas."
+  },
+  {
+   "id": "p10-09",
+   "nivel": "A1",
+   "f": "私は学生です。妹___学生です。",
+   "pt": "Sou estudante. Minha irmã mais nova também é.",
+   "o": [
+    "も",
+    "に",
+    "を",
+    "で"
+   ],
+   "c": 0,
+   "e": "Também: も repete o que vale para mim."
+  },
+  {
+   "id": "p10-10",
+   "nivel": "A1",
+   "f": "すし___好きです。",
+   "pt": "Gosto de sushi.",
+   "o": [
+    "で",
+    "を",
+    "が",
+    "に"
+   ],
+   "c": 2,
+   "e": "Gosto: com 好き, o que agrada leva が."
+  },
+  {
+   "id": "p10-11",
+   "nivel": "A1",
+   "f": "日本語___わかります。",
+   "pt": "Entendo japonês.",
+   "o": [
+    "が",
+    "を",
+    "で",
+    "に"
+   ],
+   "c": 0,
+   "e": "Capacidade: com わかる, o que se entende leva が."
+  },
+  {
+   "id": "p10-12",
+   "nivel": "A1",
+   "f": "駅___友だちに会いました。",
+   "pt": "Encontrei um amigo na estação.",
+   "o": [
+    "が",
+    "で",
+    "に",
+    "を"
+   ],
+   "c": 1,
+   "e": "Lugar da ação: o encontro aconteceu lá."
+  },
+  {
+   "id": "p10-13",
+   "nivel": "A1",
+   "f": "友だち___手紙を書きました。",
+   "pt": "Escrevi uma carta para um amigo.",
+   "o": [
+    "を",
+    "が",
+    "で",
+    "に"
+   ],
+   "c": 3,
+   "e": "Destino: a carta vai para o amigo."
+  },
+  {
+   "id": "p10-14",
+   "nivel": "A1",
+   "f": "友だち___手紙を書きました。",
+   "pt": "Um amigo escreveu uma carta.",
+   "o": [
+    "を",
+    "が",
+    "で",
+    "に"
+   ],
+   "c": 1,
+   "e": "Quem faz: aqui é o amigo que escreve."
+  },
+  {
+   "id": "p10-15",
+   "nivel": "A1",
+   "f": "九時___五時まで働きます。",
+   "pt": "Trabalho das nove às cinco.",
+   "o": [
+    "を",
+    "に",
+    "から",
+    "で"
+   ],
+   "c": 2,
+   "e": "Começo: から abre o intervalo que まで fecha."
+  },
+  {
+   "id": "p10-16",
+   "nivel": "A1",
+   "f": "家から駅___歩きます。",
+   "pt": "Ando de casa até a estação.",
+   "o": [
+    "で",
+    "が",
+    "を",
+    "まで"
+   ],
+   "c": 3,
+   "e": "Fim: まで diz até onde se anda."
+  },
+  {
+   "id": "p10-17",
+   "nivel": "A1",
+   "f": "机の上___本があります。",
+   "pt": "Tem um livro em cima da mesa.",
+   "o": [
+    "で",
+    "へ",
+    "に",
+    "を"
+   ],
+   "c": 2,
+   "e": "Lugar onde algo está: com あります, に."
+  },
+  {
+   "id": "p10-18",
+   "nivel": "A1",
+   "f": "日曜日___映画を見ました。",
+   "pt": "Vi um filme no domingo.",
+   "o": [
+    "で",
+    "を",
+    "が",
+    "に"
+   ],
+   "c": 3,
+   "e": "Data: o dia da semana leva に.",
+   "le": "にちようびにえいがをみました。",
+   "cortes": {
+    "日曜日に映画を見ました。": "日曜日[にちようび]|に|映画[えいが]|を|見[み]ました>見る|。"
+   }
+  },
+  {
+   "id": "p10-19",
+   "nivel": "A1",
+   "f": "今日___とても寒いですね。",
+   "pt": "Hoje está muito frio, né?",
+   "o": [
+    "で",
+    "は",
+    "を",
+    "に"
+   ],
+   "c": 1,
+   "e": "Assunto: é de hoje que se fala."
+  },
+  {
+   "id": "p10-20",
+   "nivel": "A1",
+   "f": "だれ___来ましたか。",
+   "pt": "Quem veio?",
+   "o": [
+    "が",
+    "は",
+    "を",
+    "に"
+   ],
+   "c": 0,
+   "e": "Pergunta: だれ, como sujeito, leva が."
+  },
+  {
+   "id": "p10-21",
+   "nivel": "A1",
+   "f": "母は台所___います。",
+   "pt": "Minha mãe está na cozinha.",
+   "o": [
+    "へ",
+    "で",
+    "に",
+    "を"
+   ],
+   "c": 2,
+   "e": "Lugar onde alguém está: com います, に."
+  },
+  {
+   "id": "p10-22",
+   "nivel": "A1",
+   "f": "母は台所___料理をしています。",
+   "pt": "Minha mãe está na cozinha, preparando a comida.",
+   "o": [
+    "へ",
+    "に",
+    "を",
+    "で"
+   ],
+   "c": 3,
+   "e": "Lugar da ação: é lá que ela cozinha."
+  },
+  {
+   "id": "p10-23",
+   "nivel": "A1",
+   "f": "箸___ご飯を食べます。",
+   "pt": "Como com hashi.",
+   "o": [
+    "で",
+    "を",
+    "に",
+    "と"
+   ],
+   "c": 0,
+   "e": "Instrumento: é com ele que se come."
+  },
+  {
+   "id": "p10-24",
+   "nivel": "A1",
+   "f": "弟___公園で遊びました。",
+   "pt": "Brinquei com o meu irmão mais novo no parque.",
+   "o": [
+    "へ",
+    "と",
+    "で",
+    "を"
+   ],
+   "c": 1,
+   "e": "Companhia: と diz com quem."
+  },
+  {
+   "id": "p10-25",
+   "nivel": "A2",
+   "f": "電車___降ります。",
+   "pt": "Desço do trem.",
+   "o": [
+    "へ",
+    "で",
+    "を",
+    "に"
+   ],
+   "c": 2,
+   "e": "Saída: com 降りる, o que se deixa leva を."
+  },
+  {
+   "id": "p10-26",
+   "nivel": "A2",
+   "f": "電車___乗ります。",
+   "pt": "Subo no trem.",
+   "o": [
+    "で",
+    "に",
+    "が",
+    "を"
+   ],
+   "c": 1,
+   "e": "Entrada: com 乗る, o veículo leva に."
+  },
+  {
+   "id": "p10-27",
+   "nivel": "A2",
+   "f": "橋___渡って、右に曲がります。",
+   "pt": "Atravesso a ponte e viro à direita.",
+   "o": [
+    "を",
+    "で",
+    "が",
+    "に"
+   ],
+   "c": 0,
+   "e": "Percurso: o caminho por onde se passa leva を."
+  },
+  {
+   "id": "p10-28",
+   "nivel": "A2",
+   "f": "先生___本をもらいました。",
+   "pt": "Ganhei um livro do professor.",
+   "o": [
+    "を",
+    "で",
+    "が",
+    "に"
+   ],
+   "c": 3,
+   "e": "Origem: com もらう, quem deu leva に."
+  },
+  {
+   "id": "p10-29",
+   "nivel": "A2",
+   "f": "先生___本をくれました。",
+   "pt": "O professor me deu um livro.",
+   "o": [
+    "を",
+    "に",
+    "が",
+    "で"
+   ],
+   "c": 2,
+   "e": "Quem faz: com くれる, quem dá é o sujeito."
+  },
+  {
+   "id": "p10-30",
+   "nivel": "A2",
+   "f": "雪___電車が止まりました。",
+   "pt": "O trem parou por causa da neve.",
+   "o": [
+    "へ",
+    "で",
+    "に",
+    "を"
+   ],
+   "c": 1,
+   "e": "Causa: a neve é o motivo."
+  },
+  {
+   "id": "p10-31",
+   "nivel": "A2",
+   "f": "木___机を作りました。",
+   "pt": "Fiz uma mesa de madeira.",
+   "o": [
+    "に",
+    "を",
+    "が",
+    "で"
+   ],
+   "c": 3,
+   "e": "Material: é daquilo que a mesa é feita."
+  },
+  {
+   "id": "p10-32",
+   "nivel": "A2",
+   "f": "新幹線はバス___速いです。",
+   "pt": "O trem-bala é mais rápido do que o ônibus.",
+   "o": [
+    "より",
+    "から",
+    "まで",
+    "ほど"
+   ],
+   "c": 0,
+   "e": "Comparação: より marca o que perde."
+  },
+  {
+   "id": "p10-33",
+   "nivel": "A2",
+   "f": "この中___どれが一番好きですか。",
+   "pt": "Destes, de qual você gosta mais?",
+   "o": [
+    "に",
+    "へ",
+    "を",
+    "で"
+   ],
+   "c": 3,
+   "e": "Limite: で diz entre quais se escolhe."
+  },
+  {
+   "id": "p10-34",
+   "nivel": "A2",
+   "f": "週___三回、泳ぎます。",
+   "pt": "Nado três vezes por semana.",
+   "o": [
+    "に",
+    "と",
+    "で",
+    "を"
+   ],
+   "c": 0,
+   "e": "Frequência: três vezes em cada semana."
+  },
+  {
+   "id": "p10-35",
+   "nivel": "A2",
+   "f": "友だち___待っています。",
+   "pt": "Estou esperando um amigo.",
+   "o": [
+    "で",
+    "が",
+    "を",
+    "に"
+   ],
+   "c": 2,
+   "e": "Objeto: o amigo é quem se espera."
+  },
+  {
+   "id": "p10-36",
+   "nivel": "A2",
+   "f": "友だち___待っています。",
+   "pt": "Um amigo está me esperando.",
+   "o": [
+    "に",
+    "を",
+    "が",
+    "で"
+   ],
+   "c": 2,
+   "e": "Quem faz: aqui é o amigo que espera."
+  },
+  {
+   "id": "p10-37",
+   "nivel": "A2",
+   "f": "肉は食べますが、魚___食べません。",
+   "pt": "Carne eu como, mas peixe não.",
+   "o": [
+    "で",
+    "は",
+    "へ",
+    "に"
+   ],
+   "c": 1,
+   "e": "Contraste: は opõe o peixe à carne."
+  },
+  {
+   "id": "p10-38",
+   "nivel": "A2",
+   "f": "ドア___開きました。",
+   "pt": "A porta se abriu.",
+   "o": [
+    "で",
+    "を",
+    "に",
+    "が"
+   ],
+   "c": 3,
+   "e": "Sujeito: 開く conta o que houve com a porta.",
+   "le": "ドアがあきました。",
+   "cortes": {
+    "ドアが開きました。": "ドア|が|開[あ]きました>開く|。"
+   }
+  },
+  {
+   "id": "p10-39",
+   "nivel": "A2",
+   "f": "ドア___開けました。",
+   "pt": "Abri a porta.",
+   "o": [
+    "が",
+    "を",
+    "に",
+    "で"
+   ],
+   "c": 1,
+   "e": "Objeto: em 開ける, alguém abre a porta."
+  },
+  {
+   "id": "p10-40",
+   "nivel": "A2",
+   "f": "日本に来て___、一年になります。",
+   "pt": "Faz um ano que vim para o Japão.",
+   "o": [
+    "から",
+    "ので",
+    "のに",
+    "まで"
+   ],
+   "c": 0,
+   "e": "Desde: depois de て, から marca o começo."
+  },
+  {
+   "id": "p10-41",
+   "nivel": "A2",
+   "f": "朝は水___飲みませんでした。",
+   "pt": "De manhã só bebi água.",
+   "o": [
+    "しか",
+    "より",
+    "まで",
+    "だけ"
+   ],
+   "c": 0,
+   "e": "Só: しか pede o verbo na negativa."
+  },
+  {
+   "id": "p10-42",
+   "nivel": "A2",
+   "f": "朝は水___飲みました。",
+   "pt": "De manhã só bebi água.",
+   "o": [
+    "だけ",
+    "ほど",
+    "しか",
+    "より"
+   ],
+   "c": 0,
+   "e": "Só: だけ vai com o verbo na afirmativa."
+  },
+  {
+   "id": "p10-43",
+   "nivel": "B1",
+   "f": "妹___ケーキを食べられました。",
+   "pt": "Minha irmã mais nova comeu o meu bolo, e não gostei.",
+   "o": [
+    "で",
+    "が",
+    "に",
+    "を"
+   ],
+   "c": 2,
+   "e": "Quem fez: na passiva, leva に."
+  },
+  {
+   "id": "p10-44",
+   "nivel": "B1",
+   "f": "子ども___野菜を食べさせました。",
+   "pt": "Fiz a criança comer verdura.",
+   "o": [
+    "で",
+    "を",
+    "が",
+    "に"
+   ],
+   "c": 3,
+   "e": "Quem age a mando: já há um を, então leva に."
+  },
+  {
+   "id": "p10-45",
+   "nivel": "B1",
+   "f": "彼はもうすぐ来る___思います。",
+   "pt": "Acho que ele já vem.",
+   "o": [
+    "を",
+    "と",
+    "が",
+    "に"
+   ],
+   "c": 1,
+   "e": "Conteúdo: と fecha o que se pensa."
+  },
+  {
+   "id": "p10-46",
+   "nivel": "B1",
+   "f": "今日は日曜日な___、銀行は休みです。",
+   "pt": "Como hoje é domingo, o banco não abre.",
+   "o": [
+    "から",
+    "のに",
+    "でも",
+    "ので"
+   ],
+   "c": 3,
+   "e": "Motivo: depois de な cabe ので; から pediria だ.",
+   "le": "きょうはにちようびなので、ぎんこうはやすみです。",
+   "cortes": {
+    "今日は日曜日なので、銀行は休みです。": "今日[きょう]|は|日曜日[にちようび]|な>だ|の|で>だ|、|銀行[ぎんこう]|は|休[やす]み|です|。"
+   }
+  },
+  {
+   "id": "p10-47",
+   "nivel": "B1",
+   "f": "薬を飲んだ___、熱が下がりません。",
+   "pt": "Tomei o remédio, mas a febre não baixa.",
+   "o": [
+    "から",
+    "なら",
+    "のに",
+    "ので"
+   ],
+   "c": 2,
+   "e": "Contrariedade: o resultado não foi o esperado."
+  },
+  {
+   "id": "p10-48",
+   "nivel": "B2",
+   "f": "時間___あれば、旅行に行きたいです。",
+   "pt": "Bastava ter tempo, e eu viajaria.",
+   "o": [
+    "ほど",
+    "さえ",
+    "しか",
+    "より"
+   ],
+   "c": 1,
+   "e": "Condição única: さえ〜ば diz que basta isso."
+  }
+ ]
+}

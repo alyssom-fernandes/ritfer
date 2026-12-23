@@ -347,8 +347,8 @@
       "motivo": "Sapato e calça se vestem com 履く; 着る é para camisa e casaco."
      },
      {
-      "t": "ありがとうございます。履きたいです。",
-      "pt": "Obrigado. Quero provar.",
+      "t": "ありがとうございます。履いてみます。",
+      "pt": "Obrigado. Vou provar.",
       "vai": "c"
      },
      {
@@ -488,7 +488,7 @@
     ]
    },
    "c": {
-    "t": "かしこまりました。係の者が30分後に行きます。",
+    "t": "かしこまりました。係の者が30分後に伺います。",
     "pt": "Certo. Um funcionário vai aí em trinta minutos.",
     "livre": {
      "pede": "Diga que vai sair às sete e pergunte se não dá para vir mais cedo.",
@@ -511,7 +511,7 @@
      "vai": "d",
      "le": "しちじに出かけるので、もっと早く来てもらえませんか。"
     },
-    "le": "かしこまりました。係の者がさんじゅっぷんごに行きます。"
+    "le": "かしこまりました。係の者がさんじゅっぷんごに伺います。"
    },
    "d": {
     "t": "では、すぐに別のお部屋を用意しましょうか。",
@@ -814,8 +814,8 @@
       "t": "財布と本がいます。",
       "pt": "Tem a carteira e um livro.",
       "vai": "e",
-      "quase": "財布と本があります。",
-      "motivo": "Carteira e livro são coisas: あります."
+      "quase": "財布と本が入っています。",
+      "motivo": "O que está dentro da bolsa é 入っています; います é para gente e bicho."
      },
      {
       "t": "本と赤い財布です。",
@@ -1236,7 +1236,7 @@
     ]
    },
    "e": {
-    "t": "ありがとう。じゃ、あなたの発表は最後にするね。",
+    "t": "ありがとう。じゃ、発表は最後にするね。",
     "pt": "Obrigada. Então deixo a sua apresentação para o fim.",
     "opcoes": [
      {

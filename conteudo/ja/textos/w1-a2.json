@@ -1,342 +1,2822 @@
 [
-  {
-    "id": "conserto-a2-01", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "お湯が出ない", "titulo_pt": "Não sai água quente", "lugar": "仙台", "nomes": ["玲奈"],
-    "vozes": { "玲奈": "f", "修理の人": "m" },
-    "paragrafos": [
-      { "q": "玲奈", "f": [["もしもし、お湯が出ないんです。", "Alô, é que não sai água quente."], ["給湯器がこわれていると思います。", "Acho que o aquecedor está quebrado."]] },
-      { "q": "修理の人", "f": [["いつからですか。", "Desde quando?"]] },
-      { "q": "玲奈", "f": [["今朝からです。", "Desde hoje de manhã."], ["シャワーの水がずっと冷たいままです。", "A água do chuveiro continua gelada."]] },
-      { "q": "修理の人", "f": [["画面に何か数字が出ていますか。", "Aparece algum número no visor?"]] },
-      { "q": "玲奈", "f": [["はい、「111」と出ています。", "Sim, está aparecendo “111”."]] },
-      { "q": "修理の人", "f": [["ああ、それは部品を換えなきゃだめですね。", "Ah, então vai ter que trocar uma peça."], ["今週はいっぱいで、行くのは金曜日になります。", "Esta semana está cheia, só vou na sexta."]] },
-      { "q": "玲奈", "f": [["金曜日！", "Sexta!"], ["今日は火曜日ですよ。", "Hoje é terça."]] },
-      { "q": "修理の人", "f": [["すみません。", "Desculpe."], ["それまでは銭湯に行ったほうがいいです。", "Até lá, é melhor ir ao banho público."], ["駅の裏の「松の湯」は、広くて安いですよ。", "O Matsu-no-yu, atrás da estação, é espaçoso e barato."]] },
-      { "q": "玲奈", "f": [["よく知っていますね。", "Você conhece bem, hein."]] },
-      { "q": "修理の人", "f": [["うちの給湯器も、先週からこわれているんです。", "É que o aquecedor lá de casa também está quebrado desde a semana passada."], ["じゃあ、今夜、番台の前で会うかもしれませんね。", "Então talvez a gente se encontre hoje à noite no balcão de lá."]] }
-    ],
-    "palavras": [{ "t": "お湯", "pt": "água quente" }, { "t": "給湯器", "pt": "aquecedor" }, { "t": "部品", "pt": "peça" }, { "t": "銭湯", "pt": "banho público" }, { "t": "番台", "pt": "balcão de entrada" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que Reina telefona?", "o": ["O chuveiro está vazando", "O aquecedor não esquenta", "A conta de gás veio errada"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quando o técnico pode ir?", "o": ["Hoje à noite", "Na terça", "Na sexta"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "Por que ele conhece tão bem o banho público?", "o": ["Também está sem água quente em casa", "Conserta os aquecedores de lá", "É o dono do balcão"], "c": 0, "onde": 15 }
-    ]
+ {
+  "id": "conserto-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "お湯が出ない",
+  "titulo_pt": "Não sai água quente",
+  "lugar": "仙台",
+  "nomes": [
+   "玲奈"
+  ],
+  "vozes": {
+   "玲奈": "f",
+   "修理の人": "m"
   },
-  {
-    "id": "conserto-a2-02", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "洗濯機の中の秘密", "titulo_pt": "O segredo da máquina de lavar", "lugar": "高知", "nomes": ["文子"],
-    "vozes": { "文子": "f", "修理の人": "f", "息子": "m" },
-    "paragrafos": [
-      { "q": "文子", "f": [["洗濯機が動かなくなったんです。", "A máquina de lavar parou de funcionar."], ["ボタンを押しても、変な音がするだけです。", "Aperto o botão e ela só faz um barulho estranho."]] },
-      { "q": "修理の人", "f": [["水は出ますか。", "A água sai?"]] },
-      { "q": "文子", "f": [["水は入るけど、出ないんです。", "Entra água, mas não sai."], ["中に服がぬれたまま残っています。", "A roupa ficou lá dentro, encharcada."]] },
-      { "f": [["修理の人は下のふたを開けて、手を入れます。", "A técnica abre a tampinha de baixo e enfia a mão."], ["それから、小さくて茶色い物をたくさん出します。", "Depois tira um monte de coisinhas marrons."]] },
-      { "q": "修理の人", "f": [["原因はこれですね。", "A causa é isto aqui."], ["どんぐりが32個ありました。", "Eram 32 bolotas."]] },
-      { "q": "文子", "f": [["どんぐり！", "Bolotas!"], ["きっと息子のポケットに入っていたんです。", "Com certeza estavam nos bolsos do meu filho."]] },
-      { "q": "修理の人", "f": [["これからは、洗う前にポケットを見てください。", "De agora em diante, olhe os bolsos antes de lavar."], ["修理代は6,500円です。", "O conserto fica em 6.500 ienes."]] },
-      { "f": [["そのとき、5歳の息子が部屋から走ってきます。", "Nessa hora, o filho de cinco anos vem correndo do quarto."]] },
-      { "q": "息子", "f": [["あっ、ぼくのどんぐり！", "Ah, as minhas bolotas!"], ["返して！", "Devolve!"], ["きれいになってる！", "Ficaram limpinhas!"]] }
-    ],
-    "palavras": [{ "t": "ふた", "pt": "tampa" }, { "t": "どんぐり", "pt": "bolota de carvalho" }, { "t": "原因", "pt": "causa" }, { "t": "修理代", "pt": "preço do conserto" }, { "t": "息子", "pt": "filho" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o problema na casa de Fumiko?", "o": ["A geladeira faz barulho", "A torneira está pingando", "A máquina de lavar travou"], "c": 2, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quanto custa o conserto?", "o": ["6.500 ienes", "3.200 ienes", "5.000 ienes"], "c": 0, "onde": 12 },
-      { "tipo": "conclusao", "q": "Como o menino vê o resultado da lavagem?", "o": ["Fica bravo porque encolheram", "Gosta, porque as bolotas saíram limpas", "Chora porque sumiram algumas"], "c": 1, "onde": 16 }
+  "paragrafos": [
+   {
+    "q": "玲奈",
+    "f": [
+     [
+      "もしもし、お湯が出ないんです。",
+      "Alô, é que não sai água quente."
+     ],
+     [
+      "給湯器がこわれていると思います。",
+      "Acho que o aquecedor está quebrado."
+     ]
     ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "いつからですか。",
+      "Desde quando?"
+     ]
+    ]
+   },
+   {
+    "q": "玲奈",
+    "f": [
+     [
+      "今朝からです。",
+      "Desde hoje de manhã."
+     ],
+     [
+      "シャワーの水がずっと冷たいままです。",
+      "A água do chuveiro continua gelada."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "画面に何か数字が出ていますか。",
+      "Aparece algum número no visor?"
+     ]
+    ]
+   },
+   {
+    "q": "玲奈",
+    "f": [
+     [
+      "はい、「111」と出ています。",
+      "Sim, está aparecendo “111”."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "ああ、それは部品を換えなきゃだめですね。",
+      "Ah, então vai ter que trocar uma peça."
+     ],
+     [
+      "今週はいっぱいで、行くのは金曜日になります。",
+      "Esta semana está cheia, só vou na sexta."
+     ]
+    ]
+   },
+   {
+    "q": "玲奈",
+    "f": [
+     [
+      "金曜日！",
+      "Sexta!"
+     ],
+     [
+      "今日は火曜日ですよ。",
+      "Hoje é terça."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "すみません。",
+      "Desculpe."
+     ],
+     [
+      "それまでは銭湯に行ったほうがいいです。",
+      "Até lá, é melhor ir ao banho público."
+     ],
+     [
+      "駅の裏の「松の湯」は、広くて安いですよ。",
+      "O Matsu-no-yu, atrás da estação, é espaçoso e barato."
+     ]
+    ]
+   },
+   {
+    "q": "玲奈",
+    "f": [
+     [
+      "よく知っていますね。",
+      "Você conhece bem, hein."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "うちの給湯器も、先週からこわれているんです。",
+      "É que o aquecedor lá de casa também está quebrado desde a semana passada."
+     ],
+     [
+      "じゃあ、今夜、番台の前で会うかもしれませんね。",
+      "Então talvez a gente se encontre hoje à noite no balcão de lá."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お湯",
+    "pt": "água quente"
+   },
+   {
+    "t": "給湯器",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "部品",
+    "pt": "peça"
+   },
+   {
+    "t": "銭湯",
+    "pt": "banho público"
+   },
+   {
+    "t": "番台",
+    "pt": "balcão de entrada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Reina telefona?",
+    "o": [
+     "O chuveiro está vazando",
+     "O aquecedor não esquenta",
+     "A conta de gás veio errada"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o técnico pode ir?",
+    "o": [
+     "Hoje à noite",
+     "Na terça",
+     "Na sexta"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele conhece tão bem o banho público?",
+    "o": [
+     "Também está sem água quente em casa",
+     "Conserta os aquecedores de lá",
+     "É o dono do balcão"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "洗濯機の中の秘密",
+  "titulo_pt": "O segredo da máquina de lavar",
+  "lugar": "高知",
+  "nomes": [
+   "文子"
+  ],
+  "vozes": {
+   "文子": "f",
+   "修理の人": "f",
+   "息子": "m"
   },
-  {
-    "id": "conserto-a2-03", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "エアコンの中の声", "titulo_pt": "A voz dentro do ar-condicionado", "lugar": "松本", "nomes": ["亮", "琴音"],
-    "vozes": { "亮": "m", "修理の人": "m", "琴音": "f" },
-    "paragrafos": [
-      { "q": "亮", "f": [["エアコンから変な音が聞こえるんです。", "Estou ouvindo um barulho esquisito vindo do ar-condicionado."], ["朝の5時ごろ、ピヨピヨ鳴ります。", "Lá pelas cinco da manhã, ele faz piu-piu."]] },
-      { "q": "修理の人", "f": [["ピヨピヨですか。", "Piu-piu?"], ["ちょっと外の機械を見てもいいですか。", "Posso dar uma olhada no aparelho do lado de fora?"]] },
-      { "f": [["修理の人はベランダに出て、すぐに戻ります。", "O técnico vai à sacada e volta logo."]] },
-      { "q": "修理の人", "f": [["こわれていません。", "Não está quebrado."], ["ホースのそばに鳥の巣があります。", "Tem um ninho de passarinho junto da mangueira."], ["小さいのが3羽いますよ。", "São três filhotinhos."]] },
-      { "q": "亮", "f": [["取ってもらえませんか。", "Não dá para o senhor tirar?"]] },
-      { "q": "修理の人", "f": [["鳥の子どもがいる巣は、取ってはいけないんです。", "Ninho com filhote não pode ser retirado."], ["3週間ぐらいで出ていくと思います。", "Acho que em umas três semanas eles vão embora."]] },
-      { "q": "亮", "f": [["でも、もう7月ですよ。", "Mas já é julho."], ["暑いので、寝るのが大変です。", "Com este calor, dormir é um sofrimento."]] },
-      { "q": "修理の人", "f": [["エアコンは使ってもいいです。", "Pode usar o ar, sim."], ["ただ、ベランダの戸は静かに開けてください。", "Só abra devagarinho a porta da sacada."]] },
-      { "f": [["娘の琴音ちゃんは、ガラスの前から動きません。", "A filha, Kotone, não sai da frente do vidro."]] },
-      { "q": "琴音", "f": [["お父さん、一番小さい子の名前を決めたよ。", "Pai, já escolhi o nome do menorzinho."], ["「エアコン」。", "“Eakon”, Ar-condicionado."]] }
-    ],
-    "palavras": [{ "t": "巣", "pt": "ninho" }, { "t": "ベランダ", "pt": "sacada" }, { "t": "ホース", "pt": "mangueira" }, { "t": "3羽", "pt": "três aves" }, { "t": "娘", "pt": "filha" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "De onde vem o barulho?", "o": ["De um ninho perto do aparelho", "De uma peça solta do motor", "Do relógio da filha"], "c": 0, "onde": 6 },
-      { "tipo": "detalhe", "q": "Quanto tempo os passarinhos ainda devem ficar?", "o": ["Uns três dias", "Umas três semanas", "Uns três meses"], "c": 1, "onde": 10 },
-      { "tipo": "conclusao", "q": "De onde Kotone tirou o nome do filhote?", "o": ["Do barulho que ele faz", "Do nome do técnico", "Do lugar onde ele mora"], "c": 2, "onde": 17 }
+  "paragrafos": [
+   {
+    "q": "文子",
+    "f": [
+     [
+      "洗濯機が動かなくなったんです。",
+      "A máquina de lavar parou de funcionar."
+     ],
+     [
+      "ボタンを押しても、変な音がするだけです。",
+      "Aperto o botão e ela só faz um barulho estranho."
+     ]
     ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "水は出ますか。",
+      "A água sai?"
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "水は入るけど、出ないんです。",
+      "Entra água, mas não sai."
+     ],
+     [
+      "中に服がぬれたまま残っています。",
+      "A roupa ficou lá dentro, encharcada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "修理の人は下のふたを開けて、手を入れます。",
+      "A técnica abre a tampinha de baixo e enfia a mão."
+     ],
+     [
+      "それから、小さくて茶色い物をたくさん出します。",
+      "Depois tira um monte de coisinhas marrons."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "原因はこれですね。",
+      "A causa é isto aqui."
+     ],
+     [
+      "どんぐりが32個ありました。",
+      "Eram 32 bolotas."
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "どんぐり！",
+      "Bolotas!"
+     ],
+     [
+      "きっと息子のポケットに入っていたんです。",
+      "Com certeza estavam nos bolsos do meu filho."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "これからは、洗う前にポケットを見てください。",
+      "De agora em diante, olhe os bolsos antes de lavar."
+     ],
+     [
+      "修理代は6,500円です。",
+      "O conserto fica em 6.500 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、5歳の息子が部屋から走ってきます。",
+      "Nessa hora, o filho de cinco anos vem correndo do quarto."
+     ]
+    ]
+   },
+   {
+    "q": "息子",
+    "f": [
+     [
+      "あっ、ぼくのどんぐり！",
+      "Ah, as minhas bolotas!"
+     ],
+     [
+      "返して！",
+      "Devolve!"
+     ],
+     [
+      "きれいになってる！",
+      "Ficaram limpinhas!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ふた",
+    "pt": "tampa"
+   },
+   {
+    "t": "どんぐり",
+    "pt": "bolota de carvalho"
+   },
+   {
+    "t": "原因",
+    "pt": "causa"
+   },
+   {
+    "t": "修理代",
+    "pt": "preço do conserto"
+   },
+   {
+    "t": "息子",
+    "pt": "filho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema na casa de Fumiko?",
+    "o": [
+     "A geladeira faz barulho",
+     "A torneira está pingando",
+     "A máquina de lavar travou"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o conserto?",
+    "o": [
+     "6.500 ienes",
+     "3.200 ienes",
+     "5.000 ienes"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o menino vê o resultado da lavagem?",
+    "o": [
+     "Fica bravo porque encolheram",
+     "Gosta, porque as bolotas saíram limpas",
+     "Chora porque sumiram algumas"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "エアコンの中の声",
+  "titulo_pt": "A voz dentro do ar-condicionado",
+  "lugar": "松本",
+  "nomes": [
+   "亮",
+   "琴音"
+  ],
+  "vozes": {
+   "亮": "m",
+   "修理の人": "m",
+   "琴音": "f"
   },
-  {
-    "id": "conserto-a2-04", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "cena",
-    "titulo": "止まらない水", "titulo_pt": "A água que não para", "lugar": "函館", "nomes": ["剛", "悠斗"],
-    "vozes": { "剛": "m", "悠斗": "m", "修理の人": "f" },
-    "paragrafos": [
-      { "f": [["夜の11時、トイレの水が止まりません。", "Onze da noite, e a água da privada não para de correr."]] },
-      { "q": "悠斗", "f": [["修理の人を呼んだほうがいいよ。", "É melhor chamar um técnico."]] },
-      { "q": "剛", "f": [["呼ばなくてもいい。", "Não precisa chamar."], ["これぐらい、自分で直すよ。", "Uma coisinha dessas eu mesmo conserto."]] },
-      { "f": [["剛さんはタンクのふたを開けて、中をじっと見ます。", "Tsuyoshi abre a tampa da caixa e fica olhando lá dentro."], ["30分後、床は水でいっぱいです。", "Meia hora depois, o chão está cheio d’água."], ["悠斗さんはタオルを5枚持ってきます。", "Yuto traz cinco toalhas."]] },
-      { "q": "悠斗", "f": [["お父さん、もう電話するよ。", "Pai, vou ligar agora."]] },
-      { "f": [["修理の人は12時半に来ました。", "A técnica chegou à meia-noite e meia."], ["タンクの中のくさりを掛けて、水はすぐに止まりました。", "Ela prendeu a correntinha dentro da caixa, e a água parou na hora."]] },
-      { "q": "修理の人", "f": [["くさりが外れていただけですね。", "Era só a corrente que tinha soltado."], ["夜なので、8,000円になります。", "Como é de noite, fica em 8.000 ienes."]] },
-      { "f": [["剛さんは静かにお金を払います。", "Tsuyoshi paga calado."]] },
-      { "q": "剛", "f": [["次も自分で直す。", "Da próxima eu mesmo conserto."]] },
-      { "q": "悠斗", "f": [["先週、洗面所のときもそう言ったよ。", "Você disse isso na semana passada, na pia do banheiro."]] }
-    ],
-    "palavras": [{ "t": "床", "pt": "chão" }, { "t": "くさり", "pt": "corrente" }, { "t": "外れていた", "pt": "tinha soltado" }, { "t": "払います", "pt": "paga" }, { "t": "洗面所", "pt": "pia do banheiro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que problema aparece à noite?", "o": ["A pia está entupida", "A água da privada não para", "O banheiro está sem luz"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que Yuto traz?", "o": ["Um balde", "A caixa de ferramentas", "Toalhas"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "O que a fala final de Yuto dá a entender?", "o": ["O pai já prometeu isso antes sem cumprir", "O pai consertou a pia sozinho", "A técnica cobrou mais da outra vez"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "亮",
+    "f": [
+     [
+      "エアコンから変な音が聞こえるんです。",
+      "Estou ouvindo um barulho esquisito vindo do ar-condicionado."
+     ],
+     [
+      "朝の5時ごろ、ピヨピヨ鳴ります。",
+      "Lá pelas cinco da manhã, ele faz piu-piu."
+     ]
     ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "ピヨピヨですか。",
+      "Piu-piu?"
+     ],
+     [
+      "ちょっと外の機械を見てもいいですか。",
+      "Posso dar uma olhada no aparelho do lado de fora?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "修理の人はベランダに出て、すぐに戻ります。",
+      "O técnico vai à sacada e volta logo."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "こわれていません。",
+      "Não está quebrado."
+     ],
+     [
+      "ホースのそばに鳥の巣があります。",
+      "Tem um ninho de passarinho junto da mangueira."
+     ],
+     [
+      "小さいのが3羽いますよ。",
+      "São três filhotinhos."
+     ]
+    ]
+   },
+   {
+    "q": "亮",
+    "f": [
+     [
+      "取ってもらえませんか。",
+      "Não dá para o senhor tirar?"
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "ひながいる巣は、勝手に取ってはいけないんです。",
+      "Ninho com filhote não pode ser retirado."
+     ],
+     [
+      "3週間ぐらいで出ていくと思います。",
+      "Acho que em umas três semanas eles vão embora."
+     ]
+    ]
+   },
+   {
+    "q": "亮",
+    "f": [
+     [
+      "でも、もう7月ですよ。",
+      "Mas já é julho."
+     ],
+     [
+      "暑いので、寝るのが大変です。",
+      "Com este calor, dormir é um sofrimento."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "エアコンは使ってもいいです。",
+      "Pode usar o ar, sim."
+     ],
+     [
+      "ただ、ベランダの戸は静かに開けてください。",
+      "Só abra devagarinho a porta da sacada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "娘の琴音ちゃんは、ガラスの前から動きません。",
+      "A filha, Kotone, não sai da frente do vidro."
+     ]
+    ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "お父さん、一番小さい子の名前を決めたよ。",
+      "Pai, já escolhi o nome do menorzinho."
+     ],
+     [
+      "「エアコン」。",
+      "“Eakon”, Ar-condicionado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "巣",
+    "pt": "ninho"
+   },
+   {
+    "t": "ベランダ",
+    "pt": "sacada"
+   },
+   {
+    "t": "ホース",
+    "pt": "mangueira"
+   },
+   {
+    "t": "3羽",
+    "pt": "três aves"
+   },
+   {
+    "t": "娘",
+    "pt": "filha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De onde vem o barulho?",
+    "o": [
+     "De um ninho perto do aparelho",
+     "De uma peça solta do motor",
+     "Do relógio da filha"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo os passarinhos ainda devem ficar?",
+    "o": [
+     "Uns três dias",
+     "Umas três semanas",
+     "Uns três meses"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De onde Kotone tirou o nome do filhote?",
+    "o": [
+     "Do barulho que ele faz",
+     "Do nome do técnico",
+     "Do lugar onde ele mora"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "cena",
+  "titulo": "止まらない水",
+  "titulo_pt": "A água que não para",
+  "lugar": "函館",
+  "nomes": [
+   "剛",
+   "悠斗"
+  ],
+  "vozes": {
+   "剛": "m",
+   "悠斗": "m",
+   "修理の人": "f"
   },
-  {
-    "id": "conserto-a2-05", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "relato",
-    "titulo": "静かすぎる夜", "titulo_pt": "Uma noite silenciosa demais", "lugar": "横浜", "nomes": ["修"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["修さんの冷蔵庫は、20年前からずっと台所にあります。", "A geladeira de Osamu está na cozinha há vinte anos."], ["大きい音を出すので、修さんは「おじいさん」と呼んでいます。", "Como faz muito barulho, ele a chama de “vovô”."]] },
-      { "f": [["夜中に「ブーン」と言って、ときどき「ガタン」と言います。", "De madrugada ela faz “vuuum” e, de vez em quando, “tlec”."]] },
-      { "f": [["先月から、牛乳があまり冷たくなりません。", "Desde o mês passado, o leite não gela direito."], ["電気屋の人は、こう言いました。", "O homem da loja de eletrodomésticos disse o seguinte."], ["「これはこわれています。直すより、新しいのを買うほうが安いですよ」", "“Está quebrada. Sai mais barato comprar uma nova do que consertar.”"]] },
-      { "f": [["新しい冷蔵庫は土曜日に来ました。", "A geladeira nova chegou no sábado."], ["白くて、ドアが3つあって、電気代も前より安いです。", "É branca, tem três portas e ainda gasta menos luz."], ["音はほとんどしません。", "E quase não faz barulho."]] },
-      { "f": [["その夜、修さんは朝まで起きていました。", "Naquela noite, Osamu ficou acordado até de manhã."], ["静かすぎて、時計の音や隣の犬の声が全部聞こえるのです。", "Estava tão silencioso que ele ouvia tudo: o relógio, o cachorro do vizinho."]] },
-      { "f": [["2時に起きて、台所へ行きました。", "Às duas, levantou e foi até a cozinha."], ["新しい冷蔵庫の前に立って、小さい声で言いました。", "Parou diante da geladeira nova e disse baixinho."], ["「ちょっとは何か言ってよ」", "“Fala alguma coisinha, vai.”"]] }
-    ],
-    "palavras": [{ "t": "夜中", "pt": "madrugada" }, { "t": "牛乳", "pt": "leite" }, { "t": "電気屋", "pt": "loja de eletrônicos" }, { "t": "電気代", "pt": "conta de luz" }, { "t": "ほとんど", "pt": "quase" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "De que trata a história?", "o": ["Do avô que mora com Osamu", "Da troca de uma geladeira velha", "De uma briga com o cachorro vizinho"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que mostrou que ela estava quebrada?", "o": ["A porta não fechava", "A conta de luz dobrou", "O leite não gelava"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que Osamu não dorme?", "o": ["Sente falta do barulho antigo", "A geladeira nova apita muito", "Está preocupado com o preço"], "c": 0, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夜の11時、トイレの水が止まりません。",
+      "Onze da noite, e a água da privada não para de correr."
+     ]
     ]
+   },
+   {
+    "q": "悠斗",
+    "f": [
+     [
+      "修理の人を呼んだほうがいいよ。",
+      "É melhor chamar um técnico."
+     ]
+    ]
+   },
+   {
+    "q": "剛",
+    "f": [
+     [
+      "呼ばなくてもいい。",
+      "Não precisa chamar."
+     ],
+     [
+      "これぐらい、自分で直すよ。",
+      "Uma coisinha dessas eu mesmo conserto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "剛さんはタンクのふたを開けて、中をじっと見ます。",
+      "Tsuyoshi abre a tampa da caixa e fica olhando lá dentro."
+     ],
+     [
+      "30分後、床は水でいっぱいです。",
+      "Meia hora depois, o chão está cheio d’água."
+     ],
+     [
+      "悠斗さんはタオルを5枚持ってきます。",
+      "Yuto traz cinco toalhas."
+     ]
+    ]
+   },
+   {
+    "q": "悠斗",
+    "f": [
+     [
+      "お父さん、もう電話するよ。",
+      "Pai, vou ligar agora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "修理の人は12時半に来ました。",
+      "A técnica chegou à meia-noite e meia."
+     ],
+     [
+      "タンクの中のくさりを掛けて、水はすぐに止まりました。",
+      "Ela prendeu a correntinha dentro da caixa, e a água parou na hora."
+     ]
+    ]
+   },
+   {
+    "q": "修理の人",
+    "f": [
+     [
+      "くさりが外れていただけですね。",
+      "Era só a corrente que tinha soltado."
+     ],
+     [
+      "夜なので、8,000円になります。",
+      "Como é de noite, fica em 8.000 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "剛さんは静かにお金を払います。",
+      "Tsuyoshi paga calado."
+     ]
+    ]
+   },
+   {
+    "q": "剛",
+    "f": [
+     [
+      "次も自分で直す。",
+      "Da próxima eu mesmo conserto."
+     ]
+    ]
+   },
+   {
+    "q": "悠斗",
+    "f": [
+     [
+      "先週、洗面所のときもそう言ったよ。",
+      "Você disse isso na semana passada, na pia do banheiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "床",
+    "pt": "chão"
+   },
+   {
+    "t": "くさり",
+    "pt": "corrente"
+   },
+   {
+    "t": "外れていた",
+    "pt": "tinha soltado"
+   },
+   {
+    "t": "払います",
+    "pt": "paga"
+   },
+   {
+    "t": "洗面所",
+    "pt": "pia do banheiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que problema aparece à noite?",
+    "o": [
+     "A pia está entupida",
+     "A água da privada não para",
+     "O banheiro está sem luz"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Yuto traz?",
+    "o": [
+     "Um balde",
+     "A caixa de ferramentas",
+     "Toalhas"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a fala final de Yuto dá a entender?",
+    "o": [
+     "O pai já prometeu isso antes sem cumprir",
+     "O pai consertou a pia sozinho",
+     "A técnica cobrou mais da outra vez"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "relato",
+  "titulo": "静かすぎる夜",
+  "titulo_pt": "Uma noite silenciosa demais",
+  "lugar": "横浜",
+  "nomes": [
+   "修"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "修さんの冷蔵庫は、20年前からずっと台所にあります。",
+      "A geladeira de Osamu está na cozinha há vinte anos."
+     ],
+     [
+      "大きい音を出すので、修さんは「おじいさん」と呼んでいます。",
+      "Como faz muito barulho, ele a chama de “vovô”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "夜中に「ブーン」と言って、ときどき「ガタン」と言います。",
+      "De madrugada ela faz “vuuum” e, de vez em quando, “tlec”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "先月から、牛乳があまり冷たくなりません。",
+      "Desde o mês passado, o leite não gela direito."
+     ],
+     [
+      "電気屋の人は、こう言いました。",
+      "O homem da loja de eletrodomésticos disse o seguinte."
+     ],
+     [
+      "「これはこわれています。直すより、新しいのを買うほうが安いですよ」",
+      "“Está quebrada. Sai mais barato comprar uma nova do que consertar.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "新しい冷蔵庫は土曜日に来ました。",
+      "A geladeira nova chegou no sábado."
+     ],
+     [
+      "白くて、ドアが3つあって、電気代も前より安いです。",
+      "É branca, tem três portas e ainda gasta menos luz."
+     ],
+     [
+      "音はほとんどしません。",
+      "E quase não faz barulho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その夜、修さんは朝まで起きていました。",
+      "Naquela noite, Osamu ficou acordado até de manhã."
+     ],
+     [
+      "静かすぎて、時計の音や隣の犬の声が全部聞こえるのです。",
+      "Estava tão silencioso que ele ouvia tudo: o relógio, o cachorro do vizinho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "2時にふとんを出て、台所へ行きました。",
+      "Às duas, saiu da cama e foi até a cozinha."
+     ],
+     [
+      "新しい冷蔵庫の前に立って、小さい声で言いました。",
+      "Parou diante da geladeira nova e disse baixinho."
+     ],
+     [
+      "「ちょっとは何か言ってよ」",
+      "“Fala alguma coisinha, vai.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "夜中",
+    "pt": "madrugada"
+   },
+   {
+    "t": "牛乳",
+    "pt": "leite"
+   },
+   {
+    "t": "電気屋",
+    "pt": "loja de eletrodomésticos"
+   },
+   {
+    "t": "電気代",
+    "pt": "conta de luz"
+   },
+   {
+    "t": "ほとんど",
+    "pt": "quase"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De que trata a história?",
+    "o": [
+     "Do avô que mora com Osamu",
+     "Da troca de uma geladeira velha",
+     "De uma briga com o cachorro vizinho"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que mostrou que ela estava quebrada?",
+    "o": [
+     "A porta não fechava",
+     "A conta de luz dobrou",
+     "O leite não gelava"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Osamu não dorme?",
+    "o": [
+     "Sente falta do barulho antigo",
+     "A geladeira nova apita muito",
+     "Está preocupado com o preço"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "mensagem",
+  "titulo": "窓のかぎについて",
+  "titulo_pt": "Sobre o trinco da janela",
+  "lugar": "川越",
+  "nomes": [
+   "春香"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "大家さんへ",
+      "Ao senhorio"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "こんにちは、102号室の春香です。",
+      "Olá, aqui é a Haruka, do 102."
+     ],
+     [
+      "台所の窓のかぎがこわれているので、連絡しました。",
+      "Escrevo porque o trinco da janela da cozinha está quebrado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "月曜日から、かぎが最後まで回りません。",
+      "Desde segunda, ele não gira até o fim."
+     ],
+     [
+      "閉めたと思っても、すこし開いています。",
+      "Acho que fechei, mas fica um pouco aberta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日、仕事から帰ったとき、テーブルの上の焼き魚がなくなっていました。",
+      "Ontem, quando cheguei do trabalho, o peixe grelhado que estava na mesa tinha sumido."
+     ],
+     [
+      "床には小さい足の跡がありました。",
+      "No chão havia marquinhas de patas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "修理の人に来てもらえませんか。",
+      "Poderia mandar alguém para consertar?"
+     ],
+     [
+      "平日は7時より後、土曜日は一日中うちにいます。",
+      "Em dia de semana estou em casa depois das sete; no sábado, o dia inteiro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それまでは、窓の前に本を積んでおくつもりでしたが、重い本がありません。",
+      "Até lá eu pretendia empilhar livros na frente da janela, mas não tenho livro pesado."
+     ],
+     [
+      "写真を送ります。",
+      "Segue uma foto."
+     ],
+     [
+      "今朝、犯人がまた来たときに撮りました。",
+      "Tirei hoje de manhã, quando o culpado voltou."
+     ],
+     [
+      "首に赤いすずがついているので、たぶんお宅のミケちゃんだと思います。",
+      "Tem um guizo vermelho no pescoço, então acho que é a Mikê, a sua gata."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "大家さん",
+    "pt": "senhorio"
+   },
+   {
+    "t": "跡",
+    "pt": "marca"
+   },
+   {
+    "t": "平日",
+    "pt": "dia de semana"
+   },
+   {
+    "t": "犯人",
+    "pt": "culpado"
+   },
+   {
+    "t": "すず",
+    "pt": "guizo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Haruka pede?",
+    "o": [
+     "Que troquem a mesa da cozinha",
+     "Que consertem o trinco da janela",
+     "Que o aluguel seja adiado"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que sumiu de cima da mesa?",
+    "o": [
+     "Um livro",
+     "Uma chave",
+     "Um peixe grelhado"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem parece ser o culpado?",
+    "o": [
+     "A gata do próprio senhorio",
+     "Um vizinho do 102",
+     "O técnico que veio antes"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "aviso",
+  "titulo": "エレベーター故障のお知らせ",
+  "titulo_pt": "Aviso: elevador quebrado",
+  "lugar": "尾道",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "皆さんへ",
+      "Aos moradores"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日からエレベーターがこわれています。",
+      "O elevador está quebrado desde ontem."
+     ],
+     [
+      "ボタンを押しても動きません。",
+      "Ele não se mexe nem apertando o botão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昨日の夜、会社の人に見てもらいました。",
+      "Ontem à noite o pessoal da manutenção veio ver."
+     ],
+     [
+      "新しい部品が必要で、水曜日に届きます。",
+      "Precisa de uma peça nova, que chega na quarta."
+     ],
+     [
+      "直るのは水曜日の夕方の予定です。",
+      "A previsão é que fique pronto na quarta à tardinha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それまでは階段を使ってください。",
+      "Até lá, usem a escada."
+     ],
+     [
+      "夜は暗いので、気をつけてください。",
+      "À noite é escuro, então tomem cuidado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "米や水など、重い物を買ったときは、無理をしないでください。",
+      "Se comprarem coisas pesadas, como arroz ou água, não forcem."
+     ],
+     [
+      "301号室の大学生が、部屋まで持っていってくれます。",
+      "O universitário do 301 leva até o apartamento para vocês."
+     ],
+     [
+      "夕方5時から8時まで、1階にいます。",
+      "Ele fica no térreo das cinco às oito da noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お金はいりません。",
+      "Não precisa pagar."
+     ],
+     [
+      "お礼は、おにぎりがいいと思います。",
+      "De agradecimento, acho que onigiri cai bem."
+     ],
+     [
+      "梅より、さけのほうが好きだと言っていました。",
+      "E falou que gosta mais de salmão que de ameixa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "管理人",
+      "O zelador"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "こわれています",
+    "pt": "está quebrado"
+   },
+   {
+    "t": "予定",
+    "pt": "previsão"
+   },
+   {
+    "t": "無理",
+    "pt": "esforço demais"
+   },
+   {
+    "t": "お礼",
+    "pt": "agradecimento"
+   },
+   {
+    "t": "さけ",
+    "pt": "salmão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso comunica?",
+    "o": [
+     "A escada vai passar por obra",
+     "O elevador está parado",
+     "A água será cortada"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o conserto deve ficar pronto?",
+    "o": [
+     "Na quarta de manhã",
+     "Hoje à noite",
+     "Na quarta à tardinha"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que é bom dar a quem ajudar?",
+    "o": [
+     "Um onigiri de salmão",
+     "Um onigiri de ameixa",
+     "Uns ienes pelo serviço"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "instrucoes",
+  "titulo": "修理の人が来たら",
+  "titulo_pt": "Quando o técnico chegar",
+  "lugar": "仙台",
+  "nomes": [
+   "彩"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "彩へ",
+      "Para a Aya"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日の3時ごろ、電子レンジの修理の人が来ます。",
+      "Hoje, lá pelas três, vem o técnico do micro-ondas."
+     ],
+     [
+      "お母さんは仕事だから、代わりに話してください。",
+      "Como vou estar no trabalho, fale com ele por mim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "①まず、お茶を出してください。",
+      "1. Primeiro, ofereça um chá."
+     ],
+     [
+      "冷たい麦茶が冷蔵庫にあります。",
+      "Tem chá de cevada gelado na geladeira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "②「電気はつくけど、温かくならないんです」と言ってください。",
+      "2. Diga: “Acende, mas não esquenta”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "③「いつからですか」と聞かれたら、「日曜日の夜からです」と答えてください。",
+      "3. Se ele perguntar desde quando, responda: “Desde domingo à noite”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "④保証書は電話の下の引き出しにあります。",
+      "4. O certificado de garantia está na gaveta embaixo do telefone."
+     ],
+     [
+      "1年より前に買ったけど、一応見せてください。",
+      "Foi comprado há mais de um ano, mas mostre assim mesmo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "⑤1万円より高い場合は、直す前にお母さんに電話してください。",
+      "5. Se passar de 10.000 ienes, me ligue antes de consertar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "⑥日曜日の夜、弟がアルミのお皿を入れて、火花が出たことは、言わなくてもいいです。",
+      "6. Não precisa contar que, domingo à noite, seu irmão pôs um prato de alumínio lá dentro e saiu faísca."
+     ],
+     [
+      "でも、聞かれたら、うそはだめです。",
+      "Mas, se ele perguntar, mentir não pode."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お母さんより",
+      "Mamãe"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "電子レンジ",
+    "pt": "micro-ondas"
+   },
+   {
+    "t": "麦茶",
+    "pt": "chá de cevada"
+   },
+   {
+    "t": "保証書",
+    "pt": "garantia"
+   },
+   {
+    "t": "引き出し",
+    "pt": "gaveta"
+   },
+   {
+    "t": "火花",
+    "pt": "faísca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o bilhete?",
+    "o": [
+     "Ensinar a usar o micro-ondas",
+     "Explicar como receber o técnico",
+     "Pedir que Aya compre um prato"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando Aya precisa telefonar?",
+    "o": [
+     "Se o técnico atrasar",
+     "Se o irmão chegar",
+     "Se o preço passar de 10.000 ienes"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que provavelmente estragou o aparelho?",
+    "o": [
+     "O prato de alumínio do irmão",
+     "O tempo de uso, mais de um ano",
+     "Uma queda de luz no domingo"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "花の水をお願いします",
+  "titulo_pt": "Pode regar as flores?",
+  "lugar": "松本",
+  "nomes": [
+   "美咲",
+   "和子"
+  ],
+  "vozes": {
+   "美咲": "f",
+   "和子": "f",
+   "娘": "f"
   },
-  {
-    "id": "conserto-a2-06", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "mensagem",
-    "titulo": "窓のかぎについて", "titulo_pt": "Sobre o trinco da janela", "lugar": "川越", "nomes": ["春香"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["大家さんへ", "Ao senhorio"]] },
-      { "f": [["こんにちは、102号室の春香です。", "Olá, aqui é a Haruka, do 102."], ["台所の窓のかぎがこわれているので、連絡しました。", "Escrevo porque o trinco da janela da cozinha está quebrado."]] },
-      { "f": [["月曜日から、かぎが最後まで回りません。", "Desde segunda, ele não gira até o fim."], ["閉めたと思っても、すこし開いています。", "Acho que fechei, mas fica um pouco aberta."]] },
-      { "f": [["昨日、仕事から帰ったとき、テーブルの上の焼き魚がなくなっていました。", "Ontem, quando cheguei do trabalho, o peixe grelhado que estava na mesa tinha sumido."], ["床には小さい足の跡がありました。", "No chão havia marquinhas de patas."]] },
-      { "f": [["修理の人に来てもらえませんか。", "Poderia mandar alguém para consertar?"], ["平日は7時より後、土曜日は一日中うちにいます。", "Em dia de semana estou em casa depois das sete; no sábado, o dia inteiro."]] },
-      { "f": [["それまでは、窓の前に本を積んでおくつもりでしたが、重い本がありません。", "Até lá eu pretendia empilhar livros na frente da janela, mas não tenho livro pesado."], ["写真を送ります。", "Segue uma foto."], ["今朝、犯人がまた来たときに撮りました。", "Tirei hoje de manhã, quando o culpado voltou."], ["首に赤いすずがついているので、たぶんお宅のミケちゃんだと思います。", "Ele tem um guizo vermelho no pescoço, então acho que é o Mike, o seu gato."]] }
-    ],
-    "palavras": [{ "t": "大家さん", "pt": "senhorio" }, { "t": "跡", "pt": "marca" }, { "t": "平日", "pt": "dia de semana" }, { "t": "犯人", "pt": "culpado" }, { "t": "すず", "pt": "guizo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Haruka pede?", "o": ["Que troquem a mesa da cozinha", "Que consertem o trinco da janela", "Que o aluguel seja adiado"], "c": 1, "onde": 7 },
-      { "tipo": "detalhe", "q": "O que sumiu de cima da mesa?", "o": ["Um livro", "Uma chave", "Um peixe grelhado"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Quem parece ser o culpado?", "o": ["O gato do próprio senhorio", "Um vizinho do 102", "O técnico que veio antes"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "和子さん、お願いがあるんですけど。",
+      "Dona Kazuko, eu queria lhe pedir um favor."
+     ],
+     [
+      "金曜日から3日間、実家に帰るんです。",
+      "De sexta em diante vou passar três dias na casa dos meus pais."
+     ],
+     [
+      "花に水をやってもらえませんか。",
+      "A senhora poderia regar minhas flores?"
+     ]
     ]
+   },
+   {
+    "q": "和子",
+    "f": [
+     [
+      "ごめんなさいね。",
+      "Ah, me desculpe."
+     ],
+     [
+      "私、花をすぐ枯らしちゃうんです。",
+      "Eu mato qualquer flor rapidinho."
+     ],
+     [
+      "うちのサボテンも、先月だめになりました。",
+      "Até o meu cacto morreu no mês passado."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "サボテンが？",
+      "Um cacto?"
+     ]
+    ]
+   },
+   {
+    "q": "和子",
+    "f": [
+     [
+      "毎日水をあげたんです。",
+      "Eu regava todo dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "奥から、高校生の娘が出てきます。",
+      "Lá de dentro aparece a filha, que está no ensino médio."
+     ]
+    ]
+   },
+   {
+    "q": "娘",
+    "f": [
+     [
+      "私がやりましょうか。",
+      "Quer que eu faça?"
+     ],
+     [
+      "朝、学校に行く前にできますよ。",
+      "Dá para fazer de manhã, antes da escola."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "本当？助かる！",
+      "Sério? Você me salva!"
+     ],
+     [
+      "お礼に何がいい？",
+      "O que você quer em troca?"
+     ]
+    ]
+   },
+   {
+    "q": "娘",
+    "f": [
+     [
+      "お土産がいいです。",
+      "Quero uma lembrancinha."
+     ],
+     [
+      "駅で売っている、りんごのパイ。",
+      "Aquela torta de maçã que vende na estação."
+     ]
+    ]
+   },
+   {
+    "q": "美咲",
+    "f": [
+     [
+      "私の実家、新潟だけど。",
+      "Mas a casa dos meus pais é em Niigata."
+     ]
+    ]
+   },
+   {
+    "q": "娘",
+    "f": [
+     [
+      "知っています。",
+      "Eu sei."
+     ],
+     [
+      "帰ってきたとき、松本の駅で買ってください。",
+      "É só comprar na estação de Matsumoto, na volta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "実家",
+    "pt": "casa dos pais"
+   },
+   {
+    "t": "サボテン",
+    "pt": "cacto"
+   },
+   {
+    "t": "助かる",
+    "pt": "me salva"
+   },
+   {
+    "t": "お土産",
+    "pt": "lembrancinha"
+   },
+   {
+    "t": "枯らしちゃう",
+    "pt": "acabo matando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Misaki pede à vizinha?",
+    "o": [
+     "Que regue as flores",
+     "Que cuide de um cacto",
+     "Que guarde uma torta"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Kazuko recusa?",
+    "o": [
+     "Também vai viajar na sexta",
+     "Não leva jeito com plantas",
+     "Sai cedo para a escola"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Onde a lembrancinha vai ser comprada?",
+    "o": [
+     "Em Niigata, antes de sair",
+     "Na escola da menina",
+     "Na própria cidade, na volta"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "通らないソファー",
+  "titulo_pt": "O sofá que não passa",
+  "lugar": "横浜",
+  "nomes": [
+   "翔",
+   "誠"
+  ],
+  "vozes": {
+   "翔": "m",
+   "誠": "m",
+   "隣の人": "f"
   },
-  {
-    "id": "conserto-a2-07", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "aviso",
-    "titulo": "エレベーター故障のお知らせ", "titulo_pt": "Aviso: elevador quebrado", "lugar": "尾道", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["皆さんへ", "Aos moradores"]] },
-      { "f": [["今朝からエレベーターがこわれています。", "O elevador está quebrado desde hoje de manhã."], ["ボタンを押しても動きません。", "Ele não se mexe nem apertando o botão."]] },
-      { "f": [["昨日の夜、会社の人に見てもらいました。", "Ontem à noite o pessoal da manutenção veio ver."], ["新しい部品が必要で、水曜日に届きます。", "Precisa de uma peça nova, que chega na quarta."], ["直るのは水曜日の夕方の予定です。", "A previsão é que fique pronto na quarta à tardinha."]] },
-      { "f": [["それまでは階段を使ってください。", "Até lá, usem a escada."], ["夜は暗いので、気をつけてください。", "À noite é escuro, então tomem cuidado."]] },
-      { "f": [["米や水など、重い物を買ったときは、無理をしないでください。", "Se comprarem coisas pesadas, como arroz ou água, não forcem."], ["301号室の大学生が、部屋まで持っていってくれます。", "O universitário do 301 leva até o apartamento para vocês."], ["夕方5時から8時まで、1階にいます。", "Ele fica no térreo das cinco às oito da noite."]] },
-      { "f": [["お金はいりません。", "Não precisa pagar."], ["お礼は、おにぎりがいいと思います。", "De agradecimento, acho que onigiri cai bem."], ["梅より、さけのほうが好きだと言っていました。", "E falou que gosta mais de salmão que de ameixa."]] },
-      { "f": [["管理人", "O zelador"]] }
-    ],
-    "palavras": [{ "t": "こわれています", "pt": "está quebrado" }, { "t": "予定", "pt": "previsão" }, { "t": "無理", "pt": "esforço demais" }, { "t": "お礼", "pt": "agradecimento" }, { "t": "さけ", "pt": "salmão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso comunica?", "o": ["A escada vai passar por obra", "O elevador está parado", "A água será cortada"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quando o conserto deve ficar pronto?", "o": ["Na quarta de manhã", "Hoje à noite", "Na quarta à tardinha"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que é bom dar a quem ajudar?", "o": ["Um onigiri de salmão", "Um onigiri de ameixa", "Uns ienes pelo serviço"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "翔",
+    "f": [
+     [
+      "誠、そっちを持ってくれる？",
+      "Makoto, pega desse lado?"
+     ]
     ]
+   },
+   {
+    "q": "誠",
+    "f": [
+     [
+      "いいよ。",
+      "Pego."
+     ],
+     [
+      "せーの！",
+      "Um, dois, três!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "二人は階段で3階までソファーを運びました。",
+      "Os dois carregaram o sofá pela escada até o terceiro andar."
+     ],
+     [
+      "でも、ドアより大きくて、中に入りません。",
+      "Mas ele é maior que a porta e não entra."
+     ]
+    ]
+   },
+   {
+    "q": "誠",
+    "f": [
+     [
+      "ねえ、買う前に測らなかったの？",
+      "Escuta, você não mediu antes de comprar?"
+     ]
+    ]
+   },
+   {
+    "q": "翔",
+    "f": [
+     [
+      "測ったよ。",
+      "Medi."
+     ],
+     [
+      "部屋は測った。",
+      "Medi a sala."
+     ]
+    ]
+   },
+   {
+    "q": "誠",
+    "f": [
+     [
+      "ドアは？",
+      "E a porta?"
+     ]
+    ]
+   },
+   {
+    "q": "翔",
+    "f": [
+     [
+      "……悪いけど、もう一回手伝って。",
+      "… Foi mal, me ajuda mais uma vez."
+     ],
+     [
+      "たてにしてみよう。",
+      "Vamos tentar em pé."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "たてにしても、横にしても、入りません。",
+      "Nem em pé nem deitado ele entra."
+     ],
+     [
+      "二人は疲れて、廊下のソファーに座りました。",
+      "Cansados, os dois se sentaram no sofá, ali no corredor."
+     ],
+     [
+      "そして、コンビニのおにぎりを食べます。",
+      "E comem uns onigiris da loja de conveniência."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、隣のドアが開きました。",
+      "Nessa hora, a porta do lado se abriu."
+     ]
+    ]
+   },
+   {
+    "q": "隣の人",
+    "f": [
+     [
+      "すみません、通ってもいいですか。",
+      "Com licença, posso passar?"
+     ],
+     [
+      "……あの、そのソファー、いらないんですか。",
+      "… Olha, vocês não vão querer esse sofá?"
+     ],
+     [
+      "うちでもらってもいいですか。",
+      "Posso ficar com ele?"
+     ],
+     [
+      "うちのドアは広いんです。",
+      "A minha porta é larga."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "せーの",
+    "pt": "um, dois, três"
+   },
+   {
+    "t": "測らなかった",
+    "pt": "não mediu"
+   },
+   {
+    "t": "たて",
+    "pt": "em pé"
+   },
+   {
+    "t": "廊下",
+    "pt": "corredor"
+   },
+   {
+    "t": "隣",
+    "pt": "do lado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Com que Makoto está ajudando?",
+    "o": [
+     "A pintar a sala de Sho",
+     "A levar um sofá para casa",
+     "A trocar a porta do prédio"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Sho mediu antes de comprar?",
+    "o": [
+     "A porta",
+     "A escada",
+     "A sala"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o sofá serviria na casa ao lado?",
+    "o": [
+     "Lá a entrada é mais larga",
+     "Lá a sala é vazia",
+     "Lá não precisa subir escada"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "電球を一つだけ",
+  "titulo_pt": "Só uma lâmpada",
+  "lugar": "高知",
+  "nomes": [
+   "隆",
+   "文子"
+  ],
+  "vozes": {
+   "隆": "m",
+   "文子": "f"
   },
-  {
-    "id": "conserto-a2-08", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "instrucoes",
-    "titulo": "修理の人が来たら", "titulo_pt": "Quando o técnico chegar", "lugar": "仙台", "nomes": ["彩"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["彩へ", "Para a Aya"]] },
-      { "f": [["今日の3時ごろ、電子レンジの修理の人が来ます。", "Hoje, lá pelas três, vem o técnico do micro-ondas."], ["お母さんは仕事だから、代わりに話してください。", "Como vou estar no trabalho, fale com ele por mim."]] },
-      { "f": [["①まず、お茶を出してください。", "1. Primeiro, ofereça um chá."], ["冷たい麦茶が冷蔵庫にあります。", "Tem chá de cevada gelado na geladeira."]] },
-      { "f": [["②「電気はつくけど、温かくならないんです」と言ってください。", "2. Diga: “Acende, mas não esquenta”."]] },
-      { "f": [["③「いつからですか」と聞いたときは、「日曜日の夜からです」と答えてください。", "3. Se ele perguntar desde quando, responda: “Desde domingo à noite”."]] },
-      { "f": [["④保証書は電話の下の引き出しにあります。", "4. O certificado de garantia está na gaveta embaixo do telefone."], ["1年より前に買ったけど、一応見せてください。", "Foi comprado há mais de um ano, mas mostre assim mesmo."]] },
-      { "f": [["⑤1万円より高い場合は、直す前に私に電話してください。", "5. Se passar de 10.000 ienes, me ligue antes de consertar."]] },
-      { "f": [["⑥日曜日の夜、弟がアルミのお皿を入れて、火花が出たことは、言わなくてもいいです。", "6. Não precisa contar que, domingo à noite, seu irmão pôs um prato de alumínio lá dentro e saiu faísca."], ["でも、聞いたときは、うそをついてはいけません。", "Mas, se ele perguntar, mentir não pode."]] },
-      { "f": [["お母さんより", "Mamãe"]] }
-    ],
-    "palavras": [{ "t": "電子レンジ", "pt": "micro-ondas" }, { "t": "麦茶", "pt": "chá de cevada" }, { "t": "保証書", "pt": "garantia" }, { "t": "引き出し", "pt": "gaveta" }, { "t": "火花", "pt": "faísca" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que serve o bilhete?", "o": ["Ensinar a usar o micro-ondas", "Explicar como receber o técnico", "Pedir que Aya compre um prato"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Quando Aya precisa telefonar?", "o": ["Se o técnico atrasar", "Se o irmão chegar", "Se o preço passar de 10.000 ienes"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "O que provavelmente estragou o aparelho?", "o": ["O prato de alumínio do irmão", "O tempo de uso, mais de um ano", "Uma queda de luz no domingo"], "c": 0, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "文子",
+    "f": [
+     [
+      "隆くん、今ひま？",
+      "Takashi, está à toa agora?"
+     ],
+     [
+      "ちょっと手を貸してもらえない？",
+      "Pode me dar uma mãozinha?"
+     ]
     ]
+   },
+   {
+    "q": "隆",
+    "f": [
+     [
+      "いいですよ。",
+      "Posso, sim."
+     ],
+     [
+      "どうしたんですか。",
+      "O que foi?"
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "台所の電球が切れたの。",
+      "A lâmpada da cozinha queimou."
+     ],
+     [
+      "娘が、私はいすに乗ってはいけないって言うのよ。",
+      "Minha filha diz que eu não posso subir em cadeira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "隆さんは5分で電球を換えました。",
+      "Takashi trocou a lâmpada em cinco minutos."
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "ありがとう。",
+      "Obrigada."
+     ],
+     [
+      "かつおのたたきがあるから、食べていって。",
+      "Tem katsuo tataki, fica para comer."
+     ]
+    ]
+   },
+   {
+    "q": "隆",
+    "f": [
+     [
+      "いえ、お気持ちだけで。",
+      "Não, imagina, só a intenção já vale."
+     ],
+     [
+      "さっき昼ご飯を食べたところなんです。",
+      "Acabei de almoçar."
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "若いんだから、もう一回食べても大丈夫でしょう。",
+      "Você é novo, aguenta almoçar de novo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "気がつくと、隆さんの前には皿が4つ並んでいました。",
+      "Quando ele se deu conta, havia quatro pratos enfileirados na sua frente."
+     ]
+    ]
+   },
+   {
+    "q": "隆",
+    "f": [
+     [
+      "本当にもう帰らないと。",
+      "Agora eu preciso mesmo ir."
+     ],
+     [
+      "また電球が切れたときは、呼んでください。",
+      "Se queimar outra lâmpada, é só chamar."
+     ]
+    ]
+   },
+   {
+    "q": "文子",
+    "f": [
+     [
+      "よかった。",
+      "Que bom."
+     ],
+     [
+      "実はね、玄関とお風呂と廊下と、あと3つ切れているの。",
+      "Na verdade, tem mais três queimadas: a da entrada, a do banheiro e a do corredor."
+     ],
+     [
+      "晩ご飯は何がいい？",
+      "O que você quer jantar?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "電球",
+    "pt": "lâmpada"
+   },
+   {
+    "t": "手を貸して",
+    "pt": "dar uma mão"
+   },
+   {
+    "t": "かつおのたたき",
+    "pt": "atum-bonito selado"
+   },
+   {
+    "t": "お気持ちだけで",
+    "pt": "só a intenção"
+   },
+   {
+    "t": "実は",
+    "pt": "na verdade"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que favor Fumiko pede no começo?",
+    "o": [
+     "Fazer o almoço dela",
+     "Trocar uma lâmpada",
+     "Falar com a filha dela"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela não troca sozinha?",
+    "o": [
+     "Não tem cadeira em casa",
+     "Não alcança nem com a escada",
+     "A filha a proibiu de subir"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que espera Takashi depois?",
+    "o": [
+     "Mais trabalho e mais comida",
+     "Uma tarde livre em casa",
+     "Uma visita à filha dela"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "cena",
+  "titulo": "パジャマで走る朝",
+  "titulo_pt": "Correndo de pijama",
+  "lugar": "川越",
+  "nomes": [
+   "春香",
+   "和也"
+  ],
+  "vozes": {
+   "春香": "f",
+   "和也": "m",
+   "ゴミ収集の人": "m"
   },
-  {
-    "id": "favor-a2-01", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "花の水をお願いします", "titulo_pt": "Pode regar as flores?", "lugar": "松本", "nomes": ["美咲", "和子"],
-    "vozes": { "美咲": "f", "和子": "f", "娘": "f" },
-    "paragrafos": [
-      { "q": "美咲", "f": [["和子さん、お願いがあるんですけど。", "Dona Kazuko, eu queria lhe pedir um favor."], ["金曜日から3日間、実家に帰るんです。", "De sexta em diante vou passar três dias na casa dos meus pais."], ["花に水をやってもらえませんか。", "A senhora poderia regar minhas flores?"]] },
-      { "q": "和子", "f": [["ごめんなさいね。", "Ah, me desculpe."], ["私は花がとても下手なんです。", "Eu sou um desastre com flores."], ["うちのサボテンも、先月だめになりました。", "Até o meu cacto morreu no mês passado."]] },
-      { "q": "美咲", "f": [["サボテンが？", "Um cacto?"]] },
-      { "q": "和子", "f": [["毎日水をあげたんです。", "Eu regava todo dia."]] },
-      { "f": [["奥から、高校生の娘が出てきます。", "Lá de dentro aparece a filha, que está no ensino médio."]] },
-      { "q": "娘", "f": [["私がやりましょうか。", "Quer que eu faça?"], ["朝、学校に行く前にできますよ。", "Dá para fazer de manhã, antes da escola."]] },
-      { "q": "美咲", "f": [["本当？助かる！", "Sério? Você me salva!"], ["お礼に何がいい？", "O que você quer em troca?"]] },
-      { "q": "娘", "f": [["お土産がいいです。", "Quero uma lembrancinha."], ["駅で売っている、りんごのパイ。", "Aquela torta de maçã que vende na estação."]] },
-      { "q": "美咲", "f": [["私の実家、新潟だけど。", "Mas a casa dos meus pais é em Niigata."]] },
-      { "q": "娘", "f": [["知っています。", "Eu sei."], ["帰ってきたとき、松本の駅で買ってください。", "É só comprar na estação de Matsumoto, na volta."]] }
-    ],
-    "palavras": [{ "t": "実家", "pt": "casa dos pais" }, { "t": "サボテン", "pt": "cacto" }, { "t": "助かる", "pt": "me salva" }, { "t": "お土産", "pt": "lembrancinha" }, { "t": "下手", "pt": "sem jeito" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Misaki pede à vizinha?", "o": ["Que regue as flores", "Que cuide de um cacto", "Que guarde uma torta"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "Por que Kazuko recusa?", "o": ["Também vai viajar na sexta", "Não leva jeito com plantas", "Sai cedo para a escola"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "Onde a lembrancinha vai ser comprada?", "o": ["Em Niigata, antes de sair", "Na escola da menina", "Na própria cidade, na volta"], "c": 2, "onde": 17 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝8時、春香さんは髪を洗っています。",
+      "Oito da manhã, Haruka está lavando o cabelo."
+     ],
+     [
+      "外で、ゴミの車の音楽が聞こえました。",
+      "Lá fora, ouve-se a musiquinha do caminhão do lixo."
+     ]
     ]
+   },
+   {
+    "q": "春香",
+    "f": [
+     [
+      "和也、ゴミ出してくれない？",
+      "Kazuya, põe o lixo para fora?"
+     ],
+     [
+      "お願い、早く！",
+      "Por favor, rápido!"
+     ]
+    ]
+   },
+   {
+    "q": "和也",
+    "f": [
+     [
+      "後でもいい？",
+      "Pode ser depois?"
+     ]
+    ]
+   },
+   {
+    "q": "春香",
+    "f": [
+     [
+      "後じゃ、車が行っちゃうでしょう！",
+      "Depois o caminhão já foi embora!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "和也さんは、青いパジャマのまま外へ出ました。",
+      "Kazuya saiu do jeito que estava, de pijama azul."
+     ],
+     [
+      "靴は右と左が違います。",
+      "Os sapatos nem formam par."
+     ],
+     [
+      "両手に大きい袋を持って、蔵の町を走ります。",
+      "Com um sacão em cada mão, ele corre pelas ruas dos velhos armazéns."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "観光に来た人たちが、写真を撮っています。",
+      "Os turistas estão tirando foto."
+     ],
+     [
+      "車は角で待っていてくれました。",
+      "O caminhão ficou esperando por ele na esquina."
+     ]
+    ]
+   },
+   {
+    "q": "和也",
+    "f": [
+     [
+      "すみません、これもお願いします！",
+      "Desculpa, leva estes também, por favor!"
+     ]
+    ]
+   },
+   {
+    "q": "ゴミ収集の人",
+    "f": [
+     [
+      "はい、いいですよ。",
+      "Claro."
+     ],
+     [
+      "いい走りでしたね。",
+      "Bela corrida, hein."
+     ],
+     [
+      "金曜日も、ここで待っていますからね。",
+      "Sexta a gente espera o senhor aqui de novo, viu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "髪",
+    "pt": "cabelo"
+   },
+   {
+    "t": "パジャマ",
+    "pt": "pijama"
+   },
+   {
+    "t": "蔵",
+    "pt": "armazém antigo"
+   },
+   {
+    "t": "観光",
+    "pt": "turismo"
+   },
+   {
+    "t": "角",
+    "pt": "esquina"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Haruka pede a Kazuya?",
+    "o": [
+     "Que lave o pijama",
+     "Que leve o lixo para fora",
+     "Que tire fotos da rua"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela não vai ela mesma?",
+    "o": [
+     "Está no trabalho",
+     "Não acha os sapatos",
+     "Está lavando o cabelo"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o homem do caminhão deixa no ar?",
+    "o": [
+     "Gostaria de ver a cena de novo",
+     "Não vai mais esperar ninguém",
+     "O lixo de hoje estava errado"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "relato",
+  "titulo": "雪かきの交換",
+  "titulo_pt": "Troca: neve por celular",
+  "lugar": "函館",
+  "nomes": [
+   "恵子",
+   "勇気"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "恵子さんは80歳で、一人で暮らしています。",
+      "Dona Keiko tem 80 anos e mora sozinha."
+     ],
+     [
+      "冬の朝は、自分で雪かきをします。",
+      "Nas manhãs de inverno, ela mesma tira a neve."
+     ],
+     [
+      "自分の家の前だけではなく、隣の分もやります。",
+      "E não só a da própria porta: faz a do vizinho também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "隣に引っ越してきた勇気さんは、それを見て驚きました。",
+      "Yuki, o vizinho recém-chegado, levou um susto ao ver aquilo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「僕がやりますから、休んでください」と言いました。",
+      "Ele disse: “Deixe que eu faço, descanse”."
+     ],
+     [
+      "恵子さんは首を横に振りました。",
+      "Keiko balançou a cabeça."
+     ],
+     [
+      "「ありがとう。でも、これは私の体操だから」",
+      "“Obrigada, mas isto é a minha ginástica.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次の日も、勇気さんは聞きました。",
+      "No dia seguinte, ele perguntou de novo."
+     ],
+     [
+      "答えは同じでした。",
+      "A resposta foi a mesma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "三日目の朝、恵子さんのほうから声をかけました。",
+      "Na terceira manhã, foi ela quem puxou conversa."
+     ],
+     [
+      "「雪はいいから、これを教えてくれない？」",
+      "“Deixa a neve. Você não me ensina isto aqui?”"
+     ],
+     [
+      "手には新しいスマホがありました。",
+      "Na mão estava um celular novo."
+     ],
+     [
+      "孫の顔を見ながら話したいと言っていました。",
+      "Ela queria conversar vendo o rosto do neto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今、二人は毎週水曜日に勉強しています。",
+      "Hoje os dois têm aula toda quarta."
+     ],
+     [
+      "勇気さんの家の前の雪は、いつもきれいになっています。",
+      "A frente da casa de Yuki está sempre sem neve."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "雪かき",
+    "pt": "tirar neve"
+   },
+   {
+    "t": "驚きました",
+    "pt": "se espantou"
+   },
+   {
+    "t": "体操",
+    "pt": "ginástica"
+   },
+   {
+    "t": "スマホ",
+    "pt": "celular"
+   },
+   {
+    "t": "孫",
+    "pt": "neto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Yuki quer fazer por Keiko?",
+    "o": [
+     "Comprar um celular para ela",
+     "Tirar a neve no lugar dela",
+     "Levá-la para ver o neto"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela diz que a neve é para ela?",
+    "o": [
+     "Um castigo",
+     "Um trabalho pago",
+     "A sua ginástica"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como fica o acordo entre os dois?",
+    "o": [
+     "Ela segue com a neve e ele ensina o celular",
+     "Ele tira a neve e ela cozinha",
+     "Cada um cuida só da própria porta"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "mensagem",
+  "titulo": "荷物を受け取って",
+  "titulo_pt": "Recebe uma caixa para mim",
+  "lugar": "仙台",
+  "nomes": [
+   "瞳",
+   "大輔"
+  ],
+  "vozes": {
+   "瞳": "f",
+   "大輔": "m"
   },
-  {
-    "id": "favor-a2-02", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "通らないソファー", "titulo_pt": "O sofá que não passa", "lugar": "横浜", "nomes": ["翔", "誠"],
-    "vozes": { "翔": "m", "誠": "m", "隣の人": "f" },
-    "paragrafos": [
-      { "q": "翔", "f": [["誠、そっちを持ってくれる？", "Makoto, pega desse lado?"]] },
-      { "q": "誠", "f": [["いいよ。", "Pego."], ["せーの！", "Um, dois, três!"]] },
-      { "f": [["二人は階段で3階までソファーを運びました。", "Os dois carregaram o sofá pela escada até o terceiro andar."], ["でも、ドアより大きくて、中に入りません。", "Mas ele é maior que a porta e não entra."]] },
-      { "q": "誠", "f": [["ねえ、買う前に測らなかったの？", "Escuta, você não mediu antes de comprar?"]] },
-      { "q": "翔", "f": [["測ったよ。", "Medi."], ["部屋は測った。", "Medi a sala."]] },
-      { "q": "誠", "f": [["ドアは？", "E a porta?"]] },
-      { "q": "翔", "f": [["……悪いけど、もう一回手伝って。", "… Foi mal, me ajuda mais uma vez."], ["たてにしてみよう。", "Vamos tentar em pé."]] },
-      { "f": [["たてにしても、横にしても、入りません。", "Nem em pé nem deitado ele entra."], ["二人は疲れて、廊下のソファーに座りました。", "Cansados, os dois se sentaram no sofá, ali no corredor."], ["そして、コンビニのおにぎりを食べます。", "E comem uns onigiris da loja de conveniência."]] },
-      { "f": [["そのとき、隣のドアが開きました。", "Nessa hora, a porta do lado se abriu."]] },
-      { "q": "隣の人", "f": [["すみません、通ってもいいですか。", "Com licença, posso passar?"], ["……あの、そのソファー、いらないんですか。", "… Olha, vocês não vão querer esse sofá?"], ["うちにもらえませんか。", "Não dão para mim?"], ["うちのドアは広いんです。", "A minha porta é larga."]] }
-    ],
-    "palavras": [{ "t": "せーの", "pt": "um, dois, três" }, { "t": "測らなかった", "pt": "não mediu" }, { "t": "たて", "pt": "em pé" }, { "t": "廊下", "pt": "corredor" }, { "t": "隣", "pt": "do lado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Com que Makoto está ajudando?", "o": ["A pintar a sala de Sho", "A levar um sofá para casa", "A trocar a porta do prédio"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que Sho mediu antes de comprar?", "o": ["A porta", "A escada", "A sala"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que o sofá serviria na casa ao lado?", "o": ["Lá a entrada é mais larga", "Lá a sala é vazia", "Lá não precisa subir escada"], "c": 0, "onde": 18 }
+  "paragrafos": [
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "大輔、今夜ひま？",
+      "Daisuke, está livre hoje à noite?"
+     ],
+     [
+      "お願いがあるんだけど。",
+      "Queria te pedir um negócio."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-03", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "電球を一つだけ", "titulo_pt": "Só uma lâmpada", "lugar": "高知", "nomes": ["隆", "文子"],
-    "vozes": { "隆": "m", "文子": "f" },
-    "paragrafos": [
-      { "q": "文子", "f": [["隆くん、今ひま？", "Takashi, está à toa agora?"], ["ちょっと手を貸してもらえない？", "Pode me dar uma mãozinha?"]] },
-      { "q": "隆", "f": [["いいですよ。", "Posso, sim."], ["どうしたんですか。", "O que foi?"]] },
-      { "q": "文子", "f": [["台所の電球が切れたの。", "A lâmpada da cozinha queimou."], ["娘が、私はいすに乗ってはいけないって言うのよ。", "Minha filha diz que eu não posso subir em cadeira."]] },
-      { "f": [["隆さんは5分で電球を換えました。", "Takashi trocou a lâmpada em cinco minutos."]] },
-      { "q": "文子", "f": [["ありがとう。", "Obrigada."], ["かつおのたたきがあるから、食べていって。", "Tem katsuo tataki, fica para comer."]] },
-      { "q": "隆", "f": [["いえ、気持ちだけで。", "Não, imagina, só a intenção já vale."], ["さっき昼ご飯を食べたところなんです。", "Acabei de almoçar."]] },
-      { "q": "文子", "f": [["若いんだから、もう一回食べても大丈夫でしょう。", "Você é novo, aguenta almoçar de novo."]] },
-      { "f": [["気がつくと、隆さんの前には皿が4つ並んでいました。", "Quando ele se deu conta, havia quatro pratos enfileirados na sua frente."]] },
-      { "q": "隆", "f": [["本当にもう帰らないと。", "Agora eu preciso mesmo ir."], ["また電球が切れたときは、呼んでください。", "Se queimar outra lâmpada, é só chamar."]] },
-      { "q": "文子", "f": [["よかった。", "Que bom."], ["実はね、玄関とお風呂と廊下と、あと3つ切れているの。", "Na verdade, tem mais três queimadas: a da entrada, a do banheiro e a do corredor."], ["晩ご飯は何がいい？", "O que você quer jantar?"]] }
-    ],
-    "palavras": [{ "t": "電球", "pt": "lâmpada" }, { "t": "手を貸して", "pt": "dar uma mão" }, { "t": "かつおのたたき", "pt": "atum-bonito selado" }, { "t": "気持ちだけで", "pt": "só a intenção" }, { "t": "実は", "pt": "na verdade" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que favor Fumiko pede no começo?", "o": ["Fazer o almoço dela", "Trocar uma lâmpada", "Falar com a filha dela"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "Por que ela não troca sozinha?", "o": ["Não tem cadeira em casa", "Não alcança nem com a escada", "A filha a proibiu de subir"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que espera Takashi depois?", "o": ["Mais trabalho e mais comida", "Uma tarde livre em casa", "Uma visita à filha dela"], "c": 0, "onde": 16 }
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "内容による。",
+      "Depende do quê."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-04", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "cena",
-    "titulo": "パジャマで走る朝", "titulo_pt": "Correndo de pijama", "lugar": "川越", "nomes": ["春香", "和也"],
-    "vozes": { "春香": "f", "和也": "m", "ゴミ収集の人": "m" },
-    "paragrafos": [
-      { "f": [["朝8時、春香さんは髪を洗っています。", "Oito da manhã, Haruka está lavando o cabelo."], ["外で、ゴミの車の音楽が聞こえました。", "Lá fora, ouve-se a musiquinha do caminhão do lixo."]] },
-      { "q": "春香", "f": [["和也、ゴミ出してくれない？", "Kazuya, põe o lixo para fora?"], ["お願い、早く！", "Por favor, rápido!"]] },
-      { "q": "和也", "f": [["後でもいい？", "Pode ser depois?"]] },
-      { "q": "春香", "f": [["後じゃ、車が行っちゃうでしょう！", "Depois o caminhão já foi embora!"]] },
-      { "f": [["和也さんは、青いパジャマのまま外へ出ました。", "Kazuya saiu do jeito que estava, de pijama azul."], ["靴は右と左が違います。", "Os sapatos nem formam par."], ["両手に大きい袋を持って、蔵の町を走ります。", "Com um sacão em cada mão, ele corre pelas ruas dos velhos armazéns."]] },
-      { "f": [["観光に来た人たちが、写真を撮っています。", "Os turistas estão tirando foto."], ["車は角で待っていてくれました。", "O caminhão ficou esperando por ele na esquina."]] },
-      { "q": "和也", "f": [["すみません、これもお願いします！", "Desculpa, leva estes também, por favor!"]] },
-      { "q": "ゴミ収集の人", "f": [["はい、いいですよ。", "Claro."], ["いい走り方でしたね。", "Bela corrida, hein."], ["金曜日も、ここで待っていますからね。", "Sexta a gente espera o senhor aqui de novo, viu."]] }
-    ],
-    "palavras": [{ "t": "髪", "pt": "cabelo" }, { "t": "パジャマ", "pt": "pijama" }, { "t": "蔵", "pt": "armazém antigo" }, { "t": "観光", "pt": "turismo" }, { "t": "角", "pt": "esquina" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Haruka pede a Kazuya?", "o": ["Que lave o pijama", "Que leve o lixo para fora", "Que tire fotos da rua"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Por que ela não vai ela mesma?", "o": ["Está no trabalho", "Não acha os sapatos", "Está lavando o cabelo"], "c": 2, "onde": 0 },
-      { "tipo": "conclusao", "q": "O que o homem do caminhão deixa no ar?", "o": ["Gostaria de ver a cena de novo", "Não vai mais esperar ninguém", "O lixo de hoje estava errado"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "残業で、帰るのは11時になると思う。",
+      "Vou fazer hora extra e só devo chegar às onze."
+     ],
+     [
+      "7時に荷物が来るから、うちで受け取ってくれない？",
+      "Chega uma caixa às sete: você recebe lá em casa?"
+     ],
+     [
+      "かぎは、植木の下にある。",
+      "A chave está embaixo do vaso."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-05", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "relato",
-    "titulo": "雪かきの交換", "titulo_pt": "Troca: neve por celular", "lugar": "函館", "nomes": ["恵子", "勇気"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["恵子さんは80歳で、一人で暮らしています。", "Dona Keiko tem 80 anos e mora sozinha."], ["冬の朝は、自分で雪かきをします。", "Nas manhãs de inverno, ela mesma tira a neve."], ["自分の家の前だけではなく、隣の分もやります。", "E não só a da própria porta: faz a do vizinho também."]] },
-      { "f": [["隣に引っ越してきた勇気さんは、それを見て驚きました。", "Yuki, o vizinho recém-chegado, levou um susto ao ver aquilo."]] },
-      { "f": [["「僕がやりますから、休んでください」と言いました。", "Ele disse: “Deixe que eu faço, descanse”."], ["恵子さんは首を横に振りました。", "Keiko balançou a cabeça."], ["「ありがとう。でも、これは私の体操だから」", "“Obrigada, mas isto é a minha ginástica.”"]] },
-      { "f": [["次の日も、勇気さんは聞きました。", "No dia seguinte, ele perguntou de novo."], ["答えは同じでした。", "A resposta foi a mesma."]] },
-      { "f": [["三日目の朝、恵子さんのほうから声をかけました。", "Na terceira manhã, foi ela quem puxou conversa."], ["「雪はいいから、これを教えてくれない？」", "“Deixa a neve. Você não me ensina isto aqui?”"], ["手には新しいスマホがありました。", "Na mão estava um celular novo."], ["孫の顔を見ながら話したいと言っていました。", "Ela queria conversar vendo o rosto do neto."]] },
-      { "f": [["今、二人は毎週水曜日に勉強しています。", "Hoje os dois têm aula toda quarta."], ["勇気さんの家の前の雪は、いつもきれいになっています。", "A frente da casa de Yuki está sempre sem neve."]] }
-    ],
-    "palavras": [{ "t": "雪かき", "pt": "tirar neve" }, { "t": "驚きました", "pt": "se espantou" }, { "t": "体操", "pt": "ginástica" }, { "t": "スマホ", "pt": "celular" }, { "t": "孫", "pt": "neto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Yuki quer fazer por Keiko?", "o": ["Comprar um celular para ela", "Tirar a neve no lugar dela", "Levá-la para ver o neto"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "O que ela diz que a neve é para ela?", "o": ["Um castigo", "Um trabalho pago", "A sua ginástica"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "Como fica o acordo entre os dois?", "o": ["Ela segue com a neve e ele ensina o celular", "Ele tira a neve e ela cozinha", "Cada um cuida só da própria porta"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "いいよ。",
+      "Tá bom."
+     ],
+     [
+      "お礼は？",
+      "E o que eu ganho?"
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-06", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "mensagem",
-    "titulo": "荷物を受け取って", "titulo_pt": "Recebe uma caixa para mim", "lugar": "仙台", "nomes": ["瞳", "大輔"],
-    "vozes": { "瞳": "f", "大輔": "m" },
-    "paragrafos": [
-      { "q": "瞳", "f": [["大輔、今夜ひま？", "Daisuke, está livre hoje à noite?"], ["お願いがあるんだけど。", "Queria te pedir um negócio."]] },
-      { "q": "大輔", "f": [["内容による。", "Depende do quê."]] },
-      { "q": "瞳", "f": [["残業で、帰るのは11時になると思う。", "Vou fazer hora extra e só devo chegar às onze."], ["7時に荷物が来るから、うちで受け取ってくれない？", "Chega uma caixa às sete: você recebe lá em casa?"], ["かぎは、植木の下にある。", "A chave está embaixo do vaso."]] },
-      { "q": "大輔", "f": [["いいよ。", "Tá bom."], ["お礼は？", "E o que eu ganho?"]] },
-      { "q": "瞳", "f": [["冷蔵庫のプリン、食べてもいいよ。", "Pode comer o pudim da geladeira."]] },
-      { "q": "大輔", "f": [["荷物、受け取ったよ。", "Recebi a caixa."], ["ところで、この箱、中で何か動いてるんだけど。", "Aliás, tem alguma coisa se mexendo aí dentro."]] },
-      { "q": "瞳", "f": [["あっ、言うのを忘れてた。", "Ih, esqueci de avisar."], ["北海道の友だちが送ってくれた、生きているカニ。", "É caranguejo vivo que um amigo de Hokkaido me mandou."]] },
-      { "q": "大輔", "f": [["箱に耳を当ててみたけど、すごい音がする。", "Encostei o ouvido na caixa e é uma barulheira."], ["どうすればいい？", "O que eu faço?"]] },
-      { "q": "瞳", "f": [["冷蔵庫の一番下に入れてくれる？", "Põe na parte de baixo da geladeira?"], ["箱は開けてもいいけど、食べてはいけないよ。", "A caixa você pode abrir, mas comer não pode."]] }
-    ],
-    "palavras": [{ "t": "残業", "pt": "hora extra" }, { "t": "受け取って", "pt": "receber" }, { "t": "植木", "pt": "vaso de planta" }, { "t": "生きている", "pt": "vivo" }, { "t": "カニ", "pt": "caranguejo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Hitomi pede a Daisuke?", "o": ["Que faça o jantar dela", "Que receba uma entrega", "Que a busque no trabalho"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "Onde está a chave?", "o": ["Com um amigo", "Dentro da geladeira", "Embaixo de um vaso"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que a caixa faz barulho?", "o": ["Os caranguejos estão vivos", "O pudim caiu lá dentro", "É um relógio de presente"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "冷蔵庫のプリン、食べてもいいよ。",
+      "Pode comer o pudim da geladeira."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-07", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "anuncio",
-    "titulo": "町の助け合いけいじ板", "titulo_pt": "Mural de ajuda do bairro", "lugar": "尾道", "nomes": ["茂"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["【手伝います】", "OFEREÇO AJUDA"]] },
-      { "f": [["包丁を研ぎます。", "Amolo facas."], ["40年、魚屋で働いていたので、上手ですよ。", "Trabalhei 40 anos em peixaria, então faço bem-feito."], ["1本でも5本でも、お金はいりません。", "Uma ou cinco, não cobro nada."], ["毎週日曜日の午前中、うちの庭でやっています。", "Atendo no meu quintal todo domingo de manhã."], ["待っている間、お茶もあります。", "Enquanto espera, tem chá."], ["茂（78歳）", "Shigeru (78 anos)"]] },
-      { "f": [["【手伝ってください】", "PRECISO DE AJUDA"]] },
-      { "f": [["坂の上の家まで、灯油を運んでもらえませんか。", "Alguém poderia levar querosene até a casa no alto da ladeira?"], ["車が通らない道で、階段が90段あります。", "É uma viela onde carro não entra, com 90 degraus."], ["前は自分で運んでいましたが、今年はひざが痛いのです。", "Antes eu mesmo levava, mas este ano o joelho não deixa."]] },
-      { "f": [["月に2回ぐらいでいいです。", "Umas duas vezes por mês já basta."], ["お礼に、できることは何でもします。", "Em troca, faço o que eu puder."], ["包丁を研ぐのは得意です。", "Amolar faca é comigo mesmo."]] },
-      { "f": [["電話番号は、上と同じです。", "O telefone é o mesmo de cima."]] }
-    ],
-    "palavras": [{ "t": "包丁", "pt": "faca de cozinha" }, { "t": "研ぎます", "pt": "amolo" }, { "t": "灯油", "pt": "querosene" }, { "t": "坂", "pt": "ladeira" }, { "t": "得意", "pt": "meu forte" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que tipo de mural é este?", "o": ["De empregos em peixarias", "De trocas de ajuda entre vizinhos", "De venda de facas e querosene"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quando as facas são amoladas?", "o": ["Sábado à tarde", "Duas vezes por mês", "Domingo de manhã"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Quem precisa do querosene?", "o": ["O próprio amolador de facas", "O dono da peixaria", "Um vizinho novo de Shigeru"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "荷物、受け取ったよ。",
+      "Recebi a caixa."
+     ],
+     [
+      "ところで、この箱、中で何か動いてるんだけど。",
+      "Aliás, tem alguma coisa se mexendo aí dentro."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-08", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "diario",
-    "titulo": "はじめて断った日", "titulo_pt": "O dia em que eu disse não", "lugar": "高知", "nomes": ["理恵"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["7月3日、晴れ。", "3 de julho, sol."]] },
-      { "f": [["今日、はじめて隣の人のお願いを断った。", "Hoje, pela primeira vez, disse não a um pedido do vizinho."]] },
-      { "f": [["あの人は、毎週のように「荷物を預かってくれませんか」と言う。", "Quase toda semana ele pergunta: “Pode guardar uma encomenda para mim?”."], ["水をやって、新聞を取って、ときどきお米も運んであげた。", "Já reguei as plantas, peguei o jornal e até carreguei arroz para ele."], ["いやじゃないけど、「ありがとう」より先に次のお願いが来る。", "Não que me incomode, mas o próximo pedido chega antes do “obrigado”."]] },
-      { "f": [["今日は鏡の前で3回練習した。", "Hoje ensaiei três vezes na frente do espelho."], ["「ごめんなさい、明日はちょっと難しいです」", "“Desculpe, amanhã fica meio difícil.”"]] },
-      { "f": [["あの人は「そうですか、大丈夫ですよ」と言って、普通に帰った。", "Ele disse “Ah, sim, sem problema” e foi embora numa boa."], ["怒らなかった。", "Não ficou bravo."], ["とても簡単だった。", "Foi facílimo."], ["理恵、えらい！", "Mandou bem, Rie!"]] },
-      { "f": [["夜、お店からメールが来た。", "À noite chegou um e-mail da loja."], ["注文した本棚は、明日の昼に届くと書いてある。", "A estante que encomendei vai ser entregue amanhã ao meio-dia."], ["私は夜まで仕事だ。", "E eu trabalho até de noite."], ["頼む相手は、隣の人しかいない。", "A única pessoa a quem pedir é o vizinho."]] }
-    ],
-    "palavras": [{ "t": "断った", "pt": "recusei" }, { "t": "預かって", "pt": "guardar" }, { "t": "鏡", "pt": "espelho" }, { "t": "えらい", "pt": "mandou bem" }, { "t": "注文した", "pt": "encomendei" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Rie conta no diário?", "o": ["A mudança do vizinho", "A primeira vez que negou um pedido", "A compra de um espelho"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ela fez antes de responder?", "o": ["Mandou um e-mail", "Falou com a loja", "Ensaiou no espelho"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que o fim do dia complica as coisas?", "o": ["Agora é ela que precisa do vizinho", "O vizinho ficou bravo com ela", "A loja cancelou a estante"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "あっ、言うのを忘れてた。",
+      "Ih, esqueci de avisar."
+     ],
+     [
+      "北海道の友だちが送ってくれた、生きているカニ。",
+      "É caranguejo vivo que um amigo de Hokkaido me mandou."
+     ]
     ]
-  }
+   },
+   {
+    "q": "大輔",
+    "f": [
+     [
+      "箱に耳を当ててみたけど、すごい音がする。",
+      "Encostei o ouvido na caixa e é uma barulheira."
+     ],
+     [
+      "どうすればいい？",
+      "O que eu faço?"
+     ]
+    ]
+   },
+   {
+    "q": "瞳",
+    "f": [
+     [
+      "冷蔵庫の一番下に入れてくれる？",
+      "Põe na parte de baixo da geladeira?"
+     ],
+     [
+      "箱は開けてもいいけど、食べちゃだめだよ。",
+      "A caixa você pode abrir, mas comer não pode."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "残業",
+    "pt": "hora extra"
+   },
+   {
+    "t": "受け取って",
+    "pt": "receber"
+   },
+   {
+    "t": "植木",
+    "pt": "vaso de planta"
+   },
+   {
+    "t": "生きている",
+    "pt": "vivo"
+   },
+   {
+    "t": "カニ",
+    "pt": "caranguejo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Hitomi pede a Daisuke?",
+    "o": [
+     "Que faça o jantar dela",
+     "Que receba uma entrega",
+     "Que a busque no trabalho"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está a chave?",
+    "o": [
+     "Com um amigo",
+     "Dentro da geladeira",
+     "Embaixo de um vaso"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a caixa faz barulho?",
+    "o": [
+     "Os caranguejos estão vivos",
+     "O pudim caiu lá dentro",
+     "É um relógio de presente"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "anuncio",
+  "titulo": "町の助け合い掲示板",
+  "titulo_pt": "Mural de ajuda do bairro",
+  "lugar": "尾道",
+  "nomes": [
+   "茂"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "【手伝います】",
+      "OFEREÇO AJUDA"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "包丁を研ぎます。",
+      "Amolo facas."
+     ],
+     [
+      "40年、魚屋で働いていたので、腕は確かですよ。",
+      "Trabalhei 40 anos em peixaria: serviço garantido."
+     ],
+     [
+      "1本でも5本でも、お金はいりません。",
+      "Uma ou cinco, não cobro nada."
+     ],
+     [
+      "毎週日曜日の午前中、うちの庭でやっています。",
+      "Atendo no meu quintal todo domingo de manhã."
+     ],
+     [
+      "待っている間、お茶もあります。",
+      "Enquanto espera, tem chá."
+     ],
+     [
+      "茂（78歳）",
+      "Shigeru (78 anos)"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "【手伝ってください】",
+      "PRECISO DE AJUDA"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "坂の上の家まで、灯油を運んでもらえませんか。",
+      "Alguém poderia levar querosene até a casa no alto da ladeira?"
+     ],
+     [
+      "車が通らない道で、階段が90段あります。",
+      "É uma viela onde carro não entra, com 90 degraus."
+     ],
+     [
+      "前は自分で運んでいましたが、今年はひざが痛いのです。",
+      "Antes eu mesmo levava, mas este ano o joelho não deixa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "月に2回ぐらいでいいです。",
+      "Umas duas vezes por mês já basta."
+     ],
+     [
+      "お礼に、できることは何でもします。",
+      "Em troca, faço o que eu puder."
+     ],
+     [
+      "包丁を研ぐのは得意です。",
+      "Amolar faca é comigo mesmo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "電話番号は、上と同じです。",
+      "O telefone é o mesmo de cima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "包丁",
+    "pt": "faca de cozinha"
+   },
+   {
+    "t": "研ぎます",
+    "pt": "amolo"
+   },
+   {
+    "t": "灯油",
+    "pt": "querosene"
+   },
+   {
+    "t": "坂",
+    "pt": "ladeira"
+   },
+   {
+    "t": "得意",
+    "pt": "meu forte"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que tipo de mural é este?",
+    "o": [
+     "De empregos em peixarias",
+     "De trocas de ajuda entre vizinhos",
+     "De venda de facas e querosene"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando as facas são amoladas?",
+    "o": [
+     "Sábado à tarde",
+     "Duas vezes por mês",
+     "Domingo de manhã"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem precisa do querosene?",
+    "o": [
+     "O próprio amolador de facas",
+     "O dono da peixaria",
+     "Um vizinho novo de Shigeru"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "diario",
+  "titulo": "はじめて断った日",
+  "titulo_pt": "O dia em que eu disse não",
+  "lugar": "高知",
+  "nomes": [
+   "理恵"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "7月3日、晴れ。",
+      "3 de julho, sol."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日、はじめて隣の人のお願いを断った。",
+      "Hoje, pela primeira vez, disse não a um pedido do vizinho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "あの人は、毎週のように「荷物を預かってくれませんか」と言う。",
+      "Quase toda semana ele pergunta: “Pode guardar uma encomenda para mim?”."
+     ],
+     [
+      "水をやって、新聞を取って、ときどきお米も運んであげた。",
+      "Já reguei as plantas, peguei o jornal e até carreguei arroz para ele."
+     ],
+     [
+      "いやじゃないけど、「ありがとう」より先に次のお願いが来る。",
+      "Não que me incomode, mas o próximo pedido chega antes do “obrigado”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日は鏡の前で3回練習した。",
+      "Hoje ensaiei três vezes na frente do espelho."
+     ],
+     [
+      "「ごめんなさい、明日はちょっと難しいです」",
+      "“Desculpe, amanhã fica meio difícil.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "あの人は「そうですか、大丈夫ですよ」と言って、普通に帰った。",
+      "Ele disse “Ah, sim, sem problema” e foi embora numa boa."
+     ],
+     [
+      "怒らなかった。",
+      "Não ficou bravo."
+     ],
+     [
+      "とても簡単だった。",
+      "Foi facílimo."
+     ],
+     [
+      "理恵、えらい！",
+      "Mandou bem, Rie!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "夜、お店からメールが来た。",
+      "À noite chegou um e-mail da loja."
+     ],
+     [
+      "注文した本棚は、明日の昼に届くと書いてある。",
+      "A estante que encomendei vai ser entregue amanhã ao meio-dia."
+     ],
+     [
+      "私は夜まで仕事だ。",
+      "E eu trabalho até de noite."
+     ],
+     [
+      "頼む相手は、隣の人しかいない。",
+      "A única pessoa a quem pedir é o vizinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "断った",
+    "pt": "recusei"
+   },
+   {
+    "t": "預かって",
+    "pt": "guardar"
+   },
+   {
+    "t": "鏡",
+    "pt": "espelho"
+   },
+   {
+    "t": "えらい",
+    "pt": "mandou bem"
+   },
+   {
+    "t": "注文した",
+    "pt": "encomendei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Rie conta no diário?",
+    "o": [
+     "A mudança do vizinho",
+     "A primeira vez que negou um pedido",
+     "A compra de um espelho"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela fez antes de responder?",
+    "o": [
+     "Mandou um e-mail",
+     "Falou com a loja",
+     "Ensaiou no espelho"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o fim do dia complica as coisas?",
+    "o": [
+     "Agora é ela que precisa do vizinho",
+     "O vizinho ficou bravo com ela",
+     "A loja cancelou a estante"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ }
 ]

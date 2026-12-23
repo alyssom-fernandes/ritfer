@@ -1,0 +1,592 @@
+# Leitura das candidatas do ditado (ditado-lingua.mjs ja candidatas --por-nivel 190): fora, ou a tradução corrigida; as novas fecham as 150 de cada nível.
+A1-001	fora
+A1-004	Eu gostava daquele filme.
+A1-005	Ele não vem mais aqui.
+A1-006	E a escola, como está?
+A1-008	Aquele é o meu.
+A1-010	Essa foto é recente?
+A1-011	Não entendo a diferença.
+A1-013	fora
+A1-014	Posso falar com você um instante?
+A1-015	fora
+A1-016	fora
+A1-017	Isso é muito caro.
+A1-019	fora
+A1-020	fora
+A1-021	O que você perdeu?
+A1-022	fora
+A1-023	fora
+A1-024	Para onde você vai?
+A1-027	Eu não sou mais criança.
+A1-031	Sou desenhista de mangá.
+A1-033	Pessoal, tudo bem?
+A1-034	Agora já está tudo bem.
+A1-036	Eu nunca encontrei com ela.
+A1-037	A próxima sou eu.
+A1-038	Hoje tem aula?
+A1-039	Quero um emprego.
+A1-040	Isso não é uma questão de dinheiro.
+A1-041	Olha só quem fala!
+A1-042	fora
+A1-044	fora
+A1-048	E o trabalho, como vai?
+A1-051	Boa virada de ano!
+A1-052	É que eu não tenho tempo.
+A1-053	fora
+A1-054	Não sou americano.
+A2-003	Ultimamente, por mais que eu durma, sinto que não é o bastante.
+A2-004	Quem era a mulher que estava com você ontem?
+A2-006	Eu entendo esse sentimento.
+A2-010	Queria ir à China.
+A2-012	Não pode rir.
+A2-015	Desculpa, esqueci.
+A2-016	Eu estava na montanha.
+A2-017	fora
+A2-019	Queria ter uma voz mais bonitinha.
+A2-020	Esse trabalho eu faço amanhã.
+A2-021	Eu quero fazer, mas não consigo.
+A2-023	Como era divertido quando eu era criança...
+A2-025	A responsável sou eu.
+A2-026	Que altura tem essa montanha?
+A2-027	É que eu não entendo inglês.
+A2-028	fora
+A2-029	Isso não corresponde aos fatos.
+A2-032	Ele aparece muito na TV.
+A2-034	Cadê as meninas?
+A2-035	Eu vou fazer você feliz.
+A2-037	Você deixou de gostar de mim?
+A2-038	Acho que vai ser divertido, com certeza.
+A2-039	Do que você gosta em mim?
+A2-040	Você quer ser meu amigo?
+A2-041	Acho que esqueci alguma coisa.
+A2-043	fora
+A2-045	Não se deve julgar as pessoas pelo nome.
+A2-046	Hoje quase não tem vento.
+A2-047	Trabalhei e também estudei.
+A2-048	Também há animais que são ativos à noite.
+A2-049	Vamos parar de nos preocupar com isso.
+A2-050	Mostrei o meu quarto a ela.
+A2-053	Está todo mundo bem?
+A2-054	Pretendo ir lá.
+A2-056	Quando você vem para cá?
+A2-061	Não quero ir para a escola...
+A2-062	Ele gosta desse professor.
+A2-063	Estou preocupado com o resultado.
+A2-066	Vou conferir a minha agenda.
+A2-067	Este é o mais interessante.
+A2-068	Agradeço muito o seu apoio.
+A2-072	fora
+A2-074	fora
+A2-075	Hoje não estou com vontade de estudar inglês.
+A2-077	Encontrei um amigo.
+A2-079	Não acho nada estranho.
+A2-080	Você sabe dirigir?
+A2-081	fora
+A2-083	Vou de ônibus para a escola.
+A2-084	Não quero falar dela.
+A2-085	Não sei o motivo.
+A2-089	fora
+A2-090	Quero ver esse quarto.
+A2-093	Me conta a verdade.
+B1-001	Com licença, quanto custa isto?
+B1-002	Aquela menina fala japonês, sabia?
+B1-003	Não sou bom em esportes.
+B1-004	Eu adoro música, principalmente rock.
+B1-006	Isso é realmente muito triste.
+B1-007	Aconteça o que acontecer, não perca o sorriso.
+B1-008	Esqueci de acrescentar na lista.
+B1-009	Quando isso começa?
+B1-010	Um dia você vai entender.
+B1-011	Japonês e coreano são muito interessantes, por isso eu adoro!
+B1-012	fora
+B1-013	Vamos de trem em vez de ônibus.
+B1-014	fora
+B1-015	Como se diz isso em russo?
+B1-016	Onde você estava ontem?
+B1-017	Eu sei falar japonês.
+B1-019	Qual é o arquivo certo?
+B1-021	Não consigo andar mais do que isso.
+B1-022	Minha irmã mais velha é muito inteligente.
+B1-023	Preciso correr para a aula.
+B1-024	Você está satisfeito com o resultado?
+B1-025	A viagem foi longa demais.
+B1-027	fora
+B1-028	Foi você mesmo que fez isso?
+B1-029	fora
+B1-030	Gosto de ir a lugares onde nunca fui.
+B1-031	O resultado não foi nada satisfatório.
+B1-032	Comecei este trabalho no verão do ano passado.
+B1-033	Mãe, obrigado por tudo!
+B1-034	Os olhos dela estavam cheios de lágrimas.
+B1-035	Tudo bem, eu consigo sozinho.
+B1-037	Conhecer a si mesmo é muito difícil.
+B1-038	fora
+B1-039	Meu marido sempre lê na cama.
+B1-042	Posso trazer um amigo?
+B1-044	Ele parece ser uma pessoa muito simpática.
+B1-045	Esta é a minha bicicleta velha.
+B1-046	Tem certeza de que dá para comer isto?
+B1-048	fora
+B1-050	As palavras não saíram de jeito nenhum.
+B1-051	fora
+B1-052	Sou totalmente contra esse plano.
+B1-053	Estou na torcida pelos seus estudos de japonês!
+B1-054	fora
+B1-055	Vou mostrar algumas fotos para você.
+B1-056	Por que você se atrasou?
+B1-057	A resposta dele não estava exata.
+B1-058	fora
+B1-061	Queria um celular novo.
+B1-062	Pode me dar o seu nome e o seu telefone?
+B1-063	Por que isso é tão importante?
+B1-064	fora
+B1-066	Esse prédio é o mais alto do Japão.
+B1-067	Este é o jornal de hoje?
+B1-068	Como você vai para a escola?
+B1-069	Vamos ao cinema amanhã à noite?
+B1-071	fora
+B1-073	Você já foi à Inglaterra?
+B1-074	Eu não sabia de onde aquilo tinha vindo.
+B1-075	Não vale a pena continuar lendo.
+B1-077	Ontem perdi o último ônibus.
+B1-078	fora
+B1-079	Todos os personagens deste mangá são meninas.
+B1-080	fora
+B1-082	Agora é a minha vez de usar o banheiro!
+B1-084	Será que ela se casou?
+B1-086	O pão já acabou.
+B1-093	Eu queria que você propusesse uma ideia melhor.
+B1-094	Você sabe qual é o seu nível de japonês?
+B1-095	Por que arde quando entra suor no olho?
+B1-096	No nosso clube, menos eu, são todos homens.
+B1-097	Há muitas maneiras de viver sem trabalhar.
+B1-098	Ele é elogiado por todos.
+B1-099	Aquele carro é muito bom, viu?
+B1-101	A vida é como uma viagem.
+B1-103	Ela começou a dançar aos oito anos.
+B1-104	É melhor ir de trem.
+B1-105	Entender eu entendo, mas não me convence.
+B1-109	Fazia tempo que eu não vinha, mas não mudou nada.
+B1-110	Ontem ela comprou verduras.
+B1-111	O que é mais importante, o trabalho ou a família?
+B1-117	Não se deve ir a um lugar desses à noite.
+B1-118	fora
+B1-119	É divertido comer com você.
+B1-121	Ontem eu estava no hospital.
+B1-122	Muito prazer, conto com você.
+B1-123	fora
+B1-125	Não pode falar enquanto come.
+B1-126	Ela é uma intercambista estrangeira.
+B1-127	fora
+B1-128	Ele cozinha bem.
+B1-129	fora
+B1-130	Minha mãe nem sempre está em casa.
+B1-131	Não consigo fazer este trabalho sozinho.
+B1-133	fora
+B1-134	Para falar a verdade, não fui eu que fiz.
+B1-136	Não sei o que devo fazer.
+B1-138	fora
+B2-001	Nisso você é igualzinha ao seu pai.
+B2-002	fora
+B2-003	Você já tomou café da manhã hoje?
+B2-004	Tente entender em espanhol, sem traduzir para o inglês.
+B2-005	Aproveitamos o dia de tempo bom para jogar tênis.
+B2-006	Ela prometeu pagar esta semana, mas não cumpriu a promessa.
+B2-007	Já está na hora de dormir, não está?
+B2-008	É preciso mandar esta carta logo.
+B2-010	fora
+B2-011	Preciso escrever no diário todos os dias.
+B2-014	É difícil traduzir poesia para outra língua.
+B2-015	Eu não devia ter mandado aquele e-mail.
+B2-016	Estou ansioso para receber uma carta sua.
+B2-017	Por que será que estou chorando de novo?
+B2-019	fora
+B2-020	Ela é uma pessoa encantadora e em quem se pode confiar.
+B2-022	Eu adoro a minha avó.
+B2-023	Meus pais estão passando uma semana no exterior.
+B2-024	fora
+B2-025	fora
+B2-028	Com licença, eu poderia usar o banheiro?
+B2-029	fora
+B2-030	Quando entro no trem, ninguém se senta ao meu lado.
+B2-031	Quando vejo você, eu me lembro de um menino que conheci.
+B2-034	Falta só uma semana para a prova.
+B2-035	Consigo fazer mesmo sem a ajuda dela.
+B2-036	Se não houvesse palavras, não conseguiríamos pensar em nada.
+B2-037	fora
+B2-038	Com licença, tinha um fio de cabelo na sopa.
+B2-039	Você pretende passar a vida toda naquela loja?
+B2-040	Essa explicação é meio forçada, não acha?
+B2-041	fora
+B2-042	Onde será que essa escada vai dar?
+B2-043	Meu marido toma café da manhã lendo o jornal.
+B2-044	Acredita-se que esse boato seja verdade.
+B2-045	Talvez este diamante não seja verdadeiro.
+B2-046	Se precisar de uma amostra, entre em contato.
+B2-047	Vá lá você mesmo ver o que aconteceu.
+B2-048	Está frio lá fora, por isso ele entrou.
+B2-051	Por favor, me diga como chegar ao aeroporto.
+B2-052	Adoro o cheiro do café pela manhã.
+B2-053	Precisei aprender uma nova língua para falar com a minha esposa.
+B2-054	Quem será que compra uma coisa cara dessas?
+B2-058	Ele estava em pé, com as mãos no bolso.
+B2-061	Ele a aconselhou a ir para o exterior enquanto ainda era jovem.
+B2-062	fora
+B2-063	Por que você pergunta isso para mim?
+B2-064	Faça agora mesmo, antes que você esqueça.
+B2-065	O que será que acontece se eu apertar este botão?
+B2-066	Ele nos avisou para não entrar naquela sala.
+B2-068	Ele fez uma entrevista de emprego em inglês.
+B2-070	Ela deu a entender que talvez fosse estudar no exterior.
+B2-071	Tenho certeza de que ele vai ter sucesso.
+B2-072	Se chover amanhã, não vou à praia.
+B2-073	Ele passou na prova de direção e surpreendeu todo mundo.
+B2-076	Não faço a menor ideia de onde ela foi.
+B2-077	Mas acho que a piscina não abre neste fim de semana.
+B2-078	Tenho dificuldade para ler as letras do monitor.
+B2-079	Quem dera as minhas costas não doessem tanto o tempo todo.
+B2-080	Meus amigos comemoraram o meu aniversário.
+B2-081	Até entre os especialistas, as opiniões sobre essa política se dividem.
+B2-082	Não dá para ver as estrelas durante o dia.
+B2-083	fora
+B2-084	fora
+B2-085	Nevou de segunda a sexta.
+B2-086	Quantas vezes por mês você vai ao cinema?
+B2-087	Saber ou não saber isso faz uma diferença enorme.
+B2-088	Vamos fazer um passeio de ônibus no sábado que vem?
+B2-089	É exatamente como eu pensei.
+B2-090	Desculpe a demora, é que eu tinha muita coisa para fazer.
+B2-092	Tome cuidado para não repetir o mesmo erro.
+B2-093	fora
+B2-094	A garota de quem eu gosto está ali.
+B2-095	Meu sonho é ser piloto.
+B2-096	Desculpe, mas preciso ir à academia.
+B2-097	fora
+B2-103	fora
+B2-105	Minha única preocupação é não ter preocupação nenhuma.
+B2-107	fora
+novo	A1	おはようございます。	Bom dia.
+novo	A1	いただきます。	Obrigado pela comida.
+novo	A1	お元気ですか？	Como vai?
+novo	A1	お先に失礼します。	Com licença, já vou indo.
+novo	A1	ただいま。	Cheguei!
+novo	A1	おかえりなさい。	Que bom que você chegou.
+novo	A1	おやすみなさい。	Boa noite.
+novo	A1	ちょっと待ってください。	Espere um pouco, por favor.
+novo	A1	水をください。	Água, por favor.
+novo	A1	もう一度お願いします。	Mais uma vez, por favor.
+novo	A1	トイレはどこですか？	Onde fica o banheiro?
+novo	A1	今日は暑いですね。	Que calor hoje, né?
+novo	A1	外は雨です。	Está chovendo lá fora.
+novo	A1	毎朝パンを食べます。	Como pão toda manhã.
+novo	A1	コーヒーを飲みますか？	Você quer café?
+novo	A1	お茶が好きです。	Eu gosto de chá.
+novo	A1	これはいくらですか？	Quanto custa isto?
+novo	A1	それをください。	Quero esse aí, por favor.
+novo	A1	駅は近いですか？	A estação fica perto?
+novo	A1	犬がいます。	Tem um cachorro.
+novo	A1	猫は寝ています。	O gato está dormindo.
+novo	A1	部屋は二階です。	O quarto fica no andar de cima.
+novo	A1	明日は休みです。	Amanhã eu estou de folga.
+novo	A1	昨日は忙しかったです。	Ontem eu estive ocupado.
+novo	A1	電車が来ましたよ。	O trem chegou!
+novo	A1	バスで帰ります。	Vou voltar de ônibus.
+novo	A1	友だちに会います。	Vou encontrar um amigo.
+novo	A1	母は元気です。	Minha mãe está bem.
+novo	A1	父は先生です。	Meu pai é professor.
+novo	A1	兄が一人います。	Tenho um irmão mais velho.
+novo	A1	妹は小さいです。	Minha irmãzinha é pequena.
+novo	A1	家族は四人です。	Somos quatro na família.
+novo	A1	窓を開けてください。	Abra a janela, por favor.
+novo	A1	ドアを閉めてください。	Feche a porta, por favor.
+novo	A1	ここに座ってください。	Sente-se aqui, por favor.
+novo	A1	ここで写真を撮ります。	Vou tirar uma foto aqui.
+novo	A1	この本は長いです。	Este livro é longo.
+novo	A1	この靴は小さいです。	Este sapato está pequeno.
+novo	A1	あの店は安いです。	Aquela loja é barata.
+novo	A1	今、何時ですか？	Que horas são agora?
+novo	A1	七時に起きます。	Eu me levanto às sete.
+novo	A1	夜は早く寝ます。	À noite eu durmo cedo.
+novo	A1	休みはいつですか？	Quando é a sua folga?
+novo	A1	仕事は九時からです。	O trabalho começa às nove.
+novo	A1	お昼は何を食べた？	O que você comeu no almoço?
+novo	A1	お腹が空きました。	Estou com fome.
+novo	A1	のどが痛いです。	Estou com dor de garganta.
+novo	A1	ちょっと疲れました。	Fiquei um pouco cansado.
+novo	A1	この花はきれいですね。	Que flor bonita!
+novo	A1	空が青いですね。	O céu está azul, né?
+novo	A1	今日は寒くないです。	Hoje não está frio.
+novo	A1	山が見えます。	Dá para ver a montanha.
+novo	A1	海へ行きましょう。	Vamos à praia.
+novo	A1	一緒に歩きましょう。	Vamos caminhar juntos.
+novo	A1	また明日。	Até amanhã.
+novo	A1	気をつけてね。	Vá com cuidado, viu?
+novo	A1	ありがとうございます。	Muito obrigado.
+novo	A1	どういたしまして。	De nada.
+novo	A1	ごめんなさい。	Desculpe.
+novo	A1	はじめまして。	Muito prazer.
+novo	A1	私は学生です。	Eu sou estudante.
+novo	A1	ブラジルから来ました。	Eu vim do Brasil.
+novo	A1	日本は初めてです。	É a minha primeira vez no Japão.
+novo	A1	日本語は楽しいです。	O japonês é divertido.
+novo	A1	漢字は難しいですね。	Kanji é difícil, né?
+novo	A1	この字が読めません。	Não consigo ler esta letra.
+novo	A1	名前を書いてください。	Escreva o seu nome, por favor.
+novo	A1	これは私の傘です。	Este guarda-chuva é meu.
+novo	A1	鍵がありません。	Estou sem a chave.
+novo	A1	財布はかばんの中です。	A carteira está dentro da bolsa.
+novo	A1	電話は机の上です。	O telefone está em cima da mesa.
+novo	A1	車は家の前です。	O carro está na frente de casa.
+novo	A1	新しい服を買いました。	Comprei uma roupa nova.
+novo	A1	赤いのがいいです。	Eu prefiro o vermelho.
+novo	A1	白い車が来ました。	Chegou um carro branco.
+novo	A1	牛乳がないよ。	Não tem leite.
+novo	A1	卵を三つ使います。	Uso três ovos.
+novo	A1	肉は食べません。	Eu não como carne.
+novo	A1	魚は好きですか？	Você gosta de peixe?
+novo	A1	野菜もどうぞ。	Pegue verdura também.
+novo	A1	甘いですね。	É doce, né?
+novo	A1	あまり辛くないよ。	Não é muito apimentado.
+novo	A1	もう食べました。	Já comi.
+novo	A1	まだ終わりません。	Ainda não acabou.
+novo	A1	ゆっくり話してください。	Fale devagar, por favor.
+novo	A1	よく聞いてください。	Ouça com atenção, por favor.
+novo	A1	よくわかりました。	Entendi bem.
+novo	A1	私にもわかりません。	Eu também não sei.
+novo	A1	はい、そうです。	É isso mesmo.
+novo	A1	いいえ、違います。	Não, não é isso.
+novo	A1	だれが来ますか？	Quem vem?
+novo	A1	先生はどこですか？	Cadê o professor?
+novo	A1	どれがいいですか？	Qual você prefere?
+novo	A1	どんな人ですか？	Como é essa pessoa?
+novo	A1	雪が降っています。	Está nevando.
+novo	A1	子どもが遊んでいます。	As crianças estão brincando.
+novo	A1	音楽を聞いています。	Estou ouvindo música.
+novo	A1	毎日歩いています。	Eu caminho todos os dias.
+novo	A1	テレビは見ません。	Não vejo televisão.
+novo	A1	今から出かけます。	Vou sair agora.
+novo	A1	もう帰りましょう。	Vamos embora.
+novo	A1	右に曲がってください。	Vire à direita, por favor.
+novo	A1	次で降ります。	Vou descer na próxima.
+novo	A1	切符を買いましたか？	Você comprou a passagem?
+novo	A1	荷物は一つだけです。	Só tenho uma mala.
+novo	A1	部屋が暗いです。	O quarto está escuro.
+novo	A1	電気をつけて。	Acende a luz.
+novo	A1	ちょっと静かにして。	Faz silêncio um pouquinho.
+novo	A1	手を洗ってね。	Lave as mãos, viu?
+novo	A1	薬を飲みました。	Tomei o remédio.
+novo	A1	誕生日おめでとう！	Feliz aniversário!
+novo	A1	プレゼントです、どうぞ。	É um presente, tome.
+novo	A1	うれしいです！	Que alegria!
+novo	A1	週末はひまですか？	Você está livre no fim de semana?
+novo	A1	映画は七時からだよ。	O filme é às sete.
+novo	A1	川で泳ぎました。	Nadei no rio.
+novo	A1	自転車で行きます。	Vou de bicicleta.
+novo	A1	公園に人が多いです。	Tem muita gente no parque.
+novo	A1	お店は十時までです。	A loja fica aberta até as dez.
+novo	A1	お金が足りません。	O dinheiro não dá.
+novo	A1	カードでもいいですか？	Pode ser no cartão?
+novo	A1	袋はいりません。	Não preciso de sacola.
+novo	A1	それは秘密です。	Isso é segredo.
+novo	A1	じゃあ、またね。	Então tá, até mais.
+novo	A1	あ、忘れました！	Ih, esqueci!
+novo	A2	駅まで歩いて行けますか？	Dá para ir a pé até a estação?
+novo	A2	傘を持って行ったほうがいいよ。	É melhor levar guarda-chuva.
+novo	A2	窓を閉めてもいいですか？	Posso fechar a janela?
+novo	A2	ここで写真を撮ってはいけません。	Não pode tirar foto aqui.
+novo	A2	宿題が終わったら遊びに行こう。	Quando terminar a lição, vamos passear.
+novo	A2	雨が降りそうですね。	Parece que vai chover, né?
+novo	A2	このケーキ、おいしそう！	Esse bolo parece gostoso!
+novo	A2	朝ご飯を食べないで出かけました。	Saí sem tomar café da manhã.
+novo	A2	音楽を聞きながら料理をします。	Eu cozinho ouvindo música.
+novo	A2	弟は私より背が高いです。	Meu irmão mais novo é mais alto do que eu.
+novo	A2	電車とバスとどちらが速いですか？	O que é mais rápido, o trem ou o ônibus?
+novo	A2	日本料理の中で何が一番好き？	De qual comida japonesa você mais gosta?
+novo	A2	友だちに本を借りました。	Peguei um livro emprestado com um amigo.
+novo	A2	母がセーターを送ってくれました。	Minha mãe me mandou um suéter.
+novo	A2	妹に漢字を教えてあげました。	Ensinei kanji para a minha irmã mais nova.
+novo	A2	先生に作文を直してもらいました。	O professor corrigiu a minha redação.
+novo	A2	もう少し大きい声で話してください。	Fale um pouco mais alto, por favor.
+novo	A2	明日は早く起きなければなりません。	Amanhã preciso acordar cedo.
+novo	A2	靴を脱がなくてもいいですよ。	Não precisa tirar o sapato.
+novo	A2	富士山に登ったことがありますか？	Você já subiu o monte Fuji?
+novo	A2	休みの日は掃除や買い物をします。	Nos dias de folga eu faço faxina e compras.
+novo	A2	部屋がきれいになりました。	O quarto ficou limpo.
+novo	A2	だんだん寒くなってきたね。	Está esfriando aos poucos, né?
+novo	A2	日本へ来てから一年になります。	Faz um ano que vim para o Japão.
+novo	A2	寝る前に歯をみがきなさい。	Escove os dentes antes de dormir.
+novo	A2	電気が消えていますよ。	A luz está apagada.
+novo	A2	ドアに鍵をかけましたか？	Você trancou a porta?
+novo	A2	財布をどこかに落としました。	Perdi a carteira em algum lugar.
+novo	A2	道に迷ってしまいました。	Acabei me perdendo.
+novo	A2	この漢字の読み方を教えてください。	Me ensine como se lê este kanji, por favor.
+novo	A2	熱があるので、今日は休みます。	Estou com febre, por isso hoje vou faltar.
+novo	A2	高いから買いませんでした。	Não comprei porque era caro.
+novo	A2	安いのに、とてもおいしいです。	É barato, mas é muito gostoso.
+novo	A2	時間があれば手伝います。	Se eu tiver tempo, ajudo.
+novo	A2	春になると花が咲きます。	Quando chega a primavera, as flores se abrem.
+novo	A2	次の角を左に曲がると、銀行があります。	Virando a próxima esquina à esquerda, tem um banco.
+novo	A2	来年、国へ帰ろうと思っています。	Estou pensando em voltar para o meu país no ano que vem.
+novo	A2	お酒はあまり飲めません。	Não consigo beber muito.
+novo	A2	ピアノが弾けるようになりたいです。	Quero aprender a tocar piano.
+novo	A2	この席、空いていますか？	Este lugar está livre?
+novo	A2	温かい飲み物はいかがですか？	Aceita uma bebida quente?
+novo	A2	何か冷たいものが飲みたいな。	Queria beber alguma coisa gelada.
+novo	A2	冷蔵庫に何もないよ。	Não tem nada na geladeira.
+novo	A2	だれかがドアをたたいています。	Tem alguém batendo na porta.
+novo	A2	どこかでお茶を飲みませんか？	Vamos tomar um chá em algum lugar?
+novo	A2	隣の部屋がうるさくて眠れません。	O quarto ao lado está barulhento e não consigo dormir.
+novo	A2	スープが熱すぎます。	A sopa está quente demais.
+novo	A2	昨日は食べすぎました。	Ontem eu comi demais.
+novo	A2	この道は夜、暗くて怖いです。	Esta rua à noite é escura e dá medo.
+novo	A2	荷物が重くて持てません。	A bagagem está pesada e não consigo carregar.
+novo	A2	会議はもう始まっています。	A reunião já começou.
+novo	A2	まだ予約していません。	Ainda não fiz a reserva.
+novo	A2	ちょうど今、着いたところです。	Acabei de chegar.
+novo	A2	仕事を始めたばかりです。	Comecei a trabalhar há pouco tempo.
+novo	A2	約束の時間に遅れてすみません。	Desculpe o atraso.
+novo	A2	この色は私に似合いますか？	Esta cor combina comigo?
+novo	A2	もう少し安いのはありませんか？	Não tem um pouco mais barato?
+novo	A2	このシャツ、着てみてもいいですか？	Posso experimentar esta camisa?
+novo	A2	お釣りが足りないんですけど。	O troco está faltando.
+novo	A2	祖母は毎朝、花に水をやります。	Minha avó rega as flores toda manhã.
+novo	A2	子どもに名前をつけました。	Demos um nome à criança.
+novo	A2	犬を散歩に連れて行きます。	Vou levar o cachorro para passear.
+novo	A2	髪を短く切りました。	Cortei o cabelo bem curto.
+novo	A2	頭が痛いなら、早く帰ったら？	Se está com dor de cabeça, por que não vai embora mais cedo?
+novo	A2	お風呂のお湯が出ません。	Não sai água quente no banho.
+novo	A2	自転車が壊れてしまいました。	A bicicleta quebrou.
+novo	A2	ごみは朝、出してください。	Coloque o lixo para fora de manhã.
+novo	A2	駅の前に新しいパン屋ができました。	Abriu uma padaria nova em frente à estação.
+novo	A2	この荷物を送りたいんですが。	Eu queria mandar este pacote.
+novo	A2	切手はどこで売っていますか？	Onde vendem selos?
+novo	A2	地図を見ても、よくわかりません。	Mesmo olhando o mapa, não entendo direito.
+novo	A2	いくら探しても見つかりません。	Por mais que eu procure, não acho.
+novo	A2	妹は歌うのが上手です。	Minha irmã mais nova canta bem.
+novo	A2	海で泳ぐのは気持ちがいい。	Nadar no mar é uma delícia.
+novo	A2	忘れないように書いておきます。	Vou deixar anotado para não esquecer.
+novo	A2	早く春が来るといいですね。	Tomara que a primavera chegue logo, né?
+novo	A2	電車で寝てしまって、乗り過ごしました。	Dormi no trem e passei da estação.
+novo	A2	お土産に何を買えばいいですか？	O que devo comprar de lembrança?
+novo	A2	みんなでお弁当を食べました。	Comemos marmita todos juntos.
+novo	A2	あの赤い屋根の家が私の家です。	Aquela casa de telhado vermelho é a minha.
+novo	B1	この薬は食後に飲むことになっています。	Este remédio deve ser tomado depois das refeições.
+novo	B1	来月、大阪に転勤することになりました。	Ficou decidido que vou ser transferido para Osaka no mês que vem.
+novo	B1	毎晩、日記をつけるようにしています。	Procuro escrever no diário toda noite.
+novo	B1	窓を開けたまま寝てしまった。	Dormi com a janela aberta.
+novo	B1	急に電気が消えて、びっくりしました。	A luz apagou de repente e eu levei um susto.
+novo	B1	先生にほめられて、うれしかった。	Fiquei feliz porque o professor me elogiou.
+novo	B1	電車の中で足を踏まれました。	Pisaram no meu pé no trem.
+novo	B1	子どもに野菜を食べさせるのは大変です。	É difícil fazer criança comer verdura.
+novo	B1	すみませんが、少し休ませてください。	Desculpe, me deixe descansar um pouco.
+novo	B1	天気予報によると、午後から晴れるそうです。	Segundo a previsão, o tempo vai abrir à tarde.
+novo	B1	彼は何も知らないようです。	Parece que ele não sabe de nada.
+novo	B1	隣の人は引っ越したみたいだね。	Parece que o vizinho se mudou, né?
+novo	B1	せっかく作ったのに、だれも食べてくれない。	Tive o trabalho de fazer e ninguém come.
+novo	B1	鍵は確かに机の上に置いたはずです。	Tenho certeza de que deixei a chave em cima da mesa.
+novo	B1	こんな時間に店が開いているわけがない。	Não tem como a loja estar aberta a esta hora.
+novo	B1	もっと早く言ってくれればよかったのに。	Você podia ter me falado antes!
+novo	B1	昨日、傘を持って来ればよかった。	Eu devia ter trazido o guarda-chuva ontem.
+novo	B1	暗くならないうちに帰りましょう。	Vamos voltar antes que escureça.
+novo	B1	説明を読めば読むほど、わからなくなる。	Quanto mais leio a explicação, menos entendo.
+novo	B1	初めて会った日のことを覚えていますか？	Você se lembra do dia em que nos conhecemos?
+novo	B1	最近、階段を上がるだけで疲れます。	Ultimamente fico cansado só de subir a escada.
+novo	B1	この機械は使い方が簡単なので、人気があります。	Esta máquina faz sucesso porque é fácil de usar.
+novo	B1	昨日習ったばかりなのに、もう忘れてしまった。	Aprendi ontem mesmo e já esqueci.
+novo	B1	宿題をしているところに、友だちが来た。	Eu estava fazendo a lição quando um amigo chegou.
+novo	B1	コンビニに行くついでに、手紙を出してくれる？	Já que você vai à loja de conveniência, pode mandar a carta?
+novo	B1	お忙しいところ、すみません。	Desculpe incomodar quando está ocupado.
+novo	B1	熱が下がるまで、外に出ないでください。	Não saia até a febre baixar.
+novo	B1	引っ越しの準備がなかなか進まない。	Os preparativos da mudança não andam.
+novo	B1	面接の前は、だれでも緊張するものです。	Todo mundo fica nervoso antes de uma entrevista.
+novo	B1	値段の割に、量が少ない気がする。	Acho que vem pouco pelo preço.
+novo	B1	会議が長引いて、昼ご飯を食べられなかった。	A reunião se estendeu e não consegui almoçar.
+novo	B1	電車が止まっているらしいよ。	Dizem que o trem está parado.
+novo	B1	落とした財布が、中身もそのままで戻ってきた。	A carteira que perdi voltou com tudo dentro.
+novo	B1	料理は苦手ですが、皿洗いなら任せてください。	Não sou bom na cozinha, mas a louça pode deixar comigo.
+novo	B1	何度もお願いしたのに、直してもらえなかった。	Pedi várias vezes, mas não consertaram.
+novo	B1	この町は、昔に比べて静かになりました。	Esta cidade ficou mais tranquila do que antigamente.
+novo	B1	荷物を預かってもらえますか？	Vocês podem guardar a minha bagagem?
+novo	B1	よかったら、私の席に座ってください。	Se quiser, sente-se no meu lugar.
+novo	B1	約束を忘れるなんて、あなたらしくないね。	Esquecer um compromisso não combina com você.
+novo	B1	夏休みは、祖父の畑を手伝うつもりです。	Nas férias de verão pretendo ajudar na horta do meu avô.
+novo	B1	猫が帰って来なくて、心配で眠れなかった。	O gato não voltou e eu não dormi de preocupação.
+novo	B1	地震のときは、すぐに火を消してください。	Em caso de terremoto, apague o fogo imediatamente.
+novo	B1	やってみないと、できるかどうかわからない。	Só tentando para saber se dá.
+novo	B1	週末は混むので、予約したほうがいいですよ。	No fim de semana lota, então é melhor reservar.
+novo	B1	静かにしないと、赤ちゃんが起きちゃうよ。	Se não fizer silêncio, o bebê vai acordar.
+novo	B1	息子は宿題もしないで、ゲームばかりしている。	Meu filho nem faz a lição, só fica no videogame.
+novo	B2	こちらに座ってお待ちいただけますか。	O senhor poderia aguardar sentado aqui?
+novo	B2	担当の者がまもなく参りますので、少々お待ちください。	A pessoa responsável já vem, aguarde um momento, por favor.
+novo	B2	お手数ですが、もう一度お電話をいただけますでしょうか。	Desculpe o incômodo, mas o senhor poderia ligar novamente?
+novo	B2	ご都合のよい日を教えていただけると助かります。	Ajudaria muito se o senhor me dissesse um dia conveniente.
+novo	B2	資料を拝見しましたが、一つ質問があります。	Vi o material e tenho uma pergunta.
+novo	B2	何かございましたら、いつでもご連絡ください。	Se precisar de algo, entre em contato a qualquer momento.
+novo	B2	引き受けた以上、最後までやるしかない。	Já que aceitei, só me resta ir até o fim.
+novo	B2	子どもの頃は、よく川で遊んだものだ。	Quando eu era criança, costumava brincar no rio.
+novo	B2	彼が時間どおりに来るとは思わなかった。	Eu não imaginava que ele fosse chegar na hora.
+novo	B2	慣れない仕事で、毎日が失敗の連続です。	Como não estou acostumado com o trabalho, erro todos os dias.
+novo	B2	雨にもかかわらず、大勢の人が集まった。	Apesar da chuva, muita gente apareceu.
+novo	B2	新しい駅ができたおかげで、通勤が楽になった。	Graças à estação nova, ficou mais fácil ir para o trabalho.
+novo	B2	私が確認しなかったせいで、皆に迷惑をかけた。	Por eu não ter conferido, causei transtorno a todos.
+novo	B2	値段はともかく、味は文句のつけようがない。	O preço é outra história, mas o sabor é irrepreensível.
+novo	B2	反対されればされるほど、やりたくなる性格だ。	Sou do tipo que, quanto mais é contrariado, mais quer fazer.
+novo	B2	言い訳をするくらいなら、早く謝ったほうがいい。	Em vez de dar desculpas, é melhor pedir perdão logo.
+novo	B2	締め切りに間に合うかどうかは、天気次第です。	Cumprir o prazo ou não depende do tempo.
+novo	B2	彼女は話を聞いているふりをしていただけだった。	Ela só estava fingindo que ouvia.
+novo	B2	部屋を片付けているうちに、古い手紙が出てきた。	Enquanto eu arrumava o quarto, apareceu uma carta antiga.
+novo	B2	何度説明しても、上司は首をかしげるばかりだった。	Por mais que eu explicasse, o chefe só inclinava a cabeça, sem entender.
+novo	B2	健康のために始めた散歩が、今では一番の楽しみだ。	A caminhada que comecei pela saúde hoje é o meu maior prazer.
+novo	B2	便利になった一方で、人と話す機会が減った。	Por um lado ficou prático, por outro diminuíram as chances de conversar.
+novo	B2	この店は、味だけでなく店員の態度もすばらしい。	Neste lugar, além da comida, o atendimento também é ótimo.
+novo	B2	電話に出ないということは、まだ寝ているのだろう。	Se não atende o telefone, deve estar dormindo ainda.
+novo	B2	一度約束したからには、守らないわけにはいかない。	Uma vez que prometi, não posso deixar de cumprir.
+novo	B2	留学してはじめて、家族のありがたさがわかった。	Só quando fui estudar fora entendi o valor da minha família.
+novo	B2	祖父は年を取るにつれて、無口になっていった。	À medida que envelhecia, meu avô foi ficando calado.
+novo	B2	今さら後悔したところで、どうにもならない。	Não adianta nada se arrepender agora.
+novo	B2	あんなに練習したのだから、きっと大丈夫だよ。	Você treinou tanto que com certeza vai dar certo.
+novo	B2	急がないと、最後の一つが売り切れてしまいますよ。	Se não correr, o último vai acabar.
+novo	B2	会社を辞めようか辞めまいか、ずっと迷っている。	Estou há tempos em dúvida se saio ou não da empresa.
+novo	B2	荷物が届き次第、こちらからご連絡いたします。	Assim que a encomenda chegar, nós entraremos em contato.
+novo	B2	あの二人は、会えばけんかばかりしている。	Aqueles dois, quando se encontram, só brigam.
+novo	B2	熱があるのに仕事に行くなんて、無理をしすぎだ。	Ir trabalhar com febre já é abusar demais.
+novo	B2	どんなに忙しくても、朝食だけは抜かないことにしている。	Por mais ocupado que eu esteja, faço questão de não pular o café da manhã.
+novo	B2	説明書を読まずに組み立てたら、部品が余ってしまった。	Montei sem ler o manual e sobraram peças.
+novo	B2	隣の工事の音がうるさくて、電話の声が聞き取れない。	A obra ao lado faz tanto barulho que não consigo entender o telefone.
+novo	B2	予定より早く着いたので、駅の周りを歩いてみた。	Como cheguei antes do previsto, dei uma volta perto da estação.
+novo	B2	彼は自分の失敗を、いつも人のせいにする。	Ele sempre põe a culpa dos próprios erros nos outros.
+novo	B2	冷めないうちに、どうぞ召し上がってください。	Por favor, sirva-se antes que esfrie.
+novo	B2	子どもが寝ている間に、買い物を済ませておいた。	Aproveitei que a criança dormia e deixei as compras feitas.
+novo	B2	知らない町で道を聞くのは、少し勇気がいる。	Pedir informação numa cidade desconhecida exige um pouco de coragem.
+novo	B2	祭りの準備は、住民が交代で行うことになっている。	Os preparativos da festa são feitos em revezamento pelos moradores.
+novo	B2	この問題は、簡単そうに見えて意外と難しい。	Este problema parece fácil, mas é mais difícil do que se imagina.
+novo	B2	最初は反対していた父も、最後には認めてくれた。	Até meu pai, que no começo era contra, acabou aceitando.
+novo	B2	雪で電車が遅れたため、会議に間に合わなかった。	O trem atrasou por causa da neve e não cheguei a tempo para a reunião.
+novo	B2	申し訳ありませんが、その日は先約がございます。	Sinto muito, mas nesse dia já tenho um compromisso.
+novo	B2	字が小さすぎて、眼鏡がないと読めません。	A letra é tão pequena que sem óculos não consigo ler.
+novo	B2	頼まれると断れないのが、私の悪いところです。	Meu defeito é não conseguir dizer não quando me pedem algo.
+novo	B2	昔の写真を見ると、つい時間を忘れてしまう。	Quando olho fotos antigas, acabo esquecendo da hora.
+novo	B2	窓際の席は、冬になると驚くほど寒い。	No inverno, o lugar perto da janela fica surpreendentemente frio.
+novo	B2	健康診断の結果が届いたが、怖くて開けられない。	Chegou o resultado dos exames, mas estou com medo de abrir.
+novo	B2	店を継ぐ人がいなくて、来月で閉めるそうだ。	Dizem que, sem ninguém para assumir a loja, ela fecha no mês que vem.
+novo	B2	計画を立てるのは好きだが、続けるのは苦手だ。	Gosto de fazer planos, mas tenho dificuldade em mantê-los.
+novo	B2	相手の立場になって考えてみてはどうでしょうか。	Que tal tentar se colocar no lugar da outra pessoa?
+novo	B2	泣いている子を見て、放っておけなかった。	Vi a criança chorando e não consegui deixar para lá.
+novo	B2	昨日の電話は、いったい何だったのだろう。	O que será que foi aquele telefonema de ontem?
+novo	B2	何を着て行けばいいか、朝から悩んでいる。	Desde cedo estou em dúvida sobre que roupa usar.
+novo	B2	この川は、かつて泳げるほどきれいだったという。	Dizem que este rio já foi tão limpo que dava para nadar.
+novo	B2	手伝ってもらったお礼に、夕食をごちそうした。	Paguei o jantar em agradecimento pela ajuda.
+novo	B2	彼の話は長いわりに、中身がほとんどない。	A fala dele é comprida, mas quase não tem conteúdo.
+novo	B2	犬を飼うなら、毎日の散歩を覚悟しなさい。	Se vai ter cachorro, esteja pronto para passear todo dia.
+novo	B2	新しい上司とは、どうも気が合いそうにない。	Pelo jeito não vou me dar bem com o novo chefe.
+novo	B2	間違いに気づいたときには、もう送信していた。	Quando percebi o erro, já tinha enviado.
+novo	B2	母の料理をまねしてみたが、同じ味にならない。	Tentei imitar a comida da minha mãe, mas não fica com o mesmo sabor.
+novo	B2	試合に負けたとはいえ、内容は悪くなかった。	Perdemos o jogo, mas não jogamos mal.
+novo	B2	財布を忘れて、会計のときに恥ずかしい思いをした。	Esqueci a carteira e passei vergonha na hora de pagar.
+novo	B2	息子が一人暮らしを始めて、家が急に広く感じる。	Meu filho foi morar sozinho e a casa de repente parece grande.
+novo	B2	だれに聞いたのかと聞かれて、答えに困った。	Perguntaram quem tinha me contado, e eu não soube responder.
+novo	B2	大雨の恐れがあるので、早めにお帰りください。	Há risco de chuva forte, por isso voltem para casa mais cedo.
+novo	B2	一人で悩まずに、もっと周りに頼ってもいいんだよ。	Não sofra sozinho, você pode contar mais com as pessoas à sua volta.
+novo	B2	言われなければ、間違いに気づかないところだった。	Se não me avisassem, eu quase não teria percebido o erro.
+novo	B2	思ったより安く買えて、少し得をした気分だ。	Paguei menos do que esperava e fiquei com a sensação de ter saído ganhando.
+novo	B2	返事が遅くなりまして、大変申し訳ございません。	Peço desculpas pela demora em responder.

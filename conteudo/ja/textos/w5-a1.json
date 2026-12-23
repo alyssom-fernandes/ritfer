@@ -20,7 +20,7 @@
    {
     "f": [
      [
-      "静岡のおでん屋は、黒いスープです。",
+      "静岡のおでん屋は、つゆが黒いです。",
       "A casa de oden de Shizuoka tem um caldo preto."
      ],
      [
@@ -489,11 +489,11 @@
     "q": "泰造",
     "f": [
      [
-      "花、今どこですか。",
+      "花、今どこ？",
       "Hana, onde você está agora?"
      ],
      [
-      "約束は4時ですよ。",
+      "約束は4時だよ。",
       "O combinado é às quatro."
      ]
     ]
@@ -502,15 +502,15 @@
     "q": "花",
     "f": [
      [
-      "おじいちゃん、約束は4日の7時です。",
+      "おじいちゃん、約束は4日の7時だよ。",
       "Vô, o combinado é dia quatro, às sete."
      ],
      [
-      "今日は4日です。",
+      "今日は4日。",
       "Hoje é dia quatro."
      ],
      [
-      "今はまだ4時20分です。",
+      "今はまだ4時20分。",
       "E agora ainda são 4h20."
      ]
     ]
@@ -519,7 +519,7 @@
     "q": "泰造",
     "f": [
      [
-      "ああ、まだまだですね。",
+      "ああ、まだまだだね。",
       "Ah, então ainda falta um tempão."
      ]
     ]
@@ -528,11 +528,11 @@
     "q": "花",
     "f": [
      [
-      "じゃあ、今行きます。",
+      "じゃあ、今行くね。",
       "Então eu vou agora."
      ],
      [
-      "一緒にラーメンを食べませんか。",
+      "一緒にラーメン、食べない？",
       "Vamos comer um lámen juntos?"
      ]
     ]
@@ -769,7 +769,7 @@
       "Tem 2000 ienes em cima da mesa."
      ],
      [
-      "おばあちゃんは3個、私とあなたは2個ずつです。",
+      "おばあちゃんは3個、私と大地は2個ずつです。",
       "Três para a vovó, dois para mim e dois para você."
      ],
      [
@@ -1315,11 +1315,11 @@
       "O caminho ficou limpo."
      ],
      [
-      "でも、空からまた雪が来ます。",
+      "でも、空からまた雪が降ってきます。",
       "Mas do céu vem neve de novo."
      ],
      [
-      "たくさん来ます。",
+      "たくさん降ります。",
       "Muita."
      ]
     ]
@@ -1600,7 +1600,7 @@
       "Chove em Tachikawa."
      ],
      [
-      "晴彦さんはまた天気を見ます。",
+      "晴彦さんはまた天気予報を見ます。",
       "O Haruhiko olha a previsão de novo."
      ]
     ]
@@ -1609,11 +1609,11 @@
     "q": "晴彦",
     "f": [
      [
-      "るり、午後は晴れです。",
+      "るり、午後は晴れだよ。",
       "Ruri, de tarde vai fazer sol."
      ],
      [
-      "公園は午後に行きましょう。",
+      "公園は午後ね。",
       "A gente vai ao parque de tarde."
      ]
     ]
@@ -1638,7 +1638,7 @@
     "q": "晴彦",
     "f": [
      [
-      "スマホは「晴れ」ですよ。",
+      "スマホは「晴れ」だよ。",
       "No celular está dando sol."
      ]
     ]
@@ -1647,7 +1647,7 @@
     "q": "るり",
     "f": [
      [
-      "お父さん、窓を見てください。",
+      "お父さん、窓を見て。",
       "Pai, olhe a janela."
      ]
     ]
@@ -1664,11 +1664,11 @@
     "q": "るり",
     "f": [
      [
-      "雨の公園へ行きませんか。",
+      "雨の公園、行かない？",
       "Vamos ao parque na chuva?"
      ],
      [
-      "かえるがたくさんいますよ。",
+      "かえるがたくさんいるよ。",
       "Tem um monte de sapo."
      ]
     ]
@@ -1676,8 +1676,8 @@
   ],
   "palavras": [
    {
-    "t": "天気",
-    "pt": "o tempo"
+    "t": "天気予報",
+    "pt": "previsão do tempo"
    },
    {
     "t": "晴れ",
@@ -1781,7 +1781,7 @@
       "Espera duas."
      ],
      [
-      "雪は来ません。",
+      "雪は降りません。",
       "A neve não vem."
      ],
      [
@@ -1789,7 +1789,7 @@
       "A pessoa ao lado diz:"
      ],
      [
-      "「みかん、どうぞ。」",
+      "「みかん、どうぞ」",
       "“Aceita uma mikan?”"
      ],
      [
@@ -1925,8 +1925,8 @@
       "Ah, e na estrada da serra tem vaca."
      ],
      [
-      "そのとき、車は待ちます。",
-      "Aí o carro espera."
+      "車は牛を待ちます。",
+      "O carro espera a vaca passar."
      ],
      [
       "牛は急ぎません。",

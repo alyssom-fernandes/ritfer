@@ -7,12 +7,13 @@
   import { ehLingua, type IdLingua } from "../../src/lib/lingua/linguas";
   import type { ApoioLingua, Nivel, Proprio as Ficha } from "../../src/lib/lingua/conteudo";
   import amostras from "./amostras";
+  import cortesJa from "./cortes-ja.json";
 
   const escritos = import.meta.glob<Ficha>("../../../conteudo/*/proprios/*.json", { import: "default" });
   const q = new URLSearchParams(location.search), pedida = q.get("l");
   const l: IdLingua = ehLingua(pedida) ? pedida : "es";
   lingua.trocar(l);
-  const ap: ApoioLingua = { l, cortes: l === "ja" ? amostras.cortes : null, leituraDe: () => undefined };
+  const ap: ApoioLingua = { l, cortes: l === "ja" ? { ...cortesJa, ...amostras.cortes } : null, leituraDe: () => undefined };
   let p = $state.raw<Ficha | null>(null), so = $state.raw<string[] | undefined>(q.get("so")?.split(",")), vez = $state(0), estado = $state("");
   const vistos = {}, respostas: unknown[] = [];
   async function abrir(ex: string, itens?: string[]) {

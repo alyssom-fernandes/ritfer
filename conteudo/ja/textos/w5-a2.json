@@ -409,7 +409,7 @@
       "Isso, cada uma tem um número pintado."
      ],
      [
-      "お城の壁の石で、直すのを待っています。",
+      "お城の石垣の石で、直すのを待っています。",
       "São pedras da muralha, esperando o conserto."
      ],
      [
@@ -430,7 +430,7 @@
       "Vou ensinar esse caminho a uma amiga."
      ],
      [
-      "来年来ると言っていたから。",
+      "来年来ると言っていたので。",
       "Ela disse que vem no ano que vem."
      ]
     ]
@@ -443,11 +443,11 @@
       "Ih, aí complica."
      ],
      [
-      "石は毎月、少しずつ壁に帰っていくんです。",
+      "石は毎月、少しずつ石垣に戻っていくんです。",
       "Todo mês algumas pedras voltam para a muralha."
      ],
      [
-      "来年、「200」はもう壁の中かもしれませんよ。",
+      "来年、「200」はもう石垣の中かもしれませんよ。",
       "No ano que vem a “200” talvez já esteja lá em cima."
      ]
     ]
@@ -471,8 +471,8 @@
     "pt": "consertar"
    },
    {
-    "t": "壁",
-    "pt": "muralha"
+    "t": "石垣",
+    "pt": "muralha de pedra"
    }
   ],
   "perguntas": [
@@ -603,7 +603,7 @@
       "Olha, esta é a minha pousada."
      ],
      [
-      "出てから30分も、帰り道を探していたの。",
+      "出てから30分も、帰り道を探していたんです。",
       "Fazia meia hora que eu procurava o caminho de volta."
      ]
     ]
@@ -709,7 +709,7 @@
      ],
      [
       "30分歩いた。それでも花はない。",
-      "Vinte, trinta minutos de caminhada, e nada de flor."
+      "Andou meia hora, e nada de flor."
      ],
      [
       "実は、和樹が出たのは南口だった。",
@@ -817,7 +817,7 @@
     "f": [
      [
       "奈緒へ、おばあちゃんの家までの道を書くね。",
-      "Vou te escrever o caminho até a casa da vó."
+      "Para a Nao: vou te escrever o caminho até a casa da vó."
      ],
      [
       "バスは「神社前」で降りて。",
@@ -848,7 +848,7 @@
       "O vô vai ficar na esquina levantando uma pá comprida."
      ],
      [
-      "それが目印です。",
+      "それが目印ね。",
       "Essa é a referência."
      ],
      [
@@ -856,11 +856,11 @@
       "P.S."
      ],
      [
-      "おじいちゃんは、もう外に立っています。",
+      "おじいちゃんは、もう外に立ってるの。",
       "O vô já está lá fora."
      ],
      [
-      "まだ朝の8時で、あなたのバスは午後3時なんだけど。",
+      "まだ朝の8時で、奈緒のバスは午後3時なんだけど。",
       "São oito da manhã, e o seu ônibus é só às três da tarde."
      ]
     ]
@@ -1086,11 +1086,11 @@
       "Na quarta, o senhor da loja saiu."
      ],
      [
-      "住所を見せたとき、おじいさんは急に歌い始めた。",
+      "住所を見せると、おじいさんは急に歌い始めた。",
       "Quando mostrei o endereço, ele de repente começou a cantar."
      ],
      [
-      "京都の子どもは、この歌で通りの名前を覚えると言う。",
+      "京都の子どもは、この歌で通りの名前を覚えるそうだ。",
       "Diz que é com essa música que as crianças daqui decoram o nome das ruas."
      ],
      [
@@ -1601,7 +1601,7 @@
     "q": "宏",
     "f": [
      [
-      "えっ、でも、このお金はどうやって返しますか。",
+      "えっ、でも、このお金はどうやって返せばいいですか。",
       "Nossa, mas como eu devolvo?"
      ],
      [
@@ -1615,7 +1615,7 @@
     "f": [
      [
       "私は毎週火曜日、この電車で病院の友だちに会いに行くの。",
-      "Toda terça eu pego este bonde para visitar uma amiga."
+      "Toda terça eu pego este bonde para visitar uma amiga no hospital."
      ],
      [
       "次に熊本に来るときは、火曜日に乗ってください。",
@@ -1642,7 +1642,7 @@
     "pt": "troca de dinheiro"
    },
    {
-    "t": "返しますか",
+    "t": "返せば",
     "pt": "devolver"
    }
   ],
@@ -1749,7 +1749,7 @@
     "f": [
      [
       "大地は前から撮って、横から撮った。",
-      "O Daichi filmou de frente e de lado."
+      "O Daichi fotografou de frente e de lado."
      ],
      [
       "それから、長いビデオも撮った。",
@@ -1774,7 +1774,7 @@
      ],
      [
       "反対からも撮りたい人は、今がいいですよ。",
-      "Quem quiser filmar do outro lado também, a hora é agora."
+      "Quem quiser fotografar do outro lado também, a hora é agora."
      ]
     ]
    }
@@ -2033,7 +2033,7 @@
       "Ganhei oito ao todo."
      ],
      [
-      "お土産はみかんです。",
+      "お土産はみかんだよ。",
       "Vou levar mikan de presente."
      ],
      [

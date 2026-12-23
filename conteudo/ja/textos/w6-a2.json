@@ -1,18 +1,2562 @@
 [
-{"id":"viagem-a2-01","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"dialogo","titulo":"マンゴー1個","titulo_pt":"Uma manga só","lugar":"那覇","nomes":["竜也"],"vozes":{"係の人":"f","竜也":"m"},"paragrafos":[{"f":[["竜也さんは台湾から那覇の空港に着きました。","Tatsuya desembarcou no aeroporto de Naha, vindo de Taiwan."]]},{"q":"係の人","f":[["果物や肉は持っていますか。","O senhor está trazendo fruta ou carne?"]]},{"q":"竜也","f":[["お菓子だけです。","Só doces."],["あ、マンゴーが1個あります。","Ah, tem uma manga."]]},{"q":"係の人","f":[["申し訳ございません。","Sinto muitíssimo."],["生のマンゴーは、日本に持って入ってはいけないことになっております。","Manga fresca não pode entrar no Japão."]]},{"q":"竜也","f":[["これ、すごく高かったんです。","É que ela foi caríssima."],["じゃあ、ここで食べてもいいですか。","Posso comer aqui mesmo, então?"]]},{"q":"係の人","f":[["ここで食べてはいけません。","Aqui não pode comer."],["こちらの箱に入れてください。","Coloque nesta caixa, por favor."]]},{"q":"竜也","f":[["母へのおみやげだったんですけど……。","Era o presente da minha mãe…"]]},{"f":[["竜也さんは箱の前で、もう一度マンゴーのにおいをかぎました。","Diante da caixa, Tatsuya deu mais uma cheirada na manga."],["それから、空港の店で沖縄のマンゴーを買いました。","Depois comprou uma manga de Okinawa na loja do aeroporto."]]}],"palavras":[{"t":"着きました","pt":"chegou, desembarcou"},{"t":"果物","pt":"fruta"},{"t":"生","pt":"fresco, cru"},{"t":"箱","pt":"caixa"},{"t":"におい","pt":"cheiro"},{"t":"おみやげ","pt":"lembrança de viagem"}],"perguntas":[{"tipo":"assunto","q":"Onde a conversa acontece?","o":["Numa frutaria de Taiwan","No controle de chegada do aeroporto","No balcão de um hotel"],"c":1,"onde":0},{"tipo":"detalhe","q":"O que não pode entrar?","o":["A manga fresca","Os doces","A carne enlatada"],"c":0,"onde":5},{"tipo":"conclusao","q":"O que Tatsuya faz para não voltar sem manga?","o":["Come a dele escondido","Pede que mandem pelo correio","Compra uma de Okinawa no aeroporto"],"c":2,"onde":12}]},
-{"id":"viagem-a2-02","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"dialogo","titulo":"来月の予約","titulo_pt":"A reserva do mês que vem","lugar":"日光","nomes":["信夫"],"vozes":{"フロント":"f","信夫":"m"},"paragrafos":[{"q":"信夫","f":[["すみません、今日から1泊で予約した山口信夫です。","Boa noite, sou Nobuo Yamaguchi, reservei uma noite a partir de hoje."]]},{"q":"フロント","f":[["山口様ですね。","Senhor Yamaguchi."],["少々お待ちください。","Um momento, por favor."],["……お客様のご予約は、来月の14日でございます。","… A sua reserva é para o dia 14 do mês que vem."]]},{"q":"信夫","f":[["えっ！","Quê?!"],["今月の14日じゃないんですか。","Não é dia 14 deste mês?"],["今日はもう部屋がありませんか。","Não tem mais quarto para hoje?"]]},{"q":"フロント","f":[["3階に1部屋ございます。","Temos um no terceiro andar."],["ただし、お風呂がこわれておりまして、1,000円お安くなります。","Só que o banheiro está com defeito, então fica 1.000 ienes mais barato."]]},{"q":"信夫","f":[["お風呂はどうすればいいですか。","E o banho, como faço?"]]},{"q":"フロント","f":[["1階の大浴場をお使いください。","Use o banho coletivo no térreo."],["温泉でございます。","É água termal."]]},{"q":"信夫","f":[["じゃあ、こっちのほうがいいです。","Então assim é até melhor."]]},{"f":[["次の朝、信夫さんはフロントで言いました。","Na manhã seguinte, Nobuo disse na recepção:"]]},{"q":"信夫","f":[["来月の予約は、そのままでお願いします。","Deixe a reserva do mês que vem como está, por favor."]]}],"palavras":[{"t":"予約","pt":"reserva"},{"t":"泊","pt":"diária, noite"},{"t":"階","pt":"andar"},{"t":"大浴場","pt":"banho coletivo"},{"t":"安く","pt":"mais barato"}],"perguntas":[{"tipo":"assunto","q":"Qual foi o problema na chegada?","o":["O hotel perdeu o nome dele","O preço tinha subido","A reserva era para outro mês"],"c":2,"onde":3},{"tipo":"detalhe","q":"O que o quarto disponível tem de errado?","o":["Uma janela que não fecha","O banheiro com defeito","Fica sem cama"],"c":1,"onde":8},{"tipo":"conclusao","q":"Por que ele não cancela a outra reserva?","o":["Gostou e quer voltar","Não consegue o dinheiro de volta","A recepção não permite"],"c":0,"onde":14}]},
-{"id":"viagem-a2-03","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"dialogo","titulo":"肉を食べない客","titulo_pt":"O hóspede que não quer carne","lugar":"高山","nomes":["悟"],"vozes":{"宿の人":"f","悟":"m"},"paragrafos":[{"q":"宿の人","f":[["お電話ありがとうございます。山の宿でございます。","Pousada Yama, obrigada por ligar."]]},{"q":"悟","f":[["来週の土曜日に2名で泊まりたいんですが、部屋はありますか。","Queria me hospedar no sábado que vem, duas pessoas. Tem quarto?"]]},{"q":"宿の人","f":[["はい、ございます。","Temos, sim."],["夕食はどうなさいますか。","E o jantar, como vai querer?"]]},{"q":"悟","f":[["お願いします。","Quero."],["ただ、私は肉を食べないんです。","Só que eu não como carne."]]},{"q":"宿の人","f":[["お客様、うちは飛騨牛の宿でございますが……。","Senhor, a nossa pousada é famosa pela carne de Hida…"]]},{"q":"悟","f":[["知っています。","Eu sei."],["妻がどうしても食べたいと言うので。","Minha mulher disse que precisa comer isso."]]},{"q":"宿の人","f":[["では、お客様には山菜と豆腐の料理をご用意いたします。","Então preparamos para o senhor um prato de brotos da montanha e tofu."]]},{"q":"悟","f":[["よかった。","Que ótimo."],["それで、料金は安くなりますか。","E o preço fica mais baixo?"]]},{"q":"宿の人","f":[["同じでございます。","É o mesmo."],["お肉は奥様に2人分お出ししますか。","Sirvo as duas porções de carne para a sua esposa?"]]},{"q":"悟","f":[["ぜひそうしてください。","Faça isso, por favor."],["妻には内緒にしておきます。","Para ela eu não conto nada."]]}],"palavras":[{"t":"宿","pt":"pousada"},{"t":"夕食","pt":"jantar"},{"t":"山菜","pt":"brotos silvestres"},{"t":"料金","pt":"preço da diária"},{"t":"奥様","pt":"a esposa do senhor"}],"perguntas":[{"tipo":"assunto","q":"Para que Satoru telefona?","o":["Para reservar um quarto","Para comprar carne de Hida","Para pedir uma receita de tofu"],"c":0,"onde":1},{"tipo":"detalhe","q":"Por que escolheram aquela pousada?","o":["Ele gosta de brotos da montanha","É a mais barata da cidade","A mulher quer comer a carne"],"c":2,"onde":8},{"tipo":"conclusao","q":"Como fica o jantar combinado?","o":["Os dois comem só tofu","Ela come a carne dos dois","Ele paga menos e come carne"],"c":1,"onde":13}]},
-{"id":"viagem-a2-04","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"cena","titulo":"お城が見える部屋","titulo_pt":"Quarto com vista para o castelo","lugar":"姫路","nomes":["諒"],"vozes":{"フロント":"m","諒":"m"},"paragrafos":[{"f":[["諒さんは、2,000円多く払って、お城が見える部屋を予約しました。","Ryo pagou 2.000 ienes a mais para reservar um quarto com vista para o castelo."],["8階の部屋に入って、すぐにカーテンを開けました。","Entrou no quarto, no oitavo andar, e foi logo abrindo a cortina."]]},{"f":[["大きいビルと、ビルの間に、白い屋根が少し見えます。","Entre um prédio grande e outro aparece um pedacinho de telhado branco."]]},{"q":"諒","f":[["もしもし、お城が見える部屋を予約したんですが。","Alô, eu reservei um quarto com vista para o castelo."]]},{"q":"フロント","f":[["はい、窓の右のほうをご覧ください。","Pois não. Queira olhar para o lado direito da janela."],["いすの上に立ってみてください。","Experimente subir na cadeira."]]},{"q":"諒","f":[["いすに立たなければならないんですか。","Eu tenho que subir numa cadeira?"]]},{"q":"フロント","f":[["申し訳ございません。","Mil desculpas."],["実は、1階のロビーからがいちばんよく見えます。","Na verdade, o melhor lugar para ver é o saguão, no térreo."]]},{"f":[["その夜、諒さんはロビーのソファで、光るお城を見ながらお弁当を食べました。","Naquela noite, Ryo jantou sua marmita no sofá do saguão, olhando o castelo iluminado."],["そこは、だれでも無料でした。","E ali era de graça para qualquer um."]]}],"palavras":[{"t":"払って","pt":"pagando"},{"t":"屋根","pt":"telhado"},{"t":"ご覧ください","pt":"queira olhar"},{"t":"無料","pt":"de graça"},{"t":"光る","pt":"iluminado"}],"perguntas":[{"tipo":"assunto","q":"O que Ryo queria do quarto?","o":["Ficar num andar baixo","Ver o castelo da janela","Ter um sofá para dormir"],"c":1,"onde":0},{"tipo":"detalhe","q":"O que o recepcionista sugere por telefone?","o":["Subir na cadeira","Trocar de hotel","Abrir a outra cortina"],"c":0,"onde":5},{"tipo":"conclusao","q":"O que há de irônico no fim?","o":["O castelo estava apagado naquela noite","O quarto ficou mais barato depois","A melhor vista era de graça, no saguão"],"c":2,"onde":10}]},
-{"id":"viagem-a2-05","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"relato","titulo":"寝ないで行くつもりだった","titulo_pt":"Ele não ia pregar o olho","lugar":"出雲","nomes":["文雄"],"vozes":{"そうじの人":"m"},"paragrafos":[{"f":[["文雄さんは70歳になって、初めて寝台列車の切符を買いました。","Aos setenta anos, Fumio comprou pela primeira vez uma passagem de trem-leito."],["東京から出雲まで、12時間ぐらいです。","De Tóquio a Izumo são umas doze horas."]]},{"f":[["「寝ないで、ずっと外を見るつもりだ」と、娘に言いました。","“Não vou dormir, vou olhar lá fora o tempo todo”, disse à filha."],["お弁当を2つと、双眼鏡を持っていきました。","Levou duas marmitas e um binóculo."]]},{"f":[["列車が出てから、すぐにお弁当を1つ食べました。","Mal o trem partiu, comeu uma."],["外は暗くて、何も見えませんでした。","Lá fora estava escuro e não se via nada."],["ベッドは思ったよりやわらかかったです。","A cama era mais macia do que ele imaginava."]]},{"f":[["目が覚めたとき、そうじの人が前に立っていました。","Quando acordou, o faxineiro estava parado na frente dele."]]},{"q":"そうじの人","f":[["お客様、終点の出雲市でございます。","Senhor, chegamos a Izumo, ponto final."]]},{"f":[["2つ目のお弁当は、出雲の駅のベンチで食べました。","A segunda marmita ele comeu num banco da estação."],["娘には「海がきれいだった」とメールしました。","E escreveu para a filha: “O mar estava lindo”."]]}],"palavras":[{"t":"寝台列車","pt":"trem-leito"},{"t":"切符","pt":"passagem"},{"t":"双眼鏡","pt":"binóculo"},{"t":"終点","pt":"ponto final"},{"t":"目が覚めた","pt":"acordou"},{"t":"娘","pt":"filha"}],"perguntas":[{"tipo":"assunto","q":"Que novidade Fumio experimenta?","o":["Vender marmitas na estação","Morar perto do mar","Viajar de trem-leito"],"c":2,"onde":0},{"tipo":"detalhe","q":"Qual era o plano dele?","o":["Dormir desde a partida","Passar a noite olhando a paisagem","Ler até chegar"],"c":1,"onde":2},{"tipo":"conclusao","q":"O que se percebe da mensagem para a filha?","o":["Ele inventou que viu o mar","A filha estava com ele no trem","Ele voltou de avião no mesmo dia"],"c":0,"onde":10}]},
-{"id":"viagem-a2-06","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"carta","titulo":"遅いチェックイン","titulo_pt":"Chegada tarde da noite","lugar":"長崎","nomes":["貴子"],"vozes":{},"paragrafos":[{"f":[["山の上ホテル様","Ao Hotel Yama-no-Ue."],["10月3日から2泊、3名で予約している中村貴子です。","Sou Takako Nakamura e tenho reserva para três pessoas, duas noites, a partir de 3 de outubro."]]},{"f":[["飛行機の時間が変わったので、長崎に着くのは夜11時ごろになります。","O horário do voo mudou e só vamos chegar a Nagasaki lá pelas onze da noite."],["遅くなっても、チェックインできますか。","Mesmo tarde assim dá para fazer o check-in?"]]},{"f":[["それから、父はベッドから落ちたことがあるので、布団を1組お願いしたいです。","Além disso, meu pai já caiu da cama uma vez, então eu queria pedir um futon."]]},{"f":[["もう一つ、お願いがあります。","E tem mais um pedido."],["できれば、いちばん端の部屋にしてください。","Se possível, coloquem a gente no quarto da ponta."],["父のいびきは、とても大きいです。","O ronco do meu pai é muito alto."],["父には言わないでください。","Por favor, não contem a ele."]]},{"f":[["よろしくお願いいたします。","Desde já agradeço."]]}],"palavras":[{"t":"飛行機","pt":"avião"},{"t":"布団","pt":"colchão japonês no chão"},{"t":"組","pt":"jogo, conjunto"},{"t":"端","pt":"ponta, canto"},{"t":"いびき","pt":"ronco"}],"perguntas":[{"tipo":"assunto","q":"Para que serve a carta?","o":["Para combinar detalhes da estadia","Para cancelar a viagem da família","Para reclamar do horário do voo"],"c":0,"onde":1},{"tipo":"detalhe","q":"Por que pedem um futon?","o":["O quarto não tem camas","Takako prefere dormir no chão","O pai já caiu de uma cama"],"c":2,"onde":4},{"tipo":"conclusao","q":"Por que ela quer o quarto da ponta?","o":["Para ver melhor a cidade","Para o ronco incomodar menos gente","Para o pai não precisar de escada"],"c":1,"onde":7}]},
-{"id":"viagem-a2-07","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"aviso","titulo":"大浴場のお湯について","titulo_pt":"Sobre a água do banho","lugar":"帯広","nomes":[],"vozes":{},"paragrafos":[{"f":[["ご宿泊のお客様へ","Prezados hóspedes,"],["当ホテルの大浴場は、「モール温泉」です。","o banho coletivo do nosso hotel é de água “moor”, uma terma de origem vegetal."]]},{"f":[["お湯はお茶のような茶色ですが、よごれているのではありません。","A água é marrom como chá, mas não está suja."],["昔の植物の色です。","É a cor de plantas muito antigas."],["入ると、肌がつるつるになります。","Quem entra sai com a pele lisinha."]]},{"f":[["白いタオルは、お湯に入れないでください。","Não mergulhe toalha branca na água."],["大浴場は朝6時から夜12時までです。","O banho funciona das seis da manhã à meia-noite."]]},{"f":[["お湯から出たあとは、水をたくさん飲んでください。","Depois do banho, beba bastante água."]]},{"f":[["「お湯がよごれている」というお電話は、フロントになさらなくても大丈夫です。","Não é preciso ligar para a recepção avisando que a água está suja."],["先週は5回ありました。","Semana passada foram cinco ligações."],["そのうち3回は、同じお客様でした。","Três delas do mesmo hóspede."]]}],"palavras":[{"t":"茶色","pt":"marrom"},{"t":"よごれている","pt":"está suja"},{"t":"植物","pt":"plantas"},{"t":"肌","pt":"pele"},{"t":"当ホテル","pt":"o nosso hotel"}],"perguntas":[{"tipo":"assunto","q":"De que trata o aviso?","o":["De uma reforma no banho","Da água escura do banho","Do preço das toalhas"],"c":1,"onde":1},{"tipo":"detalhe","q":"De onde vem a cor?","o":["De plantas antigas","De folhas de chá","Do encanamento velho"],"c":0,"onde":3},{"tipo":"conclusao","q":"O que o número de ligações deixa claro?","o":["A água estava mesmo suja","O telefone da recepção não funciona","Houve um hóspede que não se convenceu"],"c":2,"onde":10}]},
-{"id":"viagem-a2-08","nivel":"A2","tema":"viagem-e-cultura","capacidade":"viagem","genero":"diario","titulo":"台風の日","titulo_pt":"Dia de tufão","lugar":"那覇","nomes":[],"vozes":{},"paragrafos":[{"f":[["9月12日、雨と強い風。","12 de setembro, chuva e vento forte."],["台風で、帰りの飛行機がなくなった。","Por causa do tufão, meu voo de volta foi cancelado."]]},{"f":[["空港の窓口には、長い列ができていた。","No balcão do aeroporto tinha uma fila enorme."],["1時間待って、あさっての席をもらった。","Esperei uma hora e me deram lugar para depois de amanhã."]]},{"f":[["ホテルに戻ったとき、フロントの人が「同じ部屋にもう1泊できますよ」と言ってくれた。","Voltei ao hotel e o rapaz da recepção disse: “Pode ficar mais uma noite no mesmo quarto”."],["しかも、台風の日は少し安いそうだ。","E parece que em dia de tufão sai mais em conta."]]},{"f":[["会社に電話して、課長にあやまった。","Liguei para o trabalho e pedi desculpas ao chefe."],["とても困っている声を出した。","Fiz voz de quem está num aperto danado."]]},{"f":[["それから、コンビニでアイスを買って、窓から雨を見た。","Depois comprei sorvete na loja de conveniência e fiquei vendo a chuva pela janela."],["本当はもう1泊したかった。これは課長には内緒だ。","No fundo, eu queria mais uma noite."]]},{"f":[["この日記も見せない。","Este diário eu também não mostro."]]}],"palavras":[{"t":"台風","pt":"tufão"},{"t":"列","pt":"fila"},{"t":"あさって","pt":"depois de amanhã"},{"t":"あやまった","pt":"pedi desculpas"},{"t":"困っている","pt":"em apuros"}],"perguntas":[{"tipo":"assunto","q":"O que aconteceu com a viagem?","o":["O hotel fechou por causa da chuva","A mala ficou no aeroporto","O voo de volta foi cancelado"],"c":2,"onde":1},{"tipo":"detalhe","q":"Quanto tempo durou a espera no balcão?","o":["Duas noites","Uma hora","A tarde inteira"],"c":1,"onde":3},{"tipo":"conclusao","q":"Como ela se sente de verdade?","o":["Contente por ficar mais","Preocupada com o trabalho","Brava com a recepção"],"c":0,"onde":9}]},
-{"id":"saude-a2-01","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"dialogo","titulo":"ランタンと首","titulo_pt":"As lanternas e o pescoço","lugar":"長崎","nomes":["圭子"],"vozes":{"医者":"m","圭子":"f"},"paragrafos":[{"f":[["長崎の小さい病院です。","Uma pequena clínica de Nagasaki."]]},{"q":"医者","f":[["今日はどうしましたか。","O que houve hoje?"]]},{"q":"圭子","f":[["首が痛いんです。","Estou com dor no pescoço."],["上を向くとき、とても痛いです。","Quando olho para cima, dói muito."]]},{"q":"医者","f":[["いつからですか。","Desde quando?"]]},{"q":"圭子","f":[["3日前からです。","Há três dias."],["毎晩、ランタンを見に行きました。","Fui toda noite ver as lanternas."]]},{"q":"医者","f":[["ああ、ランタン祭りですね。","Ah, o festival das lanternas."],["この週は、首の患者さんが多いんですよ。","Nesta semana aparece muito paciente de pescoço."]]},{"q":"圭子","f":[["今晩、最後の日なんですけど、行ってもいいですか。","Hoje é a última noite. Posso ir?"]]},{"q":"医者","f":[["いいですよ。","Pode."],["でも、下のほうのランタンだけ見てください。","Mas olhe só as lanternas de baixo."]]},{"q":"圭子","f":[["下にもありますか。","Tem embaixo também?"]]},{"q":"医者","f":[["橋の近くの川にうつっています。","Elas se refletem no rio, perto da ponte."],["私も今晩、そこで見るつもりです。","Pretendo ver de lá hoje."],["私も首が痛いので。","Também estou com o pescoço doendo."]]}],"palavras":[{"t":"首","pt":"pescoço"},{"t":"上を向く","pt":"olhar para cima"},{"t":"患者","pt":"paciente"},{"t":"祭り","pt":"festival"},{"t":"うつっています","pt":"se refletem"}],"perguntas":[{"tipo":"assunto","q":"Por que Keiko procura o médico?","o":["Sente dor no pescoço","Machucou o pé na ponte","Não consegue dormir à noite"],"c":0,"onde":2},{"tipo":"detalhe","q":"O que causou o problema?","o":["Carregar lanternas pesadas","Cair perto do rio","Olhar para as lanternas no alto"],"c":2,"onde":6},{"tipo":"conclusao","q":"O que se descobre sobre o médico?","o":["Ele nunca viu o festival","Ele tem a mesma dor","Ele vende lanternas"],"c":1,"onde":15}]},
-{"id":"saude-a2-02","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"dialogo","titulo":"30曲のあと","titulo_pt":"Depois de trinta músicas","lugar":"出雲","nomes":["弘樹"],"vozes":{"薬剤師":"f","弘樹":"m"},"paragrafos":[{"q":"弘樹","f":[["すみません、風邪薬をください。","Por favor, um remédio para resfriado."]]},{"q":"薬剤師","f":[["どんな症状がありますか。","Que sintomas o senhor tem?"]]},{"q":"弘樹","f":[["のどがとても痛いです。","Minha garganta dói muito."],["声もあまり出ません。","E a voz quase não sai."]]},{"q":"薬剤師","f":[["熱はありますか。","Está com febre?"],["せきや鼻水は？","Tosse, nariz escorrendo?"]]},{"q":"弘樹","f":[["全然ありません。","Nada disso."]]},{"q":"薬剤師","f":[["いつから痛いですか。","Desde quando dói?"]]},{"q":"弘樹","f":[["今朝からです。","Desde hoje de manhã."],["きのうの夜は元気でした。","Ontem à noite eu estava ótimo."]]},{"q":"薬剤師","f":[["きのうの夜、何かしましたか。","O senhor fez alguma coisa ontem à noite?"]]},{"q":"弘樹","f":[["友だちとカラオケで……30曲ぐらい歌いました。","Fui ao karaokê com uns amigos… cantei umas trinta músicas."]]},{"q":"薬剤師","f":[["それは風邪ではなくて、カラオケですね。","Então não é resfriado, é karaokê."],["薬より、温かいお茶と、静かな1日がいいですよ。","Melhor que remédio: chá morno e um dia quieto."]]},{"q":"弘樹","f":[["わかりました。","Entendi."],["（小さい声で）来週は20曲にします。","(Num fio de voz) Semana que vem canto só vinte."]]}],"palavras":[{"t":"風邪薬","pt":"remédio para resfriado"},{"t":"症状","pt":"sintoma"},{"t":"のど","pt":"garganta"},{"t":"鼻水","pt":"coriza"},{"t":"曲","pt":"músicas"}],"perguntas":[{"tipo":"assunto","q":"O que Hiroki foi comprar?","o":["Chá para dormir","Remédio para resfriado","Uma máscara"],"c":1,"onde":0},{"tipo":"detalhe","q":"Que sintoma ele tem?","o":["Dor de garganta","Febre alta","Tosse forte"],"c":0,"onde":2},{"tipo":"conclusao","q":"Qual foi a causa, na opinião da farmacêutica?","o":["Pegou o resfriado dos amigos","Tomou chá muito quente","Cantou demais na véspera"],"c":2,"onde":12}]},
-{"id":"saude-a2-03","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"dialogo","titulo":"会議は中止","titulo_pt":"A reunião está cancelada","lugar":"姫路","nomes":["楓"],"vozes":{"楓":"f","部長":"m"},"paragrafos":[{"q":"楓","f":[["部長、おはようございます。","Bom dia, chefe."],["すみません、今朝から頭が痛くて、熱もあるんです。","Desculpe, desde cedo estou com dor de cabeça, e com febre também."]]},{"q":"部長","f":[["大丈夫ですか。","Você está bem?"],["熱は何度ですか。","Quanto de febre?"]]},{"q":"楓","f":[["38度です。","Trinta e oito."],["寒くて、立つとき、少しふらふらします。","Sinto frio e, quando fico de pé, a cabeça roda um pouco."]]},{"q":"部長","f":[["じゃあ、今日は休んでください。","Então hoje fique em casa."],["病院へ行ったほうがいいですよ。","É bom ir ao médico."]]},{"q":"楓","f":[["でも、10時の会議の資料がまだ……。","Mas o material da reunião das dez ainda não…"]]},{"q":"部長","f":[["会議は中止です。","A reunião está cancelada."]]},{"q":"楓","f":[["えっ、私のためにですか。","Quê? Por minha causa?"]]},{"q":"部長","f":[["いいえ。","Não."],["実は、私もおなかが痛くて、30分前からトイレにいるんです。","Para falar a verdade, estou com dor de barriga e há meia hora não saio do banheiro."]]},{"q":"楓","f":[["……部長こそ、お大事にしてください。","… Melhoras para o senhor, isso sim."]]},{"f":[["楓さんは電話を切って、もう一度ふとんに入りました。","Kaede desligou e se enfiou de novo debaixo das cobertas."]]}],"palavras":[{"t":"熱","pt":"febre"},{"t":"度","pt":"graus"},{"t":"ふらふら","pt":"tonta, zonza"},{"t":"資料","pt":"material"},{"t":"中止","pt":"cancelado"},{"t":"お大事に","pt":"melhoras"}],"perguntas":[{"tipo":"assunto","q":"Por que Kaede liga para o chefe?","o":["Perdeu o trem para o trabalho","Quer adiantar a reunião","Está doente e vai faltar"],"c":2,"onde":1},{"tipo":"detalhe","q":"Qual é a preocupação dela?","o":["A conta do médico","O material da reunião","O relatório do mês passado"],"c":1,"onde":8},{"tipo":"conclusao","q":"Por que a reunião foi cancelada?","o":["O chefe também passou mal","Ninguém mais podia ir","Kaede não terminou o material"],"c":0,"onde":12}]},
-{"id":"saude-a2-04","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"cena","titulo":"みたらし団子のあと","titulo_pt":"Depois do dango","lugar":"高山","nomes":["将太"],"vozes":{"歯医者":"f","将太":"m"},"paragrafos":[{"f":[["将太さんは高山の古い町で、みたらし団子を3本食べました。","Shota comeu três espetos de dango, bolinhos de arroz, na parte antiga de Takayama."],["高山の団子は甘くなくて、しょうゆの味です。","O dango de lá não é doce, tem gosto de shoyu."]]},{"f":[["1時間あと、右の歯が痛くなりました。","Uma hora depois, começou a doer um dente do lado direito."],["将太さんは歯医者へ急ぎました。","Shota correu para o dentista."]]},{"q":"歯医者","f":[["いつから痛いですか。","Desde quando dói?"]]},{"q":"将太","f":[["団子を食べてからです。","Desde que comi o dango."],["虫歯でしょうか。","Será cárie?"],["抜かなければなりませんか。","Vai ter que arrancar?"]]},{"q":"歯医者","f":[["口を大きく開けてください。","Abra bem a boca."],["……歯はきれいですよ。","… Os dentes estão perfeitos."]]},{"f":[["歯医者は小さい道具で、歯の間から何かを取りました。","Com um instrumento pequeno, a dentista tirou uma coisa do meio dos dentes."],["団子のくしの先でした。","Era a ponta do espeto."]]},{"q":"将太","f":[["あ、痛くなくなりました。","Ah, parou de doer."],["帰りにもう1本、食べてもいいですか。","Posso comer mais um na volta?"]]}],"palavras":[{"t":"歯医者","pt":"dentista"},{"t":"虫歯","pt":"cárie"},{"t":"抜かなければ","pt":"se não arrancar"},{"t":"道具","pt":"instrumento"},{"t":"くし","pt":"espeto"}],"perguntas":[{"tipo":"assunto","q":"Quando começa a dor de Shota?","o":["Depois de comer os bolinhos","Ao acordar na pousada","Durante a consulta"],"c":0,"onde":2},{"tipo":"detalhe","q":"Do que ele tem medo?","o":["De não poder mais falar","De pagar caro demais","De precisar arrancar o dente"],"c":2,"onde":7},{"tipo":"conclusao","q":"O que causava a dor?","o":["Uma cárie antiga","Um pedaço do espeto preso","O açúcar do dango"],"c":1,"onde":11}]},
-{"id":"saude-a2-05","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"relato","titulo":"りんごを食べたとき","titulo_pt":"Quando come maçã","lugar":"帯広","nomes":["静江"],"vozes":{"静江":"f","医者":"f"},"paragrafos":[{"f":[["静江さんは帯広に住んでいて、りんごが大好きです。","Shizue mora em Obihiro e é louca por maçã."],["でも今年の春から、りんごを食べたあと、口の中がかゆくなります。","Mas desde a primavera deste ano, quando come maçã, a boca coça por dentro."]]},{"f":[["病院で、医者が聞きました。","Na clínica, a médica perguntou:"]]},{"q":"医者","f":[["春に、くしゃみや鼻水が出ますか。","Na primavera a senhora tem espirros, coriza?"]]},{"q":"静江","f":[["はい、5月はいつも出ます。","Tenho, todo mês de maio."]]},{"q":"医者","f":[["白樺の花粉かもしれません。","Pode ser o pólen da bétula."],["その花粉がだめな人は、生のりんごでもかゆくなることがあるんです。","Quem tem problema com ele às vezes sente coceira com maçã crua."]]},{"f":[["静江さんの家の前には、白樺が3本あります。","Na frente da casa de Shizue há três bétulas."],["30年前に、自分で植えたものです。","Foi ela mesma que plantou, há trinta anos."]]},{"q":"静江","f":[["じゃあ、もうりんごを食べてはいけないんですか。","Quer dizer que não posso mais comer maçã?"]]},{"q":"医者","f":[["煮たりんごは、大丈夫な人が多いですよ。","Cozida, muita gente aguenta bem."]]},{"f":[["その日の夜、静江さんの台所は、りんごジャムのにおいでいっぱいでした。","Naquela noite, a cozinha de Shizue cheirava inteira a geleia de maçã."]]}],"palavras":[{"t":"かゆく","pt":"coçando"},{"t":"くしゃみ","pt":"espirro"},{"t":"白樺","pt":"bétula"},{"t":"花粉","pt":"pólen"},{"t":"植えた","pt":"plantou"},{"t":"煮た","pt":"cozida"}],"perguntas":[{"tipo":"assunto","q":"Qual é a queixa de Shizue?","o":["Os olhos ardem quando cozinha","A boca coça quando come maçã","A garganta dói de manhã"],"c":1,"onde":1},{"tipo":"detalhe","q":"O que ela mesma plantou?","o":["As bétulas","As macieiras","As flores da clínica"],"c":0,"onde":8},{"tipo":"conclusao","q":"O que ela faz depois da consulta?","o":["Corta as árvores","Deixa de comprar fruta","Cozinha as maçãs"],"c":2,"onde":11}]},
-{"id":"saude-a2-06","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"mensagem","titulo":"シフトを代わって","titulo_pt":"Troca de turno","lugar":"日光","nomes":["吾郎","幹夫"],"vozes":{"吾郎":"m"},"paragrafos":[{"q":"吾郎","f":[["幹夫、朝早くごめん。","Mikio, desculpa mandar tão cedo."],["今日の10時からのシフト、代わってもらえないかな。","Será que você pega o meu turno das dez hoje?"]]},{"q":"吾郎","f":[["夜中からおなかが痛くて、何回もトイレに行ったんだ。","Desde a madrugada estou com dor de barriga, já fui não sei quantas vezes ao banheiro."],["熱はないと思う。","Febre acho que não tenho."]]},{"q":"吾郎","f":[["店長には、おなかが痛いと言ってある。","Para o gerente eu já falei da dor de barriga."],["でも、理由は言わないで。","Mas não conta o motivo."]]},{"q":"吾郎","f":[["きのう、新しいゆばまんじゅうの味を決める仕事だっただろ。","Lembra que ontem meu serviço era escolher o sabor do novo bolinho de yuba?"],["1個ずつでよかったのに、全部で14個食べた。","Era um de cada, e eu comi catorze."]]},{"q":"吾郎","f":[["お礼に、来週の日曜日は僕が君の代わりに出るよ。","Em troca, semana que vem eu fico no seu domingo."],["おみやげのまんじゅうは、持っていかないから安心して。","E fica tranquilo, que bolinho eu não vou levar."]]}],"palavras":[{"t":"代わって","pt":"trocando, cobrindo"},{"t":"夜中","pt":"madrugada"},{"t":"店長","pt":"gerente"},{"t":"理由","pt":"motivo"},{"t":"全部で","pt":"no total"}],"perguntas":[{"tipo":"assunto","q":"O que Goro pede a Mikio?","o":["Que compre um remédio","Que o leve ao hospital","Que trabalhe no lugar dele"],"c":2,"onde":1},{"tipo":"detalhe","q":"O que ele pede para não contar?","o":["Que vai faltar","A causa da dor","Que teve febre"],"c":1,"onde":5},{"tipo":"conclusao","q":"Por que está com dor de barriga?","o":["Exagerou na degustação","Comeu yuba estragada","Trabalhou até de madrugada"],"c":0,"onde":7}]},
-{"id":"saude-a2-07","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"aviso","titulo":"問診票の書き方","titulo_pt":"Como preencher a ficha","lugar":"出雲","nomes":[],"vozes":{},"paragrafos":[{"f":[["初めて来られた方へ","Para quem vem pela primeira vez:"],["受付で問診票をもらって、熱を測ってください。","pegue a ficha na recepção e meça a temperatura."]]},{"f":[["「どこが痛いですか」には、体の絵に丸をつけてください。","Em “Onde dói?”, faça um círculo no desenho do corpo."],["絵の外に丸をつけないでください。","Não faça o círculo fora do desenho."]]},{"f":[["飲んでいる薬がある人は、薬の手帳を出してください。","Quem toma algum remédio deve entregar a caderneta de medicamentos."],["妊娠している人は、必ず教えてください。","Gestantes precisam avisar."]]},{"f":[["「いつからですか」には、「昔から」と書かないでください。","Em “Desde quando?”, não escreva “desde antigamente”."],["先生が「昔とはいつですか」と聞くので、時間がかかります。","O doutor vai perguntar quando foi antigamente, e aí demora."],["「お祭りの次の日から」は大丈夫です。","“Desde o dia seguinte à festa” pode."],["去年のお祭りか今年のお祭りかも、書いてください。","Só diga se foi a festa do ano passado ou a deste ano."]]}],"palavras":[{"t":"問診票","pt":"ficha de atendimento"},{"t":"受付","pt":"recepção"},{"t":"丸","pt":"círculo"},{"t":"手帳","pt":"caderneta"},{"t":"妊娠している","pt":"está grávida"},{"t":"必ず","pt":"sem falta"}],"perguntas":[{"tipo":"assunto","q":"A quem se dirige o aviso?","o":["A pacientes de primeira vez","A novos funcionários","A quem vende remédios"],"c":0,"onde":0},{"tipo":"detalhe","q":"Como indicar onde dói?","o":["Escrevendo no verso","Falando com o doutor na porta","Circulando o desenho do corpo"],"c":2,"onde":2},{"tipo":"conclusao","q":"Que resposta a clínica quer evitar?","o":["“Desde ontem”","“Desde antigamente”","“Desde a festa”"],"c":1,"onde":6}]},
-{"id":"saude-a2-08","nivel":"A2","tema":"viagem-e-cultura","capacidade":"saude","genero":"diario","titulo":"しゃっくりの日","titulo_pt":"Dia de soluço","lugar":"姫路","nomes":[],"vozes":{},"paragrafos":[{"f":[["6月5日。","5 de junho."],["朝ご飯のときから、しゃっくりが止まらない。","O soluço não para desde o café da manhã."]]},{"f":[["水を一気に飲んだ。だめだった。","Bebi água de um gole só, e nada."],["息を止めた。顔が赤くなっただけだ。","Prendi a respiração: só fiquei vermelho."],["同僚が後ろから大きい声を出してくれたが、コーヒーがこぼれただけだった。","Um colega me deu um grito por trás, e o único resultado foi café derramado."]]},{"f":[["午後は会議だった。","À tarde tinha reunião."],["私が話している途中で何回も「ヒック」が出るので、みんなが下を向いて笑った。","No meio de cada frase minha saía um “hic”, e todo mundo baixava a cabeça para rir."]]},{"f":[["帰る前、課長が私の机に来た。","Antes de eu ir embora, o chefe veio até a minha mesa."]]},{"f":[["「今日の資料、すごくよかったよ」","“O seu material de hoje ficou muito bom.”"],["課長が私をほめたのは、この3年で初めてだ。","Foi o primeiro elogio dele em três anos."],["びっくりして、しゃっくりが止まった。","Levei um susto tão grande que o soluço parou."]]}],"palavras":[{"t":"しゃっくり","pt":"soluço"},{"t":"息","pt":"respiração"},{"t":"同僚","pt":"colega de trabalho"},{"t":"こぼれた","pt":"derramou"},{"t":"ほめた","pt":"elogiou"}],"perguntas":[{"tipo":"assunto","q":"Qual é o incômodo do dia?","o":["Uma dor de cabeça forte","Um soluço que não passa","Um resfriado no escritório"],"c":1,"onde":1},{"tipo":"detalhe","q":"O que o grito do colega provocou?","o":["Café derramado","O fim do soluço","Uma bronca do chefe"],"c":0,"onde":4},{"tipo":"conclusao","q":"O que curou o soluço?","o":["A água bebida de um gole","O riso na reunião","O susto de ser elogiado"],"c":2,"onde":10}]}
+ {
+  "id": "viagem-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "マンゴー1個",
+  "titulo_pt": "Uma manga só",
+  "lugar": "那覇",
+  "nomes": [
+   "竜也"
+  ],
+  "vozes": {
+   "係の人": "f",
+   "竜也": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "竜也さんは台湾から那覇の空港に着きました。",
+      "Tatsuya desembarcou no aeroporto de Naha, vindo de Taiwan."
+     ]
+    ]
+   },
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "果物や肉は持っていますか。",
+      "O senhor está trazendo fruta ou carne?"
+     ]
+    ]
+   },
+   {
+    "q": "竜也",
+    "f": [
+     [
+      "お菓子だけです。",
+      "Só doces."
+     ],
+     [
+      "あ、マンゴーが1個あります。",
+      "Ah, tem uma manga."
+     ]
+    ]
+   },
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "申し訳ございません。",
+      "Sinto muitíssimo."
+     ],
+     [
+      "生のマンゴーは、日本に持ち込んではいけないことになっております。",
+      "Manga fresca não pode entrar no Japão."
+     ]
+    ]
+   },
+   {
+    "q": "竜也",
+    "f": [
+     [
+      "これ、すごく高かったんです。",
+      "É que ela foi caríssima."
+     ],
+     [
+      "じゃあ、ここで食べてもいいですか。",
+      "Posso comer aqui mesmo, então?"
+     ]
+    ]
+   },
+   {
+    "q": "係の人",
+    "f": [
+     [
+      "こちらで召し上がることもできません。",
+      "Comer aqui também não é permitido."
+     ],
+     [
+      "こちらの箱に入れてください。",
+      "Coloque nesta caixa, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "竜也",
+    "f": [
+     [
+      "母へのおみやげだったんですけど……。",
+      "Era o presente da minha mãe…"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "竜也さんは箱の前で、もう一度マンゴーのにおいをかぎました。",
+      "Diante da caixa, Tatsuya deu mais uma cheirada na manga."
+     ],
+     [
+      "それから、空港の店で沖縄のマンゴーを買いました。",
+      "Depois comprou uma manga de Okinawa na loja do aeroporto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "着きました",
+    "pt": "chegou, desembarcou"
+   },
+   {
+    "t": "果物",
+    "pt": "fruta"
+   },
+   {
+    "t": "生",
+    "pt": "fresco, cru"
+   },
+   {
+    "t": "箱",
+    "pt": "caixa"
+   },
+   {
+    "t": "におい",
+    "pt": "cheiro"
+   },
+   {
+    "t": "おみやげ",
+    "pt": "lembrança de viagem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a conversa acontece?",
+    "o": [
+     "Numa frutaria de Taiwan",
+     "No controle de chegada do aeroporto",
+     "No balcão de um hotel"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que não pode entrar?",
+    "o": [
+     "A manga fresca",
+     "Os doces",
+     "A carne enlatada"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Tatsuya faz para não voltar sem manga?",
+    "o": [
+     "Come a dele escondido",
+     "Pede que mandem pelo correio",
+     "Compra uma de Okinawa no aeroporto"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "来月の予約",
+  "titulo_pt": "A reserva do mês que vem",
+  "lugar": "日光",
+  "nomes": [
+   "信夫"
+  ],
+  "vozes": {
+   "フロント": "f",
+   "信夫": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "信夫",
+    "f": [
+     [
+      "すみません、今日から1泊で予約した山口信夫です。",
+      "Boa noite, sou Nobuo Yamaguchi, reservei uma noite a partir de hoje."
+     ]
+    ]
+   },
+   {
+    "q": "フロント",
+    "f": [
+     [
+      "山口様ですね。",
+      "Senhor Yamaguchi."
+     ],
+     [
+      "少々お待ちください。",
+      "Um momento, por favor."
+     ],
+     [
+      "……お客様のご予約は、来月の14日でございます。",
+      "… A sua reserva é para o dia 14 do mês que vem."
+     ]
+    ]
+   },
+   {
+    "q": "信夫",
+    "f": [
+     [
+      "えっ！",
+      "Quê?!"
+     ],
+     [
+      "今月の14日じゃないんですか。",
+      "Não é dia 14 deste mês?"
+     ],
+     [
+      "今日はもう部屋はありませんか。",
+      "Não tem mais quarto para hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "フロント",
+    "f": [
+     [
+      "3階に1部屋ございます。",
+      "Temos um no terceiro andar."
+     ],
+     [
+      "ただし、お風呂がこわれておりまして、1,000円お安くなります。",
+      "Só que o banheiro está com defeito, então fica 1.000 ienes mais barato."
+     ]
+    ]
+   },
+   {
+    "q": "信夫",
+    "f": [
+     [
+      "お風呂はどうすればいいですか。",
+      "E o banho, como faço?"
+     ]
+    ]
+   },
+   {
+    "q": "フロント",
+    "f": [
+     [
+      "1階の大浴場をお使いください。",
+      "Use o banho coletivo no térreo."
+     ],
+     [
+      "温泉でございます。",
+      "É água termal."
+     ]
+    ]
+   },
+   {
+    "q": "信夫",
+    "f": [
+     [
+      "じゃあ、こっちのほうがいいです。",
+      "Então assim é até melhor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次の朝、信夫さんはフロントで言いました。",
+      "Na manhã seguinte, Nobuo disse na recepção:"
+     ]
+    ]
+   },
+   {
+    "q": "信夫",
+    "f": [
+     [
+      "来月の予約は、そのままでお願いします。",
+      "Deixe a reserva do mês que vem como está, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "予約",
+    "pt": "reserva"
+   },
+   {
+    "t": "泊",
+    "pt": "diária, noite"
+   },
+   {
+    "t": "階",
+    "pt": "andar"
+   },
+   {
+    "t": "大浴場",
+    "pt": "banho coletivo"
+   },
+   {
+    "t": "安く",
+    "pt": "mais barato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual foi o problema na chegada?",
+    "o": [
+     "O hotel perdeu o nome dele",
+     "O preço tinha subido",
+     "A reserva era para outro mês"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o quarto disponível tem de errado?",
+    "o": [
+     "Uma janela que não fecha",
+     "O banheiro com defeito",
+     "Fica sem cama"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não cancela a outra reserva?",
+    "o": [
+     "Gostou e quer voltar",
+     "Não consegue o dinheiro de volta",
+     "A recepção não permite"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "肉を食べない客",
+  "titulo_pt": "O hóspede que não quer carne",
+  "lugar": "高山",
+  "nomes": [
+   "悟"
+  ],
+  "vozes": {
+   "宿の人": "f",
+   "悟": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "宿の人",
+    "f": [
+     [
+      "お電話ありがとうございます。山の宿でございます。",
+      "Pousada Yama, obrigada por ligar."
+     ]
+    ]
+   },
+   {
+    "q": "悟",
+    "f": [
+     [
+      "来週の土曜日に2名で泊まりたいんですが、部屋はありますか。",
+      "Queria me hospedar no sábado que vem, duas pessoas. Tem quarto?"
+     ]
+    ]
+   },
+   {
+    "q": "宿の人",
+    "f": [
+     [
+      "はい、ございます。",
+      "Temos, sim."
+     ],
+     [
+      "夕食はどうなさいますか。",
+      "E o jantar, como vai querer?"
+     ]
+    ]
+   },
+   {
+    "q": "悟",
+    "f": [
+     [
+      "お願いします。",
+      "Quero."
+     ],
+     [
+      "ただ、私は肉を食べないんです。",
+      "Só que eu não como carne."
+     ]
+    ]
+   },
+   {
+    "q": "宿の人",
+    "f": [
+     [
+      "お客様、当館は飛騨牛の宿でございますが……。",
+      "Senhor, a nossa pousada é famosa pela carne de Hida…"
+     ]
+    ]
+   },
+   {
+    "q": "悟",
+    "f": [
+     [
+      "知っています。",
+      "Eu sei."
+     ],
+     [
+      "妻がどうしても食べたいと言うので。",
+      "Minha mulher disse que precisa comer isso."
+     ]
+    ]
+   },
+   {
+    "q": "宿の人",
+    "f": [
+     [
+      "では、お客様には山菜と豆腐の料理をご用意いたします。",
+      "Então preparamos para o senhor um prato de brotos da montanha e tofu."
+     ]
+    ]
+   },
+   {
+    "q": "悟",
+    "f": [
+     [
+      "よかった。",
+      "Que ótimo."
+     ],
+     [
+      "それで、料金は安くなりますか。",
+      "E o preço fica mais baixo?"
+     ]
+    ]
+   },
+   {
+    "q": "宿の人",
+    "f": [
+     [
+      "同じでございます。",
+      "É o mesmo."
+     ],
+     [
+      "では、お肉は奥様に2人分お出ししましょうか。",
+      "Então sirvo as duas porções de carne para a sua esposa?"
+     ]
+    ]
+   },
+   {
+    "q": "悟",
+    "f": [
+     [
+      "ぜひそうしてください。",
+      "Faça isso, por favor."
+     ],
+     [
+      "妻には内緒にしておきます。",
+      "Para ela eu não conto nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "宿",
+    "pt": "pousada"
+   },
+   {
+    "t": "夕食",
+    "pt": "jantar"
+   },
+   {
+    "t": "山菜",
+    "pt": "brotos silvestres"
+   },
+   {
+    "t": "料金",
+    "pt": "preço da diária"
+   },
+   {
+    "t": "奥様",
+    "pt": "a esposa do senhor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Satoru telefona?",
+    "o": [
+     "Para reservar um quarto",
+     "Para comprar carne de Hida",
+     "Para pedir uma receita de tofu"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que escolheram aquela pousada?",
+    "o": [
+     "Ele gosta de brotos da montanha",
+     "É a mais barata da cidade",
+     "A mulher quer comer a carne"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como fica o jantar combinado?",
+    "o": [
+     "Os dois comem só tofu",
+     "Ela come a carne dos dois",
+     "Ele paga menos e come carne"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "cena",
+  "titulo": "お城が見える部屋",
+  "titulo_pt": "Quarto com vista para o castelo",
+  "lugar": "姫路",
+  "nomes": [
+   "諒"
+  ],
+  "vozes": {
+   "フロント": "m",
+   "諒": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "諒さんは、2,000円多く払って、お城が見える部屋を予約しました。",
+      "Ryo pagou 2.000 ienes a mais para reservar um quarto com vista para o castelo."
+     ],
+     [
+      "8階の部屋に入って、すぐにカーテンを開けました。",
+      "Entrou no quarto, no oitavo andar, e foi logo abrindo a cortina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大きいビルと、ビルの間に、白い屋根が少し見えます。",
+      "Entre um prédio grande e outro aparece um pedacinho de telhado branco."
+     ]
+    ]
+   },
+   {
+    "q": "諒",
+    "f": [
+     [
+      "もしもし、お城が見える部屋を予約したんですが。",
+      "Alô, eu reservei um quarto com vista para o castelo."
+     ]
+    ]
+   },
+   {
+    "q": "フロント",
+    "f": [
+     [
+      "はい、窓の右のほうをご覧ください。",
+      "Pois não. Queira olhar para o lado direito da janela."
+     ],
+     [
+      "いすの上に立ってみてください。",
+      "Experimente subir na cadeira."
+     ]
+    ]
+   },
+   {
+    "q": "諒",
+    "f": [
+     [
+      "いすに立たなければならないんですか。",
+      "Eu tenho que subir numa cadeira?"
+     ]
+    ]
+   },
+   {
+    "q": "フロント",
+    "f": [
+     [
+      "申し訳ございません。",
+      "Mil desculpas."
+     ],
+     [
+      "実は、1階のロビーからがいちばんよく見えます。",
+      "Na verdade, o melhor lugar para ver é o saguão, no térreo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その夜、諒さんはロビーのソファで、光るお城を見ながらお弁当を食べました。",
+      "Naquela noite, Ryo jantou sua marmita no sofá do saguão, olhando o castelo iluminado."
+     ],
+     [
+      "そこは、だれでも無料でした。",
+      "E ali era de graça para qualquer um."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "払って",
+    "pt": "pagando"
+   },
+   {
+    "t": "屋根",
+    "pt": "telhado"
+   },
+   {
+    "t": "ご覧ください",
+    "pt": "queira olhar"
+   },
+   {
+    "t": "無料",
+    "pt": "de graça"
+   },
+   {
+    "t": "光る",
+    "pt": "iluminado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Ryo queria do quarto?",
+    "o": [
+     "Ficar num andar baixo",
+     "Ver o castelo da janela",
+     "Ter um sofá para dormir"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o recepcionista sugere por telefone?",
+    "o": [
+     "Subir na cadeira",
+     "Trocar de hotel",
+     "Abrir a outra cortina"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há de irônico no fim?",
+    "o": [
+     "O castelo estava apagado naquela noite",
+     "O quarto ficou mais barato depois",
+     "A melhor vista era de graça, no saguão"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "relato",
+  "titulo": "寝ないで行くつもりだった",
+  "titulo_pt": "Ele não ia pregar o olho",
+  "lugar": "出雲",
+  "nomes": [
+   "文雄"
+  ],
+  "vozes": {
+   "そうじの人": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "文雄さんは70歳になって、初めて寝台列車の切符を買いました。",
+      "Aos setenta anos, Fumio comprou pela primeira vez uma passagem de trem-leito."
+     ],
+     [
+      "東京から出雲まで、12時間ぐらいです。",
+      "De Tóquio a Izumo são umas doze horas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「寝ないで、ずっと外を見るつもりだ」と、娘に言いました。",
+      "“Não vou dormir, vou olhar lá fora o tempo todo”, disse à filha."
+     ],
+     [
+      "お弁当を2つと、双眼鏡を持っていきました。",
+      "Levou duas marmitas e um binóculo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "列車が出てから、すぐにお弁当を1つ食べました。",
+      "Mal o trem partiu, comeu uma."
+     ],
+     [
+      "外は暗くて、何も見えませんでした。",
+      "Lá fora estava escuro e não se via nada."
+     ],
+     [
+      "ベッドは思ったよりやわらかかったです。",
+      "A cama era mais macia do que ele imaginava."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "目が覚めたとき、そうじの人が前に立っていました。",
+      "Quando acordou, o faxineiro estava parado na frente dele."
+     ]
+    ]
+   },
+   {
+    "q": "そうじの人",
+    "f": [
+     [
+      "お客様、終点の出雲市でございます。",
+      "Senhor, chegamos a Izumo, ponto final."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "2つ目のお弁当は、出雲の駅のベンチで食べました。",
+      "A segunda marmita ele comeu num banco da estação."
+     ],
+     [
+      "娘には「海がきれいだった」とメールしました。",
+      "E escreveu para a filha: “O mar estava lindo”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "寝台列車",
+    "pt": "trem-leito"
+   },
+   {
+    "t": "切符",
+    "pt": "passagem"
+   },
+   {
+    "t": "双眼鏡",
+    "pt": "binóculo"
+   },
+   {
+    "t": "終点",
+    "pt": "ponto final"
+   },
+   {
+    "t": "目が覚めた",
+    "pt": "acordou"
+   },
+   {
+    "t": "娘",
+    "pt": "filha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que novidade Fumio experimenta?",
+    "o": [
+     "Vender marmitas na estação",
+     "Morar perto do mar",
+     "Viajar de trem-leito"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual era o plano dele?",
+    "o": [
+     "Dormir desde a partida",
+     "Passar a noite olhando a paisagem",
+     "Ler até chegar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se percebe da mensagem para a filha?",
+    "o": [
+     "Ele inventou que viu o mar",
+     "A filha estava com ele no trem",
+     "Ele voltou de avião no mesmo dia"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "carta",
+  "titulo": "遅いチェックイン",
+  "titulo_pt": "Chegada tarde da noite",
+  "lugar": "長崎",
+  "nomes": [
+   "貴子"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "山の上ホテル様",
+      "Ao Hotel Yama-no-Ue."
+     ],
+     [
+      "10月3日から2泊、3名で予約している中村貴子です。",
+      "Sou Takako Nakamura e tenho reserva para três pessoas, duas noites, a partir de 3 de outubro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "飛行機の時間が変わったので、長崎に着くのは夜11時ごろになります。",
+      "O horário do voo mudou e só vamos chegar a Nagasaki lá pelas onze da noite."
+     ],
+     [
+      "遅くなっても、チェックインできますか。",
+      "Mesmo tarde assim dá para fazer o check-in?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それから、父はベッドから落ちたことがあるので、布団を1組お願いしたいです。",
+      "Além disso, meu pai já caiu da cama uma vez, então eu queria pedir um futon."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "もう一つ、お願いがあります。",
+      "E tem mais um pedido."
+     ],
+     [
+      "できれば、いちばん端の部屋にしてください。",
+      "Se possível, coloquem a gente no quarto da ponta."
+     ],
+     [
+      "父のいびきは、とても大きいです。",
+      "O ronco do meu pai é muito alto."
+     ],
+     [
+      "父には言わないでください。",
+      "Por favor, não contem a ele."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "よろしくお願いいたします。",
+      "Desde já agradeço."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "飛行機",
+    "pt": "avião"
+   },
+   {
+    "t": "布団",
+    "pt": "colchão japonês no chão"
+   },
+   {
+    "t": "組",
+    "pt": "jogo, conjunto"
+   },
+   {
+    "t": "端",
+    "pt": "ponta, canto"
+   },
+   {
+    "t": "いびき",
+    "pt": "ronco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve a carta?",
+    "o": [
+     "Para combinar detalhes da estadia",
+     "Para cancelar a viagem da família",
+     "Para reclamar do horário do voo"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que pedem um futon?",
+    "o": [
+     "O quarto não tem camas",
+     "Takako prefere dormir no chão",
+     "O pai já caiu de uma cama"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela quer o quarto da ponta?",
+    "o": [
+     "Para ver melhor a cidade",
+     "Para o ronco incomodar menos gente",
+     "Para o pai não precisar de escada"
+    ],
+    "c": 1,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "aviso",
+  "titulo": "大浴場のお湯について",
+  "titulo_pt": "Sobre a água do banho",
+  "lugar": "帯広",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "ご宿泊のお客様へ",
+      "Prezados hóspedes,"
+     ],
+     [
+      "当ホテルの大浴場は、「モール温泉」です。",
+      "o banho coletivo do nosso hotel é de água “moor”, uma terma de origem vegetal."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お湯はお茶のような茶色ですが、よごれているのではありません。",
+      "A água é marrom como chá, mas não está suja."
+     ],
+     [
+      "昔の植物の色です。",
+      "É a cor de plantas muito antigas."
+     ],
+     [
+      "入ると、肌がつるつるになります。",
+      "Quem entra sai com a pele lisinha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "白いタオルは、お湯に入れないでください。",
+      "Não mergulhe toalha branca na água."
+     ],
+     [
+      "大浴場は朝6時から夜12時までです。",
+      "O banho funciona das seis da manhã à meia-noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お湯から出たあとは、水をたくさん飲んでください。",
+      "Depois do banho, beba bastante água."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「お湯がよごれている」というお電話は、フロントになさらなくても大丈夫です。",
+      "Não é preciso ligar para a recepção avisando que a água está suja."
+     ],
+     [
+      "先週は5件ありました。",
+      "Semana passada foram cinco ligações."
+     ],
+     [
+      "そのうち3件は、同じお客様でした。",
+      "Três delas do mesmo hóspede."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "茶色",
+    "pt": "marrom"
+   },
+   {
+    "t": "よごれている",
+    "pt": "está suja"
+   },
+   {
+    "t": "植物",
+    "pt": "plantas"
+   },
+   {
+    "t": "肌",
+    "pt": "pele"
+   },
+   {
+    "t": "当ホテル",
+    "pt": "o nosso hotel"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De que trata o aviso?",
+    "o": [
+     "De uma reforma no banho",
+     "Da água escura do banho",
+     "Do preço das toalhas"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde vem a cor?",
+    "o": [
+     "De plantas antigas",
+     "De folhas de chá",
+     "Do encanamento velho"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o número de ligações deixa claro?",
+    "o": [
+     "A água estava mesmo suja",
+     "O telefone da recepção não funciona",
+     "Houve um hóspede que não se convenceu"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "diario",
+  "titulo": "台風の日",
+  "titulo_pt": "Dia de tufão",
+  "lugar": "那覇",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "9月12日、雨と強い風。",
+      "12 de setembro, chuva e vento forte."
+     ],
+     [
+      "台風で、帰りの飛行機が欠航になった。",
+      "Por causa do tufão, meu voo de volta foi cancelado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "空港の窓口には、長い列ができていた。",
+      "No balcão do aeroporto tinha uma fila enorme."
+     ],
+     [
+      "1時間待って、あさっての席をもらった。",
+      "Esperei uma hora e me deram lugar para depois de amanhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ホテルに戻ったとき、フロントの人が「同じ部屋にもう1泊できますよ」と言ってくれた。",
+      "Voltei ao hotel e o rapaz da recepção disse: “Pode ficar mais uma noite no mesmo quarto”."
+     ],
+     [
+      "しかも、台風の日は少し安いそうだ。",
+      "E parece que em dia de tufão sai mais em conta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "会社に電話して、課長にあやまった。",
+      "Liguei para o trabalho e pedi desculpas ao chefe."
+     ],
+     [
+      "とても困っている声を出した。",
+      "Fiz voz de quem está num aperto danado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それから、コンビニでアイスを買って、窓から雨を見た。",
+      "Depois comprei sorvete na loja de conveniência e fiquei vendo a chuva pela janela."
+     ],
+     [
+      "本当はもう1泊したかった。これは課長には内緒だ。",
+      "No fundo, eu queria mais uma noite. Isso o chefe não pode saber."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "この日記も見せない。",
+      "Este diário eu também não mostro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "台風",
+    "pt": "tufão"
+   },
+   {
+    "t": "列",
+    "pt": "fila"
+   },
+   {
+    "t": "あさって",
+    "pt": "depois de amanhã"
+   },
+   {
+    "t": "あやまった",
+    "pt": "pedi desculpas"
+   },
+   {
+    "t": "困っている",
+    "pt": "em apuros"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com a viagem?",
+    "o": [
+     "O hotel fechou por causa da chuva",
+     "A mala ficou no aeroporto",
+     "O voo de volta foi cancelado"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo durou a espera no balcão?",
+    "o": [
+     "Duas noites",
+     "Uma hora",
+     "A tarde inteira"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ela se sente de verdade?",
+    "o": [
+     "Contente por ficar mais",
+     "Preocupada com o trabalho",
+     "Brava com a recepção"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "ランタンと首",
+  "titulo_pt": "As lanternas e o pescoço",
+  "lugar": "長崎",
+  "nomes": [
+   "圭子"
+  ],
+  "vozes": {
+   "医者": "m",
+   "圭子": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "長崎の小さい病院です。",
+      "Uma pequena clínica de Nagasaki."
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "今日はどうしましたか。",
+      "O que houve hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "圭子",
+    "f": [
+     [
+      "首が痛いんです。",
+      "Estou com dor no pescoço."
+     ],
+     [
+      "上を向くとき、とても痛いです。",
+      "Quando olho para cima, dói muito."
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "いつからですか。",
+      "Desde quando?"
+     ]
+    ]
+   },
+   {
+    "q": "圭子",
+    "f": [
+     [
+      "3日前からです。",
+      "Há três dias."
+     ],
+     [
+      "毎晩、ランタンを見に行きました。",
+      "Fui toda noite ver as lanternas."
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "ああ、ランタン祭りですね。",
+      "Ah, o festival das lanternas."
+     ],
+     [
+      "この週は、首の患者さんが多いんですよ。",
+      "Nesta semana aparece muito paciente de pescoço."
+     ]
+    ]
+   },
+   {
+    "q": "圭子",
+    "f": [
+     [
+      "今晩、最後の日なんですけど、行ってもいいですか。",
+      "Hoje é a última noite. Posso ir?"
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "いいですよ。",
+      "Pode."
+     ],
+     [
+      "でも、下のほうのランタンだけ見てください。",
+      "Mas olhe só as lanternas de baixo."
+     ]
+    ]
+   },
+   {
+    "q": "圭子",
+    "f": [
+     [
+      "下にもありますか。",
+      "Tem embaixo também?"
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "橋の近くの川にうつっています。",
+      "Elas se refletem no rio, perto da ponte."
+     ],
+     [
+      "私も今晩、そこで見るつもりです。",
+      "Pretendo ver de lá hoje."
+     ],
+     [
+      "私も首が痛いので。",
+      "Também estou com o pescoço doendo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "首",
+    "pt": "pescoço"
+   },
+   {
+    "t": "上を向く",
+    "pt": "olhar para cima"
+   },
+   {
+    "t": "患者",
+    "pt": "paciente"
+   },
+   {
+    "t": "祭り",
+    "pt": "festival"
+   },
+   {
+    "t": "うつっています",
+    "pt": "se refletem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Keiko procura o médico?",
+    "o": [
+     "Sente dor no pescoço",
+     "Machucou o pé na ponte",
+     "Não consegue dormir à noite"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que causou o problema?",
+    "o": [
+     "Carregar lanternas pesadas",
+     "Cair perto do rio",
+     "Olhar para as lanternas no alto"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se descobre sobre o médico?",
+    "o": [
+     "Ele nunca viu o festival",
+     "Ele tem a mesma dor",
+     "Ele vende lanternas"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "30曲のあと",
+  "titulo_pt": "Depois de trinta músicas",
+  "lugar": "出雲",
+  "nomes": [
+   "弘樹"
+  ],
+  "vozes": {
+   "薬剤師": "f",
+   "弘樹": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "すみません、風邪薬をください。",
+      "Por favor, um remédio para resfriado."
+     ]
+    ]
+   },
+   {
+    "q": "薬剤師",
+    "f": [
+     [
+      "どんな症状がありますか。",
+      "Que sintomas o senhor tem?"
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "のどがとても痛いです。",
+      "Minha garganta dói muito."
+     ],
+     [
+      "声もあまり出ません。",
+      "E a voz quase não sai."
+     ]
+    ]
+   },
+   {
+    "q": "薬剤師",
+    "f": [
+     [
+      "熱はありますか。",
+      "Está com febre?"
+     ],
+     [
+      "せきや鼻水は？",
+      "Tosse, nariz escorrendo?"
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "全然ありません。",
+      "Nada disso."
+     ]
+    ]
+   },
+   {
+    "q": "薬剤師",
+    "f": [
+     [
+      "いつから痛いですか。",
+      "Desde quando dói?"
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "今朝からです。",
+      "Desde hoje de manhã."
+     ],
+     [
+      "きのうの夜は元気でした。",
+      "Ontem à noite eu estava ótimo."
+     ]
+    ]
+   },
+   {
+    "q": "薬剤師",
+    "f": [
+     [
+      "きのうの夜、何かしましたか。",
+      "O senhor fez alguma coisa ontem à noite?"
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "友だちとカラオケで……30曲ぐらい歌いました。",
+      "Fui ao karaokê com uns amigos… cantei umas trinta músicas."
+     ]
+    ]
+   },
+   {
+    "q": "薬剤師",
+    "f": [
+     [
+      "それは風邪ではなくて、カラオケですね。",
+      "Então não é resfriado, é karaokê."
+     ],
+     [
+      "薬より、温かいお茶と、静かな1日がいいですよ。",
+      "Melhor que remédio: chá morno e um dia quieto."
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "わかりました。",
+      "Entendi."
+     ],
+     [
+      "（小さい声で）来週は20曲にします。",
+      "(Num fio de voz) Semana que vem canto só vinte."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "風邪薬",
+    "pt": "remédio para resfriado"
+   },
+   {
+    "t": "症状",
+    "pt": "sintoma"
+   },
+   {
+    "t": "のど",
+    "pt": "garganta"
+   },
+   {
+    "t": "鼻水",
+    "pt": "coriza"
+   },
+   {
+    "t": "曲",
+    "pt": "músicas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Hiroki foi comprar?",
+    "o": [
+     "Chá para dormir",
+     "Remédio para resfriado",
+     "Uma máscara"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que sintoma ele tem?",
+    "o": [
+     "Dor de garganta",
+     "Febre alta",
+     "Tosse forte"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi a causa, na opinião da farmacêutica?",
+    "o": [
+     "Pegou o resfriado dos amigos",
+     "Tomou chá muito quente",
+     "Cantou demais na véspera"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "会議は中止",
+  "titulo_pt": "A reunião está cancelada",
+  "lugar": "姫路",
+  "nomes": [
+   "楓"
+  ],
+  "vozes": {
+   "楓": "f",
+   "部長": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "楓",
+    "f": [
+     [
+      "部長、おはようございます。",
+      "Bom dia, chefe."
+     ],
+     [
+      "すみません、今朝から頭が痛くて、熱もあるんです。",
+      "Desculpe, desde cedo estou com dor de cabeça, e com febre também."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "大丈夫ですか。",
+      "Você está bem?"
+     ],
+     [
+      "熱は何度ですか。",
+      "Quanto de febre?"
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "38度です。",
+      "Trinta e oito."
+     ],
+     [
+      "寒くて、立つと、少しふらふらします。",
+      "Sinto frio e, quando fico de pé, a cabeça roda um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "じゃあ、今日は休んでください。",
+      "Então hoje fique em casa."
+     ],
+     [
+      "病院へ行ったほうがいいですよ。",
+      "É bom ir ao médico."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "でも、10時の会議の資料がまだ……。",
+      "Mas o material da reunião das dez ainda não…"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "会議は中止です。",
+      "A reunião está cancelada."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "えっ、私のせいですか。",
+      "Quê? Por minha causa?"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "実は、私もおなかが痛くて、30分前からトイレにいるんです。",
+      "Para falar a verdade, estou com dor de barriga e há meia hora não saio do banheiro."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "……部長こそ、お大事にしてください。",
+      "… Melhoras para o senhor, isso sim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "楓さんは電話を切って、もう一度ふとんに入りました。",
+      "Kaede desligou e se enfiou de novo debaixo das cobertas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "熱",
+    "pt": "febre"
+   },
+   {
+    "t": "度",
+    "pt": "graus"
+   },
+   {
+    "t": "ふらふら",
+    "pt": "tonta, zonza"
+   },
+   {
+    "t": "資料",
+    "pt": "material"
+   },
+   {
+    "t": "中止",
+    "pt": "cancelado"
+   },
+   {
+    "t": "お大事に",
+    "pt": "melhoras"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Kaede liga para o chefe?",
+    "o": [
+     "Perdeu o trem para o trabalho",
+     "Quer adiantar a reunião",
+     "Está doente e vai faltar"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a preocupação dela?",
+    "o": [
+     "A conta do médico",
+     "O material da reunião",
+     "O relatório do mês passado"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a reunião foi cancelada?",
+    "o": [
+     "O chefe também passou mal",
+     "Ninguém mais podia ir",
+     "Kaede não terminou o material"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "cena",
+  "titulo": "みたらし団子のあと",
+  "titulo_pt": "Depois do dango",
+  "lugar": "高山",
+  "nomes": [
+   "将太"
+  ],
+  "vozes": {
+   "歯医者": "f",
+   "将太": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "将太さんは高山の古い町で、みたらし団子を3本食べました。",
+      "Shota comeu três espetos de dango, bolinhos de arroz, na parte antiga de Takayama."
+     ],
+     [
+      "高山の団子は甘くなくて、しょうゆの味です。",
+      "O dango de lá não é doce, tem gosto de shoyu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1時間あと、右の歯が痛くなりました。",
+      "Uma hora depois, começou a doer um dente do lado direito."
+     ],
+     [
+      "将太さんは歯医者へ急ぎました。",
+      "Shota correu para o dentista."
+     ]
+    ]
+   },
+   {
+    "q": "歯医者",
+    "f": [
+     [
+      "いつから痛いですか。",
+      "Desde quando dói?"
+     ]
+    ]
+   },
+   {
+    "q": "将太",
+    "f": [
+     [
+      "団子を食べてからです。",
+      "Desde que comi o dango."
+     ],
+     [
+      "虫歯でしょうか。",
+      "Será cárie?"
+     ],
+     [
+      "抜かなければなりませんか。",
+      "Vai ter que arrancar?"
+     ]
+    ]
+   },
+   {
+    "q": "歯医者",
+    "f": [
+     [
+      "口を大きく開けてください。",
+      "Abra bem a boca."
+     ],
+     [
+      "……歯はきれいですよ。",
+      "… Os dentes estão perfeitos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "歯医者は小さい道具で、歯の間から何かを取りました。",
+      "Com um instrumento pequeno, a dentista tirou uma coisa do meio dos dentes."
+     ],
+     [
+      "団子のくしの先でした。",
+      "Era a ponta do espeto."
+     ]
+    ]
+   },
+   {
+    "q": "将太",
+    "f": [
+     [
+      "あ、痛くなくなりました。",
+      "Ah, parou de doer."
+     ],
+     [
+      "帰りにもう1本、食べてもいいですか。",
+      "Posso comer mais um na volta?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "歯医者",
+    "pt": "dentista"
+   },
+   {
+    "t": "虫歯",
+    "pt": "cárie"
+   },
+   {
+    "t": "抜かなければ",
+    "pt": "se não arrancar"
+   },
+   {
+    "t": "道具",
+    "pt": "instrumento"
+   },
+   {
+    "t": "くし",
+    "pt": "espeto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quando começa a dor de Shota?",
+    "o": [
+     "Depois de comer os bolinhos",
+     "Ao acordar na pousada",
+     "Durante a consulta"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Do que ele tem medo?",
+    "o": [
+     "De não poder mais falar",
+     "De pagar caro demais",
+     "De precisar arrancar o dente"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que causava a dor?",
+    "o": [
+     "Uma cárie antiga",
+     "Um pedaço do espeto preso",
+     "O açúcar do dango"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "relato",
+  "titulo": "りんごを食べたとき",
+  "titulo_pt": "Quando come maçã",
+  "lugar": "帯広",
+  "nomes": [
+   "静江"
+  ],
+  "vozes": {
+   "静江": "f",
+   "医者": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "静江さんは帯広に住んでいて、りんごが大好きです。",
+      "Shizue mora em Obihiro e é louca por maçã."
+     ],
+     [
+      "でも今年の春から、りんごを食べたあと、口の中がかゆくなります。",
+      "Mas desde a primavera deste ano, quando come maçã, a boca coça por dentro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "病院で、医者が聞きました。",
+      "Na clínica, a médica perguntou:"
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "春に、くしゃみや鼻水が出ますか。",
+      "Na primavera a senhora tem espirros, coriza?"
+     ]
+    ]
+   },
+   {
+    "q": "静江",
+    "f": [
+     [
+      "はい、5月はいつも出ます。",
+      "Tenho, todo mês de maio."
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "白樺の花粉かもしれません。",
+      "Pode ser o pólen da bétula."
+     ],
+     [
+      "その花粉がだめな人は、生のりんごでもかゆくなることがあるんです。",
+      "Quem tem problema com ele às vezes sente coceira com maçã crua."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "静江さんの家の前には、白樺が3本あります。",
+      "Na frente da casa de Shizue há três bétulas."
+     ],
+     [
+      "30年前に、自分で植えたものです。",
+      "Foi ela mesma que plantou, há trinta anos."
+     ]
+    ]
+   },
+   {
+    "q": "静江",
+    "f": [
+     [
+      "じゃあ、もうりんごを食べてはいけないんですか。",
+      "Quer dizer que não posso mais comer maçã?"
+     ]
+    ]
+   },
+   {
+    "q": "医者",
+    "f": [
+     [
+      "煮たりんごは、大丈夫な人が多いですよ。",
+      "Cozida, muita gente aguenta bem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その日の夜、静江さんの台所は、りんごジャムのにおいでいっぱいでした。",
+      "Naquela noite, a cozinha de Shizue cheirava inteira a geleia de maçã."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "かゆく",
+    "pt": "coçando"
+   },
+   {
+    "t": "くしゃみ",
+    "pt": "espirro"
+   },
+   {
+    "t": "白樺",
+    "pt": "bétula"
+   },
+   {
+    "t": "花粉",
+    "pt": "pólen"
+   },
+   {
+    "t": "植えた",
+    "pt": "plantou"
+   },
+   {
+    "t": "煮た",
+    "pt": "cozida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a queixa de Shizue?",
+    "o": [
+     "Os olhos ardem quando cozinha",
+     "A boca coça quando come maçã",
+     "A garganta dói de manhã"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela mesma plantou?",
+    "o": [
+     "As bétulas",
+     "As macieiras",
+     "As flores da clínica"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela faz depois da consulta?",
+    "o": [
+     "Corta as árvores",
+     "Deixa de comprar fruta",
+     "Cozinha as maçãs"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "mensagem",
+  "titulo": "シフトを代わって",
+  "titulo_pt": "Troca de turno",
+  "lugar": "日光",
+  "nomes": [
+   "吾郎",
+   "幹夫"
+  ],
+  "vozes": {
+   "吾郎": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "吾郎",
+    "f": [
+     [
+      "幹夫、朝早くごめん。",
+      "Mikio, desculpa mandar tão cedo."
+     ],
+     [
+      "今日の10時からのシフト、代わってもらえないかな。",
+      "Será que você pega o meu turno das dez hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "吾郎",
+    "f": [
+     [
+      "夜中からおなかが痛くて、何回もトイレに行ったんだ。",
+      "Desde a madrugada estou com dor de barriga, já fui não sei quantas vezes ao banheiro."
+     ],
+     [
+      "熱はないと思う。",
+      "Febre acho que não tenho."
+     ]
+    ]
+   },
+   {
+    "q": "吾郎",
+    "f": [
+     [
+      "店長には、おなかが痛いと言ってある。",
+      "Para o gerente eu já falei da dor de barriga."
+     ],
+     [
+      "でも、理由は言わないで。",
+      "Mas não conta o motivo."
+     ]
+    ]
+   },
+   {
+    "q": "吾郎",
+    "f": [
+     [
+      "きのう、新しいゆばまんじゅうの味を決める仕事だっただろ。",
+      "Lembra que ontem meu serviço era escolher o sabor do novo bolinho de yuba?"
+     ],
+     [
+      "1個ずつでよかったのに、全部で14個食べた。",
+      "Era um de cada, e eu comi catorze."
+     ]
+    ]
+   },
+   {
+    "q": "吾郎",
+    "f": [
+     [
+      "お礼に、来週の日曜日は僕が幹夫の代わりに出るよ。",
+      "Em troca, semana que vem eu fico no seu domingo."
+     ],
+     [
+      "おみやげのまんじゅうは、持っていかないから安心して。",
+      "E fica tranquilo, que bolinho eu não vou levar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "代わって",
+    "pt": "trocando, cobrindo"
+   },
+   {
+    "t": "夜中",
+    "pt": "madrugada"
+   },
+   {
+    "t": "店長",
+    "pt": "gerente"
+   },
+   {
+    "t": "理由",
+    "pt": "motivo"
+   },
+   {
+    "t": "全部で",
+    "pt": "no total"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Goro pede a Mikio?",
+    "o": [
+     "Que compre um remédio",
+     "Que o leve ao hospital",
+     "Que trabalhe no lugar dele"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pede para não contar?",
+    "o": [
+     "Que vai faltar",
+     "A causa da dor",
+     "Que teve febre"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que está com dor de barriga?",
+    "o": [
+     "Exagerou na degustação",
+     "Comeu yuba estragada",
+     "Trabalhou até de madrugada"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "aviso",
+  "titulo": "問診票の書き方",
+  "titulo_pt": "Como preencher a ficha",
+  "lugar": "出雲",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "初めて来られた方へ",
+      "Para quem vem pela primeira vez:"
+     ],
+     [
+      "受付で問診票をもらって、熱を測ってください。",
+      "pegue a ficha na recepção e meça a temperatura."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「どこが痛いですか」には、体の絵に丸をつけてください。",
+      "Em “Onde dói?”, faça um círculo no desenho do corpo."
+     ],
+     [
+      "絵の外に丸をつけないでください。",
+      "Não faça o círculo fora do desenho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "飲んでいる薬がある人は、お薬手帳を出してください。",
+      "Quem toma algum remédio deve entregar a caderneta de medicamentos."
+     ],
+     [
+      "妊娠している人は、必ず教えてください。",
+      "Gestantes precisam avisar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「いつからですか」には、「昔から」と書かないでください。",
+      "Em “Desde quando?”, não escreva “desde antigamente”."
+     ],
+     [
+      "先生が「昔とはいつですか」と聞くので、時間がかかります。",
+      "O doutor vai perguntar quando foi antigamente, e aí demora."
+     ],
+     [
+      "「お祭りの次の日から」は大丈夫です。",
+      "“Desde o dia seguinte à festa” pode."
+     ],
+     [
+      "去年のお祭りか今年のお祭りかも、書いてください。",
+      "Só diga se foi a festa do ano passado ou a deste ano."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "問診票",
+    "pt": "ficha de atendimento"
+   },
+   {
+    "t": "受付",
+    "pt": "recepção"
+   },
+   {
+    "t": "丸",
+    "pt": "círculo"
+   },
+   {
+    "t": "手帳",
+    "pt": "caderneta"
+   },
+   {
+    "t": "妊娠している",
+    "pt": "está grávida"
+   },
+   {
+    "t": "必ず",
+    "pt": "sem falta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "A quem se dirige o aviso?",
+    "o": [
+     "A pacientes de primeira vez",
+     "A novos funcionários",
+     "A quem vende remédios"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como indicar onde dói?",
+    "o": [
+     "Escrevendo no verso",
+     "Falando com o doutor na porta",
+     "Circulando o desenho do corpo"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que resposta a clínica quer evitar?",
+    "o": [
+     "“Desde ontem”",
+     "“Desde antigamente”",
+     "“Desde a festa”"
+    ],
+    "c": 1,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "diario",
+  "titulo": "しゃっくりの日",
+  "titulo_pt": "Dia de soluço",
+  "lugar": "姫路",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "6月5日。",
+      "5 de junho."
+     ],
+     [
+      "朝ご飯のときから、しゃっくりが止まらない。",
+      "O soluço não para desde o café da manhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "水を一気に飲んだ。だめだった。",
+      "Bebi água de um gole só, e nada."
+     ],
+     [
+      "息を止めた。顔が赤くなっただけだ。",
+      "Prendi a respiração: só fiquei vermelho."
+     ],
+     [
+      "同僚が後ろから大きい声を出してくれたが、コーヒーがこぼれただけだった。",
+      "Um colega me deu um grito por trás, e o único resultado foi café derramado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "午後は会議だった。",
+      "À tarde tinha reunião."
+     ],
+     [
+      "私が話している途中で何回も「ヒック」が出るので、みんなが下を向いて笑った。",
+      "No meio de cada frase minha saía um “hic”, e todo mundo baixava a cabeça para rir."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "帰る前、課長が私の机に来た。",
+      "Antes de eu ir embora, o chefe veio até a minha mesa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「今日の資料、すごくよかったよ」",
+      "“O seu material de hoje ficou muito bom.”"
+     ],
+     [
+      "課長が私をほめたのは、この3年で初めてだ。",
+      "Foi o primeiro elogio dele em três anos."
+     ],
+     [
+      "びっくりして、しゃっくりが止まった。",
+      "Levei um susto tão grande que o soluço parou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "しゃっくり",
+    "pt": "soluço"
+   },
+   {
+    "t": "息",
+    "pt": "respiração"
+   },
+   {
+    "t": "同僚",
+    "pt": "colega de trabalho"
+   },
+   {
+    "t": "こぼれた",
+    "pt": "derramou"
+   },
+   {
+    "t": "ほめた",
+    "pt": "elogiou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o incômodo do dia?",
+    "o": [
+     "Uma dor de cabeça forte",
+     "Um soluço que não passa",
+     "Um resfriado no escritório"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o grito do colega provocou?",
+    "o": [
+     "Café derramado",
+     "O fim do soluço",
+     "Uma bronca do chefe"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que curou o soluço?",
+    "o": [
+     "A água bebida de um gole",
+     "O riso na reunião",
+     "O susto de ser elogiado"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ }
 ]

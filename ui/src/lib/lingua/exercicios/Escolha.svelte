@@ -9,16 +9,17 @@
   import Mesa from "../../pratica/Mesa.svelte";
   import Icone from "../../Icone.svelte";
   import TextoLingua from "../TextoLingua.svelte";
+  import Figura from "./Figura.svelte";
   import Frase from "./Frase.svelte";
   import Opcoes from "./Opcoes.svelte";
   import Som from "./Som.svelte";
   import BotaoOuvir from "../../pratica/BotaoOuvir.svelte";
-  import type { ModosEscolha } from "../conteudo";
+  import type { ModosEscolha, ModosJapones } from "../conteudo";
   import { LINGUAS } from "../linguas";
   import { fraseDe, NADA, opcoesEmPortugues, type ItemEscolhaP } from "./rodada";
   import { entre, teclado, type PropsTela } from "./tela";
 
-  let { ap, x, como, rotulo, verPt = false, ouvir, aoResponder, seguir }: PropsTela<ItemEscolhaP & ModosEscolha> = $props();
+  let { ap, x, como, rotulo, verPt = false, ouvir, aoResponder, seguir }: PropsTela<ItemEscolhaP & ModosEscolha & ModosJapones> = $props();
   let marcada = $state<number | null>(null), traduz = $state(false);
   onMount(() => { traduz = verPt; if (x.ouvido) tocar(); else if (x.ouveAntes) tocar(true); });
 
@@ -53,6 +54,7 @@
   {#snippet frente()}
     <div class="px-frente" class:duas={!!x.pergunta && !!x.f && !conversa} tabindex="-1">
       {#if conversa}<p class="conversa"><TextoLingua a={ap} t={conversa} /></p>{:else if x.pergunta}<p class="v-frase" class:px-situacao={!x.f} lang={x.emPt === false ? LINGUAS[ap.l].tag : undefined}>{x.pergunta}</p>{/if}
+      {#if x.figura}<Figura figura={x.figura} />{/if}
       {#if x.f}<Frase {ap} f={x.f} aberta={lacuna} resposta={lacuna ? x.o[x.c] : undefined} palavra={x.palavra} />
       {:else if x.palavra}<Frase {ap} f={x.palavra} classe="px-palavra" />{/if}
       {#if x.ouvido}<BotaoOuvir ontocar={() => tocar()} />

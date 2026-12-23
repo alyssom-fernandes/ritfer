@@ -1,301 +1,2487 @@
 [
-  {
-    "id": "reunioes-b1-01", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "dialogo",
-    "titulo": "会議を減らすために", "titulo_pt": "Para ter menos reunião", "lugar": "札幌", "nomes": ["美雪", "徹"],
-    "vozes": { "美雪": "f", "徹": "m" },
-    "paragrafos": [
-      { "q": "美雪", "f": [["では、始めます。", "Então vamos começar."], ["今日は、会議が多すぎるという問題について話し合います。", "Hoje vamos discutir o problema do excesso de reuniões."]] },
-      { "q": "徹", "f": [["今週はもう9回も会議がありました。", "Só nesta semana já foram 9."], ["地下歩道を歩く時間もないくらいです。", "Mal sobra tempo até para atravessar a passagem subterrânea."]] },
-      { "q": "美雪", "f": [["そこで提案です。", "Por isso eu tenho uma proposta."], ["本当に必要な会議はどれか、調べるチームを作ろうと思います。", "Pensei em montar um grupo para ver quais reuniões são mesmo necessárias."]] },
-      { "q": "徹", "f": [["調べるというのは、どうやってですか。", "Ver como, exatamente?"]] },
-      { "q": "美雪", "f": [["毎週金曜日に集まって、1時間話します。", "O grupo se junta toda sexta e conversa por 1 hora."]] },
-      { "q": "徹", "f": [["すみません、確認させてください。", "Desculpe, deixe eu conferir."], ["つまり、会議が1つ増えるということですか。", "Ou seja, vai surgir mais uma reunião?"]] },
-      { "f": [["会議室が静かになります。", "A sala fica em silêncio."], ["窓の外では、朝からの雪がまだ降り続いています。", "Lá fora, a neve que começou de manhã continua caindo."]] },
-      { "q": "美雪", "f": [["……最初の3か月だけです。", "... Só nos primeiros três meses."]] },
-      { "q": "徹", "f": [["3か月たったら、どうなりますか。", "E passados os três meses?"]] },
-      { "q": "美雪", "f": [["その時は、続けるかどうかを決める会議をします。", "Aí a gente faz uma reunião para decidir se continua."]] },
-      { "q": "徹", "f": [["わかりました。", "Entendi."], ["では、そのチームの名前を決める日も必要ですね。", "Então também vai ser preciso um dia para escolher o nome do grupo."]] },
-      { "q": "美雪", "f": [["いい考えです。", "Boa ideia."], ["来週の月曜日はどうですか。", "Que tal segunda que vem?"]] }
-    ],
-    "palavras": [{ "t": "話し合います", "pt": "discutimos" }, { "t": "提案", "pt": "proposta" }, { "t": "確認", "pt": "conferir" }, { "t": "増える", "pt": "aumentar" }, { "t": "地下歩道", "pt": "passagem subterrânea" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "この会議の目的は何ですか。", "o": ["会議の数を減らすこと", "会議室を増やすこと", "雪の対策を決めること"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "新しいチームはいつ集まりますか。", "o": ["毎週月曜日", "毎週金曜日", "3か月に1回"], "c": 1, "onde": 7 },
-      { "tipo": "conclusao", "q": "この話し合いのおかしいところは何ですか。", "o": ["徹さんが9回も欠席したこと", "美雪さんが問題を知らないこと", "減らすはずの会議が増えていくこと"], "c": 2, "onde": 9 }
-    ]
+ {
+  "id": "reunioes-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "会議を減らすために",
+  "titulo_pt": "Para ter menos reunião",
+  "lugar": "札幌",
+  "nomes": [
+   "美雪",
+   "徹"
+  ],
+  "vozes": {
+   "美雪": "f",
+   "徹": "m"
   },
-  {
-    "id": "reunioes-b1-02", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "dialogo",
-    "titulo": "塩味の30分", "titulo_pt": "Meia hora de sabor salgado", "lugar": "千葉", "nomes": ["房子", "樹"],
-    "vozes": { "房子": "f", "樹": "m", "社長": "m" },
-    "paragrafos": [
-      { "f": [["ある落花生の店で、春に出す新しい商品の会議が開かれました。", "Numa loja de amendoim, fizeram uma reunião sobre o produto novo da primavera."]] },
-      { "q": "社長", "f": [["今のは、ちょっと甘すぎると思うんだ。", "O de agora, para mim, está doce demais."], ["春だから、もっと落ち着いた感じにしたいんだ。", "É primavera, quero uma coisa mais discreta."]] },
-      { "q": "房子", "f": [["甘くないほうがいいということは、塩味でしょうか。", "Se é melhor menos doce, seria um sabor salgado?"]] },
-      { "q": "社長", "f": [["塩もいいね。", "Sal também é bom."], ["海の近くの店らしくなるし。", "E fica com cara de loja de beira-mar."]] },
-      { "q": "樹", "f": [["では、砂糖を半分にして、海の塩を使うのはどうですか。", "Então que tal cortar o açúcar pela metade e usar sal marinho?"]] },
-      { "f": [["それから2人は30分ほど、塩の量について熱心に話しました。", "Depois disso, os dois discutiram a quantidade de sal com todo o empenho por uns 30 minutos."], ["樹さんは台所まで行って、味を3種類作りました。", "Itsuki foi até a cozinha e preparou 3 versões."]] },
-      { "q": "房子", "f": [["社長、2番目がおすすめです。", "Chefe, eu recomendo a segunda."], ["これなら、甘い物が苦手な大人にも売れると思います。", "Essa deve vender até para adulto que não é de doce."]] },
-      { "f": [["社長は一口食べてうなずき、それから困った顔をしました。", "O chefe provou, fez que sim com a cabeça e depois ficou com cara de quem não sabe como dizer."]] },
-      { "q": "社長", "f": [["おいしいよ。", "Está gostoso."], ["でも、私は袋の話をしていたんだけど。", "Mas eu estava falando do saquinho."]] },
-      { "q": "樹", "f": [["えっ、袋の話だったんですか。", "Como? Era do saquinho que o senhor falava?"]] },
-      { "q": "社長", "f": [["あのピンクは甘すぎるでしょう。", "Aquele rosa está doce demais, não está?"]] }
-    ],
-    "palavras": [{ "t": "商品", "pt": "produto" }, { "t": "落ち着いた", "pt": "discreto" }, { "t": "砂糖", "pt": "açúcar" }, { "t": "熱心に", "pt": "com empenho" }, { "t": "おすすめ", "pt": "recomendação" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "何の会議ですか。", "o": ["店の引っ越しの会議", "新しい商品の会議", "社員の休みの会議"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "樹さんは何を作りましたか。", "o": ["新しい袋を2つ", "甘いお菓子を1つ", "味を3種類"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "社長が困ったのはなぜですか。", "o": ["味ではなく袋の色の話だったから", "塩の味がまったくしなかったから", "落花生がもう残っていないから"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "では、始めます。",
+      "Então vamos começar."
+     ],
+     [
+      "今日は、会議が多すぎるという問題について話し合います。",
+      "Hoje vamos discutir o problema do excesso de reuniões."
+     ]
     ]
+   },
+   {
+    "q": "徹",
+    "f": [
+     [
+      "今週はもう9回も会議がありました。",
+      "Só nesta semana já foram 9."
+     ],
+     [
+      "地下歩道を歩く時間もないくらいです。",
+      "Mal sobra tempo até para atravessar a passagem subterrânea."
+     ]
+    ]
+   },
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "そこで提案です。",
+      "Por isso eu tenho uma proposta."
+     ],
+     [
+      "本当に必要な会議はどれか、調べるチームを作ろうと思います。",
+      "Pensei em montar um grupo para ver quais reuniões são mesmo necessárias."
+     ]
+    ]
+   },
+   {
+    "q": "徹",
+    "f": [
+     [
+      "調べるというのは、どうやってですか。",
+      "Ver como, exatamente?"
+     ]
+    ]
+   },
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "毎週金曜日に集まって、1時間話します。",
+      "O grupo se junta toda sexta e conversa por 1 hora."
+     ]
+    ]
+   },
+   {
+    "q": "徹",
+    "f": [
+     [
+      "すみません、確認させてください。",
+      "Desculpe, deixe eu conferir."
+     ],
+     [
+      "つまり、会議が1つ増えるということですか。",
+      "Ou seja, vai surgir mais uma reunião?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "会議室が静かになります。",
+      "A sala fica em silêncio."
+     ],
+     [
+      "窓の外では、朝からの雪がまだ降り続いています。",
+      "Lá fora, a neve que começou de manhã continua caindo."
+     ]
+    ]
+   },
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "……最初の3か月だけです。",
+      "... Só nos primeiros três meses."
+     ]
+    ]
+   },
+   {
+    "q": "徹",
+    "f": [
+     [
+      "3か月たったら、どうなりますか。",
+      "E passados os três meses?"
+     ]
+    ]
+   },
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "その時は、続けるかどうかを決める会議をします。",
+      "Aí a gente faz uma reunião para decidir se continua."
+     ]
+    ]
+   },
+   {
+    "q": "徹",
+    "f": [
+     [
+      "わかりました。",
+      "Entendi."
+     ],
+     [
+      "では、そのチームの名前を決める日も必要ですね。",
+      "Então também vai ser preciso um dia para escolher o nome do grupo."
+     ]
+    ]
+   },
+   {
+    "q": "美雪",
+    "f": [
+     [
+      "いい考えです。",
+      "Boa ideia."
+     ],
+     [
+      "来週の月曜日はどうですか。",
+      "Que tal segunda que vem?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "話し合います",
+    "pt": "discutimos"
+   },
+   {
+    "t": "提案",
+    "pt": "proposta"
+   },
+   {
+    "t": "確認",
+    "pt": "conferir"
+   },
+   {
+    "t": "増える",
+    "pt": "aumentar"
+   },
+   {
+    "t": "地下歩道",
+    "pt": "passagem subterrânea"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この会議の目的は何ですか。",
+    "o": [
+     "会議の数を減らすこと",
+     "会議室を増やすこと",
+     "雪の対策を決めること"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "新しいチームはいつ集まりますか。",
+    "o": [
+     "毎週月曜日",
+     "毎週金曜日",
+     "3か月に1回"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "この話し合いのおかしいところは何ですか。",
+    "o": [
+     "徹さんが9回も欠席したこと",
+     "美雪さんが問題を知らないこと",
+     "減らすはずの会議が増えていくこと"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "塩味の30分",
+  "titulo_pt": "Meia hora de sabor salgado",
+  "lugar": "千葉",
+  "nomes": [
+   "房子",
+   "樹"
+  ],
+  "vozes": {
+   "房子": "f",
+   "樹": "m",
+   "社長": "m"
   },
-  {
-    "id": "reunioes-b1-03", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "relato",
-    "titulo": "正直な議事録", "titulo_pt": "Uma ata sincera demais", "lugar": "宇都宮", "nomes": ["真理"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["入社して2週目、真理は初めて会議の記録を任されました。", "Na segunda semana de firma, Mari recebeu pela primeira vez a tarefa de fazer a ata."]] },
-      { "f": [["先輩は「聞いたことを全部書いておけば大丈夫」と言いました。", "A veterana disse: “É só anotar tudo o que ouvir que dá certo”."], ["真理はその言葉をそのまま信じました。", "Mari acreditou ao pé da letra."]] },
-      { "f": [["会議は、大きい客との新しい仕事についてでした。", "A reunião era sobre um trabalho novo com um cliente grande."], ["真理は、値段や日にちだけでなく、ほかの音も書きました。", "Mari anotou não só preços e datas, mas também os outros sons."]] },
-      { "f": [["「11時40分、部長のおなかが鳴る」。", "“11h40, a barriga do gerente ronca.”"], ["「11時45分、部長『早く終わって餃子が食べたい』」。", "“11h45, gerente: ‘Tomara que acabe logo, quero comer gyoza’.”"]] },
-      { "f": [["記録はとても長くなりました。", "A ata ficou bem comprida."], ["真理は読み直さないで、全員に送ってしまいました。", "Sem reler, Mari mandou para todo mundo."]] },
-      { "f": [["全員の中には、そのお客さんも入っていました。", "No “todo mundo” estava incluído o cliente."]] },
-      { "f": [["部長の顔は白くなり、真理は机の下に隠れたくなりました。", "O gerente ficou branco, e Mari teve vontade de se esconder embaixo da mesa."], ["1時間後、お客さんから返事が来ました。", "Uma hora depois, chegou a resposta do cliente."]] },
-      { "f": [["「とても分かりやすい記録をありがとうございます」。", "“Obrigado pela ata, muito clara.”"], ["「次の打ち合わせは、餃子の店でやりましょう」。", "“A próxima reunião pode ser na casa de gyoza.”"]] },
-      { "f": [["今では、大事な会議があると、部長が真理に記録を頼みます。", "Hoje, quando há uma reunião importante, o gerente pede a ata a Mari."], ["ただし、送る前に必ず自分で読むそうです。", "Só que, pelo que dizem, sempre lê antes de ela enviar."]] }
-    ],
-    "palavras": [{ "t": "記録", "pt": "ata" }, { "t": "任されました", "pt": "ficou encarregada" }, { "t": "読み直さないで", "pt": "sem reler" }, { "t": "隠れたく", "pt": "querer se esconder" }, { "t": "打ち合わせ", "pt": "reunião" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "真理は何の仕事をしましたか。", "o": ["客に値段を説明しました", "会議の記録を作りました", "餃子の店を予約しました"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "記録には何が書いてありましたか。", "o": ["客の家の住所", "先輩の休みの日", "部長のおなかの音"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "失敗はどんな結果になりましたか。", "o": ["客が喜んで次の場所を提案した", "真理は記録の仕事を外された", "部長が餃子をやめてしまった"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "ある落花生の店で、春に出す新しい商品の会議が開かれました。",
+      "Numa loja de amendoim, fizeram uma reunião sobre o produto novo da primavera."
+     ]
     ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "今のは、ちょっと甘すぎると思うんだ。",
+      "O de agora, para mim, está doce demais."
+     ],
+     [
+      "春だから、もっと落ち着いた感じにしたいんだ。",
+      "É primavera, quero uma coisa mais discreta."
+     ]
+    ]
+   },
+   {
+    "q": "房子",
+    "f": [
+     [
+      "甘くないほうがいいということは、塩味でしょうか。",
+      "Se é melhor menos doce, seria um sabor salgado?"
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "塩もいいね。",
+      "Sal também é bom."
+     ],
+     [
+      "海の近くの店らしくなるし。",
+      "E fica com cara de loja de beira-mar."
+     ]
+    ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "では、砂糖を半分にして、海の塩を使うのはどうですか。",
+      "Então que tal cortar o açúcar pela metade e usar sal marinho?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それから2人は30分ほど、塩の量について熱心に話しました。",
+      "Depois disso, os dois discutiram a quantidade de sal com todo o empenho por uns 30 minutos."
+     ],
+     [
+      "樹さんは台所まで行って、味を3種類作りました。",
+      "Itsuki foi até a cozinha e preparou 3 versões."
+     ]
+    ]
+   },
+   {
+    "q": "房子",
+    "f": [
+     [
+      "社長、2番目がおすすめです。",
+      "Chefe, eu recomendo a segunda."
+     ],
+     [
+      "これなら、甘い物が苦手な大人にも売れると思います。",
+      "Essa deve vender até para adulto que não é de doce."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "社長は一口食べてうなずき、それから困った顔をしました。",
+      "O chefe provou, fez que sim com a cabeça e depois ficou com cara de quem não sabe como dizer."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "おいしいよ。",
+      "Está gostoso."
+     ],
+     [
+      "でも、私は袋の話をしていたんだけど。",
+      "Mas eu estava falando do saquinho."
+     ]
+    ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "えっ、袋の話だったんですか。",
+      "Como? Era do saquinho que o senhor falava?"
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "あのピンクは甘すぎるでしょう。",
+      "Aquele rosa está doce demais, não está?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "商品",
+    "pt": "produto"
+   },
+   {
+    "t": "落ち着いた",
+    "pt": "discreto"
+   },
+   {
+    "t": "砂糖",
+    "pt": "açúcar"
+   },
+   {
+    "t": "熱心に",
+    "pt": "com empenho"
+   },
+   {
+    "t": "おすすめ",
+    "pt": "recomendação"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "何の会議ですか。",
+    "o": [
+     "店の引っ越しの会議",
+     "新しい商品の会議",
+     "社員の休みの会議"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "樹さんは何を作りましたか。",
+    "o": [
+     "新しい袋を2つ",
+     "甘いお菓子を1つ",
+     "味を3種類"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "社長が困ったのはなぜですか。",
+    "o": [
+     "味ではなく袋の色の話だったから",
+     "塩の味がまったくしなかったから",
+     "落花生がもう残っていないから"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "正直な議事録",
+  "titulo_pt": "Uma ata sincera demais",
+  "lugar": "宇都宮",
+  "nomes": [
+   "真理"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "入社して2週目、真理は初めて会議の記録を任されました。",
+      "Na segunda semana de firma, Mari recebeu pela primeira vez a tarefa de fazer a ata."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "先輩は「聞いたことを全部書いておけば大丈夫」と言いました。",
+      "A veterana disse: “É só anotar tudo o que ouvir que dá certo”."
+     ],
+     [
+      "真理はその言葉をそのまま信じました。",
+      "Mari acreditou ao pé da letra."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "会議は、大きい客との新しい仕事についてでした。",
+      "A reunião era sobre um trabalho novo com um cliente grande."
+     ],
+     [
+      "真理は、値段や日にちだけでなく、ほかの音も書きました。",
+      "Mari anotou não só preços e datas, mas também os outros sons."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「11時40分、部長のおなかが鳴る」。",
+      "“11h40, a barriga do gerente ronca.”"
+     ],
+     [
+      "「11時45分、部長『早く終わって餃子が食べたい』」。",
+      "“11h45, gerente: ‘Tomara que acabe logo, quero comer gyoza’.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "記録はとても長くなりました。",
+      "A ata ficou bem comprida."
+     ],
+     [
+      "真理は読み直さないで、全員に送ってしまいました。",
+      "Sem reler, Mari mandou para todo mundo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "全員の中には、そのお客さんも入っていました。",
+      "No “todo mundo” estava incluído o cliente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "部長の顔は白くなり、真理は机の下に隠れたくなりました。",
+      "O gerente ficou branco, e Mari teve vontade de se esconder embaixo da mesa."
+     ],
+     [
+      "1時間後、お客さんから返事が来ました。",
+      "Uma hora depois, chegou a resposta do cliente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「とても分かりやすい記録をありがとうございます」。",
+      "“Obrigado pela ata, muito clara.”"
+     ],
+     [
+      "「次の打ち合わせは、餃子の店でやりましょう」。",
+      "“A próxima reunião pode ser na casa de gyoza.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今では、大事な会議があると、部長が真理に記録を頼みます。",
+      "Hoje, quando há uma reunião importante, o gerente pede a ata a Mari."
+     ],
+     [
+      "ただし、送る前に必ず自分で読むそうです。",
+      "Só que, pelo que dizem, sempre lê antes de ela enviar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "記録",
+    "pt": "ata"
+   },
+   {
+    "t": "任されました",
+    "pt": "ficou encarregada"
+   },
+   {
+    "t": "読み直さないで",
+    "pt": "sem reler"
+   },
+   {
+    "t": "隠れたく",
+    "pt": "querer se esconder"
+   },
+   {
+    "t": "打ち合わせ",
+    "pt": "reunião"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "真理は何の仕事をしましたか。",
+    "o": [
+     "客に値段を説明しました",
+     "会議の記録を作りました",
+     "餃子の店を予約しました"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "記録には何が書いてありましたか。",
+    "o": [
+     "客の家の住所",
+     "先輩の休みの日",
+     "部長のおなかの音"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "失敗はどんな結果になりましたか。",
+    "o": [
+     "客が喜んで次の場所を提案した",
+     "真理は記録の仕事を外された",
+     "部長が餃子をやめてしまった"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "蝉の会議",
+  "titulo_pt": "A reunião das cigarras",
+  "lugar": "岡山",
+  "nomes": [
+   "圭"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "圭が働いている桃の組合では、夏の会議を窓を開けてします。",
+      "Na cooperativa de pêssegos onde Kei trabalha, as reuniões de verão são de janela aberta."
+     ],
+     [
+      "エアコンが古くて、動かないからです。",
+      "É que o ar-condicionado é velho e não funciona."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その日の問題は、傷がある桃をどうするかでした。",
+      "A questão do dia era o que fazer com os pêssegos machucados."
+     ],
+     [
+      "話が始まると、外の蝉がいっせいに鳴き始めました。",
+      "Mal começou a conversa, as cigarras lá fora desataram a cantar todas juntas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "組合長の口は動いていますが、何も聞こえません。",
+      "A boca do presidente se mexia, mas não se ouvia nada."
+     ],
+     [
+      "圭は「すみません、もう一度お願いします」と2回言いました。",
+      "Kei disse duas vezes: “Desculpe, pode repetir?”."
+     ],
+     [
+      "3回目は言いにくくて、ただうなずきました。",
+      "Na terceira ficou sem jeito e só balançou a cabeça."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ほかの人も、みんな同じようにうなずいていました。",
+      "Os outros balançavam a cabeça do mesmo jeito."
+     ],
+     [
+      "そして会議は「では、それでお願いします」で終わりました。",
+      "E a reunião acabou com um “então fica assim, por favor”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "帰り道で聞いてみると、「それ」が何か知っている人はいませんでした。",
+      "Na volta, ao perguntar, descobriu que ninguém sabia o que era “assim”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "しかたがないので、ある人はジャムを作り、ある人はゼリーを作りました。",
+      "Sem outro jeito, um fez geleia, outro fez gelatina."
+     ],
+     [
+      "圭は駅前で、安い値段で売ってみました。",
+      "Kei experimentou vender barato na frente da estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "秋には、傷がある桃は1つも残っていませんでした。",
+      "No outono, não sobrava um pêssego machucado."
+     ],
+     [
+      "組合長は満足そうに「私の言ったとおりでしょう」と言いました。",
+      "O presidente, com ar satisfeito, disse: “Não foi como eu falei?”."
+     ],
+     [
+      "何を言ったのかは、今も分かりません。",
+      "O que ele falou, até hoje ninguém sabe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "組合",
+    "pt": "cooperativa"
+   },
+   {
+    "t": "傷",
+    "pt": "machucado"
+   },
+   {
+    "t": "蝉",
+    "pt": "cigarra"
+   },
+   {
+    "t": "うなずきました",
+    "pt": "assentiu"
+   },
+   {
+    "t": "満足そうに",
+    "pt": "satisfeito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "会議で何が問題になりましたか。",
+    "o": [
+     "傷がある桃の使い方",
+     "古いエアコンの値段",
+     "駅前の店の場所"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "圭が3回目に聞き返さなかったのはなぜですか。",
+    "o": [
+     "話がよく聞こえたから",
+     "言いにくかったから",
+     "会議がもう終わったから"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "桃がなくなったのはどうしてですか。",
+    "o": [
+     "組合長の案どおりに進めたから",
+     "蝉が全部食べてしまったから",
+     "それぞれが自分で考えて使ったから"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "mensagem",
+  "titulo": "欠席した人へ",
+  "titulo_pt": "Para quem faltou",
+  "lugar": "新潟",
+  "nomes": [
+   "明夫"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "明夫さん、お疲れさまです。",
+      "Oi, Akio, tudo bem?"
+     ],
+     [
+      "きのうの会議の内容をまとめておきました。",
+      "Deixei resumido o que se falou na reunião de ontem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1つ目は、冬の配達についてです。",
+      "Primeiro ponto: as entregas no inverno."
+     ],
+     [
+      "雪がひどい日は、午後の分を次の日に回すことになりました。",
+      "Ficou decidido que, em dia de neve forte, as da tarde passam para o dia seguinte."
+     ],
+     [
+      "つまり、お客さんには朝のうちに連絡しなければなりません。",
+      "Ou seja, temos que avisar os clientes ainda de manhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "2つ目は、倉庫の鍵です。",
+      "Segundo: a chave do armazém."
+     ],
+     [
+      "最後に帰る人が持つというルールになりました。",
+      "A regra agora é que ela fica com o último a sair."
+     ],
+     [
+      "誰が最後かは、まだ決まっていません。",
+      "Quem é o último, ainda não se decidiu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "3つ目は、秋の社員旅行です。",
+      "Terceiro: a viagem da firma no outono."
+     ],
+     [
+      "行き先は佐渡らしいのですが、バスか船かで意見が分かれました。",
+      "Parece que o destino é Sado, mas as opiniões se dividiram entre ônibus e barco."
+     ],
+     [
+      "ちなみに佐渡は島なので、バスだけでは行けません。",
+      "Aliás, Sado é uma ilha, então só de ônibus não se chega."
+     ],
+     [
+      "この点は、長い話し合いのあとで確認されました。",
+      "Isso foi confirmado depois de um longo debate."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "最後に、旅行の幹事を決めました。",
+      "Por último, escolhemos quem vai organizar a viagem."
+     ],
+     [
+      "希望する人がいなかったので、部長が「反対の人はいますか」と聞きました。",
+      "Como não houve voluntário, o gerente perguntou: “Alguém é contra?”."
+     ],
+     [
+      "明夫さんは反対しませんでした。",
+      "Você não se opôs."
+     ],
+     [
+      "幹事さん、よろしくお願いしますね。",
+      "Conto com você, senhor organizador."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "まとめて",
+    "pt": "resumido"
+   },
+   {
+    "t": "配達",
+    "pt": "entrega"
+   },
+   {
+    "t": "分かれました",
+    "pt": "se dividiram"
+   },
+   {
+    "t": "幹事",
+    "pt": "organizador"
+   },
+   {
+    "t": "反対",
+    "pt": "contra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このメッセージは何のためですか。",
+    "o": [
+     "旅行の写真を見せるため",
+     "会議の内容を知らせるため",
+     "雪の日の休みを頼むため"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "雪がひどい日、午後の配達はどうなりますか。",
+    "o": [
+     "船で運びます",
+     "午前中に済ませます",
+     "次の日に回します"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "明夫さんが幹事になったのはなぜですか。",
+    "o": [
+     "会議にいなくて、反対できなかったから",
+     "佐渡の出身で、道をよく知っているから",
+     "自分から希望して手を挙げたから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "instrucoes",
+  "titulo": "会議室の使い方",
+  "titulo_pt": "Como usar a sala de reunião",
+  "lugar": "名古屋",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "地下街の事務所を使う皆さんにお願いです。",
+      "Um pedido a todos que usam o escritório da galeria subterrânea."
+     ],
+     [
+      "会議室は1つしかありません。",
+      "Só existe uma sala de reunião."
+     ],
+     [
+      "次の決まりを守ってください。",
+      "Sigam as regras abaixo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1、使う前に、ドアの横の表に名前と時間を書いてください。",
+      "1. Antes de usar, escrevam nome e horário no quadro ao lado da porta."
+     ],
+     [
+      "書いていないと、使えません。",
+      "Sem anotar, não se usa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "2、始まる時間だけでなく、終わる時間も書きましょう。",
+      "2. Anotem não só a hora de começar, mas também a de terminar."
+     ],
+     [
+      "「話が終わるまで」は時間ではありません。",
+      "“Até acabar o assunto” não é horário."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "3、予定が変わったら、すぐに線を引いて消してください。",
+      "3. Se o plano mudar, risquem logo o registro."
+     ],
+     [
+      "空いているのに使えない時間がもったいないです。",
+      "É um desperdício a sala vazia sem ninguém poder usar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "4、味噌カツ弁当を食べながらの会議は、窓がないので遠慮してください。",
+      "4. Evitem reunião comendo marmita de costeleta com molho de missô: a sala não tem janela."
+     ],
+     [
+      "次の人が仕事に集中できなくなります。",
+      "O próximo não consegue se concentrar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "5、出るときは、椅子を戻し、ホワイトボードを消しておいてください。",
+      "5. Ao sair, ponham as cadeiras no lugar e apaguem o quadro branco."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "6、予約していないのに座っている人を見たら、遠慮せずに声をかけてください。",
+      "6. Se virem alguém sentado ali sem reserva, podem chamar a atenção sem cerimônia."
+     ],
+     [
+      "たいていの場合、それは部長です。",
+      "Na maioria das vezes, é o gerente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ご協力をお願いします。",
+      "Contamos com a colaboração de todos."
+     ],
+     [
+      "部長より。",
+      "Do gerente."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "表",
+    "pt": "quadro"
+   },
+   {
+    "t": "守って",
+    "pt": "cumpra"
+   },
+   {
+    "t": "もったいない",
+    "pt": "desperdício"
+   },
+   {
+    "t": "遠慮",
+    "pt": "cerimônia"
+   },
+   {
+    "t": "集中",
+    "pt": "concentração"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "これは何についての文章ですか。",
+    "o": [
+     "弁当の注文のしかた",
+     "会議室の使い方",
+     "地下街の掃除の当番"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "予定が変わったら、どうしますか。",
+    "o": [
+     "部長に電話します",
+     "新しい表を作ります",
+     "線を引いて消します"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の部分はどこがおかしいですか。",
+    "o": [
+     "書いた本人が、決まりを守っていないらしい",
+     "会議室が2つあると書いてある",
+     "部長が弁当を配っていると書いてある"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "noticia",
+  "titulo": "立ったまま会議",
+  "titulo_pt": "Reunião em pé",
+  "lugar": "広島",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "広島のある区役所で、4月から「立ったまま会議」が始まりました。",
+      "Numa repartição de um bairro de Hiroshima, começou em abril a “reunião em pé”."
+     ],
+     [
+      "会議室の椅子を全部出して、高い机を入れたそうです。",
+      "Dizem que tiraram todas as cadeiras da sala e puseram mesas altas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "目的は、長すぎる会議を短くすることです。",
+      "O objetivo é encurtar reuniões longas demais."
+     ],
+     [
+      "担当者によると、以前は平均40分かかっていました。",
+      "Segundo o responsável, antes elas duravam em média 40 minutos."
+     ],
+     [
+      "最初の月は、それが15分になったということです。",
+      "No primeiro mês, teriam caído para 15."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "職員の評判は、いろいろです。",
+      "Entre os funcionários, as opiniões variam."
+     ],
+     [
+      "「足が疲れるので、必要な話しかしなくなりました」と喜ぶ人がいます。",
+      "Há quem comemore: “Como as pernas cansam, só se fala o necessário”."
+     ],
+     [
+      "一方で、「腰が痛いと、いい考えは出ません」という声もあります。",
+      "Por outro lado, há quem diga: “Com dor nas costas não sai boa ideia”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "5月になると、新しい動きがありました。",
+      "Em maio, apareceu uma novidade."
+     ],
+     [
+      "家から小さい椅子を持ってくる職員が現れたのです。",
+      "Surgiu funcionário trazendo banquinho de casa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "区役所の決まりには、「会議室の椅子は使わない」と書いてあります。",
+      "A regra da repartição diz: “Não usar as cadeiras da sala de reunião”."
+     ],
+     [
+      "自分の椅子については、何も書かれていません。",
+      "Sobre cadeira própria, não há nada escrito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今、椅子を持ってくる人は毎週増えていて、会議の時間も少しずつ長くなっているそうです。",
+      "Hoje, a cada semana mais gente leva o seu, e as reuniões, pelo que contam, vão ficando mais longas."
+     ],
+     [
+      "担当者は「次の会議で話し合います」と話しています。",
+      "O responsável declara: “Vamos discutir na próxima reunião”."
+     ],
+     [
+      "その会議が立ったままかどうかは、分かりません。",
+      "Se essa reunião vai ser em pé, não se sabe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "区役所",
+    "pt": "repartição"
+   },
+   {
+    "t": "担当者",
+    "pt": "responsável"
+   },
+   {
+    "t": "平均",
+    "pt": "média"
+   },
+   {
+    "t": "評判",
+    "pt": "opinião"
+   },
+   {
+    "t": "現れた",
+    "pt": "surgiu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このニュースは何を伝えていますか。",
+    "o": [
+     "区役所が引っ越したこと",
+     "会議を立ってする試み",
+     "椅子の値段が上がったこと"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "最初の月、会議は何分になりましたか。",
+    "o": [
+     "5分",
+     "40分",
+     "15分"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "会議がまた長くなっているのはなぜですか。",
+    "o": [
+     "決まりにない自分の椅子を使う人が増えたから",
+     "高い机を使うのをやめてしまったから",
+     "職員の数が急に増えてしまったから"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "志望動機はスープ",
+  "titulo_pt": "O motivo é a sopa",
+  "lugar": "札幌",
+  "nomes": [
+   "菜摘",
+   "光男"
+  ],
+  "vozes": {
+   "菜摘": "f",
+   "光男": "m"
   },
-  {
-    "id": "reunioes-b1-04", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "relato",
-    "titulo": "蝉の会議", "titulo_pt": "A reunião das cigarras", "lugar": "岡山", "nomes": ["圭"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["圭が働いている桃の組合では、夏の会議を窓を開けてします。", "Na cooperativa de pêssegos onde Kei trabalha, as reuniões de verão são de janela aberta."], ["エアコンが古くて、動かないからです。", "É que o ar-condicionado é velho e não funciona."]] },
-      { "f": [["その日の問題は、傷がある桃をどうするかでした。", "A questão do dia era o que fazer com os pêssegos machucados."], ["話が始まると、外の蝉がいっせいに鳴き始めました。", "Mal começou a conversa, as cigarras lá fora desataram a cantar todas juntas."]] },
-      { "f": [["組合長の口は動いていますが、何も聞こえません。", "A boca do presidente se mexia, mas não se ouvia nada."], ["圭は「すみません、もう一度お願いします」と2回言いました。", "Kei disse duas vezes: “Desculpe, pode repetir?”."], ["3回目は言いにくくて、ただうなずきました。", "Na terceira ficou sem jeito e só balançou a cabeça."]] },
-      { "f": [["ほかの人も、みんな同じようにうなずいていました。", "Os outros balançavam a cabeça do mesmo jeito."], ["そして会議は「では、それでお願いします」で終わりました。", "E a reunião acabou com um “então fica assim, por favor”."]] },
-      { "f": [["帰り道で聞いてみると、「それ」が何か知っている人はいませんでした。", "Na volta, ao perguntar, descobriu que ninguém sabia o que era “assim”."]] },
-      { "f": [["しかたがないので、ある人はジャムを作り、ある人はゼリーを作りました。", "Sem outro jeito, um fez geleia, outro fez gelatina."], ["圭は駅前で、安い値段で売ってみました。", "Kei experimentou vender barato na frente da estação."]] },
-      { "f": [["秋には、傷がある桃は1つも残っていませんでした。", "No outono, não sobrava um pêssego machucado."], ["組合長は満足そうに「私の言ったとおりでしょう」と言いました。", "O presidente, com ar satisfeito, disse: “Não foi como eu falei?”."], ["何を言ったのかは、今も分かりません。", "O que ele falou, até hoje ninguém sabe."]] }
-    ],
-    "palavras": [{ "t": "組合", "pt": "cooperativa" }, { "t": "傷", "pt": "machucado" }, { "t": "蝉", "pt": "cigarra" }, { "t": "うなずきました", "pt": "assentiu" }, { "t": "満足そうに", "pt": "satisfeito" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "会議で何が問題になりましたか。", "o": ["傷がある桃の使い方", "古いエアコンの値段", "駅前の店の場所"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "圭が3回目に聞き返さなかったのはなぜですか。", "o": ["話がよく聞こえたから", "言いにくかったから", "会議がもう終わったから"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "桃がなくなったのはどうしてですか。", "o": ["組合長の案どおりに進めたから", "蝉が全部食べてしまったから", "それぞれが自分で考えて使ったから"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "光男",
+    "f": [
+     [
+      "どうぞ、おかけください。",
+      "Pode se sentar, por favor."
+     ]
     ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "失礼いたします。",
+      "Com licença."
+     ],
+     [
+      "菜摘と申します。",
+      "Eu me chamo Natsumi."
+     ],
+     [
+      "本日はよろしくお願いいたします。",
+      "Agradeço a oportunidade de hoje."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "店長の光男です。",
+      "Sou o Mitsuo, o gerente."
+     ],
+     [
+      "では、うちを選んだ理由を聞かせてください。",
+      "Então me diga por que escolheu a nossa casa."
+     ]
+    ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "こちらのスープカレーをいただいて、元気が出たからです。",
+      "Porque tomei a sopa de curry de vocês e me senti outra."
+     ],
+     [
+      "野菜が大きくて、体の中まで温かくなりました。",
+      "Os legumes são enormes, e fiquei quentinha por dentro."
+     ],
+     [
+      "この味をお客様に運ぶ仕事がしたいと思いました。",
+      "Pensei que queria levar esse sabor até os clientes."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "うれしいですね。",
+      "Fico contente."
+     ],
+     [
+      "飲食店で働いたことはありますか。",
+      "Já trabalhou em restaurante?"
+     ]
+    ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "はい。大学の時に、うどん屋で2年働きました。",
+      "Já. Na faculdade, trabalhei 2 anos numa casa de udon."
+     ],
+     [
+      "忙しい時間でも、落ち着いて動けると思います。",
+      "Acho que consigo agir com calma mesmo no horário de pico."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "いいですね。",
+      "Muito bom."
+     ],
+     [
+      "ところで、うちのカレーはいつ食べましたか。",
+      "Aliás, quando foi que você comeu o nosso curry?"
+     ]
+    ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "30分ほど前です。",
+      "Faz uns 30 minutos."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "えっ、今日ですか。",
+      "Como? Hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "面接の前に並んだら、思ったより長く待ちました。",
+      "Entrei na fila antes da entrevista e esperei mais do que pensava."
+     ],
+     [
+      "最後の一口は、急いで飲みました。",
+      "A última colherada eu engoli correndo."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "それで口の横に黄色いものが付いているんですね。",
+      "Então é por isso que tem uma coisinha amarela no canto da sua boca."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "本日",
+    "pt": "hoje"
+   },
+   {
+    "t": "理由",
+    "pt": "motivo"
+   },
+   {
+    "t": "飲食店",
+    "pt": "restaurante"
+   },
+   {
+    "t": "面接",
+    "pt": "entrevista"
+   },
+   {
+    "t": "付いて",
+    "pt": "grudado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "これはどんな場面ですか。",
+    "o": [
+     "料理教室の説明",
+     "店で働くための面接",
+     "客からの苦情の相談"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "菜摘さんには、どんな経験がありますか。",
+    "o": [
+     "カレー屋で3年働きました",
+     "大学で料理を教えました",
+     "うどん屋で2年働きました"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "店長は何に気づきましたか。",
+    "o": [
+     "元気が出たのは、ついさっきのことだった",
+     "菜摘さんはカレーを一度も食べていない",
+     "菜摘さんは今日が面接だと知らなかった"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "52歳の運転手",
+  "titulo_pt": "Motorista aos 52",
+  "lugar": "名古屋",
+  "nomes": [
+   "加奈子"
+  ],
+  "vozes": {
+   "加奈子": "f",
+   "社長": "m"
   },
-  {
-    "id": "reunioes-b1-05", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "mensagem",
-    "titulo": "欠席した人へ", "titulo_pt": "Para quem faltou", "lugar": "新潟", "nomes": ["明夫"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["明夫さん、お疲れさまです。", "Oi, Akio, tudo bem?"], ["きのうの会議の内容をまとめておきました。", "Deixei resumido o que se falou na reunião de ontem."]] },
-      { "f": [["1つ目は、冬の配達についてです。", "Primeiro ponto: as entregas no inverno."], ["雪がひどい日は、午後の分を次の日に回すことになりました。", "Ficou decidido que, em dia de neve forte, as da tarde passam para o dia seguinte."], ["つまり、お客さんには朝のうちに連絡しなければなりません。", "Ou seja, temos que avisar os clientes ainda de manhã."]] },
-      { "f": [["2つ目は、倉庫の鍵です。", "Segundo: a chave do armazém."], ["最後に帰る人が持つというルールになりました。", "A regra agora é que ela fica com o último a sair."], ["誰が最後かは、まだ決まっていません。", "Quem é o último, ainda não se decidiu."]] },
-      { "f": [["3つ目は、秋の社員旅行です。", "Terceiro: a viagem da firma no outono."], ["行き先は佐渡らしいのですが、バスか船かで意見が分かれました。", "Parece que o destino é Sado, mas as opiniões se dividiram entre ônibus e barco."], ["ちなみに佐渡は島なので、バスだけでは行けません。", "Aliás, Sado é uma ilha, então só de ônibus não se chega."], ["この点は、長い話し合いのあとで確認されました。", "Isso foi confirmado depois de um longo debate."]] },
-      { "f": [["最後に、旅行の幹事を決めました。", "Por último, escolhemos quem vai organizar a viagem."], ["希望する人がいなかったので、部長が「反対の人はいますか」と聞きました。", "Como não houve voluntário, o gerente perguntou: “Alguém é contra?”."], ["明夫さんは反対しませんでした。", "Você não se opôs."], ["幹事さん、よろしくお願いしますね。", "Conto com você, senhor organizador."]] }
-    ],
-    "palavras": [{ "t": "まとめて", "pt": "resumido" }, { "t": "配達", "pt": "entrega" }, { "t": "分かれました", "pt": "se dividiram" }, { "t": "幹事", "pt": "organizador" }, { "t": "反対", "pt": "contra" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "このメッセージは何のためですか。", "o": ["旅行の写真を見せるため", "会議の内容を知らせるため", "雪の日の休みを頼むため"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "雪がひどい日、午後の配達はどうなりますか。", "o": ["船で運びます", "午前中に済ませます", "次の日に回します"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "明夫さんが幹事になったのはなぜですか。", "o": ["会議にいなくて、反対できなかったから", "佐渡の出身で、道をよく知っているから", "自分から希望して手を挙げたから"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "社長",
+    "f": [
+     [
+      "運送の仕事は初めてですか。",
+      "É a primeira vez no ramo de transporte?"
+     ]
     ]
+   },
+   {
+    "q": "加奈子",
+    "f": [
+     [
+      "会社で働くのは初めてです。",
+      "Em empresa, sim, é a primeira vez."
+     ],
+     [
+      "でも、実家の畑で、20年間トラックに乗っていました。",
+      "Mas na roça da minha família dirigi caminhão por 20 anos."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "どうして今、仕事を変えようと思ったんですか。",
+      "Por que resolveu mudar de trabalho agora?"
+     ]
+    ]
+   },
+   {
+    "q": "加奈子",
+    "f": [
+     [
+      "下の子が高校を卒業しました。",
+      "Meu caçula terminou o ensino médio."
+     ],
+     [
+      "これからは、自分のやりたいことをしようと思いまして。",
+      "Daqui para a frente, pensei em fazer o que eu quero."
+     ],
+     [
+      "長い道を走るのが好きなんです。",
+      "Eu gosto é de estrada comprida."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "朝は5時に出ることもありますよ。",
+      "Tem dia em que se sai às 5 da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "加奈子",
+    "f": [
+     [
+      "3人分の弁当を作るために、ずっと4時半に起きていました。",
+      "Passei anos acordando às 4h30 para fazer três marmitas."
+     ],
+     [
+      "5時なら、ゆっくりできるくらいです。",
+      "Às 5 já é folga para mim."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "分かりました。",
+      "Entendi."
+     ],
+     [
+      "何か質問はありますか。",
+      "Tem alguma pergunta?"
+     ]
+    ]
+   },
+   {
+    "q": "加奈子",
+    "f": [
+     [
+      "荷物を積むのは、一人でするんでしょうか。",
+      "A carga, a gente faz sozinho?"
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "重い物は、二人でやるようになっています。",
+      "O que é pesado se faz em dupla."
+     ],
+     [
+      "では、試しに運転を見せてもらえますか。",
+      "Agora, pode nos mostrar como dirige, para experimentar?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "加奈子は大きいトラックを、一度で白い線の中に止めました。",
+      "Kanako estacionou o caminhãozão dentro das linhas brancas de primeira."
+     ],
+     [
+      "社長はしばらく黙って見ていました。",
+      "O patrão ficou um tempo olhando, calado."
+     ],
+     [
+      "その横では、社長の小さい車が、線を2本踏んで止まっています。",
+      "Ao lado, o carrinho dele estava parado em cima de duas linhas."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "……合格です。",
+      "... Aprovada."
+     ],
+     [
+      "ついでに、あれも直してもらえませんか。",
+      "E, aproveitando, não daria para ajeitar aquele ali?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "運送",
+    "pt": "transporte"
+   },
+   {
+    "t": "実家",
+    "pt": "casa dos pais"
+   },
+   {
+    "t": "積む",
+    "pt": "carregar"
+   },
+   {
+    "t": "合格",
+    "pt": "aprovado"
+   },
+   {
+    "t": "ついでに",
+    "pt": "aproveitando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "加奈子さんは何をしに来ましたか。",
+    "o": [
+     "運転の仕事の面接を受けに",
+     "野菜の配達を頼みに",
+     "子どもの就職の相談に"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "加奈子さんはどこでトラックに乗っていましたか。",
+    "o": [
+     "前の運送会社",
+     "実家の畑",
+     "高校の近くの店"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "社長の最後の頼みから何が分かりますか。",
+    "o": [
+     "トラックが壊れてしまったこと",
+     "社長は車を持っていないこと",
+     "加奈子さんの方が社長より運転がうまいこと"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "101番目の質問",
+  "titulo_pt": "A pergunta número 101",
+  "lugar": "千葉",
+  "nomes": [
+   "陽太"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "陽太は、梨を出荷する会社の面接を受けることになりました。",
+      "Yota ia fazer entrevista numa empresa que despacha peras japonesas."
+     ],
+     [
+      "失敗したくないので、質問を100個考えて、答えも全部覚えました。",
+      "Para não errar, imaginou 100 perguntas e decorou todas as respostas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "志望動機は、鏡の前で何回も練習しました。",
+      "O motivo da candidatura, ensaiou várias vezes diante do espelho."
+     ],
+     [
+      "長所と短所も、すらすら言えるようになりました。",
+      "Qualidades e defeitos, já dizia sem tropeçar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "当日、社長は書類を机に置いて、こう聞きました。",
+      "No dia, o diretor pôs os papéis na mesa e perguntou:"
+     ],
+     [
+      "「おにぎりの具は、何が好きですか」。",
+      "“Que recheio de bolinho de arroz você prefere?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "100個の中に、その質問はありませんでした。",
+      "Entre as 100, essa não estava."
+     ],
+     [
+      "陽太は、これは性格を調べる質問だろうと考えました。",
+      "Yota concluiu que devia ser um teste de personalidade."
+     ],
+     [
+      "鮭と言えば普通すぎるし、いくらと言えば、ぜいたくな人だと思われそうです。",
+      "Dizer salmão seria comum demais; ovas, iam achar que era esbanjador."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "5分ほど、部屋には時計の音しかしませんでした。",
+      "Por uns 5 minutos, só se ouviu o relógio na sala."
+     ],
+     [
+      "最後に陽太は、小さい声で「梅です」と言いました。",
+      "Por fim, Yota disse baixinho: “Ameixa em conserva”."
+     ],
+     [
+      "理由は考えられなかったので、「子どもの時から、そうだからです」と付け加えました。",
+      "Sem conseguir inventar um motivo, acrescentou: “Porque é assim desde criança”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "社長は「そうですか」と言っただけで、面接は終わりました。",
+      "O diretor só disse “Ah, é?”, e a entrevista acabou."
+     ],
+     [
+      "陽太は落ちたと思って、帰りの電車で別の会社を探しました。",
+      "Achando que tinha rodado, Yota procurou outra empresa no trem de volta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "翌週、採用の電話がありました。",
+      "Na semana seguinte, ligaram para contratá-lo."
+     ],
+     [
+      "社長も梅が好きで、ゆっくり考える人がほしかったそうです。",
+      "Parece que o diretor também adora a ameixa e queria alguém que pensasse com calma."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "出荷",
+    "pt": "despachar"
+   },
+   {
+    "t": "長所",
+    "pt": "qualidades"
+   },
+   {
+    "t": "具",
+    "pt": "recheio"
+   },
+   {
+    "t": "付け加えました",
+    "pt": "acrescentou"
+   },
+   {
+    "t": "採用",
+    "pt": "contratação"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "陽太さんは面接の前に何をしましたか。",
+    "o": [
+     "梨の畑を見学しました",
+     "質問と答えを準備しました",
+     "おにぎりを100個作りました"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "陽太さんは帰りの電車で何をしましたか。",
+    "o": [
+     "社長に手紙を書きました",
+     "梅のおにぎりを食べました",
+     "別の会社を探しました"
+    ],
+    "c": 2,
+    "onde": 13
+   },
+   {
+    "tipo": "conclusao",
+    "q": "陽太さんが採用されたのはなぜだと考えられますか。",
+    "o": [
+     "好みが同じで、よく考える人に見えたから",
+     "100個の答えをすらすら言えたから",
+     "梨についてだれよりも詳しかったから"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "ジーンズで失礼します",
+  "titulo_pt": "Desculpe o jeans",
+  "lugar": "岡山",
+  "nomes": [
+   "昌子"
+  ],
+  "vozes": {
+   "男の人": "m"
   },
-  {
-    "id": "reunioes-b1-06", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "instrucoes",
-    "titulo": "会議室の使い方", "titulo_pt": "Como usar a sala de reunião", "lugar": "名古屋", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["地下街の事務所を使う皆さんにお願いです。", "Um pedido a todos que usam o escritório da galeria subterrânea."], ["会議室は1つしかありません。", "Só existe uma sala de reunião."], ["次の決まりを守ってください。", "Sigam as regras abaixo."]] },
-      { "f": [["1、使う前に、ドアの横の表に名前と時間を書いてください。", "1. Antes de usar, escrevam nome e horário no quadro ao lado da porta."], ["書いていないと、使えません。", "Sem anotar, não se usa."]] },
-      { "f": [["2、始まる時間だけでなく、終わる時間も書きましょう。", "2. Anotem não só a hora de começar, mas também a de terminar."], ["「話が終わるまで」は時間ではありません。", "“Até acabar o assunto” não é horário."]] },
-      { "f": [["3、予定が変わったら、すぐに線を引いて消してください。", "3. Se o plano mudar, risquem logo o registro."], ["空いているのに使えない時間がもったいないです。", "É um desperdício a sala vazia sem ninguém poder usar."]] },
-      { "f": [["4、味噌カツ弁当を食べながらの会議は、窓がないので遠慮してください。", "4. Evitem reunião comendo marmita de costeleta com molho de missô: a sala não tem janela."], ["次の人が仕事に集中できなくなります。", "O próximo não consegue se concentrar."]] },
-      { "f": [["5、出るときは、椅子を戻し、ホワイトボードを消しておいてください。", "5. Ao sair, ponham as cadeiras no lugar e apaguem o quadro branco."]] },
-      { "f": [["6、予約していないのに座っている人を見たら、遠慮せずに声をかけてください。", "6. Se virem alguém sentado ali sem reserva, podem chamar a atenção sem cerimônia."], ["たいていの場合、それは部長です。", "Na maioria das vezes, é o gerente."]] },
-      { "f": [["ご協力をお願いします。", "Contamos com a colaboração de todos."], ["部長より。", "Do gerente."]] }
-    ],
-    "palavras": [{ "t": "表", "pt": "quadro" }, { "t": "守って", "pt": "cumpra" }, { "t": "もったいない", "pt": "desperdício" }, { "t": "遠慮", "pt": "cerimônia" }, { "t": "集中", "pt": "concentração" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "これは何についての文章ですか。", "o": ["弁当の注文のしかた", "会議室の使い方", "地下街の掃除の当番"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "予定が変わったら、どうしますか。", "o": ["部長に電話します", "新しい表を作ります", "線を引いて消します"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "最後の部分はどこがおかしいですか。", "o": ["書いた本人が、決まりを守っていないらしい", "会議室が2つあると書いてある", "部長が弁当を配っていると書いてある"], "c": 0, "onde": 15 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "昌子はジーンズの工場で、18年間ミシンをかけています。",
+      "Masako costura há 18 anos numa fábrica de jeans."
+     ],
+     [
+      "今年から、新しい人の面接も手伝うようになりました。",
+      "A partir deste ano, passou também a ajudar nas entrevistas."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "ある朝、若い男の人が来ました。",
+      "Certa manhã, apareceu um rapaz."
+     ],
+     [
+      "部屋に入ると、すぐに深く頭を下げました。",
+      "Ao entrar, fez logo uma reverência funda."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "こんな服で申し訳ありません。",
+      "Desculpe vir vestido assim."
+     ],
+     [
+      "スーツのズボンが破れてしまって、これしかありませんでした。",
+      "A calça do terno rasgou, e só me restou esta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "はいていたのは、色の薄くなった古いジーンズでした。",
+      "Ele vestia um jeans velho e desbotado."
+     ],
+     [
+      "社長は笑って、座るように言いました。",
+      "O diretor riu e o mandou sentar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "志望動機を聞くと、彼は少し考えてから話し始めました。",
+      "Perguntado sobre o motivo da candidatura, ele pensou um pouco e começou."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "このジーンズは父のものでした。",
+      "Este jeans era do meu pai."
+     ],
+     [
+      "10年はいても、縫ったところが一度も切れません。",
+      "São 10 anos de uso, e a costura nunca arrebentou."
+     ],
+     [
+      "こういう物を作る側になりたいと思いました。",
+      "Eu quis estar do lado de quem faz coisas assim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昌子は、後ろのポケットをよく見せてもらいました。",
+      "Masako pediu para ver bem o bolso de trás."
+     ],
+     [
+      "右の端の糸が、一本だけ赤くなっています。",
+      "No canto direito, há um único fio vermelho."
+     ],
+     [
+      "入ったばかりの頃、糸をまちがえたまま出してしまった一本でした。",
+      "Era uma peça que, recém-chegada, ela deixou sair com a linha errada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "面接のあいだ、昌子はそのことを言いませんでした。",
+      "Durante a entrevista, Masako não tocou no assunto."
+     ],
+     [
+      "ただ、結果の欄には、すぐに丸を書きました。",
+      "Só que, no campo do resultado, marcou o “aprovado” na mesma hora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ミシン",
+    "pt": "máquina de costura"
+   },
+   {
+    "t": "破れて",
+    "pt": "rasgada"
+   },
+   {
+    "t": "縫った",
+    "pt": "costurado"
+   },
+   {
+    "t": "糸",
+    "pt": "linha"
+   },
+   {
+    "t": "欄",
+    "pt": "campo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "男の人は何を謝りましたか。",
+    "o": [
+     "面接に遅れたこと",
+     "ジーンズで来たこと",
+     "書類を忘れたこと"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "そのジーンズは、もともとだれのものでしたか。",
+    "o": [
+     "昌子さん",
+     "社長",
+     "男の人の父親"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "昌子さんがすぐに丸を書いた背景は何ですか。",
+    "o": [
+     "昔の自分が縫った一本を大切にされていたから",
+     "男の人がミシンをとても上手に使えたから",
+     "社長が先に合格だと決めていたから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "mensagem",
+  "titulo": "弊社と言ってしまった",
+  "titulo_pt": "Eu disse “a minha empresa”",
+  "lugar": "宇都宮",
+  "nomes": [
+   "翼"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "先生、ご無沙汰しています。",
+      "Professor, há quanto tempo."
+     ],
+     [
+      "3月に卒業した翼です。",
+      "É o Tsubasa, formado em março."
+     ],
+     [
+      "今日、自転車の会社の面接を受けてきました。",
+      "Hoje fui a uma entrevista numa fábrica de bicicletas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "先生に教えてもらったとおり、ドアは3回ノックしました。",
+      "Como o senhor ensinou, bati três vezes na porta."
+     ],
+     [
+      "椅子の横に立って、名前を言うまで座りませんでした。",
+      "Fiquei de pé ao lado da cadeira e só sentei depois de dizer o nome."
+     ],
+     [
+      "志望動機も、途中で止まらずに話せました。",
+      "E contei sem travar por que queria a vaga."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "問題は、最後の「何か質問はありますか」でした。",
+      "O problema foi no final, no “alguma pergunta?”."
+     ],
+     [
+      "いい質問をしようと思って、急に緊張してしまいました。",
+      "Quis fazer uma boa pergunta e de repente fiquei nervoso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "相手の会社は「御社」、自分の側は「弊社」ですよね。",
+      "A empresa do outro é “onsha”, e a nossa é “heisha”, certo?"
+     ],
+     [
+      "私はそれを逆にして、「弊社の一番の強みは何ですか」と聞いてしまいました。",
+      "Pois eu troquei e perguntei: “Qual é o maior ponto forte da minha empresa?”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "面接の人は3人いましたが、みんな下を向いて肩を動かしていました。",
+      "Eram três entrevistadores, todos de cabeça baixa, com os ombros sacudindo."
+     ],
+     [
+      "一番年上の人が、まじめな顔でこう言いました。",
+      "O mais velho respondeu, muito sério:"
+     ],
+     [
+      "「うちは、まだあなたの会社ではありません」。",
+      "“Esta ainda não é a sua empresa.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それから、強みを20分も話してくれました。",
+      "Depois passou 20 minutos falando dos pontos fortes."
+     ],
+     [
+      "「まだ」という言葉を、信じてもいいでしょうか。",
+      "Será que posso confiar naquele “ainda”?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ご無沙汰",
+    "pt": "há quanto tempo"
+   },
+   {
+    "t": "緊張",
+    "pt": "nervosismo"
+   },
+   {
+    "t": "御社",
+    "pt": "sua empresa"
+   },
+   {
+    "t": "弊社",
+    "pt": "nossa empresa"
+   },
+   {
+    "t": "強み",
+    "pt": "ponto forte"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "翼さんは先生に何を知らせていますか。",
+    "o": [
+     "大学を卒業する予定",
+     "面接で起きた出来事",
+     "自転車を買ったこと"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "翼さんはどんな間違いをしましたか。",
+    "o": [
+     "ノックしないで入りました",
+     "名前を言う前に座りました",
+     "「御社」と「弊社」を逆にしました"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "翼さんが最後に期待しているのはなぜですか。",
+    "o": [
+     "「まだ」は、いつか仲間になる意味にも聞こえたから",
+     "面接の人が給料の話を始めたから",
+     "先生がその会社の社長を知っているから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "anuncio",
+  "titulo": "田んぼで面接",
+  "titulo_pt": "Entrevista no arrozal",
+  "lugar": "新潟",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "米を作る仲間を募集しています。",
+      "Procuramos gente para plantar arroz com a gente."
+     ],
+     [
+      "年齢も経験も問いません。",
+      "Não exigimos idade nem experiência."
+     ],
+     [
+      "信濃川の近くの、家族4人でやっている農家です。",
+      "Somos uma família de 4 que planta perto do rio Shinano."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "仕事は4月から10月までで、朝は早いですが、夕方には終わります。",
+      "O trabalho vai de abril a outubro; começa cedo, mas acaba no fim da tarde."
+     ],
+     [
+      "昼ご飯は、うちで一緒に食べられます。",
+      "O almoço você pode fazer com a gente, em casa."
+     ],
+     [
+      "ご飯のおかわりは何回でもできます。",
+      "Pode repetir o arroz quantas vezes quiser."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "応募する人は、まず電話をしてください。",
+      "Quem quiser se candidatar, ligue primeiro."
+     ],
+     [
+      "面接の日には、履歴書と長靴を持ってきてください。",
+      "No dia da entrevista, traga currículo e botas de borracha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "面接は、部屋ではなく田んぼで行います。",
+      "A entrevista não é numa sala: é no arrozal."
+     ],
+     [
+      "泥の中を歩きながら、志望動機を聞かせてもらいます。",
+      "Vamos ouvir seus motivos caminhando na lama."
+     ],
+     [
+      "立派な言葉は要りません。",
+      "Não precisa de palavras bonitas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "去年の応募者は、とても上手に話していましたが、途中でカエルを見て帰ってしまいました。",
+      "Um candidato do ano passado falava muito bem, mas no meio viu um sapo e foi embora."
+     ],
+     [
+      "もう一人は、ほとんど話せませんでした。",
+      "Outra pessoa mal conseguiu falar."
+     ],
+     [
+      "でも、抜けなくなった長靴を置いて、はだしで最後まで歩きました。",
+      "Mas largou a bota atolada e andou descalça até o fim."
+     ],
+     [
+      "今は、うちのトラクターを運転しています。",
+      "Hoje é quem dirige o nosso trator."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "募集",
+    "pt": "vaga aberta"
+   },
+   {
+    "t": "履歴書",
+    "pt": "currículo"
+   },
+   {
+    "t": "長靴",
+    "pt": "botas"
+   },
+   {
+    "t": "泥",
+    "pt": "lama"
+   },
+   {
+    "t": "はだし",
+    "pt": "descalço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "これは何の文章ですか。",
+    "o": [
+     "米の値段のお知らせ",
+     "農家の仕事の募集",
+     "田んぼの見学の案内"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "面接の日に何を持って行きますか。",
+    "o": [
+     "弁当と帽子",
+     "米と写真",
+     "履歴書と長靴"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "この農家が大事にしているのは何だと考えられますか。",
+    "o": [
+     "うまく話すことより、最後までやること",
+     "経験が長くて、すぐに教えられること",
+     "朝早く来て、早く帰れること"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "entrevista",
+  "titulo": "船の会社の面接官",
+  "titulo_pt": "Quem entrevista na balsa",
+  "lugar": "広島",
+  "nomes": [
+   "健一"
+  ],
+  "vozes": {
+   "記者": "f",
+   "健一": "m"
   },
-  {
-    "id": "reunioes-b1-07", "nivel": "B1", "tema": "trabalho", "capacidade": "reunioes", "genero": "noticia",
-    "titulo": "立ったまま会議", "titulo_pt": "Reunião em pé", "lugar": "広島", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["広島のある区役所で、4月から「立ったまま会議」が始まりました。", "Numa repartição de um bairro de Hiroshima, começou em abril a “reunião em pé”."], ["会議室の椅子を全部出して、高い机を入れたそうです。", "Dizem que tiraram todas as cadeiras da sala e puseram mesas altas."]] },
-      { "f": [["目的は、長すぎる会議を短くすることです。", "O objetivo é encurtar reuniões longas demais."], ["担当者によると、以前は平均40分かかっていました。", "Segundo o responsável, antes elas duravam em média 40 minutos."], ["最初の月は、それが15分になったということです。", "No primeiro mês, teriam caído para 15."]] },
-      { "f": [["職員の評判は、いろいろです。", "Entre os funcionários, as opiniões variam."], ["「足が疲れるので、要る話しかしなくなりました」と喜ぶ人がいます。", "Há quem comemore: “Como as pernas cansam, só se fala o necessário”."], ["一方で、「腰が痛いと、いい考えは出ません」という声もあります。", "Por outro lado, há quem diga: “Com dor nas costas não sai boa ideia”."]] },
-      { "f": [["5月になると、新しい動きがありました。", "Em maio, apareceu uma novidade."], ["家から小さい椅子を持ってくる職員が現れたのです。", "Surgiu funcionário trazendo banquinho de casa."]] },
-      { "f": [["区役所の決まりには、「会議室の椅子は使わない」と書いてあります。", "A regra da repartição diz: “Não usar as cadeiras da sala de reunião”."], ["自分の椅子については、何も書かれていません。", "Sobre cadeira própria, não há nada escrito."]] },
-      { "f": [["今、椅子を持ってくる人は毎週増えていて、会議の時間も少しずつ長くなっているそうです。", "Hoje, a cada semana mais gente leva o seu, e as reuniões, pelo que contam, vão ficando mais longas."], ["担当者は「次の会議で話し合います」と話しています。", "O responsável declara: “Vamos discutir na próxima reunião”."], ["その会議が立ったままかどうかは、分かりません。", "Se essa reunião vai ser em pé, não se sabe."]] }
-    ],
-    "palavras": [{ "t": "区役所", "pt": "repartição" }, { "t": "担当者", "pt": "responsável" }, { "t": "平均", "pt": "média" }, { "t": "評判", "pt": "opinião" }, { "t": "現れた", "pt": "surgiu" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "このニュースは何を伝えていますか。", "o": ["区役所が引っ越したこと", "会議を立ってする試み", "椅子の値段が上がったこと"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "最初の月、会議は何分になりましたか。", "o": ["5分", "40分", "15分"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "会議がまた長くなっているのはなぜですか。", "o": ["決まりにない自分の椅子を使う人が増えたから", "高い机を使うのをやめてしまったから", "職員の数が急に増えてしまったから"], "c": 0, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "宮島へ行く船の会社で、15年間面接をしている健一さんに話を聞きました。",
+      "Ouvimos Kenichi, que há 15 anos entrevista candidatos numa empresa de balsas para Miyajima."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-01", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "dialogo",
-    "titulo": "志望動機はスープ", "titulo_pt": "O motivo é a sopa", "lugar": "札幌", "nomes": ["菜摘", "光男"],
-    "vozes": { "菜摘": "f", "光男": "m" },
-    "paragrafos": [
-      { "q": "光男", "f": [["どうぞ、おかけください。", "Pode se sentar, por favor."]] },
-      { "q": "菜摘", "f": [["失礼いたします。", "Com licença."], ["菜摘と申します。", "Eu me chamo Natsumi."], ["本日はよろしくお願いいたします。", "Agradeço a oportunidade de hoje."]] },
-      { "q": "光男", "f": [["店長の光男です。", "Sou o Mitsuo, o gerente."], ["では、うちを選んだ理由を聞かせてください。", "Então me diga por que escolheu a nossa casa."]] },
-      { "q": "菜摘", "f": [["こちらのスープカレーをいただいて、元気が出たからです。", "Porque tomei a sopa de curry de vocês e me senti outra."], ["野菜が大きくて、体の中まで温かくなりました。", "Os legumes são enormes, e fiquei quentinha por dentro."], ["この味をお客様に運ぶ仕事がしたいと思いました。", "Pensei que queria levar esse sabor até os clientes."]] },
-      { "q": "光男", "f": [["うれしいですね。", "Fico contente."], ["飲食店で働いたことはありますか。", "Já trabalhou em restaurante?"]] },
-      { "q": "菜摘", "f": [["はい。大学の時に、うどん屋で2年働きました。", "Já. Na faculdade, trabalhei 2 anos numa casa de udon."], ["忙しい時間でも、落ち着いて動けると思います。", "Acho que consigo agir com calma mesmo no horário de pico."]] },
-      { "q": "光男", "f": [["いいですね。", "Muito bom."], ["ところで、うちのカレーはいつ食べましたか。", "Aliás, quando foi que você comeu o nosso curry?"]] },
-      { "q": "菜摘", "f": [["30分ほど前です。", "Faz uns 30 minutos."]] },
-      { "q": "光男", "f": [["えっ、今日ですか。", "Como? Hoje?"]] },
-      { "q": "菜摘", "f": [["面接の前に並んだら、思ったより長く待ちました。", "Entrei na fila antes da entrevista e esperei mais do que pensava."], ["最後の一口は、急いで飲みました。", "A última colherada eu engoli correndo."]] },
-      { "q": "光男", "f": [["それで口の横に黄色いものが付いているんですね。", "Então é por isso que tem uma coisinha amarela no canto da sua boca."]] }
-    ],
-    "palavras": [{ "t": "本日", "pt": "hoje" }, { "t": "理由", "pt": "motivo" }, { "t": "飲食店", "pt": "restaurante" }, { "t": "面接", "pt": "entrevista" }, { "t": "付いて", "pt": "grudado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "これはどんな場面ですか。", "o": ["料理教室の説明", "店で働くための面接", "客からの苦情の相談"], "c": 1, "onde": 6 },
-      { "tipo": "detalhe", "q": "菜摘さんには、どんな経験がありますか。", "o": ["カレー屋で3年働きました", "大学で料理を教えました", "うどん屋で2年働きました"], "c": 2, "onde": 11 },
-      { "tipo": "conclusao", "q": "店長は何に気づきましたか。", "o": ["元気が出たのは、ついさっきのことだった", "菜摘さんはカレーを一度も食べていない", "菜摘さんは今日が面接だと知らなかった"], "c": 0, "onde": 15 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "面接では、何を一番よく見ますか。",
+      "O que o senhor mais observa numa entrevista?"
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-02", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "dialogo",
-    "titulo": "52歳の運転手", "titulo_pt": "Motorista aos 52", "lugar": "名古屋", "nomes": ["加奈子"],
-    "vozes": { "加奈子": "f", "社長": "m" },
-    "paragrafos": [
-      { "q": "社長", "f": [["運送の仕事は初めてですか。", "É a primeira vez no ramo de transporte?"]] },
-      { "q": "加奈子", "f": [["会社で働くのは初めてです。", "Em empresa, sim, é a primeira vez."], ["でも、実家の畑で、20年間トラックに乗っていました。", "Mas na roça da minha família dirigi caminhão por 20 anos."]] },
-      { "q": "社長", "f": [["どうして今、仕事を変えようと思ったんですか。", "Por que resolveu mudar de trabalho agora?"]] },
-      { "q": "加奈子", "f": [["下の子が高校を卒業しました。", "Meu caçula terminou o ensino médio."], ["これからは、自分のやりたいことをしようと思いまして。", "Daqui para a frente, pensei em fazer o que eu quero."], ["長い道を走るのが好きなんです。", "Eu gosto é de estrada comprida."]] },
-      { "q": "社長", "f": [["朝は5時に出ることもありますよ。", "Tem dia em que se sai às 5 da manhã."]] },
-      { "q": "加奈子", "f": [["3人分の弁当を作るために、ずっと4時半に起きていました。", "Passei anos acordando às 4h30 para fazer três marmitas."], ["5時なら、ゆっくりできるくらいです。", "Às 5 já é folga para mim."]] },
-      { "q": "社長", "f": [["分かりました。", "Entendi."], ["何か質問はありますか。", "Tem alguma pergunta?"]] },
-      { "q": "加奈子", "f": [["荷物を積むのは、一人でするんでしょうか。", "A carga, a gente faz sozinho?"]] },
-      { "q": "社長", "f": [["重い物は、二人でやるようになっています。", "O que é pesado se faz em dupla."], ["では、試しに運転を見せてもらえますか。", "Agora, pode nos mostrar como dirige, para experimentar?"]] },
-      { "f": [["加奈子は大きいトラックを、一度で白い線の中に止めました。", "Kanako estacionou o caminhãozão dentro das linhas brancas de primeira."], ["社長はしばらく黙って見ていました。", "O patrão ficou um tempo olhando, calado."], ["その横では、社長の小さい車が、線を2本踏んで止まっています。", "Ao lado, o carrinho dele estava parado em cima de duas linhas."]] },
-      { "q": "社長", "f": [["……合格です。", "... Aprovada."], ["ついでに、あれも直してもらえませんか。", "E, aproveitando, não daria para ajeitar aquele ali?"]] }
-    ],
-    "palavras": [{ "t": "運送", "pt": "transporte" }, { "t": "実家", "pt": "casa dos pais" }, { "t": "積む", "pt": "carregar" }, { "t": "合格", "pt": "aprovado" }, { "t": "ついでに", "pt": "aproveitando" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "加奈子さんは何をしに来ましたか。", "o": ["運転の仕事の面接を受けに", "野菜の配達を頼みに", "子どもの就職の相談に"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "加奈子さんはどこでトラックに乗っていましたか。", "o": ["前の運送会社", "実家の畑", "高校の近くの店"], "c": 1, "onde": 2 },
-      { "tipo": "conclusao", "q": "社長の最後の頼みから何が分かりますか。", "o": ["トラックが壊れてしまったこと", "社長は車を持っていないこと", "加奈子さんの方が社長より運転がうまいこと"], "c": 2, "onde": 19 }
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "話し方より、聞き方ですね。",
+      "Mais o jeito de ouvir que o de falar."
+     ],
+     [
+      "お客様の質問を最後まで聞ける人は、仕事でも困りません。",
+      "Quem consegue ouvir a pergunta do passageiro até o fim não se aperta no serviço."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-03", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "relato",
-    "titulo": "101番目の質問", "titulo_pt": "A pergunta número 101", "lugar": "千葉", "nomes": ["陽太"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["陽太は、梨を出荷する会社の面接を受けることになりました。", "Yota ia fazer entrevista numa empresa que despacha peras japonesas."], ["失敗したくないので、質問を100個考えて、答えも全部覚えました。", "Para não errar, imaginou 100 perguntas e decorou todas as respostas."]] },
-      { "f": [["志望動機は、鏡の前で何回も練習しました。", "O motivo da candidatura, ensaiou várias vezes diante do espelho."], ["長所と短所も、すらすら言えるようになりました。", "Qualidades e defeitos, já dizia sem tropeçar."]] },
-      { "f": [["当日、社長は書類を机に置いて、こう聞きました。", "No dia, o diretor pôs os papéis na mesa e perguntou:"], ["「おにぎりの具は、何が好きですか」。", "“Que recheio de bolinho de arroz você prefere?”"]] },
-      { "f": [["100個の中に、その質問はありませんでした。", "Entre as 100, essa não estava."], ["陽太は、これは性格を調べる質問だろうと考えました。", "Yota concluiu que devia ser um teste de personalidade."], ["鮭と言えば普通すぎるし、いくらと言えば、ぜいたくな人だと思われそうです。", "Dizer salmão seria comum demais; ovas, iam achar que era esbanjador."]] },
-      { "f": [["5分ほど、部屋には時計の音しかしませんでした。", "Por uns 5 minutos, só se ouviu o relógio na sala."], ["最後に陽太は、小さい声で「梅です」と言いました。", "Por fim, Yota disse baixinho: “Ameixa em conserva”."], ["理由は考えられなかったので、「子どもの時から、そうだからです」と付け加えました。", "Sem conseguir inventar um motivo, acrescentou: “Porque é assim desde criança”."]] },
-      { "f": [["社長は「そうですか」と言っただけで、面接は終わりました。", "O diretor só disse “Ah, é?”, e a entrevista acabou."], ["陽太は落ちたと思って、帰りの電車で別の会社を探しました。", "Achando que tinha rodado, Yota procurou outra empresa no trem de volta."]] },
-      { "f": [["翌週、採用の電話がありました。", "Na semana seguinte, ligaram para contratá-lo."], ["社長も梅が好きで、ゆっくり考える人がほしかったそうです。", "Parece que o diretor também adora a ameixa e queria alguém que pensasse com calma."]] }
-    ],
-    "palavras": [{ "t": "出荷", "pt": "despachar" }, { "t": "長所", "pt": "qualidades" }, { "t": "具", "pt": "recheio" }, { "t": "付け加えました", "pt": "acrescentou" }, { "t": "採用", "pt": "contratação" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "陽太さんは面接の前に何をしましたか。", "o": ["梨の畑を見学しました", "質問と答えを準備しました", "おにぎりを100個作りました"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "陽太さんは帰りの電車で何をしましたか。", "o": ["社長に手紙を書きました", "梅のおにぎりを食べました", "別の会社を探しました"], "c": 2, "onde": 13 },
-      { "tipo": "conclusao", "q": "陽太さんが採用されたのはなぜだと考えられますか。", "o": ["好みが同じで、よく考える人に見えたから", "100個の答えをすらすら言えたから", "梨についてだれよりも詳しかったから"], "c": 0, "onde": 15 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "志望動機で多いのは、どんな答えですか。",
+      "Que motivo os candidatos mais dão?"
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-04", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "relato",
-    "titulo": "ジーンズで失礼します", "titulo_pt": "Desculpe o jeans", "lugar": "岡山", "nomes": ["昌子"],
-    "vozes": { "男の人": "m" },
-    "paragrafos": [
-      { "f": [["昌子はジーンズの工場で、18年間ミシンをかけています。", "Masako costura há 18 anos numa fábrica de jeans."], ["今年から、新しい人の面接も手伝うようになりました。", "A partir deste ano, passou também a ajudar nas entrevistas."]] },
-      { "f": [["ある朝、若い男の人が来ました。", "Certa manhã, apareceu um rapaz."], ["部屋に入ると、すぐに深く頭を下げました。", "Ao entrar, fez logo uma reverência funda."]] },
-      { "q": "男の人", "f": [["こんな服で申し訳ありません。", "Desculpe vir vestido assim."], ["スーツのズボンが破れてしまって、これしかありませんでした。", "A calça do terno rasgou, e só me restou esta."]] },
-      { "f": [["はいていたのは、色の薄くなった古いジーンズでした。", "Ele vestia um jeans velho e desbotado."], ["社長は笑って、座るように言いました。", "O diretor riu e o mandou sentar."]] },
-      { "f": [["志望動機を聞くと、彼は少し考えてから話し始めました。", "Perguntado sobre o motivo da candidatura, ele pensou um pouco e começou."]] },
-      { "q": "男の人", "f": [["このジーンズは父のものでした。", "Este jeans era do meu pai."], ["10年はいても、縫ったところが一度も切れません。", "São 10 anos de uso, e a costura nunca arrebentou."], ["こういう物を作る側になりたいと思いました。", "Eu quis estar do lado de quem faz coisas assim."]] },
-      { "f": [["昌子は、後ろのポケットをよく見せてもらいました。", "Masako pediu para ver bem o bolso de trás."], ["右の端の糸が、一本だけ赤くなっています。", "No canto direito, há um único fio vermelho."], ["入ったばかりの頃、糸をまちがえたまま出してしまった一本でした。", "Era uma peça que, recém-chegada, ela deixou sair com a linha errada."]] },
-      { "f": [["面接のあいだ、昌子はそのことを言いませんでした。", "Durante a entrevista, Masako não tocou no assunto."], ["ただ、結果の欄には、すぐに丸を書きました。", "Só que, no campo do resultado, marcou o “aprovado” na mesma hora."]] }
-    ],
-    "palavras": [{ "t": "ミシン", "pt": "máquina de costura" }, { "t": "破れて", "pt": "rasgada" }, { "t": "縫った", "pt": "costurado" }, { "t": "糸", "pt": "linha" }, { "t": "欄", "pt": "campo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "男の人は何を謝りましたか。", "o": ["面接に遅れたこと", "ジーンズで来たこと", "書類を忘れたこと"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "そのジーンズは、もともとだれのものでしたか。", "o": ["昌子さん", "社長", "男の人の父親"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "昌子さんがすぐに丸を書いた背景は何ですか。", "o": ["昔の自分が縫った一本を大切にされていたから", "男の人がミシンをとても上手に使えたから", "社長が先に合格だと決めていたから"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "「海が好きだから」です。",
+      "“Porque gosto do mar.”"
+     ],
+     [
+      "悪くはありませんが、切符を売る場所からは、海がほとんど見えないんですよ。",
+      "Não é ruim, mas da bilheteria quase não se vê o mar."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-05", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "mensagem",
-    "titulo": "弊社と言ってしまった", "titulo_pt": "Eu disse “a minha empresa”", "lugar": "宇都宮", "nomes": ["翼"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["先生、ご無沙汰しています。", "Professor, há quanto tempo."], ["3月に卒業した翼です。", "É o Tsubasa, formado em março."], ["今日、自転車の会社の面接を受けてきました。", "Hoje fui a uma entrevista numa fábrica de bicicletas."]] },
-      { "f": [["先生に教えてもらったとおり、ドアは3回たたきました。", "Como o senhor ensinou, bati três vezes na porta."], ["椅子の横に立って、名前を言うまで座りませんでした。", "Fiquei de pé ao lado da cadeira e só sentei depois de dizer o nome."], ["志望動機も、途中で止まらずに話せました。", "E contei sem travar por que queria a vaga."]] },
-      { "f": [["問題は、最後の「何か質問はありますか」でした。", "O problema foi no final, no “alguma pergunta?”."], ["いい質問をしようと思って、急に緊張してしまいました。", "Quis fazer uma boa pergunta e de repente fiquei nervoso."]] },
-      { "f": [["相手の会社は「御社」、自分の側は「弊社」ですよね。", "A empresa do outro é “onsha”, e a nossa é “heisha”, certo?"], ["私はそれを逆にして、「弊社の一番の強みは何ですか」と聞いてしまいました。", "Pois eu troquei e perguntei: “Qual é o maior ponto forte da minha empresa?”."]] },
-      { "f": [["面接の人は3人いましたが、みんな下を向いて肩を動かしていました。", "Eram três entrevistadores, todos de cabeça baixa, com os ombros sacudindo."], ["一番年上の人が、まじめな顔でこう言いました。", "O mais velho respondeu, muito sério:"], ["「うちは、まだあなたの会社ではありません」。", "“Esta ainda não é a sua empresa.”"]] },
-      { "f": [["それから、強みを20分も話してくれました。", "Depois passou 20 minutos falando dos pontos fortes."], ["「まだ」という言葉を、信じてもいいでしょうか。", "Será que posso confiar naquele “ainda”?"]] }
-    ],
-    "palavras": [{ "t": "ご無沙汰", "pt": "há quanto tempo" }, { "t": "緊張", "pt": "nervosismo" }, { "t": "御社", "pt": "sua empresa" }, { "t": "弊社", "pt": "nossa empresa" }, { "t": "強み", "pt": "ponto forte" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "翼さんは先生に何を知らせていますか。", "o": ["大学を卒業する予定", "面接で起きた出来事", "自転車を買ったこと"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "翼さんはどんな間違いをしましたか。", "o": ["ドアをたたかないで入りました", "名前を言う前に座りました", "「御社」と「弊社」を逆にしました"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "翼さんが最後に期待しているのはなぜですか。", "o": ["「まだ」は、いつか仲間になる意味にも聞こえたから", "面接の人が給料の話を始めたから", "先生がその会社の社長を知っているから"], "c": 0, "onde": 14 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "では、どんなことを話せばいいでしょうか。",
+      "Então o que a pessoa deve dizer?"
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-06", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "anuncio",
-    "titulo": "田んぼで面接", "titulo_pt": "Entrevista no arrozal", "lugar": "新潟", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["米を作る仲間を募集しています。", "Procuramos gente para plantar arroz com a gente."], ["年齢も経験も問いません。", "Não exigimos idade nem experiência."], ["信濃川の近くの、家族4人でやっている農家です。", "Somos uma família de 4 que planta perto do rio Shinano."]] },
-      { "f": [["仕事は4月から10月までで、朝は早いですが、夕方には終わります。", "O trabalho vai de abril a outubro; começa cedo, mas acaba no fim da tarde."], ["昼ご飯は、うちで一緒に食べられます。", "O almoço você pode fazer com a gente, em casa."], ["ご飯のおかわりは何回でもできます。", "Pode repetir o arroz quantas vezes quiser."]] },
-      { "f": [["応募する人は、まず電話をしてください。", "Quem quiser se candidatar, ligue primeiro."], ["面接の日には、履歴書と長靴を持ってきてください。", "No dia da entrevista, traga currículo e botas de borracha."]] },
-      { "f": [["面接は、部屋ではなく田んぼで行います。", "A entrevista não é numa sala: é no arrozal."], ["泥の中を歩きながら、志望動機を聞かせてもらいます。", "Vamos ouvir seus motivos caminhando na lama."], ["立派な言葉は要りません。", "Não precisa de palavras bonitas."]] },
-      { "f": [["去年の応募者は、とても上手に話していましたが、途中でカエルを見て帰ってしまいました。", "Um candidato do ano passado falava muito bem, mas no meio viu um sapo e foi embora."], ["もう一人の人は、ほとんど話せませんでした。", "Outra pessoa mal conseguiu falar."], ["でも、抜けなくなった長靴を置いて、はだしで最後まで歩きました。", "Mas largou a bota atolada e andou descalça até o fim."], ["今は、うちのトラクターを運転しています。", "Hoje é quem dirige o nosso trator."]] }
-    ],
-    "palavras": [{ "t": "募集", "pt": "vaga aberta" }, { "t": "履歴書", "pt": "currículo" }, { "t": "長靴", "pt": "botas" }, { "t": "泥", "pt": "lama" }, { "t": "はだし", "pt": "descalço" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "これは何の文章ですか。", "o": ["米の値段のお知らせ", "農家の仕事の募集", "田んぼの見学の案内"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "面接の日に何を持って行きますか。", "o": ["弁当と帽子", "米と写真", "履歴書と長靴"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "この農家が大事にしているのは何だと考えられますか。", "o": ["うまく話すことより、最後までやること", "経験が長くて、すぐに教えられること", "朝早く来て、早く帰れること"], "c": 0, "onde": 13 }
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "船に乗った時に気がついたことがあれば、それを話してください。",
+      "Se notou alguma coisa ao andar na balsa, conte."
+     ],
+     [
+      "「雨の日は階段がすべりやすい」と言った人は、すぐに採用されました。",
+      "Teve uma pessoa que disse “em dia de chuva a escada escorrega” e foi contratada na hora."
+     ]
     ]
-  },
-  {
-    "id": "entrevista-b1-07", "nivel": "B1", "tema": "trabalho", "capacidade": "entrevista", "genero": "entrevista",
-    "titulo": "船の会社の面接官", "titulo_pt": "Quem entrevista na balsa", "lugar": "広島", "nomes": ["健一"],
-    "vozes": { "記者": "f", "健一": "m" },
-    "paragrafos": [
-      { "f": [["宮島へ行く船の会社で、15年間面接をしている健一さんに話を聞きました。", "Ouvimos Kenichi, que há 15 anos entrevista candidatos numa empresa de balsas para Miyajima."]] },
-      { "q": "記者", "f": [["面接では、何を一番よく見ますか。", "O que o senhor mais observa numa entrevista?"]] },
-      { "q": "健一", "f": [["話し方より、聞き方ですね。", "Mais o jeito de ouvir que o de falar."], ["お客様の質問を最後まで聞ける人は、仕事でも困りません。", "Quem consegue ouvir a pergunta do passageiro até o fim não se aperta no serviço."]] },
-      { "q": "記者", "f": [["志望動機で多いのは、どんな答えですか。", "Que motivo os candidatos mais dão?"]] },
-      { "q": "健一", "f": [["「海が好きだから」です。", "“Porque gosto do mar.”"], ["悪くはありませんが、切符を売る場所からは、海がほとんど見えないんですよ。", "Não é ruim, mas da bilheteria quase não se vê o mar."]] },
-      { "q": "記者", "f": [["では、どんなことを話せばいいでしょうか。", "Então o que a pessoa deve dizer?"]] },
-      { "q": "健一", "f": [["船に乗った時に気がついたことがあれば、それを話してください。", "Se notou alguma coisa ao andar na balsa, conte."], ["「雨の日は階段がすべりやすい」と言った人は、すぐに採用されました。", "Teve uma pessoa que disse “em dia de chuva a escada escorrega” e foi contratada na hora."]] },
-      { "q": "記者", "f": [["健一さんご自身は、どうしてこの会社に入ったんですか。", "E o senhor, por que entrou nesta empresa?"]] },
-      { "q": "健一", "f": [["私も「海が好きだから」と言いました。", "Eu também disse “porque gosto do mar”."], ["ところが、入ってみたら、船に弱かったんです。", "Só que, depois de entrar, descobri que enjoo."]] },
-      { "q": "記者", "f": [["それは大変でしたね。", "Que situação, hein?"]] },
-      { "q": "健一", "f": [["3日で事務所に移してもらいました。", "Em três dias me passaram para o escritório."], ["今の席は、海と反対の窓の横です。", "Minha mesa fica ao lado da janela que dá para o lado oposto do mar."]] }
-    ],
-    "palavras": [{ "t": "切符", "pt": "passagem" }, { "t": "階段", "pt": "escada" }, { "t": "すべりやすい", "pt": "escorregadia" }, { "t": "ご自身", "pt": "o senhor" }, { "t": "移して", "pt": "transferir" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "健一さんは何について話していますか。", "o": ["島の観光の歴史", "会社の面接で大切なこと", "船の運転の練習"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "すぐに採用された人は、何に気がつきましたか。", "o": ["海がきれいに見える席", "切符の買い方の難しさ", "雨の日の階段の危なさ"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "健一さんの志望動機は、どうなりましたか。", "o": ["海が好きでも、今は海から離れて働いている", "海が嫌いになって、会社をやめてしまった", "船の仕事を続けて、船長になった"], "c": 0, "onde": 15 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "健一さんご自身は、どうしてこの会社に入ったんですか。",
+      "E o senhor, por que entrou nesta empresa?"
+     ]
     ]
-  }
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "私も「海が好きだから」と言いました。",
+      "Eu também disse “porque gosto do mar”."
+     ],
+     [
+      "ところが、入ってみたら、船に弱かったんです。",
+      "Só que, depois de entrar, descobri que enjoo."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "それは大変でしたね。",
+      "Que situação, hein?"
+     ]
+    ]
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "3日で事務所に移してもらいました。",
+      "Em três dias me passaram para o escritório."
+     ],
+     [
+      "今の席は、海と反対の窓の横です。",
+      "Minha mesa fica ao lado da janela que dá para o lado oposto do mar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "切符",
+    "pt": "passagem"
+   },
+   {
+    "t": "階段",
+    "pt": "escada"
+   },
+   {
+    "t": "すべりやすい",
+    "pt": "escorregadia"
+   },
+   {
+    "t": "ご自身",
+    "pt": "o senhor"
+   },
+   {
+    "t": "移して",
+    "pt": "transferir"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "健一さんは何について話していますか。",
+    "o": [
+     "島の観光の歴史",
+     "会社の面接で大切なこと",
+     "船の運転の練習"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "すぐに採用された人は、何に気がつきましたか。",
+    "o": [
+     "海がきれいに見える席",
+     "切符の買い方の難しさ",
+     "雨の日の階段の危なさ"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "健一さんの志望動機は、どうなりましたか。",
+    "o": [
+     "海が好きでも、今は海から離れて働いている",
+     "海が嫌いになって、会社をやめてしまった",
+     "船の仕事を続けて、船長になった"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ }
 ]

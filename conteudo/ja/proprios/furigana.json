@@ -1,0 +1,745 @@
+{
+ "ex": "furigana",
+ "titulo": "Ler sem ajuda",
+ "exemplo": "毎朝, 山に行きました",
+ "motor": "escolha",
+ "frente": "entender",
+ "como": "Leia a frase e responda.",
+ "itens": [
+  {
+   "id": "f8-01",
+   "nivel": "A1",
+   "pergunta": "Quando a pessoa come pão?",
+   "f": "私は毎朝パンを食べます。",
+   "pt": "Eu como pão toda manhã.",
+   "o": [
+    "Toda manhã",
+    "Toda noite",
+    "Só hoje"
+   ],
+   "c": 0,
+   "e": "毎朝 junta 毎, cada, e 朝, manhã.",
+   "semLeitura": [
+    "私",
+    "毎朝",
+    "食べます"
+   ]
+  },
+  {
+   "id": "f8-02",
+   "nivel": "A1",
+   "pergunta": "Onde a mãe está?",
+   "f": "母は今、電車の中です。",
+   "pt": "Minha mãe está no trem agora.",
+   "o": [
+    "Em casa",
+    "Na estação",
+    "No trem"
+   ],
+   "c": 2,
+   "e": "電車の中 é dentro do trem.",
+   "semLeitura": [
+    "母",
+    "今",
+    "中"
+   ]
+  },
+  {
+   "id": "f8-03",
+   "nivel": "A1",
+   "pergunta": "A que horas a pessoa acorda?",
+   "f": "六時半に起きます。",
+   "pt": "Acordo às seis e meia.",
+   "o": [
+    "Às seis",
+    "Às seis e meia",
+    "Às sete e meia"
+   ],
+   "c": 1,
+   "e": "半, metade, soma meia hora às seis.",
+   "semLeitura": [
+    "六時半"
+   ]
+  },
+  {
+   "id": "f8-04",
+   "nivel": "A1",
+   "pergunta": "Aonde a pessoa foi?",
+   "f": "友だちと山に行きました。",
+   "pt": "Fui à montanha com um amigo.",
+   "o": [
+    "Ao mar",
+    "Ao rio",
+    "À montanha"
+   ],
+   "c": 2,
+   "e": "山 é montanha, e に marca o destino.",
+   "semLeitura": [
+    "友だち",
+    "行きました"
+   ]
+  },
+  {
+   "id": "f8-05",
+   "nivel": "A1",
+   "pergunta": "O que o pai está fazendo?",
+   "f": "父は本を読んでいます。",
+   "pt": "Meu pai está lendo um livro.",
+   "o": [
+    "Ouvindo música",
+    "Lendo",
+    "Escrevendo"
+   ],
+   "c": 1,
+   "e": "読んでいます mostra a leitura em andamento.",
+   "semLeitura": [
+    "父",
+    "本",
+    "読んでいます"
+   ]
+  },
+  {
+   "id": "f8-06",
+   "nivel": "A1",
+   "pergunta": "O que se diz da loja?",
+   "f": "この店は安いです。",
+   "pt": "Esta loja é barata.",
+   "o": [
+    "É barata",
+    "É nova",
+    "É grande"
+   ],
+   "c": 0,
+   "e": "安い é barato; caro seria 高い.",
+   "semLeitura": [
+    "店"
+   ]
+  },
+  {
+   "id": "f8-07",
+   "nivel": "A1",
+   "pergunta": "Onde é para esperar?",
+   "f": "駅の前で待ってください。",
+   "pt": "Espere na frente da estação, por favor.",
+   "o": [
+    "Na frente da estação",
+    "Dentro da estação",
+    "Atrás da estação"
+   ],
+   "c": 0,
+   "e": "駅の前 é a frente da estação; dentro seria 駅の中.",
+   "semLeitura": [
+    "駅",
+    "前",
+    "待ってください"
+   ]
+  },
+  {
+   "id": "f8-08",
+   "nivel": "A1",
+   "pergunta": "O que a pessoa pede?",
+   "f": "お水を二つください。",
+   "pt": "Duas águas, por favor.",
+   "o": [
+    "Um chá",
+    "Três águas",
+    "Duas águas"
+   ],
+   "c": 2,
+   "e": "水 é água, e 二つ conta dois.",
+   "semLeitura": [
+    "お水",
+    "二つ"
+   ]
+  },
+  {
+   "id": "f8-09",
+   "nivel": "A1",
+   "pergunta": "Quando não tem aula?",
+   "f": "土曜日は学校が休みです。",
+   "pt": "No sábado não tem aula.",
+   "o": [
+    "Na sexta",
+    "No domingo",
+    "No sábado"
+   ],
+   "c": 2,
+   "e": "土曜日 é sábado, e 休み é folga.",
+   "le": "どようびはがっこうがやすみです。",
+   "cortes": {
+    "土曜日は学校が休みです。": "土曜日[どようび]|は|学校[がっこう]|が|休[やす]み|です|。"
+   },
+   "semLeitura": [
+    "土曜日",
+    "学校",
+    "休み"
+   ]
+  },
+  {
+   "id": "f8-10",
+   "nivel": "A1",
+   "pergunta": "Onde a mulher está?",
+   "f": "女の人が外にいます。",
+   "pt": "Tem uma mulher lá fora.",
+   "o": [
+    "Lá fora",
+    "Aqui dentro",
+    "Lá em cima"
+   ],
+   "c": 0,
+   "e": "外 é fora; dentro seria 中.",
+   "semLeitura": [
+    "女",
+    "人",
+    "外"
+   ]
+  },
+  {
+   "id": "f8-11",
+   "nivel": "A1",
+   "pergunta": "O que a pessoa comprou?",
+   "f": "昨日、新しい車を買いました。",
+   "pt": "Ontem comprei um carro novo.",
+   "o": [
+    "Uma bicicleta nova",
+    "Um carro novo",
+    "Um carro antigo"
+   ],
+   "c": 1,
+   "e": "新しい é novo, e 車 é carro.",
+   "semLeitura": [
+    "新しい",
+    "車",
+    "買いました"
+   ]
+  },
+  {
+   "id": "f8-12",
+   "nivel": "A1",
+   "pergunta": "Quem é Yamada?",
+   "f": "山田さんは私の先生です。",
+   "pt": "Yamada é meu professor.",
+   "o": [
+    "Um amigo de quem fala",
+    "O professor de quem fala",
+    "O pai de quem fala"
+   ],
+   "c": 1,
+   "e": "私の先生 é “o professor de mim”: o dono vem antes.",
+   "semLeitura": [
+    "私",
+    "先生"
+   ]
+  },
+  {
+   "id": "f8-13",
+   "nivel": "A1",
+   "pergunta": "Quem mora em Osaka?",
+   "f": "父と母は大阪に住んでいます。",
+   "pt": "Meu pai e minha mãe moram em Osaka.",
+   "o": [
+    "Os amigos de quem fala",
+    "Quem fala",
+    "Os pais de quem fala"
+   ],
+   "c": 2,
+   "e": "父 é o meu pai; 母, a minha mãe.",
+   "semLeitura": [
+    "父",
+    "母",
+    "住んでいます"
+   ]
+  },
+  {
+   "id": "f8-14",
+   "nivel": "A1",
+   "pergunta": "Por que a pessoa não vai?",
+   "f": "今日は雨ですから、行きません。",
+   "pt": "Hoje está chovendo, então não vou.",
+   "o": [
+    "Porque está com sono",
+    "Porque está sem dinheiro",
+    "Porque está chovendo"
+   ],
+   "c": 2,
+   "e": "から vem depois do motivo: 雨, a chuva.",
+   "semLeitura": [
+    "雨",
+    "行きません"
+   ]
+  },
+  {
+   "id": "f8-15",
+   "nivel": "A1",
+   "pergunta": "De que lado fica a floricultura?",
+   "f": "道の左に花屋があります。",
+   "pt": "Tem uma floricultura do lado esquerdo da rua.",
+   "o": [
+    "Do lado esquerdo",
+    "No fim da rua",
+    "Do lado direito"
+   ],
+   "c": 0,
+   "e": "左 é esquerda; direita seria 右.",
+   "semLeitura": [
+    "道",
+    "左"
+   ]
+  },
+  {
+   "id": "f8-16",
+   "nivel": "A1",
+   "pergunta": "O que a pessoa não bebe?",
+   "f": "コーヒーは飲みますが、お茶は飲みません。",
+   "pt": "Bebo café, mas não bebo chá.",
+   "o": [
+    "Café",
+    "Chá",
+    "Água"
+   ],
+   "c": 1,
+   "e": "飲みません nega o chá, e が aqui é “mas”.",
+   "semLeitura": [
+    "飲みます",
+    "飲みません"
+   ]
+  },
+  {
+   "id": "f8-17",
+   "nivel": "A1",
+   "pergunta": "Quem vem amanhã?",
+   "f": "明日、友だちが来ます。",
+   "pt": "Amanhã vem um amigo.",
+   "o": [
+    "Um amigo",
+    "Um professor",
+    "A mãe"
+   ],
+   "c": 0,
+   "e": "が marca quem vem: 友だち, o amigo.",
+   "semLeitura": [
+    "友だち",
+    "来ます"
+   ]
+  },
+  {
+   "id": "f8-18",
+   "nivel": "A1",
+   "pergunta": "Quanto custou o livro?",
+   "f": "この本は三千円でした。",
+   "pt": "Este livro custou três mil ienes.",
+   "o": [
+    "Trezentos ienes",
+    "Três mil ienes",
+    "Trinta mil ienes"
+   ],
+   "c": 1,
+   "e": "三千 é três vezes mil.",
+   "semLeitura": [
+    "本",
+    "三千円"
+   ]
+  },
+  {
+   "id": "f8-19",
+   "nivel": "A2",
+   "pergunta": "Onde a pessoa está?",
+   "f": "駅の前で友だちを待っています。",
+   "pt": "Estou esperando um amigo em frente à estação.",
+   "o": [
+    "Em frente à estação",
+    "Dentro do trem",
+    "Na casa do amigo"
+   ],
+   "c": 0,
+   "e": "駅の前 é o lugar da espera, marcado por で.",
+   "semLeitura": [
+    "駅",
+    "前",
+    "友だち",
+    "待っています"
+   ]
+  },
+  {
+   "id": "f8-20",
+   "nivel": "A2",
+   "pergunta": "O que a pessoa fez?",
+   "f": "昨日、図書館で本を借りました。",
+   "pt": "Ontem peguei um livro emprestado na biblioteca.",
+   "o": [
+    "Comprou um livro",
+    "Devolveu um livro",
+    "Pegou um livro emprestado"
+   ],
+   "c": 2,
+   "e": "借りる é pegar emprestado; devolver seria 返す.",
+   "semLeitura": [
+    "本"
+   ]
+  },
+  {
+   "id": "f8-21",
+   "nivel": "A2",
+   "pergunta": "Por que a pessoa faltou ao trabalho?",
+   "f": "頭が痛いので、会社を休みました。",
+   "pt": "Faltei ao trabalho porque estava com dor de cabeça.",
+   "o": [
+    "Cansaço",
+    "Dor de cabeça",
+    "Dor de dente"
+   ],
+   "c": 1,
+   "e": "ので vem depois do motivo: 頭が痛い.",
+   "semLeitura": [
+    "頭",
+    "休みました"
+   ]
+  },
+  {
+   "id": "f8-22",
+   "nivel": "A2",
+   "pergunta": "O que acontece em Quioto?",
+   "f": "この電車は京都に止まりません。",
+   "pt": "Este trem não para em Quioto.",
+   "o": [
+    "O trem passa direto",
+    "O trem para",
+    "A viagem termina"
+   ],
+   "c": 0,
+   "e": "止まりません é a negativa de 止まる, parar.",
+   "semLeitura": [
+    "電車"
+   ]
+  },
+  {
+   "id": "f8-23",
+   "nivel": "A2",
+   "pergunta": "Do que o irmão gosta mais?",
+   "f": "弟は魚より肉が好きです。",
+   "pt": "Meu irmão mais novo gosta mais de carne do que de peixe.",
+   "o": [
+    "De peixe",
+    "Dos dois por igual",
+    "De carne"
+   ],
+   "c": 2,
+   "e": "より marca o que fica em segundo lugar: o peixe.",
+   "semLeitura": [
+    "弟",
+    "魚",
+    "肉",
+    "好き"
+   ]
+  },
+  {
+   "id": "f8-24",
+   "nivel": "A2",
+   "pergunta": "O que o aviso diz?",
+   "f": "ここで写真を撮ってはいけません。",
+   "pt": "É proibido tirar fotos aqui.",
+   "o": [
+    "Não entrar",
+    "Não tirar fotos",
+    "Não comer"
+   ],
+   "c": 1,
+   "e": "写真 é foto, e 〜てはいけません proíbe.",
+   "semLeitura": []
+  },
+  {
+   "id": "f8-25",
+   "nivel": "A2",
+   "pergunta": "O que o irmão faz bem?",
+   "f": "兄は歌を歌うのが上手です。",
+   "pt": "Meu irmão mais velho canta bem.",
+   "o": [
+    "Dança",
+    "Canta",
+    "Cozinha"
+   ],
+   "c": 1,
+   "e": "歌を歌う é cantar; のが上手 diz que ele faz bem.",
+   "semLeitura": [
+    "兄"
+   ]
+  },
+  {
+   "id": "f8-26",
+   "nivel": "A2",
+   "pergunta": "Quando a loja fecha?",
+   "f": "店は午後八時に閉まります。",
+   "pt": "A loja fecha às oito da noite.",
+   "o": [
+    "Às oito da noite",
+    "Às oito da manhã",
+    "Às seis da tarde"
+   ],
+   "c": 0,
+   "e": "午後 é depois do meio-dia: 午後八時 são vinte horas.",
+   "semLeitura": [
+    "店",
+    "八時"
+   ]
+  },
+  {
+   "id": "f8-27",
+   "nivel": "A2",
+   "pergunta": "O que a pessoa fez?",
+   "f": "切符をなくしてしまいました。",
+   "pt": "Perdi a passagem.",
+   "o": [
+    "Esqueceu a mala",
+    "Comprou a passagem",
+    "Perdeu a passagem"
+   ],
+   "c": 2,
+   "e": "なくす é perder, e てしまいました lamenta o que houve.",
+   "semLeitura": []
+  },
+  {
+   "id": "f8-28",
+   "nivel": "A2",
+   "pergunta": "Por que o trem está atrasado?",
+   "f": "雪で電車が遅れています。",
+   "pt": "O trem está atrasado por causa da neve.",
+   "o": [
+    "Por causa do vento",
+    "Por causa da neve",
+    "Por causa de um acidente"
+   ],
+   "c": 1,
+   "e": "Em 雪で, o で marca a causa.",
+   "semLeitura": [
+    "電車"
+   ]
+  },
+  {
+   "id": "f8-29",
+   "nivel": "A2",
+   "pergunta": "Quando é para lavar as mãos?",
+   "f": "食べる前に手を洗ってください。",
+   "pt": "Lave as mãos antes de comer, por favor.",
+   "o": [
+    "Antes de sair",
+    "Depois de comer",
+    "Antes de comer"
+   ],
+   "c": 2,
+   "e": "食べる前に é antes de comer.",
+   "semLeitura": [
+    "食べる",
+    "前",
+    "手"
+   ]
+  },
+  {
+   "id": "f8-30",
+   "nivel": "A2",
+   "pergunta": "O que aconteceu?",
+   "f": "母に電話しましたが、出ませんでした。",
+   "pt": "Liguei para a minha mãe, mas ela não atendeu.",
+   "o": [
+    "A mãe não atendeu",
+    "A pessoa esqueceu de ligar",
+    "A mãe ligou de volta"
+   ],
+   "c": 0,
+   "e": "電話に出る é atender; aqui, na negativa do passado.",
+   "semLeitura": [
+    "母",
+    "電話",
+    "出ませんでした"
+   ]
+  },
+  {
+   "id": "f8-31",
+   "nivel": "B1",
+   "pergunta": "Quando é para tomar o remédio?",
+   "f": "この薬は食後に飲んでください。",
+   "pt": "Tome este remédio depois das refeições.",
+   "o": [
+    "Antes de dormir",
+    "Antes de comer",
+    "Depois de comer"
+   ],
+   "c": 2,
+   "e": "食後 junta 食, comer, e 後, depois.",
+   "semLeitura": [
+    "食後",
+    "飲んでください"
+   ]
+  },
+  {
+   "id": "f8-32",
+   "nivel": "B1",
+   "pergunta": "O que acontece se chover?",
+   "f": "雨が降っても、試合は行われます。",
+   "pt": "Mesmo que chova, o jogo acontece.",
+   "o": [
+    "O jogo acontece",
+    "O jogo é cancelado",
+    "O jogo é adiado"
+   ],
+   "c": 0,
+   "e": "ても quer dizer “mesmo que”.",
+   "semLeitura": [
+    "雨",
+    "行われます"
+   ]
+  },
+  {
+   "id": "f8-33",
+   "nivel": "B1",
+   "pergunta": "O que houve quando a janela abriu?",
+   "f": "窓を開けたら、鳥が入ってきました。",
+   "pt": "Quando abri a janela, entrou um pássaro.",
+   "o": [
+    "Entrou chuva",
+    "Entrou um pássaro",
+    "Saiu um pássaro"
+   ],
+   "c": 1,
+   "e": "入ってきました mostra o pássaro vindo para dentro.",
+   "semLeitura": [
+    "鳥",
+    "入ってきました"
+   ]
+  },
+  {
+   "id": "f8-34",
+   "nivel": "B1",
+   "pergunta": "Para quando ficou a reunião?",
+   "f": "会議は来週の水曜日に変わりました。",
+   "pt": "A reunião mudou para quarta-feira da semana que vem.",
+   "o": [
+    "Quarta da semana que vem",
+    "Quarta desta semana",
+    "Segunda da semana que vem"
+   ],
+   "c": 0,
+   "e": "来週 é semana que vem, e 水曜日 é quarta-feira.",
+   "le": "かいぎはらいしゅうのすいようびにかわりました。",
+   "cortes": {
+    "会議は来週の水曜日に変わりました。": "会議[かいぎ]|は|来週[らいしゅう]|の|水曜日[すいようび]|に|変[か]わりました>変わる|。"
+   },
+   "semLeitura": [
+    "来週",
+    "水曜日"
+   ]
+  },
+  {
+   "id": "f8-35",
+   "nivel": "B1",
+   "pergunta": "Por que o lugar é prático?",
+   "f": "駅まで歩いて行けるので、便利です。",
+   "pt": "É prático, porque dá para ir a pé até a estação.",
+   "o": [
+    "Tem estacionamento",
+    "Tem ônibus na porta",
+    "Dá para ir a pé à estação"
+   ],
+   "c": 2,
+   "e": "行ける é “dá para ir”, a forma potencial de 行く.",
+   "semLeitura": [
+    "駅",
+    "歩いて行ける"
+   ]
+  },
+  {
+   "id": "f8-36",
+   "nivel": "B1",
+   "pergunta": "Quanto tempo levou?",
+   "f": "思ったより時間がかかりました。",
+   "pt": "Levou mais tempo do que eu pensava.",
+   "o": [
+    "O que se pensava",
+    "Mais do que se pensava",
+    "Menos do que se pensava"
+   ],
+   "c": 1,
+   "e": "思ったより compara com o que se pensava.",
+   "semLeitura": [
+    "思った",
+    "時間"
+   ]
+  },
+  {
+   "id": "f8-37",
+   "nivel": "B2",
+   "pergunta": "O que houve com o voo?",
+   "f": "台風の影響で、飛行機が欠航になりました。",
+   "pt": "O voo foi cancelado por causa do tufão.",
+   "o": [
+    "Mudou de aeroporto",
+    "Atrasou",
+    "Foi cancelado"
+   ],
+   "c": 2,
+   "e": "欠航 é o cancelamento de um voo ou de um barco.",
+   "le": "たいふうのえいきょうで、ひこうきがけっこうになりました。",
+   "cortes": {
+    "台風の影響で、飛行機が欠航になりました。": "台風[たいふう]|の|影響[えいきょう]|で|、|飛行機[ひこうき]|が|欠航[けっこう]|に|なりました>なる|。"
+   },
+   "semLeitura": []
+  },
+  {
+   "id": "f8-38",
+   "nivel": "B2",
+   "pergunta": "O que o aviso diz?",
+   "f": "本日は定休日のため、お休みさせていただきます。",
+   "pt": "Hoje não abrimos, por ser o nosso dia de folga da semana.",
+   "o": [
+    "A loja fechou de vez",
+    "A loja abre mais tarde",
+    "A loja não abre hoje"
+   ],
+   "c": 2,
+   "e": "定休日 é o dia fixo em que a loja não abre.",
+   "le": "ほんじつはていきゅうびのため、おやすみさせていただきます。",
+   "cortes": {
+    "本日は定休日のため、お休みさせていただきます。": "本日[ほんじつ]|は|定休日[ていきゅうび]|の|ため|、|お休[やす]みさせていただきます>休む|。"
+   },
+   "semLeitura": [
+    "本日",
+    "お休みさせていただきます"
+   ]
+  },
+  {
+   "id": "f8-39",
+   "nivel": "B2",
+   "pergunta": "O que há de contraditório?",
+   "f": "彼は忙しいと言いながら、毎晩飲みに行っています。",
+   "pt": "Ele diz que está ocupado, mas sai para beber toda noite.",
+   "o": [
+    "Diz que não bebe e bebe",
+    "Diz que não tem tempo e sai toda noite",
+    "Trabalha muito e ganha pouco"
+   ],
+   "c": 1,
+   "e": "ながら liga aqui duas coisas que não combinam.",
+   "semLeitura": [
+    "言い",
+    "飲み",
+    "行っています"
+   ]
+  },
+  {
+   "id": "f8-40",
+   "nivel": "B2",
+   "pergunta": "O que a pessoa sente?",
+   "f": "早く予約しておけばよかったです。",
+   "pt": "Eu devia ter reservado mais cedo.",
+   "o": [
+    "Arrependimento por não ter reservado",
+    "Alívio por ter reservado",
+    "Vontade de cancelar a reserva"
+   ],
+   "c": 0,
+   "e": "〜ばよかった lamenta o que não se fez.",
+   "semLeitura": [
+    "早く"
+   ]
+  }
+ ]
+}

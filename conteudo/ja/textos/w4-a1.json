@@ -1,315 +1,2504 @@
 [
-  {
-    "id": "apresentar-a1-01", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
-    "titulo": "朝は強いです", "titulo_pt": "Sou bom de acordar cedo", "lugar": "名古屋", "nomes": ["祥子", "健一"],
-    "vozes": { "祥子": "f", "健一": "m" },
-    "paragrafos": [
-      { "q": "健一", "f": [["はじめまして、健一と言います。", "Muito prazer, meu nome é Kenichi."], ["北海道から来ました。", "Vim de Hokkaido."], ["よろしくお願いします。", "Conto com a senhora."]] },
-      { "q": "祥子", "f": [["店長の祥子です。", "Sou a Shoko, a gerente."], ["前の仕事は何ですか。", "Qual era o seu trabalho antes?"]] },
-      { "q": "健一", "f": [["魚屋です。", "Peixaria."]] },
-      { "q": "祥子", "f": [["パン屋は初めてですか。", "É a primeira vez numa padaria?"]] },
-      { "q": "健一", "f": [["はい、初めてです。", "É a primeira vez, sim."], ["でも、朝は強いです。", "Mas sou bom de acordar cedo."]] },
-      { "q": "祥子", "f": [["それはいいですね。", "Que ótimo."], ["じゃあ、明日は4時に来てください。", "Então amanhã venha às 4."]] },
-      { "q": "健一", "f": [["……4時ですか。", "… Às 4?"]] },
-      { "q": "祥子", "f": [["はい。", "Isso."], ["小倉トーストのパンは、朝に焼くんです。", "O pão da torrada com doce de feijão é assado bem cedinho."]] }
-    ],
-    "palavras": [{ "t": "店長", "pt": "gerente" }, { "t": "魚屋", "pt": "peixaria" }, { "t": "初めて", "pt": "primeira vez" }, { "t": "朝は強い", "pt": "madrugador" }, { "t": "小倉", "pt": "doce de feijão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Kenichi está fazendo?", "o": ["Se apresentando no novo emprego", "Comprando pão para o café", "Vendendo peixe para a padaria"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Onde Kenichi trabalhava antes?", "o": ["Numa cafeteria", "Numa peixaria", "Numa fazenda"], "c": 1, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que Kenichi se espanta no fim?", "o": ["O salário é menor", "A loja fica longe", "O horário é cedo demais"], "c": 2, "onde": 11 }
-    ]
+ {
+  "id": "apresentar-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "朝は強いです",
+  "titulo_pt": "Sou bom de acordar cedo",
+  "lugar": "名古屋",
+  "nomes": [
+   "祥子",
+   "健一"
+  ],
+  "vozes": {
+   "祥子": "f",
+   "健一": "m"
   },
-  {
-    "id": "apresentar-a1-02", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
-    "titulo": "隣の部屋の人", "titulo_pt": "O vizinho de sala", "lugar": "札幌", "nomes": ["絵里", "光男"],
-    "vozes": { "絵里": "f", "光男": "m" },
-    "paragrafos": [
-      { "q": "絵里", "f": [["はじめまして、隣の部屋の絵里です。", "Muito prazer, sou a Eri, da sala ao lado."], ["ピアノの先生です。", "Sou professora de piano."]] },
-      { "q": "光男", "f": [["はじめまして、光男です。", "Muito prazer, sou o Mitsuo."], ["私もピアノの仕事です。", "Eu também trabalho com piano."]] },
-      { "q": "絵里", "f": [["えっ、先生ですか。", "Hã, é professor?"]] },
-      { "q": "光男", "f": [["いいえ、調律師です。", "Não, sou afinador."]] },
-      { "q": "絵里", "f": [["ちょうどよかった！", "Veio na hora certa!"], ["私のピアノは、音が変です。", "O som do meu piano está esquisito."]] },
-      { "q": "光男", "f": [["いつからですか。", "Desde quando?"]] },
-      { "q": "絵里", "f": [["今朝からです。", "Desde hoje de manhã."], ["外は雪で、部屋はとても寒いです。", "Lá fora está nevando e a sala está muito fria."]] },
-      { "q": "光男", "f": [["では、午後に行きます。", "Então passo aí à tarde."], ["料金は8000円です。", "O serviço é 8000 ienes."]] },
-      { "q": "絵里", "f": [["……はじめまして、ですよね。", "… A gente acabou de se conhecer, né?"]] }
-    ],
-    "palavras": [{ "t": "調律師", "pt": "afinador" }, { "t": "ちょうどよかった", "pt": "na hora" }, { "t": "今朝", "pt": "hoje cedo" }, { "t": "料金", "pt": "preço" }, { "t": "隣", "pt": "ao lado" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Quem são as duas pessoas?", "o": ["Dois professores de música", "Vizinhos de sala que se conhecem", "Uma aluna e um professor"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Qual é o trabalho de Mitsuo?", "o": ["Vender pianos", "Ensinar piano", "Afinar pianos"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que Eri estranha no fim?", "o": ["Ele já cobra logo depois de se conhecerem", "Ele não quer ir à sala dela", "Ele disse que era professor"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "健一",
+    "f": [
+     [
+      "はじめまして、健一と言います。",
+      "Muito prazer, meu nome é Kenichi."
+     ],
+     [
+      "北海道から来ました。",
+      "Vim de Hokkaido."
+     ],
+     [
+      "よろしくお願いします。",
+      "Conto com a senhora."
+     ]
     ]
+   },
+   {
+    "q": "祥子",
+    "f": [
+     [
+      "店長の祥子です。",
+      "Sou a Shoko, a gerente."
+     ],
+     [
+      "前の仕事は何ですか。",
+      "Qual era o seu trabalho antes?"
+     ]
+    ]
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "魚屋です。",
+      "Peixaria."
+     ]
+    ]
+   },
+   {
+    "q": "祥子",
+    "f": [
+     [
+      "パン屋は初めてですか。",
+      "É a primeira vez numa padaria?"
+     ]
+    ]
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "はい、初めてです。",
+      "É a primeira vez, sim."
+     ],
+     [
+      "でも、朝は強いです。",
+      "Mas sou bom de acordar cedo."
+     ]
+    ]
+   },
+   {
+    "q": "祥子",
+    "f": [
+     [
+      "それはいいですね。",
+      "Que ótimo."
+     ],
+     [
+      "じゃあ、明日は4時に来てください。",
+      "Então amanhã venha às 4."
+     ]
+    ]
+   },
+   {
+    "q": "健一",
+    "f": [
+     [
+      "……4時ですか。",
+      "… Às 4?"
+     ]
+    ]
+   },
+   {
+    "q": "祥子",
+    "f": [
+     [
+      "はい。",
+      "Isso."
+     ],
+     [
+      "小倉トーストのパンは、朝に焼くんです。",
+      "O pão da torrada com doce de feijão é assado bem cedinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "店長",
+    "pt": "gerente"
+   },
+   {
+    "t": "魚屋",
+    "pt": "peixaria"
+   },
+   {
+    "t": "初めて",
+    "pt": "primeira vez"
+   },
+   {
+    "t": "朝は強い",
+    "pt": "madrugador"
+   },
+   {
+    "t": "小倉",
+    "pt": "doce de feijão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Kenichi está fazendo?",
+    "o": [
+     "Se apresentando no novo emprego",
+     "Comprando pão para o café",
+     "Vendendo peixe para a padaria"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Kenichi trabalhava antes?",
+    "o": [
+     "Numa cafeteria",
+     "Numa peixaria",
+     "Numa fazenda"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Kenichi se espanta no fim?",
+    "o": [
+     "O salário é menor",
+     "A loja fica longe",
+     "O horário é cedo demais"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "隣の部屋の人",
+  "titulo_pt": "O vizinho de sala",
+  "lugar": "札幌",
+  "nomes": [
+   "絵里",
+   "光男"
+  ],
+  "vozes": {
+   "絵里": "f",
+   "光男": "m"
   },
-  {
-    "id": "apresentar-a1-03", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
-    "titulo": "給食室の新人", "titulo_pt": "O novato da cozinha da escola", "lugar": "広島", "nomes": ["翼", "房子"],
-    "vozes": { "翼": "m", "房子": "f" },
-    "paragrafos": [
-      { "q": "翼", "f": [["おはようございます。", "Bom dia."], ["新しいスタッフの翼です。", "Sou o Tsubasa, o funcionário novo."], ["呉から来ました。", "Vim de Kure."]] },
-      { "q": "房子", "f": [["給食室の房子です。", "Sou a Fusako, aqui da cozinha da escola."], ["料理は得意ですか。", "Você é bom de cozinha?"]] },
-      { "q": "翼", "f": [["いいえ、あまり。", "Não, nem tanto."], ["でも、皿洗いは大好きです。", "Mas adoro lavar louça."]] },
-      { "q": "房子", "f": [["まあ、すばらしい！", "Olha, que maravilha!"], ["子どもは600人います。", "São 600 crianças."]] },
-      { "q": "翼", "f": [["600人……。", "600..."], ["お皿は何枚ですか。", "Quantos pratos são?"]] },
-      { "q": "房子", "f": [["1800枚です。", "São 1800."], ["スプーンもあります。", "E tem as colheres."]] },
-      { "q": "翼", "f": [["あの、料理も少し勉強したいです。", "Olha, eu queria estudar um pouco de cozinha também."]] }
-    ],
-    "palavras": [{ "t": "得意", "pt": "bom nisso" }, { "t": "皿洗い", "pt": "lavar louça" }, { "t": "すばらしい", "pt": "maravilhoso" }, { "t": "勉強したい", "pt": "quero estudar" }, { "t": "お皿", "pt": "prato" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde Tsubasa começa a trabalhar?", "o": ["Num restaurante de Kure", "Numa loja de louças", "Na cozinha de uma escola"], "c": 2, "onde": 3 },
-      { "tipo": "detalhe", "q": "Do que Tsubasa diz gostar muito?", "o": ["De lavar louça", "De fazer sopa", "De brincar com crianças"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que ele muda de ideia no fim?", "o": ["A colega não sabe cozinhar", "São pratos demais para lavar", "As crianças não usam colher"], "c": 1, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "絵里",
+    "f": [
+     [
+      "はじめまして、隣の部屋の絵里です。",
+      "Muito prazer, sou a Eri, da sala ao lado."
+     ],
+     [
+      "ピアノの先生です。",
+      "Sou professora de piano."
+     ]
     ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "はじめまして、光男です。",
+      "Muito prazer, sou o Mitsuo."
+     ],
+     [
+      "私もピアノの仕事です。",
+      "Eu também trabalho com piano."
+     ]
+    ]
+   },
+   {
+    "q": "絵里",
+    "f": [
+     [
+      "えっ、先生ですか。",
+      "Hã, é professor?"
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "いいえ、調律師です。",
+      "Não, sou afinador."
+     ]
+    ]
+   },
+   {
+    "q": "絵里",
+    "f": [
+     [
+      "ちょうどよかった！",
+      "Veio na hora certa!"
+     ],
+     [
+      "私のピアノは、音が変です。",
+      "O som do meu piano está esquisito."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "いつからですか。",
+      "Desde quando?"
+     ]
+    ]
+   },
+   {
+    "q": "絵里",
+    "f": [
+     [
+      "今朝からです。",
+      "Desde hoje de manhã."
+     ],
+     [
+      "外は雪で、部屋はとても寒いです。",
+      "Lá fora está nevando e a sala está muito fria."
+     ]
+    ]
+   },
+   {
+    "q": "光男",
+    "f": [
+     [
+      "では、午後に行きます。",
+      "Então passo aí à tarde."
+     ],
+     [
+      "料金は8000円です。",
+      "O serviço é 8000 ienes."
+     ]
+    ]
+   },
+   {
+    "q": "絵里",
+    "f": [
+     [
+      "……はじめまして、ですよね。",
+      "… A gente acabou de se conhecer, né?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "調律師",
+    "pt": "afinador"
+   },
+   {
+    "t": "ちょうどよかった",
+    "pt": "na hora"
+   },
+   {
+    "t": "今朝",
+    "pt": "hoje cedo"
+   },
+   {
+    "t": "料金",
+    "pt": "preço"
+   },
+   {
+    "t": "隣",
+    "pt": "ao lado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem são as duas pessoas?",
+    "o": [
+     "Dois professores de música",
+     "Vizinhos de sala que se conhecem",
+     "Uma aluna e um professor"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o trabalho de Mitsuo?",
+    "o": [
+     "Vender pianos",
+     "Ensinar piano",
+     "Afinar pianos"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Eri estranha no fim?",
+    "o": [
+     "Ele já cobra logo depois de se conhecerem",
+     "Ele não quer ir à sala dela",
+     "Ele disse que era professor"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "給食室の新人",
+  "titulo_pt": "O novato da cozinha da escola",
+  "lugar": "広島",
+  "nomes": [
+   "翼",
+   "房子"
+  ],
+  "vozes": {
+   "翼": "m",
+   "房子": "f"
   },
-  {
-    "id": "apresentar-a1-04", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "cena",
-    "titulo": "詩織さんさん", "titulo_pt": "Shiori-san-san", "lugar": "千葉", "nomes": ["詩織"],
-    "vozes": { "詩織": "f", "社長": "m" },
-    "paragrafos": [
-      { "f": [["朝のモノレールは高いところを走ります。", "O monotrilho da manhã passa lá no alto."], ["詩織は小さい声で練習します。", "Shiori treina baixinho."]] },
-      { "q": "詩織", "f": [["はじめまして、詩織です。", "Muito prazer, sou a Shiori."], ["よろしくお願いします。", "Conto com vocês."]] },
-      { "f": [["会社のドアの前で、もう一度言います。", "Na porta da empresa, ela repete mais uma vez."], ["中には10人います。", "Lá dentro tem 10 pessoas."]] },
-      { "q": "詩織", "f": [["はじめまして。", "Muito prazer."], ["詩織さんと申します。", "Eu me chamo dona Shiori."]] },
-      { "f": [["みんなは静かです。", "Todo mundo fica quieto."], ["詩織の顔は赤いです。", "O rosto de Shiori está vermelho."]] },
-      { "q": "社長", "f": [["こちらこそ、よろしくお願いします。", "O prazer é nosso."], ["詩織さんさん。", "Dona Shiori-san."]] },
-      { "f": [["その日から、名前は「詩織さんさん」です。", "Desde aquele dia, o nome dela é “Shiori-san-san”."]] }
-    ],
-    "palavras": [{ "t": "練習します", "pt": "treina" }, { "t": "会社", "pt": "empresa" }, { "t": "静か", "pt": "quieto" }, { "t": "と申します", "pt": "me chamo" }, { "t": "声", "pt": "voz" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Shiori treina no caminho?", "o": ["Uma música", "A apresentação", "Uma conta"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quantas pessoas há dentro da empresa?", "o": ["Duas", "Três", "Dez"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Qual foi o erro de Shiori?", "o": ["Pôs “san” no próprio nome", "Esqueceu de dizer o nome", "Falou alto demais"], "c": 0, "onde": 7 }
+  "paragrafos": [
+   {
+    "q": "翼",
+    "f": [
+     [
+      "おはようございます。",
+      "Bom dia."
+     ],
+     [
+      "新しいスタッフの翼です。",
+      "Sou o Tsubasa, o funcionário novo."
+     ],
+     [
+      "呉から来ました。",
+      "Vim de Kure."
+     ]
     ]
+   },
+   {
+    "q": "房子",
+    "f": [
+     [
+      "給食室の房子です。",
+      "Sou a Fusako, aqui da cozinha da escola."
+     ],
+     [
+      "料理は得意ですか。",
+      "Você é bom de cozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "翼",
+    "f": [
+     [
+      "いいえ、あまり。",
+      "Não, nem tanto."
+     ],
+     [
+      "でも、皿洗いは大好きです。",
+      "Mas adoro lavar louça."
+     ]
+    ]
+   },
+   {
+    "q": "房子",
+    "f": [
+     [
+      "まあ、すばらしい！",
+      "Olha, que maravilha!"
+     ],
+     [
+      "子どもは600人います。",
+      "São 600 crianças."
+     ]
+    ]
+   },
+   {
+    "q": "翼",
+    "f": [
+     [
+      "600人……。",
+      "600..."
+     ],
+     [
+      "お皿は何枚ですか。",
+      "Quantos pratos são?"
+     ]
+    ]
+   },
+   {
+    "q": "房子",
+    "f": [
+     [
+      "1800枚です。",
+      "São 1800."
+     ],
+     [
+      "スプーンもあります。",
+      "E tem as colheres."
+     ]
+    ]
+   },
+   {
+    "q": "翼",
+    "f": [
+     [
+      "あの、料理も少し勉強したいです。",
+      "Olha, eu queria estudar um pouco de cozinha também."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "得意",
+    "pt": "bom nisso"
+   },
+   {
+    "t": "皿洗い",
+    "pt": "lavar louça"
+   },
+   {
+    "t": "すばらしい",
+    "pt": "maravilhoso"
+   },
+   {
+    "t": "勉強したい",
+    "pt": "quero estudar"
+   },
+   {
+    "t": "お皿",
+    "pt": "prato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Tsubasa começa a trabalhar?",
+    "o": [
+     "Num restaurante de Kure",
+     "Numa loja de louças",
+     "Na cozinha de uma escola"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Do que Tsubasa diz gostar muito?",
+    "o": [
+     "De lavar louça",
+     "De fazer sopa",
+     "De brincar com crianças"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele muda de ideia no fim?",
+    "o": [
+     "A colega não sabe cozinhar",
+     "São pratos demais para lavar",
+     "As crianças não usam colher"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "cena",
+  "titulo": "詩織さんさん",
+  "titulo_pt": "Shiori-san-san",
+  "lugar": "千葉",
+  "nomes": [
+   "詩織"
+  ],
+  "vozes": {
+   "詩織": "f",
+   "社長": "m"
   },
-  {
-    "id": "apresentar-a1-05", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "relato",
-    "titulo": "渡辺さんは何人", "titulo_pt": "Quantos Watanabe tem?", "lugar": "新潟", "nomes": ["祐介"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["祐介さんは米の会社の新しい社員です。", "Yusuke é o novato de uma empresa de arroz."], ["出身は東京です。", "É de Tóquio."], ["今日は30人にあいさつをします。", "Hoje vai cumprimentar 30 pessoas."]] },
-      { "f": [["「はじめまして、祐介です。", "“Muito prazer, sou o Yusuke."], ["よろしくお願いします」。", "Conto com vocês”."]] },
-      { "f": [["みんなも名前を言います。", "Todos também dizem o nome."], ["「渡辺です」「渡辺です」「私も渡辺です」。", "“Watanabe.” “Watanabe.” “Eu também sou Watanabe.”"]] },
-      { "f": [["祐介さんはノートに書きます。", "Yusuke anota no caderno."], ["渡辺さん1は背が高いです。", "O Watanabe 1 é alto."], ["渡辺さん2はめがねです。", "O Watanabe 2 usa óculos."], ["渡辺さん3はよく笑います。", "O Watanabe 3 ri muito."]] },
-      { "f": [["昼、祐介さんは大きい声で言います。", "Na hora do almoço, Yusuke chama em voz alta."], ["「渡辺さん、お茶です」。", "“Senhor Watanabe, o chá.”"], ["5人が振り向きます。", "Cinco pessoas se viram."]] }
-    ],
-    "palavras": [{ "t": "米", "pt": "arroz" }, { "t": "出身", "pt": "origem" }, { "t": "あいさつ", "pt": "cumprimento" }, { "t": "めがね", "pt": "óculos" }, { "t": "振り向きます", "pt": "se viram" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é a dificuldade de Yusuke?", "o": ["Plantar o arroz", "Guardar quem é quem", "Fazer o chá"], "c": 1, "onde": 7 },
-      { "tipo": "detalhe", "q": "De onde Yusuke é?", "o": ["De Niigata", "De Osaka", "De Tóquio"], "c": 2, "onde": 1 },
-      { "tipo": "conclusao", "q": "Por que cinco pessoas se viram?", "o": ["Várias pessoas se chamam Watanabe", "O chá estava quente demais", "Yusuke errou a hora do almoço"], "c": 0, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝のモノレールは高いところを走ります。",
+      "O monotrilho da manhã passa lá no alto."
+     ],
+     [
+      "詩織は小さい声で練習します。",
+      "Shiori treina baixinho."
+     ]
     ]
+   },
+   {
+    "q": "詩織",
+    "f": [
+     [
+      "はじめまして、詩織です。",
+      "Muito prazer, sou a Shiori."
+     ],
+     [
+      "よろしくお願いします。",
+      "Conto com vocês."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "会社のドアの前で、もう一度言います。",
+      "Na porta da empresa, ela repete mais uma vez."
+     ],
+     [
+      "中には10人います。",
+      "Lá dentro tem 10 pessoas."
+     ]
+    ]
+   },
+   {
+    "q": "詩織",
+    "f": [
+     [
+      "はじめまして。",
+      "Muito prazer."
+     ],
+     [
+      "詩織さんと申します。",
+      "Eu me chamo dona Shiori."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "みんなは静かです。",
+      "Todo mundo fica quieto."
+     ],
+     [
+      "詩織の顔は赤いです。",
+      "O rosto de Shiori está vermelho."
+     ]
+    ]
+   },
+   {
+    "q": "社長",
+    "f": [
+     [
+      "こちらこそ、よろしくお願いします。",
+      "O prazer é nosso."
+     ],
+     [
+      "詩織さんさん。",
+      "Dona Shiori-san."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その日から、名前は「詩織さんさん」です。",
+      "Desde aquele dia, o nome dela é “Shiori-san-san”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "練習します",
+    "pt": "treina"
+   },
+   {
+    "t": "会社",
+    "pt": "empresa"
+   },
+   {
+    "t": "静か",
+    "pt": "quieto"
+   },
+   {
+    "t": "と申します",
+    "pt": "me chamo"
+   },
+   {
+    "t": "声",
+    "pt": "voz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Shiori treina no caminho?",
+    "o": [
+     "Uma música",
+     "A apresentação",
+     "Uma conta"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantas pessoas há dentro da empresa?",
+    "o": [
+     "Duas",
+     "Três",
+     "Dez"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi o erro de Shiori?",
+    "o": [
+     "Pôs “san” no próprio nome",
+     "Esqueceu de dizer o nome",
+     "Falou alto demais"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "relato",
+  "titulo": "渡辺さんは何人",
+  "titulo_pt": "Quantos Watanabe tem?",
+  "lugar": "新潟",
+  "nomes": [
+   "祐介"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "祐介さんは米の会社の新しい社員です。",
+      "Yusuke é o novato de uma empresa de arroz."
+     ],
+     [
+      "出身は東京です。",
+      "É de Tóquio."
+     ],
+     [
+      "今日は30人にあいさつをします。",
+      "Hoje vai cumprimentar 30 pessoas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「はじめまして、祐介です。",
+      "“Muito prazer, sou o Yusuke."
+     ],
+     [
+      "よろしくお願いします」。",
+      "Conto com vocês”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "みんなも名前を言います。",
+      "Todos também dizem o nome."
+     ],
+     [
+      "「渡辺です」「渡辺です」「私も渡辺です」。",
+      "“Watanabe.” “Watanabe.” “Eu também sou Watanabe.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "祐介さんはノートに書きます。",
+      "Yusuke anota no caderno."
+     ],
+     [
+      "渡辺さん1は背が高いです。",
+      "O Watanabe 1 é alto."
+     ],
+     [
+      "渡辺さん2はめがねです。",
+      "O Watanabe 2 usa óculos."
+     ],
+     [
+      "渡辺さん3はよく笑います。",
+      "O Watanabe 3 ri muito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昼、祐介さんは大きい声で言います。",
+      "Na hora do almoço, Yusuke chama em voz alta."
+     ],
+     [
+      "「渡辺さん、お茶です」。",
+      "“Senhor Watanabe, o chá.”"
+     ],
+     [
+      "5人が振り向きます。",
+      "Cinco pessoas se viram."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "米",
+    "pt": "arroz"
+   },
+   {
+    "t": "出身",
+    "pt": "origem"
+   },
+   {
+    "t": "あいさつ",
+    "pt": "cumprimento"
+   },
+   {
+    "t": "めがね",
+    "pt": "óculos"
+   },
+   {
+    "t": "振り向きます",
+    "pt": "se viram"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a dificuldade de Yusuke?",
+    "o": [
+     "Plantar o arroz",
+     "Guardar quem é quem",
+     "Fazer o chá"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde Yusuke é?",
+    "o": [
+     "De Niigata",
+     "De Osaka",
+     "De Tóquio"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que cinco pessoas se viram?",
+    "o": [
+     "Várias pessoas se chamam Watanabe",
+     "O chá estava quente demais",
+     "Yusuke errou a hora do almoço"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "mensagem",
+  "titulo": "2番目の引き出し",
+  "titulo_pt": "A segunda gaveta",
+  "lugar": "岡山",
+  "nomes": [
+   "亜美"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "皆さん、はじめまして。",
+      "Oi, pessoal, muito prazer."
+     ],
+     [
+      "受付の亜美です。",
+      "Sou a Ami, da recepção."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "出身は香川です。",
+      "Sou de Kagawa."
+     ],
+     [
+      "前の仕事は病院の受付でした。",
+      "Antes eu trabalhava na recepção de um hospital."
+     ],
+     [
+      "好きな食べ物は桃です。",
+      "Gosto muito de pêssego."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "うどんも大好きです。",
+      "E adoro udon."
+     ],
+     [
+      "昼ご飯に行きませんか。",
+      "Vamos almoçar juntos?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "私の机は窓の前です。",
+      "Minha mesa fica em frente à janela."
+     ],
+     [
+      "おやつは2番目の引き出しにあります。",
+      "Os lanchinhos ficam na segunda gaveta."
+     ],
+     [
+      "どうぞ食べてください。",
+      "Podem comer."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、1番目は開けないでください。",
+      "Mas, por favor, não abram a primeira."
+     ],
+     [
+      "そこには私の靴下があります。",
+      "Ali estão as minhas meias."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "どうぞよろしくお願いします。",
+      "Conto muito com vocês."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "受付",
+    "pt": "recepção"
+   },
+   {
+    "t": "引き出し",
+    "pt": "gaveta"
+   },
+   {
+    "t": "おやつ",
+    "pt": "lanche"
+   },
+   {
+    "t": "靴下",
+    "pt": "meias"
+   },
+   {
+    "t": "皆さん",
+    "pt": "pessoal"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Ami escreve?",
+    "o": [
+     "Para pedir um dia de folga",
+     "Para se apresentar aos colegas",
+     "Para vender pêssegos"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Ami trabalhava antes?",
+    "o": [
+     "Numa loja de udon",
+     "Numa fazenda de pêssego",
+     "Num hospital"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há na primeira gaveta?",
+    "o": [
+     "Uma coisa que não é para comer",
+     "Os lanchinhos para todos",
+     "Os documentos da recepção"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "aviso",
+  "titulo": "新しいスタッフ",
+  "titulo_pt": "Gente nova na casa",
+  "lugar": "宇都宮",
+  "nomes": [
+   "徹"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "お客様へ。",
+      "Aos nossos clientes."
+     ],
+     [
+      "新しいスタッフの徹です。",
+      "Este é o Toru, nosso novo funcionário."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "20歳の大学生です。",
+      "É universitário e tem 20 anos."
+     ],
+     [
+      "出身は日光です。",
+      "É de Nikko."
+     ],
+     [
+      "店の仕事は土曜日と日曜日です。",
+      "Trabalha na casa sábado e domingo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "声は小さいです。",
+      "Fala baixo."
+     ],
+     [
+      "注文は大きい声でお願いします。",
+      "Por favor, façam o pedido em voz alta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "趣味は自転車です。",
+      "O passatempo dele é pedalar."
+     ],
+     [
+      "町の道は全部分かります。",
+      "Conhece todas as ruas da cidade."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "餃子は食べません。",
+      "Ele não come gyoza."
+     ],
+     [
+      "味の質問は店長にしてください。",
+      "Perguntas sobre o sabor, façam ao gerente."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お客様",
+    "pt": "clientes"
+   },
+   {
+    "t": "スタッフ",
+    "pt": "funcionário"
+   },
+   {
+    "t": "注文",
+    "pt": "pedido"
+   },
+   {
+    "t": "自転車",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "味",
+    "pt": "sabor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o cartaz apresenta?",
+    "o": [
+     "Um prato novo do cardápio",
+     "Um funcionário novo da casa",
+     "Um horário novo da loja"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando Toru trabalha na casa?",
+    "o": [
+     "De segunda a sexta",
+     "Todas as noites",
+     "No fim de semana"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que perguntar do sabor ao gerente?",
+    "o": [
+     "Toru não come o gyoza da casa",
+     "Toru é de outra cidade",
+     "Toru fala alto demais"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "descricao",
+  "titulo": "運転手の秘密",
+  "titulo_pt": "O segredo do motorneiro",
+  "lugar": "広島",
+  "nomes": [
+   "忠"
+  ],
+  "vozes": {
+   "忠": "m"
   },
-  {
-    "id": "apresentar-a1-06", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "mensagem",
-    "titulo": "引き出しの2番目", "titulo_pt": "A segunda gaveta", "lugar": "岡山", "nomes": ["亜美"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["皆さん、はじめまして。", "Oi, pessoal, muito prazer."], ["受付の亜美です。", "Sou a Ami, da recepção."]] },
-      { "f": [["出身は香川です。", "Sou de Kagawa."], ["前の仕事は病院の受付でした。", "Antes eu trabalhava na recepção de um hospital."], ["好きな物は桃です。", "Gosto muito de pêssego."]] },
-      { "f": [["うどんも大好きです。", "E adoro udon."], ["昼ご飯に行きませんか。", "Vamos almoçar juntos?"]] },
-      { "f": [["私の机は窓の前です。", "Minha mesa fica em frente à janela."], ["おやつは引き出しの2番目にあります。", "Os lanchinhos ficam na segunda gaveta."], ["どうぞ食べてください。", "Podem comer."]] },
-      { "f": [["でも、1番目は開けないでください。", "Mas, por favor, não abram a primeira."], ["そこは私の靴下です。", "Ali estão as minhas meias."]] },
-      { "f": [["どうぞよろしくお願いします。", "Conto muito com vocês."]] }
-    ],
-    "palavras": [{ "t": "受付", "pt": "recepção" }, { "t": "引き出し", "pt": "gaveta" }, { "t": "おやつ", "pt": "lanche" }, { "t": "靴下", "pt": "meias" }, { "t": "皆さん", "pt": "pessoal" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que Ami escreve?", "o": ["Para pedir um dia de folga", "Para se apresentar aos colegas", "Para vender pêssegos"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde Ami trabalhava antes?", "o": ["Numa loja de udon", "Numa fazenda de pêssego", "Num hospital"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "O que há na primeira gaveta?", "o": ["Uma coisa que não é para comer", "Os lanchinhos para todos", "Os documentos da recepção"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "忠",
+    "f": [
+     [
+      "皆さん、こんにちは。",
+      "Boa tarde, pessoal."
+     ],
+     [
+      "忠と言います。",
+      "Meu nome é Tadashi."
+     ],
+     [
+      "路面電車の運転手です。",
+      "Sou motorneiro de bonde."
+     ]
     ]
+   },
+   {
+    "q": "忠",
+    "f": [
+     [
+      "仕事は朝5時からです。",
+      "Meu trabalho começa às 5 da manhã."
+     ],
+     [
+      "駅から港まで行きます。",
+      "Vou da estação até o porto."
+     ],
+     [
+      "1日に6回行きます。",
+      "Faço isso 6 vezes por dia."
+     ]
+    ]
+   },
+   {
+    "q": "忠",
+    "f": [
+     [
+      "町の人の顔はよく分かります。",
+      "Reconheço bem o rosto do pessoal da cidade."
+     ],
+     [
+      "毎朝、同じ学生が走ります。",
+      "Toda manhã, o mesmo estudante vem correndo."
+     ],
+     [
+      "私は少し待ちます。",
+      "Eu espero um pouquinho."
+     ]
+    ]
+   },
+   {
+    "q": "忠",
+    "f": [
+     [
+      "秘密を言いましょうか。",
+      "Posso contar um segredo?"
+     ],
+     [
+      "私は車の免許を持っていません。",
+      "Eu não tenho carteira de carro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "路面電車",
+    "pt": "bonde"
+   },
+   {
+    "t": "運転手",
+    "pt": "motorneiro"
+   },
+   {
+    "t": "港",
+    "pt": "porto"
+   },
+   {
+    "t": "秘密",
+    "pt": "segredo"
+   },
+   {
+    "t": "免許",
+    "pt": "carteira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que Tadashi fala?",
+    "o": [
+     "Sobre a sua escola",
+     "Sobre o porto da cidade",
+     "Sobre o seu trabalho"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Tadashi faz pelo estudante?",
+    "o": [
+     "Espera um pouco",
+     "Toca o sino",
+     "Dá um bom-dia"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é a graça do segredo?",
+    "o": [
+     "Ele tem medo de bonde",
+     "Ele dirige bonde, mas não carro",
+     "Ele nunca foi até o porto"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "夜の人のおはよう",
+  "titulo_pt": "O bom-dia de quem vive à noite",
+  "lugar": "札幌",
+  "nomes": [
+   "樹",
+   "茜"
+  ],
+  "vozes": {
+   "茜": "f",
+   "樹": "m"
   },
-  {
-    "id": "apresentar-a1-07", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "aviso",
-    "titulo": "新しいスタッフ", "titulo_pt": "Gente nova na casa", "lugar": "宇都宮", "nomes": ["徹"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["お客様へ。", "Aos nossos clientes."], ["新しいスタッフの徹です。", "Este é o Toru, nosso novo funcionário."]] },
-      { "f": [["20歳の大学生です。", "É universitário e tem 20 anos."], ["出身は日光です。", "É de Nikko."], ["店の仕事は土曜日と日曜日です。", "Trabalha na casa sábado e domingo."]] },
-      { "f": [["声は小さいです。", "Fala baixo."], ["注文は大きい声でお願いします。", "Por favor, façam o pedido em voz alta."]] },
-      { "f": [["趣味は自転車です。", "O passatempo dele é pedalar."], ["町の道は全部分かります。", "Conhece todas as ruas da cidade."]] },
-      { "f": [["餃子は食べません。", "Ele não come gyoza."], ["味の質問は店長にしてください。", "Perguntas sobre o sabor, façam ao gerente."]] }
-    ],
-    "palavras": [{ "t": "お客様", "pt": "clientes" }, { "t": "スタッフ", "pt": "funcionário" }, { "t": "注文", "pt": "pedido" }, { "t": "自転車", "pt": "bicicleta" }, { "t": "味", "pt": "sabor" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o cartaz apresenta?", "o": ["Um prato novo do cardápio", "Um funcionário novo da casa", "Um horário novo da loja"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quando Toru trabalha na casa?", "o": ["De segunda a sexta", "Todas as noites", "No fim de semana"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que perguntar do sabor ao gerente?", "o": ["Toru não come o gyoza da casa", "Toru é de outra cidade", "Toru fala alto demais"], "c": 0, "onde": 9 }
+  "paragrafos": [
+   {
+    "q": "茜",
+    "f": [
+     [
+      "樹さんは、毎日夜の仕事ですか。",
+      "Itsuki, você pega o turno da noite todo dia?"
+     ]
     ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "はい、週に5日です。",
+      "Sim, 5 dias por semana."
+     ],
+     [
+      "夜10時から朝7時までです。",
+      "Das 10 da noite às 7 da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "茜",
+    "f": [
+     [
+      "いつ寝ますか。",
+      "E quando você dorme?"
+     ]
+    ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "朝10時に寝ます。",
+      "Vou dormir às 10 da manhã."
+     ],
+     [
+      "夕方5時に起きます。",
+      "Acordo às 5 da tarde."
+     ]
+    ]
+   },
+   {
+    "q": "茜",
+    "f": [
+     [
+      "じゃあ、朝ご飯は？",
+      "Então e o café da manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "夜の9時です。",
+      "É às 9 da noite."
+     ],
+     [
+      "いつも納豆を食べます。",
+      "Sempre como natto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "7時になります。",
+      "Dá 7 horas."
+     ],
+     [
+      "茜さんが仕事を始めます。",
+      "Akane começa o turno dela."
+     ]
+    ]
+   },
+   {
+    "q": "茜",
+    "f": [
+     [
+      "お疲れさまでした。",
+      "Bom descanso."
+     ],
+     [
+      "おやすみなさい。",
+      "Boa noite."
+     ]
+    ]
+   },
+   {
+    "q": "樹",
+    "f": [
+     [
+      "いいえ、おはようございます。",
+      "Não, é bom dia."
+     ],
+     [
+      "今から映画を見ます。",
+      "Agora eu vou ver um filme."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "週",
+    "pt": "semana"
+   },
+   {
+    "t": "寝ます",
+    "pt": "durmo"
+   },
+   {
+    "t": "夕方",
+    "pt": "fim de tarde"
+   },
+   {
+    "t": "起きます",
+    "pt": "acordo"
+   },
+   {
+    "t": "納豆",
+    "pt": "soja fermentada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os dois falam?",
+    "o": [
+     "Dos horários de Itsuki",
+     "Do salário da loja",
+     "De um filme novo"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Itsuki acorda?",
+    "o": [
+     "Às 7 da manhã",
+     "Às 5 da tarde",
+     "Às 9 da noite"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele corrige Akane?",
+    "o": [
+     "Ela vai embora para casa",
+     "Ela falou o nome errado",
+     "O dia dele ainda não acabou"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "今日はそばじゃない",
+  "titulo_pt": "Hoje não é soba",
+  "lugar": "新潟",
+  "nomes": [
+   "圭",
+   "真理"
+  ],
+  "vozes": {
+   "真理": "f",
+   "圭": "m"
   },
-  {
-    "id": "apresentar-a1-08", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "descricao",
-    "titulo": "運転手の秘密", "titulo_pt": "O segredo do motorneiro", "lugar": "広島", "nomes": ["忠"],
-    "vozes": { "忠": "m" },
-    "paragrafos": [
-      { "q": "忠", "f": [["皆さん、こんにちは。", "Boa tarde, criançada."], ["忠と言います。", "Meu nome é Tadashi."], ["路面電車の運転手です。", "Sou motorneiro de bonde."]] },
-      { "q": "忠", "f": [["仕事は朝5時からです。", "Meu trabalho começa às 5 da manhã."], ["駅から港まで行きます。", "Vou da estação até o porto."], ["1日に6回行きます。", "Faço isso 6 vezes por dia."]] },
-      { "q": "忠", "f": [["町の人の顔はよく分かります。", "Reconheço bem o rosto do pessoal da cidade."], ["毎朝、同じ学生が走ります。", "Toda manhã, o mesmo estudante vem correndo."], ["私は少し待ちます。", "Eu espero um pouquinho."]] },
-      { "q": "忠", "f": [["秘密を言いましょうか。", "Posso contar um segredo?"], ["私は車の免許を持っていません。", "Eu não tenho carteira de carro."]] }
-    ],
-    "palavras": [{ "t": "路面電車", "pt": "bonde" }, { "t": "運転手", "pt": "motorneiro" }, { "t": "港", "pt": "porto" }, { "t": "秘密", "pt": "segredo" }, { "t": "免許", "pt": "carteira" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que Tadashi fala?", "o": ["Sobre a sua escola", "Sobre o porto da cidade", "Sobre o seu trabalho"], "c": 2, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que Tadashi faz pelo estudante?", "o": ["Espera um pouco", "Toca o sino", "Dá um bom-dia"], "c": 0, "onde": 8 },
-      { "tipo": "conclusao", "q": "Qual é a graça do segredo?", "o": ["Ele tem medo de bonde", "Ele dirige bonde, mas não carro", "Ele nunca foi até o porto"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "圭さんは郵便局の人です。",
+      "Kei trabalha no correio."
+     ],
+     [
+      "毎日12時15分にそば屋へ来ます。",
+      "Todo dia, às 12h15, ele vem à casa de soba."
+     ]
     ]
+   },
+   {
+    "q": "真理",
+    "f": [
+     [
+      "いらっしゃいませ。",
+      "Seja bem-vindo."
+     ],
+     [
+      "いつものそばですね。",
+      "O soba de sempre, né?"
+     ]
+    ]
+   },
+   {
+    "q": "圭",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "今日は天ぷらうどんをお願いします。",
+      "Hoje me vê um udon com tempurá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "真理さんは手を止めます。",
+      "Mari para o que está fazendo."
+     ]
+    ]
+   },
+   {
+    "q": "真理",
+    "f": [
+     [
+      "圭さん、熱はありませんか。",
+      "Kei, você não está com febre?"
+     ]
+    ]
+   },
+   {
+    "q": "圭",
+    "f": [
+     [
+      "ありません。",
+      "Não estou."
+     ]
+    ]
+   },
+   {
+    "q": "真理",
+    "f": [
+     [
+      "3年間、毎日そばですよ。",
+      "São 3 anos de soba todo dia."
+     ],
+     [
+      "どうしてですか。",
+      "Por quê?"
+     ]
+    ]
+   },
+   {
+    "q": "圭",
+    "f": [
+     [
+      "今日は給料日です。",
+      "Hoje é dia de pagamento."
+     ]
+    ]
+   },
+   {
+    "q": "真理",
+    "f": [
+     [
+      "ああ、よかった。",
+      "Ah, que alívio."
+     ],
+     [
+      "明日はそばですか。",
+      "Amanhã é soba?"
+     ]
+    ]
+   },
+   {
+    "q": "圭",
+    "f": [
+     [
+      "もちろん、そばです。",
+      "Claro que é soba."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "郵便局",
+    "pt": "correio"
+   },
+   {
+    "t": "いつもの",
+    "pt": "de sempre"
+   },
+   {
+    "t": "熱",
+    "pt": "febre"
+   },
+   {
+    "t": "給料日",
+    "pt": "pagamento"
+   },
+   {
+    "t": "もちろん",
+    "pt": "claro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que acontece de diferente hoje?",
+    "o": [
+     "Kei pede outro prato",
+     "Mari fecha a casa",
+     "Kei chega de noite"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Kei vem todo dia?",
+    "o": [
+     "Às 12h",
+     "Às 12h15",
+     "Às 12h50"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Mari fica preocupada no começo?",
+    "o": [
+     "O correio vai fechar",
+     "O udon está muito quente",
+     "Kei nunca muda o pedido"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "ぶどうのおはよう",
+  "titulo_pt": "Bom dia às uvas",
+  "lugar": "岡山",
+  "nomes": [
+   "昌子",
+   "明夫"
+  ],
+  "vozes": {
+   "昌子": "f",
+   "明夫": "m"
   },
-  {
-    "id": "rotina-a1-01", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "dialogo",
-    "titulo": "夜の人のおはよう", "titulo_pt": "O bom-dia de quem vive à noite", "lugar": "札幌", "nomes": ["樹", "茜"],
-    "vozes": { "茜": "f", "樹": "m" },
-    "paragrafos": [
-      { "q": "茜", "f": [["樹さんは、毎日夜の仕事ですか。", "Itsuki, você pega o turno da noite todo dia?"]] },
-      { "q": "樹", "f": [["はい、週に5日です。", "Sim, 5 dias por semana."], ["夜10時から朝7時までです。", "Das 10 da noite às 7 da manhã."]] },
-      { "q": "茜", "f": [["いつ寝ますか。", "E quando você dorme?"]] },
-      { "q": "樹", "f": [["朝10時に寝ます。", "Vou dormir às 10 da manhã."], ["夕方5時に起きます。", "Acordo às 5 da tarde."]] },
-      { "q": "茜", "f": [["じゃあ、朝ご飯は？", "Então e o café da manhã?"]] },
-      { "q": "樹", "f": [["夜の9時です。", "É às 9 da noite."], ["いつも納豆を食べます。", "Sempre como natto."]] },
-      { "f": [["7時になります。", "Dá 7 horas."], ["茜さんが仕事を始めます。", "Akane começa o turno dela."]] },
-      { "q": "茜", "f": [["お疲れさまでした。", "Bom descanso."], ["おやすみなさい。", "Boa noite."]] },
-      { "q": "樹", "f": [["いいえ、おはようございます。", "Não, é bom dia."], ["今から映画を見ます。", "Agora eu vou ver um filme."]] }
-    ],
-    "palavras": [{ "t": "週", "pt": "semana" }, { "t": "寝ます", "pt": "durmo" }, { "t": "夕方", "pt": "fim de tarde" }, { "t": "起きます", "pt": "acordo" }, { "t": "納豆", "pt": "soja fermentada" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Do que os dois falam?", "o": ["Dos horários de Itsuki", "Do salário da loja", "De um filme novo"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "A que horas Itsuki acorda?", "o": ["Às 7 da manhã", "Às 5 da tarde", "Às 9 da noite"], "c": 1, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que ele corrige Akane?", "o": ["Ela vai embora para casa", "Ela falou o nome errado", "O dia dele ainda não acabou"], "c": 2, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "昌子",
+    "f": [
+     [
+      "明夫さんの一日を教えてください。",
+      "Akio, me conte como é o seu dia."
+     ]
     ]
+   },
+   {
+    "q": "明夫",
+    "f": [
+     [
+      "毎朝5時に起きます。",
+      "Levanto às 5 todo dia."
+     ],
+     [
+      "6時にぶどうの畑へ行きます。",
+      "Às 6 vou para o parreiral."
+     ]
+    ]
+   },
+   {
+    "q": "昌子",
+    "f": [
+     [
+      "畑で何をしますか。",
+      "O que você faz lá?"
+     ]
+    ]
+   },
+   {
+    "q": "明夫",
+    "f": [
+     [
+      "まず、ぶどうに「おはよう」と言います。",
+      "Primeiro dou bom-dia para as uvas."
+     ]
+    ]
+   },
+   {
+    "q": "昌子",
+    "f": [
+     [
+      "毎日ですか。",
+      "Todos os dias?"
+     ]
+    ]
+   },
+   {
+    "q": "明夫",
+    "f": [
+     [
+      "はい、雨の日も言います。",
+      "Sim, até nos dias de chuva."
+     ],
+     [
+      "マスカットは大きくて甘いです。",
+      "A uva moscatel cresce grande e doce."
+     ]
+    ]
+   },
+   {
+    "q": "昌子",
+    "f": [
+     [
+      "ぶどうは返事をしますか。",
+      "E as uvas respondem?"
+     ]
+    ]
+   },
+   {
+    "q": "明夫",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "でも、隣の佐藤さんがします。",
+      "Mas o Sato, do terreno ao lado, responde."
+     ],
+     [
+      "「はい、おはよう！」",
+      "“Opa, bom dia!”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "一日",
+    "pt": "o dia"
+   },
+   {
+    "t": "畑",
+    "pt": "plantação"
+   },
+   {
+    "t": "まず",
+    "pt": "primeiro"
+   },
+   {
+    "t": "返事",
+    "pt": "resposta"
+   },
+   {
+    "t": "甘い",
+    "pt": "doce"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Masako quer saber?",
+    "o": [
+     "Como é o dia de Akio",
+     "Quanto custa a uva",
+     "Onde mora o vizinho"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Akio vai ao parreiral?",
+    "o": [
+     "Às 5",
+     "Às 6",
+     "Às 7"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem ouve o bom-dia de Akio?",
+    "o": [
+     "Só a família de Masako",
+     "Ninguém, porque é cedo",
+     "Também o vizinho do lado"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "cena",
+  "titulo": "3時の空",
+  "titulo_pt": "O céu das três",
+  "lugar": "宇都宮",
+  "nomes": [
+   "菜摘"
+  ],
+  "vozes": {
+   "菜摘": "f"
   },
-  {
-    "id": "rotina-a1-02", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "dialogo",
-    "titulo": "今日はそばじゃない", "titulo_pt": "Hoje não é soba", "lugar": "新潟", "nomes": ["圭", "真理"],
-    "vozes": { "真理": "f", "圭": "m" },
-    "paragrafos": [
-      { "f": [["圭さんは郵便局の人です。", "Kei trabalha no correio."], ["毎日12時15分にそば屋へ来ます。", "Todo dia, às 12h15, ele vem à casa de soba."]] },
-      { "q": "真理", "f": [["いらっしゃいませ。", "Seja bem-vindo."], ["いつものそばですね。", "O soba de sempre, né?"]] },
-      { "q": "圭", "f": [["いいえ。", "Não."], ["今日は天ぷらうどんをお願いします。", "Hoje me vê um udon com tempurá."]] },
-      { "f": [["真理さんは手を止めます。", "Mari para o que está fazendo."]] },
-      { "q": "真理", "f": [["圭さん、熱はありませんか。", "Kei, você não está com febre?"]] },
-      { "q": "圭", "f": [["ありません。", "Não estou."]] },
-      { "q": "真理", "f": [["3年間、毎日そばですよ。", "São 3 anos de soba todo dia."], ["どうしてですか。", "Por quê?"]] },
-      { "q": "圭", "f": [["今日は給料日です。", "Hoje é dia de pagamento."]] },
-      { "q": "真理", "f": [["ああ、よかった。", "Ah, que alívio."], ["明日はそばですか。", "Amanhã é soba?"]] },
-      { "q": "圭", "f": [["もちろん、そばです。", "Claro que é soba."]] }
-    ],
-    "palavras": [{ "t": "郵便局", "pt": "correio" }, { "t": "いつもの", "pt": "de sempre" }, { "t": "熱", "pt": "febre" }, { "t": "給料日", "pt": "pagamento" }, { "t": "もちろん", "pt": "claro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que acontece de diferente hoje?", "o": ["Kei pede outro prato", "Mari fecha a casa", "Kei chega de noite"], "c": 0, "onde": 5 },
-      { "tipo": "detalhe", "q": "A que horas Kei vem todo dia?", "o": ["Às 12h", "Às 12h15", "Às 12h50"], "c": 1, "onde": 1 },
-      { "tipo": "conclusao", "q": "Por que Mari fica preocupada no começo?", "o": ["O correio vai fechar", "O udon está muito quente", "Kei nunca muda o pedido"], "c": 2, "onde": 9 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "菜摘さんの仕事は花屋です。",
+      "Natsumi trabalha numa floricultura."
+     ],
+     [
+      "夏の午後3時、いつも空を見ます。",
+      "Nas tardes de verão, às 3, ela sempre olha o céu."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "宇都宮は雷の町です。",
+      "Utsunomiya é uma cidade de trovoadas."
+     ],
+     [
+      "雲が黒い日は、すぐに花を中に入れます。",
+      "Nos dias de nuvem preta, ela logo põe as flores para dentro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日の空は青いです。",
+      "Hoje o céu está azul."
+     ],
+     [
+      "雲もありません。",
+      "Nem nuvem tem."
+     ]
+    ]
+   },
+   {
+    "q": "菜摘",
+    "f": [
+     [
+      "今日は大丈夫。",
+      "Hoje não tem perigo."
+     ],
+     [
+      "ゆっくり水をやりましょう。",
+      "Vamos regar com calma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "菜摘さんは外の花に水をやります。",
+      "Natsumi rega as flores da calçada."
+     ],
+     [
+      "20分かかります。",
+      "Leva 20 minutos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "水の仕事は終わりました。",
+      "Acabou a rega."
+     ],
+     [
+      "そして、雨がざあざあ降ります。",
+      "E aí cai um aguaceiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "花屋",
+    "pt": "floricultura"
+   },
+   {
+    "t": "雷",
+    "pt": "trovão"
+   },
+   {
+    "t": "雲",
+    "pt": "nuvem"
+   },
+   {
+    "t": "大丈夫",
+    "pt": "tudo bem"
+   },
+   {
+    "t": "ざあざあ",
+    "pt": "aos cântaros"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o hábito de Natsumi?",
+    "o": [
+     "Olhar o céu às 3",
+     "Regar as flores à noite",
+     "Fechar a loja no verão"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela faz quando há nuvem preta?",
+    "o": [
+     "Rega as flores",
+     "Guarda as flores",
+     "Vai para casa"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a rega foi à toa?",
+    "o": [
+     "As flores estavam secas",
+     "A loja já tinha fechado",
+     "Choveu muito logo depois"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "relato",
+  "titulo": "背広とモーニング",
+  "titulo_pt": "O terno e o café da manhã",
+  "lugar": "名古屋",
+  "nomes": [
+   "雅人"
+  ],
+  "vozes": {
+   "雅人": "m",
+   "マスター": "m"
   },
-  {
-    "id": "rotina-a1-03", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "dialogo",
-    "titulo": "ぶどうのおはよう", "titulo_pt": "Bom dia às uvas", "lugar": "岡山", "nomes": ["昌子", "明夫"],
-    "vozes": { "昌子": "f", "明夫": "m" },
-    "paragrafos": [
-      { "q": "昌子", "f": [["明夫さんの一日を教えてください。", "Akio, me conte como é o seu dia."]] },
-      { "q": "明夫", "f": [["毎朝5時に起きます。", "Levanto às 5 todo dia."], ["6時にぶどうの畑へ行きます。", "Às 6 vou para o parreiral."]] },
-      { "q": "昌子", "f": [["畑で何をしますか。", "O que você faz lá?"]] },
-      { "q": "明夫", "f": [["まず、ぶどうに「おはよう」と言います。", "Primeiro dou bom-dia para as uvas."]] },
-      { "q": "昌子", "f": [["毎日ですか。", "Todos os dias?"]] },
-      { "q": "明夫", "f": [["はい、雨の日も言います。", "Sim, até nos dias de chuva."], ["マスカットは大きくて甘いです。", "A uva moscatel cresce grande e doce."]] },
-      { "q": "昌子", "f": [["ぶどうは返事をしますか。", "E as uvas respondem?"]] },
-      { "q": "明夫", "f": [["いいえ。", "Não."], ["でも、隣の佐藤さんがします。", "Mas o Sato, do terreno ao lado, responde."], ["「はい、おはよう！」", "“Opa, bom dia!”"]] }
-    ],
-    "palavras": [{ "t": "一日", "pt": "o dia" }, { "t": "畑", "pt": "plantação" }, { "t": "まず", "pt": "primeiro" }, { "t": "返事", "pt": "resposta" }, { "t": "甘い", "pt": "doce" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Masako quer saber?", "o": ["Como é o dia de Akio", "Quanto custa a uva", "Onde mora o vizinho"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "A que horas Akio vai ao parreiral?", "o": ["Às 5", "Às 6", "Às 7"], "c": 1, "onde": 2 },
-      { "tipo": "conclusao", "q": "Quem ouve o bom-dia de Akio?", "o": ["Só a família de Masako", "Ninguém, porque é cedo", "Também o vizinho do lado"], "c": 2, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "雅人さんは毎朝7時に喫茶店へ行きます。",
+      "Todo dia, às 7, Masato vai ao mesmo café."
+     ],
+     [
+      "いつも背広です。",
+      "Está sempre de terno."
+     ]
     ]
-  },
-  {
-    "id": "rotina-a1-04", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "cena",
-    "titulo": "3時の空", "titulo_pt": "O céu das três", "lugar": "宇都宮", "nomes": ["菜摘"],
-    "vozes": { "菜摘": "f" },
-    "paragrafos": [
-      { "f": [["菜摘さんの仕事は花屋です。", "Natsumi trabalha numa floricultura."], ["夏の午後3時、いつも空を見ます。", "Nas tardes de verão, às 3, ela sempre olha o céu."]] },
-      { "f": [["宇都宮は雷の町です。", "Utsunomiya é uma cidade de trovoadas."], ["雲が黒い日は、すぐに花を中に入れます。", "Nos dias de nuvem preta, ela logo põe as flores para dentro."]] },
-      { "f": [["今日の空は青いです。", "Hoje o céu está azul."], ["雲もありません。", "Nem nuvem tem."]] },
-      { "q": "菜摘", "f": [["今日は大丈夫。", "Hoje não tem perigo."], ["ゆっくり水をやりましょう。", "Vamos regar com calma."]] },
-      { "f": [["菜摘さんは外の花に水をやります。", "Natsumi rega as flores da calçada."], ["20分かかります。", "Leva 20 minutos."]] },
-      { "f": [["水の仕事は終わりました。", "Acabou a rega."], ["そして、雨がざあざあ降ります。", "E aí cai um aguaceiro."]] }
-    ],
-    "palavras": [{ "t": "花屋", "pt": "floricultura" }, { "t": "雷", "pt": "trovão" }, { "t": "雲", "pt": "nuvem" }, { "t": "大丈夫", "pt": "tudo bem" }, { "t": "ざあざあ", "pt": "aos cântaros" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o hábito de Natsumi?", "o": ["Olhar o céu às 3", "Regar as flores à noite", "Fechar a loja no verão"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ela faz quando há nuvem preta?", "o": ["Rega as flores", "Guarda as flores", "Vai para casa"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que a rega foi à toa?", "o": ["As flores estavam secas", "A loja já tinha fechado", "Choveu muito logo depois"], "c": 2, "onde": 11 }
+   },
+   {
+    "f": [
+     [
+      "コーヒーは450円です。",
+      "O café custa 450 ienes."
+     ],
+     [
+      "パンと卵もあります。",
+      "Vêm junto pão e ovo."
+     ],
+     [
+      "この町の朝のサービスです。",
+      "É a cortesia matinal da cidade."
+     ]
     ]
-  },
-  {
-    "id": "rotina-a1-05", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "relato",
-    "titulo": "背広とモーニング", "titulo_pt": "O terno e o café da manhã", "lugar": "名古屋", "nomes": ["雅人"],
-    "vozes": { "雅人": "m", "マスター": "m" },
-    "paragrafos": [
-      { "f": [["雅人さんは毎朝7時に喫茶店へ行きます。", "Todo dia, às 7, Masato vai ao mesmo café."], ["いつも背広です。", "Está sempre de terno."]] },
-      { "f": [["コーヒーは450円です。", "O café custa 450 ienes."], ["パンと卵もあります。", "Vêm junto pão e ovo."], ["この町の朝のサービスです。", "É a cortesia matinal da cidade."]] },
-      { "f": [["雅人さんは新聞を読みます。", "Masato lê o jornal."], ["8時半に店を出ます。", "Sai às 8h30."]] },
-      { "f": [["今日、マスターが聞きます。", "Hoje o dono pergunta."]] },
-      { "q": "マスター", "f": [["お仕事は何ですか。", "O senhor trabalha com o quê?"]] },
-      { "q": "雅人", "f": [["ありません。", "Com nada."], ["仕事は3月で終わりました。", "O emprego acabou em março."], ["でも、朝はここがあります。", "Mas de manhã eu tenho isto aqui."]] },
-      { "f": [["マスターは静かにコーヒーをもう一杯出します。", "O dono, sem dizer nada, serve mais uma xícara."]] }
-    ],
-    "palavras": [{ "t": "喫茶店", "pt": "café" }, { "t": "背広", "pt": "terno" }, { "t": "新聞", "pt": "jornal" }, { "t": "もう一杯", "pt": "outra xícara" }, { "t": "卵", "pt": "ovo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Masato faz toda manhã?", "o": ["Vai trabalhar num café", "Toma café no mesmo lugar", "Entrega jornais na cidade"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "A que horas ele sai da loja?", "o": ["Às 7h", "Às 7h30", "Às 8h30"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "O que se descobre sobre o terno?", "o": ["Ele o usa mesmo sem emprego", "Ele o usa para servir café", "Ele o comprou em março"], "c": 0, "onde": 10 }
+   },
+   {
+    "f": [
+     [
+      "雅人さんは新聞を読みます。",
+      "Masato lê o jornal."
+     ],
+     [
+      "8時半に店を出ます。",
+      "Sai às 8h30."
+     ]
     ]
-  },
-  {
-    "id": "rotina-a1-06", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "mensagem",
-    "titulo": "代わりの人へ", "titulo_pt": "Para quem vai me substituir", "lugar": "広島", "nomes": ["泉"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["明日からよろしくお願いします。", "A partir de amanhã, conto com você."], ["店の一日を書きます。", "Vou escrever como é o dia da loja."]] },
-      { "f": [["8時に花の水をかえてください。", "Às 8, troque a água das flores."], ["9時に店を開けます。", "A loja abre às 9."], ["バラはいつも窓の近くです。", "As rosas ficam sempre perto da janela."]] },
-      { "f": [["昼ご飯は1時ごろです。", "O almoço é lá pela 1."], ["隣のお好み焼き屋はおいしいですよ。", "O okonomiyaki do lado é gostoso, viu?"]] },
-      { "f": [["3時におじいさんが来ます。", "Às 3 vem um senhor."], ["花は買いません。", "Ele não compra flores."], ["お茶を出してください。", "Sirva um chá para ele."], ["20年前からのお客さんです。", "É cliente há 20 anos."]] },
-      { "f": [["泉より", "De Izumi"]] }
-    ],
-    "palavras": [{ "t": "かえて", "pt": "troque" }, { "t": "バラ", "pt": "rosa" }, { "t": "近く", "pt": "perto" }, { "t": "お好み焼き", "pt": "panqueca salgada" }, { "t": "お客さん", "pt": "cliente" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Izumi explica?", "o": ["A rotina da loja", "Uma receita de chá", "O preço das flores"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que se faz às 8?", "o": ["Abrir a loja", "Trocar a água das flores", "Almoçar ao lado"], "c": 1, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que o senhor das 3 é especial?", "o": ["Compra muitas rosas todo dia", "Traz o almoço da loja", "É um velho cliente que só vem tomar chá"], "c": 2, "onde": 10 }
+   },
+   {
+    "f": [
+     [
+      "今日、マスターが聞きます。",
+      "Hoje o dono pergunta."
+     ]
     ]
-  },
-  {
-    "id": "rotina-a1-07", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "aviso",
-    "titulo": "ペンギン係の一日", "titulo_pt": "O dia de quem cuida dos pinguins", "lugar": "千葉", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["ペンギン係の皆さんへ。", "Para a equipe dos pinguins."], ["毎日の仕事です。", "Estas são as tarefas de todo dia."]] },
-      { "f": [["朝6時にプールのそうじをします。", "Às 6, limpeza da piscina."], ["9時にペンギンの朝ご飯です。", "Às 9, café da manhã dos pinguins."], ["魚は1羽に5匹です。", "São 5 peixes para cada um."]] },
-      { "f": [["3時に昼ご飯です。", "Às 3, a segunda refeição."], ["体重も毎日ノートに書きます。", "Anotem também o peso todos os dias."]] },
-      { "f": [["注意してください。", "Atenção."], ["ハナは1時にも来ます。", "A Hana aparece também à 1 hora."], ["とても悲しい顔をします。", "Faz uma cara muito triste."], ["でも、信じないでください。", "Mas não acreditem."], ["ご飯はもう食べました。", "Ela já comeu."]] }
-    ],
-    "palavras": [{ "t": "係", "pt": "encarregado" }, { "t": "そうじ", "pt": "limpeza" }, { "t": "体重", "pt": "peso" }, { "t": "注意", "pt": "atenção" }, { "t": "悲しい", "pt": "triste" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para quem é o aviso?", "o": ["Para quem cuida dos pinguins", "Para os visitantes do parque", "Para quem vende peixe"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quantos peixes cada pinguim recebe de manhã?", "o": ["Três", "Cinco", "Nove"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "O que Hana tenta fazer?", "o": ["Fugir da piscina", "Não ser pesada", "Ganhar comida fora de hora"], "c": 2, "onde": 11 }
+   },
+   {
+    "q": "マスター",
+    "f": [
+     [
+      "お仕事は何ですか。",
+      "O senhor trabalha com o quê?"
+     ]
     ]
-  },
-  {
-    "id": "rotina-a1-08", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "diario",
-    "titulo": "朝5時のお客さん", "titulo_pt": "O passageiro das cinco", "lugar": "札幌", "nomes": ["加奈子"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["加奈子の日記。", "Diário de Kanako."]] },
-      { "f": [["今日も夜のタクシーの仕事です。", "Hoje, de novo, peguei o táxi no turno da noite."], ["夜8時に車をそうじします。", "Às 8 da noite limpo o carro."], ["外はとても寒いです。", "Lá fora está muito frio."]] },
-      { "f": [["12時ごろは、すすきのにお客さんがたくさんいます。", "Lá pela meia-noite, tem muito passageiro em Susukino."], ["2時にコンビニでおにぎりを食べます。", "Às 2 como um bolinho de arroz na loja de conveniência."]] },
-      { "f": [["朝5時、最後のお客さんはいつも同じ人です。", "Às 5 da manhã, o último passageiro é sempre o mesmo."], ["パン屋さんです。", "É o padeiro."], ["大きい袋を持っています。", "Ele carrega um sacão."]] },
-      { "f": [["中には温かいパンがあります。", "Lá dentro tem pão quentinho."], ["いつも1つは私のパンです。", "Um deles é sempre meu."]] }
-    ],
-    "palavras": [{ "t": "日記", "pt": "diário" }, { "t": "コンビニ", "pt": "conveniência" }, { "t": "最後", "pt": "último" }, { "t": "袋", "pt": "saco" }, { "t": "温かい", "pt": "quentinho" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o diário conta?", "o": ["Uma viagem de férias", "Uma noite de trabalho", "Um dia na padaria"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que Kanako faz às 2?", "o": ["Limpa o carro", "Busca o padeiro", "Come um bolinho de arroz"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que o último passageiro é bem-vindo?", "o": ["Ele sempre traz um pão para ela", "Ele paga o dobro do preço", "Ele dirige o carro na volta"], "c": 0, "onde": 10 }
+   },
+   {
+    "q": "雅人",
+    "f": [
+     [
+      "ありません。",
+      "Com nada."
+     ],
+     [
+      "仕事は3月で終わりました。",
+      "O emprego acabou em março."
+     ],
+     [
+      "でも、朝はここがあります。",
+      "Mas de manhã eu tenho isto aqui."
+     ]
     ]
-  }
+   },
+   {
+    "f": [
+     [
+      "マスターは静かにコーヒーをもう一杯出します。",
+      "O dono, sem dizer nada, serve mais uma xícara."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "喫茶店",
+    "pt": "café"
+   },
+   {
+    "t": "背広",
+    "pt": "terno"
+   },
+   {
+    "t": "新聞",
+    "pt": "jornal"
+   },
+   {
+    "t": "もう一杯",
+    "pt": "outra xícara"
+   },
+   {
+    "t": "卵",
+    "pt": "ovo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Masato faz toda manhã?",
+    "o": [
+     "Vai trabalhar num café",
+     "Toma café no mesmo lugar",
+     "Entrega jornais na cidade"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ele sai da loja?",
+    "o": [
+     "Às 7h",
+     "Às 7h30",
+     "Às 8h30"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se descobre sobre o terno?",
+    "o": [
+     "Ele o usa mesmo sem emprego",
+     "Ele o usa para servir café",
+     "Ele o comprou em março"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "mensagem",
+  "titulo": "代わりの人へ",
+  "titulo_pt": "Para quem vai me substituir",
+  "lugar": "広島",
+  "nomes": [
+   "泉"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "明日からよろしくお願いします。",
+      "A partir de amanhã, conto com você."
+     ],
+     [
+      "店の一日を書きます。",
+      "Vou escrever como é o dia da loja."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "8時に花の水をかえてください。",
+      "Às 8, troque a água das flores."
+     ],
+     [
+      "9時に店を開けてください。",
+      "Abra a loja às 9."
+     ],
+     [
+      "バラはいつも窓の近くです。",
+      "As rosas ficam sempre perto da janela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昼ご飯は1時ごろです。",
+      "O almoço é lá pela 1."
+     ],
+     [
+      "隣のお好み焼き屋はおいしいですよ。",
+      "O okonomiyaki do lado é gostoso, viu?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "3時におじいさんが来ます。",
+      "Às 3 vem um senhor."
+     ],
+     [
+      "花は買いません。",
+      "Ele não compra flores."
+     ],
+     [
+      "お茶を出してください。",
+      "Sirva um chá para ele."
+     ],
+     [
+      "20年前からのお客さんです。",
+      "É cliente há 20 anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "泉より",
+      "De Izumi"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "かえて",
+    "pt": "troque"
+   },
+   {
+    "t": "バラ",
+    "pt": "rosa"
+   },
+   {
+    "t": "近く",
+    "pt": "perto"
+   },
+   {
+    "t": "お好み焼き",
+    "pt": "panqueca salgada"
+   },
+   {
+    "t": "お客さん",
+    "pt": "cliente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Izumi explica?",
+    "o": [
+     "A rotina da loja",
+     "Uma receita de chá",
+     "O preço das flores"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se faz às 8?",
+    "o": [
+     "Abrir a loja",
+     "Trocar a água das flores",
+     "Almoçar ao lado"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o senhor das 3 é especial?",
+    "o": [
+     "Compra muitas rosas todo dia",
+     "Traz o almoço da loja",
+     "É um velho cliente que só vem tomar chá"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "aviso",
+  "titulo": "ペンギン係の一日",
+  "titulo_pt": "O dia de quem cuida dos pinguins",
+  "lugar": "千葉",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "ペンギン係の皆さんへ。",
+      "Para a equipe dos pinguins."
+     ],
+     [
+      "毎日の仕事です。",
+      "Estas são as tarefas de todo dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "朝6時にプールのそうじをします。",
+      "Às 6, limpeza da piscina."
+     ],
+     [
+      "9時にペンギンの朝ご飯です。",
+      "Às 9, café da manhã dos pinguins."
+     ],
+     [
+      "魚は1羽に5匹です。",
+      "São 5 peixes para cada um."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "3時に昼ご飯です。",
+      "Às 3, a segunda refeição."
+     ],
+     [
+      "体重も毎日ノートに書きます。",
+      "Anotem também o peso todos os dias."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "注意してください。",
+      "Atenção."
+     ],
+     [
+      "ハナは1時にも来ます。",
+      "A Hana aparece também à 1 hora."
+     ],
+     [
+      "とても悲しい顔をします。",
+      "Faz uma cara muito triste."
+     ],
+     [
+      "でも、信じないでください。",
+      "Mas não acreditem."
+     ],
+     [
+      "ご飯はもう食べました。",
+      "Ela já comeu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "係",
+    "pt": "encarregado"
+   },
+   {
+    "t": "そうじ",
+    "pt": "limpeza"
+   },
+   {
+    "t": "体重",
+    "pt": "peso"
+   },
+   {
+    "t": "注意",
+    "pt": "atenção"
+   },
+   {
+    "t": "悲しい",
+    "pt": "triste"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para quem é o aviso?",
+    "o": [
+     "Para quem cuida dos pinguins",
+     "Para os visitantes do parque",
+     "Para quem vende peixe"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos peixes cada pinguim recebe de manhã?",
+    "o": [
+     "Três",
+     "Cinco",
+     "Nove"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Hana tenta fazer?",
+    "o": [
+     "Fugir da piscina",
+     "Não ser pesada",
+     "Ganhar comida fora de hora"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "diario",
+  "titulo": "朝5時のお客さん",
+  "titulo_pt": "O passageiro das cinco",
+  "lugar": "札幌",
+  "nomes": [
+   "加奈子"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "加奈子の日記。",
+      "Diário de Kanako."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日も夜のタクシーの仕事です。",
+      "Hoje, de novo, peguei o táxi no turno da noite."
+     ],
+     [
+      "夜8時に車をそうじします。",
+      "Às 8 da noite limpo o carro."
+     ],
+     [
+      "外はとても寒いです。",
+      "Lá fora está muito frio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "12時ごろは、すすきのにお客さんがたくさんいます。",
+      "Lá pela meia-noite, tem muito passageiro em Susukino."
+     ],
+     [
+      "2時にコンビニでおにぎりを食べます。",
+      "Às 2 como um bolinho de arroz na loja de conveniência."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "朝5時、最後のお客さんはいつも同じ人です。",
+      "Às 5 da manhã, o último passageiro é sempre o mesmo."
+     ],
+     [
+      "パン屋さんです。",
+      "É o padeiro."
+     ],
+     [
+      "大きい袋を持っています。",
+      "Ele carrega um sacão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "中には温かいパンがあります。",
+      "Lá dentro tem pão quentinho."
+     ],
+     [
+      "いつも1つは私のパンです。",
+      "Um deles é sempre meu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "日記",
+    "pt": "diário"
+   },
+   {
+    "t": "コンビニ",
+    "pt": "conveniência"
+   },
+   {
+    "t": "最後",
+    "pt": "último"
+   },
+   {
+    "t": "袋",
+    "pt": "saco"
+   },
+   {
+    "t": "温かい",
+    "pt": "quentinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o diário conta?",
+    "o": [
+     "Uma viagem de férias",
+     "Uma noite de trabalho",
+     "Um dia na padaria"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Kanako faz às 2?",
+    "o": [
+     "Limpa o carro",
+     "Busca o padeiro",
+     "Come um bolinho de arroz"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o último passageiro é bem-vindo?",
+    "o": [
+     "Ele sempre traz um pão para ela",
+     "Ele paga o dobro do preço",
+     "Ele dirige o carro na volta"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ }
 ]

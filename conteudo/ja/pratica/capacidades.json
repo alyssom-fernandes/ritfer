@@ -15,7 +15,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "kana"
    },
    {
     "tipo": "fala",
@@ -43,7 +43,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "duracao"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -75,7 +75,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "formalidade"
+    "ex": "duracao"
    },
    {
     "tipo": "situacao",
@@ -107,7 +107,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "furigana"
+    "ex": "contadores"
    },
    {
     "tipo": "contraste",
@@ -139,7 +139,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kana"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -171,7 +171,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kanji"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -235,7 +235,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "kanji"
    },
    {
     "tipo": "fala",
@@ -263,7 +263,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "duracao"
+    "ex": "furigana"
    },
    {
     "tipo": "contraste",
@@ -295,7 +295,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "formalidade"
+    "ex": "particulas"
    },
    {
     "tipo": "situacao",
@@ -331,7 +331,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "furigana"
+    "ex": "formalidade"
    },
    {
     "tipo": "situacao",
@@ -367,7 +367,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kana"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -399,7 +399,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kanji"
+    "ex": "kana"
    },
    {
     "tipo": "fala",
@@ -563,7 +563,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "furigana"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -595,7 +595,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kana"
+    "ex": "formalidade"
    },
    {
     "tipo": "fala",
@@ -655,7 +655,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "particulas"
+    "ex": "furigana"
    },
    {
     "tipo": "situacao",
@@ -691,7 +691,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "particulas"
    },
    {
     "tipo": "contraste",
@@ -723,7 +723,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "duracao"
+    "ex": "kana"
    },
    {
     "tipo": "situacao",
@@ -759,7 +759,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "formalidade"
+    "ex": "duracao"
    },
    {
     "tipo": "fala",
@@ -787,7 +787,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "furigana"
+    "ex": "kanji"
    },
    {
     "tipo": "situacao",
@@ -823,7 +823,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kana"
+    "ex": "furigana"
    },
    {
     "tipo": "fala",
@@ -851,7 +851,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kanji"
+    "ex": "formalidade"
    },
    {
     "tipo": "situacao",
@@ -887,7 +887,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "particulas"
+    "ex": "kana"
    },
    {
     "tipo": "situacao",
@@ -923,7 +923,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "kana"
    },
    {
     "tipo": "fala",
@@ -987,7 +987,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "formalidade"
+    "ex": "kanji"
    },
    {
     "tipo": "contraste",
@@ -1079,7 +1079,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kanji"
+    "ex": "duracao"
    },
    {
     "tipo": "contraste",
@@ -1143,7 +1143,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "kana"
    },
    {
     "tipo": "situacao",
@@ -1179,7 +1179,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "duracao"
+    "ex": "kanji"
    },
    {
     "tipo": "fala",
@@ -1243,7 +1243,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "furigana"
+    "ex": "formalidade"
    },
    {
     "tipo": "contraste",
@@ -1271,7 +1271,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kana"
+    "ex": "furigana"
    },
    {
     "tipo": "fala",
@@ -1295,7 +1295,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kanji"
+    "ex": "kana"
    },
    {
     "tipo": "situacao",
@@ -1331,7 +1331,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "particulas"
+    "ex": "formalidade"
    },
    {
     "tipo": "fala",
@@ -1355,7 +1355,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "contadores"
+    "ex": "duracao"
    },
    {
     "tipo": "fala",
@@ -1379,7 +1379,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "duracao"
+    "ex": "formalidade"
    },
    {
     "tipo": "contraste",
@@ -1407,7 +1407,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "formalidade"
+    "ex": "kanji"
    },
    {
     "tipo": "contraste",

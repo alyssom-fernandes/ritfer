@@ -104,6 +104,7 @@
     const ok = await ouvirFala(chave, texto, 1, lingua.id).catch(() => false);
     // tocou sem ninguém pedir: se não há som, a lição segue sem aviso
     if (!ok && sozinho) semSom.limpar();
+    return ok;
   }
   function calado() { if (!a) return; mudo = true; parar(); a = semFalar(a); void guardarLicao(a); }
 

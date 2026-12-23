@@ -1,323 +1,2450 @@
 [
-  {
-    "id": "pedir-comida-a1-01", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "dialogo",
-    "titulo": "小でお願いします", "titulo_pt": "O pequeno, por favor", "lugar": "高松", "nomes": ["弘子"],
-    "vozes": { "弘子": "f", "店員": "m" },
-    "paragrafos": [
-      { "f": [["弘子さんはうどん屋の席で待ちます。", "Hiroko espera sentada numa casa de udon."]] },
-      { "q": "弘子", "f": [["すみません、うどんをください。", "Com licença, um udon, por favor."]] },
-      { "q": "店員", "f": [["お客さん、ここはセルフの店です。", "Moça, aqui é self-service."], ["あちらに並んでください。", "Faça a fila ali, por favor."]] },
-      { "q": "弘子", "f": [["あ、すみません。", "Ah, desculpa."]] },
-      { "q": "店員", "f": [["大、中、小があります。", "Tem grande, médio e pequeno."]] },
-      { "q": "弘子", "f": [["朝ご飯です。", "É o meu café da manhã."], ["小でお願いします。", "O pequeno, por favor."]] },
-      { "q": "店員", "f": [["天ぷらもいかがですか。", "Vai um tempurá também?"]] },
-      { "q": "弘子", "f": [["じゃあ、ちくわ天を1つください。", "Então um de chikuwa, por favor."]] },
-      { "f": [["丼が来ます。", "A tigela chega."], ["とても大きい丼です。", "É uma tigela enorme."]] },
-      { "q": "弘子", "f": [["あの、これは本当に小ですか。", "Moço, este é o pequeno mesmo?"]] }
-    ],
-    "palavras": [{ "t": "うどん屋", "pt": "casa de udon" }, { "t": "並んで", "pt": "em fila" }, { "t": "ちくわ天", "pt": "tempurá de chikuwa" }, { "t": "丼", "pt": "tigela funda" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Hiroko não sabia sobre a casa?", "o": ["Que ali não se paga", "Que ali é self-service", "Que ali não tem tempurá"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que ela pede além do udon?", "o": ["Um tempurá de chikuwa", "Um bolinho de arroz", "Um chá gelado"], "c": 0, "onde": 9 },
-      { "tipo": "conclusao", "q": "Por que ela se espanta no fim?", "o": ["O preço dobrou na hora", "O udon chegou frio", "A porção pequena é enorme"], "c": 2, "onde": 11 }
-    ]
+ {
+  "id": "pedir-comida-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "小でお願いします",
+  "titulo_pt": "O pequeno, por favor",
+  "lugar": "高松",
+  "nomes": [
+   "弘子"
+  ],
+  "vozes": {
+   "弘子": "f",
+   "店員": "m"
   },
-  {
-    "id": "pedir-comida-a1-02", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "dialogo",
-    "titulo": "最後の替え玉", "titulo_pt": "O último refil de macarrão", "lugar": "福岡", "nomes": ["海斗"],
-    "vozes": { "海斗": "m", "店主": "m", "客": "f" },
-    "paragrafos": [
-      { "f": [["夜の屋台はいっぱいです。", "O carrinho de comida está lotado à noite."]] },
-      { "q": "海斗", "f": [["ラーメンを1つください。", "Um ramen, por favor."], ["麺はかためでお願いします。", "Com o macarrão durinho, por favor."]] },
-      { "q": "店主", "f": [["はい、どうぞ。", "Pronto, aqui está."]] },
-      { "f": [["海斗さんはすぐに麺を全部食べます。", "Kaito come todo o macarrão num instante."]] },
-      { "q": "海斗", "f": [["すみません、替え玉をお願いします。", "Com licença, mais macarrão, por favor."]] },
-      { "q": "店主", "f": [["ごめんなさい。", "Me desculpe."], ["さっきの替え玉が最後でした。", "Aquela de agora há pouco era a última."]] },
-      { "f": [["となりの女の人の丼には、新しい麺があります。", "Na tigela da mulher ao lado há macarrão novo."]] },
-      { "q": "客", "f": [["あの、半分どうですか。", "Olha, quer metade?"]] },
-      { "q": "海斗", "f": [["えっ、いいんですか。", "Hã, posso mesmo?"]] },
-      { "q": "客", "f": [["はい。一緒に食べましょう。", "Pode. Vamos comer juntos."]] }
-    ],
-    "palavras": [{ "t": "屋台", "pt": "carrinho de comida" }, { "t": "替え玉", "pt": "refil de macarrão" }, { "t": "かため", "pt": "mais durinho" }, { "t": "最後", "pt": "o último" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde Kaito está comendo?", "o": ["Num restaurante de hotel", "Num carrinho de comida", "Na casa de uma amiga"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Como ele quer o macarrão?", "o": ["Durinho", "Bem mole", "Sem caldo"], "c": 0, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que a mulher oferece metade?", "o": ["Ela já está satisfeita demais", "Ela pediu o prato errado", "Ela ficou com a última porção"], "c": 2, "onde": 8 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "弘子さんはうどん屋の席で待ちます。",
+      "Hiroko espera sentada numa casa de udon."
+     ]
     ]
+   },
+   {
+    "q": "弘子",
+    "f": [
+     [
+      "すみません、うどんをください。",
+      "Com licença, um udon, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "お客さん、ここはセルフの店です。",
+      "Moça, aqui é self-service."
+     ],
+     [
+      "あちらに並んでください。",
+      "Faça a fila ali, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "弘子",
+    "f": [
+     [
+      "あ、すみません。",
+      "Ah, desculpa."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "大、中、小があります。",
+      "Tem grande, médio e pequeno."
+     ]
+    ]
+   },
+   {
+    "q": "弘子",
+    "f": [
+     [
+      "朝はあまり食べません。",
+      "De manhã eu como pouco."
+     ],
+     [
+      "小でお願いします。",
+      "O pequeno, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "天ぷらもいかがですか。",
+      "Vai um tempurá também?"
+     ]
+    ]
+   },
+   {
+    "q": "弘子",
+    "f": [
+     [
+      "じゃあ、ちくわ天を1つください。",
+      "Então um de chikuwa, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "丼が来ます。",
+      "A tigela chega."
+     ],
+     [
+      "とても大きい丼です。",
+      "É uma tigela enorme."
+     ]
+    ]
+   },
+   {
+    "q": "弘子",
+    "f": [
+     [
+      "あの、これは本当に小ですか。",
+      "Moço, este é o pequeno mesmo?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "うどん屋",
+    "pt": "casa de udon"
+   },
+   {
+    "t": "並んで",
+    "pt": "em fila"
+   },
+   {
+    "t": "ちくわ天",
+    "pt": "tempurá de chikuwa"
+   },
+   {
+    "t": "丼",
+    "pt": "tigela funda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Hiroko não sabia sobre a casa?",
+    "o": [
+     "Que ali não se paga",
+     "Que ali é self-service",
+     "Que ali não tem tempurá"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela pede além do udon?",
+    "o": [
+     "Um tempurá de chikuwa",
+     "Um bolinho de arroz",
+     "Um chá gelado"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela se espanta no fim?",
+    "o": [
+     "O preço dobrou na hora",
+     "O udon chegou frio",
+     "A porção pequena é enorme"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "最後の替え玉",
+  "titulo_pt": "O último refil de macarrão",
+  "lugar": "福岡",
+  "nomes": [
+   "海斗"
+  ],
+  "vozes": {
+   "海斗": "m",
+   "店主": "m",
+   "客": "f"
   },
-  {
-    "id": "pedir-comida-a1-03", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "dialogo",
-    "titulo": "30個は多いですか", "titulo_pt": "30 é muito?", "lugar": "浜松", "nomes": ["雅子", "守"],
-    "vozes": { "雅子": "f", "守": "m", "店員": "f" },
-    "paragrafos": [
-      { "q": "店員", "f": [["いらっしゃいませ。", "Sejam bem-vindos."], ["何名様ですか。", "Mesa para quantos?"]] },
-      { "q": "雅子", "f": [["2人です。", "Duas pessoas."], ["餃子を30個お願いします。", "Trinta gyoza, por favor."]] },
-      { "q": "守", "f": [["30個ですか。", "Trinta?"], ["私は少しでいいです。", "Para mim basta um pouco."]] },
-      { "q": "雅子", "f": [["ご飯も食べますか。", "Vai querer arroz também?"]] },
-      { "q": "守", "f": [["いいえ、水だけでいいです。", "Não, só água está bom."]] },
-      { "f": [["大きい皿が来ます。", "Chega um prato grande."], ["餃子は丸く並んでいます。", "Os gyoza estão arrumados em roda."], ["真ん中にもやしがあります。", "No meio há broto de feijão."]] },
-      { "q": "雅子", "f": [["あら、もう5個しかありません。", "Ué, só sobraram cinco."], ["守さん、何個食べましたか。", "Mamoru, quantos você comeu?"]] },
-      { "q": "守", "f": [["すみません、あと10個ください。", "Moça, mais dez, por favor."]] }
-    ],
-    "palavras": [{ "t": "餃子", "pt": "pastel japonês de recheio" }, { "t": "皿", "pt": "prato" }, { "t": "もやし", "pt": "broto de feijão" }, { "t": "真ん中", "pt": "meio" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o casal foi comer?", "o": ["Ramen", "Sushi", "Gyoza"], "c": 2, "onde": 3 },
-      { "tipo": "detalhe", "q": "O que há no meio do prato?", "o": ["Broto de feijão", "Arroz branco", "Um ovo frito"], "c": 0, "onde": 10 },
-      { "tipo": "conclusao", "q": "O que o fim mostra sobre Mamoru?", "o": ["Ele só queria beber água", "Ele comeu muito mais do que disse", "Ele não gostou do recheio"], "c": 1, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夜の屋台はいっぱいです。",
+      "O carrinho de comida está lotado à noite."
+     ]
     ]
+   },
+   {
+    "q": "海斗",
+    "f": [
+     [
+      "ラーメンを1つください。",
+      "Um ramen, por favor."
+     ],
+     [
+      "麺はかためでお願いします。",
+      "Com o macarrão durinho, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店主",
+    "f": [
+     [
+      "はい、どうぞ。",
+      "Pronto, aqui está."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "海斗さんはすぐに麺を全部食べます。",
+      "Kaito come todo o macarrão num instante."
+     ]
+    ]
+   },
+   {
+    "q": "海斗",
+    "f": [
+     [
+      "すみません、替え玉をお願いします。",
+      "Com licença, mais macarrão, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店主",
+    "f": [
+     [
+      "ごめんなさい。",
+      "Me desculpe."
+     ],
+     [
+      "さっきの替え玉が最後でした。",
+      "Aquela de agora há pouco era a última."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "となりの女の人の丼には、新しい麺があります。",
+      "Na tigela da mulher ao lado há macarrão novo."
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "あの、半分どうですか。",
+      "Olha, quer metade?"
+     ]
+    ]
+   },
+   {
+    "q": "海斗",
+    "f": [
+     [
+      "えっ、いいんですか。",
+      "Hã, posso mesmo?"
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "はい。一緒に食べましょう。",
+      "Pode. Vamos comer juntos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "屋台",
+    "pt": "carrinho de comida"
+   },
+   {
+    "t": "替え玉",
+    "pt": "refil de macarrão"
+   },
+   {
+    "t": "かため",
+    "pt": "mais durinho"
+   },
+   {
+    "t": "最後",
+    "pt": "o último"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Kaito está comendo?",
+    "o": [
+     "Num restaurante de hotel",
+     "Num carrinho de comida",
+     "Na casa de uma amiga"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como ele quer o macarrão?",
+    "o": [
+     "Durinho",
+     "Bem mole",
+     "Sem caldo"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a mulher oferece metade?",
+    "o": [
+     "Ela já está satisfeita demais",
+     "Ela pediu o prato errado",
+     "Ela ficou com a última porção"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "30個は多いですか",
+  "titulo_pt": "30 é muito?",
+  "lugar": "浜松",
+  "nomes": [
+   "雅子",
+   "守"
+  ],
+  "vozes": {
+   "雅子": "f",
+   "守": "m",
+   "店員": "f"
   },
-  {
-    "id": "pedir-comida-a1-04", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "cena",
-    "titulo": "バラのアイス", "titulo_pt": "O sorvete em forma de rosa", "lugar": "秋田", "nomes": ["昇"],
-    "vozes": { "昇": "m", "おばあさん": "f" },
-    "paragrafos": [
-      { "f": [["暑い日です。", "Faz um dia quente."], ["昇さんは道でアイス屋を見ます。", "Noboru vê uma sorveteira na beira da estrada."]] },
-      { "q": "昇", "f": [["アイスを1つください。", "Um sorvete, por favor."]] },
-      { "q": "おばあさん", "f": [["はい、200円です。", "Pois não, 200 ienes."]] },
-      { "f": [["おばあさんはピンクと黄色のアイスで、花を作ります。", "A senhora faz uma flor com sorvete rosa e amarelo."], ["本当のバラと同じです。", "É igual a uma rosa de verdade."]] },
-      { "q": "昇", "f": [["わあ、きれいですね。", "Nossa, que lindo."], ["食べたくないです。", "Nem quero comer."], ["写真を撮りたいです。", "Quero tirar uma foto."]] },
-      { "q": "おばあさん", "f": [["お客さん、早く食べてください。", "Moço, coma logo."]] },
-      { "f": [["昇さんはカメラを探します。", "Noboru procura a câmera."], ["バラはもう、ピンクの水です。", "A rosa já é só uma água cor-de-rosa."]] },
-      { "q": "昇", "f": [["すみません、もう1つください。", "Por favor, me dá mais um."]] }
-    ],
-    "palavras": [{ "t": "暑い", "pt": "quente" }, { "t": "バラ", "pt": "rosa" }, { "t": "黄色", "pt": "amarelo" }, { "t": "写真", "pt": "foto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a senhora vende?", "o": ["Flores do jardim", "Sorvete na estrada", "Fotos da região"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quais são as cores do sorvete?", "o": ["Branco e verde", "Vermelho e branco", "Rosa e amarelo"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que Noboru pede outro?", "o": ["O primeiro derreteu antes da foto", "O primeiro caiu no chão", "Ele quer levar um para alguém"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "店員",
+    "f": [
+     [
+      "いらっしゃいませ。",
+      "Sejam bem-vindos."
+     ],
+     [
+      "何名様ですか。",
+      "Mesa para quantos?"
+     ]
     ]
+   },
+   {
+    "q": "雅子",
+    "f": [
+     [
+      "2人です。",
+      "Duas pessoas."
+     ],
+     [
+      "餃子を30個お願いします。",
+      "Trinta gyoza, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "守",
+    "f": [
+     [
+      "30個ですか。",
+      "Trinta?"
+     ],
+     [
+      "私は少しでいいです。",
+      "Para mim basta um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "雅子",
+    "f": [
+     [
+      "ご飯も食べますか。",
+      "Vai querer arroz também?"
+     ]
+    ]
+   },
+   {
+    "q": "守",
+    "f": [
+     [
+      "いいえ、水だけでいいです。",
+      "Não, só água está bom."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大きい皿が来ます。",
+      "Chega um prato grande."
+     ],
+     [
+      "餃子は丸く並んでいます。",
+      "Os gyoza estão arrumados em roda."
+     ],
+     [
+      "真ん中にもやしがあります。",
+      "No meio há broto de feijão."
+     ]
+    ]
+   },
+   {
+    "q": "雅子",
+    "f": [
+     [
+      "あら、もう5個しかありません。",
+      "Ué, só sobraram cinco."
+     ],
+     [
+      "守さん、何個食べましたか。",
+      "Mamoru, quantos você comeu?"
+     ]
+    ]
+   },
+   {
+    "q": "守",
+    "f": [
+     [
+      "すみません、あと10個ください。",
+      "Moça, mais dez, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "餃子",
+    "pt": "pasteizinhos japoneses"
+   },
+   {
+    "t": "皿",
+    "pt": "prato"
+   },
+   {
+    "t": "もやし",
+    "pt": "broto de feijão"
+   },
+   {
+    "t": "真ん中",
+    "pt": "meio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o casal foi comer?",
+    "o": [
+     "Ramen",
+     "Sushi",
+     "Gyoza"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há no meio do prato?",
+    "o": [
+     "Broto de feijão",
+     "Arroz branco",
+     "Um ovo frito"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o fim mostra sobre Mamoru?",
+    "o": [
+     "Ele só queria beber água",
+     "Ele comeu muito mais do que disse",
+     "Ele não gostou do recheio"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "cena",
+  "titulo": "バラのアイス",
+  "titulo_pt": "O sorvete em forma de rosa",
+  "lugar": "秋田",
+  "nomes": [
+   "昇"
+  ],
+  "vozes": {
+   "昇": "m",
+   "おばあさん": "f"
   },
-  {
-    "id": "pedir-comida-a1-05", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "relato",
-    "titulo": "3分のそば", "titulo_pt": "O soba de três minutos", "lugar": "東京", "nomes": ["梓"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["朝の駅に、立ち食いそばの店があります。", "Na estação, de manhã, há uma lanchonete onde se come soba em pé."], ["梓さんの電車は8時5分です。", "O trem da Azusa é às 8h05."], ["今は8時です。", "Agora são 8h."]] },
-      { "f": [["梓さんは券を買います。", "Azusa compra a ficha."], ["店の人に券を出します。", "Entrega a ficha ao atendente."], ["「かけそばをお願いします。早くください」", "“Um soba simples, por favor. Rápido, por favor.”"]] },
-      { "f": [["そばはすぐ来ます。", "O soba vem na hora."], ["でも、とても熱いです。", "Mas está pelando."], ["梓さんはゆっくり食べます。", "Azusa come devagar."]] },
-      { "f": [["8時5分です。", "São 8h05."], ["電車の音がします。", "Ouve-se o barulho do trem."]] },
-      { "f": [["でも、ここは東京です。", "Mas isto aqui é Tóquio."], ["次の電車は8時8分です。", "O próximo trem é às 8h08."], ["梓さんは言います。", "Azusa diz:"], ["「すみません、卵も1つください」", "“Moço, me vê um ovo também.”"]] }
-    ],
-    "palavras": [{ "t": "立ち食い", "pt": "comer em pé" }, { "t": "券", "pt": "ficha, tíquete" }, { "t": "熱い", "pt": "muito quente" }, { "t": "卵", "pt": "ovo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde Azusa toma café da manhã?", "o": ["Numa lanchonete da estação", "Dentro do trem", "No refeitório do trabalho"], "c": 0, "onde": 0 },
-      { "tipo": "detalhe", "q": "Por que ela come devagar?", "o": ["O soba está duro", "O soba está muito quente", "A tigela é enorme"], "c": 1, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que ela pede o ovo no fim?", "o": ["O trem foi cancelado", "O atendente errou o pedido", "Sabe que logo vem outro trem"], "c": 2, "onde": 12 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "暑い日です。",
+      "Faz um dia quente."
+     ],
+     [
+      "昇さんは道でアイス屋を見つけます。",
+      "Noboru vê uma sorveteira na beira da estrada."
+     ]
     ]
+   },
+   {
+    "q": "昇",
+    "f": [
+     [
+      "アイスを1つください。",
+      "Um sorvete, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "はい、200円です。",
+      "Pois não, 200 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "おばあさんはピンクと黄色のアイスで、花を作ります。",
+      "A senhora faz uma flor com sorvete rosa e amarelo."
+     ],
+     [
+      "本当のバラと同じです。",
+      "É igual a uma rosa de verdade."
+     ]
+    ]
+   },
+   {
+    "q": "昇",
+    "f": [
+     [
+      "わあ、きれいですね。",
+      "Nossa, que lindo."
+     ],
+     [
+      "まだ食べません。",
+      "Não vou comer ainda."
+     ],
+     [
+      "写真を撮りたいです。",
+      "Quero tirar uma foto."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "お客さん、早く食べてください。",
+      "Moço, coma logo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "昇さんはカメラを探します。",
+      "Noboru procura a câmera."
+     ],
+     [
+      "バラはもう、ピンクの水です。",
+      "A rosa já é só uma água cor-de-rosa."
+     ]
+    ]
+   },
+   {
+    "q": "昇",
+    "f": [
+     [
+      "すみません、もう1つください。",
+      "Por favor, me dá mais um."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "暑い",
+    "pt": "quente"
+   },
+   {
+    "t": "バラ",
+    "pt": "rosa"
+   },
+   {
+    "t": "黄色",
+    "pt": "amarelo"
+   },
+   {
+    "t": "写真",
+    "pt": "foto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a senhora vende?",
+    "o": [
+     "Flores do jardim",
+     "Sorvete na estrada",
+     "Fotos da região"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quais são as cores do sorvete?",
+    "o": [
+     "Branco e verde",
+     "Vermelho e branco",
+     "Rosa e amarelo"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Noboru pede outro?",
+    "o": [
+     "O primeiro derreteu antes da foto",
+     "O primeiro caiu no chão",
+     "Ele quer levar um para alguém"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "relato",
+  "titulo": "3分のそば",
+  "titulo_pt": "O soba de três minutos",
+  "lugar": "東京",
+  "nomes": [
+   "梓"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝の駅に、立ち食いそばの店があります。",
+      "Na estação, de manhã, há uma lanchonete onde se come soba em pé."
+     ],
+     [
+      "梓さんの電車は8時5分です。",
+      "O trem da Azusa é às 8h05."
+     ],
+     [
+      "今は8時です。",
+      "Agora são 8h."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "梓さんは券を買います。",
+      "Azusa compra a ficha."
+     ],
+     [
+      "店の人に券を出します。",
+      "Entrega a ficha ao atendente."
+     ],
+     [
+      "「かけそばをお願いします。早くください」",
+      "“Um soba simples, por favor. Rápido, por favor.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そばはすぐ来ます。",
+      "O soba vem na hora."
+     ],
+     [
+      "でも、とても熱いです。",
+      "Mas está pelando."
+     ],
+     [
+      "梓さんはゆっくり食べます。",
+      "Azusa come devagar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "8時5分です。",
+      "São 8h05."
+     ],
+     [
+      "電車の音がします。",
+      "Ouve-se o barulho do trem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、ここは東京です。",
+      "Mas isto aqui é Tóquio."
+     ],
+     [
+      "次の電車は8時8分です。",
+      "O próximo trem é às 8h08."
+     ],
+     [
+      "梓さんは言います。",
+      "Azusa diz:"
+     ],
+     [
+      "「すみません、卵も1つください」",
+      "“Moço, me vê um ovo também.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "立ち食い",
+    "pt": "comer em pé"
+   },
+   {
+    "t": "券",
+    "pt": "ficha"
+   },
+   {
+    "t": "熱い",
+    "pt": "muito quente"
+   },
+   {
+    "t": "卵",
+    "pt": "ovo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Azusa toma café da manhã?",
+    "o": [
+     "Numa lanchonete da estação",
+     "Dentro do trem",
+     "No refeitório do trabalho"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela come devagar?",
+    "o": [
+     "O soba está duro",
+     "O soba está muito quente",
+     "A tigela é enorme"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela pede o ovo no fim?",
+    "o": [
+     "O trem foi cancelado",
+     "O atendente errou o pedido",
+     "Sabe que logo vem outro trem"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "mensagem",
+  "titulo": "今夜は鶏です",
+  "titulo_pt": "Hoje à noite é frango",
+  "lugar": "小樽",
+  "nomes": [
+   "洋平"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "洋平へ。",
+      "Yohei,"
+     ],
+     [
+      "仕事の帰りに、駅の前の店へ行ってください。",
+      "na volta do trabalho, passe na loja em frente à estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "若鶏の半身揚げを注文してください。",
+      "Peça o meio frango frito."
+     ],
+     [
+      "味は塩です。",
+      "O tempero é sal."
+     ],
+     [
+      "カレー味もありますが、お父さんは塩がいいです。",
+      "Tem de curry também, mas seu pai prefere sal."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "数は4つです。",
+      "São quatro."
+     ],
+     [
+      "あの店はいつも人が多いです。",
+      "Aquela loja vive cheia."
+     ],
+     [
+      "先に電話をしてください。",
+      "Telefone antes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お金は家で払います。",
+      "O dinheiro eu te dou em casa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "うちは3人ですが、4つです。",
+      "Somos três em casa, mas são quatro."
+     ],
+     [
+      "2つはお母さんのです。",
+      "Dois são da mamãe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "帰り",
+    "pt": "a volta"
+   },
+   {
+    "t": "半身揚げ",
+    "pt": "meio frango frito"
+   },
+   {
+    "t": "塩",
+    "pt": "sal"
+   },
+   {
+    "t": "先に",
+    "pt": "antes"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a mãe escreve a Yohei?",
+    "o": [
+     "Para ele buscar o jantar",
+     "Para ele cozinhar hoje",
+     "Para ele ligar para o pai"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que tempero o pai prefere?",
+    "o": [
+     "Curry",
+     "Molho doce",
+     "Sal"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que são quatro para três pessoas?",
+    "o": [
+     "Há uma visita para o jantar",
+     "A mãe vai comer dois",
+     "Um é para o almoço de amanhã"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "aviso",
+  "titulo": "茶店のお品書き",
+  "titulo_pt": "Cardápio da casa de chá",
+  "lugar": "奈良",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "公園の茶店へようこそ。",
+      "Bem-vindo à casa de chá do parque."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "柿の葉寿司は3個で600円です。",
+      "Kakinoha-zushi: três por 600 ienes."
+     ],
+     [
+      "だんごは1本150円です。",
+      "Dango: 150 ienes o espeto."
+     ],
+     [
+      "温かいお茶は無料です。",
+      "O chá quente é de graça."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "注文は中でお願いします。",
+      "Faça o pedido lá dentro, por favor."
+     ],
+     [
+      "番号の札をどうぞ。",
+      "Leve a plaquinha com o número."
+     ],
+     [
+      "席で待ってください。",
+      "Espere na mesa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "外の席では、食べ物に気をつけてください。",
+      "Nas mesas de fora, cuidado com a comida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "鹿は注文できません。",
+      "Cervo não pode fazer pedido."
+     ],
+     [
+      "お金も持っていません。",
+      "E não tem dinheiro."
+     ],
+     [
+      "でも、毎日来ます。",
+      "Mas vem todo dia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "茶店",
+    "pt": "casa de chá"
+   },
+   {
+    "t": "無料",
+    "pt": "de graça"
+   },
+   {
+    "t": "札",
+    "pt": "plaquinha"
+   },
+   {
+    "t": "鹿",
+    "pt": "cervo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que aviso é este?",
+    "o": [
+     "O horário de um museu",
+     "O cardápio de uma casa de chá",
+     "As regras de um estacionamento"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que é de graça?",
+    "o": [
+     "O chá quente",
+     "Um espeto de dango",
+     "A plaquinha de lembrança"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ter cuidado nas mesas de fora?",
+    "o": [
+     "O vento vira os pratos",
+     "Outros clientes se sentam junto",
+     "Os cervos vêm atrás da comida"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "diario",
+  "titulo": "11皿の日",
+  "titulo_pt": "O dia dos 11 pratos",
+  "lugar": "秋田",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "今日は回る寿司の店へ行きました。",
+      "Hoje fui a um sushi de esteira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "注文は小さい画面でします。",
+      "O pedido é numa telinha."
+     ],
+     [
+      "私はまぐろを1皿食べたいです。",
+      "Eu quero comer um prato de atum."
+     ],
+     [
+      "でも、私の指は太いです。",
+      "Mas o meu dedo é grosso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ボタンを2回押しました。",
+      "Apertei o botão duas vezes."
+     ],
+     [
+      "まぐろが11皿来ました。",
+      "Vieram onze pratos de atum."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "となりの子どもは私のテーブルを見ます。",
+      "A criança do lado olha a minha mesa."
+     ],
+     [
+      "店員さんも見ます。",
+      "O atendente também olha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "私は全部食べました。",
+      "Comi tudo."
+     ],
+     [
+      "会計は1650円でした。",
+      "A conta deu 1650 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "明日はうどんにします。",
+      "Amanhã vou de udon."
+     ],
+     [
+      "画面がない店がいいです。",
+      "De preferência numa casa sem tela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "画面",
+    "pt": "tela"
+   },
+   {
+    "t": "指",
+    "pt": "dedo"
+   },
+   {
+    "t": "太い",
+    "pt": "grosso"
+   },
+   {
+    "t": "会計",
+    "pt": "a conta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o diário?",
+    "o": [
+     "Um pedido que saiu errado",
+     "Um emprego num sushi",
+     "Um jantar com os netos"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos pratos de atum ele queria?",
+    "o": [
+     "Onze",
+     "Dois",
+     "Um"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que amanhã ele quer uma casa sem tela?",
+    "o": [
+     "A telinha é muito cara",
+     "O dedo dele aperta errado",
+     "A criança ficou olhando"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "靴下の試着",
+  "titulo_pt": "Provando a meia",
+  "lugar": "奈良",
+  "nomes": [
+   "啓介"
+  ],
+  "vozes": {
+   "啓介": "m",
+   "店員": "f"
   },
-  {
-    "id": "pedir-comida-a1-06", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "mensagem",
-    "titulo": "今夜は鶏です", "titulo_pt": "Hoje à noite é frango", "lugar": "小樽", "nomes": ["洋平"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["洋平へ。", "Yohei,"], ["仕事の帰りに、駅の前の店へ行ってください。", "na volta do trabalho, passe na loja em frente à estação."]] },
-      { "f": [["若鶏の半身揚げを注文してください。", "Peça o meio frango frito."], ["味は塩です。", "O tempero é sal."], ["カレー味もありますが、お父さんは塩がいいです。", "Tem de curry também, mas seu pai prefere sal."]] },
-      { "f": [["数は4つです。", "São quatro."], ["あの店はいつも人が多いです。", "Aquela loja vive cheia."], ["先に電話をしてください。", "Telefone antes."]] },
-      { "f": [["お金は家で払います。", "O dinheiro eu te dou em casa."]] },
-      { "f": [["うちは3人ですが、4つです。", "Somos três em casa, mas são quatro."], ["2つはお母さんのです。", "Dois são da mamãe."]] }
-    ],
-    "palavras": [{ "t": "帰り", "pt": "a volta" }, { "t": "半身揚げ", "pt": "meio frango frito" }, { "t": "塩", "pt": "sal" }, { "t": "先に", "pt": "antes, primeiro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que a mãe escreve a Yohei?", "o": ["Para ele buscar o jantar", "Para ele cozinhar hoje", "Para ele ligar para o pai"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "Que tempero o pai prefere?", "o": ["Curry", "Molho doce", "Sal"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que são quatro para três pessoas?", "o": ["Há uma visita para o jantar", "A mãe vai comer dois", "Um é para o almoço de amanhã"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "啓介",
+    "f": [
+     [
+      "すみません、これはいくらですか。",
+      "Com licença, quanto é esta?"
+     ]
     ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "3足で1000円です。",
+      "Três pares por mil ienes."
+     ],
+     [
+      "5本指の靴下です。",
+      "São meias de cinco dedos."
+     ]
+    ]
+   },
+   {
+    "q": "啓介",
+    "f": [
+     [
+      "父のプレゼントです。",
+      "É presente para o meu pai."
+     ],
+     [
+      "大きいサイズはありますか。",
+      "Tem tamanho grande?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "はい、こちらです。",
+      "Tem, aqui estão."
+     ],
+     [
+      "色は黒と青と茶色があります。",
+      "Tem preta, azul e marrom."
+     ]
+    ]
+   },
+   {
+    "q": "啓介",
+    "f": [
+     [
+      "父と私の足は同じサイズです。",
+      "O pé do meu pai é do tamanho do meu."
+     ],
+     [
+      "試着できますか。",
+      "Posso provar?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "すみません、靴下の試着はちょっと……。",
+      "Desculpe, provar meia é meio complicado..."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "啓介さんは少し考えます。",
+      "Keisuke pensa um pouco."
+     ],
+     [
+      "そして、靴下に手を入れます。",
+      "E então enfia a mão na meia."
+     ]
+    ]
+   },
+   {
+    "q": "啓介",
+    "f": [
+     [
+      "指は5本とも、ぴったりです。",
+      "Os cinco dedos ficaram certinhos."
+     ],
+     [
+      "この3足をください。",
+      "Vou levar estes três."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "靴下",
+    "pt": "meia"
+   },
+   {
+    "t": "足",
+    "pt": "pé"
+   },
+   {
+    "t": "指",
+    "pt": "dedo"
+   },
+   {
+    "t": "試着",
+    "pt": "provar roupa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Keisuke está comprando?",
+    "o": [
+     "Luvas para ele",
+     "Meias para o pai",
+     "Sapatos para o irmão"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custam três pares?",
+    "o": [
+     "500 ienes",
+     "1000 ienes",
+     "3000 ienes"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele põe a mão na meia?",
+    "o": [
+     "Não pode calçar e quer testar os dedos",
+     "Quer saber se ela esquenta",
+     "Procura a etiqueta do preço"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "一番きれいなコップ",
+  "titulo_pt": "O copo mais bonito",
+  "lugar": "小樽",
+  "nomes": [
+   "すみれ"
+  ],
+  "vozes": {
+   "すみれ": "f",
+   "店の人": "m"
   },
-  {
-    "id": "pedir-comida-a1-07", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "aviso",
-    "titulo": "茶店のお品書き", "titulo_pt": "Cardápio da casa de chá", "lugar": "奈良", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["公園の茶店へようこそ。", "Bem-vindo à casa de chá do parque."]] },
-      { "f": [["柿の葉寿司は3個で600円です。", "Kakinoha-zushi: três por 600 ienes."], ["だんごは1本150円です。", "Dango: 150 ienes o espeto."], ["温かいお茶は無料です。", "O chá quente é de graça."]] },
-      { "f": [["注文は中でお願いします。", "Faça o pedido lá dentro, por favor."], ["番号の札をどうぞ。", "Leve a plaquinha com o número."], ["席で待ってください。", "Espere na mesa."]] },
-      { "f": [["外の席では、食べ物に気をつけてください。", "Nas mesas de fora, cuidado com a comida."]] },
-      { "f": [["鹿は注文できません。", "Cervo não pode fazer pedido."], ["お金も持っていません。", "E não tem dinheiro."], ["でも、毎日来ます。", "Mas vem todo dia."]] }
-    ],
-    "palavras": [{ "t": "茶店", "pt": "casa de chá" }, { "t": "無料", "pt": "de graça" }, { "t": "札", "pt": "plaquinha" }, { "t": "鹿", "pt": "cervo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que aviso é este?", "o": ["O horário de um museu", "O cardápio de uma casa de chá", "As regras de um estacionamento"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que é de graça?", "o": ["O chá quente", "Um espeto de dango", "A plaquinha de lembrança"], "c": 0, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que ter cuidado nas mesas de fora?", "o": ["O vento vira os pratos", "Outros clientes se sentam junto", "Os cervos vêm atrás da comida"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "すみれさんはガラスの店にいます。",
+      "Sumire está numa loja de vidro."
+     ]
     ]
+   },
+   {
+    "q": "すみれ",
+    "f": [
+     [
+      "これはいくらですか。",
+      "Quanto é este?"
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "800円です。",
+      "Oitocentos ienes."
+     ]
+    ]
+   },
+   {
+    "q": "すみれ",
+    "f": [
+     [
+      "それは？",
+      "E esse?"
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "こちらは2500円です。",
+      "Este aqui é 2500."
+     ],
+     [
+      "手で作りました。",
+      "Foi feito à mão."
+     ]
+    ]
+   },
+   {
+    "q": "すみれ",
+    "f": [
+     [
+      "少し高いですね。",
+      "É meio caro, né."
+     ],
+     [
+      "あの、あれはいくらですか。",
+      "Ah, e aquele lá, quanto é?"
+     ],
+     [
+      "あの青いコップです。",
+      "Aquele copo azul."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "ああ、あれはいいコップです。",
+      "Ah, aquele é um bom copo."
+     ]
+    ]
+   },
+   {
+    "q": "すみれ",
+    "f": [
+     [
+      "とてもきれいです。",
+      "É lindo demais."
+     ],
+     [
+      "あれをください。",
+      "Quero levar aquele."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "すみません、売り物ではありません。",
+      "Desculpe, não está à venda."
+     ],
+     [
+      "私のお茶が入っています。",
+      "Está com o meu chá dentro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ガラス",
+    "pt": "vidro"
+   },
+   {
+    "t": "高い",
+    "pt": "caro"
+   },
+   {
+    "t": "コップ",
+    "pt": "copo"
+   },
+   {
+    "t": "売り物",
+    "pt": "coisa à venda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Sumire está?",
+    "o": [
+     "Numa casa de chá",
+     "Numa loja de vidro",
+     "Num museu do porto"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o copo feito à mão?",
+    "o": [
+     "2500 ienes",
+     "800 ienes",
+     "5000 ienes"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela não pode levar o copo azul?",
+    "o": [
+     "Outra pessoa já pagou",
+     "Está rachado por dentro",
+     "É o copo de chá do vendedor"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "いい音をください",
+  "titulo_pt": "Me vê um som bonito",
+  "lugar": "浜松",
+  "nomes": [
+   "康平"
+  ],
+  "vozes": {
+   "康平": "m",
+   "店員": "f"
   },
-  {
-    "id": "pedir-comida-a1-08", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "pedir-comida", "genero": "diario",
-    "titulo": "11皿の日", "titulo_pt": "O dia dos 11 pratos", "lugar": "秋田", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["今日は回る寿司の店へ行きました。", "Hoje fui a um sushi de esteira."]] },
-      { "f": [["注文は小さい画面でします。", "O pedido é numa telinha."], ["私はまぐろを1皿食べたいです。", "Eu quero comer um prato de atum."], ["でも、私の指は太いです。", "Mas o meu dedo é grosso."]] },
-      { "f": [["ボタンを2回押しました。", "Apertei o botão duas vezes."], ["まぐろが11皿来ました。", "Vieram onze pratos de atum."]] },
-      { "f": [["となりの子どもは私の机を見ます。", "A criança do lado olha a minha mesa."], ["店員さんも見ます。", "O atendente também olha."]] },
-      { "f": [["私は全部食べました。", "Comi tudo."], ["会計は1650円でした。", "A conta deu 1650 ienes."]] },
-      { "f": [["明日はうどんにします。", "Amanhã vou de udon."], ["画面がない店がいいです。", "De preferência numa casa sem tela."]] }
-    ],
-    "palavras": [{ "t": "画面", "pt": "tela" }, { "t": "指", "pt": "dedo" }, { "t": "太い", "pt": "grosso" }, { "t": "会計", "pt": "a conta" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que é o diário?", "o": ["Um pedido que saiu errado", "Um emprego num sushi", "Um jantar com os netos"], "c": 0, "onde": 5 },
-      { "tipo": "detalhe", "q": "Quantos pratos de atum ele queria?", "o": ["Onze", "Dois", "Um"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que amanhã ele quer uma casa sem tela?", "o": ["A telinha é muito cara", "O dedo dele aperta errado", "A criança ficou olhando"], "c": 1, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "康平",
+    "f": [
+     [
+      "このハーモニカはいくらですか。",
+      "Quanto é esta gaita?"
+     ]
     ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "1800円です。",
+      "1800 ienes."
+     ]
+    ]
+   },
+   {
+    "q": "康平",
+    "f": [
+     [
+      "赤はありますか。",
+      "Tem vermelha?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "はい、ありますよ。",
+      "Tem, sim."
+     ]
+    ]
+   },
+   {
+    "q": "康平",
+    "f": [
+     [
+      "音を聞きたいです。",
+      "Queria ouvir o som."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "店員さんは短い曲を吹きます。",
+      "A vendedora toca uma musiquinha."
+     ],
+     [
+      "とてもいい音です。",
+      "O som é lindo."
+     ],
+     [
+      "ほかのお客さんも聞きます。",
+      "Os outros clientes também ouvem."
+     ]
+    ]
+   },
+   {
+    "q": "康平",
+    "f": [
+     [
+      "これをください！",
+      "Vou levar essa!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "康平さんは店の外で吹きます。",
+      "Kohei toca do lado de fora da loja."
+     ],
+     [
+      "犬がびっくりします。",
+      "Um cachorro leva um susto."
+     ]
+    ]
+   },
+   {
+    "q": "康平",
+    "f": [
+     [
+      "すみません、さっきの音はどこですか。",
+      "Moça, cadê aquele som de agora há pouco?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "音は売っていません。",
+      "O som a gente não vende."
+     ],
+     [
+      "練習は無料ですよ。",
+      "Mas treinar é de graça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "曲",
+    "pt": "música, melodia"
+   },
+   {
+    "t": "吹きます",
+    "pt": "toca soprando"
+   },
+   {
+    "t": "さっき",
+    "pt": "agora há pouco"
+   },
+   {
+    "t": "練習",
+    "pt": "treino"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Kohei compra?",
+    "o": [
+     "Um disco",
+     "Uma gaita",
+     "Uma flauta doce"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem toca a música na loja?",
+    "o": [
+     "A vendedora",
+     "Outro cliente",
+     "O próprio Kohei"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele volta a falar com a vendedora?",
+    "o": [
+     "A gaita veio quebrada",
+     "O cachorro levou a gaita",
+     "Ele não consegue o mesmo som"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "cena",
+  "titulo": "一番似合う帽子",
+  "titulo_pt": "O chapéu que mais combina",
+  "lugar": "東京",
+  "nomes": [
+   "杏"
+  ],
+  "vozes": {
+   "杏": "f",
+   "店員": "f"
   },
-  {
-    "id": "loja-a1-01", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "dialogo",
-    "titulo": "くつ下の試着", "titulo_pt": "Provando a meia", "lugar": "奈良", "nomes": ["啓介"],
-    "vozes": { "啓介": "m", "店員": "f" },
-    "paragrafos": [
-      { "q": "啓介", "f": [["すみません、これはいくらですか。", "Com licença, quanto é esta?"]] },
-      { "q": "店員", "f": [["3足で1000円です。", "Três pares por mil ienes."], ["5本指のくつ下です。", "São meias de cinco dedos."]] },
-      { "q": "啓介", "f": [["父のプレゼントです。", "É presente para o meu pai."], ["大きいサイズはありますか。", "Tem tamanho grande?"]] },
-      { "q": "店員", "f": [["はい、こちらです。", "Tem, aqui estão."], ["色は黒と青と茶色があります。", "Tem preta, azul e marrom."]] },
-      { "q": "啓介", "f": [["父と私の足は同じサイズです。", "O pé do meu pai é do tamanho do meu."], ["試着できますか。", "Posso provar?"]] },
-      { "q": "店員", "f": [["すみません、くつ下の試着はちょっと……。", "Desculpe, provar meia é meio complicado..."]] },
-      { "f": [["啓介さんは少し考えます。", "Keisuke pensa um pouco."], ["そして、くつ下に手を入れます。", "E então enfia a mão na meia."]] },
-      { "q": "啓介", "f": [["指は5本とも、ぴったりです。", "Os cinco dedos ficaram certinhos."], ["この3足をください。", "Vou levar estes três."]] }
-    ],
-    "palavras": [{ "t": "くつ下", "pt": "meia" }, { "t": "足", "pt": "pé; par de meias" }, { "t": "指", "pt": "dedo" }, { "t": "試着", "pt": "provar roupa" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Keisuke está comprando?", "o": ["Luvas para ele", "Meias para o pai", "Sapatos para o irmão"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "Quanto custam três pares?", "o": ["500 ienes", "1000 ienes", "3000 ienes"], "c": 1, "onde": 1 },
-      { "tipo": "conclusao", "q": "Por que ele põe a mão na meia?", "o": ["Não pode calçar e quer testar os dedos", "Quer saber se ela esquenta", "Procura a etiqueta do preço"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "杏さんは帽子の店にいます。",
+      "An está numa loja de chapéus."
+     ],
+     [
+      "鏡の前で、たくさんかぶります。",
+      "Na frente do espelho, experimenta um monte."
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-02", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "dialogo",
-    "titulo": "一番きれいなコップ", "titulo_pt": "O copo mais bonito", "lugar": "小樽", "nomes": ["すみれ"],
-    "vozes": { "すみれ": "f", "店の人": "m" },
-    "paragrafos": [
-      { "f": [["すみれさんはガラスの店にいます。", "Sumire está numa loja de vidro."]] },
-      { "q": "すみれ", "f": [["これはいくらですか。", "Quanto é este?"]] },
-      { "q": "店の人", "f": [["800円です。", "Oitocentos ienes."]] },
-      { "q": "すみれ", "f": [["それは？", "E esse?"]] },
-      { "q": "店の人", "f": [["こちらは2500円です。", "Este aqui é 2500."], ["手で作りました。", "Foi feito à mão."]] },
-      { "q": "すみれ", "f": [["少し高いですね。", "É meio caro, né."], ["あの、あれはいくらですか。", "Ah, e aquele lá, quanto é?"], ["あの青いコップです。", "Aquele copo azul."]] },
-      { "q": "店の人", "f": [["ああ、あれはいいコップです。", "Ah, aquele é um bom copo."]] },
-      { "q": "すみれ", "f": [["とてもきれいです。", "É lindo demais."], ["あれをください。", "Quero levar aquele."]] },
-      { "q": "店の人", "f": [["すみません、売り物ではありません。", "Desculpe, não está à venda."], ["私のお茶が入っています。", "Está com o meu chá dentro."]] }
-    ],
-    "palavras": [{ "t": "ガラス", "pt": "vidro" }, { "t": "高い", "pt": "caro" }, { "t": "コップ", "pt": "copo" }, { "t": "売り物", "pt": "coisa à venda" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde Sumire está?", "o": ["Numa casa de chá", "Numa loja de vidro", "Num museu do porto"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quanto custa o copo feito à mão?", "o": ["2500 ienes", "800 ienes", "5000 ienes"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Por que ela não pode levar o copo azul?", "o": ["Outra pessoa já pagou", "Está rachado por dentro", "É o copo de chá do vendedor"], "c": 2, "onde": 13 }
+   },
+   {
+    "q": "杏",
+    "f": [
+     [
+      "この白いのは、ちょっと大きいです。",
+      "Este branco fica um pouco grande."
+     ],
+     [
+      "小さいサイズはありますか。",
+      "Tem um tamanho menor?"
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-03", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "dialogo",
-    "titulo": "いい音をください", "titulo_pt": "Me vê um som bonito", "lugar": "浜松", "nomes": ["康平"],
-    "vozes": { "康平": "m", "店員": "f" },
-    "paragrafos": [
-      { "q": "康平", "f": [["このハーモニカはいくらですか。", "Quanto é esta gaita?"]] },
-      { "q": "店員", "f": [["1800円です。", "1800 ienes."]] },
-      { "q": "康平", "f": [["赤はありますか。", "Tem vermelha?"]] },
-      { "q": "店員", "f": [["はい、ありますよ。", "Tem, sim."]] },
-      { "q": "康平", "f": [["音を聞きたいです。", "Queria ouvir o som."]] },
-      { "f": [["店員さんは短い曲を吹きます。", "A vendedora toca uma musiquinha."], ["とてもいい音です。", "O som é lindo."], ["ほかのお客さんも聞きます。", "Os outros clientes também ouvem."]] },
-      { "q": "康平", "f": [["これをください！", "Vou levar essa!"]] },
-      { "f": [["康平さんは店の外で吹きます。", "Kohei toca do lado de fora da loja."], ["犬がびっくりします。", "Um cachorro leva um susto."]] },
-      { "q": "康平", "f": [["すみません、さっきの音はどこですか。", "Moça, cadê aquele som de agora há pouco?"]] },
-      { "q": "店員", "f": [["音は売っていません。", "O som a gente não vende."], ["練習は無料ですよ。", "Mas treinar é de graça."]] }
-    ],
-    "palavras": [{ "t": "曲", "pt": "música, melodia" }, { "t": "吹きます", "pt": "toca soprando" }, { "t": "さっき", "pt": "agora há pouco" }, { "t": "練習", "pt": "treino" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que Kohei compra?", "o": ["Um disco", "Uma gaita", "Uma flauta doce"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Quem toca a música na loja?", "o": ["A vendedora", "Outro cliente", "O próprio Kohei"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que ele volta a falar com a vendedora?", "o": ["A gaita veio quebrada", "O cachorro levou a gaita", "Ele não consegue o mesmo som"], "c": 2, "onde": 11 }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "すみません、それだけです。",
+      "Desculpe, só tem esse."
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-04", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "cena",
-    "titulo": "一番似合う帽子", "titulo_pt": "O chapéu que mais combina", "lugar": "東京", "nomes": ["杏"],
-    "vozes": { "杏": "f", "店員": "f" },
-    "paragrafos": [
-      { "f": [["杏さんは帽子の店にいます。", "An está numa loja de chapéus."], ["鏡の前で、たくさんかぶります。", "Na frente do espelho, experimenta um monte."]] },
-      { "q": "杏", "f": [["この白いのは、ちょっと大きいです。", "Este branco fica um pouco grande."], ["小さいサイズはありますか。", "Tem um tamanho menor?"]] },
-      { "q": "店員", "f": [["すみません、それだけです。", "Desculpe, só tem esse."]] },
-      { "q": "杏", "f": [["じゃあ、ほかの色を見たいです。", "Então queria ver outras cores."]] },
-      { "f": [["赤い帽子、緑の帽子、黒い帽子をかぶります。", "Ela põe o chapéu vermelho, o verde, o preto."], ["どれも少し変です。", "Todos ficam um pouco estranhos."]] },
-      { "f": [["そして、いすの上の茶色の帽子をかぶります。", "Aí põe o chapéu marrom que está em cima da cadeira."]] },
-      { "q": "杏", "f": [["あ、これです！", "Ah, é este!"], ["サイズもぴったりです。", "E o tamanho é certinho."], ["いくらですか。", "Quanto é?"]] },
-      { "q": "店員", "f": [["お客様、それはお客様の帽子です。", "Senhora, esse chapéu é o da senhora."]] }
-    ],
-    "palavras": [{ "t": "帽子", "pt": "chapéu" }, { "t": "鏡", "pt": "espelho" }, { "t": "変", "pt": "estranho" }, { "t": "ぴったり", "pt": "na medida" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que An faz na loja?", "o": ["Experimenta chapéus", "Devolve um chapéu", "Trabalha no caixa"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Qual é o problema do chapéu branco?", "o": ["É caro demais", "Está manchado", "Fica um pouco grande"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que o marrom serve tão bem?", "o": ["A vendedora o ajustou", "É o chapéu que ela já tinha", "É um modelo feito para criança"], "c": 1, "onde": 12 }
+   },
+   {
+    "q": "杏",
+    "f": [
+     [
+      "じゃあ、ほかの色を見たいです。",
+      "Então queria ver outras cores."
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-05", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "relato",
-    "titulo": "500円と5つ", "titulo_pt": "500 ienes e cinco coisas", "lugar": "高松", "nomes": ["淳"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["淳くんは8歳です。", "Jun tem 8 anos."], ["お金は500円あります。", "Tem 500 ienes."], ["100円の店でお母さんのプレゼントを買います。", "Na loja de 100 ienes, vai comprar um presente para a mãe."]] },
-      { "f": [["せっけんと、タオルと、ペンと、花のシールをかごに入れます。", "Põe na cestinha um sabonete, uma toalha, uma caneta e adesivos de flor."], ["そして、自分のあめも入れます。", "E também bala, para ele mesmo."], ["5つで500円です。", "Cinco coisas, 500 ienes."]] },
-      { "f": [["レジの人は言います。", "A moça do caixa diz:"], ["「550円です」", "“São 550 ienes.”"]] },
-      { "f": [["淳くんは札の数字を見ます。", "Jun olha o número da plaquinha."], ["100円です。", "É 100."], ["でも、税金もあります。", "Mas ainda tem o imposto."]] },
-      { "f": [["淳くんは5つの物を見ます。", "Jun olha as cinco coisas."], ["長い時間、見ます。", "Olha por um tempão."], ["そして、あめを棚へ持って行きます。", "Então leva a bala de volta para a prateleira."]] }
-    ],
-    "palavras": [{ "t": "せっけん", "pt": "sabonete" }, { "t": "かご", "pt": "cestinha" }, { "t": "税金", "pt": "imposto" }, { "t": "棚", "pt": "prateleira" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para quem é o presente?", "o": ["Para um colega", "Para a mãe", "Para a moça do caixa"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Quanto dá a compra no caixa?", "o": ["500 ienes", "100 ienes", "550 ienes"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "O que Jun decide fazer?", "o": ["Abrir mão do que era para ele", "Pedir mais dinheiro à mãe", "Tirar o presente mais caro"], "c": 0, "onde": 13 }
+   },
+   {
+    "f": [
+     [
+      "赤い帽子、緑の帽子、黒い帽子をかぶります。",
+      "Ela põe o chapéu vermelho, o verde, o preto."
+     ],
+     [
+      "どれも少し変です。",
+      "Todos ficam um pouco estranhos."
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-06", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "mensagem",
-    "titulo": "試着室から", "titulo_pt": "Direto do provador", "lugar": "福岡", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["お姉ちゃん、今、服の店にいます。", "Mana, estou numa loja de roupa agora."], ["写真を見てください。", "Olha a foto."]] },
-      { "f": [["このシャツはどうですか。", "O que você acha desta camisa?"], ["値段は3900円です。", "Custa 3900 ienes."]] },
-      { "f": [["Mは少し大きいです。", "A M fica um pouco grande."], ["Sは少し小さいです。", "A S fica um pouco pequena."], ["色は白と青があります。", "Tem branca e azul."]] },
-      { "f": [["私は青がいいですが、お姉ちゃんは？", "Eu gosto da azul, mas e você?"]] },
-      { "f": [["店の人はもう3回来ました。", "A vendedora já veio três vezes."], ["「いかがですか」と聞きます。", "Pergunta: “E então, que tal?”"], ["早く返事をください。", "Me responde logo."]] },
-      { "f": [["あ、閉店の音楽です！", "Ai, começou a música de fechar!"]] }
-    ],
-    "palavras": [{ "t": "値段", "pt": "preço" }, { "t": "返事", "pt": "resposta" }, { "t": "閉店", "pt": "fechamento da loja" }, { "t": "お姉ちゃん", "pt": "mana mais velha" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a moça pede à irmã?", "o": ["Opinião sobre uma camisa", "Dinheiro para pagar", "Carona depois da compra"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "De que cor ela gosta?", "o": ["Branca", "Preta", "Azul"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que a resposta ficou urgente?", "o": ["A camisa está acabando", "A loja vai fechar", "O preço muda amanhã"], "c": 1, "onde": 11 }
+   },
+   {
+    "f": [
+     [
+      "そして、いすの上の茶色の帽子をかぶります。",
+      "Aí põe o chapéu marrom que está em cima da cadeira."
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-07", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "anuncio",
-    "titulo": "雪の日セール", "titulo_pt": "Liquidação de dia de neve", "lugar": "秋田", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["町のくつ屋からお知らせです。", "Comunicado da sapataria do bairro."]] },
-      { "f": [["長ぐつは2500円です。", "Galochas: 2500 ienes."], ["サイズは15センチから29センチまであります。", "Temos do 15 ao 29 centímetros."], ["色は黒、赤、黄色です。", "Cores: preta, vermelha e amarela."]] },
-      { "f": [["雪の日は500円安いです。", "Em dia de neve, 500 ienes a menos."], ["朝でも夜でも安いです。", "De manhã ou de noite, o desconto vale."]] },
-      { "f": [["店の中で試着できます。", "Pode experimentar na loja."], ["温かいお茶もあります。", "Tem chá quente também."]] },
-      { "f": [["注意してください。", "Atenção:"], ["雪の日はバスが来ません。", "em dia de neve o ônibus não passa."], ["長ぐつで歩いて来てください。", "Venha a pé, de galocha."]] }
-    ],
-    "palavras": [{ "t": "お知らせ", "pt": "comunicado" }, { "t": "長ぐつ", "pt": "galochas" }, { "t": "安い", "pt": "barato" }, { "t": "注意", "pt": "atenção" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a loja anuncia?", "o": ["Casacos de inverno", "Galochas com desconto", "Chá para viagem"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Quando o preço é menor?", "o": ["Nos dias de neve", "Só de manhã", "Na compra de dois pares"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Qual é a dificuldade de aproveitar o desconto?", "o": ["A loja fecha quando neva", "Só há números pequenos", "Não há ônibus justamente nesses dias"], "c": 2, "onde": 9 }
+   },
+   {
+    "q": "杏",
+    "f": [
+     [
+      "あ、これです！",
+      "Ah, é este!"
+     ],
+     [
+      "サイズもぴったりです。",
+      "E o tamanho é certinho."
+     ],
+     [
+      "いくらですか。",
+      "Quanto é?"
+     ]
     ]
-  },
-  {
-    "id": "loja-a1-08", "nivel": "A1", "tema": "comida-e-compras", "capacidade": "loja", "genero": "descricao",
-    "titulo": "店員のいない店", "titulo_pt": "A venda sem vendedor", "lugar": "奈良", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["山の道に、小さい店があります。", "Numa estrada da montanha há uma vendinha."], ["店員はいません。", "Não tem vendedor."]] },
-      { "f": [["木の台の上に、柿の袋があります。", "Em cima de uma bancada de madeira há sacos de caqui."], ["1袋は100円です。", "Cada saco custa 100 ienes."], ["台の上に、箱もあります。", "Na bancada há também uma caixa."]] },
-      { "f": [["お客さんは箱にお金を入れます。", "O freguês põe o dinheiro na caixa."], ["そして、柿を1袋持って行きます。", "E leva um saco de caqui."], ["だれも見ていません。", "Ninguém está olhando."]] },
-      { "f": [["お金がない日は、紙に名前を書きます。", "Em dia sem dinheiro, a pessoa escreve o nome num papel."], ["その紙を箱に入れます。", "E põe o papel na caixa."]] },
-      { "f": [["今日の箱には、400円と紙が1枚あります。", "Na caixa de hoje há 400 ienes e um papel."], ["箱の横には、大きい大根もあります。", "E ao lado da caixa, um nabo enorme."]] }
-    ],
-    "palavras": [{ "t": "台", "pt": "bancada" }, { "t": "袋", "pt": "saco" }, { "t": "箱", "pt": "caixa" }, { "t": "大根", "pt": "nabo japonês" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que há de diferente nesta venda?", "o": ["Só abre à noite", "Não tem ninguém vendendo", "Não aceita moedas"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que se faz num dia sem dinheiro?", "o": ["Escreve o nome num papel", "Deixa um saco vazio", "Volta outra hora"], "c": 0, "onde": 8 },
-      { "tipo": "conclusao", "q": "O que o nabo sugere?", "o": ["Que alguém o esqueceu ali", "Que agora a banca vende nabo", "Que alguém pagou com o que tinha"], "c": 2, "onde": 11 }
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "お客様、それはお客様の帽子です。",
+      "Senhora, esse chapéu é o da senhora."
+     ]
     ]
-  }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "帽子",
+    "pt": "chapéu"
+   },
+   {
+    "t": "鏡",
+    "pt": "espelho"
+   },
+   {
+    "t": "変",
+    "pt": "estranho"
+   },
+   {
+    "t": "ぴったり",
+    "pt": "na medida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que An faz na loja?",
+    "o": [
+     "Experimenta chapéus",
+     "Devolve um chapéu",
+     "Trabalha no caixa"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o problema do chapéu branco?",
+    "o": [
+     "É caro demais",
+     "Está manchado",
+     "Fica um pouco grande"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o marrom serve tão bem?",
+    "o": [
+     "A vendedora o ajustou",
+     "É o chapéu que ela já tinha",
+     "É um modelo feito para criança"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "relato",
+  "titulo": "500円と5つ",
+  "titulo_pt": "500 ienes e cinco coisas",
+  "lugar": "高松",
+  "nomes": [
+   "淳"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "淳くんは8歳です。",
+      "Jun tem 8 anos."
+     ],
+     [
+      "お金は500円あります。",
+      "Tem 500 ienes."
+     ],
+     [
+      "100円の店でお母さんのプレゼントを買います。",
+      "Na loja de 100 ienes, vai comprar um presente para a mãe."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "せっけんと、タオルと、ペンと、花のシールをかごに入れます。",
+      "Põe na cestinha um sabonete, uma toalha, uma caneta e adesivos de flor."
+     ],
+     [
+      "そして、自分のおもちゃも入れます。",
+      "E também um brinquedinho, para ele mesmo."
+     ],
+     [
+      "5つで500円です。",
+      "Cinco coisas, 500 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "レジの人は言います。",
+      "A moça do caixa diz:"
+     ],
+     [
+      "「550円です」",
+      "“São 550 ienes.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "淳くんは札の数字を見ます。",
+      "Jun olha o número da plaquinha."
+     ],
+     [
+      "100円です。",
+      "É 100."
+     ],
+     [
+      "でも、税金もあります。",
+      "Mas ainda tem o imposto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "淳くんは5つの物を見ます。",
+      "Jun olha as cinco coisas."
+     ],
+     [
+      "長い時間、見ます。",
+      "Olha por um tempão."
+     ],
+     [
+      "そして、おもちゃを棚に戻します。",
+      "Então põe o brinquedo de volta na prateleira."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "せっけん",
+    "pt": "sabonete"
+   },
+   {
+    "t": "かご",
+    "pt": "cestinha"
+   },
+   {
+    "t": "税金",
+    "pt": "imposto"
+   },
+   {
+    "t": "棚",
+    "pt": "prateleira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para quem é o presente?",
+    "o": [
+     "Para um colega",
+     "Para a mãe",
+     "Para a moça do caixa"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto dá a compra no caixa?",
+    "o": [
+     "500 ienes",
+     "100 ienes",
+     "550 ienes"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Jun decide fazer?",
+    "o": [
+     "Abrir mão do que era para ele",
+     "Pedir mais dinheiro à mãe",
+     "Tirar o presente mais caro"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "mensagem",
+  "titulo": "試着室から",
+  "titulo_pt": "Direto do provador",
+  "lugar": "福岡",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "お姉ちゃん、今、服の店。",
+      "Mana, estou numa loja de roupa agora."
+     ],
+     [
+      "写真、見て。",
+      "Olha a foto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "このシャツ、どう？",
+      "O que você acha desta camisa?"
+     ],
+     [
+      "3900円。",
+      "Custa 3900 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mは少し大きい。",
+      "A M fica um pouco grande."
+     ],
+     [
+      "Sは少し小さい。",
+      "A S fica um pouco pequena."
+     ],
+     [
+      "色は白と青があるよ。",
+      "Tem branca e azul."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "私は青がいいけど、お姉ちゃんは？",
+      "Eu gosto da azul, mas e você?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "店の人はもう3回来たよ。",
+      "A vendedora já veio três vezes."
+     ],
+     [
+      "「いかがですか」って。",
+      "“E então, que tal?”, ela pergunta."
+     ],
+     [
+      "早く返事して！",
+      "Me responde logo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "あ、閉店の音楽！",
+      "Ai, começou a música de fechar!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "服",
+    "pt": "roupa"
+   },
+   {
+    "t": "返事",
+    "pt": "resposta"
+   },
+   {
+    "t": "閉店",
+    "pt": "fechamento da loja"
+   },
+   {
+    "t": "お姉ちゃん",
+    "pt": "mana"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a moça pede à irmã?",
+    "o": [
+     "Opinião sobre uma camisa",
+     "Dinheiro para pagar",
+     "Carona depois da compra"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor ela gosta?",
+    "o": [
+     "Branca",
+     "Preta",
+     "Azul"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a resposta ficou urgente?",
+    "o": [
+     "A camisa está acabando",
+     "A loja vai fechar",
+     "O preço muda amanhã"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "anuncio",
+  "titulo": "雪の日セール",
+  "titulo_pt": "Liquidação de dia de neve",
+  "lugar": "秋田",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町の靴屋からお知らせです。",
+      "Comunicado da sapataria do bairro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "長ぐつは2500円です。",
+      "Galochas: 2500 ienes."
+     ],
+     [
+      "サイズは15センチから29センチまであります。",
+      "Temos do 15 ao 29 centímetros."
+     ],
+     [
+      "色は黒、赤、黄色です。",
+      "Cores: preta, vermelha e amarela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "雪の日は500円安いです。",
+      "Em dia de neve, 500 ienes a menos."
+     ],
+     [
+      "朝でも夜でも安いです。",
+      "De manhã ou de noite, o desconto vale."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "店の中で試着できます。",
+      "Pode experimentar na loja."
+     ],
+     [
+      "温かいお茶もあります。",
+      "Tem chá quente também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "注意してください。",
+      "Atenção:"
+     ],
+     [
+      "雪の日はバスが来ません。",
+      "em dia de neve o ônibus não passa."
+     ],
+     [
+      "長ぐつで歩いて来てください。",
+      "Venha a pé, de galocha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お知らせ",
+    "pt": "comunicado"
+   },
+   {
+    "t": "長ぐつ",
+    "pt": "galochas"
+   },
+   {
+    "t": "安い",
+    "pt": "barato"
+   },
+   {
+    "t": "注意",
+    "pt": "atenção"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a loja anuncia?",
+    "o": [
+     "Casacos de inverno",
+     "Galochas com desconto",
+     "Chá para viagem"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o preço é menor?",
+    "o": [
+     "Nos dias de neve",
+     "Só de manhã",
+     "Na compra de dois pares"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é a dificuldade de aproveitar o desconto?",
+    "o": [
+     "A loja fecha quando neva",
+     "Só há números pequenos",
+     "Não há ônibus justamente nesses dias"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "descricao",
+  "titulo": "店員のいない店",
+  "titulo_pt": "A venda sem vendedor",
+  "lugar": "奈良",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "山の道に、小さい店があります。",
+      "Numa estrada da montanha há uma vendinha."
+     ],
+     [
+      "店員はいません。",
+      "Não tem vendedor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "木の台の上に、柿の袋があります。",
+      "Em cima de uma bancada de madeira há sacos de caqui."
+     ],
+     [
+      "1袋は100円です。",
+      "Cada saco custa 100 ienes."
+     ],
+     [
+      "台の上に、箱もあります。",
+      "Na bancada há também uma caixa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お客さんは箱にお金を入れます。",
+      "O freguês põe o dinheiro na caixa."
+     ],
+     [
+      "そして、柿を1袋持って行きます。",
+      "E leva um saco de caqui."
+     ],
+     [
+      "だれも見ていません。",
+      "Ninguém está olhando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お金がない日は、紙に名前を書きます。",
+      "Em dia sem dinheiro, a pessoa escreve o nome num papel."
+     ],
+     [
+      "その紙を箱に入れます。",
+      "E põe o papel na caixa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日の箱には、400円と紙が1枚あります。",
+      "Na caixa de hoje há 400 ienes e um papel."
+     ],
+     [
+      "箱の横には、大きい大根もあります。",
+      "E ao lado da caixa, um nabo enorme."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "台",
+    "pt": "bancada"
+   },
+   {
+    "t": "袋",
+    "pt": "saco"
+   },
+   {
+    "t": "箱",
+    "pt": "caixa"
+   },
+   {
+    "t": "大根",
+    "pt": "nabo japonês"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que há de diferente nesta venda?",
+    "o": [
+     "Só abre à noite",
+     "Não tem ninguém vendendo",
+     "Não aceita moedas"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se faz num dia sem dinheiro?",
+    "o": [
+     "Escreve o nome num papel",
+     "Deixa um saco vazio",
+     "Volta outra hora"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o nabo sugere?",
+    "o": [
+     "Que alguém o esqueceu ali",
+     "Que agora a banca vende nabo",
+     "Que alguém pagou com o que tinha"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ }
 ]

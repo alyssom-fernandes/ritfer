@@ -1,302 +1,2609 @@
 [
-  {
-    "id": "burocracia-b1-01", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "dialogo",
-    "titulo": "礼金ゼロの落とし穴", "titulo_pt": "A armadilha do reikin zero", "lugar": "仙台", "nomes": ["彩"],
-    "vozes": { "不動産屋": "m", "彩": "f" },
-    "paragrafos": [
-      { "q": "不動産屋", "f": [["こちらの二つが、ご予算に合うお部屋です。", "Estes dois são os apartamentos que cabem no seu orçamento."], ["間取りも広さも同じです。", "A planta e o tamanho são iguais."]] },
-      { "q": "彩", "f": [["「敷金」と「礼金」って、何が違うんですか。", "Qual é a diferença entre “shikikin” e “reikin”?"]] },
-      { "q": "不動産屋", "f": [["敷金は大家さんに預けるお金で、部屋をきれいに使えば、出るときに戻ってきます。", "O shikikin é um depósito que fica com o senhorio e, se você cuidar bem do apartamento, volta na saída."], ["礼金はお礼なので、戻りません。", "O reikin é um agradecimento, por isso não volta."]] },
-      { "q": "彩", "f": [["戻らないお礼ですか。", "Um agradecimento que não volta?"]] },
-      { "q": "不動産屋", "f": [["ええ、昔からの習慣でして。", "Pois é, é um costume antigo."], ["敷金はどちらも1か月分です。", "O depósito é de um mês nos dois."], ["Aは家賃が60,000円で、礼金が60,000円。", "O A tem aluguel de 60.000 ienes e reikin de 60.000."], ["Bは家賃が63,000円で、礼金はゼロです。", "O B tem aluguel de 63.000 ienes e reikin zero."]] },
-      { "q": "彩", "f": [["じゃあ、絶対Bがお得ですね。", "Então o B compensa muito mais, né."]] },
-      { "q": "不動産屋", "f": [["それが、そうとも言えないんです。", "Aí é que está, não é bem assim."], ["毎月3,000円高いので、20か月を超えると、Aのほうが安くなります。", "Como são 3.000 ienes a mais por mês, depois de 20 meses o A passa a sair mais barato."]] },
-      { "f": [["彩さんは、携帯の電卓をたたいた。", "Aya digitou na calculadora do celular."]] },
-      { "q": "彩", "f": [["私、大学の研究で来ているので、仙台にいるのは1年だけなんです。", "Vim fazer uma pesquisa na universidade, então só fico um ano em Sendai."], ["12か月なら、Bのほうが24,000円安いですね。", "Em doze meses, o B sai 24.000 ienes mais barato."]] },
-      { "q": "不動産屋", "f": [["では、Bにしますか。", "Então vai ser o B?"]] },
-      { "q": "彩", "f": [["はい。", "Vai."], ["あの、もし研究が延びたら、Aに引っ越せますか。", "Ah, e se a pesquisa for prorrogada, posso me mudar para o A?"]] },
-      { "q": "不動産屋", "f": [["引っ越せますが、もう一度礼金がかかりますよ。", "Pode, mas aí paga reikin de novo."]] }
-    ],
-    "palavras": [{ "t": "敷金", "pt": "depósito-caução" }, { "t": "礼金", "pt": "luvas não devolvidas" }, { "t": "間取り", "pt": "planta" }, { "t": "習慣", "pt": "costume" }, { "t": "お得", "pt": "vantajoso" }, { "t": "電卓", "pt": "calculadora" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "彩さんは何を決めていますか。", "o": ["引っ越しの日にち", "借りる部屋", "研究のテーマ"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "出るときに戻る可能性があるお金はどれですか。", "o": ["礼金", "家賃", "敷金"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "彩さんがBを選ぶのはなぜですか。", "o": ["住む期間が短いから", "Aより部屋が広いから", "敷金がいらないから"], "c": 0, "onde": 14 }
-    ]
+ {
+  "id": "burocracia-b1-01",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "dialogo",
+  "titulo": "礼金ゼロの落とし穴",
+  "titulo_pt": "A armadilha do reikin zero",
+  "lugar": "仙台",
+  "nomes": [
+   "彩"
+  ],
+  "vozes": {
+   "不動産屋": "m",
+   "彩": "f"
   },
-  {
-    "id": "burocracia-b1-02", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "dialogo",
-    "titulo": "14日目の窓口", "titulo_pt": "No guichê, no décimo quarto dia", "lugar": "横浜", "nomes": ["拓也"],
-    "vozes": { "窓口の人": "f", "拓也": "m" },
-    "paragrafos": [
-      { "f": [["拓也さんが区役所に着いたのは、午後4時45分だった。", "Eram 4h45 da tarde quando Takuya chegou à administração do distrito."]] },
-      { "q": "拓也", "f": [["すみません、引っ越しの届けを出したいんですが。", "Com licença, eu queria registrar a minha mudança."]] },
-      { "q": "窓口の人", "f": [["転入届ですね。", "O registro de entrada, certo."], ["いつ引っ越されましたか。", "Quando o senhor se mudou?"]] },
-      { "q": "拓也", "f": [["ちょうど2週間前です。", "Há exatamente duas semanas."]] },
-      { "q": "窓口の人", "f": [["では、今日が期限の日です。", "Então o prazo termina hoje."], ["14日以内に出すことになっていますので。", "Tem que ser entregue em até 14 dias."], ["前の市の転出証明書と、本人だと分かるものはお持ちですか。", "Trouxe o certificado de saída da cidade anterior e um documento de identidade?"]] },
-      { "q": "拓也", "f": [["両方持ってきました。", "Trouxe os dois."]] },
-      { "q": "窓口の人", "f": [["よかったです。", "Ótimo."], ["こちらの紙に、お名前と日付と新しいご住所を書いてください。", "Preencha nesta folha o nome, a data e o endereço novo."], ["ご住所は漢字でお願いします。", "O endereço em kanji, por favor."]] },
-      { "f": [["名前と日付はすぐに書けた。", "O nome e a data saíram logo."], ["しかし、住所のところで、ペンが止まってしまった。", "Mas no endereço a caneta empacou."], ["町の名前の一つ目の漢字が、どうしても出てこないのだ。", "O primeiro kanji do nome do bairro não vinha de jeito nenhum."], ["時計は4時55分を指している。", "O relógio marcava 4h55."]] },
-      { "q": "窓口の人", "f": [["何か、住所が書いてあるものはありませんか。", "O senhor não tem nada com o endereço escrito?"], ["郵便とか。", "Uma carta, por exemplo."]] },
-      { "f": [["拓也さんはポケットを全部調べた。", "Takuya revirou todos os bolsos."], ["出てきたのは、昨日の夜に頼んだピザのレシートだった。", "O que apareceu foi o recibo da pizza pedida na noite anterior."]] },
-      { "q": "拓也", "f": [["ありました！", "Achei!"], ["これで大丈夫ですか。", "Isto serve?"]] },
-      { "q": "窓口の人", "f": [["写すだけなら、大丈夫ですよ。", "Para copiar, serve."], ["……チーズを2倍にされたんですね。", "… Queijo em dobro, hein."]] }
-    ],
-    "palavras": [{ "t": "区役所", "pt": "administração do distrito" }, { "t": "転入届", "pt": "registro de entrada" }, { "t": "期限", "pt": "prazo" }, { "t": "転出証明書", "pt": "certificado de saída" }, { "t": "住所", "pt": "endereço" }, { "t": "レシート", "pt": "recibo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "拓也さんは何をしに来ましたか。", "o": ["ピザの代金を払いに", "引っ越しの届けを出しに", "郵便を受け取りに"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "届けは引っ越してから何日以内に出しますか。", "o": ["7日", "30日", "14日"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "レシートが役に立ったのはなぜですか。", "o": ["新しい住所が書いてあって写せたから", "本人の確認に使えたから", "引っ越した日が分かったから"], "c": 0, "onde": 19 }
+  "paragrafos": [
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "こちらの二つが、ご予算に合うお部屋です。",
+      "Estes dois são os apartamentos que cabem no seu orçamento."
+     ],
+     [
+      "間取りも広さも同じです。",
+      "A planta e o tamanho são iguais."
+     ]
     ]
+   },
+   {
+    "q": "彩",
+    "f": [
+     [
+      "「敷金」と「礼金」って、何が違うんですか。",
+      "Qual é a diferença entre “shikikin” e “reikin”?"
+     ]
+    ]
+   },
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "敷金は大家さんに預けるお金で、部屋をきれいに使えば、出るときに戻ってきます。",
+      "O shikikin é um depósito que fica com o senhorio e, se você cuidar bem do apartamento, volta na saída."
+     ],
+     [
+      "礼金はお礼なので、戻りません。",
+      "O reikin é um agradecimento, por isso não volta."
+     ]
+    ]
+   },
+   {
+    "q": "彩",
+    "f": [
+     [
+      "戻らないお礼ですか。",
+      "Um agradecimento que não volta?"
+     ]
+    ]
+   },
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "ええ、昔からの習慣でして。",
+      "Pois é, é um costume antigo."
+     ],
+     [
+      "敷金はどちらも1か月分です。",
+      "O depósito é de um mês nos dois."
+     ],
+     [
+      "Aは家賃が60,000円で、礼金が60,000円。",
+      "O A tem aluguel de 60.000 ienes e reikin de 60.000."
+     ],
+     [
+      "Bは家賃が63,000円で、礼金はゼロです。",
+      "O B tem aluguel de 63.000 ienes e reikin zero."
+     ]
+    ]
+   },
+   {
+    "q": "彩",
+    "f": [
+     [
+      "じゃあ、絶対Bがお得ですね。",
+      "Então o B compensa muito mais, né."
+     ]
+    ]
+   },
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "それが、そうとも言えないんです。",
+      "Aí é que está, não é bem assim."
+     ],
+     [
+      "毎月3,000円高いので、20か月を超えると、Aのほうが安くなります。",
+      "Como são 3.000 ienes a mais por mês, depois de 20 meses o A passa a sair mais barato."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "彩さんは、携帯の電卓をたたいた。",
+      "Aya digitou na calculadora do celular."
+     ]
+    ]
+   },
+   {
+    "q": "彩",
+    "f": [
+     [
+      "私、大学の研究で来ているので、仙台にいるのは1年だけなんです。",
+      "Vim fazer uma pesquisa na universidade, então só fico um ano em Sendai."
+     ],
+     [
+      "12か月なら、Bのほうが24,000円安いですね。",
+      "Em doze meses, o B sai 24.000 ienes mais barato."
+     ]
+    ]
+   },
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "では、Bにしますか。",
+      "Então vai ser o B?"
+     ]
+    ]
+   },
+   {
+    "q": "彩",
+    "f": [
+     [
+      "はい。",
+      "Vai."
+     ],
+     [
+      "あの、もし研究が延びたら、Aに引っ越せますか。",
+      "Ah, e se a pesquisa for prorrogada, posso me mudar para o A?"
+     ]
+    ]
+   },
+   {
+    "q": "不動産屋",
+    "f": [
+     [
+      "引っ越せますが、もう一度礼金がかかりますよ。",
+      "Pode, mas aí paga reikin de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "敷金",
+    "pt": "depósito-caução"
+   },
+   {
+    "t": "礼金",
+    "pt": "luvas não devolvidas"
+   },
+   {
+    "t": "間取り",
+    "pt": "planta"
+   },
+   {
+    "t": "習慣",
+    "pt": "costume"
+   },
+   {
+    "t": "お得",
+    "pt": "vantajoso"
+   },
+   {
+    "t": "電卓",
+    "pt": "calculadora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "彩さんは何を決めていますか。",
+    "o": [
+     "引っ越しの日にち",
+     "借りる部屋",
+     "研究のテーマ"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "出るときに戻る可能性があるお金はどれですか。",
+    "o": [
+     "礼金",
+     "家賃",
+     "敷金"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "彩さんがBを選ぶのはなぜですか。",
+    "o": [
+     "住む期間が短いから",
+     "Aより部屋が広いから",
+     "敷金がいらないから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-02",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "dialogo",
+  "titulo": "14日目の窓口",
+  "titulo_pt": "No guichê, no décimo quarto dia",
+  "lugar": "横浜",
+  "nomes": [
+   "拓也"
+  ],
+  "vozes": {
+   "窓口の人": "f",
+   "拓也": "m"
   },
-  {
-    "id": "burocracia-b1-03", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "relato",
-    "titulo": "契約書の第12条", "titulo_pt": "A cláusula 12 do contrato", "lugar": "松本", "nomes": ["早紀"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["早紀さんは、駅から遠い古いアパートを見て、すぐに気に入った。", "Saki viu um prédio antigo, longe da estação, e gostou na mesma hora."], ["壁が厚そうだったからだ。", "É que as paredes pareciam grossas."], ["早紀さんはチェロを弾くのだ。", "Saki toca violoncelo."]] },
-      { "f": [["ところが、契約の日に契約書を読んでいくと、第12条にこう書いてあった。", "Só que, no dia de assinar, lendo o contrato, ela encontrou na cláusula 12:"], ["「楽器の演奏を禁止する」", "“É proibido tocar instrumentos.”"]] },
-      { "f": [["不動産屋は「みんなサインしていますよ」と言った。", "O corretor disse: “Todo mundo assina”."], ["しかし早紀さんは、ペンを置いた。", "Mas Saki largou a caneta."], ["サインしてしまったら、後で文句は言えない。", "Depois de assinar, não dá para reclamar."]] },
-      { "f": [["「大家さんと直接話せませんか」と頼むと、次の日、80歳ぐらいの男の人が現れた。", "Ela pediu para falar direto com o senhorio e, no dia seguinte, apareceu um homem de uns 80 anos."], ["早紀さんは正直に説明した。", "Saki explicou tudo com franqueza."], ["仕事の後に、毎日1時間は練習したいこと。", "Que queria praticar pelo menos uma hora por dia, depois do trabalho."], ["夜9時を過ぎたら、絶対に弾かないこと。", "E que jamais tocaria depois das nove da noite."]] },
-      { "f": [["大家さんは長い間黙っていた。", "O senhorio ficou um bom tempo calado."], ["それから、「何を弾くんですか」と聞いた。", "Então perguntou: “E o que você toca?”."], ["バッハだと答えると、老人の目が急に明るくなった。", "Quando ela respondeu que era Bach, os olhos do velho se acenderam."]] },
-      { "f": [["新しい契約書には、手書きの一行が足された。", "O contrato novo ganhou uma linha escrita à mão."], ["「ただし、チェロは夜9時まで認める」", "“Exceção: o violoncelo é permitido até as nove da noite.”"], ["その下に、もう一行あった。", "Embaixo, havia mais uma."], ["「日曜日の午後は、大家の部屋に聞こえるように窓を開けること」", "“Nas tardes de domingo, abrir a janela para que se ouça na casa do senhorio.”"]] }
-    ],
-    "palavras": [{ "t": "契約書", "pt": "contrato" }, { "t": "楽器", "pt": "instrumento" }, { "t": "禁止", "pt": "proibir" }, { "t": "文句", "pt": "reclamação" }, { "t": "手書き", "pt": "à mão" }, { "t": "認める", "pt": "permitir" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "早紀さんにとって何が問題でしたか。", "o": ["駅まで遠いこと", "楽器を弾けない決まり", "家賃が高すぎること"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "早紀さんは何時以降は弾かないと言いましたか。", "o": ["7時", "8時", "9時"], "c": 2, "onde": 11 },
-      { "tipo": "conclusao", "q": "大家さんが許したのは、どんな気持ちからだと考えられますか。", "o": ["自分も演奏を聞きたいから", "ほかに借りる人がいないから", "壁が厚くて聞こえないから"], "c": 0, "onde": 18 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "拓也さんが区役所に着いたのは、午後4時45分だった。",
+      "Eram 4h45 da tarde quando Takuya chegou à administração do distrito."
+     ]
     ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "すみません、引っ越しの届けを出したいんですが。",
+      "Com licença, eu queria registrar a minha mudança."
+     ]
+    ]
+   },
+   {
+    "q": "窓口の人",
+    "f": [
+     [
+      "転入届ですね。",
+      "O registro de entrada, certo."
+     ],
+     [
+      "いつ引っ越されましたか。",
+      "Quando o senhor se mudou?"
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "ちょうど2週間前です。",
+      "Há exatamente duas semanas."
+     ]
+    ]
+   },
+   {
+    "q": "窓口の人",
+    "f": [
+     [
+      "では、今日が期限の日です。",
+      "Então o prazo termina hoje."
+     ],
+     [
+      "14日以内に出すことになっていますので。",
+      "Tem que ser entregue em até 14 dias."
+     ],
+     [
+      "前の市の転出証明書と、本人だと分かるものはお持ちですか。",
+      "Trouxe o certificado de saída da cidade anterior e um documento de identidade?"
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "両方持ってきました。",
+      "Trouxe os dois."
+     ]
+    ]
+   },
+   {
+    "q": "窓口の人",
+    "f": [
+     [
+      "よかったです。",
+      "Ótimo."
+     ],
+     [
+      "こちらの紙に、お名前と日付と新しいご住所を書いてください。",
+      "Preencha nesta folha o nome, a data e o endereço novo."
+     ],
+     [
+      "ご住所は漢字でお願いします。",
+      "O endereço em kanji, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "名前と日付はすぐに書けた。",
+      "O nome e a data saíram logo."
+     ],
+     [
+      "しかし、住所のところで、ペンが止まってしまった。",
+      "Mas no endereço a caneta empacou."
+     ],
+     [
+      "町の名前の一つ目の漢字が、どうしても出てこないのだ。",
+      "O primeiro kanji do nome do bairro não vinha de jeito nenhum."
+     ],
+     [
+      "時計は4時55分を指している。",
+      "O relógio marcava 4h55."
+     ]
+    ]
+   },
+   {
+    "q": "窓口の人",
+    "f": [
+     [
+      "何か、住所が書いてあるものはありませんか。",
+      "O senhor não tem nada com o endereço escrito?"
+     ],
+     [
+      "郵便とか。",
+      "Uma carta, por exemplo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "拓也さんはポケットを全部調べた。",
+      "Takuya revirou todos os bolsos."
+     ],
+     [
+      "出てきたのは、昨日の夜に頼んだピザのレシートだった。",
+      "O que apareceu foi o recibo da pizza pedida na noite anterior."
+     ]
+    ]
+   },
+   {
+    "q": "拓也",
+    "f": [
+     [
+      "ありました！",
+      "Achei!"
+     ],
+     [
+      "これで大丈夫ですか。",
+      "Isto serve?"
+     ]
+    ]
+   },
+   {
+    "q": "窓口の人",
+    "f": [
+     [
+      "写すだけなら、大丈夫ですよ。",
+      "Para copiar, serve."
+     ],
+     [
+      "……チーズを2倍にされたんですね。",
+      "… Queijo em dobro, hein."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "区役所",
+    "pt": "administração do distrito"
+   },
+   {
+    "t": "転入届",
+    "pt": "registro de entrada"
+   },
+   {
+    "t": "期限",
+    "pt": "prazo"
+   },
+   {
+    "t": "転出証明書",
+    "pt": "certificado de saída"
+   },
+   {
+    "t": "住所",
+    "pt": "endereço"
+   },
+   {
+    "t": "レシート",
+    "pt": "recibo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "拓也さんは何をしに来ましたか。",
+    "o": [
+     "ピザの代金を払いに",
+     "引っ越しの届けを出しに",
+     "郵便を受け取りに"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "届けは引っ越してから何日以内に出しますか。",
+    "o": [
+     "7日",
+     "30日",
+     "14日"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "レシートが役に立ったのはなぜですか。",
+    "o": [
+     "新しい住所が書いてあって写せたから",
+     "本人の確認に使えたから",
+     "引っ越した日が分かったから"
+    ],
+    "c": 0,
+    "onde": 22
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-03",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "relato",
+  "titulo": "契約書の第12条",
+  "titulo_pt": "A cláusula 12 do contrato",
+  "lugar": "松本",
+  "nomes": [
+   "早紀"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "早紀さんは、駅から遠い古いアパートを見て、すぐに気に入った。",
+      "Saki viu um prédio antigo, longe da estação, e gostou na mesma hora."
+     ],
+     [
+      "壁が厚そうだったからだ。",
+      "É que as paredes pareciam grossas."
+     ],
+     [
+      "早紀さんはチェロを弾くのだ。",
+      "Saki toca violoncelo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ところが、契約の日に契約書を読んでいくと、第12条にこう書いてあった。",
+      "Só que, no dia de assinar, lendo o contrato, ela encontrou na cláusula 12:"
+     ],
+     [
+      "「楽器の演奏を禁止する」",
+      "“É proibido tocar instrumentos.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "不動産屋は「みんなサインしていますよ」と言った。",
+      "O corretor disse: “Todo mundo assina”."
+     ],
+     [
+      "しかし早紀さんは、ペンを置いた。",
+      "Mas Saki largou a caneta."
+     ],
+     [
+      "サインしてしまったら、後で文句は言えない。",
+      "Depois de assinar, não dá para reclamar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「大家さんと直接話せませんか」と頼むと、次の日、80歳ぐらいの男の人が現れた。",
+      "Ela pediu para falar direto com o senhorio e, no dia seguinte, apareceu um homem de uns 80 anos."
+     ],
+     [
+      "早紀さんは正直に説明した。",
+      "Saki explicou tudo com franqueza."
+     ],
+     [
+      "仕事の後に、毎日1時間は練習したいこと。",
+      "Que queria praticar pelo menos uma hora por dia, depois do trabalho."
+     ],
+     [
+      "夜9時を過ぎたら、絶対に弾かないこと。",
+      "E que jamais tocaria depois das nove da noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大家さんは長い間黙っていた。",
+      "O senhorio ficou um bom tempo calado."
+     ],
+     [
+      "それから、「何を弾くんですか」と聞いた。",
+      "Então perguntou: “E o que você toca?”."
+     ],
+     [
+      "バッハだと答えると、老人の目が急に明るくなった。",
+      "Quando ela respondeu que era Bach, os olhos do velho se acenderam."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "新しい契約書には、手書きの一行が足された。",
+      "O contrato novo ganhou uma linha escrita à mão."
+     ],
+     [
+      "「ただし、チェロは夜9時まで認める」",
+      "“Exceção: o violoncelo é permitido até as nove da noite.”"
+     ],
+     [
+      "その下に、もう一行あった。",
+      "Embaixo, havia mais uma."
+     ],
+     [
+      "「日曜日の午後は、大家の部屋に聞こえるように窓を開けること」",
+      "“Nas tardes de domingo, abrir a janela para que se ouça na casa do senhorio.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "契約書",
+    "pt": "contrato"
+   },
+   {
+    "t": "楽器",
+    "pt": "instrumento"
+   },
+   {
+    "t": "禁止",
+    "pt": "proibir"
+   },
+   {
+    "t": "文句",
+    "pt": "reclamação"
+   },
+   {
+    "t": "手書き",
+    "pt": "à mão"
+   },
+   {
+    "t": "認める",
+    "pt": "permitir"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "早紀さんにとって何が問題でしたか。",
+    "o": [
+     "駅まで遠いこと",
+     "楽器を弾けない決まり",
+     "家賃が高すぎること"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "早紀さんは何時以降は弾かないと言いましたか。",
+    "o": [
+     "7時",
+     "8時",
+     "9時"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "大家さんが許したのは、どんな気持ちからだと考えられますか。",
+    "o": [
+     "自分も演奏を聞きたいから",
+     "ほかに借りる人がいないから",
+     "壁が厚くて聞こえないから"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-04",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "relato",
+  "titulo": "87枚の写真",
+  "titulo_pt": "87 fotos",
+  "lugar": "函館",
+  "nomes": [
+   "亮"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "亮さんは4年住んだ部屋を出ることになった。",
+      "Ryo ia deixar o apartamento onde morou quatro anos."
+     ],
+     [
+      "入るときに預けた敷金は8万円だった。",
+      "O depósito que tinha pago na entrada era de 80.000 ienes."
+     ],
+     [
+      "引っ越し代の足しにしようと思っていた。",
+      "Ele contava com esse dinheiro para ajudar na mudança."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ところが、2週間後に届いた紙を見て驚いた。",
+      "Só que levou um susto com o papel que chegou duas semanas depois."
+     ],
+     [
+      "壁の穴を直すのに6万円かかるので、返せるのは2万円だけだと書いてある。",
+      "Dizia que consertar os buracos da parede custava 60.000 ienes e que só voltariam 20.000."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "穴は確かに三つあった。",
+      "Buracos havia mesmo, três."
+     ],
+     [
+      "しかし、亮さんが開けたものではない。",
+      "Mas não tinha sido Ryo quem os fez."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、母の言葉を思い出した。",
+      "Aí ele se lembrou do que a mãe dizia."
+     ],
+     [
+      "「部屋に入ったら、荷物を置く前に写真を撮っておきなさい」",
+      "“Entrou no apartamento, fotografe antes de pôr qualquer coisa no chão.”"
+     ],
+     [
+      "面倒だと思いながら、あの日は言われたとおりにしたのだった。",
+      "Naquele dia, achando uma chatice, ele tinha obedecido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "古い携帯を充電すると、4年前の写真が出てきた。",
+      "Carregou o celular velho, e lá estavam as fotos de quatro anos antes."
+     ],
+     [
+      "三つの穴は、初めからそこにあった。",
+      "Os três buracos estavam ali desde o começo."
+     ],
+     [
+      "日付もはっきり残っている。",
+      "Com a data bem registrada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "写真を管理会社に送ると、次の日に電話が来た。",
+      "Mandou as fotos para a administradora e no dia seguinte ligaram."
+     ],
+     [
+      "「こちらの間違いでした」と言われ、敷金は全部戻ってきた。",
+      "“O erro foi nosso”, disseram, e o depósito voltou inteiro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "新しい部屋のかぎをもらった日、亮さんは靴も脱がずに携帯を出した。",
+      "No dia em que pegou a chave do apartamento novo, Ryo sacou o celular antes mesmo de tirar os sapatos."
+     ],
+     [
+      "壁、床、窓、天井。",
+      "Parede, chão, janela, teto."
+     ],
+     [
+      "写真は全部で87枚になった。",
+      "Deu 87 fotos ao todo."
+     ],
+     [
+      "そのうちの1枚を、何も書かずに母に送った。",
+      "Uma delas ele mandou para a mãe, sem escrever nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "足し",
+    "pt": "reforço"
+   },
+   {
+    "t": "穴",
+    "pt": "buraco"
+   },
+   {
+    "t": "面倒",
+    "pt": "chatice"
+   },
+   {
+    "t": "充電する",
+    "pt": "carregar"
+   },
+   {
+    "t": "管理会社",
+    "pt": "administradora"
+   },
+   {
+    "t": "天井",
+    "pt": "teto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この話は何についてですか。",
+    "o": [
+     "母と息子の引っ越し旅行",
+     "敷金が返るかどうか",
+     "壁を自分で直す方法"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "detalhe",
+    "q": "初めの通知では、いくら返ると書いてありましたか。",
+    "o": [
+     "6万円",
+     "8万円",
+     "2万円"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "亮さんが新しい部屋で写真をたくさん撮ったのはなぜですか。",
+    "o": [
+     "前に写真のおかげで損をしなくて済んだから",
+     "母に部屋を選んでもらいたいから",
+     "管理会社に写真を出す決まりだから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-05",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "mensagem",
+  "titulo": "契約更新のご案内",
+  "titulo_pt": "Renovação do contrato",
+  "lugar": "川越",
+  "nomes": [
+   "直美"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "山田直美様",
+      "Prezada Naomi Yamada,"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "いつもお世話になっております。",
+      "Agradecemos a sua atenção de sempre."
+     ],
+     [
+      "お住まいのお部屋の契約は、来年の3月31日で2年になります。",
+      "O contrato do seu apartamento completa dois anos em 31 de março do ano que vem."
+     ],
+     [
+      "引き続きお住まいになる場合は、2月末までに次の書類をお送りください。",
+      "Caso vá continuar morando, envie os documentos abaixo até o fim de fevereiro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・更新の申込書（名前、日付、住所を記入してください）",
+      "Pedido de renovação (preencher nome, data e endereço)."
+     ],
+     [
+      "・保証人の確認書",
+      "Declaração de confirmação do fiador."
+     ],
+     [
+      "更新料は家賃の1か月分です。",
+      "A taxa de renovação equivale a um mês de aluguel."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "なお、保証人を変える場合は、新しい方の収入が分かる書類も必要です。",
+      "Se for trocar de fiador, é necessário também um comprovante de renda da nova pessoa."
+     ],
+     [
+      "川越管理センター",
+      "Central de Administração de Kawagoe"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "川越管理センター御中",
+      "À Central de Administração de Kawagoe,"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ご連絡ありがとうございます。",
+      "Obrigada pelo aviso."
+     ],
+     [
+      "引き続き住みたいと思っていますので、書類は来週お送りします。",
+      "Quero continuar morando, então mando os documentos na semana que vem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "一つ相談があります。",
+      "Tenho só uma questão."
+     ],
+     [
+      "今の保証人は父ですが、去年仕事をやめて、田舎で畑を始めました。",
+      "Meu fiador atual é meu pai, mas ele largou o emprego no ano passado e foi cuidar de uma roça no interior."
+     ],
+     [
+      "本人は元気すぎるぐらいですが、収入の書類は出せそうにありません。",
+      "Saúde ele tem até demais, mas comprovante de renda acho que não sai."
+     ],
+     [
+      "そこで、保証人を姉に変えたいのですが、可能でしょうか。",
+      "Por isso queria passar a fiança para a minha irmã; seria possível?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "姉は会社に10年勤めています。",
+      "Ela está há dez anos na mesma empresa."
+     ],
+     [
+      "収入の書類もそろえられると思います。",
+      "Acho que consigo juntar o comprovante de renda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "なお、姉はまだこの話を知りません。",
+      "Ah, minha irmã ainda não está sabendo disso."
+     ],
+     [
+      "今夜、ケーキを買って話しに行きます。",
+      "Hoje à noite vou comprar um bolo e ir conversar com ela."
+     ],
+     [
+      "山田直美",
+      "Naomi Yamada"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "更新",
+    "pt": "renovação"
+   },
+   {
+    "t": "書類",
+    "pt": "documentos"
+   },
+   {
+    "t": "保証人",
+    "pt": "fiador"
+   },
+   {
+    "t": "収入",
+    "pt": "renda"
+   },
+   {
+    "t": "勤めています",
+    "pt": "trabalha"
+   },
+   {
+    "t": "そろえられる",
+    "pt": "conseguir juntar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "直美さんが返事で相談していることは何ですか。",
+    "o": [
+     "更新料を安くすること",
+     "保証人を変えること",
+     "部屋を出る日を決めること"
+    ],
+    "c": 1,
+    "onde": 15
+   },
+   {
+    "tipo": "detalhe",
+    "q": "書類はいつまでに送る必要がありますか。",
+    "o": [
+     "3月31日まで",
+     "来年の4月まで",
+     "2月の終わりまで"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "今夜ケーキを持って行くのは、何のためだと考えられますか。",
+    "o": [
+     "姉に保証人を引き受けてもらうため",
+     "父の新しい畑を祝うため",
+     "管理の人に書類を頼むため"
+    ],
+    "c": 0,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-06",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "instrucoes",
+  "titulo": "住民票の取り方",
+  "titulo_pt": "Como tirar o certificado de residência",
+  "lugar": "高知",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "部屋を借りるときや、仕事を始めるときに、「住民票を出してください」と言われることがあります。",
+      "Para alugar um lugar ou começar num emprego, às vezes pedem: “Apresente o juuminhyou”."
+     ],
+     [
+      "住民票は、どこに住んでいるかを市が証明する書類です。",
+      "É o documento em que a prefeitura atesta onde a pessoa mora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "【取り方】",
+      "COMO TIRAR"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "1番の窓口の横にある申請書を取ります。",
+      "Pegue o formulário de pedido ao lado do guichê 1."
+     ],
+     [
+      "今日の日付、名前、住所、生まれた日を書きます。",
+      "Escreva a data de hoje, seu nome, endereço e data de nascimento."
+     ],
+     [
+      "何に使うかも、簡単に書いてください。",
+      "Diga também, em poucas palavras, para que vai usar."
+     ],
+     [
+      "番号の札を取って、呼ばれるまで待ちます。",
+      "Pegue uma senha e espere ser chamado."
+     ],
+     [
+      "本人だと分かるカードを見せて、300円払います。",
+      "Mostre um documento com foto e pague 300 ienes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "【気をつけること】",
+      "ATENÇÃO"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "家族の分も必要な場合は、最初にそう書いてください。",
+      "Se precisar incluir a família, deixe isso escrito desde o início."
+     ],
+     [
+      "後からは足せないので、もう一度300円かかってしまいます。",
+      "Não dá para acrescentar depois, e você acaba pagando 300 ienes de novo."
+     ],
+     [
+      "昼の12時から1時は窓口が少なくなるので、時間がかかるようです。",
+      "Do meio-dia à uma há menos guichês abertos, e parece que demora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "住所の番地は、省略しないで書きましょう。",
+      "Escreva o número do endereço sem abreviar."
+     ],
+     [
+      "漢字が分からないときは、ひらがなで書いてもかまいません。",
+      "Se não souber o kanji, pode escrever em hiragana."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "なお、いちばん多い間違いは、漢字でも住所でもありません。",
+      "Aliás, o erro mais comum não é de kanji nem de endereço."
+     ],
+     [
+      "「生まれた日」のところに、今日の日付を書く人がとても多いのです。",
+      "É muita gente escrevendo a data de hoje em “data de nascimento”."
+     ],
+     [
+      "窓口の人は、毎日のように、ひげのある赤ちゃんに会っているそうです。",
+      "Dizem que os atendentes recebem quase todo dia um recém-nascido de barba."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "住民票",
+    "pt": "certidão de residência"
+   },
+   {
+    "t": "証明する",
+    "pt": "atesta"
+   },
+   {
+    "t": "申請書",
+    "pt": "formulário"
+   },
+   {
+    "t": "札",
+    "pt": "senha"
+   },
+   {
+    "t": "番地",
+    "pt": "número do endereço"
+   },
+   {
+    "t": "省略しない",
+    "pt": "sem abreviar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この文章は何を説明していますか。",
+    "o": [
+     "部屋を借りる前の見学の仕方",
+     "住民票をもらう手順",
+     "市役所の仕事に申し込む方法"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "家族の分を後から足したいと言うと、どうなりますか。",
+    "o": [
+     "無料で足してもらえる",
+     "次の日まで待たされる",
+     "もう一度お金を払う"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "「ひげのある赤ちゃん」とは、どんな人のことですか。",
+    "o": [
+     "書類の上で今日生まれたことになる大人",
+     "子どもの住民票を取りに来た父親",
+     "字がまだ上手に書けない大人"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-07",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "noticia",
+  "titulo": "空き家の最初の借り手",
+  "titulo_pt": "O primeiro inquilino da casa vazia",
+  "lugar": "尾道",
+  "nomes": [
+   "誠"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "尾道市で今年の春から、古い空き家を安く貸す新しい制度が始まった。",
+      "Nesta primavera, começou em Onomichi um novo programa que aluga casas antigas vazias a preço baixo."
+     ],
+     [
+      "借りる人が自分で直す代わりに、家賃は月1万円からだ。",
+      "Em troca de o próprio inquilino reformar, o aluguel parte de 10.000 ienes por mês."
+     ],
+     [
+      "敷金と礼金はいらない。",
+      "Não há depósito nem luvas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ただし、条件がある。",
+      "Mas há condições."
+     ],
+     [
+      "5年以上住むこと、町内会に入ること、そして契約の前に家の状態を自分の目で確かめることだ。",
+      "Morar pelo menos cinco anos, entrar na associação de moradores e ver o estado da casa com os próprios olhos antes de assinar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "最初の借り手に決まったのは、大阪から来た会社員の誠さん（34）だ。",
+      "O primeiro inquilino escolhido foi Makoto, 34 anos, funcionário de uma empresa, vindo de Osaka."
+     ],
+     [
+      "坂の途中にある小さな家で、屋根には穴があり、庭は草だらけだった。",
+      "É uma casinha no meio da ladeira, com o telhado furado e o quintal tomado de mato."
+     ],
+     [
+      "それでも誠さんは、見学したその日に申し込んだという。",
+      "Mesmo assim, conta-se que ele se inscreveu no mesmo dia da visita."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "市の担当者は理由が分からなかったが、契約の日に初めて知った。",
+      "O responsável na prefeitura não entendia o motivo e só ficou sabendo no dia da assinatura."
+     ],
+     [
+      "その家は、誠さんの祖父が住んでいた家だったのだ。",
+      "A casa tinha sido do avô de Makoto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "祖父が亡くなった後、家は売られ、長い間空き家になっていた。",
+      "Depois que o avô morreu, a casa foi vendida e ficou muito tempo desocupada."
+     ],
+     [
+      "台所の柱には、背を測った線がまだ残っている。",
+      "Na coluna da cozinha ainda estão os riscos que mediam a altura."
+     ],
+     [
+      "いちばん下の線の横には、「まこと3さい」と書いてある。",
+      "Ao lado do mais baixo está escrito “Makoto, 3 anos”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "誠さんは「直す場所が多すぎて大変です。でも、あの柱だけは触りません」と話している。",
+      "Makoto diz: “Tem coisa demais para consertar, é puxado. Mas naquela coluna eu não mexo”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "空き家",
+    "pt": "casa vazia"
+   },
+   {
+    "t": "制度",
+    "pt": "programa"
+   },
+   {
+    "t": "条件",
+    "pt": "condição"
+   },
+   {
+    "t": "町内会",
+    "pt": "associação de bairro"
+   },
+   {
+    "t": "担当者",
+    "pt": "responsável"
+   },
+   {
+    "t": "柱",
+    "pt": "coluna de madeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このニュースは何を伝えていますか。",
+    "o": [
+     "坂の道が直されること",
+     "空き家を貸す制度の最初の利用者",
+     "大阪の会社が尾道に移ること"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "条件に入っていないものはどれですか。",
+    "o": [
+     "5年以上住むこと",
+     "町内会に入ること",
+     "尾道で働くこと"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "誠さんがすぐに申し込んだのはなぜだと考えられますか。",
+    "o": [
+     "子どものころの思い出がある家だから",
+     "屋根を直す仕事をしているから",
+     "家賃がただになるから"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-01",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "dialogo",
+  "titulo": "天井の足音",
+  "titulo_pt": "Passos no teto",
+  "lugar": "横浜",
+  "nomes": [
+   "奈々",
+   "真由美"
+  ],
+  "vozes": {
+   "奈々": "f",
+   "真由美": "f"
   },
-  {
-    "id": "burocracia-b1-04", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "relato",
-    "titulo": "87枚の写真", "titulo_pt": "87 fotos", "lugar": "函館", "nomes": ["亮"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["亮さんは4年住んだ部屋を出ることになった。", "Ryo ia deixar o apartamento onde morou quatro anos."], ["入るときに預けた敷金は8万円だった。", "O depósito que tinha pago na entrada era de 80.000 ienes."], ["引っ越し代の足しにしようと思っていた。", "Ele contava com esse dinheiro para ajudar na mudança."]] },
-      { "f": [["ところが、2週間後に届いた紙を見て驚いた。", "Só que levou um susto com o papel que chegou duas semanas depois."], ["壁の穴を直すのに6万円かかるので、返せるのは2万円だけだと書いてある。", "Dizia que consertar os buracos da parede custava 60.000 ienes e que só voltariam 20.000."]] },
-      { "f": [["穴は確かに三つあった。", "Buracos havia mesmo, três."], ["しかし、亮さんが開けたものではない。", "Mas não tinha sido Ryo quem os fez."]] },
-      { "f": [["そのとき、母の言葉を思い出した。", "Aí ele se lembrou do que a mãe dizia."], ["「部屋に入ったら、荷物を置く前に写真を撮っておきなさい」", "“Entrou no apartamento, fotografe antes de pôr qualquer coisa no chão.”"], ["面倒だと思いながら、あの日は言われたとおりにしたのだった。", "Naquele dia, achando uma chatice, ele tinha obedecido."]] },
-      { "f": [["古い携帯を充電すると、4年前の写真が出てきた。", "Carregou o celular velho, e lá estavam as fotos de quatro anos antes."], ["三つの穴は、初めからそこにあった。", "Os três buracos estavam ali desde o começo."], ["日付もはっきり残っている。", "Com a data bem registrada."]] },
-      { "f": [["写真を管理会社に送ると、次の日に電話が来た。", "Mandou as fotos para a administradora e no dia seguinte ligaram."], ["「こちらの間違いでした」と言われ、敷金は全部戻ってきた。", "“O erro foi nosso”, disseram, e o depósito voltou inteiro."]] },
-      { "f": [["新しい部屋のかぎをもらった日、亮さんは靴も脱がずに携帯を出した。", "No dia em que pegou a chave do apartamento novo, Ryo sacou o celular antes mesmo de tirar os sapatos."], ["壁、床、窓、天井。", "Parede, chão, janela, teto."], ["写真は全部で87枚になった。", "Deu 87 fotos ao todo."], ["そのうちの1枚を、何も書かずに母に送った。", "Uma delas ele mandou para a mãe, sem escrever nada."]] }
-    ],
-    "palavras": [{ "t": "足し", "pt": "reforço" }, { "t": "穴", "pt": "buraco" }, { "t": "面倒", "pt": "chatice" }, { "t": "充電する", "pt": "carregar" }, { "t": "管理会社", "pt": "administradora" }, { "t": "天井", "pt": "teto" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "この話は何についてですか。", "o": ["母と息子の引っ越し旅行", "敷金が返るかどうか", "壁を自分で直す方法"], "c": 1, "onde": 14 },
-      { "tipo": "detalhe", "q": "初めの通知では、いくら返ると書いてありましたか。", "o": ["6万円", "8万円", "2万円"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "亮さんが新しい部屋で写真をたくさん撮ったのはなぜですか。", "o": ["前に写真のおかげで損をしなくて済んだから", "母に部屋を選んでもらいたいから", "管理会社に写真を出す決まりだから"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "ねえ、相談があるんだけど。",
+      "Olha, preciso de um conselho."
+     ],
+     [
+      "夜中の2時ごろ、上の部屋から足音がするの。",
+      "Lá pelas duas da madrugada, ouço passos no apartamento de cima."
+     ],
+     [
+      "思い切って、直接言いに行こうかな。",
+      "Será que eu tomo coragem e vou lá reclamar?"
+     ]
     ]
+   },
+   {
+    "q": "真由美",
+    "f": [
+     [
+      "直接はやめたほうがいいよ。",
+      "Melhor não ir direto, não."
+     ],
+     [
+      "けんかになったら、後で住みにくくなるから。",
+      "Se der briga, depois fica ruim de morar ali."
+     ],
+     [
+      "まず管理人さんに話してみたら？",
+      "Que tal falar primeiro com o zelador?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "二日後、奈々さんから電話があった。",
+      "Dois dias depois, Nana ligou."
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "管理人さんに話したよ。",
+      "Falei com o zelador."
+     ],
+     [
+      "そうしたら、上の部屋は去年からずっと空いているんだって。",
+      "E ele disse que o apartamento de cima está vazio desde o ano passado."
+     ],
+     [
+      "かぎを開けて一緒に中を見せてもらったけど、本当に何もなかった。",
+      "Ele abriu a porta, olhamos lá dentro juntos, e não havia nada mesmo."
+     ]
+    ]
+   },
+   {
+    "q": "真由美",
+    "f": [
+     [
+      "えっ。",
+      "Hã?"
+     ],
+     [
+      "じゃあ、誰が歩いているの？",
+      "Então quem é que está andando?"
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "天井裏に何かいるらしいの。",
+      "Parece que tem alguma coisa no forro."
+     ],
+     [
+      "ハクビシンかもしれないって。",
+      "Ele acha que pode ser uma civeta."
+     ]
+    ]
+   },
+   {
+    "q": "真由美",
+    "f": [
+     [
+      "それなら、自分で追い出そうとしないほうがいいよ。",
+      "Nesse caso, é melhor não tentar expulsar sozinha."
+     ],
+     [
+      "勝手に捕まえてはいけないから、市役所に相談して。",
+      "Não pode capturar por conta própria; procure a prefeitura."
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "分かった、明日電話する。",
+      "Tá, amanhã eu ligo."
+     ]
+    ]
+   },
+   {
+    "q": "真由美",
+    "f": [
+     [
+      "今夜はどうするの？",
+      "E hoje à noite, o que você vai fazer?"
+     ]
+    ]
+   },
+   {
+    "q": "奈々",
+    "f": [
+     [
+      "それで、もう一つ相談なんだけど……今夜、泊まってもいい？",
+      "Então, é esse o outro conselho… posso dormir aí hoje?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "足音",
+    "pt": "passos"
+   },
+   {
+    "t": "思い切って",
+    "pt": "tomando coragem"
+   },
+   {
+    "t": "天井裏",
+    "pt": "forro"
+   },
+   {
+    "t": "ハクビシン",
+    "pt": "civeta"
+   },
+   {
+    "t": "追い出そう",
+    "pt": "expulsar"
+   },
+   {
+    "t": "泊まって",
+    "pt": "dormir na casa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "奈々さんの悩みは何ですか。",
+    "o": [
+     "隣の人とのけんか",
+     "夜中に聞こえる音",
+     "管理人の態度"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "真由美さんは最初に何を勧めましたか。",
+    "o": [
+     "市役所に行くこと",
+     "上の人に直接言うこと",
+     "管理人に話すこと"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "奈々さんが泊まりたいと言うのはなぜだと考えられますか。",
+    "o": [
+     "今夜も動物がいる部屋で寝るのが怖いから",
+     "部屋の工事が今夜始まるから",
+     "管理人にそうしろと言われたから"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-02",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "dialogo",
+  "titulo": "部長の片づけ相談",
+  "titulo_pt": "O chefe quer arrumar a casa",
+  "lugar": "仙台",
+  "nomes": [
+   "琴音"
+  ],
+  "vozes": {
+   "部長": "m",
+   "琴音": "f"
   },
-  {
-    "id": "burocracia-b1-05", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "mensagem",
-    "titulo": "契約更新のご案内", "titulo_pt": "Renovação do contrato", "lugar": "川越", "nomes": ["直美"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["山田直美様", "Prezada Naomi Yamada,"]] },
-      { "f": [["いつもお世話になっております。", "Agradecemos a sua atenção de sempre."], ["お住まいのお部屋の契約は、来年の3月31日で2年になります。", "O contrato do seu apartamento completa dois anos em 31 de março do ano que vem."], ["続けて住まれる場合は、2月末までに次の書類をお送りください。", "Caso vá continuar morando, envie os documentos abaixo até o fim de fevereiro."]] },
-      { "f": [["・更新の申込書（名前、日付、住所を記入してください）", "Pedido de renovação (preencher nome, data e endereço)."], ["・保証人の確認書", "Declaração de confirmação do fiador."], ["更新料は家賃の1か月分です。", "A taxa de renovação equivale a um mês de aluguel."]] },
-      { "f": [["なお、保証人を変える場合は、新しい方の収入が分かる書類も必要です。", "Se for trocar de fiador, é necessário também um comprovante de renda da nova pessoa."], ["川越管理センター", "Central de Administração de Kawagoe"]] },
-      { "f": [["川越管理センター様", "À Central de Administração de Kawagoe,"]] },
-      { "f": [["ご連絡ありがとうございます。", "Obrigada pelo aviso."], ["続けて住みたいと思っていますので、書類は来週お送りします。", "Quero continuar morando, então mando os documentos na semana que vem."]] },
-      { "f": [["一つ相談があります。", "Tenho só uma questão."], ["今の保証人は父ですが、去年仕事をやめて、田舎で畑を始めました。", "Meu fiador atual é meu pai, mas ele largou o emprego no ano passado e foi cuidar de uma roça no interior."], ["本人は元気すぎるぐらいですが、収入の書類は出せそうにありません。", "Saúde ele tem até demais, mas comprovante de renda acho que não sai."], ["そこで、保証人を姉に変えたいのですが、可能でしょうか。", "Por isso queria passar a fiança para a minha irmã; seria possível?"]] },
-      { "f": [["姉は会社に10年勤めています。", "Ela está há dez anos na mesma empresa."], ["収入の書類もそろえられると思います。", "Acho que consigo juntar o comprovante de renda."]] },
-      { "f": [["なお、姉はまだこの話を知りません。", "Ah, minha irmã ainda não está sabendo disso."], ["今夜、ケーキを買って話しに行きます。", "Hoje à noite vou comprar um bolo e ir conversar com ela."], ["山田直美", "Naomi Yamada"]] }
-    ],
-    "palavras": [{ "t": "更新", "pt": "renovação" }, { "t": "書類", "pt": "documentos" }, { "t": "保証人", "pt": "fiador" }, { "t": "収入", "pt": "renda" }, { "t": "勤めています", "pt": "trabalha" }, { "t": "そろえられる", "pt": "conseguir juntar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "直美さんが返事で相談していることは何ですか。", "o": ["更新料を安くすること", "保証人を変えること", "部屋を出る日を決めること"], "c": 1, "onde": 15 },
-      { "tipo": "detalhe", "q": "書類はいつまでに送る必要がありますか。", "o": ["3月31日まで", "来年の4月まで", "2月の終わりまで"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "今夜ケーキを持って行くのは、何のためだと考えられますか。", "o": ["姉に保証人を引き受けてもらうため", "父の新しい畑を祝うため", "管理の人に書類を頼むため"], "c": 0, "onde": 19 }
+  "paragrafos": [
+   {
+    "q": "部長",
+    "f": [
+     [
+      "ちょっと、仕事じゃない話をしてもいいかな。",
+      "Posso falar de um assunto que não é trabalho?"
+     ],
+     [
+      "君の机はいつもきれいだから、教えてほしいんだ。",
+      "Sua mesa está sempre em ordem, então queria umas dicas."
+     ],
+     [
+      "うちの部屋が片づかなくて、困っていてね。",
+      "Não consigo arrumar um quarto lá de casa e estou apanhando."
+     ]
     ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "私でよければ。",
+      "Se eu puder ajudar."
+     ],
+     [
+      "全部を一度にやろうとしないほうがいいと思います。",
+      "Acho melhor não tentar fazer tudo de uma vez."
+     ],
+     [
+      "まず、引き出し一つから始めるのはいかがですか。",
+      "Que tal começar por uma única gaveta?"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "なるほど。",
+      "Faz sentido."
+     ],
+     [
+      "でも、何を捨てればいいのか分からないんだよ。",
+      "Mas é que eu não sei o que jogar fora."
+     ]
+    ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "1年間一度も使わなかった物は、手放してもいいと言われています。",
+      "Dizem que o que não foi usado nem uma vez em um ano pode ir embora."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "1年使わなかった物か。",
+      "Um ano sem usar, é?"
+     ],
+     [
+      "分かりやすいね。",
+      "Fácil de entender."
+     ],
+     [
+      "妻の着物なんか、まさにそれだ。",
+      "Os quimonos da minha mulher são exatamente isso."
+     ]
+    ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "あの、ご自分の物だけにされたほうがいいですよ。",
+      "Olha, é melhor o senhor mexer só nas suas coisas."
+     ],
+     [
+      "奥様の物を勝手に捨てると、大変なことになりますから。",
+      "Se jogar fora as coisas da sua esposa sem perguntar, vai dar um problemão."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "私の物……。",
+      "Coisas minhas…"
+     ]
+    ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "たとえば、部屋に置いてある大きい物は何ですか。",
+      "Por exemplo, o que há de grande nesse quarto?"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "ゴルフの道具かな。",
+      "Meus tacos de golfe, acho."
+     ]
+    ]
+   },
+   {
+    "q": "琴音",
+    "f": [
+     [
+      "最後に使われたのはいつですか。",
+      "Quando o senhor usou pela última vez?"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "……3年前だ。",
+      "… Três anos atrás."
+     ],
+     [
+      "ねえ、その1年という決まりは、やっぱり少し短くないかな。",
+      "Escuta, essa regra de um ano não é meio curta, não?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "片づかなくて",
+    "pt": "não ficar em ordem"
+   },
+   {
+    "t": "手放して",
+    "pt": "se desfazer"
+   },
+   {
+    "t": "着物",
+    "pt": "quimono"
+   },
+   {
+    "t": "奥様",
+    "pt": "sua esposa"
+   },
+   {
+    "t": "道具",
+    "pt": "equipamento"
+   },
+   {
+    "t": "決まり",
+    "pt": "regra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "部長は琴音さんに何を相談していますか。",
+    "o": [
+     "仕事の机の場所",
+     "家の部屋の片づけ方",
+     "妻への贈り物"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "琴音さんが最初に勧めたことは何ですか。",
+    "o": [
+     "全部の物を一度に出すこと",
+     "着物を人にあげること",
+     "引き出し一つから始めること"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "部長が「短くないかな」と言うのはなぜですか。",
+    "o": [
+     "その決まりだと自分のゴルフの道具を捨てることになるから",
+     "仕事が忙しくて片づける時間がないから",
+     "妻が着物を毎年着ているから"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-03",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "relato",
+  "titulo": "窓のしずく",
+  "titulo_pt": "As gotas na janela",
+  "lugar": "松本",
+  "nomes": [
+   "千夏"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "松本で初めての冬を迎えた千夏さんは、毎朝窓がぬれているのに気がついた。",
+      "No primeiro inverno em Matsumoto, Chinatsu reparou que a janela amanhecia molhada."
+     ],
+     [
+      "1月になると、カーテンの下に黒いかびが出てきた。",
+      "Em janeiro, apareceu um mofo preto na barra da cortina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "心配になって、実家の父に電話した。",
+      "Preocupada, ligou para o pai."
+     ],
+     [
+      "父は自信がありそうに言った。",
+      "O pai falou cheio de segurança."
+     ],
+     [
+      "「毎朝、窓を全部開けたほうがいい。1時間ぐらいな」",
+      "“Melhor abrir todas as janelas toda manhã. Uma horinha.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "外はマイナス5度だった。",
+      "Lá fora fazia cinco graus abaixo de zero."
+     ],
+     [
+      "それでも千夏さんは、コートを着たまま朝ご飯を食べた。",
+      "Mesmo assim, Chinatsu tomou café de casaco."
+     ],
+     [
+      "かびは少し減ったが、今度はかぜをひきそうになった。",
+      "O mofo diminuiu um pouco, mas agora era ela que quase pegava um resfriado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ある朝、ゴミを出しに行くと、下の階の女の人に声をかけられた。",
+      "Certa manhã, ao pôr o lixo, a moradora do andar de baixo puxou conversa."
+     ],
+     [
+      "「毎朝、窓を開けっ放しにしているでしょう。",
+      "“Você deixa a janela escancarada toda manhã, né?"
+     ],
+     [
+      "寒くないの？」",
+      "Não sente frio?”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "事情を話すと、その人は笑った。",
+      "Quando ouviu a história, a mulher riu."
+     ],
+     [
+      "「長く開けなくていいのよ。",
+      "“Não precisa deixar aberta tanto tempo."
+     ],
+     [
+      "2か所の窓を5分だけ開けて、風を通すの。",
+      "Abra duas janelas só cinco minutos, para o ar atravessar."
+     ],
+     [
+      "あとは夜、ぬれた所をふいておくといいよ」",
+      "E à noite é bom passar um pano onde estiver molhado.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "言われたとおりにすると、部屋はあまり寒くならず、かびも出なくなった。",
+      "Ela fez assim: o apartamento quase não esfriou e o mofo sumiu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "千夏さんが父に報告すると、父は少し黙ってから言った。",
+      "Quando contou ao pai, ele ficou um instante calado e disse:"
+     ],
+     [
+      "「うん、次はそれを教えようと思っていたんだ」",
+      "“Pois é, essa era justamente a próxima que eu ia te ensinar.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "かび",
+    "pt": "mofo"
+   },
+   {
+    "t": "自信",
+    "pt": "segurança"
+   },
+   {
+    "t": "開けっ放し",
+    "pt": "escancarada"
+   },
+   {
+    "t": "事情",
+    "pt": "a situação"
+   },
+   {
+    "t": "風を通す",
+    "pt": "arejar"
+   },
+   {
+    "t": "報告する",
+    "pt": "contar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "千夏さんは何に困っていましたか。",
+    "o": [
+     "下の階の人の声",
+     "窓の水と黒いかび",
+     "壊れた暖房"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "下の階の人は窓をどうするように言いましたか。",
+    "o": [
+     "1時間全部開ける",
+     "ずっと閉めておく",
+     "2か所を5分開ける"
+    ],
+    "c": 2,
+    "onde": 13
+   },
+   {
+    "tipo": "conclusao",
+    "q": "父の最後の言葉からどんなことが感じられますか。",
+    "o": [
+     "自分が知らなかったと認めたくない",
+     "娘の話を最後まで聞いていない",
+     "下の階の人を昔から知っている"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-04",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "relato",
+  "titulo": "台風の前の日",
+  "titulo_pt": "A véspera do tufão",
+  "lugar": "高知",
+  "nomes": [
+   "清",
+   "陸"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "台風が来る前の日、清さんは朝から孫の陸に指示を出していた。",
+      "Na véspera do tufão, desde cedo Kiyoshi dava ordens ao neto, Riku."
+     ],
+     [
+      "「植木は全部、家の中に入れたほうがいい。風で飛んだら、人に当たるぞ」",
+      "“Melhor pôr todos os vasos para dentro. Se o vento levar, acerta alguém.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「風呂に水をためておけ。水が止まると、トイレが使えなくなる」",
+      "“Deixe a banheira cheia. Se cortarem a água, ninguém usa a privada.”"
+     ],
+     [
+      "「携帯は今のうちに充電しておくといい」",
+      "“E é bom carregar o celular enquanto dá.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "東京の大学に通っている陸は、大げさだと思った。",
+      "Riku, que faz faculdade em Tóquio, achou exagero."
+     ],
+     [
+      "コンビニは近いし、空もまだ明るい。",
+      "A loja de conveniência é pertinho e o céu ainda estava claro."
+     ],
+     [
+      "それでも、言われたとおりに全部やった。",
+      "Mesmo assim, fez tudo o que o avô mandou."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "夜9時、風が急に強くなって、町中の電気が消えた。",
+      "Às nove da noite, o vento ficou forte de repente e a luz do bairro inteiro apagou."
+     ],
+     [
+      "しばらくすると、水道も止まってしまった。",
+      "Pouco depois, a água também parou."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "風呂の水を見て、清さんは満足そうにうなずいた。",
+      "Olhando a banheira, Kiyoshi fez que sim com a cabeça, satisfeito."
+     ],
+     [
+      "「ほら、年寄りの言うことは聞くものだ」",
+      "“Viu? Ouvir os mais velhos vale a pena.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "それから、たんすの引き出しを開けて、懐中電灯を出した。",
+      "Depois abriu a gaveta da cômoda e tirou a lanterna."
+     ],
+     [
+      "ボタンを何回押しても、つかない。",
+      "Apertou o botão várias vezes, e nada."
+     ],
+     [
+      "電池が入っていなかったのだ。",
+      "Estava sem pilhas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "暗い部屋で、清さんは小さい声で言った。",
+      "No quarto escuro, Kiyoshi disse baixinho:"
+     ],
+     [
+      "「陸、その携帯の明かり、ちょっと貸してくれんか」",
+      "“Riku, me empresta um pouco essa luzinha do seu celular?”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "台風",
+    "pt": "tufão"
+   },
+   {
+    "t": "指示",
+    "pt": "ordens"
+   },
+   {
+    "t": "大げさ",
+    "pt": "exagero"
+   },
+   {
+    "t": "懐中電灯",
+    "pt": "lanterna"
+   },
+   {
+    "t": "電池",
+    "pt": "pilha"
+   },
+   {
+    "t": "明かり",
+    "pt": "luz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "清さんと陸さんは何をしていますか。",
+    "o": [
+     "大学の引っ越しの準備",
+     "台風に備える準備",
+     "コンビニへの買い物"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "風呂に水をためるのはなぜですか。",
+    "o": [
+     "飲み水にするため",
+     "火事のときに使うため",
+     "断水してもトイレが使えるように"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後に清さんの声が小さくなったのはなぜですか。",
+    "o": [
+     "自分の準備が足りなかったと分かったから",
+     "台風の音が怖くなったから",
+     "陸が眠っていたから"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-05",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "mensagem",
+  "titulo": "冬を越すための返事",
+  "titulo_pt": "Resposta: como atravessar o inverno",
+  "lugar": "函館",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "メール、読みました。",
+      "Li o seu e-mail."
+     ],
+     [
+      "函館の冬が心配なんですね。",
+      "Então o inverno de Hakodate está te preocupando."
+     ],
+     [
+      "3年住んだ先輩として、いくつか書いておきます。",
+      "Como veterana de três anos, deixo aqui umas dicas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "まず、靴は底がすべりにくいものを買ったほうがいいです。",
+      "Primeiro, é melhor comprar um calçado com sola que não escorregue."
+     ],
+     [
+      "おしゃれな靴で坂を歩くと、駅に着く前に3回は転びます。",
+      "Se descer a ladeira de sapato bonito, você cai umas três vezes antes da estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次に、起きる30分前に暖房がつくように、タイマーをかけておくと楽です。",
+      "Depois, ajuda muito programar o aquecedor para ligar meia hora antes de você acordar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そして、いちばん大事なのは「水抜き」です。",
+      "E o mais importante é o “mizunuki”, esvaziar o encanamento."
+     ],
+     [
+      "寒い夜や、何日か家を空けるときは、水道の水を必ず抜いてください。",
+      "Em noites geladas, ou se for passar uns dias fora, esvazie o encanamento sem falta."
+     ],
+     [
+      "忘れると、管の中で水が凍って、朝、水が出なくなります。",
+      "Se esquecer, a água congela dentro do cano e de manhã não sai nada."
+     ],
+     [
+      "管が割れてしまうこともあります。",
+      "O cano pode até rachar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "やり方は、引っ越した日に管理会社の人に聞いておくといいですよ。",
+      "O jeito de fazer, pergunte ao pessoal da administradora no dia da mudança."
+     ],
+     [
+      "分かったふりをしないで、目の前でやってもらってください。",
+      "Não finja que entendeu: peça que façam na sua frente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "最後に、凍った管にいきなり熱いお湯をかけるのはやめてください。",
+      "Por último, nunca jogue água fervendo de uma vez num cano congelado."
+     ],
+     [
+      "なぜ私がそんなことまで知っているのかは、聞かないでください。",
+      "E não me pergunte como é que eu sei até isso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "先輩",
+    "pt": "veterana"
+   },
+   {
+    "t": "転びます",
+    "pt": "cai"
+   },
+   {
+    "t": "水抜き",
+    "pt": "esvaziar o cano"
+   },
+   {
+    "t": "凍って",
+    "pt": "congela"
+   },
+   {
+    "t": "割れて",
+    "pt": "rachar"
+   },
+   {
+    "t": "ふり",
+    "pt": "fingimento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このメールは何のために書かれましたか。",
+    "o": [
+     "函館への旅行に誘うため",
+     "寒い季節の暮らし方を教えるため",
+     "壊れた水道の修理を頼むため"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "水を抜かなければならないのはいつですか。",
+    "o": [
+     "毎朝出かける前",
+     "雨が長く続くとき",
+     "寒い夜や家を空けるとき"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の一文から何が考えられますか。",
+    "o": [
+     "書いた人は同じ失敗をしたことがある",
+     "書いた人は水道の会社で働いている",
+     "読む人はもう管を壊してしまった"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-06",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "instrucoes",
+  "titulo": "引っ越しのあいさつのコツ",
+  "titulo_pt": "Dicas para se apresentar aos vizinhos",
+  "lugar": "川越",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "新しく町に来た方から「あいさつは必要ですか」とよく聞かれるので、まとめてみました。",
+      "Quem chega ao bairro costuma perguntar se precisa se apresentar, então juntei algumas dicas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・できれば、引っ越しの前の日か当日に行くといいでしょう。",
+      "Se der, vá na véspera ou no próprio dia da mudança."
+     ],
+     [
+      "うるさくなることを先に謝っておくと、後が楽です。",
+      "Pedir desculpa antes pelo barulho facilita a vida depois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・品物は500円から1,000円ぐらいのもので十分です。",
+      "Um presentinho de 500 a 1.000 ienes já está ótimo."
+     ],
+     [
+      "タオルや洗剤など、使えばなくなる物や、何枚あっても困らない物がいいようです。",
+      "Toalha ou sabão, coisas que acabam ou que nunca são demais, parecem cair bem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・食事の時間と、朝早い時間は避けましょう。",
+      "Evite a hora das refeições e o começo da manhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・留守の場合は、時間を変えて、もう一度行ってみてください。",
+      "Se não houver ninguém, tente de novo em outro horário."
+     ],
+     [
+      "それでも会えなければ、手紙を書いてポストに入れておけば大丈夫です。",
+      "Se ainda assim não encontrar, basta deixar um bilhete na caixa de correio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "・ただし、一人暮らしの女性は、無理にあいさつをしなくてもかまいません。",
+      "Mas mulher que mora sozinha não precisa fazer questão de se apresentar."
+     ],
+     [
+      "一人で住んでいることを、知らせないほうが安全な場合もあります。",
+      "Às vezes é mais seguro não deixar que saibam."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "いろいろ書きましたが、実は私も、右隣の方の顔をまだ知りません。",
+      "Escrevi tudo isso, mas confesso que até hoje não conheço a cara do vizinho da direita."
+     ],
+     [
+      "引っ越して6年になります。",
+      "E já faz seis anos que me mudei para cá."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "当日",
+    "pt": "no próprio dia"
+   },
+   {
+    "t": "品物",
+    "pt": "presentinho"
+   },
+   {
+    "t": "洗剤",
+    "pt": "sabão"
+   },
+   {
+    "t": "避けましょう",
+    "pt": "evite"
+   },
+   {
+    "t": "留守",
+    "pt": "ninguém em casa"
+   },
+   {
+    "t": "一人暮らし",
+    "pt": "morar sozinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この文章は何についての助言ですか。",
+    "o": [
+     "町内会の入り方",
+     "近所へのあいさつの仕方",
+     "引っ越しの会社の選び方"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "相手が留守で二回とも会えないときは、どうすればいいですか。",
+    "o": [
+     "品物をドアの前に置く",
+     "朝早くもう一度行く",
+     "手紙をポストに入れる"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の部分はどんなことを表していますか。",
+    "o": [
+     "書いた人自身も全部はできていない",
+     "右隣には誰も住んでいない",
+     "書いた人は最近引っ越してきた"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-07",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "entrevista",
+  "titulo": "古い家を直したい人へ",
+  "titulo_pt": "Para quem quer reformar casa velha",
+  "lugar": "尾道",
+  "nomes": [
+   "陽子"
+  ],
+  "vozes": {
+   "記者": "m",
+   "陽子": "f"
   },
-  {
-    "id": "burocracia-b1-06", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "instrucoes",
-    "titulo": "住民票の取り方", "titulo_pt": "Como tirar o certificado de residência", "lugar": "高知", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["部屋を借りるときや、仕事を始めるときに、「住民票を出してください」と言われることがあります。", "Para alugar um lugar ou começar num emprego, às vezes pedem: “Apresente o juuminhyou”."], ["住民票は、あなたがどこに住んでいるかを市が証明する紙です。", "É o papel em que a prefeitura atesta onde você mora."]] },
-      { "f": [["【取り方】", "COMO TIRAR"]] },
-      { "f": [["1番の窓口の横にある申請書を取ります。", "Pegue o formulário de pedido ao lado do guichê 1."], ["今日の日付、あなたの名前、住所、生まれた日を書きます。", "Escreva a data de hoje, seu nome, endereço e data de nascimento."], ["何に使うかも、簡単に書いてください。", "Diga também, em poucas palavras, para que vai usar."], ["番号の札を取って、呼ばれるまで待ちます。", "Pegue uma senha e espere ser chamado."], ["本人だと分かるカードを見せて、300円払います。", "Mostre um documento com foto e pague 300 ienes."]] },
-      { "f": [["【気をつけること】", "ATENÇÃO"]] },
-      { "f": [["家族の分も必要な場合は、最初にそう書いてください。", "Se precisar incluir a família, deixe isso escrito desde o início."], ["後からは足せないので、もう一度300円かかってしまいます。", "Não dá para acrescentar depois, e você acaba pagando 300 ienes de novo."], ["昼の12時から1時は窓口が少なくなるので、時間がかかるようです。", "Do meio-dia à uma há menos guichês abertos, e parece que demora."]] },
-      { "f": [["住所の番地は、省略しないで書きましょう。", "Escreva o número do endereço sem abreviar."], ["漢字が分からないときは、ひらがなで書いてもかまいません。", "Se não souber o kanji, pode escrever em hiragana."]] },
-      { "f": [["なお、いちばん多い間違いは、漢字でも住所でもありません。", "Aliás, o erro mais comum não é de kanji nem de endereço."], ["「生まれた日」のところに、今日の日付を書く人がとても多いのです。", "É muita gente escrevendo a data de hoje em “data de nascimento”."], ["窓口の人は、毎日のように、ひげのある赤ちゃんに会っているそうです。", "Dizem que os atendentes recebem quase todo dia um recém-nascido de barba."]] }
-    ],
-    "palavras": [{ "t": "住民票", "pt": "certidão de residência" }, { "t": "証明する", "pt": "atesta" }, { "t": "申請書", "pt": "formulário" }, { "t": "札", "pt": "senha" }, { "t": "番地", "pt": "número da quadra" }, { "t": "省略しない", "pt": "sem abreviar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "この文章は何を説明していますか。", "o": ["部屋を借りる前の見学の仕方", "住民票をもらう手順", "市役所の仕事に申し込む方法"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "家族の分を後から足したいと言うと、どうなりますか。", "o": ["無料で足してもらえる", "次の日まで待たされる", "もう一度お金を払う"], "c": 2, "onde": 10 },
-      { "tipo": "conclusao", "q": "「ひげのある赤ちゃん」とは、どんな人のことですか。", "o": ["書類の上で今日生まれたことになる大人", "子どもの住民票を取りに来た父親", "字がまだ上手に書けない大人"], "c": 0, "onde": 15 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "尾道の坂の町で、陽子さんは10年の間に古い家を3軒直してきた。",
+      "Nas ladeiras de Onomichi, Yoko já reformou três casas antigas em dez anos."
+     ]
     ]
-  },
-  {
-    "id": "burocracia-b1-07", "nivel": "B1", "tema": "casa", "capacidade": "burocracia", "genero": "noticia",
-    "titulo": "空き家の最初の借り手", "titulo_pt": "O primeiro inquilino da casa vazia", "lugar": "尾道", "nomes": ["誠"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["尾道市で今年の春から、古い空き家を安く貸す新しい制度が始まった。", "Nesta primavera, começou em Onomichi um novo programa que aluga casas antigas vazias a preço baixo."], ["借りる人が自分で直す代わりに、家賃は月1万円からだ。", "Em troca de o próprio inquilino reformar, o aluguel parte de 10.000 ienes por mês."], ["敷金と礼金はいらない。", "Não há depósito nem luvas."]] },
-      { "f": [["ただし、条件がある。", "Mas há condições."], ["5年以上住むこと、町内会に入ること、そして契約の前に家の状態を自分の目で確かめることだ。", "Morar pelo menos cinco anos, entrar na associação de moradores e ver o estado da casa com os próprios olhos antes de assinar."]] },
-      { "f": [["最初の借り手に決まったのは、大阪から来た会社員の誠さん（34）だ。", "O primeiro inquilino escolhido foi Makoto, 34 anos, funcionário de uma empresa, vindo de Osaka."], ["坂の途中にある小さな家で、屋根には穴があり、庭は草だらけだった。", "É uma casinha no meio da ladeira, com o telhado furado e o quintal tomado de mato."], ["それでも誠さんは、見学したその日に申し込んだという。", "Mesmo assim, conta-se que ele se inscreveu no mesmo dia da visita."]] },
-      { "f": [["市の担当者は理由が分からなかったが、契約の日に初めて知った。", "O responsável na prefeitura não entendia o motivo e só ficou sabendo no dia da assinatura."], ["その家は、誠さんの祖父が住んでいた家だったのだ。", "A casa tinha sido do avô de Makoto."]] },
-      { "f": [["祖父が亡くなった後、家は売られ、長い間空き家になっていた。", "Depois que o avô morreu, a casa foi vendida e ficou muito tempo desocupada."], ["台所の柱には、背を測った線がまだ残っている。", "Na coluna da cozinha ainda estão os riscos que mediam a altura."], ["いちばん下の線の横には、「まこと3さい」と書いてある。", "Ao lado do mais baixo está escrito “Makoto, 3 anos”."]] },
-      { "f": [["誠さんは「直す場所が多すぎて大変です。でも、あの柱だけは触りません」と話している。", "Makoto diz: “Tem coisa demais para consertar, é puxado. Mas naquela coluna eu não mexo”."]] }
-    ],
-    "palavras": [{ "t": "空き家", "pt": "casa vazia" }, { "t": "制度", "pt": "programa" }, { "t": "条件", "pt": "condição" }, { "t": "町内会", "pt": "associação de bairro" }, { "t": "担当者", "pt": "responsável" }, { "t": "柱", "pt": "coluna de madeira" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "このニュースは何を伝えていますか。", "o": ["坂の道が直されること", "空き家を貸す制度の最初の利用者", "大阪の会社が尾道に移ること"], "c": 1, "onde": 5 },
-      { "tipo": "detalhe", "q": "条件に入っていないものはどれですか。", "o": ["5年以上住むこと", "町内会に入ること", "尾道で働くこと"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "誠さんがすぐに申し込んだのはなぜだと考えられますか。", "o": ["子どものころの思い出がある家だから", "屋根を直す仕事をしているから", "家賃がただになるから"], "c": 0, "onde": 9 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "これから古い家を買いたい人に、アドバイスをお願いします。",
+      "Que conselho você daria a quem quer comprar uma casa velha?"
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-01", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "dialogo",
-    "titulo": "天井の足音", "titulo_pt": "Passos no teto", "lugar": "横浜", "nomes": ["奈々", "真由美"],
-    "vozes": { "奈々": "f", "真由美": "f" },
-    "paragrafos": [
-      { "q": "奈々", "f": [["ねえ、相談があるんだけど。", "Olha, preciso de um conselho."], ["夜中の2時ごろ、上の部屋から足音がするの。", "Lá pelas duas da madrugada, ouço passos no apartamento de cima."], ["思い切って、直接言いに行こうかな。", "Será que eu tomo coragem e vou lá reclamar?"]] },
-      { "q": "真由美", "f": [["直接はやめたほうがいいよ。", "Melhor não ir direto, não."], ["けんかになったら、後で住みにくくなるから。", "Se der briga, depois fica ruim de morar ali."], ["まず管理人さんに話してみたら？", "Que tal falar primeiro com o zelador?"]] },
-      { "f": [["二日後、奈々さんから電話があった。", "Dois dias depois, Nana ligou."]] },
-      { "q": "奈々", "f": [["管理人さんに話したよ。", "Falei com o zelador."], ["そうしたら、上の部屋は去年からずっと空いているんだって。", "E ele disse que o apartamento de cima está vazio desde o ano passado."], ["かぎを開けて一緒に中を見せてもらったけど、本当に何もなかった。", "Ele abriu a porta, olhamos lá dentro juntos, e não havia nada mesmo."]] },
-      { "q": "真由美", "f": [["えっ。", "Hã?"], ["じゃあ、誰が歩いているの？", "Então quem é que está andando?"]] },
-      { "q": "奈々", "f": [["天井裏に何かいるらしいの。", "Parece que tem alguma coisa no forro."], ["ハクビシンかもしれないって。", "Ele acha que pode ser uma civeta."]] },
-      { "q": "真由美", "f": [["それなら、自分で追い出そうとしないほうがいいよ。", "Nesse caso, é melhor não tentar expulsar sozinha."], ["勝手に捕まえてはいけないから、市役所に相談して。", "Não pode capturar por conta própria; procure a prefeitura."]] },
-      { "q": "奈々", "f": [["分かった、明日電話する。", "Tá, amanhã eu ligo."]] },
-      { "q": "真由美", "f": [["今夜はどうするの？", "E hoje à noite, o que você vai fazer?"]] },
-      { "q": "奈々", "f": [["それで、もう一つ相談なんだけど……今夜、泊まってもいい？", "Então, é esse o outro conselho… posso dormir aí hoje?"]] }
-    ],
-    "palavras": [{ "t": "足音", "pt": "passos" }, { "t": "思い切って", "pt": "tomando coragem" }, { "t": "天井裏", "pt": "forro" }, { "t": "ハクビシン", "pt": "civeta" }, { "t": "追い出そう", "pt": "expulsar" }, { "t": "泊まって", "pt": "dormir na casa" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "奈々さんの悩みは何ですか。", "o": ["隣の人とのけんか", "夜中に聞こえる音", "管理人の態度"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "真由美さんは最初に何を勧めましたか。", "o": ["市役所に行くこと", "上の人に直接言うこと", "管理人に話すこと"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "奈々さんが泊まりたいと言うのはなぜだと考えられますか。", "o": ["今夜も動物がいる部屋で寝るのが怖いから", "部屋の工事が今夜始まるから", "管理人にそうしろと言われたから"], "c": 0, "onde": 12 }
+   },
+   {
+    "q": "陽子",
+    "f": [
+     [
+      "決める前に、雨の日に見に行ったほうがいいですよ。",
+      "Antes de decidir, vá vê-la num dia de chuva."
+     ],
+     [
+      "晴れた日の家は、みんないい顔をしていますから。",
+      "Em dia de sol, toda casa faz boa cara."
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-02", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "dialogo",
-    "titulo": "部長の片づけ相談", "titulo_pt": "O chefe quer arrumar a casa", "lugar": "仙台", "nomes": ["琴音"],
-    "vozes": { "部長": "m", "琴音": "f" },
-    "paragrafos": [
-      { "q": "部長", "f": [["ちょっと、仕事じゃない話をしてもいいかな。", "Posso falar de um assunto que não é trabalho?"], ["君の机はいつもきれいだから、教えてほしいんだ。", "Sua mesa está sempre em ordem, então queria umas dicas."], ["うちの部屋が片づかなくて、困っていてね。", "Não consigo arrumar um quarto lá de casa e estou apanhando."]] },
-      { "q": "琴音", "f": [["私でよければ。", "Se eu puder ajudar."], ["全部を一度にやろうとしないほうがいいと思います。", "Acho melhor não tentar fazer tudo de uma vez."], ["まず、引き出し一つから始めるのはいかがですか。", "Que tal começar por uma única gaveta?"]] },
-      { "q": "部長", "f": [["なるほど。", "Faz sentido."], ["でも、何を捨てればいいのか分からないんだよ。", "Mas é que eu não sei o que jogar fora."]] },
-      { "q": "琴音", "f": [["1年間一度も使わなかった物は、手放してもいいと言われています。", "Dizem que o que não foi usado nem uma vez em um ano pode ir embora."]] },
-      { "q": "部長", "f": [["1年使わなかった物か。", "Um ano sem usar, é?"], ["分かりやすいね。", "Fácil de entender."], ["妻の着物なんか、まさにそれだ。", "Os quimonos da minha mulher são exatamente isso."]] },
-      { "q": "琴音", "f": [["あの、ご自分の物だけにされたほうがいいですよ。", "Olha, é melhor o senhor mexer só nas suas coisas."], ["奥様の物を勝手に捨てると、大変なことになりますから。", "Se jogar fora as coisas da sua esposa sem perguntar, vai dar um problemão."]] },
-      { "q": "部長", "f": [["私の物……。", "Coisas minhas…"]] },
-      { "q": "琴音", "f": [["たとえば、部屋に置いてある大きい物は何ですか。", "Por exemplo, o que há de grande nesse quarto?"]] },
-      { "q": "部長", "f": [["ゴルフの道具かな。", "Meus tacos de golfe, acho."]] },
-      { "q": "琴音", "f": [["最後に使われたのはいつですか。", "Quando o senhor usou pela última vez?"]] },
-      { "q": "部長", "f": [["……3年前だ。", "… Três anos atrás."], ["ねえ、その1年という決まりは、やっぱり少し短くないかな。", "Escuta, essa regra de um ano não é meio curta, não?"]] }
-    ],
-    "palavras": [{ "t": "部屋が片づかなくて", "pt": "quarto que não se arruma" }, { "t": "手放して", "pt": "se desfazer" }, { "t": "着物", "pt": "quimono" }, { "t": "奥様", "pt": "sua esposa" }, { "t": "道具", "pt": "equipamento" }, { "t": "決まり", "pt": "regra" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "部長は琴音さんに何を相談していますか。", "o": ["仕事の机の場所", "家の部屋の片づけ方", "妻への贈り物"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "琴音さんが最初に勧めたことは何ですか。", "o": ["全部の物を一度に出すこと", "着物を人にあげること", "引き出し一つから始めること"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "部長が「短くないかな」と言うのはなぜですか。", "o": ["その決まりだと自分のゴルフの道具を捨てることになるから", "仕事が忙しくて片づける時間がないから", "妻が着物を毎年着ているから"], "c": 0, "onde": 18 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "ほかには何かありますか。",
+      "Mais alguma coisa?"
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-03", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "relato",
-    "titulo": "窓のしずく", "titulo_pt": "As gotas na janela", "lugar": "松本", "nomes": ["千夏"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["松本で初めての冬を迎えた千夏さんは、毎朝窓がぬれているのに気がついた。", "No primeiro inverno em Matsumoto, Chinatsu reparou que a janela amanhecia molhada."], ["1月になると、カーテンの下に黒いかびが出てきた。", "Em janeiro, apareceu um mofo preto na barra da cortina."]] },
-      { "f": [["心配になって、実家の父に電話した。", "Preocupada, ligou para o pai."], ["父は自信がありそうに言った。", "O pai falou cheio de segurança."], ["「毎朝、窓を全部開けたほうがいい。1時間ぐらいな」", "“Melhor abrir todas as janelas toda manhã. Uma horinha.”"]] },
-      { "f": [["外はマイナス5度だった。", "Lá fora fazia cinco graus abaixo de zero."], ["それでも千夏さんは、コートを着たまま朝ご飯を食べた。", "Mesmo assim, Chinatsu tomou café de casaco."], ["かびは少し減ったが、今度はかぜをひきそうになった。", "O mofo diminuiu um pouco, mas agora era ela que quase pegava um resfriado."]] },
-      { "f": [["ある朝、ゴミを出しに行くと、下の階の女の人に声をかけられた。", "Certa manhã, ao pôr o lixo, a moradora do andar de baixo puxou conversa."], ["「毎朝、窓を開けっ放しにしているでしょう。", "“Você deixa a janela escancarada toda manhã, né?"], ["寒くないの？」", "Não sente frio?”"]] },
-      { "f": [["事情を話すと、その人は笑った。", "Quando ouviu a história, a mulher riu."], ["「長く開けなくていいのよ。", "“Não precisa deixar aberta tanto tempo."], ["2か所の窓を5分だけ開けて、風を通すの。", "Abra duas janelas só cinco minutos, para o ar atravessar."], ["あとは夜、ぬれた所をふいておくといいわ」", "E à noite é bom passar um pano onde estiver molhado.”"]] },
-      { "f": [["言われたとおりにすると、部屋はあまり寒くならず、かびも出なくなった。", "Ela fez assim: o apartamento quase não esfriou e o mofo sumiu."]] },
-      { "f": [["千夏さんが父に報告すると、父は少し黙ってから言った。", "Quando contou ao pai, ele ficou um instante calado e disse:"], ["「うん、次はそれを教えようと思っていたんだ」", "“Pois é, essa era justamente a próxima que eu ia te ensinar.”"]] }
-    ],
-    "palavras": [{ "t": "かび", "pt": "mofo" }, { "t": "自信", "pt": "segurança" }, { "t": "開けっ放し", "pt": "escancarada" }, { "t": "事情", "pt": "a situação" }, { "t": "風を通す", "pt": "arejar" }, { "t": "報告する", "pt": "contar" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "千夏さんは何に困っていましたか。", "o": ["下の階の人の声", "窓の水と黒いかび", "壊れた暖房"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "下の階の人は窓をどうするように言いましたか。", "o": ["1時間全部開ける", "ずっと閉めておく", "2か所を5分開ける"], "c": 2, "onde": 13 },
-      { "tipo": "conclusao", "q": "父の最後の言葉からどんなことが感じられますか。", "o": ["自分が知らなかったと認めたくない", "娘の話を最後まで聞いていない", "下の階の人を昔から知っている"], "c": 0, "onde": 17 }
+   },
+   {
+    "q": "陽子",
+    "f": [
+     [
+      "全部を新しくしようと思わないことですね。",
+      "Não queira deixar tudo novo."
+     ],
+     [
+      "屋根と水道にはお金をかける。",
+      "Gaste com telhado e encanamento."
+     ],
+     [
+      "壁の色なんか、住みながら考えればいいんです。",
+      "Cor de parede a gente resolve morando."
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-04", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "relato",
-    "titulo": "台風の前の日", "titulo_pt": "A véspera do tufão", "lugar": "高知", "nomes": ["清", "陸"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["台風が来る前の日、清さんは朝から孫の陸に指示を出していた。", "Na véspera do tufão, desde cedo Kiyoshi dava ordens ao neto, Riku."], ["「植木は全部、家の中に入れたほうがいい。風で飛んだら、人に当たるぞ」", "“Melhor pôr todos os vasos para dentro. Se o vento levar, acerta alguém.”"]] },
-      { "f": [["「風呂に水をためておけ。水が止まると、トイレが使えなくなる」", "“Deixe a banheira cheia. Se cortarem a água, ninguém usa a privada.”"], ["「携帯は今のうちに充電しておくといい」", "“E é bom carregar o celular enquanto dá.”"]] },
-      { "f": [["東京の大学に通っている陸は、大げさだと思った。", "Riku, que faz faculdade em Tóquio, achou exagero."], ["コンビニは近いし、空もまだ明るい。", "A loja de conveniência é pertinho e o céu ainda estava claro."], ["それでも、言われたとおりに全部やった。", "Mesmo assim, fez tudo o que o avô mandou."]] },
-      { "f": [["夜9時、風が急に強くなって、町中の電気が消えた。", "Às nove da noite, o vento ficou forte de repente e a luz do bairro inteiro apagou."], ["しばらくすると、水道も止まってしまった。", "Pouco depois, a água também parou."]] },
-      { "f": [["風呂の水を見て、清さんは満足そうにうなずいた。", "Olhando a banheira, Kiyoshi balançou a cabeça, satisfeito."], ["「ほら、年寄りの言うことは聞くものだ」", "“Viu? Ouvir os mais velhos vale a pena.”"]] },
-      { "f": [["それから、たんすの引き出しを開けて、懐中電灯を出した。", "Depois abriu a gaveta da cômoda e tirou a lanterna."], ["ボタンを何回押しても、つかない。", "Apertou o botão várias vezes, e nada."], ["電池が入っていなかったのだ。", "Estava sem pilhas."]] },
-      { "f": [["暗い部屋で、清さんは小さい声で言った。", "No quarto escuro, Kiyoshi disse baixinho:"], ["「陸、その携帯の明かり、ちょっと貸してくれんか」", "“Riku, me empresta um pouco essa luzinha do seu celular?”"]] }
-    ],
-    "palavras": [{ "t": "台風", "pt": "tufão" }, { "t": "指示", "pt": "ordens" }, { "t": "大げさ", "pt": "exagero" }, { "t": "懐中電灯", "pt": "lanterna" }, { "t": "電池", "pt": "pilha" }, { "t": "明かり", "pt": "luz" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "清さんと陸さんは何をしていますか。", "o": ["大学の引っ越しの準備", "台風に備える準備", "コンビニへの買い物"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "風呂に水をためるのはなぜですか。", "o": ["飲み水にするため", "火事のときに使うため", "断水してもトイレが使えるように"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "最後に清さんの声が小さくなったのはなぜですか。", "o": ["自分の準備が足りなかったと分かったから", "台風の音が怖くなったから", "陸が眠っていたから"], "c": 0, "onde": 13 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "自分で直すのは難しくありませんか。",
+      "Reformar por conta própria não é difícil?"
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-05", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "mensagem",
-    "titulo": "冬を越すための返事", "titulo_pt": "Resposta: como atravessar o inverno", "lugar": "函館", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["メール、読みました。", "Li o seu e-mail."], ["函館の冬が心配なんですね。", "Então o inverno de Hakodate está te preocupando."], ["3年住んだ先輩として、いくつか書いておきます。", "Como veterana de três anos, deixo aqui umas dicas."]] },
-      { "f": [["まず、靴は底がすべりにくいものを買ったほうがいいです。", "Primeiro, é melhor comprar um calçado com sola que não escorregue."], ["おしゃれな靴で坂を歩くと、駅に着く前に3回は転びます。", "Se descer a ladeira de sapato bonito, você cai umas três vezes antes da estação."]] },
-      { "f": [["次に、部屋は出かける30分前に暖かくなるように、タイマーをかけておくと楽です。", "Depois, ajuda muito programar o aquecedor para o quarto estar quente meia hora antes de você sair."]] },
-      { "f": [["そして、いちばん大事なのは「水抜き」です。", "E o mais importante é o “mizunuki”, esvaziar o encanamento."], ["寒い夜や、何日か家を空けるときは、水道の水を必ず抜いてください。", "Em noites geladas, ou se for passar uns dias fora, esvazie o encanamento sem falta."], ["忘れると、管の中で水が凍って、朝、何も出なくなります。", "Se esquecer, a água congela dentro do cano e de manhã não sai nada."], ["管が割れてしまうこともあります。", "O cano pode até rachar."]] },
-      { "f": [["やり方は、引っ越した日に管理会社の人に聞いておくといいですよ。", "O jeito de fazer, pergunte ao pessoal da administradora no dia da mudança."], ["分かったふりをしないで、目の前でやってもらってください。", "Não finja que entendeu: peça que façam na sua frente."]] },
-      { "f": [["最後に、凍った管にいきなり熱いお湯をかけるのはやめてください。", "Por último, nunca jogue água fervendo de uma vez num cano congelado."], ["なぜ私がそんなことまで知っているのかは、聞かないでください。", "E não me pergunte como é que eu sei até isso."]] }
-    ],
-    "palavras": [{ "t": "先輩", "pt": "veterana" }, { "t": "転びます", "pt": "cai" }, { "t": "水抜き", "pt": "esvaziar o cano" }, { "t": "凍って", "pt": "congela" }, { "t": "割れて", "pt": "rachar" }, { "t": "ふり", "pt": "fingimento" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "このメールは何のために書かれましたか。", "o": ["函館への旅行に誘うため", "寒い季節の暮らし方を教えるため", "壊れた水道の修理を頼むため"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "水を抜かなければならないのはいつですか。", "o": ["毎朝出かける前", "雨が長く続くとき", "寒い夜や家を空けるとき"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "最後の一文から何が考えられますか。", "o": ["書いた人は同じ失敗をしたことがある", "書いた人は水道の会社で働いている", "読む人はもう管を壊してしまった"], "c": 0, "onde": 13 }
+   },
+   {
+    "q": "陽子",
+    "f": [
+     [
+      "できそうに見えても、電気の工事は必ず専門の人に頼んでください。",
+      "Mesmo que pareça fácil, a parte elétrica tem de ser com profissional."
+     ],
+     [
+      "資格がないと、やってはいけないことがあるんです。",
+      "Há coisas que sem licença não se pode fazer."
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-06", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "instrucoes",
-    "titulo": "引っ越しのあいさつのコツ", "titulo_pt": "Dicas para se apresentar aos vizinhos", "lugar": "川越", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["新しく町に来た方から「あいさつは必要ですか」とよく聞かれるので、まとめてみました。", "Quem chega ao bairro costuma perguntar se precisa se apresentar, então juntei algumas dicas."]] },
-      { "f": [["・できれば、引っ越しの前の日か当日に行くといいでしょう。", "Se der, vá na véspera ou no próprio dia da mudança."], ["うるさくなることを先に謝っておくと、後が楽です。", "Pedir desculpa antes pelo barulho facilita a vida depois."]] },
-      { "f": [["・品物は500円から1,000円ぐらいのもので十分です。", "Um presentinho de 500 a 1.000 ienes já está ótimo."], ["タオルや洗剤など、使えばなくなる物や、何枚あっても困らない物がいいようです。", "Toalha ou sabão, coisas que acabam ou que nunca são demais, parecem cair bem."]] },
-      { "f": [["・食事の時間と、朝早い時間は避けましょう。", "Evite a hora das refeições e o começo da manhã."]] },
-      { "f": [["・留守の場合は、時間を変えて、もう一度行ってみてください。", "Se não houver ninguém, tente de novo em outro horário."], ["それでも会えなければ、手紙を書いてポストに入れておけば大丈夫です。", "Se ainda assim não encontrar, basta deixar um bilhete na caixa de correio."]] },
-      { "f": [["・ただし、一人暮らしの女性は、無理にあいさつをしなくてもかまいません。", "Mas mulher que mora sozinha não precisa fazer questão de se apresentar."], ["一人で住んでいることを、知らせないほうが安全な場合もあります。", "Às vezes é mais seguro não deixar que saibam."]] },
-      { "f": [["いろいろ書きましたが、実は私も、右隣の方の顔をまだ知りません。", "Escrevi tudo isso, mas confesso que até hoje não conheço a cara do vizinho da direita."], ["引っ越して6年になります。", "E já faz seis anos que me mudei para cá."]] }
-    ],
-    "palavras": [{ "t": "当日", "pt": "no próprio dia" }, { "t": "品物", "pt": "presentinho" }, { "t": "洗剤", "pt": "sabão" }, { "t": "避けましょう", "pt": "evite" }, { "t": "留守", "pt": "ninguém em casa" }, { "t": "一人暮らし", "pt": "morar sozinho" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "この文章は何についての助言ですか。", "o": ["町内会の入り方", "近所へのあいさつの仕方", "引っ越しの会社の選び方"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "相手が留守で二回とも会えないときは、どうすればいいですか。", "o": ["品物をドアの前に置く", "朝早くもう一度行く", "手紙をポストに入れる"], "c": 2, "onde": 7 },
-      { "tipo": "conclusao", "q": "最後の部分はどんなことを表していますか。", "o": ["書いた人自身も全部はできていない", "右隣には誰も住んでいない", "書いた人は最近引っ越してきた"], "c": 0, "onde": 10 }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "最後に、いちばん大切なことは何でしょう。",
+      "Para terminar, o que é o mais importante?"
+     ]
     ]
-  },
-  {
-    "id": "conselhos-b1-07", "nivel": "B1", "tema": "casa", "capacidade": "conselhos", "genero": "entrevista",
-    "titulo": "古い家を直したい人へ", "titulo_pt": "Para quem quer reformar casa velha", "lugar": "尾道", "nomes": ["陽子"],
-    "vozes": { "記者": "m", "陽子": "f" },
-    "paragrafos": [
-      { "f": [["尾道の坂の町で、陽子さんは10年の間に古い家を3軒直してきた。", "Nas ladeiras de Onomichi, Yoko já reformou três casas antigas em dez anos."]] },
-      { "q": "記者", "f": [["これから古い家を買いたい人に、アドバイスをお願いします。", "Que conselho você daria a quem quer comprar uma casa velha?"]] },
-      { "q": "陽子", "f": [["決める前に、雨の日に見に行ったほうがいいですよ。", "Antes de decidir, vá vê-la num dia de chuva."], ["晴れた日の家は、みんないい顔をしていますから。", "Em dia de sol, toda casa faz boa cara."]] },
-      { "q": "記者", "f": [["ほかには何かありますか。", "Mais alguma coisa?"]] },
-      { "q": "陽子", "f": [["全部を新しくしようと思わないことですね。", "Não queira deixar tudo novo."], ["屋根と水道にはお金をかける。", "Gaste com telhado e encanamento."], ["壁の色なんか、住みながら考えればいいんです。", "Cor de parede a gente resolve morando."]] },
-      { "q": "記者", "f": [["自分で直すのは難しくありませんか。", "Reformar por conta própria não é difícil?"]] },
-      { "q": "陽子", "f": [["できそうに見えても、電気の工事は必ず専門の人に頼んでください。", "Mesmo que pareça fácil, a parte elétrica tem de ser com profissional."], ["資格がないと、やってはいけないことがあるんです。", "Há coisas que sem licença não se pode fazer."]] },
-      { "q": "記者", "f": [["最後に、いちばん大切なことは何でしょう。", "Para terminar, o que é o mais importante?"]] },
-      { "q": "陽子", "f": [["友だちを作っておくことです。", "Arrumar amigos antes."]] },
-      { "q": "記者", "f": [["地域の人と仲良くする、ということですか。", "No sentido de se dar bem com a vizinhança?"]] },
-      { "q": "陽子", "f": [["それもありますけど、この町は車が入れない道が多いでしょう。", "Também, mas aqui está cheio de rua onde carro não entra, não é?"], ["冷蔵庫を背負って階段を上ってくれる友だちを、先に見つけたほうがいいですよ。", "É melhor achar primeiro um amigo que suba a escadaria com a sua geladeira nas costas."]] }
-    ],
-    "palavras": [{ "t": "3軒", "pt": "três casas" }, { "t": "工事", "pt": "obra" }, { "t": "専門の人", "pt": "profissional" }, { "t": "資格", "pt": "licença" }, { "t": "地域", "pt": "região" }, { "t": "背負って", "pt": "carregar nas costas" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "記者は陽子さんに何を聞いていますか。", "o": ["尾道の観光の名所", "古い家を手に入れて直すときの助言", "引っ越しの会社の仕事"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "家を見に行くなら、どんな日がいいと言っていますか。", "o": ["晴れた日", "雪の日", "雨の日"], "c": 2, "onde": 2 },
-      { "tipo": "conclusao", "q": "陽子さんが友だちを勧める大きな理由は何ですか。", "o": ["坂と階段の町では重い物を人が運ぶしかないから", "友だちがいれば電気の工事を頼めるから", "古い家は一人で住むと寂しいから"], "c": 0, "onde": 15 }
+   },
+   {
+    "q": "陽子",
+    "f": [
+     [
+      "友だちを作っておくことです。",
+      "Arrumar amigos antes."
+     ]
     ]
-  }
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "地域の人と仲良くする、ということですか。",
+      "No sentido de se dar bem com a vizinhança?"
+     ]
+    ]
+   },
+   {
+    "q": "陽子",
+    "f": [
+     [
+      "それもありますけど、この町は車が入れない道が多いでしょう。",
+      "Também, mas aqui está cheio de rua onde carro não entra, não é?"
+     ],
+     [
+      "冷蔵庫を背負って階段を上ってくれる友だちを、先に見つけたほうがいいですよ。",
+      "É melhor achar primeiro um amigo que suba a escadaria com a sua geladeira nas costas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "3軒",
+    "pt": "três casas"
+   },
+   {
+    "t": "工事",
+    "pt": "obra"
+   },
+   {
+    "t": "専門の人",
+    "pt": "profissional"
+   },
+   {
+    "t": "資格",
+    "pt": "licença"
+   },
+   {
+    "t": "地域",
+    "pt": "região"
+   },
+   {
+    "t": "背負って",
+    "pt": "carregar nas costas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "記者は陽子さんに何を聞いていますか。",
+    "o": [
+     "尾道の観光の名所",
+     "古い家を手に入れて直すときの助言",
+     "引っ越しの会社の仕事"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "家を見に行くなら、どんな日がいいと言っていますか。",
+    "o": [
+     "晴れた日",
+     "雪の日",
+     "雨の日"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "陽子さんが友だちを勧める大きな理由は何ですか。",
+    "o": [
+     "坂と階段の町では重い物を人が運ぶしかないから",
+     "友だちがいれば電気の工事を頼めるから",
+     "古い家は一人で住むと寂しいから"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ }
 ]

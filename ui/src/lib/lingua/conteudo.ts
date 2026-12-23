@@ -42,6 +42,14 @@ export interface ModosEscolha { ouveAntes?: boolean; fixas?: boolean }
 export interface ModosMontar { inicio?: string; verbo?: string; destaca?: string[] }
 /** duplo: com `lema` ("der Tisch"), pergunta primeiro o papel da palavra (o2) e depois o artigo (o) */
 export interface ModosDuplo { lema?: string }
+/** japonês. `figura`: o desenho a contar ([gato, 3]); `semLeitura`: palavras sem a leitura em cima até a resposta; `cortes`: a frase cortada à mão, onde o analisador erra */
+export interface ModosJapones { figura?: [string, number]; semLeitura?: string[]; cortes?: Record<string, string> }
+/** pares, no japonês: os tempos de cada palavra (た・べ・る) e o que ela quer dizer */
+export interface TemposPares { tempos?: Record<string, string[]>; sentidos?: Record<string, string> }
+/** escrita: uma letra (kana) ou um kanji dentro de uma palavra. `a` é a gravação da palavra; `as`, a da letra sozinha; `af`, a da frase */
+export interface ItemEscrita extends ModosJapones { id: string; nivel?: Nivel; motor: "escrita"; grupo: string; sinal: string; som: string; tracos: string[]; palavra: { t: string; pt: string; k?: string; corte?: string }; pt: string; a?: string; as?: string; af?: string;
+  /** kana: o que se vê e se ouve quando a letra não tem som sozinha (っ em きって) */ mostra?: string; /** as que se confundem com ela, com a leitura */ confunde?: [string, string][]; dica?: string;
+  /** kanji */ sentido?: string; sentidos?: string[]; leituras?: string[]; f?: string; fpt?: string; partes?: string[]; certa?: number; outra?: { t: string; corte: string; pt: string } }
 export interface Pratica { contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; sistema: { transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }; perguntas: Pergunta[]; ditado: FraseDitado[]; capacidades: Capacidade[]; proprios: Proprio[] }
 export interface Sentido { classe: string; genero?: string; pt: string[]; via?: string; defs?: string[]; certo?: 1; /** só no inglês: a tradução com o sentido dela, da tabela do Wiktionary */ trad?: [string, string][] }
 export interface Verbete { t?: string; leitura?: string; ipa: string | null; /** verbete raro com a grafia de uma flexão comum: cede a vez à palavra de origem */ depois?: 1; sentidos: Sentido[] }

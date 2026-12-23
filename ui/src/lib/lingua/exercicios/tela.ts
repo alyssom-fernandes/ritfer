@@ -12,8 +12,8 @@ export interface PropsTela<T> {
   rotulo: string;
   /** mostra a tradução antes da resposta (senão, só a pedido) */
   verPt?: boolean;
-  /** `sozinho`: tocou sem ninguém pedir; se não der, não avisa */
-  ouvir: (chave: string | undefined, texto: string, sozinho?: boolean) => Promise<void>;
+  /** `sozinho`: tocou sem ninguém pedir; se não der, não avisa. Devolve se tocou */
+  ouvir: (chave: string | undefined, texto: string, sozinho?: boolean) => Promise<boolean>;
   aoResponder: (r: RespostaTela) => void;
   seguir: () => void;
 }

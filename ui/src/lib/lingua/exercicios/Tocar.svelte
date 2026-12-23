@@ -25,7 +25,7 @@
   const tag = $derived((LINGUAS[ap.l] ?? lingua.ficha).tag);
   const limpa = (n: number) => partes[n].t.replace(/[\s.,;:!?…]+$/u, "");
   const nome = (n: number) => (x.vaos ? `${limpa(n)}${partes[n + 1].espaco ? " " : "|"}${limpa(n + 1)}` : x.partes[n].trim());
-  const escrito = (l: number[]) => [...l].sort((a, b) => a - b).map(nome).join(" · ");
+  const escrito = (l: number[]) => [...l].sort((a, b) => a - b).map(nome).join(", ");
   const sobras = $derived(marcadas.filter((n) => !x.certas.includes(n) && !livres.includes(n)));
   const faltou = $derived(x.certas.filter((n) => !marcadas.includes(n)).length), sobrou = $derived(sobras.length), ok = $derived(!faltou && !sobrou);
   /** no verso, as palavras ligadas não se separam na quebra de linha; a palavra comprida quebra entre as partes */

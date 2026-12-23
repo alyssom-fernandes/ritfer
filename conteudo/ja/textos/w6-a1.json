@@ -1,18 +1,2526 @@
 [
-{"id":"nao-entendi-a1-01","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"dialogo","titulo":"袋はよかね","titulo_pt":"Sacolinha, não?","lugar":"長崎","nomes":["孝"],"vozes":{"店の人":"f","孝":"m"},"paragrafos":[{"f":[["孝さんは長崎のお菓子屋にいます。","Takashi está numa doceria de Nagasaki."],["安いカステラの端を買います。","Ele vai levar as pontas de castella, que são baratas."]]},{"q":"店の人","f":[["袋はよかね？","Sacola, carece não?"]]},{"q":"孝","f":[["えっ？","Hã?"],["すみません、もういちどお願いします。","Desculpe, mais uma vez, por favor."]]},{"q":"店の人","f":[["袋は、よか？","Sacola, carece?"]]},{"q":"孝","f":[["「よか」は何ですか。","O que é “yoka”?"]]},{"q":"店の人","f":[["「いりません」も「いいです」も、よかです。","“Não precisa” e “está bom”, os dois são “yoka”."]]},{"q":"孝","f":[["じゃあ……袋は、よかです。","Então… a sacola, carece não."]]},{"f":[["お店の人は笑います。","A vendedora ri."],["そして、孝さんの手に、端をもう一つ置きます。","E põe na mão dele mais uma ponta."]]}],"palavras":[{"t":"端","pt":"ponta, apara"},{"t":"袋","pt":"sacola"},{"t":"店の人","pt":"vendedora"},{"t":"置きます","pt":"põe"}],"perguntas":[{"tipo":"assunto","q":"O que Takashi está fazendo?","o":["Comprando um doce","Pedindo um emprego","Vendendo castella"],"c":0,"onde":1},{"tipo":"detalhe","q":"O que quer dizer “yoka” ali?","o":["“Obrigado” ou “volte sempre”","“Caro” ou “muito caro”","“Não precisa” ou “está bom”"],"c":2,"onde":7},{"tipo":"conclusao","q":"Como Takashi usa a palavra nova?","o":["Para pedir desconto","Para recusar a sacola","Para elogiar o doce"],"c":1,"onde":8}]},
-{"id":"nao-entendi-a1-02","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"dialogo","titulo":"市場の長い野菜","titulo_pt":"O legume comprido do mercado","lugar":"那覇","nomes":["咲"],"vozes":{"咲":"f","おばさん":"f"},"paragrafos":[{"f":[["那覇の市場には野菜がたくさんあります。","No mercado de Naha tem legume à beça."]]},{"q":"咲","f":[["すみません、これは何ですか。","Com licença, o que é isto?"]]},{"q":"おばさん","f":[["ナーベーラーさあ。","É nabera, ué."]]},{"q":"咲","f":[["もういちど、ゆっくりお願いします。","Mais uma vez, devagar, por favor."]]},{"q":"おばさん","f":[["ナー、ベー、ラー。","Na, be, ra."],["へちまです。","É bucha."]]},{"q":"咲","f":[["へちま？","Bucha?"],["お風呂のへちまですか。","A bucha do banho?"]]},{"q":"おばさん","f":[["同じへちまです。","É a mesma bucha."],["でも、若いへちまは食べます。","Mas a bucha nova se come."],["みそ味がおいしいですよ。","Com missô fica uma delícia."]]},{"f":[["咲さんは2本買います。","Saki compra duas."],["お風呂には持っていきません。","Para o banho ela não vai levar."]]}],"palavras":[{"t":"市場","pt":"mercado"},{"t":"野菜","pt":"legume"},{"t":"へちま","pt":"bucha"},{"t":"若い","pt":"nova, verde"},{"t":"味","pt":"sabor"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que as duas conversam?","o":["O preço do missô","Um legume desconhecido","O caminho do banho público"],"c":1,"onde":1},{"tipo":"detalhe","q":"Como se come a bucha, segundo a mulher?","o":["Fica boa com missô","Fica boa crua com sal","Fica boa com arroz doce"],"c":0,"onde":10},{"tipo":"conclusao","q":"O que Saki vai fazer com as buchas?","o":["Usar no banho","Dar à vendedora","Cozinhar"],"c":2,"onde":11}]},
-{"id":"nao-entendi-a1-03","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"dialogo","titulo":"ゆっくりのバス停","titulo_pt":"Devagar até demais","lugar":"日光","nomes":["弥生"],"vozes":{"弥生":"f","男の人":"m"},"paragrafos":[{"f":[["日光の駅の前です。","Em frente à estação de Nikko."],["弥生さんは湖へ行きたいです。","Yayoi quer ir ao lago."]]},{"q":"弥生","f":[["すみません、湖のバス停はどこですか。","Com licença, onde fica o ponto do ônibus para o lago?"]]},{"q":"男の人","f":[["あそこの2番だよ、もうすぐ出るよ。","É o 2 ali, já vai sair, hein."]]},{"q":"弥生","f":[["わかりません。","Não entendi."],["ゆっくりお願いします。","Devagar, por favor."]]},{"q":"男の人","f":[["あ、そ、こ、の。","A-li… na-que-le…"]]},{"q":"弥生","f":[["はい。","Sim."]]},{"q":"男の人","f":[["に、ば、ん、で、す。","Nú-me-ro… do-is."]]},{"f":[["そのとき、2番のバスが出ます。","Nessa hora, o ônibus do ponto 2 sai."]]},{"q":"男の人","f":[["つ、ぎ、は、40分あとです。","O pró-xi-mo… é da-qui a 40 minutos."]]},{"q":"弥生","f":[["それは速くお願いします！","Essa parte podia ter sido rápida!"]]}],"palavras":[{"t":"湖","pt":"lago"},{"t":"バス停","pt":"ponto de ônibus"},{"t":"もうすぐ","pt":"daqui a pouco"},{"t":"速く","pt":"rápido"}],"perguntas":[{"tipo":"assunto","q":"O que Yayoi procura?","o":["Um hotel no lago","A bilheteria do trem","O ponto do ônibus"],"c":2,"onde":2},{"tipo":"detalhe","q":"O que ela pede ao homem?","o":["Que escreva o número","Que fale devagar","Que a leve até lá"],"c":1,"onde":5},{"tipo":"conclusao","q":"Por que ela perde o ônibus?","o":["O homem explicou devagar demais","Ela foi ao ponto errado","O ônibus não parou para ela"],"c":0,"onde":9}]},
-{"id":"nao-entendi-a1-04","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"cena","titulo":"駅の放送","titulo_pt":"O aviso no alto-falante","lugar":"姫路","nomes":["直人"],"vozes":{"直人":"m","高校生":"f","駅の人":"m"},"paragrafos":[{"f":[["姫路駅のホームです。","Plataforma da estação de Himeji."],["放送があります。","Sai um aviso no alto-falante."],["「ザー、ピー、まもなく……ザー」。","“Chhh, piii, em instantes… chhh.”"]]},{"f":[["直人さんは全然わかりません。","Naoto não entende nada."],["となりの高校生に聞きます。","Ele pergunta à colegial ao lado."]]},{"q":"直人","f":[["すみません、今の放送は何ですか。","Com licença, o que foi esse aviso?"]]},{"q":"高校生","f":[["私もわかりません。","Eu também não entendi."]]},{"f":[["二人は駅の人のところへ行きます。","Os dois vão até o funcionário."]]},{"q":"直人","f":[["もういちど教えてください。","Pode nos dizer de novo, por favor?"],["電車は来ませんか。","O trem não vem?"]]},{"q":"駅の人","f":[["電車は来ます。","O trem vem, sim."],["あれはマイクのテストです。","Aquilo foi teste do microfone."],["意味はありません。","Não quer dizer nada."]]}],"palavras":[{"t":"放送","pt":"aviso de alto-falante"},{"t":"ホーム","pt":"plataforma"},{"t":"全然","pt":"nada, de jeito nenhum"},{"t":"高校生","pt":"colegial"}],"perguntas":[{"tipo":"assunto","q":"O que confunde Naoto?","o":["Um aviso cheio de chiado","Um mapa sem nomes","Um trem sem número"],"c":0,"onde":1},{"tipo":"detalhe","q":"A quem Naoto pergunta primeiro?","o":["Ao maquinista","A uma vendedora","A uma colegial"],"c":2,"onde":4},{"tipo":"conclusao","q":"O que era o aviso, afinal?","o":["Um atraso do trem","Um teste do microfone","Uma troca de plataforma"],"c":1,"onde":11}]},
-{"id":"nao-entendi-a1-05","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"relato","titulo":"梅は大きい","titulo_pt":"“Ameixa” é o grande","lugar":"帯広","nomes":["貴子"],"vozes":{"貴子":"f","店の人":"m"},"paragrafos":[{"f":[["貴子さんは帯広で豚丼の店に入ります。","Em Obihiro, Takako entra numa casa de butadon, arroz com porco."],["メニューに「松、竹、梅」があります。","No cardápio está escrito “pinho, bambu, ameixa”."]]},{"f":[["東京では、松がいちばん大きいです。","Em Tóquio, o pinho é o maior."],["貴子さんはあまりおなかがすいていません。","Takako não está com muita fome."]]},{"q":"貴子","f":[["梅をお願いします。","O ameixa, por favor."]]},{"q":"店の人","f":[["梅は肉が8枚です。","O ameixa vem com oito fatias de carne."]]},{"q":"貴子","f":[["えっ、すみません、もういちどお願いします。","Hã? Desculpe, pode repetir?"]]},{"q":"店の人","f":[["この店は、松が小さいです。","Aqui o pinho é o pequeno."],["梅がいちばん大きいです。","O ameixa é o maior."]]},{"q":"貴子","f":[["じゃあ、松を……。","Então o pinho…"]]},{"f":[["そのとき、大きい丼が来ます。","Nesse momento chega uma tigela enorme."],["貴子さんは、ゆっくりはしを持ちます。","Takako pega os palitinhos bem devagar."]]}],"palavras":[{"t":"豚丼","pt":"arroz com porco"},{"t":"松","pt":"pinho"},{"t":"梅","pt":"ameixa japonesa"},{"t":"枚","pt":"fatias"},{"t":"丼","pt":"tigela grande"}],"perguntas":[{"tipo":"assunto","q":"Onde Takako está?","o":["Num mercado de ameixas","Num restaurante de arroz com porco","Num curso de cozinha"],"c":1,"onde":0},{"tipo":"detalhe","q":"Qual é o maior prato naquela casa?","o":["O ameixa","O pinho","O bambu"],"c":0,"onde":8},{"tipo":"conclusao","q":"Por que ela pega os palitos devagar?","o":["Os palitos são novos para ela","A tigela está vazia","Veio muito mais comida do que queria"],"c":2,"onde":10}]},
-{"id":"nao-entendi-a1-06","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"mensagem","titulo":"おばあちゃんの字","titulo_pt":"A letra da vó","lugar":"高山","nomes":["楓"],"vozes":{"楓":"f"},"paragrafos":[{"q":"楓","f":[["お母さん、今、高山のおばあちゃんの家です。","Mãe, estou na casa da vó, em Takayama."],["台所にメモがあります。","Tem um bilhete na cozinha."]]},{"q":"楓","f":[["「なべに○○を入れてください」です。","Diz: “Ponha na panela o…”"],["でも、私は○○が読めません。","Mas não consigo ler o resto."]]},{"q":"楓","f":[["「みそ」ですか。","É “miso”, o missô?"],["「みず」ですか。","Ou “mizu”, água?"]]},{"q":"楓","f":[["おばあちゃんの字は、かわいいです。","A letra da vó é uma graça."],["でも、全然わかりません。","Mas não dá para entender nada."]]},{"q":"楓","f":[["電話してください。","Me liga, por favor."],["ゆっくり教えてください。","E me explica com calma."]]},{"q":"楓","f":[["あ、もういいです。","Ah, deixa."],["水をたくさん入れました。","Já pus um monte de água."]]},{"q":"楓","f":[["今、おばあちゃんが帰りました。","A vó acabou de chegar."],["なべを見て、何も言いません。","Olhou a panela e não disse nada."]]}],"palavras":[{"t":"台所","pt":"cozinha"},{"t":"なべ","pt":"panela"},{"t":"字","pt":"letra, caligrafia"},{"t":"水","pt":"água"}],"perguntas":[{"tipo":"assunto","q":"Qual é o problema de Kaede?","o":["Ela não acha a panela","Ela não sabe o telefone da mãe","Ela não lê uma palavra do bilhete"],"c":2,"onde":3},{"tipo":"detalhe","q":"O que ela acaba pondo na panela?","o":["Muito missô","Muita água","Muito sal"],"c":1,"onde":11},{"tipo":"conclusao","q":"O que o silêncio da avó dá a entender?","o":["Que Kaede errou","Que o jantar está ótimo","Que o bilhete era antigo"],"c":0,"onde":13}]},
-{"id":"nao-entendi-a1-07","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"aviso","titulo":"三線教室のお知らせ","titulo_pt":"Aviso da aula de sanshin","lugar":"那覇","nomes":[],"vozes":{},"paragrafos":[{"f":[["三線の教室は、毎週水曜日の夜7時です。","A aula de sanshin, o banjo de Okinawa, é toda quarta às sete da noite."],["楽器は教室にあります。","Os instrumentos ficam na sala."]]},{"f":[["先生は少し早口です。","O professor fala um pouco depressa."],["わからないときは、手をあげてください。","Quando não entender, levante a mão."]]},{"f":[["そして、「もういちどお願いします」と言ってください。","E diga: “Mais uma vez, por favor”."],["何回でも大丈夫です。","Pode pedir quantas vezes quiser."]]},{"f":[["「ゆっくりお願いします」もいいです。","“Devagar, por favor” também vale."]]},{"f":[["注意してください。","Só um cuidado."],["先生の「もういちど」は、10回です。","O “mais uma vez” do professor são dez."],["指が痛いときも、10回です。","Com o dedo doendo, também são dez."]]}],"palavras":[{"t":"教室","pt":"aula, curso"},{"t":"楽器","pt":"instrumento"},{"t":"早口","pt":"que fala depressa"},{"t":"指","pt":"dedo"},{"t":"注意","pt":"atenção, cuidado"}],"perguntas":[{"tipo":"assunto","q":"Para quem é o aviso?","o":["Para os alunos de música","Para os turistas do mercado","Para os professores da escola"],"c":0,"onde":0},{"tipo":"detalhe","q":"O que fazer quando não se entende?","o":["Esperar o fim da aula","Perguntar ao colega","Levantar a mão"],"c":2,"onde":3},{"tipo":"conclusao","q":"O que acontece se você pede para repetir?","o":["O professor fala mais alto","O professor repete dez vezes","A aula termina mais cedo"],"c":1,"onde":8}]},
-{"id":"nao-entendi-a1-08","nivel":"A1","tema":"viagem-e-cultura","capacidade":"nao-entendi","genero":"entrevista","titulo":"駅でいちばん多い言葉","titulo_pt":"A frase que mais se ouve na estação","lugar":"長崎","nomes":[],"vozes":{"記者":"f","駅の人":"m"},"paragrafos":[{"q":"記者","f":[["長崎駅の仕事で、いちばん多い言葉は何ですか。","No seu trabalho na estação de Nagasaki, qual é a frase mais comum?"]]},{"q":"駅の人","f":[["「もういちどお願いします」です。","“Pode repetir, por favor?”"]]},{"q":"記者","f":[["お客さんの言葉ですか。","Dos passageiros?"]]},{"q":"駅の人","f":[["お客さんも私も言います。","Deles e minha também."],["駅はうるさいです。","A estação é barulhenta."]]},{"q":"記者","f":[["外国の人には、どうしますか。","E com os estrangeiros, como faz?"]]},{"q":"駅の人","f":[["ゆっくり話します。","Falo devagar."],["地図もかきます。","Também desenho um mapa."]]},{"q":"記者","f":[["うちでもその言葉を言いますか。","Em casa também usa essa frase?"]]},{"q":"駅の人","f":[["はい、毎晩言います。","Uso, toda noite."],["妻が「お皿を洗ってください」と言います。","Minha mulher diz: “Lave a louça, por favor”."],["私は「もういちどお願いします」と言います。","E eu digo: “Pode repetir, por favor?”"]]}],"palavras":[{"t":"仕事","pt":"trabalho"},{"t":"お客さん","pt":"passageiro, cliente"},{"t":"うるさい","pt":"barulhento"},{"t":"妻","pt":"minha mulher"},{"t":"皿","pt":"prato, louça"}],"perguntas":[{"tipo":"assunto","q":"Quem é entrevistado?","o":["Um professor de línguas","Um funcionário da estação","Um motorista de ônibus"],"c":1,"onde":0},{"tipo":"detalhe","q":"Como ele ajuda os estrangeiros?","o":["Fala devagar e desenha mapas","Chama um colega que fala inglês","Vai com eles até o trem"],"c":0,"onde":7},{"tipo":"conclusao","q":"Por que ele pede para a mulher repetir?","o":["Porque a casa é barulhenta","Porque não conhece a palavra “prato”","Para adiar a louça"],"c":2,"onde":10}]},
-{"id":"gostos-a1-01","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"dialogo","titulo":"そばはちょっと","titulo_pt":"Soba é um pouco…","lugar":"出雲","nomes":["日向子","将太"],"vozes":{"日向子":"f","将太":"m"},"paragrafos":[{"f":[["昼の12時です。","Meio-dia."],["日向子さんと将太さんは出雲のそば屋にいます。","Hinako e Shota estão numa casa de soba em Izumo."]]},{"q":"日向子","f":[["そばは好きですか。","Você gosta de soba?"]]},{"q":"将太","f":[["そばは、ちょっと……。","Soba é um pouco…"],["うどんが好きです。","Eu gosto é de udon."]]},{"q":"日向子","f":[["ここにうどんはありません。","Aqui não tem udon."]]},{"f":[["丸い器が3枚来ます。","Chegam três tigelinhas redondas, empilhadas."],["「割子そば」です。","É o warigo soba."],["将太さんは小さい声で「いただきます」と言います。","Shota diz “itadakimasu” bem baixinho."]]},{"q":"日向子","f":[["どうですか。","E aí?"]]},{"q":"将太","f":[["……すみません！","… Moça, por favor!"],["あと3枚お願いします。","Mais três, por favor."]]},{"q":"日向子","f":[["きらいな人の食べ方じゃありません。","Isso não é jeito de comer de quem não gosta."]]}],"palavras":[{"t":"器","pt":"tigela, vasilha"},{"t":"声","pt":"voz"},{"t":"食べ方","pt":"jeito de comer"},{"t":"丸い","pt":"redondo"}],"perguntas":[{"tipo":"assunto","q":"Onde os dois estão?","o":["Numa fábrica de tigelas","Numa banca de udon","Numa casa de soba"],"c":2,"onde":1},{"tipo":"detalhe","q":"De que Shota diz que gosta no começo?","o":["De soba","De udon","De arroz"],"c":1,"onde":4},{"tipo":"conclusao","q":"O que mostra que ele gostou do soba?","o":["Ele pede mais três","Ele fala baixinho","Ele pergunta o nome do prato"],"c":0,"onde":11}]},
-{"id":"gostos-a1-02","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"dialogo","titulo":"牛乳と牛","titulo_pt":"O leite e a vaca","lugar":"帯広","nomes":["有紀","尚"],"vozes":{"有紀":"f","尚":"m"},"paragrafos":[{"f":[["有紀さんは帯広の牧場に来ました。","Yuki veio a uma fazenda de leite em Obihiro."],["尚さんはこの牧場の人です。","Nao trabalha ali."]]},{"q":"有紀","f":[["朝の牛乳は、おいしいですね！","Que delícia o leite da manhã, hein!"]]},{"q":"尚","f":[["よかったです。","Que bom."]]},{"q":"有紀","f":[["尚さんも毎朝飲みますか。","Você também toma toda manhã?"]]},{"q":"尚","f":[["いいえ。","Não."],["牛乳はちょっと……。","Leite é meio…"]]},{"q":"有紀","f":[["えっ、きらいですか。","Hã? Você não gosta?"],["毎日この仕事をしていますよね。","E você trabalha com isso todo dia!"]]},{"q":"尚","f":[["牛は大好きです。","De vaca eu gosto muito."],["目がやさしいです。","Elas têm um olhar manso."]]},{"q":"有紀","f":[["じゃあ、何を飲みますか。","E o que você bebe?"]]},{"q":"尚","f":[["コーヒーです。","Café."],["黒いコーヒーがいいです。","Café puro."]]}],"palavras":[{"t":"牧場","pt":"fazenda de gado"},{"t":"牛乳","pt":"leite"},{"t":"牛","pt":"vaca"},{"t":"目","pt":"olhos"},{"t":"黒い","pt":"preto, puro"}],"perguntas":[{"tipo":"assunto","q":"Onde Yuki está?","o":["Numa fazenda de leite","Numa cafeteria de estação","Numa feira de animais"],"c":0,"onde":0},{"tipo":"detalhe","q":"De que Nao gosta muito?","o":["Do leite","Do queijo","Das vacas"],"c":2,"onde":9},{"tipo":"conclusao","q":"Como Nao prefere o café?","o":["Com muito leite","Sem leite","Com açúcar"],"c":1,"onde":13}]},
-{"id":"gostos-a1-03","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"dialogo","titulo":"姫路のおでん","titulo_pt":"O oden de Himeji","lugar":"姫路","nomes":["洋子","弘樹"],"vozes":{"洋子":"f","弘樹":"m"},"paragrafos":[{"f":[["寒い夜です。","Noite fria."],["洋子さんと弘樹さんはおでんを食べます。","Yoko e Hiroki vão comer oden, um cozido quente."]]},{"q":"弘樹","f":[["からしはありますか。","Tem mostarda?"],["私はからしが好きです。","Eu adoro mostarda."]]},{"q":"洋子","f":[["姫路では、しょうがじょうゆです。","Em Himeji é molho de soja com gengibre."]]},{"q":"弘樹","f":[["しょうがは、あまり好きじゃありません。","Gengibre não é muito a minha praia."]]},{"q":"洋子","f":[["一口食べてください。","Prove um pedacinho."],["大根がおいしいですよ。","O nabo fica ótimo."]]},{"q":"弘樹","f":[["……あ、おいしいです。","… Ah, é bom."],["これは好きです。","Disso eu gosto."]]},{"q":"洋子","f":[["よかった。","Que bom."],["じゃあ、次は卵をどうぞ。","Então agora pegue o ovo."]]},{"q":"弘樹","f":[["はい。","Pego, sim."],["でも、卵にはからしをお願いします。","Mas para o ovo, mostarda, por favor."]]}],"palavras":[{"t":"からし","pt":"mostarda japonesa"},{"t":"しょうが","pt":"gengibre"},{"t":"大根","pt":"nabo japonês"},{"t":"卵","pt":"ovo"},{"t":"一口","pt":"uma mordida"}],"perguntas":[{"tipo":"assunto","q":"O que os dois estão fazendo?","o":["Cozinhando ovos para uma festa","Comendo um cozido numa noite fria","Comprando temperos no mercado"],"c":1,"onde":1},{"tipo":"detalhe","q":"Com o que se come oden em Himeji?","o":["Molho de soja com gengibre","Mostarda com vinagre","Missô doce"],"c":0,"onde":4},{"tipo":"conclusao","q":"O que Hiroki decide no fim?","o":["Não vai comer o ovo","Vai trocar o nabo por ovo","Gosta do gengibre, mas quer mostarda no ovo"],"c":2,"onde":13}]},
-{"id":"gostos-a1-04","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"cena","titulo":"ゴーヤが大好きです","titulo_pt":"“Eu adoro goya”","lugar":"那覇","nomes":["次郎"],"vozes":{"次郎":"m","先輩":"f"},"paragrafos":[{"f":[["次郎さんは今月、那覇の会社に入りました。","Este mês Jiro entrou numa firma de Naha."],["昼、先輩のお弁当はゴーヤです。","Na hora do almoço, a marmita de uma colega veterana é de goya, o pepino amargo."]]},{"q":"先輩","f":[["ゴーヤは好きですか。","Você gosta de goya?"],["少し食べませんか。","Não quer um pouco?"]]},{"f":[["次郎さんはゴーヤがきらいです。","Jiro detesta goya."],["でも、先輩はにこにこしています。","Mas a colega está toda sorridente."]]},{"q":"次郎","f":[["はい、大好きです。","Quero, sim, adoro."]]},{"q":"先輩","f":[["本当ですか！","Jura?"],["うれしいです。","Que alegria."]]},{"f":[["次の日の朝です。","Na manhã seguinte."],["次郎さんの机に、大きい袋があります。","Há um sacão na mesa de Jiro."],["ゴーヤが10本です。","Dez goyas."]]},{"q":"先輩","f":[["来週も持ってきますね。","Semana que vem eu trago mais, viu."]]}],"palavras":[{"t":"会社","pt":"empresa"},{"t":"弁当","pt":"marmita"},{"t":"大好き","pt":"adorar"},{"t":"机","pt":"mesa de trabalho"},{"t":"来週","pt":"semana que vem"}],"perguntas":[{"tipo":"assunto","q":"O que a colega oferece?","o":["Um saco para as compras","Uma mesa nova","A comida da marmita dela"],"c":2,"onde":3},{"tipo":"detalhe","q":"O que Jiro pensa de goya na verdade?","o":["Adora","Detesta","Nunca ouviu falar"],"c":1,"onde":4},{"tipo":"conclusao","q":"Por que o saco está na mesa dele?","o":["Ela acreditou que ele adora goya","Ele comprou goya para a firma","Ela quer que ele cozinhe para todos"],"c":0,"onde":10}]},
-{"id":"gostos-a1-05","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"relato","titulo":"ちゃんぽんと皿うどん","titulo_pt":"Champon e sara-udon","lugar":"長崎","nomes":["真琴","佑"],"vozes":{"真琴":"f","佑":"m"},"paragrafos":[{"f":[["真琴さんと息子の佑くんは、長崎の店にいます。","Makoto e o filho, Yu, estão num restaurante de Nagasaki."]]},{"q":"真琴","f":[["ちゃんぽんと皿うどん、どっちが好き？","Champon ou sara-udon, de qual você gosta mais?"]]},{"q":"佑","f":[["ちゃんぽん！","Champon!"],["スープが好き。","Gosto do caldo."]]},{"q":"真琴","f":[["お母さんは皿うどんが好き。","A mamãe gosta de sara-udon."]]},{"f":[["料理が来ます。","Os pratos chegam."],["ちゃんぽんは熱いスープのめんです。","O champon é macarrão em caldo quente."],["皿うどんのめんは、かたくて細いです。","O macarrão do sara-udon é fino e durinho."]]},{"q":"佑","f":[["お母さんのはパリパリだね。","O seu é crocante, né?"],["一口ちょうだい。","Me dá um pouco."]]},{"f":[["3分あと、皿うどんは佑くんの前にあります。","Três minutos depois, o sara-udon está na frente de Yu."],["ちゃんぽんもあります。","O champon também."]]},{"q":"真琴","f":[["すみません、ちゃんぽんをもう一つ。","Moço, mais um champon, por favor."]]}],"palavras":[{"t":"息子","pt":"filho"},{"t":"料理","pt":"prato, comida"},{"t":"めん","pt":"macarrão"},{"t":"細い","pt":"fino"},{"t":"熱い","pt":"quente"}],"perguntas":[{"tipo":"assunto","q":"O que os dois discutem?","o":["De que prato gostam","Onde fica o restaurante","Quem vai pagar a conta"],"c":0,"onde":1},{"tipo":"detalhe","q":"Como é o macarrão do sara-udon?","o":["Grosso e mole","Frio e comprido","Fino e durinho"],"c":2,"onde":7},{"tipo":"conclusao","q":"Por que Makoto pede mais um champon?","o":["O dela veio frio","O filho ficou com os dois pratos","Ela deixou o dela cair"],"c":1,"onde":12}]},
-{"id":"gostos-a1-06","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"mensagem","titulo":"日光へ来ませんか","titulo_pt":"Não quer vir a Nikko?","lugar":"日光","nomes":["晴美","紗英"],"vozes":{"晴美":"f"},"paragrafos":[{"q":"晴美","f":[["紗英さん、お元気ですか。","Sae, tudo bem com você?"],["日光は今、とてもきれいです。","Nikko está linda agora."]]},{"q":"晴美","f":[["来月、遊びに来ませんか。","Não quer vir me visitar no mês que vem?"]]},{"q":"晴美","f":[["駅の近くに、ゆばのおいしい店があります。","Perto da estação tem uma casa de yuba muito boa."],["ゆばは、豆乳のうすい皮です。","Yuba é a nata fininha do leite de soja."]]},{"q":"晴美","f":[["紗英さんは、ゆばが好きですか。","Você gosta de yuba?"],["きらいですか。","Não gosta?"]]},{"q":"晴美","f":[["きらいな人も大丈夫です。","Quem não gosta também não fica na mão."],["おそばの店もあります。","Também tem casa de soba."]]},{"q":"晴美","f":[["夜は温泉へ行きましょう。","À noite vamos às termas."]]},{"q":"晴美","f":[["温泉もきらいですか。","Também não gosta de termas?"],["じゃあ、私は一人で入ります。","Aí eu entro sozinha."],["返事を待っています。","Estou esperando a resposta."]]}],"palavras":[{"t":"ゆば","pt":"nata de soja"},{"t":"豆乳","pt":"leite de soja"},{"t":"皮","pt":"película"},{"t":"温泉","pt":"termas"},{"t":"返事","pt":"resposta"}],"perguntas":[{"tipo":"assunto","q":"Para que Harumi escreve?","o":["Para pedir uma receita de soja","Para convidar a amiga a visitá-la","Para avisar que vai se mudar"],"c":1,"onde":2},{"tipo":"detalhe","q":"O que é yuba?","o":["A película do leite de soja","Um tipo de macarrão","Um doce de feijão"],"c":0,"onde":4},{"tipo":"conclusao","q":"O que Harumi fará se a amiga não gostar de termas?","o":["Vai procurar outra casa de soba","Vai desistir do convite","Vai entrar sozinha"],"c":2,"onde":11}]},
-{"id":"gostos-a1-07","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"anuncio","titulo":"漬物の会","titulo_pt":"Clube da conserva","lugar":"高山","nomes":[],"vozes":{},"paragrafos":[{"f":[["漬物が好きな人、集まってください！","Quem gosta de conservas, apareça!"]]},{"f":[["場所は高山の公民館です。","É no centro comunitário de Takayama."],["毎月、第2土曜日の10時です。","Todo segundo sábado do mês, às dez."]]},{"f":[["うちの漬物を少し持ってきてください。","Traga um pouco da conserva da sua casa."],["赤かぶ、白菜、きゅうり、何でもいいです。","Nabo vermelho, acelga, pepino: vale tudo."]]},{"f":[["ご飯とお茶はあります。","O arroz e o chá são por nossa conta."]]},{"f":[["漬物がきらいな人も、どうぞ。","Quem não gosta de conserva também é bem-vindo."],["お皿がたくさんあります。","Temos muita louça."],["きらいな人は、洗ってください。","Quem não gosta lava."]]}],"palavras":[{"t":"漬物","pt":"conserva em salmoura"},{"t":"公民館","pt":"centro comunitário"},{"t":"赤かぶ","pt":"nabo vermelho"},{"t":"白菜","pt":"acelga"},{"t":"場所","pt":"local"}],"perguntas":[{"tipo":"assunto","q":"O que se anuncia?","o":["Uma feira para vender louça","Uma aula de fazer arroz","Um encontro de quem gosta de conservas"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que o participante deve levar?","o":["Arroz cozido","Conserva de casa","Chá verde"],"c":1,"onde":3},{"tipo":"conclusao","q":"Que papel sobra para quem não gosta de conserva?","o":["Lavar a louça","Fazer o chá","Escolher o melhor pote"],"c":0,"onde":8}]},
-{"id":"gostos-a1-08","nivel":"A1","tema":"viagem-e-cultura","capacidade":"gostos","genero":"descricao","titulo":"父の引き出し","titulo_pt":"A gaveta do meu pai","lugar":"帯広","nomes":[],"vozes":{},"paragrafos":[{"f":[["私の父は帯広のバスの運転手です。","Meu pai é motorista de ônibus em Obihiro."],["大きい体と、低い声の人です。","É um homem grandão, de voz grossa."]]},{"f":[["父はコーヒーと相撲が好きです。","Ele gosta de café e de sumô."],["にぎやかな所はきらいです。","Não gosta de lugar barulhento."]]},{"f":[["ケーキの前で、父はいつも「甘い物はちょっと」と言います。","Diante de um bolo, ele sempre diz: “Doce não é comigo”."]]},{"f":[["でも、父の机には引き出しがあります。","Só que a escrivaninha dele tem uma gaveta."],["中に、豆のお菓子があります。","Lá dentro tem docinhos de feijão."],["チョコレートもあります。","Tem chocolate também."]]},{"f":[["母は知りません。","Minha mãe não sabe."],["私は知っています。","Eu sei."],["私もその引き出しが大好きです。","E eu também adoro essa gaveta."]]}],"palavras":[{"t":"運転手","pt":"motorista"},{"t":"低い","pt":"grave, grossa"},{"t":"相撲","pt":"sumô"},{"t":"甘い","pt":"doce"},{"t":"引き出し","pt":"gaveta"}],"perguntas":[{"tipo":"assunto","q":"De quem o texto fala?","o":["Do pai de quem escreve","De um lutador de sumô","De um confeiteiro da cidade"],"c":0,"onde":0},{"tipo":"detalhe","q":"O que o pai diz quando vê bolo?","o":["Que prefere chocolate","Que o bolo é caro","Que doce não é com ele"],"c":2,"onde":4},{"tipo":"conclusao","q":"O que a gaveta revela?","o":["Que o pai guarda dinheiro","Que o pai gosta de doce, sim","Que a mãe esconde café"],"c":1,"onde":6}]}
+ {
+  "id": "nao-entendi-a1-01",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "袋はよかね",
+  "titulo_pt": "Sacolinha, não?",
+  "lugar": "長崎",
+  "nomes": [
+   "孝"
+  ],
+  "vozes": {
+   "店の人": "f",
+   "孝": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "孝さんは長崎のお菓子屋にいます。",
+      "Takashi está numa doceria de Nagasaki."
+     ],
+     [
+      "安いカステラの端を買います。",
+      "Ele vai levar as pontas de castella, que são baratas."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "袋はよかね？",
+      "Sacola, carece não?"
+     ]
+    ]
+   },
+   {
+    "q": "孝",
+    "f": [
+     [
+      "えっ？",
+      "Hã?"
+     ],
+     [
+      "すみません、もういちどお願いします。",
+      "Desculpe, mais uma vez, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "袋は、よか？",
+      "Sacola, carece?"
+     ]
+    ]
+   },
+   {
+    "q": "孝",
+    "f": [
+     [
+      "「よか」は何ですか。",
+      "O que é “yoka”?"
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "「いりません」も「いいです」も、よかです。",
+      "“Não precisa” e “está bom”, os dois são “yoka”."
+     ]
+    ]
+   },
+   {
+    "q": "孝",
+    "f": [
+     [
+      "じゃあ……袋は、よかです。",
+      "Então… a sacola, carece não."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "お店の人は笑います。",
+      "A vendedora ri."
+     ],
+     [
+      "そして、孝さんの手に、端をもう一つ置きます。",
+      "E põe na mão dele mais uma ponta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "端",
+    "pt": "ponta, apara"
+   },
+   {
+    "t": "袋",
+    "pt": "sacola"
+   },
+   {
+    "t": "店の人",
+    "pt": "vendedora"
+   },
+   {
+    "t": "置きます",
+    "pt": "põe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Takashi está fazendo?",
+    "o": [
+     "Comprando um doce",
+     "Pedindo um emprego",
+     "Vendendo castella"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que quer dizer “yoka” ali?",
+    "o": [
+     "“Obrigado” ou “volte sempre”",
+     "“Caro” ou “muito caro”",
+     "“Não precisa” ou “está bom”"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Takashi usa a palavra nova?",
+    "o": [
+     "Para pedir desconto",
+     "Para recusar a sacola",
+     "Para elogiar o doce"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-02",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "市場の長い野菜",
+  "titulo_pt": "O legume comprido do mercado",
+  "lugar": "那覇",
+  "nomes": [
+   "咲"
+  ],
+  "vozes": {
+   "咲": "f",
+   "おばさん": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "那覇の市場には野菜がたくさんあります。",
+      "No mercado de Naha tem legume à beça."
+     ]
+    ]
+   },
+   {
+    "q": "咲",
+    "f": [
+     [
+      "すみません、これは何ですか。",
+      "Com licença, o que é isto?"
+     ]
+    ]
+   },
+   {
+    "q": "おばさん",
+    "f": [
+     [
+      "ナーベーラーさー。",
+      "É nabera, ué."
+     ]
+    ]
+   },
+   {
+    "q": "咲",
+    "f": [
+     [
+      "もういちど、ゆっくりお願いします。",
+      "Mais uma vez, devagar, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "おばさん",
+    "f": [
+     [
+      "ナー、ベー、ラー。",
+      "Na, be, ra."
+     ],
+     [
+      "へちまです。",
+      "É bucha."
+     ]
+    ]
+   },
+   {
+    "q": "咲",
+    "f": [
+     [
+      "へちま？",
+      "Bucha?"
+     ],
+     [
+      "お風呂のへちまですか。",
+      "A bucha do banho?"
+     ]
+    ]
+   },
+   {
+    "q": "おばさん",
+    "f": [
+     [
+      "同じへちまです。",
+      "É a mesma bucha."
+     ],
+     [
+      "でも、若いへちまは食べます。",
+      "Mas a bucha nova se come."
+     ],
+     [
+      "みそ味がおいしいですよ。",
+      "Com missô fica uma delícia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "咲さんは2本買います。",
+      "Saki compra duas."
+     ],
+     [
+      "お風呂には持っていきません。",
+      "Para o banho ela não vai levar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "市場",
+    "pt": "mercado"
+   },
+   {
+    "t": "野菜",
+    "pt": "legume"
+   },
+   {
+    "t": "へちま",
+    "pt": "bucha"
+   },
+   {
+    "t": "若い",
+    "pt": "nova, verde"
+   },
+   {
+    "t": "味",
+    "pt": "sabor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que as duas conversam?",
+    "o": [
+     "O preço do missô",
+     "Um legume desconhecido",
+     "O caminho do banho público"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como se come a bucha, segundo a mulher?",
+    "o": [
+     "Fica boa com missô",
+     "Fica boa crua com sal",
+     "Fica boa com arroz doce"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Saki vai fazer com as buchas?",
+    "o": [
+     "Usar no banho",
+     "Dar à vendedora",
+     "Cozinhar"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-03",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "ゆっくりのバス停",
+  "titulo_pt": "Devagar até demais",
+  "lugar": "日光",
+  "nomes": [
+   "弥生"
+  ],
+  "vozes": {
+   "弥生": "f",
+   "男の人": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "日光の駅の前です。",
+      "Em frente à estação de Nikko."
+     ],
+     [
+      "弥生さんは湖へ行きたいです。",
+      "Yayoi quer ir ao lago."
+     ]
+    ]
+   },
+   {
+    "q": "弥生",
+    "f": [
+     [
+      "すみません、湖のバス停はどこですか。",
+      "Com licença, onde fica o ponto do ônibus para o lago?"
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "あそこの2番だよ、もうすぐ出るよ。",
+      "É o 2 ali, já vai sair, hein."
+     ]
+    ]
+   },
+   {
+    "q": "弥生",
+    "f": [
+     [
+      "すみません、わかりません。",
+      "Desculpe, não entendi."
+     ],
+     [
+      "ゆっくりお願いします。",
+      "Devagar, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "あ、そ、こ、の。",
+      "A-li… na-que-le…"
+     ]
+    ]
+   },
+   {
+    "q": "弥生",
+    "f": [
+     [
+      "はい。",
+      "Sim."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "に、ば、ん、で、す。",
+      "Nú-me-ro… do-is."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、2番のバスが出ます。",
+      "Nessa hora, o ônibus do ponto 2 sai."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "つ、ぎ、は、40分あとです。",
+      "O pró-xi-mo… é da-qui a 40 minutos."
+     ]
+    ]
+   },
+   {
+    "q": "弥生",
+    "f": [
+     [
+      "それは速くお願いします！",
+      "Essa parte podia ter sido rápida!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "湖",
+    "pt": "lago"
+   },
+   {
+    "t": "バス停",
+    "pt": "ponto de ônibus"
+   },
+   {
+    "t": "もうすぐ",
+    "pt": "daqui a pouco"
+   },
+   {
+    "t": "速く",
+    "pt": "rápido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Yayoi procura?",
+    "o": [
+     "Um hotel no lago",
+     "A bilheteria do trem",
+     "O ponto do ônibus"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela pede ao homem?",
+    "o": [
+     "Que escreva o número",
+     "Que fale devagar",
+     "Que a leve até lá"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela perde o ônibus?",
+    "o": [
+     "O homem explicou devagar demais",
+     "Ela foi ao ponto errado",
+     "O ônibus não parou para ela"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-04",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "cena",
+  "titulo": "駅の放送",
+  "titulo_pt": "O aviso no alto-falante",
+  "lugar": "姫路",
+  "nomes": [
+   "直人"
+  ],
+  "vozes": {
+   "直人": "m",
+   "高校生": "f",
+   "駅の人": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "姫路駅のホームです。",
+      "Plataforma da estação de Himeji."
+     ],
+     [
+      "放送があります。",
+      "Sai um aviso no alto-falante."
+     ],
+     [
+      "「ザー、ピー、まもなく……ザー」。",
+      "“Chhh, piii, em instantes… chhh.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "直人さんは全然わかりません。",
+      "Naoto não entende nada."
+     ],
+     [
+      "となりの高校生に聞きます。",
+      "Ele pergunta à colegial ao lado."
+     ]
+    ]
+   },
+   {
+    "q": "直人",
+    "f": [
+     [
+      "すみません、今の放送は何ですか。",
+      "Com licença, o que foi esse aviso?"
+     ]
+    ]
+   },
+   {
+    "q": "高校生",
+    "f": [
+     [
+      "私もわかりません。",
+      "Eu também não entendi."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "二人は駅の人のところへ行きます。",
+      "Os dois vão até o funcionário."
+     ]
+    ]
+   },
+   {
+    "q": "直人",
+    "f": [
+     [
+      "もういちど教えてください。",
+      "Pode nos dizer de novo, por favor?"
+     ],
+     [
+      "電車は来ませんか。",
+      "O trem não vem?"
+     ]
+    ]
+   },
+   {
+    "q": "駅の人",
+    "f": [
+     [
+      "電車は来ます。",
+      "O trem vem, sim."
+     ],
+     [
+      "あれはマイクのテストです。",
+      "Aquilo foi teste do microfone."
+     ],
+     [
+      "意味はありません。",
+      "Não quer dizer nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "放送",
+    "pt": "aviso de alto-falante"
+   },
+   {
+    "t": "ホーム",
+    "pt": "plataforma"
+   },
+   {
+    "t": "全然",
+    "pt": "nada, de jeito nenhum"
+   },
+   {
+    "t": "高校生",
+    "pt": "colegial"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que confunde Naoto?",
+    "o": [
+     "Um aviso cheio de chiado",
+     "Um mapa sem nomes",
+     "Um trem sem número"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A quem Naoto pergunta primeiro?",
+    "o": [
+     "Ao maquinista",
+     "A uma vendedora",
+     "A uma colegial"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que era o aviso, afinal?",
+    "o": [
+     "Um atraso do trem",
+     "Um teste do microfone",
+     "Uma troca de plataforma"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-05",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "relato",
+  "titulo": "梅は大きい",
+  "titulo_pt": "“Ameixa” é o grande",
+  "lugar": "帯広",
+  "nomes": [
+   "貴子"
+  ],
+  "vozes": {
+   "貴子": "f",
+   "店の人": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "貴子さんは帯広で豚丼の店に入ります。",
+      "Em Obihiro, Takako entra numa casa de butadon, arroz com porco."
+     ],
+     [
+      "メニューに「松、竹、梅」があります。",
+      "No cardápio está escrito “pinho, bambu, ameixa”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "東京では、松がいちばん大きいです。",
+      "Em Tóquio, o pinho é o maior."
+     ],
+     [
+      "貴子さんはあまりおなかがすいていません。",
+      "Takako não está com muita fome."
+     ]
+    ]
+   },
+   {
+    "q": "貴子",
+    "f": [
+     [
+      "梅をお願いします。",
+      "O ameixa, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "梅は肉が8枚です。",
+      "O ameixa vem com oito fatias de carne."
+     ]
+    ]
+   },
+   {
+    "q": "貴子",
+    "f": [
+     [
+      "えっ、すみません、もういちどお願いします。",
+      "Hã? Desculpe, pode repetir?"
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "この店では、松がいちばん小さいです。",
+      "Aqui o pinho é o menor."
+     ],
+     [
+      "梅がいちばん大きいです。",
+      "O ameixa é o maior."
+     ]
+    ]
+   },
+   {
+    "q": "貴子",
+    "f": [
+     [
+      "じゃあ、松を……。",
+      "Então o pinho…"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そのとき、大きい丼が来ます。",
+      "Nesse momento chega uma tigela enorme."
+     ],
+     [
+      "貴子さんは、ゆっくりはしを持ちます。",
+      "Takako pega os palitinhos bem devagar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "豚丼",
+    "pt": "arroz com porco"
+   },
+   {
+    "t": "松",
+    "pt": "pinho"
+   },
+   {
+    "t": "梅",
+    "pt": "ameixa japonesa"
+   },
+   {
+    "t": "枚",
+    "pt": "fatias"
+   },
+   {
+    "t": "丼",
+    "pt": "tigela grande"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Takako está?",
+    "o": [
+     "Num mercado de ameixas",
+     "Num restaurante de arroz com porco",
+     "Num curso de cozinha"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o maior prato naquela casa?",
+    "o": [
+     "O ameixa",
+     "O pinho",
+     "O bambu"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela pega os palitos devagar?",
+    "o": [
+     "Os palitos são novos para ela",
+     "A tigela está vazia",
+     "Veio muito mais comida do que queria"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-06",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "mensagem",
+  "titulo": "おばあちゃんの字",
+  "titulo_pt": "A letra da vó",
+  "lugar": "高山",
+  "nomes": [
+   "楓"
+  ],
+  "vozes": {
+   "楓": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "楓",
+    "f": [
+     [
+      "お母さん、今、高山のおばあちゃんの家だよ。",
+      "Mãe, estou na casa da vó, em Takayama."
+     ],
+     [
+      "台所にメモがあるよ。",
+      "Tem um bilhete na cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "「なべに○○を入れてください」とあります。",
+      "Diz: “Ponha na panela o…”"
+     ],
+     [
+      "でも、○○が読めない。",
+      "Mas não consigo ler o resto."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "「みそ」かな。",
+      "É “miso”, o missô?"
+     ],
+     [
+      "「みず」かな。",
+      "Ou “mizu”, água?"
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "おばあちゃんの字は、かわいいね。",
+      "A letra da vó é uma graça."
+     ],
+     [
+      "でも、全然わからない。",
+      "Mas não dá para entender nada."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "お母さん、電話して。",
+      "Me liga, por favor."
+     ],
+     [
+      "ゆっくり教えて。",
+      "E me explica com calma."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "あ、もういいよ。",
+      "Ah, deixa."
+     ],
+     [
+      "水をたくさん入れたよ。",
+      "Já pus um monte de água."
+     ]
+    ]
+   },
+   {
+    "q": "楓",
+    "f": [
+     [
+      "今、おばあちゃんが帰ってきたよ。",
+      "A vó acabou de chegar."
+     ],
+     [
+      "なべを見て、何も言わない。",
+      "Olhou a panela e não disse nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "台所",
+    "pt": "cozinha"
+   },
+   {
+    "t": "なべ",
+    "pt": "panela"
+   },
+   {
+    "t": "字",
+    "pt": "letra, caligrafia"
+   },
+   {
+    "t": "水",
+    "pt": "água"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Kaede?",
+    "o": [
+     "Ela não acha a panela",
+     "Ela não sabe o telefone da mãe",
+     "Ela não lê uma palavra do bilhete"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela acaba pondo na panela?",
+    "o": [
+     "Muito missô",
+     "Muita água",
+     "Muito sal"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o silêncio da avó dá a entender?",
+    "o": [
+     "Que Kaede errou",
+     "Que o jantar está ótimo",
+     "Que o bilhete era antigo"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-07",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "aviso",
+  "titulo": "三線教室のお知らせ",
+  "titulo_pt": "Aviso da aula de sanshin",
+  "lugar": "那覇",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "三線の教室は、毎週水曜日の夜7時です。",
+      "A aula de sanshin, o banjo de Okinawa, é toda quarta às sete da noite."
+     ],
+     [
+      "楽器は教室にあります。",
+      "Os instrumentos ficam na sala."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "先生は少し早口です。",
+      "O professor fala um pouco depressa."
+     ],
+     [
+      "わからないときは、手をあげてください。",
+      "Quando não entender, levante a mão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そして、「もういちどお願いします」と言ってください。",
+      "E diga: “Mais uma vez, por favor”."
+     ],
+     [
+      "何回でも大丈夫です。",
+      "Pode pedir quantas vezes quiser."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "「ゆっくりお願いします」もいいです。",
+      "“Devagar, por favor” também vale."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "注意してください。",
+      "Só um cuidado."
+     ],
+     [
+      "先生の「もういちど」は、10回です。",
+      "O “mais uma vez” do professor são dez."
+     ],
+     [
+      "指が痛いときも、10回です。",
+      "Com o dedo doendo, também são dez."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "教室",
+    "pt": "aula, curso"
+   },
+   {
+    "t": "楽器",
+    "pt": "instrumento"
+   },
+   {
+    "t": "早口",
+    "pt": "que fala depressa"
+   },
+   {
+    "t": "指",
+    "pt": "dedo"
+   },
+   {
+    "t": "注意",
+    "pt": "atenção, cuidado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para quem é o aviso?",
+    "o": [
+     "Para os alunos de música",
+     "Para os turistas do mercado",
+     "Para os professores da escola"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fazer quando não se entende?",
+    "o": [
+     "Esperar o fim da aula",
+     "Perguntar ao colega",
+     "Levantar a mão"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece se você pede para repetir?",
+    "o": [
+     "O professor fala mais alto",
+     "O professor repete dez vezes",
+     "A aula termina mais cedo"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-08",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "entrevista",
+  "titulo": "駅でいちばん多い言葉",
+  "titulo_pt": "A frase que mais se ouve na estação",
+  "lugar": "長崎",
+  "nomes": [],
+  "vozes": {
+   "記者": "f",
+   "駅の人": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "記者",
+    "f": [
+     [
+      "長崎駅の仕事で、いちばん多い言葉は何ですか。",
+      "No seu trabalho na estação de Nagasaki, qual é a frase mais comum?"
+     ]
+    ]
+   },
+   {
+    "q": "駅の人",
+    "f": [
+     [
+      "「もういちどお願いします」です。",
+      "“Pode repetir, por favor?”"
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "お客さんの言葉ですか。",
+      "Dos passageiros?"
+     ]
+    ]
+   },
+   {
+    "q": "駅の人",
+    "f": [
+     [
+      "お客さんも私も言います。",
+      "Deles e minha também."
+     ],
+     [
+      "駅はうるさいです。",
+      "A estação é barulhenta."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "外国の人には、どうしますか。",
+      "E com os estrangeiros, como faz?"
+     ]
+    ]
+   },
+   {
+    "q": "駅の人",
+    "f": [
+     [
+      "ゆっくり話します。",
+      "Falo devagar."
+     ],
+     [
+      "地図もかきます。",
+      "Também desenho um mapa."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "うちでもその言葉を言いますか。",
+      "Em casa também usa essa frase?"
+     ]
+    ]
+   },
+   {
+    "q": "駅の人",
+    "f": [
+     [
+      "はい、毎晩言います。",
+      "Uso, toda noite."
+     ],
+     [
+      "妻が「お皿を洗ってください」と言います。",
+      "Minha mulher diz: “Lave a louça, por favor”."
+     ],
+     [
+      "私は「もういちどお願いします」と言います。",
+      "E eu digo: “Pode repetir, por favor?”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "仕事",
+    "pt": "trabalho"
+   },
+   {
+    "t": "お客さん",
+    "pt": "passageiro, cliente"
+   },
+   {
+    "t": "うるさい",
+    "pt": "barulhento"
+   },
+   {
+    "t": "妻",
+    "pt": "minha mulher"
+   },
+   {
+    "t": "皿",
+    "pt": "prato, louça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem é entrevistado?",
+    "o": [
+     "Um professor de línguas",
+     "Um funcionário da estação",
+     "Um motorista de ônibus"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como ele ajuda os estrangeiros?",
+    "o": [
+     "Fala devagar e desenha mapas",
+     "Chama um colega que fala inglês",
+     "Vai com eles até o trem"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede para a mulher repetir?",
+    "o": [
+     "Porque a casa é barulhenta",
+     "Porque não conhece a palavra “prato”",
+     "Para adiar a louça"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-01",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "そばはちょっと",
+  "titulo_pt": "Soba é um pouco…",
+  "lugar": "出雲",
+  "nomes": [
+   "日向子",
+   "将太"
+  ],
+  "vozes": {
+   "日向子": "f",
+   "将太": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "昼の12時です。",
+      "Meio-dia."
+     ],
+     [
+      "日向子さんと将太さんは出雲のそば屋にいます。",
+      "Hinako e Shota estão numa casa de soba em Izumo."
+     ]
+    ]
+   },
+   {
+    "q": "日向子",
+    "f": [
+     [
+      "そばは好きですか。",
+      "Você gosta de soba?"
+     ]
+    ]
+   },
+   {
+    "q": "将太",
+    "f": [
+     [
+      "そばは、ちょっと……。",
+      "Soba é um pouco…"
+     ],
+     [
+      "うどんが好きです。",
+      "Eu gosto é de udon."
+     ]
+    ]
+   },
+   {
+    "q": "日向子",
+    "f": [
+     [
+      "ここにうどんはありません。",
+      "Aqui não tem udon."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "丸い器が3枚来ます。",
+      "Chegam três tigelinhas redondas, empilhadas."
+     ],
+     [
+      "「割子そば」です。",
+      "É o warigo soba."
+     ],
+     [
+      "将太さんは小さい声で「いただきます」と言います。",
+      "Shota diz “itadakimasu” bem baixinho."
+     ]
+    ]
+   },
+   {
+    "q": "日向子",
+    "f": [
+     [
+      "どうですか。",
+      "E aí?"
+     ]
+    ]
+   },
+   {
+    "q": "将太",
+    "f": [
+     [
+      "……すみません！",
+      "… Moça, por favor!"
+     ],
+     [
+      "あと3枚お願いします。",
+      "Mais três, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "日向子",
+    "f": [
+     [
+      "きらいな人の食べ方じゃありませんね。",
+      "Isso não é jeito de comer de quem não gosta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "器",
+    "pt": "tigela, vasilha"
+   },
+   {
+    "t": "声",
+    "pt": "voz"
+   },
+   {
+    "t": "食べ方",
+    "pt": "jeito de comer"
+   },
+   {
+    "t": "丸い",
+    "pt": "redondo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde os dois estão?",
+    "o": [
+     "Numa fábrica de tigelas",
+     "Numa banca de udon",
+     "Numa casa de soba"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que Shota diz que gosta no começo?",
+    "o": [
+     "De soba",
+     "De udon",
+     "De arroz"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra que ele gostou do soba?",
+    "o": [
+     "Ele pede mais três",
+     "Ele fala baixinho",
+     "Ele pergunta o nome do prato"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-02",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "牛乳と牛",
+  "titulo_pt": "O leite e a vaca",
+  "lugar": "帯広",
+  "nomes": [
+   "有紀",
+   "尚"
+  ],
+  "vozes": {
+   "有紀": "f",
+   "尚": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "有紀さんは帯広の牧場に来ました。",
+      "Yuki veio a uma fazenda de leite em Obihiro."
+     ],
+     [
+      "尚さんはこの牧場の人です。",
+      "Nao trabalha ali."
+     ]
+    ]
+   },
+   {
+    "q": "有紀",
+    "f": [
+     [
+      "朝の牛乳は、おいしいですね！",
+      "Que delícia o leite da manhã, hein!"
+     ]
+    ]
+   },
+   {
+    "q": "尚",
+    "f": [
+     [
+      "よかったです。",
+      "Que bom."
+     ]
+    ]
+   },
+   {
+    "q": "有紀",
+    "f": [
+     [
+      "尚さんも毎朝飲みますか。",
+      "Você também toma toda manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "尚",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "牛乳はちょっと……。",
+      "Leite é meio…"
+     ]
+    ]
+   },
+   {
+    "q": "有紀",
+    "f": [
+     [
+      "えっ、きらいですか。",
+      "Hã? Você não gosta?"
+     ],
+     [
+      "毎日この仕事をしていますよね。",
+      "E você trabalha com isso todo dia!"
+     ]
+    ]
+   },
+   {
+    "q": "尚",
+    "f": [
+     [
+      "牛は大好きです。",
+      "De vaca eu gosto muito."
+     ],
+     [
+      "目がやさしいです。",
+      "Elas têm um olhar manso."
+     ]
+    ]
+   },
+   {
+    "q": "有紀",
+    "f": [
+     [
+      "じゃあ、何を飲みますか。",
+      "E o que você bebe?"
+     ]
+    ]
+   },
+   {
+    "q": "尚",
+    "f": [
+     [
+      "コーヒーです。",
+      "Café."
+     ],
+     [
+      "ブラックがいいです。",
+      "Café puro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "牧場",
+    "pt": "fazenda de gado"
+   },
+   {
+    "t": "牛乳",
+    "pt": "leite"
+   },
+   {
+    "t": "牛",
+    "pt": "vaca"
+   },
+   {
+    "t": "目",
+    "pt": "olhos"
+   },
+   {
+    "t": "ブラック",
+    "pt": "café puro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Yuki está?",
+    "o": [
+     "Numa fazenda de leite",
+     "Numa cafeteria de estação",
+     "Numa feira de animais"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que Nao gosta muito?",
+    "o": [
+     "Do leite",
+     "Do queijo",
+     "Das vacas"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Nao prefere o café?",
+    "o": [
+     "Com muito leite",
+     "Sem leite",
+     "Com açúcar"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-03",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "姫路のおでん",
+  "titulo_pt": "O oden de Himeji",
+  "lugar": "姫路",
+  "nomes": [
+   "洋子",
+   "弘樹"
+  ],
+  "vozes": {
+   "洋子": "f",
+   "弘樹": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "寒い夜です。",
+      "Noite fria."
+     ],
+     [
+      "洋子さんと弘樹さんはおでんを食べます。",
+      "Yoko e Hiroki vão comer oden, um cozido quente."
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "からしはありますか。",
+      "Tem mostarda?"
+     ],
+     [
+      "私はからしが好きです。",
+      "Eu adoro mostarda."
+     ]
+    ]
+   },
+   {
+    "q": "洋子",
+    "f": [
+     [
+      "姫路では、しょうがじょうゆです。",
+      "Em Himeji é molho de soja com gengibre."
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "しょうがは、あまり好きじゃありません。",
+      "Gengibre não é muito a minha praia."
+     ]
+    ]
+   },
+   {
+    "q": "洋子",
+    "f": [
+     [
+      "一口食べてください。",
+      "Prove um pedacinho."
+     ],
+     [
+      "大根がおいしいですよ。",
+      "O nabo fica ótimo."
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "……あ、おいしいです。",
+      "… Ah, é bom."
+     ],
+     [
+      "これは好きです。",
+      "Disso eu gosto."
+     ]
+    ]
+   },
+   {
+    "q": "洋子",
+    "f": [
+     [
+      "よかった。",
+      "Que bom."
+     ],
+     [
+      "じゃあ、次は卵をどうぞ。",
+      "Então agora pegue o ovo."
+     ]
+    ]
+   },
+   {
+    "q": "弘樹",
+    "f": [
+     [
+      "はい。",
+      "Pego, sim."
+     ],
+     [
+      "でも、卵にはからしをお願いします。",
+      "Mas para o ovo, mostarda, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "からし",
+    "pt": "mostarda japonesa"
+   },
+   {
+    "t": "しょうが",
+    "pt": "gengibre"
+   },
+   {
+    "t": "大根",
+    "pt": "nabo japonês"
+   },
+   {
+    "t": "卵",
+    "pt": "ovo"
+   },
+   {
+    "t": "一口",
+    "pt": "uma mordida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois estão fazendo?",
+    "o": [
+     "Cozinhando ovos para uma festa",
+     "Comendo um cozido numa noite fria",
+     "Comprando temperos no mercado"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com o que se come oden em Himeji?",
+    "o": [
+     "Molho de soja com gengibre",
+     "Mostarda com vinagre",
+     "Missô doce"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Hiroki decide no fim?",
+    "o": [
+     "Não vai comer o ovo",
+     "Vai trocar o nabo por ovo",
+     "Gosta do gengibre, mas quer mostarda no ovo"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-04",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "cena",
+  "titulo": "ゴーヤが大好きです",
+  "titulo_pt": "“Eu adoro goya”",
+  "lugar": "那覇",
+  "nomes": [
+   "次郎"
+  ],
+  "vozes": {
+   "次郎": "m",
+   "先輩": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "次郎さんは今月、那覇の会社に入りました。",
+      "Este mês Jiro entrou numa firma de Naha."
+     ],
+     [
+      "昼、先輩のお弁当はゴーヤです。",
+      "Na hora do almoço, a marmita de uma colega veterana é de goya, o pepino amargo."
+     ]
+    ]
+   },
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "ゴーヤは好きですか。",
+      "Você gosta de goya?"
+     ],
+     [
+      "少し食べませんか。",
+      "Não quer um pouco?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次郎さんはゴーヤがきらいです。",
+      "Jiro detesta goya."
+     ],
+     [
+      "でも、先輩はにこにこしています。",
+      "Mas a colega está toda sorridente."
+     ]
+    ]
+   },
+   {
+    "q": "次郎",
+    "f": [
+     [
+      "はい、大好きです。",
+      "Quero, sim, adoro."
+     ]
+    ]
+   },
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "本当ですか！",
+      "Jura?"
+     ],
+     [
+      "うれしいです。",
+      "Que alegria."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次の日の朝です。",
+      "Na manhã seguinte."
+     ],
+     [
+      "次郎さんの机に、大きい袋があります。",
+      "Há um sacão na mesa de Jiro."
+     ],
+     [
+      "中に、ゴーヤが10本あります。",
+      "Dentro, dez goyas."
+     ]
+    ]
+   },
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "来週も持ってきますね。",
+      "Semana que vem eu trago mais, viu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "会社",
+    "pt": "empresa"
+   },
+   {
+    "t": "弁当",
+    "pt": "marmita"
+   },
+   {
+    "t": "大好き",
+    "pt": "adorar"
+   },
+   {
+    "t": "机",
+    "pt": "mesa de trabalho"
+   },
+   {
+    "t": "来週",
+    "pt": "semana que vem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a colega oferece?",
+    "o": [
+     "Um saco para as compras",
+     "Uma mesa nova",
+     "A comida da marmita dela"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Jiro pensa de goya na verdade?",
+    "o": [
+     "Adora",
+     "Detesta",
+     "Nunca ouviu falar"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o saco está na mesa dele?",
+    "o": [
+     "Ela acreditou que ele adora goya",
+     "Ele comprou goya para a firma",
+     "Ela quer que ele cozinhe para todos"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-05",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "relato",
+  "titulo": "ちゃんぽんと皿うどん",
+  "titulo_pt": "Champon e sara-udon",
+  "lugar": "長崎",
+  "nomes": [
+   "真琴",
+   "佑"
+  ],
+  "vozes": {
+   "真琴": "f",
+   "佑": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "真琴さんと息子の佑くんは、長崎の店にいます。",
+      "Makoto e o filho, Yu, estão num restaurante de Nagasaki."
+     ]
+    ]
+   },
+   {
+    "q": "真琴",
+    "f": [
+     [
+      "ちゃんぽんと皿うどん、どっちが好き？",
+      "Champon ou sara-udon, de qual você gosta mais?"
+     ]
+    ]
+   },
+   {
+    "q": "佑",
+    "f": [
+     [
+      "ちゃんぽん！",
+      "Champon!"
+     ],
+     [
+      "スープが好き。",
+      "Gosto do caldo."
+     ]
+    ]
+   },
+   {
+    "q": "真琴",
+    "f": [
+     [
+      "お母さんは皿うどんが好き。",
+      "A mamãe gosta de sara-udon."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "料理が来ます。",
+      "Os pratos chegam."
+     ],
+     [
+      "ちゃんぽんは熱いスープのめんです。",
+      "O champon é macarrão em caldo quente."
+     ],
+     [
+      "皿うどんのめんは、かたくて細いです。",
+      "O macarrão do sara-udon é fino e durinho."
+     ]
+    ]
+   },
+   {
+    "q": "佑",
+    "f": [
+     [
+      "お母さんのはパリパリだね。",
+      "O seu é crocante, né?"
+     ],
+     [
+      "一口ちょうだい。",
+      "Me dá um pouco."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "3分後、皿うどんは佑くんの前にあります。",
+      "Três minutos depois, o sara-udon está na frente de Yu."
+     ],
+     [
+      "ちゃんぽんもあります。",
+      "O champon também."
+     ]
+    ]
+   },
+   {
+    "q": "真琴",
+    "f": [
+     [
+      "すみません、ちゃんぽんをもう一つ。",
+      "Moço, mais um champon, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "息子",
+    "pt": "filho"
+   },
+   {
+    "t": "料理",
+    "pt": "prato, comida"
+   },
+   {
+    "t": "めん",
+    "pt": "macarrão"
+   },
+   {
+    "t": "細い",
+    "pt": "fino"
+   },
+   {
+    "t": "熱い",
+    "pt": "quente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois discutem?",
+    "o": [
+     "De que prato gostam",
+     "Onde fica o restaurante",
+     "Quem vai pagar a conta"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o macarrão do sara-udon?",
+    "o": [
+     "Grosso e mole",
+     "Frio e comprido",
+     "Fino e durinho"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Makoto pede mais um champon?",
+    "o": [
+     "O dela veio frio",
+     "O filho ficou com os dois pratos",
+     "Ela deixou o dela cair"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-06",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "mensagem",
+  "titulo": "日光へ来ませんか",
+  "titulo_pt": "Não quer vir a Nikko?",
+  "lugar": "日光",
+  "nomes": [
+   "晴美",
+   "紗英"
+  ],
+  "vozes": {
+   "晴美": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "紗英さん、お元気ですか。",
+      "Sae, tudo bem com você?"
+     ],
+     [
+      "日光は今、とてもきれいです。",
+      "Nikko está linda agora."
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "来月、遊びに来ませんか。",
+      "Não quer vir me visitar no mês que vem?"
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "駅の近くに、ゆばのおいしい店があります。",
+      "Perto da estação tem uma casa de yuba muito boa."
+     ],
+     [
+      "ゆばは、豆乳のうすい皮です。",
+      "Yuba é a nata fininha do leite de soja."
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "紗英さんは、ゆばが好きですか。",
+      "Você gosta de yuba?"
+     ],
+     [
+      "きらいですか。",
+      "Não gosta?"
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "きらいな人も大丈夫です。",
+      "Quem não gosta também não fica na mão."
+     ],
+     [
+      "おそばの店もあります。",
+      "Também tem casa de soba."
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "夜は温泉へ行きましょう。",
+      "À noite vamos às termas."
+     ]
+    ]
+   },
+   {
+    "q": "晴美",
+    "f": [
+     [
+      "温泉もきらいですか。",
+      "Também não gosta de termas?"
+     ],
+     [
+      "じゃあ、私は一人で入ります。",
+      "Aí eu entro sozinha."
+     ],
+     [
+      "返事を待っています。",
+      "Estou esperando a resposta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ゆば",
+    "pt": "nata de soja"
+   },
+   {
+    "t": "豆乳",
+    "pt": "leite de soja"
+   },
+   {
+    "t": "皮",
+    "pt": "película"
+   },
+   {
+    "t": "温泉",
+    "pt": "termas"
+   },
+   {
+    "t": "返事",
+    "pt": "resposta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Harumi escreve?",
+    "o": [
+     "Para pedir uma receita de soja",
+     "Para convidar a amiga a visitá-la",
+     "Para avisar que vai se mudar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que é yuba?",
+    "o": [
+     "A película do leite de soja",
+     "Um tipo de macarrão",
+     "Um doce de feijão"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Harumi fará se a amiga não gostar de termas?",
+    "o": [
+     "Vai procurar outra casa de soba",
+     "Vai desistir do convite",
+     "Vai entrar sozinha"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-07",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "anuncio",
+  "titulo": "漬物の会",
+  "titulo_pt": "Clube da conserva",
+  "lugar": "高山",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "漬物が好きな人、集まってください！",
+      "Quem gosta de conservas, apareça!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "場所は高山の公民館です。",
+      "É no centro comunitário de Takayama."
+     ],
+     [
+      "毎月、第2土曜日の10時です。",
+      "Todo segundo sábado do mês, às dez."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "うちの漬物を少し持ってきてください。",
+      "Traga um pouco da conserva da sua casa."
+     ],
+     [
+      "赤かぶ、白菜、きゅうり、何でもいいです。",
+      "Nabo vermelho, acelga, pepino: vale tudo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ご飯とお茶はあります。",
+      "O arroz e o chá são por nossa conta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "漬物がきらいな人も、どうぞ。",
+      "Quem não gosta de conserva também é bem-vindo."
+     ],
+     [
+      "お皿がたくさんあります。",
+      "Temos muita louça."
+     ],
+     [
+      "きらいな人は、洗ってください。",
+      "Quem não gosta lava."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "漬物",
+    "pt": "conserva em salmoura"
+   },
+   {
+    "t": "公民館",
+    "pt": "centro comunitário"
+   },
+   {
+    "t": "赤かぶ",
+    "pt": "nabo vermelho"
+   },
+   {
+    "t": "白菜",
+    "pt": "acelga"
+   },
+   {
+    "t": "場所",
+    "pt": "local"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que se anuncia?",
+    "o": [
+     "Uma feira para vender louça",
+     "Uma aula de fazer arroz",
+     "Um encontro de quem gosta de conservas"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o participante deve levar?",
+    "o": [
+     "Arroz cozido",
+     "Conserva de casa",
+     "Chá verde"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que papel sobra para quem não gosta de conserva?",
+    "o": [
+     "Lavar a louça",
+     "Fazer o chá",
+     "Escolher o melhor pote"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-08",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "descricao",
+  "titulo": "父の引き出し",
+  "titulo_pt": "A gaveta do meu pai",
+  "lugar": "帯広",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "私の父は帯広のバスの運転手です。",
+      "Meu pai é motorista de ônibus em Obihiro."
+     ],
+     [
+      "体が大きくて、声が低い人です。",
+      "É um homem grandão, de voz grossa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "父はコーヒーと相撲が好きです。",
+      "Ele gosta de café e de sumô."
+     ],
+     [
+      "にぎやかな所はきらいです。",
+      "Não gosta de lugar barulhento."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ケーキの前で、父はいつも「甘い物はちょっと」と言います。",
+      "Diante de um bolo, ele sempre diz: “Doce não é comigo”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "でも、父の机には引き出しがあります。",
+      "Só que a escrivaninha dele tem uma gaveta."
+     ],
+     [
+      "中に、豆のお菓子があります。",
+      "Lá dentro tem docinhos de feijão."
+     ],
+     [
+      "チョコレートもあります。",
+      "Tem chocolate também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "母は知りません。",
+      "Minha mãe não sabe."
+     ],
+     [
+      "私は知っています。",
+      "Eu sei."
+     ],
+     [
+      "私もその引き出しが大好きです。",
+      "E eu também adoro essa gaveta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "運転手",
+    "pt": "motorista"
+   },
+   {
+    "t": "低い",
+    "pt": "grave, grossa"
+   },
+   {
+    "t": "相撲",
+    "pt": "sumô"
+   },
+   {
+    "t": "甘い",
+    "pt": "doce"
+   },
+   {
+    "t": "引き出し",
+    "pt": "gaveta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quem o texto fala?",
+    "o": [
+     "Do pai de quem escreve",
+     "De um lutador de sumô",
+     "De um confeiteiro da cidade"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o pai diz quando vê bolo?",
+    "o": [
+     "Que prefere chocolate",
+     "Que o bolo é caro",
+     "Que doce não é com ele"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a gaveta revela?",
+    "o": [
+     "Que o pai guarda dinheiro",
+     "Que o pai gosta de doce, sim",
+     "Que a mãe esconde café"
+    ],
+    "c": 1,
+    "onde": 6
+   }
+  ]
+ }
 ]

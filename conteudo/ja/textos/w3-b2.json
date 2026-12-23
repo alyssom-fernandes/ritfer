@@ -1,95 +1,810 @@
 [
-  {
-    "id": "reclamacao-b2-01", "nivel": "B2", "tema": "comida-e-compras", "capacidade": "reclamacao", "genero": "carta",
-    "titulo": "敬老会のお弁当について", "titulo_pt": "Sobre as marmitas da festa dos idosos", "lugar": "小樽", "nomes": ["啓介"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["仕出し店のご主人様", "Ao senhor proprietário do bufê,"]] },
-      { "f": [["先日の敬老会では、お弁当をご用意いただき、ありがとうございました。", "Agradeço por ter preparado as marmitas da festa dos idosos, no outro dia."], ["町内会の役員をしております、啓介と申します。", "Meu nome é Keisuke e faço parte da diretoria da associação do bairro."]] },
-      { "f": [["大変申し上げにくいのですが、当日のことで二点、お伝えしなければなりません。", "É bastante constrangedor, mas preciso relatar dois pontos sobre aquele dia."]] },
-      { "f": [["まず、11時半にお届けいただくお約束だった40個が、実際に着いたのは12時40分でした。", "Primeiro: as 40 marmitas, combinadas para as 11h30, chegaram na verdade às 12h40."], ["その間、平均年齢82歳の皆さんには、お茶だけでお待ちいただくことになりました。", "Nesse intervalo, pessoas com 82 anos em média tiveram de esperar só no chá."], ["つなぎに歌を始めたところ、曲がなくなって、同じ歌を三回歌いました。", "Para encher o tempo puxamos cantoria; o repertório acabou e cantamos a mesma música três vezes."]] },
-      { "f": [["次に、箸が一膳も入っていませんでした。", "Segundo: não veio um único par de hashi."], ["近くの店まで走ったのは、役員の中で一番若い私ですが、私も67歳です。", "Quem correu até a loja mais próxima fui eu, o mais novo da diretoria, que tenho 67 anos."]] },
-      { "f": [["ご事情があったこととは思います。", "Imagino que o senhor tenha tido os seus motivos."], ["すみませんが、遅れた理由をご説明いただくとともに、配達料の3000円をお返しいただけないでしょうか。", "Mas peço, se não for incômodo, que explique a razão do atraso e nos devolva os 3000 ienes da entrega."], ["会計の締め切りがありますので、今月25日までにお返事をいただければ幸いです。", "Como temos prazo para fechar as contas, agradeceria uma resposta até o dia 25 deste mês."]] },
-      { "f": [["なお、お味については、皆さん口をそろえて褒めていらっしゃいました。", "Registro ainda que, quanto ao sabor, todos foram unânimes nos elogios."], ["特に煮物は、九十歳の方が「亡くなった家内の味に近い」と言って、ゆっくり召し上がっていました。", "Sobretudo o cozido de legumes: um senhor de noventa anos comeu devagarinho, dizendo que lembrava o tempero da falecida esposa."]] },
-      { "f": [["だからこそ、来年もお願いしたいのです。", "É justamente por isso que queremos encomendar de novo no ano que vem."], ["その際は、時間と箸のほうも、どうぞよろしくお願いいたします。", "E, quando for, contamos também com o senhor quanto ao horário e aos hashi."]] }
-    ],
-    "palavras": [{ "t": "敬老会", "pt": "festa em honra aos idosos" }, { "t": "役員", "pt": "membro da diretoria" }, { "t": "一膳", "pt": "um par de hashi" }, { "t": "締め切り", "pt": "prazo final" }, { "t": "煮物", "pt": "cozido de legumes" }, { "t": "召し上がって", "pt": "comendo, com respeito" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "この手紙の主な目的は何ですか。", "o": ["配達の問題を伝えて、対応を求めること", "来年の注文を断ること", "料理の作り方を教えてもらうこと"], "c": 0, "onde": 10 },
-      { "tipo": "detalhe", "q": "お弁当はどのくらい遅れましたか。", "o": ["30分ほど", "1時間10分", "2時間半"], "c": 1, "onde": 4 },
-      { "tipo": "conclusao", "q": "啓介さんがまた注文したいと思うのはなぜですか。", "o": ["配達料が安いから", "ほかに店がないから", "味が皆に喜ばれたから"], "c": 2, "onde": 14 }
+ {
+  "id": "reclamacao-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "carta",
+  "titulo": "敬老会のお弁当について",
+  "titulo_pt": "Sobre as marmitas da festa dos idosos",
+  "lugar": "小樽",
+  "nomes": [
+   "啓介"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "仕出し店のご主人様",
+      "Ao senhor proprietário do bufê,"
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "先日の敬老会では、お弁当をご用意いただき、ありがとうございました。",
+      "Agradeço por ter preparado as marmitas da festa dos idosos, no outro dia."
+     ],
+     [
+      "町内会の役員をしております、啓介と申します。",
+      "Meu nome é Keisuke e faço parte da diretoria da associação do bairro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大変申し上げにくいのですが、当日のことで二点、お伝えしなければなりません。",
+      "É bastante constrangedor, mas preciso relatar dois pontos sobre aquele dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "まず、11時半にお届けいただくお約束だった40個が、実際に着いたのは12時40分でした。",
+      "Primeiro: as 40 marmitas, combinadas para as 11h30, chegaram na verdade às 12h40."
+     ],
+     [
+      "その間、平均年齢82歳の皆さんには、お茶だけでお待ちいただくことになりました。",
+      "Nesse intervalo, pessoas com 82 anos em média tiveram de esperar só no chá."
+     ],
+     [
+      "つなぎに歌を始めたところ、曲がなくなって、同じ歌を三回歌いました。",
+      "Para encher o tempo puxamos cantoria; o repertório acabou e cantamos a mesma música três vezes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次に、箸が一膳も入っていませんでした。",
+      "Segundo: não veio um único par de hashi."
+     ],
+     [
+      "近くの店まで走ったのは、役員の中で一番若い私ですが、私も67歳です。",
+      "Quem correu até a loja mais próxima fui eu, o mais novo da diretoria, que tenho 67 anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ご事情があったこととは思います。",
+      "Imagino que o senhor tenha tido os seus motivos."
+     ],
+     [
+      "恐れ入りますが、遅れた理由をご説明いただくとともに、配達料の3000円をお返しいただけないでしょうか。",
+      "Mas peço, se não for incômodo, que explique a razão do atraso e nos devolva os 3000 ienes da entrega."
+     ],
+     [
+      "会計の締め切りがありますので、今月25日までにお返事をいただければ幸いです。",
+      "Como temos prazo para fechar as contas, agradeceria uma resposta até o dia 25 deste mês."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "なお、お味については、皆さん口をそろえて褒めていらっしゃいました。",
+      "Registro ainda que, quanto ao sabor, todos foram unânimes nos elogios."
+     ],
+     [
+      "特に煮物は、九十歳の方が「亡くなった家内の味に近い」と言って、ゆっくり召し上がっていました。",
+      "Sobretudo o cozido de legumes: um senhor de noventa anos comeu devagarinho, dizendo que lembrava o tempero da falecida esposa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "だからこそ、来年もお願いしたいのです。",
+      "É justamente por isso que queremos encomendar de novo no ano que vem."
+     ],
+     [
+      "その際は、時間と箸のほうも、どうぞよろしくお願いいたします。",
+      "E, quando for, contamos também com o senhor quanto ao horário e aos hashi."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "敬老会",
+    "pt": "festa em honra aos idosos"
+   },
+   {
+    "t": "役員",
+    "pt": "membro da diretoria"
+   },
+   {
+    "t": "一膳",
+    "pt": "um par de hashi"
+   },
+   {
+    "t": "締め切り",
+    "pt": "prazo final"
+   },
+   {
+    "t": "煮物",
+    "pt": "cozido de legumes"
+   },
+   {
+    "t": "召し上がって",
+    "pt": "comendo, com respeito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この手紙の主な目的は何ですか。",
+    "o": [
+     "配達の問題を伝えて、対応を求めること",
+     "来年の注文を断ること",
+     "料理の作り方を教えてもらうこと"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "detalhe",
+    "q": "お弁当はどのくらい遅れましたか。",
+    "o": [
+     "30分ほど",
+     "1時間10分",
+     "2時間半"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "啓介さんがまた注文したいと思うのはなぜですか。",
+    "o": [
+     "配達料が安いから",
+     "ほかに店がないから",
+     "味が皆に喜ばれたから"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "reclamacao-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "dialogo",
+  "titulo": "卵が割れるのは三回目",
+  "titulo_pt": "Ovo quebrado pela terceira vez",
+  "lugar": "高松",
+  "nomes": [
+   "美穂",
+   "淳"
+  ],
+  "vozes": {
+   "美穂": "f",
+   "淳": "m"
   },
-  {
-    "id": "reclamacao-b2-02", "nivel": "B2", "tema": "comida-e-compras", "capacidade": "reclamacao", "genero": "dialogo",
-    "titulo": "卵が割れるのは三回目", "titulo_pt": "Ovo quebrado pela terceira vez", "lugar": "高松", "nomes": ["美穂", "淳"],
-    "vozes": { "美穂": "f", "淳": "m" },
-    "paragrafos": [
-      { "q": "美穂", "f": [["すみませんが、ちょっと見ていただけますか。", "Desculpe, o senhor pode dar uma olhada aqui?"], ["卵、また割れているんです。", "Os ovos vieram quebrados de novo."]] },
-      { "q": "淳", "f": [["うわ、本当ですね。", "Ih, é mesmo."], ["申し訳ありません。すぐに返金の手続きをします。", "Peço mil desculpas. Já vou providenciar o reembolso."]] },
-      { "q": "美穂", "f": [["返金していただくのは、もう三回目なんですよ。", "Esta é a terceira vez que me devolvem o dinheiro."], ["私が欲しいのはお金ではなくて、割れていない卵なんです。", "O que eu quero não é dinheiro, são ovos inteiros."]] },
-      { "q": "淳", "f": [["ごもっともです。箱の一番上に入れるように伝えてはいるんですが。", "A senhora tem toda a razão. Eu aviso para porem os ovos por cima de tudo, mas..."]] },
-      { "q": "美穂", "f": [["配達の方を責めたいわけではないんです。", "Não é que eu queira culpar quem entrega."], ["ただ、日曜の朝に卵がないのは困るんですよ。", "Só que ficar sem ovo num domingo de manhã é complicado."]] },
-      { "q": "淳", "f": [["……実は、割っているのはたぶん私です。", "...Na verdade, quem anda quebrando deve ser eu."]] },
-      { "q": "美穂", "f": [["え？", "Como?"]] },
-      { "q": "淳", "f": [["こちらはエレベーターのない4階ですよね。", "Aqui é quarto andar sem elevador, não é?"], ["水とお米の箱を抱えて上がると、3階あたりで腕が限界になって、一度どすんと置いてしまうんです。", "Subindo abraçado à caixa de água e arroz, lá pelo terceiro os braços não aguentam, e eu largo a caixa de uma vez no chão."]] },
-      { "f": [["美穂さんは階段を見下ろしてから、淳さんの赤くなった手を見た。", "Miho olhou a escada lá embaixo e depois as mãos vermelhas de Jun."], ["怒る準備はしてきたが、こういう答えは予定になかった。", "Tinha vindo pronta para brigar, mas uma resposta dessas não estava nos planos."]] },
-      { "q": "美穂", "f": [["では、こうしませんか。", "Então vamos fazer assim."], ["卵だけは別の袋に入れて、手で持って上がってください。", "Só os ovos vêm numa sacola separada, o senhor sobe com ela na mão."], ["重い水は、1階の管理人室の前に置いてくれれば、私が取りに行きます。", "A água, que pesa, pode deixar no térreo, na porta do zelador, que eu desço buscar."]] },
-      { "q": "淳", "f": [["それでは、お客様に申し訳ないです。", "Aí já é abusar da senhora."]] },
-      { "q": "美穂", "f": [["その代わり、次の日曜までに必ず一回目を始めてください。", "Em troca, faça a primeira entrega desse jeito até domingo que vem, sem falta."], ["割れたら、今度は本当に怒りますから。", "Se quebrar, aí eu brigo de verdade."]] },
-      { "q": "淳", "f": [["承知しました。卵は、赤ん坊のように抱えてまいります。", "Combinado. Vou carregar os ovos como se fossem um bebê."]] }
-    ],
-    "palavras": [{ "t": "手続き", "pt": "providências" }, { "t": "ごもっとも", "pt": "tem toda a razão" }, { "t": "責めたい", "pt": "querer culpar" }, { "t": "限界", "pt": "limite" }, { "t": "管理人室", "pt": "sala do zelador" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "美穂さんは何について苦情を言っていますか。", "o": ["配達の卵が何度も割れていること", "配達料が急に上がったこと", "水の味が変わったこと"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "淳さんはなぜ途中で箱を置くのですか。", "o": ["電話がかかってくるから", "荷物が重くて腕が持たないから", "部屋の番号を確かめるから"], "c": 1, "onde": 12 },
-      { "tipo": "conclusao", "q": "二人が決めた方法で、美穂さんは何を引き受けますか。", "o": ["卵を店まで取りに行く", "これからは卵を注文しない", "重い水を1階から自分で運ぶ"], "c": 2, "onde": 17 }
+  "paragrafos": [
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "すみませんが、ちょっと見ていただけますか。",
+      "Desculpe, o senhor pode dar uma olhada aqui?"
+     ],
+     [
+      "卵、また割れているんです。",
+      "Os ovos vieram quebrados de novo."
+     ]
     ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "うわ、本当ですね。",
+      "Ih, é mesmo."
+     ],
+     [
+      "申し訳ありません。すぐに返金の手続きをします。",
+      "Peço mil desculpas. Já vou providenciar o reembolso."
+     ]
+    ]
+   },
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "返金していただくのは、もう三回目なんですよ。",
+      "Esta é a terceira vez que me devolvem o dinheiro."
+     ],
+     [
+      "私が欲しいのはお金ではなくて、割れていない卵なんです。",
+      "O que eu quero não é dinheiro, são ovos inteiros."
+     ]
+    ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "ごもっともです。箱の一番上に入れるように伝えてはいるんですが。",
+      "A senhora tem toda a razão. Eu aviso para porem os ovos por cima de tudo, mas..."
+     ]
+    ]
+   },
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "配達の方を責めたいわけではないんです。",
+      "Não é que eu queira culpar quem entrega."
+     ],
+     [
+      "ただ、日曜の朝に卵がないのは困るんですよ。",
+      "Só que ficar sem ovo num domingo de manhã é complicado."
+     ]
+    ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "……実は、割っているのはたぶん私です。",
+      "...Na verdade, quem anda quebrando deve ser eu."
+     ]
+    ]
+   },
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "え？",
+      "Como?"
+     ]
+    ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "こちらはエレベーターのない4階ですよね。",
+      "Aqui é quarto andar sem elevador, não é?"
+     ],
+     [
+      "水とお米の箱を抱えて上がると、3階あたりで腕が限界になって、一度どすんと置いてしまうんです。",
+      "Subindo abraçado à caixa de água e arroz, lá pelo terceiro os braços não aguentam, e eu largo a caixa de uma vez no chão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "美穂さんは階段を見下ろしてから、淳さんの赤くなった手を見た。",
+      "Miho olhou a escada lá embaixo e depois as mãos vermelhas de Jun."
+     ],
+     [
+      "怒る準備はしてきたが、こういう答えは予定になかった。",
+      "Tinha vindo pronta para brigar, mas uma resposta dessas não estava nos planos."
+     ]
+    ]
+   },
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "では、こうしませんか。",
+      "Então vamos fazer assim."
+     ],
+     [
+      "卵だけは別の袋に入れて、手で持って上がってください。",
+      "Só os ovos vêm numa sacola separada, o senhor sobe com ela na mão."
+     ],
+     [
+      "重い水は、1階の管理人室の前に置いてくれれば、私が取りに行きます。",
+      "A água, que pesa, pode deixar no térreo, na porta do zelador, que eu desço buscar."
+     ]
+    ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "それでは、お客様に申し訳ないです。",
+      "Aí já é abusar da senhora."
+     ]
+    ]
+   },
+   {
+    "q": "美穂",
+    "f": [
+     [
+      "その代わり、次の日曜までに必ず一回目を始めてください。",
+      "Em troca, faça a primeira entrega desse jeito até domingo que vem, sem falta."
+     ],
+     [
+      "割れたら、今度は本当に怒りますから。",
+      "Se quebrar, aí eu brigo de verdade."
+     ]
+    ]
+   },
+   {
+    "q": "淳",
+    "f": [
+     [
+      "承知しました。卵は、赤ん坊のように抱えてまいります。",
+      "Combinado. Vou carregar os ovos como se fossem um bebê."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "手続き",
+    "pt": "providências"
+   },
+   {
+    "t": "ごもっとも",
+    "pt": "tem toda a razão"
+   },
+   {
+    "t": "責めたい",
+    "pt": "querer culpar"
+   },
+   {
+    "t": "限界",
+    "pt": "limite"
+   },
+   {
+    "t": "管理人室",
+    "pt": "sala do zelador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "美穂さんは何について苦情を言っていますか。",
+    "o": [
+     "配達の卵が何度も割れていること",
+     "配達料が急に上がったこと",
+     "水の味が変わったこと"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "淳さんはなぜ途中で箱を置くのですか。",
+    "o": [
+     "電話がかかってくるから",
+     "荷物が重くて腕が持たないから",
+     "部屋の番号を確かめるから"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "二人が決めた方法で、美穂さんは何を引き受けますか。",
+    "o": [
+     "卵を店まで取りに行く",
+     "これからは卵を注文しない",
+     "重い水を1階から自分で運ぶ"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "cena",
+  "titulo": "餃子600個の値段",
+  "titulo_pt": "O preço de 600 gyoza",
+  "lugar": "浜松",
+  "nomes": [
+   "明美",
+   "龍一"
+  ],
+  "vozes": {
+   "明美": "f",
+   "龍一": "m"
   },
-  {
-    "id": "negociar-b2-01", "nivel": "B2", "tema": "comida-e-compras", "capacidade": "negociar", "genero": "cena",
-    "titulo": "餃子600個の値段", "titulo_pt": "O preço de 600 gyoza", "lugar": "浜松", "nomes": ["明美", "龍一"],
-    "vozes": { "明美": "f", "龍一": "m" },
-    "paragrafos": [
-      { "f": [["祭りまであと二週間という日、町内会の明美さんは、餃子屋の龍一さんを訪ねた。", "A duas semanas da festa, Akemi, da associação do bairro, foi falar com Ryuichi, dono da casa de gyoza."], ["予算は2万円、必要なのは600個である。", "O orçamento é de 20 mil ienes, e são necessários 600 gyoza."]] },
-      { "q": "龍一", "f": [["600個なら、2万7千円になりますね。", "Seiscentos saem por 27 mil ienes."]] },
-      { "q": "明美", "f": [["毎年のことですし、2万円にしていただくのはいかがでしょうか。", "Como é todo ano, que tal fazer por 20 mil?"]] },
-      { "f": [["龍一さんは帳面を開いて、しばらく黙っていた。", "Ryuichi abriu o caderno de contas e ficou um tempo calado."]] },
-      { "q": "龍一", "f": [["そうですねえ。一度、検討させていただきます。", "Pois é... Vou analisar com carinho."]] },
-      { "f": [["この町に長く住んでいる明美さんには、それが「無理です」という意味だと分かった。", "Morando ali há tanto tempo, Akemi sabia que aquilo queria dizer “não dá”."], ["ここで帰れば、次に電話が来ることはない。", "Se fosse embora agora, o telefone nunca ia tocar."]] },
-      { "q": "明美", "f": [["材料の値段が上がっているのは、私も知っています。", "Eu sei que o preço dos ingredientes subiu."], ["では、手間のほうはどうでしょう。", "Mas e a mão de obra?"], ["一番時間がかかるのは、どの作業ですか。", "Qual é a etapa que mais toma tempo?"]] },
-      { "q": "龍一", "f": [["そりゃあ、包むところですよ。", "Ah, isso é rechear e fechar."], ["うちは私と母の二人だけですから。", "Aqui somos só eu e minha mãe."]] },
-      { "q": "明美", "f": [["町内会には、暇で手の動く人が八人います。", "Na associação há oito pessoas com tempo livre e mãos ágeis."], ["あんと皮をご用意いただければ、こちらで包みます。", "Se o senhor preparar o recheio e as massas, nós fechamos."]] },
-      { "f": [["龍一さんは帳面に何か書いて、線で消して、また書いた。", "Ryuichi escreveu algo no caderno, riscou e escreveu de novo."]] },
-      { "q": "龍一", "f": [["包んでもらえるなら、2万1千円。", "Se vocês fecharem, 21 mil."], ["ただし、形の悪いものは、包んだ人が責任を持って食べること。", "Com uma condição: os que saírem tortos, quem fechou assume e come."]] },
-      { "q": "明美", "f": [["残りの千円は、私が出します。", "Os mil que faltam eu ponho do meu bolso."], ["それで決まりですね。", "Então está fechado."]] },
-      { "f": [["祭りの前の晩、形の悪い餃子は73個できた。", "Na véspera da festa, saíram 73 gyoza tortos."], ["そのうち60個は、龍一さんの母親が包んだものだった。", "Sessenta deles tinham sido fechados pela mãe de Ryuichi."]] }
-    ],
-    "palavras": [{ "t": "予算", "pt": "orçamento" }, { "t": "検討", "pt": "análise, avaliação" }, { "t": "手間", "pt": "trabalho, mão de obra" }, { "t": "包みます", "pt": "recheamos e fechamos" }, { "t": "責任", "pt": "responsabilidade" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "明美さんは何を交渉していますか。", "o": ["祭りで注文する餃子の値段", "店を借りる期間", "母親の働く時間"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "最初に龍一さんが「検討します」と言ったのは、実はどういう意味でしたか。", "o": ["喜んで引き受ける", "その値段では難しい", "母に聞かないと分からない"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "値段を下げられたのはなぜですか。", "o": ["町内会が材料を安く買ったから", "注文の数を半分にしたから", "一番手間のかかる仕事を客の側が引き受けたから"], "c": 2, "onde": 16 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "祭りまであと二週間という日、町内会の明美さんは、餃子屋の龍一さんを訪ねた。",
+      "A duas semanas da festa, Akemi, da associação do bairro, foi falar com Ryuichi, dono da casa de gyoza."
+     ],
+     [
+      "予算は2万円、必要なのは600個である。",
+      "O orçamento é de 20 mil ienes, e são necessários 600 gyoza."
+     ]
     ]
-  },
-  {
-    "id": "negociar-b2-02", "nivel": "B2", "tema": "comida-e-compras", "capacidade": "negociar", "genero": "mensagem",
-    "titulo": "急がせないでください", "titulo_pt": "Não apresse o vidro", "lugar": "小樽", "nomes": ["雄大"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["雄大です。", "Aqui é Yudai."], ["ガラスのコップ80個のご注文、ありがとうございます。", "Obrigado pela encomenda de 80 copos de vidro."], ["納期を二週間早められないかというお話について、正直にお返事いたします。", "Sobre o pedido de antecipar o prazo em duas semanas, respondo com franqueza."]] },
-      { "f": [["結論から申しますと、80個すべてを9月1日にお渡しするのは、お約束できません。", "Indo direto ao ponto: não posso prometer os 80 para 1º de setembro."]] },
-      { "f": [["吹いたガラスは、一晩以上かけてゆっくり冷まさなければなりません。", "O vidro soprado precisa esfriar devagar, por uma noite inteira ou mais."], ["急いで冷ますと、その日はきれいに見えても、数か月後、お客様の手の中で割れることがあるのです。", "Resfriado às pressas, pode parecer perfeito no dia e, meses depois, rachar na mão do seu cliente."]] },
-      { "f": [["早いことが親切だという考えは分かります。", "Entendo a ideia de que entregar depressa é atender bem."], ["しかし、作り手にとって待つ時間は、休んでいる時間ではありません。", "Mas, para quem faz, o tempo de espera não é tempo parado."], ["値段を下げるご相談には応じることがあっても、この時間だけは削らないことにしています。", "Posso até conversar sobre desconto, mas desse tempo eu não tiro nada."]] },
-      { "f": [["とはいえ、お店の秋の開店に間に合わせたいというご事情も、よく分かります。", "Dito isso, compreendo que o senhor precisa dos copos para a inauguração de outono da loja."], ["そこで提案ですが、9月1日に40個、残りを10月15日にお届けするのはいかがでしょうか。", "Proponho então entregar 40 em 1º de setembro e o restante em 15 de outubro."], ["二回に分ける送料は、こちらで負担いたします。", "O frete das duas remessas fica por minha conta."]] },
-      { "f": [["もし「検討します」とお返事をいただいた場合は、残念ですが、今回はご縁がなかったと受け取ります。", "Se a resposta for um “vamos avaliar”, entenderei, com pena, que não era desta vez."], ["そうでないことを願いながら、今夜も炉の前におります。", "Torcendo para que não seja, passo mais esta noite em frente ao forno."]] },
-      { "f": [["追伸。", "P.S."], ["先ほどのお返事、拝見しました。", "Acabei de ler a sua resposta."], ["9月に50個、10月に30個ですね。", "Cinquenta em setembro e trinta em outubro, então."], ["承知しました。", "Aceito."], ["今夜は少し多めに吹くことにします。", "Hoje à noite vou soprar um pouco mais."]] }
-    ],
-    "palavras": [{ "t": "納期", "pt": "prazo de entrega" }, { "t": "冷まさなければ", "pt": "se não se deixar esfriar" }, { "t": "削らない", "pt": "não cortar" }, { "t": "負担", "pt": "pagar, arcar" }, { "t": "ご縁", "pt": "a ocasião certa" }, { "t": "炉", "pt": "forno de vidraria" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "雄大さんは何を伝えていますか。", "o": ["値上げのお知らせ", "納期を急げない理由と代わりの案", "仕事をやめるという報告"], "c": 1, "onde": 3 },
-      { "tipo": "detalhe", "q": "ガラスを急いで冷ますと、どうなることがありますか。", "o": ["後になって割れる", "色が薄くなる", "大きさがそろわなくなる"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "最後に二人はどうなりましたか。", "o": ["注文は取り消された", "80個を9月1日に届けることになった", "数を少し変えて、話がまとまった"], "c": 2, "onde": 16 }
+   },
+   {
+    "q": "龍一",
+    "f": [
+     [
+      "600個なら、2万7千円になりますね。",
+      "Seiscentos saem por 27 mil ienes."
+     ]
     ]
-  }
+   },
+   {
+    "q": "明美",
+    "f": [
+     [
+      "毎年のことですし、2万円にしていただくのはいかがでしょうか。",
+      "Como é todo ano, que tal fazer por 20 mil?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "龍一さんは帳面を開いて、しばらく黙っていた。",
+      "Ryuichi abriu o caderno de contas e ficou um tempo calado."
+     ]
+    ]
+   },
+   {
+    "q": "龍一",
+    "f": [
+     [
+      "そうですねえ。一度、検討させていただきます。",
+      "Pois é... Vou analisar com carinho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "この町に長く住んでいる明美さんには、それが「無理です」という意味だと分かった。",
+      "Morando ali há tanto tempo, Akemi sabia que aquilo queria dizer “não dá”."
+     ],
+     [
+      "ここで帰れば、次に電話が来ることはない。",
+      "Se fosse embora agora, o telefone nunca ia tocar."
+     ]
+    ]
+   },
+   {
+    "q": "明美",
+    "f": [
+     [
+      "材料の値段が上がっているのは、私も知っています。",
+      "Eu sei que o preço dos ingredientes subiu."
+     ],
+     [
+      "では、手間のほうはどうでしょう。",
+      "Mas e a mão de obra?"
+     ],
+     [
+      "一番時間がかかるのは、どの作業ですか。",
+      "Qual é a etapa que mais toma tempo?"
+     ]
+    ]
+   },
+   {
+    "q": "龍一",
+    "f": [
+     [
+      "そりゃあ、包むところですよ。",
+      "Ah, isso é rechear e fechar."
+     ],
+     [
+      "うちは私と母の二人だけですから。",
+      "Aqui somos só eu e minha mãe."
+     ]
+    ]
+   },
+   {
+    "q": "明美",
+    "f": [
+     [
+      "町内会には、暇で手の動く人が八人います。",
+      "Na associação há oito pessoas com tempo livre e mãos ágeis."
+     ],
+     [
+      "あんと皮をご用意いただければ、こちらで包みます。",
+      "Se o senhor preparar o recheio e as massas, nós fechamos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "龍一さんは帳面に何か書いて、線で消して、また書いた。",
+      "Ryuichi escreveu algo no caderno, riscou e escreveu de novo."
+     ]
+    ]
+   },
+   {
+    "q": "龍一",
+    "f": [
+     [
+      "包んでもらえるなら、2万1千円。",
+      "Se vocês fecharem, 21 mil."
+     ],
+     [
+      "ただし、形の悪いものは、包んだ人が責任を持って食べること。",
+      "Com uma condição: os que saírem tortos, quem fechou assume e come."
+     ]
+    ]
+   },
+   {
+    "q": "明美",
+    "f": [
+     [
+      "残りの千円は、私が出します。",
+      "Os mil que faltam eu ponho do meu bolso."
+     ],
+     [
+      "それで決まりですね。",
+      "Então está fechado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "祭りの前の晩、形の悪い餃子は73個できた。",
+      "Na véspera da festa, saíram 73 gyoza tortos."
+     ],
+     [
+      "そのうち60個は、龍一さんの母親が包んだものだった。",
+      "Sessenta deles tinham sido fechados pela mãe de Ryuichi."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "予算",
+    "pt": "orçamento"
+   },
+   {
+    "t": "検討",
+    "pt": "análise, avaliação"
+   },
+   {
+    "t": "手間",
+    "pt": "trabalho, mão de obra"
+   },
+   {
+    "t": "包みます",
+    "pt": "recheamos e fechamos"
+   },
+   {
+    "t": "責任",
+    "pt": "responsabilidade"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "明美さんは何を交渉していますか。",
+    "o": [
+     "祭りで注文する餃子の値段",
+     "店を借りる期間",
+     "母親の働く時間"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "最初に龍一さんが「検討します」と言ったのは、実はどういう意味でしたか。",
+    "o": [
+     "喜んで引き受ける",
+     "その値段では難しい",
+     "母に聞かないと分からない"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "値段を下げられたのはなぜですか。",
+    "o": [
+     "町内会が材料を安く買ったから",
+     "注文の数を半分にしたから",
+     "一番手間のかかる仕事を客の側が引き受けたから"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "mensagem",
+  "titulo": "急がせないでください",
+  "titulo_pt": "Não apresse o vidro",
+  "lugar": "小樽",
+  "nomes": [
+   "雄大"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "雄大です。",
+      "Aqui é Yudai."
+     ],
+     [
+      "ガラスのコップ80個のご注文、ありがとうございます。",
+      "Obrigado pela encomenda de 80 copos de vidro."
+     ],
+     [
+      "納期を二週間早められないかというお話について、正直にお返事いたします。",
+      "Sobre o pedido de antecipar o prazo em duas semanas, respondo com franqueza."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "結論から申しますと、80個すべてを9月1日にお渡しするのは、お約束できません。",
+      "Indo direto ao ponto: não posso prometer os 80 para 1º de setembro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "吹いたガラスは、一晩以上かけてゆっくり冷まさなければなりません。",
+      "O vidro soprado precisa esfriar devagar, por uma noite inteira ou mais."
+     ],
+     [
+      "急いで冷ますと、その日はきれいに見えても、数か月後、お客様の手の中で割れることがあるのです。",
+      "Resfriado às pressas, pode parecer perfeito no dia e, meses depois, rachar na mão do seu cliente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "早いことが親切だという考えは分かります。",
+      "Entendo a ideia de que entregar depressa é atender bem."
+     ],
+     [
+      "しかし、作り手にとって待つ時間は、休んでいる時間ではありません。",
+      "Mas, para quem faz, o tempo de espera não é tempo parado."
+     ],
+     [
+      "値段を下げるご相談には応じることがあっても、この時間だけは削らないことにしています。",
+      "Posso até conversar sobre desconto, mas desse tempo eu não tiro nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "とはいえ、お店の秋の開店に間に合わせたいというご事情も、よく分かります。",
+      "Dito isso, compreendo que o senhor precisa dos copos para a inauguração de outono da loja."
+     ],
+     [
+      "そこで提案ですが、9月1日に40個、残りを10月15日にお届けするのはいかがでしょうか。",
+      "Proponho então entregar 40 em 1º de setembro e o restante em 15 de outubro."
+     ],
+     [
+      "二回に分ける送料は、こちらで負担いたします。",
+      "O frete das duas remessas fica por minha conta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "もし「検討します」とお返事をいただいた場合は、残念ですが、今回はご縁がなかったと受け取ります。",
+      "Se a resposta for um “vamos avaliar”, entenderei, com pena, que não era desta vez."
+     ],
+     [
+      "そうでないことを願いながら、今夜も炉の前におります。",
+      "Torcendo para que não seja, passo mais esta noite em frente ao forno."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "追伸。",
+      "P.S."
+     ],
+     [
+      "先ほどのお返事、拝見しました。",
+      "Acabei de ler a sua resposta."
+     ],
+     [
+      "9月に50個、10月に30個ですね。",
+      "Cinquenta em setembro e trinta em outubro, então."
+     ],
+     [
+      "承知しました。",
+      "Aceito."
+     ],
+     [
+      "今夜は少し多めに吹くことにします。",
+      "Hoje à noite vou soprar um pouco mais."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "納期",
+    "pt": "prazo de entrega"
+   },
+   {
+    "t": "冷まさなければ",
+    "pt": "se não se deixar esfriar"
+   },
+   {
+    "t": "削らない",
+    "pt": "não cortar"
+   },
+   {
+    "t": "負担",
+    "pt": "pagar, arcar"
+   },
+   {
+    "t": "ご縁",
+    "pt": "a ocasião certa"
+   },
+   {
+    "t": "炉",
+    "pt": "forno de vidraria"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "雄大さんは何を伝えていますか。",
+    "o": [
+     "値上げのお知らせ",
+     "納期を急げない理由と代わりの案",
+     "仕事をやめるという報告"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "ガラスを急いで冷ますと、どうなることがありますか。",
+    "o": [
+     "後になって割れる",
+     "色が薄くなる",
+     "大きさがそろわなくなる"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後に二人はどうなりましたか。",
+    "o": [
+     "注文は取り消された",
+     "80個を9月1日に届けることになった",
+     "数を少し変えて、話がまとまった"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ }
 ]

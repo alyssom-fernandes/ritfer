@@ -12,7 +12,7 @@
   import Fim from "../../pratica/Fim.svelte";
   import { esperar, parar } from "../../pratica/audio";
   import { semSom } from "../../pratica/semSom.svelte";
-  import type { ApoioLingua, Proprio } from "../conteudo";
+  import type { ApoioLingua, Proprio, TemposPares } from "../conteudo";
   import { ouvirFala } from "../tocador";
   import TextoLingua from "../TextoLingua.svelte";
   import { itensDe, rodadaDePares, type GrupoPares, type Tentativa } from "./rodada";
@@ -27,6 +27,8 @@
   const grupos = $derived(itensDe(p).filter((x): x is GrupoPares => x.motor === "pares" && (!so || so.includes(x.id))));
   let g = $state.raw<GrupoPares | null>(null), fila = $state.raw<Tentativa[]>([]), i = $state(0), resposta = $state<string | null>(null), tocando = $state(false);
   let treino = $state({ n: 0, ok: 0 }), teste = $state({ n: 0, ok: 0 }), turno = 0;
+  /** no japonês: os tempos contados e o sentido de cada palavra */
+  const tempos = $derived(g as (GrupoPares & TemposPares) | null);
   const atual = $derived(fila[i]), direto = $derived(!!so || grupos.length === 1), certo = $derived(!!atual && resposta === atual.certa);
 
   onMount(() => { if (direto && grupos[0]) comecar(grupos[0]); return parar; });
@@ -93,6 +95,7 @@
       {#snippet verso()}
         <div class="px">
           <p class="v-frase px-palavra" class:px-ja={ap.l === "ja"}><TextoLingua a={ap} t={atual.certa} /></p>
+          {#if tempos?.tempos?.[atual.certa]}{@const conta = tempos.tempos[atual.certa]}<p class="v-traducao"><b class="px-ja" lang="ja">{conta.join("・")}</b>, {[`${conta.length} tempos`, tempos.sentidos?.[atual.certa]].filter(Boolean).join(": ")}</p>{/if}
           <p class="px-porque">{g!.dica}</p>
         </div>
       {/snippet}

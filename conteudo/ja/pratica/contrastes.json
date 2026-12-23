@@ -770,7 +770,7 @@
    },
    {
     "f": "ポケットに鍵が___。",
-    "pt": "A chave está no bolso.",
+    "pt": "Tem uma chave no bolso.",
     "o": [
      "います",
      "あります"
@@ -1191,14 +1191,15 @@
     "le": "わたしは猫が好きです。"
    },
    {
-    "f": "冬___あまり好きじゃないです。",
+    "f": "私は冬___あまり好きじゃないです。",
     "pt": "Eu não gosto muito do inverno.",
     "o": [
      "を",
      "が"
     ],
     "c": 1,
-    "e": "Na negativa a marca continua: が."
+    "e": "Na negativa a marca continua: が.",
+    "le": "わたしは冬があまり好きじゃないです。"
    }
   ]
  },
@@ -2350,7 +2351,7 @@
    },
    {
     "f": "兄___作ったカレーはおいしいです。",
-    "pt": "O curry que o meu irmão faz é uma delícia.",
+    "pt": "O curry que o meu irmão fez está uma delícia.",
     "o": [
      "は",
      "が",
