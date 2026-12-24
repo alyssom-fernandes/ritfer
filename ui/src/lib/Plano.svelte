@@ -51,6 +51,7 @@
      contado como no Anki) fica na Ajuda (rodada 12, 22/12/2026) -->
 <Folha titulo="Pôr os atrasados em dia" {onfechar}>
   <p class="intro">{numero(atrasados)} {atrasados === 1 ? "atrasado" : "atrasados"}: tudo hoje são cerca de {minutosDe(atrasados, media)} min.</p>
+  <div class="escolhas">
   <div class="seg" role="radiogroup" aria-label="Como dividir">
     <button role="radio" aria-checked={modo === "prazo"} onclick={() => { editando = false; modo = "prazo"; }}>Terminar em</button>
     <button role="radio" aria-checked={modo === "tempo"} onclick={() => { editando = false; modo = "tempo"; }}>Estudar por dia</button>
@@ -60,6 +61,7 @@
       <button role="radio" aria-checked={!livre && valor === v} onclick={() => { editando = false; por(v); }}>{v} {unidade}</button>
     {/each}
     <button role="radio" aria-checked={livre} onclick={() => (editando = true)}>Outro</button>
+  </div>
   </div>
   {#if livre}
     <label class="livre">
@@ -81,7 +83,8 @@
 
 <style>
   .intro { margin: 0 0 14px; color: var(--grafite); }
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 2px; /* cinco prazos numa linha a 320 px, com qualquer letra */ font-size: min(1rem, 4.2vw); padding: 4px; margin: 10px 0; border-radius: 15px; background: var(--superficie-2); }
+  .escolhas { container-type: inline-size; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 2px; /* cinco prazos numa linha, a 320 px e com qualquer letra */ font-size: min(1rem, 4.85cqi); padding: 4px; margin: 10px 0; border-radius: 15px; background: var(--superficie-2); }
   .seg button { min-height: 44px; padding: 4px 1px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font: inherit; font-weight: 620; white-space: nowrap; line-height: 1.2; cursor: pointer; }
   .seg [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   .livre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 0; font-weight: 620; }

@@ -59,6 +59,15 @@ function examina(toque) {
     }
     if (quem) o.push(`quem alarga: <${quem.tagName.toLowerCase()}> ${String(quem.className.baseVal ?? quem.className).slice(0, 24)} "${(quem.textContent ?? "").trim().slice(0, 24)}"`);
   }
+  // palavra partida ao meio no menu ou no título: a caixa não acompanhou a letra
+  for (const e of document.querySelectorAll("nav button, nav a, .menu button, h1")) {
+    if (!vis(e)) continue;
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), f = document.createRange();
+    for (let n; (n = w.nextNode()); ) for (const m of n.textContent.matchAll(/[\p{L}]+/gu)) {
+      f.setStart(n, m.index); f.setEnd(n, m.index + m[0].length); const q = [...f.getClientRects()].filter((r) => r.width > 1);
+      if (q.length > 1 && q.at(-1).top > q[0].top + q[0].height / 2) o.push(`palavra partida: "${m[0]}"`);
+    }
+  }
   // texto por cima de texto: linhas de dois blocos diferentes que se cruzam (o que é preso à tela passa por cima de propósito)
   {
     const bloco = (e) => { while (e && /^(inline|contents)$/.test(getComputedStyle(e).display)) e = e.parentElement; return e; };

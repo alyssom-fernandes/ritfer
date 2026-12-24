@@ -840,7 +840,7 @@
   @media (min-width: 45em) {
     .so-celular { display: none; }
     .dados { max-width: 1060px; }
-    .ajustes { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 44px; align-items: start; }
+    .ajustes { display: grid; grid-template-columns: 14.75rem minmax(0, 1fr); gap: 0 44px; align-items: start; }
     /* a lista cabe inteira numa tela baixa; quando não cabe, rola sozinha */
     .menu { position: sticky; top: 24px; max-height: calc(100dvh - 48px); margin: -4px -10px 0; padding: 4px 10px; overflow-y: auto; scrollbar-width: thin; }
     .menu h1 { font-size: 2.125rem; }
@@ -867,7 +867,7 @@
   @media (min-width: 45em) and (pointer: coarse) { .menu li button { min-height: 46px; } }
   @media (min-width: 68.75em) {
     .dados { max-width: none; }
-    .dados > .ajustes { max-width: 1320px; grid-template-columns: 264px minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 96px); }
+    .dados > .ajustes { max-width: 1320px; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 96px); }
     .menu { top: 40px; max-height: calc(100dvh - 80px); }
     /* a tela de um notebook (1536 × 864): todas as seções à vista, sem rolar */
     @media (max-height: 940px) and (pointer: fine) {

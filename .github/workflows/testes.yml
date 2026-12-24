@@ -140,6 +140,7 @@ jobs:
           # a letra maior que a pessoa escolheu no aparelho: 200% no celular comum e 130% no mais estreito
           - { nome: "letra 200 a 390", modo: dev, env: "RITFER_LARGURAS=390 RITFER_LETRA=200", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "letra 130 a 320", modo: dev, env: "RITFER_LARGURAS=320 RITFER_LETRA=130", cmd: "node tools/verificar-visual.mjs" }
+          - { nome: "letra 200 a 1536", modo: dev, env: "RITFER_LARGURAS=1536 RITFER_LETRA=200", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "letra 150 a 1280", modo: dev, env: "RITFER_LARGURAS=1280 RITFER_LETRA=150", cmd: "node tools/verificar-visual.mjs" }
           - { nome: "exercícios com letra 130", modo: dev, env: "RITFER_LARGURAS=390 RITFER_LETRA=130", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }
           - { nome: "exercícios 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/verificar-visual.mjs http://127.0.0.1:5173 exercicios" }

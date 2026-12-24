@@ -806,9 +806,9 @@
 
   /* celular deitado: a barra vai para o lado, com os nomes, e a altura toda fica para o conteúdo */
   @media (max-width: 68.6875em) and (max-height: 28em) and (min-width: 30em) {
-    .app.com-navegacao:not(.imersivo) { padding: 0 0 0 calc(104px + env(safe-area-inset-left)); }
-    .abas-celular { inset: 0 auto 0 0; flex-direction: column; align-items: stretch; width: calc(104px + env(safe-area-inset-left)); height: auto; padding: 4px 4px 4px calc(4px + env(safe-area-inset-left)); border-top: 0; border-right: 1px solid var(--linha); }
-    .abas-celular button { text-align: left; } .abas-celular .criar { margin: 6px 14px 0; }
+    .app.com-navegacao:not(.imersivo) { padding: 0 0 0 calc(6.5rem + env(safe-area-inset-left)); }
+    .abas-celular { inset: 0 auto 0 0; flex-direction: column; align-items: stretch; width: calc(6.5rem + env(safe-area-inset-left)); height: auto; padding: 4px 4px 4px calc(4px + env(safe-area-inset-left)); border-top: 0; border-right: 1px solid var(--linha); }
+    .abas-celular button { text-align: left; white-space: nowrap; hyphens: none; } .abas-celular .criar { margin: 6px 14px 0; }
     .aviso-sync, .aviso-versao { bottom: calc(12px + env(safe-area-inset-bottom)); }
   }
 

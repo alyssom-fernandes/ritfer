@@ -748,8 +748,8 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     wav.write("RIFF", 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(taxa, 24); wav.writeUInt32LE(taxa * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(n * 2, 40);
     const srt = "1\n00:00:00,000 --> 00:00:01,000\nFirst line here.\n\n2\n00:00:01,000 --> 00:00:02,000\nSecond line here.\n\n3\n00:00:02,000 --> 00:00:03,000\nThird line here.\n";
     await praticar("Vídeo com legenda");
-    await p.locator("input[type=file]").nth(0).setInputFiles({ name: "a.wav", mimeType: "audio/wav", buffer: wav });
-    await p.locator("input[type=file]").nth(1).setInputFiles({ name: "a.srt", mimeType: "text/plain", buffer: Buffer.from(srt) });
+    await p.locator(".v-ex input[type=file]").nth(0).setInputFiles({ name: "a.wav", mimeType: "audio/wav", buffer: wav });
+    await p.locator(".v-ex input[type=file]").nth(1).setInputFiles({ name: "a.srt", mimeType: "text/plain", buffer: Buffer.from(srt) });
     await p.click("[aria-label='Tocar a fala 1']"); await espera(2200);
     const texto = await p.locator("[aria-current=true], .atual").first().innerText().catch(() => "");
     const onde = await p.evaluate(() => { const m = document.querySelector("video, audio"); window.__s = []; const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime"); Object.defineProperty(m, "currentTime", { get() { return d.get.call(this); }, set(v) { window.__s.push(v); d.set.call(this, v); } }); return d.get.call(m); });
