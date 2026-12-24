@@ -338,8 +338,21 @@ fn decodificar(s: &str) -> String {
 
 /// Um arquivo das telas do Anki. O resolvedor de arquivos do Tauri devolve o index.html do
 /// app quando não acha o caminho; aqui isso vira 404, para a tela nunca receber outra página.
+/// As fontes da interface, para as telas do Anki: a origem é outra, e o navegador só as aceita da própria origem.
+fn fonte_da_interface(caminho: &str) -> Option<&str> {
+    let nome = caminho.strip_prefix("/assets/")?;
+    let limpo = nome.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'));
+    (limpo && nome.ends_with(".woff2")).then(|| caminho.trim_start_matches('/'))
+}
+
 fn arquivo_tela_anki(app: &tauri::AppHandle, caminho: &str) -> Response<Vec<u8>> {
     let negar = |codigo: u16| Response::builder().status(codigo).body(Vec::new()).unwrap();
+    if let Some(fonte) = fonte_da_interface(caminho) {
+        return match app.asset_resolver().get(fonte.to_string()) {
+            Some(a) => Response::builder().header("Content-Type", "font/woff2").body(a.bytes).unwrap(),
+            None => negar(404),
+        };
+    }
     let Some(nome) = ritfer_core::arquivo_da_tela(caminho) else { return negar(404) };
     let tipo = ritfer_core::tipo_da_tela(&nome);
     let dados = match app.asset_resolver().get(format!("anki-web/{nome}")) {
@@ -449,6 +462,14 @@ fn main() {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn a_tela_do_anki_so_pega_fonte() {
+        assert_eq!(fonte_da_interface("/assets/mona-sans-BMVx8nn_.woff2"), Some("assets/mona-sans-BMVx8nn_.woff2"));
+        for fora in ["/assets/index-1.js", "/assets/../index.woff2", "/assets/a/b.woff2", "/graphs", "/assets/%2e%2e.woff2"] {
+            assert_eq!(fonte_da_interface(fora), None, "{fora}");
+        }
+    }
 
     #[test]
     fn acervo_so_entrega_o_que_e_dele() {

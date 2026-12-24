@@ -8,6 +8,8 @@
 // O ritfer-anki.css dá as cores antes de a mensagem chegar. A folha daqui fica sempre no fim: o Anki
 // carrega a dele uma segunda vez, depois da nossa, e ganhava (Times New Roman e cinza).
 
+import { emTauri, urlTelaAnki } from "./nucleo";
+
 /** variável do Anki -> a do app (tokens.css) */
 const CORES: Record<string, string> = {
   "--fg": "--tinta", "--fg-subtle": "--grafite", "--fg-disabled": "--grafite", "--fg-faint": "--grafite", "--fg-link": "--ritmo",
@@ -61,14 +63,15 @@ const TERMOS: [RegExp, string][] = [
   [/^Ordem de aprendizado vs revisão entre dias\.$/, "Ordem de aprendizado e revisão entre dias"],
   [/^Ordem de novos vs revisão$/, "Ordem de novos e revisões"],
 ];
-/** As fontes do app, com o endereço inteiro (o iframe tem outro caminho). */
+/** As fontes do app, com o endereço inteiro (o iframe tem outro caminho). No app do Windows a tela do Anki é de
+ *  outra origem, e o navegador não deixa uma pegar a fonte da outra: lá, é o endereço dela que entrega (main.rs). */
 function fontes(): string {
   const r: string[] = [];
   for (const folha of document.styleSheets) {
     let regras: CSSRuleList;
     try { regras = folha.cssRules; } catch { continue; }
     const base = folha.href ?? location.href;
-    for (const x of regras) if (x instanceof CSSFontFaceRule) r.push(x.cssText.replace(/url\("?([^")]+)"?\)/g, (_, u: string) => `url("${new URL(u, base).href}")`));
+    for (const x of regras) if (x instanceof CSSFontFaceRule) r.push(x.cssText.replace(/url\("?([^")]+)"?\)/g, (_, u: string) => { const e = new URL(u, base); return `url("${emTauri ? urlTelaAnki(e.pathname.slice(1)) : e.href}")`; }));
   }
   return r.join("\n");
 }
