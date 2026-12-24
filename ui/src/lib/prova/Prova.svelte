@@ -123,7 +123,12 @@
         <Faixa dias={previa.dias} data={previa.data} />
         <p>{previa.quando.dias ? `${previa.quando.dias === 1 ? "Falta 1 dia" : `Faltam ${num(previa.quando.dias)} dias`}. Revisão final ${previa.quando.fase === "reta" ? "a partir de hoje" : `a partir de ${porExtenso(somar(previa.data, -previa.quando.reta), false)}`}.` : "É hoje."}</p>
       </div>
-    {:else}<p class="v-apoio">Até lá, o app divide os cartões. No fim, você revisa tudo.</p>{/if}
+    {:else}
+      <div class="previa vazia">
+        <div class="trilho" aria-hidden="true"><span></span><i></i></div>
+        <p class="v-apoio">Até lá, o app divide os cartões. No fim, você revisa tudo.</p>
+      </div>
+    {/if}
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     <button class="v-grande" disabled={!campo || salvando}>{rotulo}</button>
     {#if editando}<button type="button" class="v-quieto" onclick={() => { editando = false; erro = ""; }}>Cancelar</button>{/if}
@@ -219,6 +224,9 @@
   .quando .v-apoio, .quando .v-erro, .previa p { margin: 0; }
   .previa { display: grid; gap: 10px; padding-top: 12px; }
   .previa p { font-size: 1rem; line-height: 1.4; }
+  .vazia { padding-top: 0; }
+  .vazia p { font-size: 0.9375rem; }
+  .trilho { display: none; }
 
   .prova { display: grid; gap: 30px; }
   .esq { min-width: 0; display: grid; gap: 26px; align-content: start; }
@@ -285,6 +293,11 @@
     .quando { max-width: 1240px; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 18px clamp(40px, 5vw, 80px); }
     .quando > :global(*) { grid-column: 1; }
     .previa { grid-area: 1 / 2; align-self: center; gap: 16px; padding: 0; }
+    /* sem data, os dias ainda vazios e o cartão da prova em contorno, no lugar em que vão aparecer */
+    .vazia p { font-size: 1rem; }
+    .trilho { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; margin-bottom: 8px; }
+    .trilho span { border-bottom: 1.5px solid var(--linha-forte); }
+    .trilho i { width: 5.125rem; height: 6.75rem; margin-bottom: -2px; border: 2px solid var(--campo); border-radius: 12px; }
     .quando .v-grande, .acoes .v-grande { justify-self: start; width: auto; min-width: 280px; padding-inline: 30px; }
     .quando .v-quieto, .acoes .v-quieto { justify-self: start; width: auto; }
     .cartao { min-height: 340px; padding: 40px 84px 40px 44px; }
