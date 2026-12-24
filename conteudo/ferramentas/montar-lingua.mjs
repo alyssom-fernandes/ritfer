@@ -37,13 +37,13 @@ const aspas = (lingua, s) => (ASPAS[lingua] && typeof s === "string" ? s.replace
 export function falar(d) {
   if (d.lingua !== "ja") return porFalas(d);
   // em japonês a voz lê a nossa leitura, já conferida: corrigir uma leitura muda a chave, e só aquela fala se regrava
-  const pedidos = new Map(), nome = (t, corte) => t + "\n" + (corte ?? "");
-  porFalas(d, (t, corte) => { pedidos.set(nome(t, corte), [t, corte ?? null]); return "-"; });
+  const pedidos = new Map(), nome = (t, corte, mao) => [t, corte ?? "", mao ?? ""].join("\n");
+  porFalas(d, (t, corte, mao) => { pedidos.set(nome(t, corte, mao), [t, corte ?? null, mao ?? null]); return "-"; });
   const lidas = analisador([...pedidos.values()], "--voz"), onde = new Map([...pedidos.keys()].map((k, i) => [k, lidas[i]]));
-  return porFalas(d, (t, corte) => onde.get(nome(t, corte)));
+  return porFalas(d, (t, corte, mao) => onde.get(nome(t, corte, mao)));
 }
 const KANA = (t) => t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
-/** `lida(texto, corte)`: a leitura para a voz, no japonês */
+/** `lida(texto, corte, à mão)`: a leitura para a voz, no japonês */
 function porFalas(d, lida) {
   const { lingua, ficha } = d, vozes = ficha.vozes, todas = Object.keys(vozes);
   /** o item da vez: é dele o corte feito à mão */
@@ -54,7 +54,7 @@ function porFalas(d, lida) {
     // o reconhecedor e a voz leem o texto com espaço comum; data, hora e palavra de fora a voz lê por extenso
     const comum = t.replace(/[\u00a0\u202f]/g, " ");
     // a letra sozinha ("は") se lê como letra, não como partícula
-    le = lida ? (le?.letra ? KANA(comum) : lida(le ?? comum, le ? null : item?.cortes?.[comum] ?? (item?.palavra?.t === comum ? item.palavra.corte : null))) : (le ?? leituraDaVoz(lingua, comum));
+    le = lida ? (le?.letra ? KANA(comum) : lida(comum, item?.cortes?.[comum] ?? (item?.palavra?.t === comum ? item.palavra.corte : null), le)) : (le ?? leituraDaVoz(lingua, comum));
     const f = { voz, t: comum, ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
     const k = chave(f);
     const ja = falas.get(k);
