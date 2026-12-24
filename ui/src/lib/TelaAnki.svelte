@@ -13,6 +13,7 @@
 <script lang="ts">
   import { tema } from "./tema.svelte";
   import { onMount } from "svelte";
+  import { colecao } from "./mudancas";
   import { emPwa, urlTelaAnki } from "./nucleo";
   import { roupa } from "./vestirAnki";
 
@@ -74,7 +75,8 @@
         if (consulta && onbuscar) onbuscar(consulta);
         return;
       }
-      if (d?.ritferTela === "salvo") { onsalvo?.(); return; }
+      // ela fala direto com o núcleo: aqui se conta que a coleção mudou
+      if (d?.ritferTela === "salvo") { colecao.mudancas++; onsalvo?.(); return; }
       // a tela chegou e pede a letra, as cores e as palavras do app (lib/vestirAnki.ts)
       if (d?.ritferTela === "pronta") { (e.source as Window).postMessage(roupa({ colecao: rota === "graphs", baralho }), "*"); return; }
       if (d?.ritferTela === "altura" && typeof d.altura === "number" && d.altura > 0) {

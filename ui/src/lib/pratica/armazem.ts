@@ -18,6 +18,7 @@
 // leituras já contam com ele, a faixa "não está salvando" aparece (a mesma da coleção, em
 // wasm.ts) e o app tenta de novo: na próxima gravação, ao voltar ao app e a cada 15 s.
 
+import { colecao } from "../mudancas";
 import { lingua } from "../lingua/atual.svelte";
 import { LINGUAS, type IdLingua } from "../lingua/linguas";
 import { avisarFalhaDaPratica, ligarPratica } from "../wasm";
@@ -176,6 +177,7 @@ const copia = <T>(v: T): T => structuredClone(v);
 interface Mudanca { loja: Loja; chave?: IDBValidKey; mudar: (antes: unknown) => unknown }
 
 async function gravar(d: Deposito, ms: Mudanca[]): Promise<void> {
+  colecao.mudancas++; // a tela do Hoje guardada deixa de valer
   const db = await abrir(d);
   const t = db.transaction([...new Set(ms.map((m) => m.loja))], "readwrite");
   const fim = new Promise<void>((ok, erro) => {

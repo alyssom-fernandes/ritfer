@@ -26,25 +26,17 @@
 // Os backups não ficam em /dados (que vai inteiro para a memória a cada abertura): ver o bloco
 // "backups fora da memória", mais abaixo.
 
+import { SO_LEEM } from "./mudancas";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const RitferNucleo: (opcoes: object) => Promise<any>;
 
 export const COLECAO = "/dados/colecao/collection.anki2";
 const MIDIA = "/dados/colecao/collection.media";
 const LEITURA_ANKI = /^(get|graphs|cardStats|i18n|compute|simulate|evaluate)/;
-// Pedidos que não mudam a coleção: depois deles não há o que gravar (cada gravação percorre todos
-// os arquivos e todas as chaves do IndexedDB). O `buscar` regrava as colunas da busca na
+// Depois de um pedido que só lê (SO_LEEM) não há o que gravar (cada gravação percorre todos os
+// arquivos e todas as chaves do IndexedDB). O `buscar` regrava as colunas da busca na
 // configuração, sempre com o mesmo valor: se isso ficar só na memória, nada se perde.
-const SO_LEITURA = new Set([
-  "estado", "baralhos", "fila", "historico", "resumo", "config_ler", "saude",
-  "backups", "historico_sync", "estado_sync", "estado_midia", "notas_estudo", "marcas_ler", "fila_escuta", "relatorios",
-  "buscar", "comparar", "nota_ler", "calibracao", "tts_tipos", "tts_candidatos", "guardadas",
-  // partes de importação vão para /tmp, fora do IndexedDB; metadados e opções só leem
-  "importar_parte", "importar_descartar", "csv_metadados", "novo_cartao_opcoes", "opcoes_ler",
-  // onda 2, C1: consultas, e exportações, que vão para /tmp
-  "desfazer_estado", "linhas", "cartao_info", "nota_repetida", "csv_preparar", "exportar", "exportado_ler", "exportado_apagar",
-  "verificar_midia", "cartoes_vazios", "tipo_ler", "tipo_previa", "tipo_troca_ler", "backup_pratica_ler",
-]);
 
 let M: any = null;
 let proximoId = 1;
@@ -329,7 +321,7 @@ export async function pedirWasm(json: string): Promise<string> {
   let texto = await enviar(json);
   // das telas do Anki, só as consultas não gravam; o resto (opções do baralho, preferências
   // dos gráficos e o que vier) grava, e o que não for conhecido grava por garantia
-  let leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && LEITURA_ANKI.test(p.metodo ?? ""));
+  let leitura = SO_LEEM.has(p.m) || (p.m === "tela_anki" && LEITURA_ANKI.test(p.metodo ?? ""));
   if (p.m === "liberar_irmaos" || p.m === "backup_restaurar") {
     const r = JSON.parse(texto) as { erro?: string; liberados?: number; completas?: number; aberta?: boolean };
     // roda a cada abertura do Hoje e quase sempre não muda nada

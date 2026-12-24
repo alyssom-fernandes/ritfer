@@ -8,6 +8,7 @@
 // tudo o que ele cita já está no aparelho. Aqui não há nada da pessoa: remover um pacote não toca em
 // cartões, palavras nem gravações.
 
+import { colecao } from "../mudancas";
 import type { IdLingua } from "./linguas";
 
 /** nome, bytes a baixar, bytes depois de aberto, resumo */
@@ -130,6 +131,7 @@ export async function baixar(l: IdLingua, partes: Parte[], andar?: (feitos: numb
   if (erro) throw erro;
   await porJson(c, endereco(l, "manifesto.json"), m);
   abertos.delete(l);
+  colecao.mudancas++; // o Hoje guardado não conhecia esta língua
   // só agora sai o que a versão nova não usa
   const usa = new Set([...Object.values(m.partes).flat().map((a) => a[0]), "manifesto.json"]);
   await Promise.all([...(await nomesGuardados(c, l))].filter((n) => !usa.has(n)).map((n) => c.delete(endereco(l, n))));
@@ -143,6 +145,7 @@ export async function remover(l: IdLingua, partes?: Parte[]): Promise<void> {
   // o manifesto sai primeiro: se parar no meio, a língua não fica "instalada" sem os arquivos
   if (!partes) { await c.delete(endereco(l, "manifesto.json")); abertos.delete(l); }
   await Promise.all(nomes.map((n) => c.delete(endereco(l, n))));
+  colecao.mudancas++;
 }
 
 /** Há uma versão nova no ar? Sem internet, não se sabe: falso. */

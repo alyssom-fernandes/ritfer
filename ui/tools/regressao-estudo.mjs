@@ -118,6 +118,44 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   }));
   const caixa = (sel) => p.locator(sel).first().boundingBox();
 
+  // Quem sai do Hoje para as Matérias e volta sem ter estudado encontra a tela como deixou: inteira, no primeiro
+  // quadro, e nada troca na frente dela. Depois de uma resposta vale o contrário: o número velho não pode aparecer.
+  await item("voltar ao Hoje e ao Progresso com nada mudado: a tela volta inteira e na hora", async () => {
+    await abrir();
+    const ir = (tela, pronto) => p.evaluate(([tela, pronto]) => new Promise((ok) => {
+      // o assunto no pé do cartão nasce com o desenho dele, um instante depois: pode entrar, mas não pode sumir
+      const pe = () => document.querySelector("main .palco .pe")?.innerText ?? "", h1 = () => document.querySelector("main h1")?.innerText ?? "";
+      const main = () => (document.querySelector("main")?.innerText ?? "").replace(pe(), "").replace(/\s+/g, " ").trim();
+      const t = performance.now();
+      [...document.querySelectorAll(`[data-tela=${tela}]`)].find((e) => e.offsetParent).click();
+      const olha = () => {
+        const e = [...document.querySelectorAll(pronto)].find((x) => x.offsetParent && x.getBoundingClientRect().height);
+        if (!e) return performance.now() - t > 20000 ? ok({ em: -1 }) : requestAnimationFrame(olha);
+        const em = Math.round(performance.now() - t), logo = main(), titulo = h1(), assunto = pe();
+        setTimeout(() => {
+          if (assunto && pe() !== assunto) return ok({ em, troca: `o assunto "${assunto}" sumiu do cartão` });
+          const d = main(); let i = 0; while (i < logo.length && logo[i] === d[i]) i++;
+          ok({ em, titulo, tituloDepois: h1(), troca: logo === d ? "" : `"${logo.slice(Math.max(0, i - 15), i + 40)}" virou "${d.slice(Math.max(0, i - 15), i + 40)}"` });
+        }, 1800);
+      };
+      requestAnimationFrame(olha);
+    }), [tela, pronto]);
+    const HOJE = ".hoje h1", PROGRESSO = ".mais-numeros", MATERIAS = ".baralhos.raiz";
+    await espera(2500); await ir("relatorios", PROGRESSO); await ir("inicio", HOJE);
+    const ruins = [];
+    for (const [tela, sel] of [["relatorios", PROGRESSO], ["inicio", HOJE], ["baralhos", MATERIAS], ["inicio", HOJE], ["relatorios", PROGRESSO]]) {
+      const r = await ir(tela, sel);
+      if (tela === "baralhos") continue;
+      if (r.em < 0 || r.em > 500) ruins.push(`${tela} levou ${r.em} ms`);
+      if (r.troca) ruins.push(`${tela}: ${r.troca}`);
+    }
+    // uma resposta muda a conta: a tela guardada deixa de valer
+    await ir("inicio", HOJE); await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(600);
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700); await p.click(".estudo .cab .voltar"); await p.waitForSelector(".hoje h1");
+    const r = await ir("relatorios", PROGRESSO).then(() => ir("inicio", HOJE));
+    if (r.titulo !== r.tituloDepois) ruins.push(`depois de responder, "${r.titulo}" virou "${r.tituloDepois}"`);
+    return ruins.join("; ");
+  });
   await item("toque duplo em Mostrar resposta não responde", async () => {
     await abrir();
     const nome = await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);

@@ -34,6 +34,7 @@
   import { emDias, momento } from "../lib/prova/conta";
   import { assuntosDe, baralhoUnico, CARTOES, recorte } from "../lib/recorte.svelte";
   import { camada } from "../lib/voltar";
+  import { dataDoDia } from "../lib/diaDoAnki";
   import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Coluna, type Ordem } from "../lib/nucleo";
 
   let { onestudar, materia = null, embutido = false, prova = null, onprova, onmateria, onnovamateria, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
@@ -206,7 +207,7 @@
   function emQuanto(dias: number): string {
     if (dias <= 0) return "hoje";
     if (dias === 1) return "amanhã";
-    const d = new Date(); d.setDate(d.getDate() + dias);
+    const d = dataDoDia(dias);
     if (dias < 7) { const n = semana.format(d); return `${/^(s[aá]bado|domingo)/.test(n) ? "no" : "na"} ${n}`; }
     if (dias < 60) return `em ${dias} dias`;
     return `em ${(d.getFullYear() === new Date().getFullYear() ? dia : diaComAno).format(d)}`;

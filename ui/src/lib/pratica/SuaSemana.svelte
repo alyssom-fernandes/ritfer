@@ -9,11 +9,14 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { errosPendentes, eventosDeTodas, lerKv, gravarKv } from "./armazem";
+  import { dataDoDia } from "../diaDoAnki";
+  import { diaDe, inicioDe, type Dias } from "../dias";
   import { nucleo } from "../nucleo";
 
-  const segunda = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
-  const chaveSemana = `decisao:${segunda.toISOString().slice(0, 10)}`;
-  const diasPassados = Math.floor((Date.now() - segunda.getTime()) / 86_400_000) + 1;
+  // a semana começa na segunda, e o dia vira na hora do Anki: o que se estudou à 1h é da véspera
+  let diasPassados = $state(1);
+  let chaveSemana = "";
+  const chave = (dia: Date) => `decisao:${dia.getFullYear()}-${String(dia.getMonth() + 1).padStart(2, "0")}-${String(dia.getDate()).padStart(2, "0")}`;
 
   let n = $state<{ dias: number; cartoes: number; minutos: number; exercicios: number; certos: number; erro: string | null } | null>(null);
   let decisao = $state("");
@@ -21,22 +24,23 @@
   let salvo = $state(false);
 
   onMount(async () => {
+    const r = await nucleo.resumo(), b: Pick<Dias, "hoje" | "fimDeHoje"> = { hoje: r.dia_do_anki, fimDeHoje: r.proximo_dia_ms };
+    diasPassados = ((dataDoDia().getDay() + 6) % 7) + 1;
+    chaveSemana = chave(dataDoDia(1 - diasPassados));
     const [h, evs, erros] = await Promise.all([
-      nucleo.historico(diasPassados).catch(() => null), eventosDeTodas({ desde: segunda.getTime() }), errosPendentes().catch(() => []),
+      nucleo.historico(diasPassados).catch(() => null), eventosDeTodas({ desde: inicioDe(b.hoje - diasPassados + 1, b) }), errosPendentes().catch(() => []),
     ]);
-    const chave = (ms: number) => new Date(ms).toDateString();
-    const dias = new Set(evs.map((e) => chave(e.em)));
+    const dias = new Set(evs.map((e) => diaDe(e.em, b)));
     let cartoes = 0, ms = 0;
     for (const d of h?.dias ?? []) {
       if (d.dias_atras >= diasPassados || d.revisoes <= 0) continue;
       cartoes += d.revisoes; ms += d.ms;
-      dias.add(chave(Date.now() - d.dias_atras * 86_400_000));
+      dias.add(b.hoje - d.dias_atras);
     }
     const top = [...erros].sort((a, b) => b.vezes - a.vezes)[0];
     n = { dias: dias.size, cartoes, minutos: Math.round(ms / 60000), exercicios: evs.length, certos: evs.filter((e) => e.ok).length, erro: top ? top.rotulo : null };
     decisao = await lerKv(chaveSemana, "");
-    const antes = new Date(segunda.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
-    anterior = await lerKv(`decisao:${antes}`, "");
+    anterior = await lerKv(chave(dataDoDia(-6 - diasPassados)), "");
   });
 
   const sugestao = $derived.by(() => {

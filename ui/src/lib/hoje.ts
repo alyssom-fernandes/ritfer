@@ -3,6 +3,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 import { contaDoDia, mediaPorDia, type BaralhoDaConta, type Conta, type PlanoDeAtrasados } from "./conta";
+import { colecao } from "./mudancas";
 import { nucleo, type Baralho, type DiaHistorico, type Resumo } from "./nucleo";
 
 export interface Hoje {
@@ -17,11 +18,24 @@ export interface Hoje {
   plano: PlanoDeAtrasados | null;
   feitasHoje: number;
   mediaPorDia: number;
+  /** o baralho do plano existe agora na coleção */
+  montado: boolean;
+  /** quantas mudanças a coleção já tinha quando a conta foi feita (lib/mudancas.ts), e a que horas */
+  mudancas: number;
+  em: number;
 }
 
 /** o dia do Anki da última conta: o estudo guarda as respostas do dia por ele (lib/respostas.ts) */
 let dia = 0;
 export const ultimoDia = () => dia;
+
+/** A última conta, se nada mudou desde ela (a coleção e a prática contam as mudanças): com ela, voltar ao Hoje
+ *  mostra os números na hora. Vale dez minutos, porque o que está aprendendo volta com o relógio. */
+let guardada: Hoje | null = null;
+export function contaGuardada(): Hoje | null {
+  if (!guardada || guardada.mudancas !== colecao.mudancas || Date.now() - guardada.em > 600_000) return null;
+  return colecao.atual === null || colecao.atual === guardada.atual ? guardada : { ...guardada, atual: colecao.atual };
+}
 
 const FORA = "-is:suspended -is:buried";
 const quantos = async (busca: string) => {
@@ -56,6 +70,7 @@ export async function lerPlanoDeAtrasados(): Promise<PlanoDeAtrasados | null> {
 export const gravarPlanoDeAtrasados = (p: PlanoDeAtrasados) => nucleo.gravarConfig("ritfer:plano", p);
 
 export async function quantoHoje(): Promise<Hoje> {
+  const mudancas = colecao.mudancas;
   const [resumo, h, b, plano, idPlano, atrasados, vencidas, aprendendo] = await Promise.all([
     nucleo.resumo(), nucleo.historico(3650), nucleo.baralhos(), lerPlanoDeAtrasados().catch(() => null),
     nucleo.lerConfig("ritfer:recuperacao").then((v) => Number((v as { did?: unknown } | null)?.did) || 0).catch(() => 0),
@@ -90,7 +105,7 @@ export async function quantoHoje(): Promise<Hoje> {
       return { ...x, novos, novos_segurados: Math.max(0, (x.novos_segurados ?? 0) + x.novos - novos) };
     }));
   }
-  return { conta, total: conta.total, resumo, dias: h.dias, baralhos, atual: b.atual, plano, feitasHoje: hoje?.revisoes ?? 0, mediaPorDia: media };
+  return (guardada = { conta, total: conta.total, resumo, dias: h.dias, baralhos, atual: b.atual, plano, feitasHoje: hoje?.revisoes ?? 0, mediaPorDia: media, montado: !!montado, mudancas, em: Date.now() });
 }
 
 /** O filtrado que o app montava sozinho: sem plano escolhido, ele se desfaz e os cartões voltam aos

@@ -17,14 +17,11 @@ export interface Prateleira { materia: Materia; firmes: number; /** já começad
 /** Os cartões firmes de cada matéria. Só entra matéria com cartão já começado: o que nunca foi visto não é progresso. */
 export async function prateleiras(): Promise<Prateleira[]> {
   const lista = materias.pronto ? materias.lista : await lerMaterias();
-  const saida: Prateleira[] = [];
-  for (const m of lista) {
-    if (!m.partes.length || m.partes.every((p) => p.baralho.filtrado)) continue;
+  const saida = (await Promise.all(lista.filter((m) => m.partes.length && !m.partes.every((p) => p.baralho.filtrado)).map(async (m) => {
     const b = buscaDaMateria(m);
-    const vistos = (await nucleo.buscar(`-is:new -is:suspended ${b}`, 1)).total;
-    if (!vistos) continue;
-    saida.push({ materia: m, vistos, firmes: Math.min(vistos, (await nucleo.buscar(`prop:ivl>=${DIAS_FIRME} -is:suspended ${b}`, 1)).total) });
-  }
+    const [vistos, firmes] = await Promise.all([nucleo.buscar(`-is:new -is:suspended ${b}`, 1), nucleo.buscar(`prop:ivl>=${DIAS_FIRME} -is:suspended ${b}`, 1)]);
+    return { materia: m, vistos: vistos.total, firmes: Math.min(vistos.total, firmes.total) };
+  }))).filter((x) => x.vistos);
   return saida.sort((a, b) => b.firmes - a.firmes || b.vistos - a.vistos);
 }
 

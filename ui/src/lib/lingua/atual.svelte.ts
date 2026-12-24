@@ -2,6 +2,7 @@
 // inglês. Fica guardada no aparelho: o app reabre na língua em que a pessoa estava.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { colecao } from "../mudancas";
 import { LINGUAS, ehLingua, type IdLingua } from "./linguas";
 
 const CHAVE = "ritfer:lingua";
@@ -25,5 +26,5 @@ export const lingua = {
   get escolhida() { return escolhida; },
   /** como a área se chama no menu: até a pessoa escolher, "Línguas" */
   get area() { return escolhida ? this.titulo : "Línguas"; },
-  trocar(nova: IdLingua) { l = nova; escolhida = true; try { localStorage.setItem(CHAVE, nova); } catch { /* vale até fechar */ } },
+  trocar(nova: IdLingua) { if (nova !== l) colecao.mudancas++; l = nova; escolhida = true; try { localStorage.setItem(CHAVE, nova); } catch { /* vale até fechar */ } },
 };

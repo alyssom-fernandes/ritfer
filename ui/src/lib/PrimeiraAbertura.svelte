@@ -5,6 +5,11 @@
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
+<script lang="ts" module>
+  /** já deu cinco respostas nesta abertura do app: na volta ao Hoje a pergunta nasce com a tela, e não um instante depois */
+  let jaEstudou = false;
+</script>
+
 <script lang="ts">
   import { onMount } from "svelte";
   import { gravarHabito, lerHabito } from "./habito";
@@ -14,12 +19,13 @@
   import { eventosDeTodas } from "./pratica/armazem";
 
   let { onfechar }: { onfechar: () => void } = $props();
-  let estudou = $state(false);
+  let estudou = $state(jaEstudou);
   let nivel = $state<NivelObjetivo | null>(null);
   let titulo = $state<HTMLElement>();
   onMount(async () => {
+    if (estudou) return;
     const [r, p] = await Promise.all([nucleo.resumo().catch(() => null), eventosDeTodas().then((l) => l.length).catch(() => 0)]);
-    estudou = (r?.respostas_na_media ?? 0) >= 5 || p >= 5;
+    estudou = jaEstudou = (r?.respostas_na_media ?? 0) >= 5 || p >= 5;
   });
   function escolherNivel(n: NivelObjetivo) { nivel = n; titulo?.focus({ preventScroll: true }); }
   function comMinutos(minutos: number) { gravarObjetivo({ foco: "tudo", minutos, nivel: nivel ?? "A2", nome: "" }); onfechar(); }

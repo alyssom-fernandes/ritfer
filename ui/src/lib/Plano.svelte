@@ -6,6 +6,7 @@
   valer em todos os aparelhos (17.9).
 -->
 <script lang="ts">
+  import { dataDoDia } from "./diaDoAnki";
   import Folha from "./Folha.svelte";
   import { contaDoPlano, minutosDe, type PlanoDeAtrasados } from "./conta";
   import type { Hoje } from "./hoje";
@@ -30,9 +31,7 @@
     mediaPorDia: 0, plano: null, diaAnki: hoje.resumo.dia_do_anki }, escolha));
   const termino = $derived.by(() => {
     if (!previa?.diasRestantes) return "";
-    const d = new Date();
-    d.setDate(d.getDate() + previa.diasRestantes - 1);
-    return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d);
+    return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(dataDoDia(previa.diasRestantes - 1));
   });
   const opcoes = $derived(modo === "prazo" ? PRAZOS : TEMPOS);
   const valor = $derived(modo === "prazo" ? dias : minutos);

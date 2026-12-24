@@ -8,7 +8,9 @@
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
 import type { Contas as ContasDaProva } from "./prova/conta";
+import { anotarVirada } from "./diaDoAnki";
 import { formulasNaLinha } from "./formulas";
+import { colecao, REPARTE, SO_LEEM } from "./mudancas";
 import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm, zipDaGuardadaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
@@ -171,11 +173,30 @@ async function comPratica(pedido: Pedido): Promise<Pedido> {
   return pratica ? { ...pedido, pratica } : pedido;
 }
 
+/** Leituras iguais ao mesmo tempo (três quadros do Progresso pedem o resumo) saem uma vez só. Cada um recebe a
+ *  sua cópia, e a que começou antes de uma mudança não serve para quem pergunta depois dela. */
+const emCurso = new Map<string, Promise<string>>();
+function repartir(pedido: Pedido): Promise<string> {
+  const chave = `${colecao.mudancas} ${JSON.stringify(pedido)}`;
+  let r = emCurso.get(chave);
+  if (!r) {
+    r = transportar(pedido).finally(() => emCurso.delete(chave));
+    emCurso.set(chave, r);
+  }
+  return r;
+}
+
 /** Avisados depois de cada pedido: o aviso de "Desfazer" sai quando outra ação passa por cima da dele. */
 export const aoPedir = new Set<() => void>();
 export async function pedir<T>(pedido: Pedido): Promise<T> {
   if (FAZEM_BACKUP.has(pedido.m)) pedido = await comPratica(pedido);
-  const resposta = JSON.parse(await transportar(pedido));
+  // escolher o baralho só muda qual é o atual, e soltar os irmãos diz por si quando soltou alguma coisa
+  const muda = !SO_LEEM.has(pedido.m) && pedido.m !== "escolher_baralho" && pedido.m !== "liberar_irmaos";
+  if (muda) colecao.mudancas++;
+  let resposta;
+  try { resposta = JSON.parse(await (REPARTE.has(pedido.m) ? repartir(pedido) : transportar(pedido))); } finally { if (muda) colecao.mudancas++; }
+  if (pedido.m === "escolher_baralho" && !resposta?.erro) colecao.atual = pedido.deck_id as number;
+  else if (pedido.m === "liberar_irmaos" && resposta?.liberados) colecao.mudancas++;
   if (resposta && typeof resposta === "object" && "erro" in resposta) {
     // as mensagens do Anki em pt-BR vêm com marcas de isolamento (U+2068/U+2069) em volta dos valores
     throw new ErroNucleo(String(resposta.erro).replace(/[\u2068\u2069]/g, ""));
@@ -217,12 +238,14 @@ export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boo
   if (emPwa) {
     if (!arquivo) return { cancelado: true };
     const r = JSON.parse(await importarArquivo(arquivo));
+    colecao.mudancas++;
     if (r.erro) throw new ErroNucleo(r.erro);
     return r;
   }
   if (!emTauri) throw new ErroNucleo("Importar um backup só funciona no app instalado.");
   const { invoke } = await import("@tauri-apps/api/core");
   const r = JSON.parse(await invoke<string>("importar_colecao"));
+  colecao.mudancas++;
   if (r.erro) throw new ErroNucleo(r.erro);
   return r;
 }
@@ -277,6 +300,7 @@ export async function criarColecao(): Promise<void> {
     const { invoke } = await import("@tauri-apps/api/core");
     r = JSON.parse(await invoke<string>("criar_colecao"));
   } else throw new ErroNucleo("Criar uma coleção só funciona no app instalado ou no navegador (PWA).");
+  colecao.mudancas++;
   if (r.erro) throw new ErroNucleo(r.erro);
 }
 
@@ -327,7 +351,7 @@ export const nucleo = {
   /** o que o próximo `desfazer` desfaria, em português; nulo = nada para desfazer */
   desfazerEstado: () => pedirNovo<{ acao: string | null; passo?: number | null }>({ m: "desfazer_estado" }),
   historico: (dias: number) => pedir<{ dia_do_anki: number; dias: DiaHistorico[] }>({ m: "historico", dias }),
-  resumo: () => pedir<Resumo>({ m: "resumo" }),
+  resumo: async () => { const r = await pedir<Resumo>({ m: "resumo" }); anotarVirada(r.proximo_dia_ms); return r; },
   relatorios: () => pedir<Relatorios>({ m: "relatorios" }),
   lerPlano: async () => (await pedir<{ valor: Plano | null }>({ m: "config_ler", chave: "ritfer:plano" })).valor,
   gravarPlano: (valor: Plano) => pedir({ m: "config_gravar", chave: "ritfer:plano", valor }),

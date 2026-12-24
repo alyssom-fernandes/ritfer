@@ -63,6 +63,8 @@
   let alturaFrente = $state(200), alturaVerso = $state(200), alto = $state(0);
   const comPe = $derived(!!pe && ritfer);
   let versoPronto = $state(false);
+  /** antes de a frente ser medida não se sabe se o assunto do pé cabe: ele espera, em vez de aparecer e sumir */
+  let frentePronta = $state(false);
   // as duas faces juntas: esperar a frente deixava os botões de nota na tela antes da resposta
   const montarVerso = $derived(!soFrente && (revelado || !cartao.digitar));
   $effect(() => { if (!montarVerso) versoPronto = false; });
@@ -72,8 +74,8 @@
 
 <div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px" bind:clientHeight={alto}>
   <div class="face frente">
-    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado && !soFrente} encaixar={cheio} {teto} rodape={comPe ? Math.max(rodape, 50) : rodape} bind:altura={alturaFrente} {ontocar} onampliar={(html, largura) => (ampliada = { html, largura })} />
-    {#if comPe}<p class="pe" class:coberto={alturaFrente > alto - 14}>{pe}</p>{/if}
+    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado && !soFrente} encaixar={cheio} {teto} rodape={comPe ? Math.max(rodape, 50) : rodape} bind:altura={alturaFrente} onpronto={() => (frentePronta = true)} {ontocar} onampliar={(html, largura) => (ampliada = { html, largura })} />
+    {#if comPe}<p class="pe" class:coberto={!frentePronta || alturaFrente > alto - 14}>{pe}</p>{/if}
   </div>
   <div class="verso">
     <div class="folha-verso">

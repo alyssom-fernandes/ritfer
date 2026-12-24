@@ -2,13 +2,29 @@
      primeira pergunta de verdade, e tocar nele começa; embaixo, um monte por matéria (lib/materias.ts), com o que
      ela tem para hoje. A conta é a de lib/conta.ts. Rolando: o que o limite segurou, o que vem depois dos cartões e
      os próximos dias. O ano de estudo, o recorde e o total ficam em Progresso; os baralhos, em Matérias. -->
+<script lang="ts" module>
+  import type { Hoje } from "../lib/hoje";
+  import type { Cartao, Saude } from "../lib/nucleo";
+  import type { Habito } from "../lib/habito";
+  import type { FinalDeHoje } from "../lib/prova/provas.svelte";
+  import type { LicaoDeAgora } from "../lib/pratica/licaoDeAgora";
+  import type { Dias } from "../lib/dias";
+  /** Como a tela estava quando a pessoa saiu dela. Se nada mudou, ela volta inteira na hora, e a leitura de sempre confere por baixo. */
+  let antes: {
+    mudancas: number; saude: Saude | null; habito: Habito; finais: FinalDeHoje[]; novosRapido: { novos: number; antigos: number } | null;
+    recomendada: { ex: string; titulo: string; min: number; motivo: string } | null; licao: LicaoDeAgora | null; destaquesHoje: number; diasEst: Dias | null;
+    proximos: { nome: string; n: number }[]; feitosDe: Record<string, number>; primeiroCartao: Cartao | null; assunto: string; deAmanha: string;
+    ultimaSync: number | null | undefined; falhou: boolean; erradosHoje: number; voltamAmanha: number | null;
+  } | null = null;
+</script>
+
 <script lang="ts">
   import { lingua } from "../lib/lingua/atual.svelte";
-  import { onMount, tick, untrack } from "svelte";
+  import { onDestroy, onMount, tick, untrack } from "svelte";
   import { MediaQuery } from "svelte/reactivity";
   import Plano from "../lib/Plano.svelte";
   import { avisaNovosDemais, minutosDe, type PlanoDeAtrasados } from "../lib/conta";
-  import { desfazerPlanoSozinho, gravarPlanoDeAtrasados, quantoHoje, type Hoje } from "../lib/hoje";
+  import { contaGuardada, desfazerPlanoSozinho, gravarPlanoDeAtrasados, quantoHoje } from "../lib/hoje";
   import { avisar } from "../lib/desfazer.svelte";
   import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
@@ -19,16 +35,18 @@
   import { lerMaterias, materias } from "../lib/materias.svelte";
   import { buscaDaMateria, type Materia } from "../lib/materias";
   import { textoDaPergunta } from "../lib/textoDoCartao";
-  import { navegador, nucleo, type Baralho, type Cartao, type Saude } from "../lib/nucleo";
-  import { lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
-  import { finaisDeHoje, lerProvas, provas, type FinalDeHoje } from "../lib/prova/provas.svelte";
+  import { colecao } from "../lib/mudancas";
+  import { dataDoDia } from "../lib/diaDoAnki";
+  import { navegador, nucleo, type Baralho } from "../lib/nucleo";
+  import { lerHabito, HABITO_PADRAO } from "../lib/habito";
+  import { finaisDeHoje, lerProvas, provas } from "../lib/prova/provas.svelte";
   import { emDias } from "../lib/prova/conta";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
-  import { licaoDeAgora, type LicaoDeAgora } from "../lib/pratica/licaoDeAgora";
+  import { licaoDeAgora } from "../lib/pratica/licaoDeAgora";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
-  import { descansoDe, lerDias, semanaDe, sequenciaDe, type Dias } from "../lib/dias";
+  import { descansoDe, lerDias, semanaDe, sequenciaDe } from "../lib/dias";
   import { sequenciaQueAcabou } from "../lib/sequencia";
   import { atualizarLembrete } from "../lib/lembrete";
 
@@ -56,21 +74,23 @@
     online?: boolean;
   } = $props();
 
-  let hoje = $state<Hoje | null>(null);
+  let hoje = $state.raw<Hoje | null>(contaGuardada());
+  /** o resto da tela de antes, se nada mudou */
+  const g = untrack(() => hoje) && antes?.mudancas === colecao.mudancas ? antes : null;
   const resumo = $derived(hoje?.resumo ?? null);
   const conta = $derived(hoje?.conta ?? null);
   const feitasHoje = $derived(hoje?.feitasHoje ?? 0);
   let erro = $state("");
-  let saude = $state<Saude | null>(null);
+  let saude = $state<Saude | null>(g?.saude ?? null);
   let avisoPlano = $state("");
   // o hábito sem culpa: a meta mínima, o plano por data e o aviso de novos demais
-  let habito = $state<Habito>({ ...HABITO_PADRAO });
+  let habito = $state<Habito>(g?.habito ?? { ...HABITO_PADRAO });
   /** as revisões finais (lib/prova) que ainda pedem algo hoje */
-  let finais = $state.raw<FinalDeHoje[]>([]);
+  let finais = $state.raw<FinalDeHoje[]>(g?.finais ?? []);
   const eHoje = $derived(materias.lista.filter((m) => provas.daMateria(m)?.quando.dias === 0));
   const quandoProva = (m: Materia) => { const d = provas.daMateria(m)?.quando.dias ?? -1; return d > 0 ? `prova ${emDias(d)}` : ""; };
   const reverFinal = (f: FinalDeHoje) => onfinal?.({ materia: f.materia.id, baralho: f.baralho, desde: f.desde, cota: f.resta });
-  let novosRapido = $state<{ novos: number; antigos: number } | null>(null);
+  let novosRapido = $state<{ novos: number; antigos: number } | null>(g?.novosRapido ?? null);
   /** Os cartões de exemplo, a pedido, na coleção vazia: o app explicado em cartões (etiqueta ritfer-ajuda). */
   const PRIMEIROS: [string, string][] = [
     ["Como funciona um cartão?", "Você lê a pergunta, tenta lembrar, mostra a resposta e diz como foi."],
@@ -94,8 +114,8 @@
       erro = String(e instanceof Error ? e.message : e);
     }
   }
-  let ultimaSync = $state<number | null | undefined>(undefined);
-  let falhou = $state(false);
+  let ultimaSync = $state<number | null | undefined>(g?.ultimaSync);
+  let falhou = $state(g?.falhou ?? false);
   /** "há 5 min", "há 2 h", "há 3 dias" */
   function haQuanto(ms: number) {
     const min = Math.round((Date.now() - ms) / 60000);
@@ -110,12 +130,12 @@
   const numero = new Intl.NumberFormat("pt-BR");
 
   // a sessão do dia continua depois das revisões: uma prática recomendada e os destaques que voltam
-  let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(null);
+  let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(g?.recomendada ?? null);
   /** a lição pronta da língua: com ela, a prática solta não aparece aqui */
-  let licao = $state.raw<LicaoDeAgora | null>(null);
-  let destaquesHoje = $state(0);
+  let licao = $state.raw<LicaoDeAgora | null>(g?.licao ?? null);
+  let destaquesHoje = $state(g?.destaquesHoje ?? 0);
   // os dias de estudo pelo dia do Anki (cartões ou prática; lib/dias.ts) e a sequência
-  let diasEst = $state<Dias | null>(null);
+  let diasEst = $state<Dias | null>(g?.diasEst ?? null);
   const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
   const mostrarSeq = $derived(habito.sequencia !== false);
   const NOMES = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -160,7 +180,7 @@
   });
 
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
-  let proximos = $state<{ nome: string; n: number }[]>([]);
+  let proximos = $state<{ nome: string; n: number }[]>(g?.proximos ?? []);
   async function verProximos() {
     if (!matchMedia("(min-width: 68.75em)").matches) return;
     const nomes = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
@@ -168,9 +188,8 @@
     for (let i = 0; i < 7; i++) {
       const r = await nucleo.buscar(i ? `prop:due=${i} -is:suspended` : "is:due -is:suspended -is:buried", 1);
       if (r.por !== "cartao") return;
-      const t = new Date(); t.setDate(t.getDate() + i);
       // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
-      lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.total });
+      lista.push({ nome: i ? nomes.format(dataDoDia(i)).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.total });
     }
     // só com alguma coisa marcada: sete zeros não dizem nada
     proximos = lista.slice(1).some((x) => x.n) ? lista : [];
@@ -199,7 +218,7 @@
       // o histórico inteiro (até 3.650 dias): a sequência e o recorde olham a história toda
       let l = await quantoHoje();
       // sem plano escolhido, o baralho que o app montava sozinho se desfaz e os cartões voltam
-      if (!l.conta.plano && await desfazerPlanoSozinho().catch(() => false)) l = await quantoHoje();
+      if (!l.conta.plano && l.montado && await desfazerPlanoSozinho().catch(() => false)) l = await quantoHoje();
       if (l.plano && !l.conta.plano) await gravarPlanoDeAtrasados({ ...l.plano, modo: "tudo" }).catch(() => {}); // acabaram os atrasados
       else if (l.plano && l.plano.inicio_dia === undefined) await gravarPlanoDeAtrasados({ ...l.plano, inicio_dia: l.resumo.dia_do_anki }).catch(() => {});
       void liberar.then(async (x) => { if (x?.liberados) hoje = await quantoHoje(); }).catch(() => {});
@@ -224,8 +243,8 @@
         novosRapido = avisaNovosDemais({ novos7: a.total, antigos7: b.total, diasComEstudo: l.dias.filter((d) => d.revisoes > 0).length, atrasados: l.conta.atrasados, mediaPorDia: l.mediaPorDia })
           ? { novos: a.total, antigos: b.total } : null;
       }).catch(() => {});
-      erradosHoje = 0;
-      if (l.conta.feito && l.feitasHoje) nucleo.buscar("rated:1:1 -is:suspended", 1).then((x) => (erradosHoje = x.total)).catch(() => {});
+      if (!l.conta.feito || !l.feitasHoje) erradosHoje = 0;
+      else nucleo.buscar("rated:1:1 -is:suspended", 1).then((x) => (erradosHoje = x.total)).catch(() => {});
       if (sincroniza) nucleo.historicoSync().then((h) => {
         ultimaSync = h.find((i) => i.resultado === "feita")?.quando_ms ?? null;
         falhou = h[0]?.resultado === "erro";
@@ -242,7 +261,7 @@
     tentando = false;
   }
 
-  let erradosHoje = $state(0);
+  let erradosHoje = $state(g?.erradosHoje ?? 0);
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
   let nome = $state(lerObjetivo()?.nome ?? "");
   $effect(() => { if (conta) atualizarEmblema(conta.total); });
@@ -259,15 +278,15 @@
   });
   const daVez = $derived(ordem[0] ?? null);
   const parteDe = (m: Materia) => m.partes.find((p) => p.n > 0 && hoje && contem(p.baralho, hoje.atual)) ?? m.partes.find((p) => p.n > 0) ?? null;
-  let feitosDe = $state<Record<string, number>>({});
+  let feitosDe = $state<Record<string, number>>(g?.feitosDe ?? {});
   /** o que já acabou hoje continua à vista, com o monte batido */
   const feitas = $derived(conta?.plano ? [] : materias.lista.filter((m) => !m.n && feitosDe[m.id]).map((m) => ({ id: m.id, nome: m.nome, feitos: feitosDe[m.id] })));
   /** quantos traços cada monte desenha: com muitas matérias, a lista fica mais baixa */
   const tracos = $derived([8, 8, 6, 5][ordem.length + finais.length + feitas.length] ?? (ordem.length + finais.length + feitas.length > 6 ? 2 : 3));
 
   /** o cartão que abre a sessão: a primeira pergunta da fila de verdade */
-  let primeiroCartao = $state.raw<Cartao | null>(null);
-  let assunto = $state("");
+  let primeiroCartao = $state.raw<Cartao | null>(g?.primeiroCartao ?? null);
+  let assunto = $state(g?.assunto ?? "");
   /** quanto a janela passa de um notebook: o cartão cresce junto, e a letra dele também */
   const ENORME = new MediaQuery("(min-width: 137.5em)"), GRANDE = new MediaQuery("(min-width: 112.5em)");
   /** a tela larga, em que o cartão fica ao lado do dia e mostra a tecla que vira */
@@ -282,10 +301,11 @@
     const nomeDe = (b: Baralho, id: number): string | null => { if (b.id === id) return b.nome.split("::").at(-1)!; for (const f of b.filhos) { const n = nomeDe(f, id); if (n) return n; } return null; };
     const n = c?.baralho ? nomeDe(p.baralho, c.baralho) : null;
     assunto = n && n !== m.nome ? n : "";
-    primeiroCartao = c;
+    // o mesmo cartão já desenhado não se desenha de novo
+    if (!c || c.id !== primeiroCartao?.id || c.frente !== primeiroCartao.frente || c.css !== primeiroCartao.css) primeiroCartao = c;
   }
   /** a pergunta de um dos cartões que voltam amanhã, quando hoje já acabou */
-  let deAmanha = $state("");
+  let deAmanha = $state(g?.deAmanha ?? "");
   $effect(() => {
     if (!conta?.feito || deAmanha) return;
     navegador.buscarPagina("prop:due=1 -is:suspended", 0, 6, { coluna: "vencimento" }).then((r) => {
@@ -357,9 +377,9 @@
       avisoPlano = `O plano não foi salvo: ${e instanceof Error ? e.message : e}`;
     }
   }
-  const quando = (dias: number) => { const d = new Date(); d.setDate(d.getDate() + dias - 1); return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d); };
+  const quando = (dias: number) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(dataDoDia(dias - 1));
 
-  let voltamAmanha = $state<number | null>(null);
+  let voltamAmanha = $state<number | null>(g?.voltamAmanha ?? null);
   $effect(() => {
     if (!conta?.feito || voltamAmanha !== null) return;
     nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
@@ -425,6 +445,13 @@
       comecando = false;
     }
   }
+
+  // com a conta ainda valendo, a tela se guarda inteira para a volta
+  onDestroy(() => {
+    antes = hoje?.mudancas === colecao.mudancas
+      ? { mudancas: colecao.mudancas, saude, habito: $state.snapshot(habito), finais, novosRapido, recomendada, licao, destaquesHoje, diasEst, proximos, feitosDe, primeiroCartao, assunto, deAmanha, ultimaSync, falhou, erradosHoje, voltamAmanha }
+      : null;
+  });
 
   // Enter começa; Espaço começa já com a resposta, porque a pergunta está à vista. O foco no título (onde
   // ele fica ao chegar na tela) também conta como nenhum botão em foco

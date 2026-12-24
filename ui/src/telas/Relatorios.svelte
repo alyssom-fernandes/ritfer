@@ -8,30 +8,44 @@
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
+<script lang="ts" module>
+  import type { Hoje } from "../lib/hoje";
+  import type { Baralho, Relatorios } from "../lib/nucleo";
+  import type { Conhecimento } from "../lib/idioma/conhecidas";
+  import type { PraticaDaLingua, Prateleira } from "../lib/progresso/numeros";
+  /** Como a tela estava quando a pessoa saiu dela: se nada mudou, ela volta na hora (lib/mudancas.ts). */
+  let antes: {
+    mudancas: number; r: Relatorios; hoje: Hoje | null; k: Conhecimento | null; feitos: { n: number; certos: number }; pratica: PraticaDaLingua[]; estante: Prateleira[];
+    fsrs: boolean | undefined; msResposta: number | null; diaAnki: number; baralhoAtual: Baralho | null; nomeAtual: string; umBaralhoSo: boolean; comNovos: Baralho[];
+  } | null = null;
+</script>
+
 <script lang="ts">
   import { lingua } from "../lib/lingua/atual.svelte";
   import AnoDeEstudo from "../lib/AnoDeEstudo.svelte";
-  import { onMount, tick } from "svelte";
+  import { onDestroy, onMount, tick } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import TelaAnki from "../lib/TelaAnki.svelte";
   import Carga from "../lib/Carga.svelte";
   import Folha from "../lib/Folha.svelte";
   import Icone from "../lib/Icone.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
-  import { navegador, nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
+  import { colecao } from "../lib/mudancas";
+  import { dataDoDia } from "../lib/diaDoAnki";
+  import { navegador, nucleo } from "../lib/nucleo";
   import Escapam from "../lib/progresso/Escapam.svelte";
   import Estante from "../lib/progresso/Estante.svelte";
   import PraticaRecente from "../lib/progresso/PraticaRecente.svelte";
-  import { praticaPorLingua, prateleiras, type PraticaDaLingua, type Prateleira } from "../lib/progresso/numeros";
+  import { praticaPorLingua, prateleiras } from "../lib/progresso/numeros";
   import ReverErrados from "../lib/ReverErrados.svelte";
   import { imersao } from "../lib/imersao.svelte";
   import type { Materia } from "../lib/materias";
   import type { Cartao } from "../lib/nucleo";
   import { formulasNaLinha } from "../lib/formulas";
-  import { quantoHoje, type Hoje } from "../lib/hoje";
+  import { quantoHoje } from "../lib/hoje";
   import { eventosDeTodas } from "../lib/pratica/armazem";
   import { camada } from "../lib/voltar";
-  import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
+  import { conhecimento, lema, recalcular, textoDoCampo } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
   import { listarMarcos } from "../lib/marcos";
   import { inicioDe, lerSequencia } from "../lib/dias";
@@ -44,29 +58,36 @@
   let calibAberta = $state(false);
   /** o cartão que escapa, tocado na lista */
   let problema = $state<Relatorios["problemas"][number] | null>(null);
-  let r = $state<Relatorios | null>(null);
-  let k = $state.raw<Conhecimento | null>(null);
+  // a conta de antes vale enquanto nada muda, e até a conta do dia ser refeita (dez minutos)
+  const g = antes?.mudancas === colecao.mudancas && Date.now() - (antes.hoje?.em ?? 0) < 600_000 ? antes : null;
+  /** as mudanças que a coleção tinha quando a tela inteira foi lida */
+  let lidas = g?.mudancas ?? -1;
+  onDestroy(() => {
+    antes = r && lidas === colecao.mudancas ? { mudancas: lidas, r, hoje, k, feitos: $state.snapshot(feitos), pratica, estante, fsrs, msResposta, diaAnki, baralhoAtual: $state.snapshot(baralhoAtual), nomeAtual, umBaralhoSo, comNovos: $state.snapshot(comNovos) } : null;
+  });
+  let r = $state.raw<Relatorios | null>(g?.r ?? null);
+  let k = $state.raw<Conhecimento | null>(g?.k ?? null);
   /** a conta de hoje, a mesma do Hoje (lib/hoje.ts): novos, aprendendo e para rever */
-  let hoje = $state<Hoje | null>(null);
+  let hoje = $state.raw<Hoje | null>(g?.hoje ?? null);
   /** a tela só aparece com todas as contas feitas: nenhum número muda na frente da pessoa */
-  let pronto = $state(false);
+  let pronto = $state(!!g);
   let anoPronto = $state(false);
-  let vocabPronto = $state(false);
+  let vocabPronto = $state(!!g?.k);
   /** os exercícios dos últimos 30 dias (ficam neste aparelho) */
-  let feitos = $state({ n: 0, certos: 0 });
-  let pratica = $state.raw<PraticaDaLingua[]>([]);
-  let estante = $state.raw<Prateleira[]>([]);
+  let feitos = $state(g?.feitos ?? { n: 0, certos: 0 });
+  let pratica = $state.raw<PraticaDaLingua[]>(g?.pratica ?? []);
+  let estante = $state.raw<Prateleira[]>(g?.estante ?? []);
   /** o FSRS está ligado? indefinido: o núcleo não disse */
-  let fsrs = $state<boolean | undefined>(undefined);
+  let fsrs = $state<boolean | undefined>(g?.fsrs);
   // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
-  let msResposta = $state<number | null>(null);
-  let diaAnki = $state(0);
+  let msResposta = $state<number | null>(g?.msResposta ?? null);
+  let diaAnki = $state(g?.diaAnki ?? 0);
   /** o baralho das Opções: o atual ou, se ele for filtrado, o primeiro baralho normal */
-  let baralhoAtual = $state<Baralho | null>(null);
-  let nomeAtual = $state("");
-  let umBaralhoSo = $state(false);
+  let baralhoAtual = $state<Baralho | null>(g?.baralhoAtual ?? null);
+  let nomeAtual = $state(g?.nomeAtual ?? "");
+  let umBaralhoSo = $state(g?.umBaralhoSo ?? false);
   /** os baralhos principais com novos hoje (o "Sem novos hoje" vale para todos eles) */
-  let comNovos = $state<Baralho[]>([]);
+  let comNovos = $state<Baralho[]>(g?.comNovos ?? []);
   const CHAVE_SEGURADOS = "ritfer:novos-segurados";
   // segura o limite inteiro do dia (o limite pode ser maior que os novos à vista); "mostrados" é o que o botão contou
   const TUDO = 9999;
@@ -109,20 +130,24 @@
   $effect(() => (maisAberto ? camada(() => void abrirMais(false)) : undefined));
   onMount(async () => {
     try {
-      const [rel, h, evs] = await Promise.all([
-        nucleo.relatorios(), quantoHoje().catch(() => null), eventosDeTodas({ desde: Date.now() - 30 * 86_400_000 }).catch(() => []),
+      if (g) lerSegurados();
+      // tudo de uma vez: cada leitura à espera da outra atrasava a tela inteira
+      const mudancas = colecao.mudancas;
+      const [rel, h, evs, est] = await Promise.all([
+        nucleo.relatorios(), quantoHoje().catch(() => null), eventosDeTodas({ desde: Date.now() - 30 * 86_400_000 }).catch(() => []), prateleiras().catch(() => []),
+        lerAtual().then(async () => { if (baralhoAtual) fsrs = await navegador.opcoes(baralhoAtual.id).then((o) => o.retencao !== null).catch(() => undefined); }),
       ]);
       const res = h?.resumo;
       if (res && res.respostas_na_media >= 20) msResposta = res.media_ms_resposta;
       diaAnki = res?.dia_do_anki ?? 0;
-      await lerAtual();
-      if (baralhoAtual) fsrs = await navegador.opcoes(baralhoAtual.id).then((o) => o.retencao !== null).catch(() => undefined);
-      estante = await prateleiras().catch(() => []);
+      lerSegurados();
+      estante = est;
       pratica = praticaPorLingua(evs);
       feitos = { n: evs.length, certos: evs.filter((e) => e.ok).length };
       hoje = h;
       r = rel;
       pronto = true;
+      lidas = mudancas;
       // só "Mais números" usa: não segura a tela
       k = await conhecimento().catch(() => null);
       vocabPronto = true;
@@ -133,8 +158,7 @@
 
   const nomesDia = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
   const seteDias = $derived(Array.from({ length: 7 }, (_, d) => {
-    const t = new Date(); t.setDate(t.getDate() + d);
-    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: d || !hoje ? cargaDia(d) : hoje.total };
+    return { nome: d ? nomesDia.format(dataDoDia(d)).replace(".", "") : "hoje", n: d || !hoje ? cargaDia(d) : hoje.total };
   }));
   /** só hoje tem cartão: uma barra sozinha e seis zeros não dizem nada; a frase basta */
   const soHoje = $derived(seteDias.slice(1).every((d) => !d.n));
@@ -201,6 +225,9 @@
     umBaralhoSo = b.baralhos.filter((x) => !x.filtrado).length === 1;
     baralhoAtual = atual && !atual.filtrado ? atual : b.baralhos.find((x) => !x.filtrado) ?? null;
     comNovos = b.baralhos.filter((x) => !x.filtrado && x.novos > 0);
+    lerSegurados();
+  }
+  function lerSegurados() {
     try {
       const g = JSON.parse(localStorage.getItem(CHAVE_SEGURADOS) ?? "null");
       segurados = g && g.dia === diaAnki && Array.isArray(g.itens) ? g : null;
@@ -351,7 +378,7 @@
 
   async function suspender(id: number) {
     await nucleo.suspender(id);
-    if (r) r.problemas = r.problemas.map((p) => (p.card_id === id ? { ...p, suspenso: true } : p));
+    if (r) r = { ...r, problemas: r.problemas.map((p) => (p.card_id === id ? { ...p, suspenso: true } : p)) };
   }
 </script>
 

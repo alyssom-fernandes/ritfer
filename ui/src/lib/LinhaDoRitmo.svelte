@@ -7,12 +7,13 @@
   mês, Home vai ao primeiro dia e End a hoje. O dia escolhido é anunciado (aria-live).
 -->
 <script lang="ts">
+  import { dataDoDia } from "./diaDoAnki";
   import type { DiaHistorico } from "./nucleo";
 
   let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
 
   // as batidas sobem só na primeira abertura do dia: é um ritual de entrada, não um efeito repetido
-  const hoje = new Date().toDateString();
+  const hoje = dataDoDia().toDateString();
   const desenhar = (() => {
     try {
       const primeira = localStorage.getItem("ritfer:linha-desenhada") !== hoje;
@@ -43,11 +44,9 @@
 
   // marcas de mês no eixo
   const meses = $derived.by(() => {
-    const hoje = new Date();
     const marcas: { x: number; rotulo: string }[] = [];
     for (let i = 0; i < N; i++) {
-      const d = new Date(hoje);
-      d.setDate(hoje.getDate() - (N - 1 - i));
+      const d = dataDoDia(i - N + 1);
       if (d.getDate() === 1) marcas.push({ x: i, rotulo: formatoMes.format(d).replace(".", "") });
     }
     return marcas;
@@ -78,9 +77,7 @@
 
   const dataDoFoco = $derived.by(() => {
     if (foco === null) return "";
-    const d = new Date();
-    d.setDate(d.getDate() - (N - 1 - foco));
-    return formatoDia.format(d);
+    return formatoDia.format(dataDoDia(foco - N + 1));
   });
 </script>
 

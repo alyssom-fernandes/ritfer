@@ -2,8 +2,14 @@
      o total de dias estudados, que nunca zeram, e as folgas. O Hoje mostra só a sequência pequena,
      junto da semana. Cada valor é um número com a unidade, sem segunda frase: o próximo título e a
      regra das folgas ficam nas dicas, e a lista dos títulos, na Ajuda (rodada 12, 22/12/2026). -->
+<script lang="ts" module>
+  /** a última conta do ano: se nada mudou, a volta ao Progresso já nasce com ele (lib/mudancas.ts) */
+  let antes: { mudancas: number; em: number; dias: DiaHistorico[]; diasEst: Dias | null; habito: Habito } | null = null;
+</script>
+
 <script lang="ts">
   import { onMount } from "svelte";
+  import { colecao } from "./mudancas";
   import CalendarioDoRitmo from "./CalendarioDoRitmo.svelte";
   import LinhaDoRitmo from "./LinhaDoRitmo.svelte";
   import Dica from "./Dica.svelte";
@@ -15,10 +21,13 @@
 
   /** o ano está pronto (ou não vai aparecer): quem põe algo embaixo espera por isto */
   let { onpronto }: { onpronto?: () => void } = $props();
-  let dias = $state<DiaHistorico[] | null>(null);
-  let diasEst = $state<Dias | null>(null);
-  let habito = $state<Habito>({ ...HABITO_PADRAO });
+  const g = antes?.mudancas === colecao.mudancas && Date.now() - antes.em < 600_000 ? antes : null;
+  let dias = $state.raw<DiaHistorico[] | null>(g?.dias ?? null);
+  let diasEst = $state.raw<Dias | null>(g?.diasEst ?? null);
+  let habito = $state<Habito>(g?.habito ?? { ...HABITO_PADRAO });
   onMount(async () => {
+    if (g) { onpronto?.(); return; }
+    const mudancas = colecao.mudancas;
     try {
       // a história inteira para a sequência e o recorde; o desenho mostra o último ano
       const [r, h, hab] = await Promise.all([nucleo.resumo(), nucleo.historico(3650), lerHabito().catch(() => null)]);
@@ -26,6 +35,7 @@
       // tudo de uma vez: o calendário antes da sequência empurrava a página
       diasEst = await lerDias(r, h).catch(() => null);
       dias = h.dias.filter((d) => d.dias_atras < 365);
+      antes = { mudancas, em: Date.now(), dias, diasEst, habito: $state.snapshot(habito) };
     } catch { /* sem núcleo: a seção não aparece */ } finally { onpronto?.(); }
   });
 

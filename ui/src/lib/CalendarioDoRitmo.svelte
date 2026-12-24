@@ -9,14 +9,14 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
+  import { dataDoDia } from "./diaDoAnki";
   import type { DiaHistorico } from "./nucleo";
   import { letra } from "./letra.svelte";
 
   let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
 
   // os dias aparecem só na primeira abertura do dia, como a linha do ritmo
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
+  const hoje = dataDoDia();
   const desenhar = (() => {
     try {
       const primeira = localStorage.getItem("ritfer:calendario-desenhado") !== hoje.toDateString();
@@ -27,7 +27,8 @@
     }
   })();
 
-  let largura = $state(800);
+  // a da janela serve de palpite: nascer com o ano inteiro e trocar para meio ano desenhava a grade duas vezes
+  let largura = $state(Math.min(800, document.documentElement.clientWidth - 40));
   const desdeOComeco = $derived(Math.ceil((Math.max(0, ...dias.filter((d) => d.revisoes > 0).map((d) => d.dias_atras)) + 1) / 7) + 2);
   const semanas = $derived(Math.max(9, Math.min(largura < 560 ? 26 : 53, desdeOComeco)));
   // os quadrados aparecem um a um só na primeira vez: a grade que muda de tamanho não se redesenha
