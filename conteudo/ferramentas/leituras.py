@@ -5,11 +5,14 @@
 # Entrada (stdin): lista JSON de frases. Saída: {frase: "今日[きょう]|は|雨[あめ]|です|。"}
 #   "|" separa as palavras; "漢字[かな]" é a leitura do trecho em kanji logo antes; "食[た]べました>食べる"
 #   diz a forma de dicionário quando ela é outra (é por ela que se acha o verbete).
+# Com --voz, a entrada é uma lista de [frase, corte feito à mão ou null] e a saída é o que a voz fala, em kana:
+#   ["きょー わ みっか です 。"], na mesma ordem: は de partícula é わ, e a vogal longa leva ー.
 # Analisador: MeCab (fugashi) com o UniDic lite (BSD/LGPL/GPL). As leituras que ele costuma errar para quem
 # está começando estão em TROCAS; o que depende do sentido (方, 行った) o item resolve com "le".
 import json
 import re
 import sys
+import unicodedata
 
 import fugashi
 
@@ -28,6 +31,7 @@ TROCAS = {
     "停留所": "ていりゅうじょ", "休憩所": "きゅうけいじょ", "御社": "おんしゃ", "川沿い": "かわぞい", "鶏肉": "とりにく", "豚汁": "とんじる", "餃子": "ぎょうざ", "一滴": "いってき", "一行": "いちぎょう", "月末": "げつまつ",
     "大通": "おおどおり", "大船": "おおふな", "三線": "さんしん", "奈良漬": "ならづけ", "雪吊り": "ゆきづり", "九十歳": "きゅうじゅっさい",
     "側": "がわ", "札": "ふだ", "お札": "おさつ", "角": "かど", "販売所": "はんばいじょ", "数": "かず", "半身揚げ": "はんみあげ", "何対何": "なんたいなん", "一部屋": "ひとへや", "何匹": "なんびき", "何時ごろ": "なんじごろ", "何時頃": "なんじごろ",
+    "富士山": "ふじさん", "清水寺": "きよみずでら", "和菓子": "わがし", "和菓子屋": "わがしや", "座布団": "ざぶとん", "無沙汰": "ぶさた", "一晩": "ひとばん", "一晩中": "ひとばんじゅう", "光男": "みつお",
     "町中": "まちじゅう", "小倉トースト": "おぐらとーすと", "烏丸通": "からすまどおり",
     # nomes de gente e de lugar dos textos, como o autor os lê
     "真理": "まり", "颯太": "そうた", "信夫": "のぶお", "伸子": "のぶこ", "武": "たけし", "純一": "じゅんいち", "潤": "じゅん", "透": "とおる", "航": "わたる", "陽子": "ようこ", "孝": "たかし", "満": "みのる",
@@ -57,6 +61,10 @@ def sufixo(s, le, antes):
     return {"後": "ご", "行き": "ゆき"}.get(s, le)
 
 
+# o som que muda no fim de um nome composto: 旅行会社 がいしゃ, 腕時計 どけい, 備品係 がかり, 巻き寿司 ずし
+NO_FIM = {"会社": "がいしゃ", "時計": "どけい", "係": "がかり", "寿司": "ずし"}
+
+
 def pelo_lugar(s, le, p1, base, frase, ini):
     """O que só o resto da frase decide: 窓が開く あく e 本を開く ひらく, 道を通って とおって e 学校に通って かよって."""
     antes, depois = re.split("[。、？！「」]", frase[:ini])[-1], frase[ini + len(s):]
@@ -70,6 +78,12 @@ def pelo_lugar(s, le, p1, base, frase, ini):
         return "ま" if re.match("を(?:置|あけ|空)|が(?:悪|持)", depois) else "あいだ" if re.search("[のるたい]$", antes) else le
     if s == "後" and antes.endswith("その"):
         return "ご" if re.match("[、。のは]", depois) else "あと"
+    if s in NO_FIM and re.search(f"[{KANJI}ァ-ヶー]$|(?:覚まし|巻き|押し|置き|握り|掛け)$", antes) and not re.search("[お御同当両前]$|さん$", antes):
+        return NO_FIM[s]
+    if s == "数" and re.match("(?:[かヶカ]月|日|年|回|人|分|時間|週間|百|千|十|万|枚|本|個|秒|名|種)", depois):
+        return "すう"
+    if s == "札" and antes.endswith("円"):
+        return "さつ"
     if s == "角" and antes.endswith("鹿の"):
         return "つの"
     if s == "額" and (frase == s or re.match("に(?!入れ|飾)|の(?:汗|傷|しわ)|を(?:拭|ふ|ぶつ)|が(?:広|熱)", depois)):
@@ -98,6 +112,8 @@ def valor(s):
     for c in s:
         if c in KNUM:
             atual = KNUM[c]
+        elif c.isdigit():  # 2万1千
+            atual = atual * 10 + int(c)
         elif c in "十百千":
             total += (atual or 1) * {"十": 10, "百": 100, "千": 1000}[c]
             atual = 0
@@ -139,6 +155,11 @@ CONT = {
     "年": ("ねん", {4: ("よ", "ねん")}), "円": ("えん", {4: ("よ", "えん")}), "人": ("にん", {4: ("よ", "にん"), 7: ("しち", "にん")}), "名": ("めい", {}), "枚": ("まい", {}), "台": ("だい", {}), "番": ("ばん", {}), "番線": ("ばんせん", {}), "番目": ("ばんめ", {}),
     "度": ("ど", {}), "倍": ("ばい", {}), "秒": ("びょう", {}), "人前": ("にんまえ", {4: ("よ", "にんまえ")}), "泊": P("はく", "ぱく", "ぱく"), "号": ("ごう", {}), "号室": ("ごうしつ", {}), "年間": ("ねんかん", {4: ("よ", "ねんかん")}), "日間": ("にちかん", {}), "曲": P("きょく", "きょく"), "通": ("つう", {1: ("いっ", "つう"), 8: ("はっ", "つう"), 0: ("じゅっ", "つう")}),
 }
+# os de contagem antiga só mudam em 1 e 2, e os da caixa ainda pegam o som forte
+CONT.update({"件": P("けん", "けん"), "羽": ("わ", {}), "条": ("じょう", {}), "皿": ("さら", {}), "袋": ("ふくろ", {}), "箱": ("はこ", {3: ("さん", "ぱこ"), 6: ("ろっ", "ぱこ"), 8: ("はっ", "ぱこ"), 0: ("じゅっ", "ぱこ")}),
+             "キロ": ("きろ", {0: ("じゅっ", "きろ")}), "ページ": ("ぺーじ", {0: ("じゅっ", "ぺーじ")}), "パーセント": ("ぱーせんと", {0: ("じゅっ", "ぱーせんと")}), "ポイント": ("ぽいんと", {0: ("じゅっ", "ぽいんと")}),
+             "日間": ("にちかん", {})})
+ANTIGOS = ("皿", "袋", "箱", "晩")
 DIAS = {1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 20: "はつか", 24: "にじゅうよっか"}
 TSU = {1: "ひとつ", 2: "ふたつ", 3: "みっつ", 4: "よっつ", 5: "いつつ", 6: "むっつ", 7: "ななつ", 8: "やっつ", 9: "ここのつ"}
 N = r"(?:[0-9０-９]+(?:[,，][0-9０-９]{3})+|[0-9０-９〇一二三四五六七八九十百千万]+)"
@@ -153,6 +174,13 @@ def contado(num, c):
         return TSU.get(n)
     if c == "日":
         return DIAS.get(n) or numero(n) + "にち"
+    if c == "日間" and n in DIAS:
+        return ("いちにち" if n == 1 else DIAS[n]) + "かん"
+    if c in ANTIGOS and n in (1, 2):
+        return {1: "ひと", 2: "ふた"}[n] + CONT[c][0]
+    # 300個 さんびゃっこ, 100本 ひゃっぽん
+    if n % 100 == 0 and n % 1000 and CONT.get(c) and CONT[c][1].get(0) and CONT[c][1][0][1][0] in "かけこぱぴぷぺぽ" and c not in ("箱", "キロ", "ページ", "パーセント", "ポイント"):
+        return numero(n)[:-1] + "っ" + CONT[c][1][0][1]
     if c == "人" and n in (1, 2):
         return {1: "ひとり", 2: "ふたり"}[n]
     base, exc = CONT[c]
@@ -185,10 +213,27 @@ def alinhar(forma, leitura):
     return "".join(f"{p}[{next(g)}]" if RE_KANJI.match(p) else p for p in partes)
 
 
+# os contadores escritos em kana, que o analisador parte ao meio: 本がいっさつあります, はっぴゃく
+EM_KANA = sorted({x for x in [*DIAS.values(), *TSU.values(), "さんびゃく", "ろっぴゃく", "はっぴゃく", *(contado(str(n), c) for c in CONT for n in range(1, 11))] if x and re.fullmatch("[ぁ-ゖー]{3,}", x)}, key=len, reverse=True)
+RE_KANA = re.compile("(?:^|(?<=[がをはにも、。]))(?:" + "|".join(EM_KANA) + ")(?=$|[のをとがだで。、い]|あり|くだ|[食飲買借読])")
+
 tagger = fugashi.Tagger()
 # conjunções que o analisador parte em pedaços; "でも" só no começo da frase (nem 私でも, nem 日本でも)
 JUNTAS = ("それから", "それでは", "それで", "それに", "それとも", "ですから", "だから", "けれども", "どうして", "どうやって")
 INICIAIS = ("でも", "では", "じゃあ", "ですが", "だけど")
+
+
+VOGAL = {v: linha for v, linha in {"a": "あかさたなはまやらわがざだばぱぁゃ", "i": "いきしちにひみりぎじぢびぴぃ", "u": "うくすつぬふむゆるぐずづぶぷぅゅゔ", "e": "えけせてねへめれげぜでべぺぇ", "o": "おこそとのほもよろをごぞどぼぽぉょ"}.items()}
+DE_VOGAL = {c: v for v, linha in VOGAL.items() for c in linha}
+
+
+def falada(le):
+    """Uma leitura como se fala: とうきょう é とーきょー, せんせい é せんせー, おおきい é おーきー."""
+    out = ""
+    for c in le:
+        v = DE_VOGAL.get(out[-1:]) if out else None
+        out += "ー" if (c == "う" and v in ("o", "u")) or (c == "い" and v in ("e", "i")) or (c, v) in (("あ", "a"), ("え", "e"), ("お", "o")) else c
+    return out
 
 
 def analisar(frase):
@@ -196,6 +241,49 @@ def analisar(frase):
     if "___" in frase:
         lados = re.split("(_{3,})", frase)
         return "|".join(p if p[0] == "_" else analisar(p) for p in lados if p)
+    return "|".join(alinhar(s, le) + (f">{b}" if b and b != s else "") for s, le, b, _, _ in cortar(frase))
+
+
+# letras e unidades escritas em latim, como se dizem em japonês
+LETRAS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "えー びー しー でぃー いー えふ じー えいち あい じぇー けー える えむ えぬ おー ぴー きゅー あーる えす てぃー ゆー ぶい だぶりゅー えっくす わい ぜっと".split()))
+LATIM = {"cm": "せんち", "mm": "みり", "km": "きろ", "kg": "きろ", "m": "めーとる", "g": "ぐらむ", "%": "ぱーせんと", "％": "ぱーせんと", "℃": "ど", "Wi-Fi": "わいふぁい", "OK": "おーけー"}
+
+
+def pronuncia(frase, corte=None):
+    """O que a voz fala, palavra por palavra. O corte feito à mão manda onde é diferente do analisador."""
+    frase = re.sub("[①-⑳]", lambda m: f"{ord(m.group()) - 0x245F}、", re.sub("[【】]", "", frase.replace("___", "")).replace("○", "まる"))
+    fala, onde = [], 0
+    for s, le, _, _, pr in cortar(frase):
+        onde = frase.index(s, onde)
+        fala.append((onde, onde + len(s), hira(le or s), "".join(pr) or s))
+        onde += len(s)
+    if corte:
+        meus, onde = [], 0
+        for p in corte.replace("___", "").split("|"):
+            p = p.split(">")[0]
+            s = re.sub(r"\[[^\]]*\]|\{[^}]*\}", "", p)
+            le = hira(p[p.index("{") + 1:p.index("}")] if "{" in p else re.sub(f"[{KANJI}0-9０-９]+\\[([^\\]]*)\\]", r"\1", p))
+            fim = onde + len(s)
+            trecho = [x for x in fala if x[0] >= onde and x[1] <= fim]
+            # onde o corte diz o mesmo que o analisador, vale a pronúncia dele
+            if trecho and trecho[0][0] == onde and trecho[-1][1] == fim and "".join(x[2] for x in trecho) == le:
+                meus += trecho
+            elif s:
+                meus.append((onde, fim, le, {"は": "わ", "へ": "え", "を": "お"}.get(s) or falada(le)))
+            onde = fim
+        fala = meus
+    out = []
+    for _, _, _, pr in fala:
+        pr = hira(pr)
+        if re.fullmatch("[0-9０-９,，]+", pr) and valor(pr) is not None:
+            pr = falada(numero(valor(pr)))
+        elif pr in LATIM or re.fullmatch("[A-ZＡ-Ｚ]+", pr):
+            pr = LATIM.get(pr) or "".join(LETRAS[c] for c in unicodedata.normalize("NFKC", pr))
+        out.append(pr)
+    return " ".join(x for x in out if x.strip())
+
+
+def cortar(frase):
     # 1. números com contador têm leitura própria e formam uma palavra só
     fixos = {}
     for m in RE_CONT.finditer(frase):
@@ -203,14 +291,19 @@ def analisar(frase):
         if m.group(0) in ("十分", "一日") and not re.match("の[一二三四五六七八九]|[後前間]", frase[m.end():]):
             continue
         n, depois = valor(m.group(1)), frase[m.end():]
+        # 第3日曜日: o 日 é da palavra seguinte
+        if m.group(2) == "日" and depois.startswith("曜"):
+            continue
         if m.group(2) == "分" and re.match("の[0-9０-９一二三四五六七八九十]", depois):
             le = numero(n) + "ぶん"  # 三分の一
-        elif m.group(2) == "日" and n == 1 and not re.search("月の?$", frase[:m.start()]):
+        elif m.group(2) == "日" and n == 1 and not re.search("月の?$", frase[:m.start()]) and not re.match("の[夜朝昼午]", depois):
             le = "いちにち"  # 1日に6回; em 9月1日 e 今月の1日 é ついたち
         else:
             le = (m.group(0) != "十分" and TROCAS.get(m.group(0))) or contado(m.group(1), m.group(2))
         if le:
             fixos[m.start()] = (m.end(), le)
+    for m in RE_KANA.finditer(frase):
+        fixos.setdefault(m.start(), (m.end(), m.group()))
     itens, pos = [], 0
     # 3日休みたい: o analisador junta 日休; o contador acaba onde a conta diz (三日月 é uma palavra só e fica)
     cortes, cru = [], [(w.surface) for w in tagger(frase)]
@@ -223,11 +316,12 @@ def analisar(frase):
         ini = frase.index(w.surface, pos)
         pos = ini + len(w.surface)
         f = w.feature
-        itens.append([ini, w.surface, hira(f.kana or f.pron or ""), f.pos1, f.pos2 or "", f.orthBase or w.surface, f.cForm or "", f.lemma or ""])
+        itens.append([ini, w.surface, hira(f.kana or f.pron or ""), f.pos1, f.pos2 or "", f.orthBase or w.surface, f.cForm or "", f.lemma or "", hira(f.pron or f.kana or w.surface)])
     # 2. junta o que é uma palavra para quem estuda: 食べ+まし+た, 日本+語, お+茶, 友だち+たち
     out, i = [], 0
     while i < len(itens):
-        ini, s, le, p1, p2, base, cf, lema = itens[i]
+        ini, s, le, p1, p2, base, cf, lema, pr = itens[i]
+        dela = le
         inicio = ini == 0 or frase[ini - 1] in "。、？！「"
         junta = next((c for c in JUNTAS + (INICIAIS if inicio else ()) if frase.startswith(c, ini)), None)
         if junta:
@@ -235,7 +329,7 @@ def analisar(frase):
             while j < len(itens) and itens[j][0] + len(itens[j][1]) <= ini + len(junta):
                 j += 1
             if j > i + 1 and itens[j - 1][0] + len(itens[j - 1][1]) == ini + len(junta):
-                out.append([junta, junta, None, "接続詞"])
+                out.append([junta, junta, None, "接続詞", [falada(junta[:-1] + "わ" if junta.endswith("は") else junta)]])
                 i = j
                 continue
         if ini in fixos:
@@ -244,14 +338,14 @@ def analisar(frase):
             while j < len(itens) and itens[j][0] < fim:
                 j += 1
             if itens[j - 1][0] + len(itens[j - 1][1]) == fim:
-                out.append([frase[ini:fim], lf, None, "num"])
+                out.append([frase[ini:fim], lf, None, "num", [falada(lf)]])
                 i = j
                 continue
         # palavra composta que tem leitura fixa
         for n in (4, 3, 2):
             comp = "".join(x[1] for x in itens[i:i + n])
             if len(itens) >= i + n and comp in TROCAS:
-                out.append([comp, TROCAS[comp], None, p1])
+                out.append([comp, TROCAS[comp], None, p1, [falada(TROCAS[comp])]])
                 i += n
                 break
         else:
@@ -270,21 +364,30 @@ def analisar(frase):
             elif (not cf or cf == "*") and p1 != "接頭辞":
                 le = TROCAS.get(s, le)
             le = pelo_lugar(s, le, p1, base, frase, ini) or le
+            if le != dela:
+                pr = falada(le)
+            if re.fullmatch("[ぁ-ゖァ-ヶー]{2,}", s) and hira(s) != le and p1 != "助詞":
+                le, pr = hira(s), falada(hira(s))
+            if s in ("言う", "いう", "云う"):
+                pr = "ゆー"
             # 月曜日, 誕生日, 給料日: uma palavra só, e o 日 vira び
             if s == "日" and p1 == "名詞" and ant and ant[3] == "名詞" and re.search(f"[{KANJI}]$", ant[0]):
                 ant[0] += s
                 ant[1] += "び"
+                ant[4].append("び")
                 i += 1
                 continue
             # 一、二、三: contar em voz alta
             if re.fullmatch("[一二三四五六七八九十](?:、[一二三四五六七八九十])+", s):
                 for c in s:
-                    out.append([c, {"一": "いち", "二": "に", "三": "さん", "四": "し", "五": "ご", "六": "ろく", "七": "しち", "八": "はち", "九": "きゅう", "十": "じゅう"}.get(c, c), None, "名詞" if c != "、" else "補助記号"])
+                    out.append([c, {"一": "いち", "二": "に", "三": "さん", "四": "し", "五": "ご", "六": "ろく", "七": "しち", "八": "はち", "九": "きゅう", "十": "じゅう"}.get(c, c), None, "名詞" if c != "、" else "補助記号", [falada({"一": "いち", "二": "に", "三": "さん", "四": "し", "五": "ご", "六": "ろく", "七": "しち", "八": "はち", "九": "きゅう", "十": "じゅう"}.get(c, c))]])
                 i += 1
                 continue
             if p1 == "接頭辞" and i + 1 < len(itens):
                 prox = itens[i + 1]
-                out.append([s + prox[1], le + (TROCAS.get(prox[1], prox[2])), prox[5] if prox[5] != prox[1] else None, prox[3]])
+                if re.fullmatch("[0-9０-９]+", prox[1]):
+                    prox = [*prox[:2], numero(valor(prox[1])), *prox[3:8], falada(numero(valor(prox[1])))]
+                out.append([s + prox[1], le + (TROCAS.get(prox[1], prox[2])), prox[5] if prox[5] != prox[1] else None, prox[3], [pr, falada(TROCAS[prox[1]]) if prox[1] in TROCAS else prox[8]]])
                 i += 2
                 continue
             verbal = ant and ant[3] in ("動詞", "形容詞", "助動詞", "vb")
@@ -299,13 +402,17 @@ def analisar(frase):
                         or (p1 == "助詞" and s == "は" and ant[0] == "で" and ant[3] == "助動詞" and i + 1 < len(itens) and itens[i + 1][5] in ("ある", "ない", "無い"))):
                 ant[0] += s
                 ant[1] += le
+                ant[4].append(pr)
                 if p1 in ("助動詞", "助詞", "動詞", "形容詞"):
                     ant[3] = "vb"
             else:
-                out.append([s, le, base if base != s and p1 in ("動詞", "形容詞", "助動詞") else None, p1])
+                out.append([s, le, base if base != s and p1 in ("動詞", "形容詞", "助動詞") else None, p1, [pr]])
             i += 1
-    return "|".join(alinhar(s, le) + (f">{b}" if b and b != s else "") for s, le, b, _ in out)
+    return out
 
 
 if __name__ == "__main__":
-    print(json.dumps({t: analisar(t) for t in json.load(sys.stdin)}, ensure_ascii=False))
+    if "--voz" in sys.argv:
+        print(json.dumps([pronuncia(t, c) for t, c in json.load(sys.stdin)], ensure_ascii=False))
+    else:
+        print(json.dumps({t: analisar(t) for t in json.load(sys.stdin)}, ensure_ascii=False))

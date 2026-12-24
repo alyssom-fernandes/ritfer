@@ -1,0 +1,23 @@
+{
+  "lingua": "ja",
+  "nome": "Japonês",
+  "propria": "日本語",
+  "regiao": "Japão, fala padrão",
+  "escrita": "japonesa",
+  "vozSistema": ["ja-JP", "ja"],
+  "vozes": {
+    "jf_alpha": { "nome": "Alpha", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "jm_kumo": { "nome": "Kumo", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "jf_gongitsune": { "nome": "Gongitsune", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "jf_tebukuro": { "nome": "Tebukuro", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" }
+  },
+  "fontes": [
+    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
+    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
+    { "nome": "JMdict e KANJIDIC2, do Electronic Dictionary Research and Development Group", "url": "https://www.edrdg.org/edrdg/licence.html", "licenca": "CC BY-SA 4.0", "usa": "dicionário, leituras e conferência dos kanji", "versao": "dezembro de 2026" },
+    { "nome": "KanjiVG, de Ulrich Apel", "url": "https://kanjivg.tagaini.net", "licenca": "CC BY-SA 3.0", "usa": "a ordem e a forma dos traços; só os sinais usados, com curvas simplificadas", "versao": "r20260714" },
+    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
+    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
+    { "nome": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licenca": "Apache-2.0", "usa": "vozes" }
+  ]
+}
