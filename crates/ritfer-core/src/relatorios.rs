@@ -100,12 +100,13 @@ impl Nucleo {
                 *maduros_dia.entry(r.0 / dia_ms).or_default() += 1;
             }
         }
-        precoces.sort_by(|a, b| b.1.cmp(&a.1));
+        // empate se resolve pelo cartão: sem isto a lista trocava de ordem a cada visita ao Progresso
+        precoces.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
 
         // cartões-problema: muitos lapsos (sanguessugas) ou erro precoce, com a pergunta
         let leeches = pt.consultar(
             "select c.id, c.lapses, c.reps, n.flds, c.queue from cards c join notes n on n.id = c.nid
-             where c.lapses >= 4 order by c.lapses desc limit 20",
+             where c.lapses >= 4 order by c.lapses desc, c.id limit 20",
             json!([]),
         )?;
         let mut problemas: Vec<Value> = leeches
@@ -250,4 +251,39 @@ pub(crate) fn campo0(flds: &Value) -> String {
         None => t,
     };
     t.trim().chars().take(120).collect()
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    /// Empate não troca a ordem: a lista dos que mais escapam saía diferente a cada visita ao Progresso.
+    #[test]
+    fn os_que_escapam_saem_sempre_na_mesma_ordem() {
+        let pasta = std::env::temp_dir().join(format!("ritfer-teste-escapam-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&pasta);
+        std::fs::create_dir_all(pasta.join("colecao")).unwrap();
+        let mut n = Nucleo::novo(include_bytes!(env!("DESCRIPTORS_BIN"))).unwrap().com_pasta_dados(pasta.join("app"));
+        n.abrir(&pasta.join("colecao").join("collection.anki2")).unwrap();
+        for i in 0..12 {
+            n.atender(&json!({ "m": "nota_criar", "baralho": "Ordem", "frente": format!("pergunta {i}"), "verso": "resposta" })).unwrap();
+        }
+        // três "De novo" logo nas primeiras revisões de cada um: todos empatados
+        let agora = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64;
+        let ids: Vec<i64> = n.ponte.consultar("select id from cards order by id", json!([])).unwrap().iter().map(|l| l[0].as_i64().unwrap()).collect();
+        for (i, id) in ids.iter().enumerate() {
+            for k in 0..3 {
+                let quando = agora - 3 * 86_400_000 + i as i64 * 100 + k;
+                n.ponte
+                    .consultar("insert into revlog values (?1, ?2, -1, 1, 1, 1, 2500, 1000, 1)", json!([quando, id]))
+                    .unwrap();
+            }
+        }
+        for _ in 0..5 {
+            let r = n.relatorios().unwrap();
+            let ordem: Vec<i64> = r["problemas"].as_array().unwrap().iter().map(|p| p["card_id"].as_i64().unwrap()).collect();
+            assert_eq!(ordem, ids);
+        }
+        let _ = std::fs::remove_dir_all(&pasta);
+    }
 }
