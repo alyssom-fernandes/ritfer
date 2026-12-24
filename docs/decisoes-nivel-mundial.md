@@ -240,9 +240,9 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Voltar das opções de um baralho | diz para onde leva ("Cartões" ou o nome da matéria) | sempre "Matérias" | na página da língua havia dois "Matérias" que levavam a lugares diferentes | 54df24e |
 | Pergunta do objetivo | espera o Hoje estar na tela | aparecer assim que a tela abre | por um quadro ela ficava sozinha e depois era empurrada | 54df24e |
 | Da primeira abertura para o estudo | o cartão escolhido voa e cresce até o lugar dele | tela vazia e cartão entrando de novo | cinco quadros quase vazios em 25 por segundo | 807db13 |
-| Continuar nos exercícios | o cartão respondido sai pela esquerda e o próximo sobe, como no estudo | troca seca | o mesmo gesto em todo o app; quem sai é uma cópia, então o toque seguinte já vale | depois de 807db13 |
-| Último cartão da sessão | fica na mesa até a conta do fim chegar e sai como os outros | mesa vazia enquanto a conta é feita | com a conta atrasada de propósito eram 33 quadros vazios | depois de 807db13 |
-| Título novo da sequência | um cartão com o título de antes, que vira para o novo | uma linha de texto | é raro, e o pedido dá capricho dobrado a este momento; nesse dia ele toma o lugar da pergunta que volta amanhã | depois de 807db13 |
+| Continuar nos exercícios | o cartão respondido sai pela esquerda e o próximo sobe, como no estudo | troca seca | o mesmo gesto em todo o app; quem sai é uma cópia, então o toque seguinte já vale | 368c053 |
+| Último cartão da sessão | fica na mesa até a conta do fim chegar e sai como os outros | mesa vazia enquanto a conta é feita | com a conta atrasada de propósito eram 33 quadros vazios | 368c053 |
+| Título novo da sequência | um cartão com o título de antes, que vira para o novo | uma linha de texto | é raro, e o pedido dá capricho dobrado a este momento; nesse dia ele toma o lugar da pergunta que volta amanhã | 368c053 |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
 
 ### Testes mudados nesta parte, e por quê

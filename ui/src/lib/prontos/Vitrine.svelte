@@ -5,6 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { comVoo } from "../voo";
   import { achar, type Pronto } from "./prontos";
 
   let { lista, tem, jaTem = "Já está nas suas matérias", procura = "", sozinha = false, titulo, vazadas = false, onver }: {
@@ -23,6 +24,11 @@
     vazadas?: boolean;
     onver: (p: Pronto) => void;
   } = $props();
+  /** o cartão tocado cresce até o lugar dele na prévia */
+  function ver(p: Pronto, e: MouseEvent) {
+    const c = (e.currentTarget as HTMLElement).querySelector(".cartao"); c?.classList.add("escolhido");
+    void comVoo(() => { c?.classList.remove("escolhido"); onver(p); }, () => !!document.querySelector(".pronta .escolhido .frente"), "escolhendo").catch(() => {});
+  }
   const achadas = $derived(lista ? achar(lista, procura) : []);
   const mostradas = $derived(achadas.length ? achadas : (lista ?? []));
   /** a letra enche o cartão: "Na" se lê de longe, uma pergunta comprida cabe inteira e a palavra maior não se parte.
@@ -38,7 +44,7 @@
 <ul class="prontas" class:sozinha class:vazadas aria-labelledby={sozinha ? undefined : "t-prontas"} aria-label={sozinha ? "Matérias prontas" : undefined}>
   {#if !lista}{#each { length: 12 } as _, i (i)}<li class="espera" aria-hidden="true"><span class="cartao"></span><i></i><i></i></li>{/each}{/if}
   {#each mostradas as p (p.id)}
-    <li><button data-pronto={p.id} onclick={() => onver(p)}>
+    <li><button data-pronto={p.id} onclick={(e) => ver(p, e)}>
       <span class="cartao" class:figura={!!p.capa} aria-hidden="true"><span class="dentro" style:--l={p.capa ? null : letra(p.amostra.frente)}>{#if p.capa}<img src={p.capa} alt="" />{:else}{p.amostra.frente}{/if}</span></span>
       <span class="nome">{p.nome}</span>
       <small>{p.id in tem ? jaTem : `${p.cartoes.toLocaleString("pt-BR")} cartões`}</small>

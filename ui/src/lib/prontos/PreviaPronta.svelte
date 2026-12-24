@@ -34,7 +34,8 @@
 
 <div class="pronta">
   <div class="lado">
-    <div class="mesa">{#key `${i}${!!dados}`}<PalcoCartao {cartao} {revelado} cheio teto={46} pe={c.a ?? ""} ontocar={() => (revelado = true)} />{/key}</div>
+    <!-- a prévia que chega depois traz o mesmo primeiro cartão: ele não se monta de novo -->
+    <div class="mesa escolhido">{#key `${i}${cartao.frente}`}<PalcoCartao {cartao} {revelado} cheio teto={46} pe={c.a ?? ""} ontocar={() => (revelado = true)} />{/key}</div>
     <div class="mexe">
       <button class="v-elo" onclick={() => (revelado = !revelado)}>{revelado ? "Ver a pergunta" : "Ver a resposta"}</button>
       {#if cartoes.length > 1}<button class="v-elo" onclick={outro}>Outro cartão</button>{/if}
