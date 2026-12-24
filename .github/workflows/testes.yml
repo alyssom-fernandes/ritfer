@@ -176,7 +176,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: pronto
-      - run: tar xzf pronto.tgz && mkdir -p /tmp/fotos && cd ui && npm ci --silent && npx playwright-core install --with-deps ${{ matrix.motor }} > /dev/null
+      - run: tar xzf pronto.tgz && mkdir -p /tmp/fotos && cd ui && npm ci --silent
+      # uma vez a instalação ficou 45 min parada, sem erro: cada tentativa tem 5 min
+      - run: |
+          cd ui
+          for i in 1 2 3; do
+            timeout -k 10 300 npx playwright-core install --with-deps ${{ matrix.motor }} > /dev/null && exit 0
+            echo "a instalação do navegador parou (tentativa $i)"
+            sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true
+          done
+          exit 1
       - run: env ${{ matrix.parte.env }} bash ui/tools/ci.sh ${{ matrix.parte.modo }} ${{ matrix.parte.cmd }}
       - uses: actions/upload-artifact@v4
         if: always()

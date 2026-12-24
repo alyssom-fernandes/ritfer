@@ -24,5 +24,9 @@ const casos = {
   es: { "Son las 8.": undefined },
 };
 for (const [l, x] of Object.entries(casos)) for (const [t, e] of Object.entries(x)) quer(leituraDaVoz(l, t), e, `${l}: ${t}`);
+// a voz que lê a palavra escrita: só número, data e hora mudam
+for (const [t, e] of Object.entries({ "Frohe Weihnachten am Dienstagabend!": undefined, "Du sprichst mit der Chefin in der Altstadt.": undefined, "Um 7:45 Uhr am 14. Jänner.": "Um sieben Uhr fünfundvierzig am vierzehnten Jänner.", "Das Konzil hat 1414 begonnen.": "Das Konzil hat vierzehnhundertvierzehn begonnen.",
+  "Telefon 089 44 12 90": "Telefon null acht neun, vierundvierzig, zwölf, neunzig", "Rufen Sie sofort an: 112.": "Rufen Sie sofort an: eins, eins, zwei.", "Nadine aus der 9b?": "Nadine aus der neun B?",
+  "Ich bin 74 und habe 31 Jahre gewartet.": "Ich bin vierundsiebzig und habe einunddreißig Jahre gewartet.", "Ich wohne seit 2020 hier.": "Ich wohne seit zweitausendzwanzig hier." })) quer(leituraDaVoz("de", t, true), e, `de, escrita: ${t}`);
 console.log(`${certas} de ${certas + erradas} certas`);
 process.exit(erradas ? 1 : 0);

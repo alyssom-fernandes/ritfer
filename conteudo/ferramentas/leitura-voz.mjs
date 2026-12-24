@@ -52,10 +52,10 @@ function alemao(s) {
       return `${antes ? antes + " " : ""}${ordinalDe(+n, fim)} `;
     })
     // anos: neunzehnhundertvierundachtzig, e não eintausendneunhundert…
-    .replace(/(?<![\d.])1[1-9]\d\d(?![\d.]\d| Euro)/g, (n) => anoDe(+n))
-    // o h de Weihnacht é mudo; sprichst e streichst têm o ch macio
-    .replace(/(W|w)eihnacht(?!sessen)/g, "$1einacht").replace(/(?<=\p{L}ei|\p{L}i)chst(?!\p{L})/gu, "chßt");
+    .replace(/(?<![\d.])1[1-9]\d\d(?![\d.]\d| Euro)/g, (n) => anoDe(+n));
 }
+/** O que só o espeak lê errado: o h de Weihnacht é mudo; sprichst e streichst têm o ch macio. */
+const macios = (s) => s.replace(/(W|w)eihnacht(?!sessen)/g, "$1einacht").replace(/(?<=\p{L}ei|\p{L}i)chst(?!\p{L})/gu, "chßt");
 /** A emenda das compostas mais comuns: sem ela a voz lê "Haupt-s-tadt" e "Dienstagab-end". */
 const emendas = (s) => s
   .replace(/(?<=\p{L}{3})(stadt|straßen?|steige?s?|stiefel|schmerzen)(?!\p{L})/gu, (w) => "-" + w[0].toUpperCase() + w.slice(1))
@@ -71,10 +71,20 @@ function frances(s) {
     .replace(/(Q|q)uatre-vingt-(?=\p{L})/gu, "$1uatre-vin-");
 }
 
+/** Todo algarismo por extenso, para a voz que lê a palavra escrita; telefone vai em pares, e o prefixo, número a número. */
+function algarismosDe(s) {
+  const um = (n) => (n[0] === "0" ? [...n].map((c) => UN[+c]).join(" ") : numeroDe(+n));
+  return s
+    .replace(/\d+(?: \d+)+/g, (n) => n.split(" ").map(um).join(", "))
+    .replace(/(?<=: )112(?!\d)/g, "eins, eins, zwei")
+    .replace(/(?<![\d.,])(\d{1,4})([a-z]?)(?![\d]|[.,:]\d)/g, (_, n, letra) => um(n) + (letra ? " " + letra.toUpperCase() : ""));
+}
 const REGRAS = { de: alemao, fr: frances };
-export function leituraDaVoz(lingua, texto) {
+/** `escrita`: a voz lê a palavra escrita, e não os fonemas do espeak (Pocket): só número, data e hora mudam. */
+export function leituraDaVoz(lingua, texto, escrita = false) {
   const r = REGRAS[lingua];
+  if (escrita) { const lido = r ? r(texto) : texto, novo = lingua === "de" ? algarismosDe(lido) : lido; return novo === texto ? undefined : novo; }
   // a tabela vem antes das emendas: ela conhece as palavras inteiras
-  const lido = porTabela(lingua, r ? r(texto) : texto), novo = lingua === "de" ? emendas(lido) : lido;
+  const lido = porTabela(lingua, r ? r(texto) : texto), novo = lingua === "de" ? emendas(macios(lido)) : lido;
   return novo === texto ? undefined : novo;
 }
