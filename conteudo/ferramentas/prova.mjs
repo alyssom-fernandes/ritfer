@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { conferir, ler } from "./conferir.mjs";
-import { conteudoDoPacote } from "./montar-lingua.mjs";
+import { comPares, conteudoDoPacote } from "./montar-lingua.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const pasta = resolve(process.argv[2] ?? join(RAIZ, "ui", "public", "pacotes"));
@@ -40,7 +40,7 @@ for (const x of lista) {
   const d = ler(l);
   const { erros } = conferir(d);
   certo(!erros.length, `${l}: ${erros.length} erros no conteúdo (${erros[0]})`);
-  const pronto = conteudoDoPacote(l, d);
+  const pronto = conteudoDoPacote(l, comPares(l, d));
   for (const nome of ["textos", "livres", "pratica"]) if (nome !== "livres" || pronto.livres.length) certo(JSON.stringify(abre(nome)) === JSON.stringify(pronto[nome]), `${l}: ${nome} mudou em conteudo/${l} e o pacote não foi montado de novo`);
   // ---- o texto
   const anda = (v, k, onde) => {
@@ -62,12 +62,17 @@ for (const x of lista) {
   certo(comPt >= 15000, `${l}: ${comPt} palavras com português`);
   certo(comPt === m.contagens.palavras, `${l}: o manifesto diz ${m.contagens.palavras} palavras, são ${comPt}`);
   // letra solta fica fora do dicionário de propósito (era "m: frade"), então não entra na conta
-  const semNada = fr.slice(0, 2000).filter((w) => [...w].length > 1 && ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
+  // "peter: -" na revisão é decisão (nome de gente não vira cartão), não buraco
+  const revisao = join(RAIZ, "conteudo", l, "revisao.txt"), fora = new Set(existsSync(revisao) ? readFileSync(revisao, "utf8").split(/\r?\n/).filter((x) => x.endsWith(": -")).map((x) => x.slice(0, -3)) : []);
+  const semNada = fr.slice(0, 2000).filter((w) => [...w].length > 1 && !fora.has(w) && ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
   // nome de gente e de lugar, sigla e palavra inglesa da internet não têm verbete em português
   certo(semNada.length <= 32, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
   // ---- item da prática com fala e sem a chave do som ficaria mudo no app
   const comSom = abre("pratica"), mudos = [...["transformar", "corrigir", "natural"].flatMap((k) => comSom.sistema[k]), ...comSom.perguntas, ...comSom.ditado, ...comSom.contrastes.flatMap((x) => x.itens), ...comSom.dialogos.flatMap((x) => x.falas)].filter((x) => !x.a);
   certo(!mudos.length, `${l}: ${mudos.length} itens da prática sem a chave do som (ex.: ${JSON.stringify(mudos[0])?.slice(0, 80)})`);
+  let pares = 0;
+  // ---- par de sons: numa mesma voz, as duas palavras têm som; e em mais de uma voz, para o ouvido não aprender só uma
+  for (const p of [comSom.proprios ?? []].flat().filter((x) => x.motor === "pares" || x.itens?.some((y) => y.sons))) for (const g of p.itens) if (g.sons) for (const [a, b] of g.pares) { const q = g.sons[a].filter((x, i) => x && g.sons[b][i]).length; certo(q >= 2, `${l}: ${a} × ${b} com ${q} vozes`); pares++; }
   // ---- o som
   const ix = abre("falas");
   for (const f of pronto.falas) {
@@ -79,7 +84,7 @@ for (const x of lista) {
   // ---- a origem
   certo(m.fontes.length > 0 && m.fontes.every((f) => f.nome && f.url && f.licenca && f.usa), `${l}: fonte sem nome, endereço, licença ou uso`);
   certo(!m.fontes.some((f) => /\bNC\b|não comercial/i.test(f.licenca)), `${l}: licença não comercial`);
-  console.log(`${l}: ${m.contagens.textos} textos, ${m.contagens.palavras} palavras, ${Object.keys(ix.f).length} falas, versão ${m.versao}`);
+  console.log(`${l}: ${m.contagens.textos} textos, ${pares} pares de sons, ${m.contagens.palavras} palavras, ${Object.keys(ix.f).length} falas, versão ${m.versao}`);
 }
 console.log(ruins ? `${ruins} de ${n} conferências com erro` : `pacotes: ${n} conferências, tudo certo (${lista.map((x) => x.lingua).join(", ") || "nenhuma língua"})`);
 process.exit(ruins ? 1 : 0);

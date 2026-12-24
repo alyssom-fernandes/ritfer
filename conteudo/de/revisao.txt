@@ -103,7 +103,7 @@ alter: s idade, velhice | s cara, velho
 gegenüber: prep em frente a, perante | adv em frente
 kind: s criança, filho, filha
 rund: adj redondo | adv cerca de, aproximadamente
-spd: -
+spd: np SPD, partido social-democrata
 eltern: s pais
 gott: s deus, Deus
 los: interj vamos, bora | adv solto | s sorte, destino
@@ -138,7 +138,7 @@ wert: adj digno, que vale | s valor
 freunde: s amigos
 ziemlich: adv bastante, razoavelmente
 dadurch: adv com isso, dessa forma
-afd: -
+afd: np AfD, partido de extrema direita
 aufgrund: prep devido a, por causa de
 klasse: adj ótimo, sensacional | s classe, turma
 ok: adj certo, tudo bem | adv certo, tudo bem | interj ok, certo
@@ -148,7 +148,7 @@ stimmt: v está certo, confere | interj verdade, exato
 tagen: v reunir-se, deliberar, amanhecer
 zudem: adv além disso
 außer: prep exceto, além de, fora de | conj exceto, a não ser que
-cdu: -
+cdu: np CDU, partido conservador
 gern: adv com prazer, de bom grado
 meist: adv na maioria das vezes, geralmente
 märz: s março
@@ -353,7 +353,7 @@ sterben: v morrer
 tolle: -
 abschluss: s conclusão, encerramento, formatura
 aufgenommen: v gravado, registrado, recebido
-csu: -
+csu: np CSU, partido conservador da Baviera
 ding: s coisa, objeto
 friedrich: -
 getroffen: v encontrado, atingido, conhecido
@@ -368,7 +368,7 @@ leisten: v realizar, prestar, conseguir
 rücken: s costas | v mover, deslocar
 aussehen: s aparência, aspecto | v parecer, ter aparência
 entschieden: adj decidido, resoluto | adv definitivamente
-fdp: -
+fdp: np FDP, partido liberal
 fort: adv longe, embora
 franz: -
 gehalten: v segurado, mantido, considerado
@@ -3142,3 +3142,15 @@ cruiser: s cruzador
 petit: -
 mehrwertsteuer: s imposto sobre vendas
 umsatzsteuer: s imposto sobre vendas
+dr: s doutor, doutora
+km: s quilômetro
+kg: s quilo
+cm: s centímetro
+mm: s milímetro
+st: adj santo, são
+z.b: adv por exemplo
+co: s companhia
+hey: interj ei, oi
+min: s minuto
+abs: s parágrafo
+john: np John

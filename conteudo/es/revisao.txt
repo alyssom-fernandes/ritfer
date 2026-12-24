@@ -1665,3 +1665,84 @@ ele: -
 erre: -
 divine: -
 att: -
+hecho: adj feito | s fato
+hacia: prep em direção a, para, por volta de
+matrimonio: s casamento, casal
+duro: adj duro, difícil, rígido
+planta: s planta, andar
+acaso: adv por acaso, talvez | s acaso
+villa: s vila, casa de campo, favela
+cuesta: s ladeira, subida
+tenia: s tênia, solitária
+dejado: adj desleixado
+asistencia: s presença, assistência, comparecimento
+asimismo: adv da mesma forma, também
+trato: s trato, acordo, tratamento
+oh: interj oh, ah
+culo: s bunda, cu
+actualidad: s atualidade
+declaración: s declaração, depoimento
+frío: adj frio, gelado | s frio
+demanda: s demanda, processo judicial, procura
+mínimo: adj mínimo | s mínimo
+corto: adj curto, breve | s curta-metragem
+llamado: adj chamado | s chamado
+marco: s moldura, marco
+doble: adj duplo, dobrado | s dobro, dublê
+lenguaje: s linguagem
+siglo: s século
+hermano: s irmão
+noticia: s notícia
+mío: pron meu, minha
+extremo: adj extremo | s extremo
+desconocido: adj desconhecido | s desconhecido
+ayer: adv ontem
+regreso: s volta, retorno
+radio: s rádio, raio
+alguno: det algum | pron algum
+cumplir: v cumprir, fazer, completar
+interés: s interesse, juros
+suma: s soma, quantia
+polvo: s pó, poeira
+cariño: s carinho, querido
+haz: s feixe, face
+vosotros: pron vocês
+efectivo: adj eficaz, efetivo | s dinheiro vivo
+oído: s ouvido
+encuesta: s pesquisa de opinião, enquete
+techo: s teto, telhado
+tuya: pron tua, sua
+bola: s bola
+loca: s louca | adj louca
+rendimiento: s rendimento, desempenho
+sueldo: s salário
+calderón: np Calderón
+enamorado: adj apaixonado | s apaixonado
+estimado: adj prezado, querido
+hierro: s ferro
+fortuna: s fortuna, sorte
+pagado: adj pago
+partida: s partida
+prácticamente: adv praticamente
+ponerse: v ficar, pôr, vestir
+hacerse: v tornar-se, ficar, fazer-se
+expresar: v expressar
+gil: adj bobo, otário
+vuelto: s troco | adj voltado, virado
+huelga: s greve
+esposa: s esposa
+puro: adj puro | s charuto
+pared: s parede
+quitar: v tirar, remover
+investigador: s pesquisador, investigador
+himno: s hino
+tela: s tecido, pano
+beber: v beber
+felicidades: interj parabéns
+renta: s renda, aluguel
+sufrimiento: s sofrimento
+sierra: s serra
+romero: s alecrim
+cura: s padre, cura
+paro: s greve, desemprego
+marido: s marido

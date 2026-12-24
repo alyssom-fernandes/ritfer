@@ -53,7 +53,7 @@ export function falar(d) {
   return porFalas(d, (t, corte, mao) => onde.get(nome(t, corte, mao)));
 }
 /** pares-fora.json: { palavra: [vozes] } em que a palavra soa como a outra do par (medido pelo sotaque.py). */
-const comPares = (lingua, d) => { const a = join(RAIZ, "conteudo", lingua, "pares-fora.json"); return existsSync(a) ? { ...d, paresFora: JSON.parse(readFileSync(a, "utf8")) } : d; };
+export const comPares = (lingua, d) => { const a = join(RAIZ, "conteudo", lingua, "pares-fora.json"); return existsSync(a) ? { ...d, paresFora: JSON.parse(readFileSync(a, "utf8")) } : d; };
 const KANA = (t) => t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 /** `lida(texto, corte, à mão)`: a leitura para a voz, no japonês */
 function porFalas(d, lida) {
