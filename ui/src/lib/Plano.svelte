@@ -81,8 +81,8 @@
 
 <style>
   .intro { margin: 0 0 14px; color: var(--grafite); }
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 4px; margin: 10px 0; border-radius: 15px; background: var(--superficie-2); }
-  .seg button { min-height: 44px; padding: 4px 1px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font-weight: 620; line-height: 1.2; cursor: pointer; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 2px; /* cinco prazos numa linha a 320 px, com qualquer letra */ font-size: min(1rem, 4.2vw); padding: 4px; margin: 10px 0; border-radius: 15px; background: var(--superficie-2); }
+  .seg button { min-height: 44px; padding: 4px 1px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font: inherit; font-weight: 620; white-space: nowrap; line-height: 1.2; cursor: pointer; }
   .seg [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   .livre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 0; font-weight: 620; }
   .livre input { width: 96px; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1.0625rem; font-weight: 650; }
