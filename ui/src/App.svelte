@@ -755,6 +755,8 @@
   .acoes-topo button.ativo { color: var(--tinta); }
   .de-volta { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -10px; padding: 0 12px 0 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .acoes-topo button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
+  /* a partir daqui o Hoje usa a janela toda: as duas barras acompanham a margem dele, em todas as áreas, para não andarem de uma para outra */
+  @media (min-width: 60em) { .topo, .abas-celular { --coluna: calc(100% - 2 * (clamp(32px, 3.6vw, 56px) - 22px)); } }
   .topo-simples { padding: calc(20px + env(safe-area-inset-top)) 22px 0; color: var(--tinta); }
   .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(92vw, 34rem); min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--campo); border-radius: 12px; background: var(--folha); color: var(--tinta); font: inherit; font-size: 0.9375rem; cursor: pointer; }
 

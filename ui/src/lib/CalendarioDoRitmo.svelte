@@ -116,8 +116,8 @@
     foco = i < celulas.length ? i : null;
   }
   // os rótulos ficam em 11 px de tela (vezes a letra do aparelho), qualquer que seja a largura da grade
-  /** com poucas semanas, o quadrado não cresce além do que tem no ano inteiro */
-  const cheio = $derived((ESQ + semanas * PASSO) * 1.25);
+  /** com poucas semanas, o quadrado não cresce além do que tem no ano inteiro; com meses de história, a grade enche a página */
+  const cheio = $derived((ESQ + semanas * PASSO) * (semanas >= 30 ? 1.9 : 1.25));
   const escala = $derived((ESQ + semanas * PASSO) / Math.max(1, Math.min(largura, cheio)));
 </script>
 

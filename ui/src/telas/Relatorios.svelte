@@ -713,8 +713,9 @@
     .colunas { max-width: 1320px; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); grid-template-rows: auto auto 1fr; gap: 48px clamp(40px, 5vw, 80px); align-items: start; }
     .progresso header { grid-area: 1 / 1; margin: 0; }
     .um { grid-area: 2 / 1; gap: 48px; }
-    .dois { grid-area: 1 / 2 / 4 / 3; gap: 48px; padding-top: 6px; }
-    .tres { grid-area: 3 / 1; }
+    .dois { grid-area: 1 / 2 / 3 / 3; gap: 48px; padding-top: 6px; }
+    /* o ano inteiro cabe nas duas colunas: só na da esquerda, sobrava um vazio à direita dele */
+    .tres { grid-area: 3 / 1 / 4 / 3; }
     /* quem ainda não tem o que rever nem exercício: o ano sobe para a direita */
     .colunas:not(:has(.dois)) .tres { grid-area: 1 / 2 / 4 / 3; padding-top: 6px; }
     .secoes { --lista: clamp(300px, 24vw, 380px); position: relative; margin-top: 22px; max-width: none; }

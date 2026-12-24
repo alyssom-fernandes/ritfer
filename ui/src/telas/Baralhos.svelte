@@ -1349,9 +1349,9 @@
   @media (min-width: 68.75em) {
     /* a lista à esquerda, o que cria e traz cartões à direita */
     .baralhos { display: grid; grid-template-columns: minmax(0, 700px) 280px; gap: 0 60px; align-items: start; }
-    .baralhos.raiz { max-width: 1520px; grid-template-columns: minmax(0, 1fr) 280px; }
+    .baralhos.raiz { max-width: 2200px; grid-template-columns: minmax(0, 1fr) 280px; }
     /* a galeria: cada matéria é um cartão com o nome grande; sem nada para hoje, vazado */
-    .raiz .arvore { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 20px; }
+    .raiz .arvore { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(250px, 14vw, 360px), 1fr)); gap: 20px; }
     .raiz .arvore li { border: 0; }
     .raiz .baralho { position: relative; align-self: stretch; align-items: stretch; min-height: 188px; padding: 20px 44px 18px 22px; overflow: hidden; border-radius: 16px; background: var(--frente); color: var(--frente-texto); transition: transform var(--d-toque, 90ms) var(--mola); }
     .raiz .baralho::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 26px; background: var(--dobra); clip-path: polygon(48% 0, 100% 0, 100% 100%, 76% 100%); transition: transform var(--d-rapida) var(--mola); transform-origin: 100% 50%; }

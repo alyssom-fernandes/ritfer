@@ -732,6 +732,9 @@
   .corpo.sem-marcas :global(.palavra) { text-decoration: none; }
   .corpo :global(.palavra.separada) { box-shadow: 0 0 0 2px var(--ritmo); }
   .corpo :global(.palavra.atual) { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 0 0 4px var(--marca); text-decoration: none; }
+  /* com a leitura em cima, a caixa acaba mais cedo: não cobre a leitura da linha de baixo */
+  .corpo :global(.lida .palavra.atual) { position: relative; isolation: isolate; background: none; box-shadow: none; }
+  .corpo :global(.lida .palavra.atual)::before { content: ""; position: absolute; inset: -5px -3px 0.2em; z-index: -1; border-radius: 6px; background: var(--marca); }
   @media (hover: hover) { .corpo :global(.palavra:hover:not(.atual)) { background: var(--superficie-2); } }
   /* no toque, a área da palavra cresce sem mudar o texto; na horizontal só 2 px, para não cobrir a
      palavra do lado (o espaço entre as duas fica com o tocarPerto) */

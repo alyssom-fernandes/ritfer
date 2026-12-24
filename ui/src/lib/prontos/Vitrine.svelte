@@ -69,7 +69,7 @@
   @media (hover: hover) { button:hover .cartao::after { transform: scaleX(1.5); } }
   .sozinha { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 22px 14px; margin: 0; padding: 4px 0 0; overflow: visible; }
   @media (min-width: 45em) {
-    .prontas { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 22px 18px; margin: 0; padding: 12px 0 0; overflow: visible; }
+    .prontas { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 9vw, 220px), 1fr)); gap: 22px 18px; margin: 0; padding: 12px 0 0; overflow: visible; }
     .cartao { height: 132px; }
     /* sozinhas na folha, enchem a altura dela: quatro por fila, e os cartões dividem o que houver */
     .sozinha { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); min-height: 100%; gap: 20px 18px; padding: 4px 0 0; }

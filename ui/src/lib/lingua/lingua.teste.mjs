@@ -33,6 +33,9 @@ igual("grupos não perdem nada", gr("de", "Er sagt: „Komm!“ Und\ndann?").joi
 igual("ja vão entre kana", vaos(lerCorte("は|私[わたし]|は")), [[[0, 0]], [[0, 0]], [[0, 0]]]);
 igual("ja vão entre kanji", vaos(lerCorte("今日[きょう]|私[わたし]|は|志[こころざし]|を")), [[[0, 0]], [[0.25, 0]], [[0, 0]], [[0.5, 0.5]], [[0, 0]]]);
 igual("ja vão dentro da palavra", vaos(lerCorte("承[うけたまわ]ります")), [[[0.75, 0.5], [0, 0]]]);
+igual("ja vão junto da pontuação", vaos(lerCorte("承[うけたまわ]|。")), [[[0.75, 0]], [[0, 0]]]);
+igual("ja vão com pontuação no meio", vaos(lerCorte("承[うけたまわ]|、|承[うけたまわ]")), [[[0.75, 0.3]], [[0, 0]], [[0.3, 0.75]]]);
+igual("ja letra e número soltos não são palavra", lerCorte("M|302|OK|3階[さんがい]").map((t) => t.palavra), [false, false, true, true]);
 igual("ja vão com número", vaos(lerCorte("10日[とおか]|に")), [[[0, 0]], [[0, 0]]]);
 
 // ---- números
