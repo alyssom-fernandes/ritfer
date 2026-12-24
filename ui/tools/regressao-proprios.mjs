@@ -49,9 +49,11 @@ async function abrir(w, h, q, tema, parado = false) {
   await cx?.close();
   cx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS ? 2 : 1, colorScheme: tema === "escuro" ? "dark" : "light", reducedMotion: parado ? "reduce" : "no-preference" }) });
   p = await cx.newPage();
+  // esta página é só o exercício: o núcleo, a quem o app pergunta a que horas vira o dia, responde vazio
+  await p.route(/\/ritfer$/, (r) => r.fulfill({ json: {} }));
   // a palavra como se escreve: sem a leitura que o japonês põe em cima dela (kana ou letras latinas)
   await p.addInitScript(() => { window.escrita = (x) => { const c = (x.querySelector(".tl") ?? x).cloneNode(true); c.querySelectorAll(".leitura").forEach((y) => y.remove()); return c.textContent.trim(); }; });
-  p.on("pageerror", (e) => erros.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") erros.push(m.text()); });
+  p.on("pageerror", (e) => erros.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") erros.push(`${m.text()} ${m.location().url ?? ""}`); });
   await p.goto(`${BASE}?${q}${tema ? `&tema=${tema}` : ""}`, { waitUntil: "load" });
   await p.locator(".v-ex").waitFor({ timeout: 60000 });
   await p.evaluate(() => document.fonts.ready);

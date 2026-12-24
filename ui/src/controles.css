@@ -272,6 +272,8 @@ button.v-fala { cursor: pointer; }
   .mesa .pe > .v-grava-rotulo { margin: 0; justify-self: start; text-align: left; }
   /* com o aviso de sem som ocupando o alto, o rótulo do microfone já diz o que fazer */
   .v-ex:has(> .sem-som) .mesa:has(.v-grava) .px-como { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .v-ex:has(> .sem-som) .mesa .pe > .v-grava { width: 50px; height: 50px; }
+  .v-ex:has(> .sem-som) .mesa .pe:has(> .v-grava) { row-gap: 7px; }
   .v-ex .cartao .v-traducao { font-size: 0.9375rem; line-height: 1.32; }
 }
 /* vazio: uma peça grande, vazada como tudo que falta fazer, uma frase e uma ação */

@@ -252,6 +252,8 @@ for (const [w, h] of LARGURAS) {
     for (const x of await medir(true)) return x;
     await p.evaluate(() => { const v = (window.__visto = []); (function olha() { const f = document.querySelector(".faixa"), s = f && getComputedStyle(f); if (f && s.display !== "none" && s.visibility === "visible") v.push(f.innerText.replace(/\s+/g, " ")); if (!document.querySelector(".v-ex .cartao")) requestAnimationFrame(olha); })(); });
     if (celular) await clicar(p.locator(".comecar")); else await p.keyboard.press("Enter");
+    // japonês, primeira vez: a pergunta das letras vem antes da lição
+    if (L === "ja") await clicar(p.getByRole("button", { name: /^Ainda não/ }));
     await p.waitForSelector(".v-ex .cartao"); const visto = await p.evaluate(() => window.__visto);
     if (visto.length) return `antes da lição, ${visto.length} quadros com "${visto[0]}"`;
     // fechada a lição, a volta é ao Hoje, que diz onde ela parou

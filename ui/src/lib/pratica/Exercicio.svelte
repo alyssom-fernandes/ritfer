@@ -151,7 +151,7 @@
     .trilho { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 60px; right: 104px; min-height: 44px; padding: 0; }
     .pecas { gap: 4px; }
     .corpo-ex:has(> :global(.mesa)) { padding-top: 8px; }
-    .sem-som { margin-top: 6px; padding: 6px 14px 0; font-size: 0.9375rem; line-height: 1.3; }
+    .sem-som { margin-top: 6px; padding: 3px 14px 0; font-size: 0.9375rem; line-height: 1.3; }
     .sem-som.curto { margin-top: 2px; padding-block: 0; }
   }
   /* no computador, a tela inteira é do exercício: o topo vai de ponta a ponta, com o andamento à direita */
