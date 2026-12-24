@@ -47,8 +47,11 @@ export function completar(f, o) {
 const ESTRANHA = {
   en: /[ãõçâêôàèìòùäëöáíóúñ]/i, es: /[ãõçâêôàèìòùäëïö]/i, fr: /[ãõáíóúñìò]/i, de: /[ãõçáíóúâêôàèñ]/i,
 };
+// o acervo é o alemão da Alemanha: a grafia suíça ("dreissig") ensina errado e muda a chave do áudio
+const SUICA = /(?<!\p{L})(heiss|dreissig|gross|grösse|grösst|strasse|fuss|füsse|gruss|grüss|weiss|ausser|äusser|draussen|süss|schliess|fliess|spass|regelmässig|massnahme|begrüss|einigermassen)\p{L}*/giu;
 export function letrasEstranhas(lingua, t) {
   if (lingua === "ja") return [];
+  if (lingua === "de" && /ss/.test(t)) { const s = t.match(SUICA); if (s) return s; }
   const re = ESTRANHA[lingua];
   return re ? (t.match(/\p{L}+/gu) ?? []).filter((w) => re.test(w) && !/^\p{Lu}/u.test(w)) : [];
 }

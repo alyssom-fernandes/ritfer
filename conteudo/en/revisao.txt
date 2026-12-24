@@ -209,3 +209,431 @@ die: v morrer | s dado
 career: s carreira
 christ: np Cristo
 anti: prep contra
+bitch: s vadia, cadela | v reclamar
+boss: s chefe, patrão
+fellow: s companheiro, sujeito | adj colega
+managed: -
+map: s mapa | v mapear
+concerned: adj preocupado, envolvido
+yours: pron seu, sua, teu
+henry: -
+martin: -
+adam: -
+lewis: -
+luke: -
+ford: -
+bay: s baía | v latir
+port: s porto, porta
+shoot: v atirar, disparar, filmar | s broto
+stress: s estresse, tensão, ênfase | v estressar, enfatizar
+clothes: s roupas, roupa
+electric: adj elétrico
+wake: v acordar, despertar | s velório
+billion: num bilhão
+proper: adj adequado, apropriado, próprio
+upper: adj superior, de cima
+toward: prep em direção a, para
+ancient: adj antigo
+dick: s pau, babaca
+afraid: adj com medo, assustado
+spending: s gastos, gasto
+debt: s dívida
+debut: s estreia | v estrear
+planned: adj planejado
+connected: adj conectado, ligado
+girlfriend: s namorada
+boyfriend: s namorado
+hero: s herói, heroína
+shopping: s compras
+stuck: adj preso, emperrado
+sugar: s açúcar
+suggested: adj sugerido, recomendado
+supported: -
+noticed: -
+voted: -
+voting: s votação, voto
+accepted: adj aceito
+appropriate: adj apropriado, adequado
+shoes: -
+heads: -
+clubs: -
+balls: -
+faster: -
+sat: -
+spoke: v falar | s raio
+lying: v mentir, deitar | adj deitado
+dying: v morrer | adj moribundo
+testing: s teste, testes
+passing: s passagem, morte | adj passageiro
+pack: v embalar, fazer as malas | s pacote, matilha, bando
+leg: s perna, etapa
+laugh: v rir | s risada, riso
+journey: s viagem, jornada
+strike: s greve, golpe | v bater, atingir, impressionar
+friendly: adj simpático, amigável
+lay: v pôr, colocar, deitar
+pure: adj puro
+bird: s pássaro, ave
+taxes: s impostos
+novel: s romance | adj novo, original
+revenue: s receita, renda
+medium: s meio | adj médio
+laughing: -
+instance: s exemplo, caso
+nick: s corte pequeno | v furtar
+careful: adj cuidadoso, cauteloso
+cry: v chorar, gritar | s choro, grito
+saving: s economia
+savings: s economias, poupança
+afford: v ter dinheiro para, permitir-se
+achieve: v conseguir, alcançar, atingir
+accurate: adj preciso, exato
+bottle: s garrafa, mamadeira
+bunch: s monte, cacho, molho
+cheese: s queijo
+random: adj aleatório
+rent: s aluguel | v alugar
+em: -
+en: -
+el: -
+don: -
+fruit: s fruta, fruto
+parent: s pai ou mãe
+parents: s pais
+programme: s programa
+tank: s tanque
+ultimately: adv no fim, em última análise
+unlike: prep diferente de, ao contrário de
+assets: s bens, ativos
+counter: s balcão, contador | v rebater | adv contra
+hopefully: adv tomara
+latter: adj último, segundo
+sleeping: adj adormecido, dormindo | s sono
+suppose: v supor, achar
+amazon: np Amazônia, Amazon
+attend: v comparecer, frequentar, assistir
+concert: s show, concerto
+advertising: s publicidade, propaganda
+heavily: adv muito, intensamente
+hide: v esconder, esconder-se | s couro, pele
+significantly: adv significativamente
+invited: adj convidado
+broad: adj largo, amplo
+hidden: adj escondido, oculto
+raw: adj cru, bruto
+suffering: s sofrimento
+attached: adj preso, anexo, apegado
+principal: adj principal | s diretor de escola
+shipping: s envio, frete, remessa
+smoking: s fumo, tabagismo
+semi: s carreta, semifinal
+swear: v jurar, xingar
+trend: s tendência, moda
+aged: adj de idade, idoso
+entitled: adj com direito, intitulado
+conduct: v conduzir, realizar | s conduta
+rid: adj livre
+zealand: -
+appointment: s consulta, compromisso, nomeação
+barely: adv mal, quase não
+settlement: s acordo, assentamento, povoado
+surrounding: adj ao redor, vizinho
+wanting: -
+latin: adj latino | s latim | np latim
+korean: adj coreano | s coreano
+spanish: adj espanhol | s espanhol, espanhóis
+japanese: adj japonês | s japonês, japoneses
+chinese: adj chinês | s chinês, chineses
+british: adj britânico | s britânicos
+rough: adj áspero, difícil, aproximado
+trick: s truque, pegadinha | v enganar
+membership: s filiação, associação
+occur: v ocorrer, acontecer
+argue: v discutir, argumentar, brigar
+founder: s fundador
+silent: adj silencioso, calado, mudo
+enforcement: s aplicação, cumprimento
+rating: s avaliação, classificação
+rice: s arroz
+select: v selecionar, escolher
+elsewhere: adv em outro lugar
+flash: s flash, lampejo, clarão | v piscar
+gross: adj bruto, nojento
+cloud: s nuvem
+jersey: s camisa, malha
+pa: s pai, papai
+pointed: adj pontudo
+swimming: s natação
+thick: adj grosso, espesso, denso
+affect: v afetar
+prize: s prêmio
+upset: adj chateado, aborrecido | v chatear, perturbar
+quarter: s quarto, trimestre, bairro
+fly: v voar | s mosca
+arm: s braço, arma | v armar
+mail: s correio, correspondência, e-mail
+unable: adj incapaz
+stadium: s estádio
+row: s fila, fileira | v remar
+minor: adj menor, pequeno | s menor de idade
+crash: v bater, colidir, travar | s batida, colisão, queda
+retail: s varejo
+plot: s enredo, trama
+deserve: v merecer
+mess: s bagunça, confusão
+lane: s faixa, pista
+harm: s mal, dano | v prejudicar, ferir
+gay: adj gay | s gay
+hit: v bater, atingir, acertar | s sucesso, golpe
+le: -
+bath: s banho, banheira
+chase: v perseguir, correr atrás | s perseguição
+kelly: -
+passion: s paixão
+rank: s posto, posição | v classificar
+wage: s salário, ordenado
+blocks: -
+clock: s relógio
+ear: s orelha, ouvido
+ny: -
+label: s rótulo, etiqueta | v rotular
+naked: adj nu, pelado
+pitch: s arremesso, tom, apresentação | v arremessar, propor
+plain: adj simples, liso, claro | s planície
+rear: adj traseiro | s traseira | v criar
+wire: s fio, arame
+assist: v ajudar, auxiliar
+cops: -
+dutch: adj holandês | s holandês, holandeses
+turkish: adj turco | s turco
+egyptian: adj egípcio | s egípcio
+swedish: adj sueco | s sueco
+judges: -
+odd: adj estranho, ímpar
+suck: v chupar, ser péssimo
+sucks: -
+trash: s lixo
+walker: -
+bureau: s agência, departamento, escritório
+crack: v rachar, quebrar | s rachadura, fenda
+deck: s baralho, convés
+memorial: s memorial, monumento
+mum: s mamãe, mãe
+root: s raiz | v torcer
+whereas: conj enquanto, ao passo que
+bid: s lance, oferta, tentativa | v oferecer, dar um lance
+buddy: s amigo, camarada, companheiro
+dean: s reitor, diretor
+downtown: s centro da cidade | adv no centro
+hire: v contratar, alugar
+hop: v pular, saltar | s pulo, lúpulo
+nah: interj não
+nurse: s enfermeira, enfermeiro | v cuidar, amamentar
+pot: s panela, pote, maconha
+sake: s bem, causa
+string: s corda, barbante, série
+abroad: adv no exterior, para o exterior
+bye: interj tchau
+cambridge: np Cambridge
+citizen: s cidadão, cidadã
+cleaning: s limpeza
+entrance: s entrada
+fitness: s condicionamento físico, aptidão
+lifetime: s vida, vida inteira
+refuse: v recusar, negar-se | s lixo
+roger: interj entendido
+feb: s fevereiro
+aug: s agosto
+oct: s outubro
+dec: s dezembro
+grass: s grama, capim, erva
+hence: adv portanto, daí
+jay: -
+anna: -
+dj: s DJ
+pace: s ritmo, passo
+cop: s policial
+honey: s mel, querido
+hook: s gancho, anzol | v prender
+log: s registro, tora | v registrar
+regret: v arrepender-se, lamentar | s arrependimento
+reverse: adj inverso, contrário | v inverter, reverter | s contrário, ré
+settle: v resolver, estabelecer-se, acalmar
+spell: v soletrar, escrever | s feitiço, período
+summary: s resumo, sumário | adj sumário
+ward: s ala, enfermaria, distrito
+gaming: s jogos, videogames
+initiative: s iniciativa
+jean: s jeans
+strip: v tirar, despir-se | s tira, faixa
+banking: s serviços bancários, bancos
+breast: s seio, mama, peito
+cant: -
+carter: -
+cotton: s algodão
+fancy: adj chique, elegante, sofisticado | v gostar de | s fantasia
+input: s entrada, contribuição
+exit: s saída | v sair
+ought: v dever
+tear: s lágrima, rasgo | v rasgar, arrancar
+ties: -
+blues: s blues, tristeza
+commonwealth: s comunidade
+progressive: adj progressista, progressivo
+rally: s comício, rali | v reunir
+sum: s soma, quantia
+tail: s rabo, cauda
+boots: s botas
+brave: adj corajoso, valente
+commit: v cometer, comprometer-se
+dropping: -
+foster: adj adotivo | v promover, estimular
+genius: s gênio
+robin: s tordo
+shake: v sacudir, tremer, agitar
+trap: s armadilha | v prender
+blast: s explosão | v explodir
+del: -
+eve: s véspera
+faculty: s corpo docente, faculdade
+fighter: s lutador, caça
+occupied: adj ocupado
+pound: s libra | v bater
+registration: s inscrição, registro, matrícula
+romance: s romance, amor
+attending: -
+boards: -
+categories: -
+dare: v ousar, desafiar | s desafio
+engagement: s noivado, compromisso, envolvimento
+footage: s filmagem, imagens
+slave: s escravo
+steady: adj firme, estável, constante
+favour: s favor | v favorecer
+affair: s caso, assunto
+bow: s arco, laço, reverência | v curvar-se
+cape: s capa, cabo
+craft: s ofício, artesanato | v criar, fabricar
+stem: s caule, haste
+throat: s garganta
+toy: s brinquedo
+awkward: adj constrangedor, sem jeito, desajeitado
+carrier: s transportadora, operadora, portador
+default: s padrão, calote
+disabled: adj com deficiência, desativado
+educated: adj instruído, culto
+fool: s tolo, bobo, idiota | v enganar
+framework: s estrutura
+overseas: adv no exterior | adj do exterior
+polish: v polir, lustrar | adj polonês | s esmalte, polonês
+rely: v confiar, depender
+ruling: s decisão | adj governante
+sole: adj único | s sola
+succeed: v ter sucesso, conseguir, suceder
+worship: s adoração, culto | v adorar
+bloody: adj sangrento, maldito
+butt: s bunda, traseiro
+collaboration: s colaboração
+con: s golpe, contra | v enganar
+dual: adj duplo
+globe: s globo
+intent: s intenção | adj decidido
+knight: s cavaleiro
+slip: v escorregar | s deslize, papelzinho
+spare: adj de sobra, reserva | v poupar
+stocks: s ações, estoques
+stranger: s estranho, desconhecido
+submit: v enviar, apresentar, submeter
+tap: s torneira | v tocar, bater de leve
+allies: s aliados
+copper: s cobre
+earnings: s ganhos, renda
+huh: interj hein, hã
+pit: s poço, buraco, cova
+stroke: s derrame, golpe, traço | v acariciar
+vessel: s navio, embarcação, vaso
+barry: -
+clip: s clipe, trecho | v cortar, prender
+cooper: -
+eh: interj hein, né
+encounter: v encontrar, deparar-se com | s encontro
+jerry: -
+mainstream: adj convencional, dominante
+nope: interj não
+pursue: v perseguir, buscar
+venture: s empreendimento, aventura | v arriscar-se
+warren: -
+worn: adj gasto, usado, desgastado
+approaches: -
+boats: -
+alpha: s alfa
+arrangement: s arranjo, acordo, preparativos
+khan: -
+loaded: adj carregado
+powder: s pó
+screw: s parafuso | v parafusar, ferrar
+venue: s local
+ye: pron vós, vocês
+accuracy: s precisão, exatidão
+applying: -
+bullet: s bala
+laughed: -
+pat: s tapinha
+pussy: s boceta, gatinho
+steven: -
+treasury: s tesouro
+backing: s apoio
+baker: s padeiro
+bobby: -
+christopher: -
+batman: np Batman
+charter: s carta, estatuto | adj fretado
+cock: s galo, pau
+essay: s redação, ensaio
+graphic: adj gráfico, explícito
+healing: s cura
+jacob: -
+leo: -
+maker: s fabricante, criador
+pole: s polo, vara, poste
+pub: s pub, bar
+serial: adj em série | s seriado
+shed: s galpão, barracão | v derramar, soltar
+bearing: s relação, rumo, rolamento
+bin: s lixeira, lata de lixo
+dig: v cavar
+folk: s gente, povo | adj folclórico, popular
+nasty: adj desagradável, nojento, maldoso
+safely: adv com segurança
+streaming: s streaming, transmissão
+woke: -
+arc: s arco
+disability: s deficiência
+duck: s pato | v abaixar-se
+hood: s capuz, capô
+lied: -
+stole: -
+snap: v estalar, quebrar, tirar foto | s estalo
+excess: s excesso
+bug: s inseto, bug, bicho | v incomodar
+cave: s caverna, gruta | v ceder
+grounds: s terreno, motivos
+beating: s surra, derrota
+sand: s areia
+apparent: adj aparente, evidente
+complaint: s reclamação, queixa
+versus: prep contra
+concerning: prep sobre, a respeito de
+yo: interj ei, oi
+trial: s julgamento, teste, ensaio
+murder: s assassinato, homicídio | v assassinar
+wound: s ferida, ferimento | v ferir
+desert: s deserto | v abandonar
+mill: s moinho, fábrica
+angle: s ângulo
+bishop: s bispo
+sixth: adj sexto | s sexto
+queen: s rainha, dama
+coast: s costa, litoral
+heart: s coração
+handsome: adj bonito
