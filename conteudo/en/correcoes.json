@@ -201,5 +201,7 @@
  "homestead": {"noun":["propriedade rural"]},
  "mural": {"noun":["mural"]},
  "negativity": {"noun":["negatividade"]},
- "supplemental": {"adj":["suplementar"]}
+ "supplemental": {"adj":["suplementar"]},
+ "aberdeen": {"name":["Aberdeen"],"so":1},
+ "wc": {"noun":["banheiro"],"so":1}
 }
