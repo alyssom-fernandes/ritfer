@@ -175,7 +175,10 @@
   .mesa { display: flex; flex-direction: column; gap: 14px; }
   .cartao { flex: 1 0 auto; min-height: 190px; position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(max-content, 1fr); overflow: hidden; border-radius: 22px; background: var(--frente); box-shadow: var(--sombra-cartao); }
   .cartao > * { grid-area: 1 / 1; min-width: 0; }
-  .lado { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  /* o texto nasce no alto, como no cartão do estudo, e a pergunta fica onde está ao virar; o que é um objeto só
+     (uma letra, o botão de ouvir) ou se toca fica no meio */
+  .lado { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .lado:has(> :global(:is(.meio, .px-meio, .pecas, .px-toca, .ouve:first-child:not(.pequeno), .px-frente:has(> .ouve:first-child:not(.pequeno))))) { justify-content: center; }
   /* dentro do cartão as peças comuns (texto, campo, botão) usam as cores da face */
   .frente {
     --tinta: var(--frente-texto); --grafite: color-mix(in srgb, var(--frente-texto) 80%, var(--frente)); --nevoa: color-mix(in srgb, var(--frente-texto) 66%, var(--frente));
