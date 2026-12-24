@@ -782,6 +782,23 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (d.some(([, t]) => /ɹ|reptile/.test(t))) return `leu a fonética ou a definição: ${JSON.stringify(d).slice(0, 200)}`;
     return "";
   });
+  await item("Ouvir: teclado, e no computador a fila ao lado", async () => {
+    await abrir(() => { localStorage.removeItem("ritfer:escuta"); speechSynthesis.speak = () => {}; });
+    await p.route("**/ritfer", async (r) => (JSON.parse(r.request().postData() ?? "{}").m === "fila_escuta"
+      ? r.fulfill({ json: { cartoes: Array.from({ length: 40 }, (_, k) => ({ id: k + 1, frente: `Pergunta ${k + 1}`, verso: `Pergunta ${k + 1}<hr id=answer>Resposta ${k + 1}`, css: "" })) } }) : r.fallback()));
+    await p.evaluate(() => { location.hash = ""; });
+    await p.locator("button", { hasText: /^Ouvir/ }).first().click(); await p.waitForSelector(".escuta .v-grava"); await espera(500);
+    const conta = () => p.locator(".escuta .n").innerText(), botao = () => p.locator(".escuta .v-grava").getAttribute("aria-label");
+    await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press("Space"); await espera(200); if (await botao() !== "Pausar") return "o espaço não começou";
+    await p.keyboard.press("Space"); await espera(200); if (await botao() === "Pausar") return "o espaço não pausou";
+    for (let k = 0; k < 20; k++) await p.keyboard.press("ArrowRight"); await espera(300); if (await conta() !== "21 de 40") return `20 setas deram "${await conta()}"`;
+    await p.keyboard.press("m"); await espera(200); if (!/Marcado para rever/.test(await p.locator(".escuta").innerText())) return "M não marcou";
+    const largo = p.viewportSize().width >= 1100, fila = p.locator(".na-fila button"); if ((await fila.count()) !== (largo ? 40 : 0)) return `fila com ${await fila.count()} linhas`;
+    if (!largo) return "";
+    const m = await p.evaluate(() => { const l = document.querySelector(".na-fila ol").getBoundingClientRect(), a = document.querySelector(".na-fila [aria-current]").getBoundingClientRect(); return { dentro: a.top >= l.top - 1 && a.bottom <= l.bottom + 1, rola: document.documentElement.scrollHeight - innerHeight }; });
+    if (!m.dentro || m.rola > 0) return `a vez fora da vista ou página rolando: ${JSON.stringify(m)}`;
+    await fila.nth(2).click(); await espera(300); return (await conta()) === "3 de 40" ? "" : `o clique na fila deu "${await conta()}"`;
+  });
   await item("sem clarão ao tocar", async () => {
     await abrir();
     const c = await p.evaluate(() => getComputedStyle(document.querySelector("button")).webkitTapHighlightColor);

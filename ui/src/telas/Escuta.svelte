@@ -13,6 +13,7 @@
   import { imersao } from "../lib/imersao.svelte";
   import Dica from "../lib/Dica.svelte";
   import { onMount, untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia } from "../lib/nucleo";
   import { calar, falar, ondeInstalarVoz, parteDaResposta, textoFalado } from "../lib/voz";
@@ -63,6 +64,29 @@
   const estudada = (l: IdLingua | null, texto: string) => !!l && emQualLado(texto, l) === l;
   const nomeDaVez = $derived.by(() => { const l = itens[seq[i]] ? linguaDoItem(itens[seq[i]]) : null; return l ? LINGUAS[l].nome : ""; });
   const marcaDe = (html: string) => { const l = itens[seq[i]] ? linguaDoItem(itens[seq[i]]) : null; return estudada(l, textoFalado(html)) ? l! : "pt-BR"; };
+  /** no computador os ajustes e a fila ficam ao lado, à vista */
+  const LARGA = new MediaQuery("(min-width: 68.75em)");
+  let lista = $state<HTMLOListElement>();
+  $effect(() => {
+    const b = lista?.children[i] as HTMLElement | undefined;
+    // só a lista anda: scrollIntoView moveria a página junto
+    if (lista && b && (b.offsetTop < lista.scrollTop || b.offsetTop + b.offsetHeight > lista.scrollTop + lista.clientHeight)) lista.scrollTop = b.offsetTop - lista.clientHeight / 3;
+  });
+  function tecla(e: KeyboardEvent) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !itens.length || document.querySelector("dialog[open]")) return;
+    const alvo = e.target as HTMLElement;
+    if (alvo.closest?.("input, textarea, select, summary, [role=radio], [role=switch]") || (e.key === " " && alvo.closest?.("button, a"))) return;
+    if (e.key === " ") { if (tocando) parar(); else comecar(); }
+    else if (e.key === "ArrowLeft") { if (i > 0) pular(-1); }
+    else if (e.key === "ArrowRight") { if (i < seq.length - 1) pular(1); }
+    else if (e.key.toLowerCase() === "m") { if (!terminou) esqueci(); }
+    else return;
+    e.preventDefault();
+  }
+  function comecar() {
+    if (terminou) { i = 0; terminou = false; }
+    void tocar();
+  }
   onMount(() => imersao.entrar());
   onMount(() => {
     carregar();
@@ -158,6 +182,7 @@
   }
   function pular(n: number) {
     parar();
+    terminou = false;
     i = Math.max(0, Math.min(seq.length - 1, i + n));
     tocar();
   }
@@ -195,6 +220,32 @@
   const posicao = $derived((seq[Math.min(i, seq.length - 1)] ?? 0) + 1);
   const ladosAtuais = $derived(atual ? ordemDosLados(atual) : ["", ""]);
 </script>
+
+{#snippet ajustes()}
+  <div class="ajustes">
+    <label class="v-faixa-valor" for="esc-vel"><span>Velocidade</span><output>{pref.velocidade.toFixed(2).replace(".", ",")}×</output></label>
+    <input id="esc-vel" class="v-faixa" type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} style:--p="{((pref.velocidade - 0.7) / 0.7) * 100}%" />
+    <label class="v-faixa-valor" for="esc-pausa"><span>Pausa para lembrar</span><output>{pref.pausaBase.toFixed(1).replace(".", ",")} s</output></label>
+    <input id="esc-pausa" class="v-faixa" type="range" min="1" max="8" step="0.5" bind:value={pref.pausaBase} style:--p="{((pref.pausaBase - 1) / 7) * 100}%" />
+    <p class="v-rotulo">Ordem</p>
+    <div class="v-seg" role="radiogroup" aria-label="Ordem"><button role="radio" aria-checked={pref.ordem === "frente"} onclick={() => { pref.ordem = "frente"; parar(); i = 0; }}>Frente e verso</button><button role="radio" aria-checked={pref.ordem === "pt-en"} onclick={() => { pref.ordem = "pt-en"; parar(); i = 0; }}>Português primeiro</button></div>
+    <p class="v-rotulo">Repetir a frase</p>
+    <div class="v-seg" role="radiogroup" aria-label="Repetir a frase">{#each [1, 2, 3] as n (n)}<button role="radio" aria-checked={pref.repetir === n} onclick={() => (pref.repetir = n)}>{n} {n === 1 ? "vez" : "vezes"}</button>{/each}</div>
+    <button class="v-op" role="switch" aria-checked={pref.resposta === "ler"} onclick={() => (pref.resposta = pref.resposta === "ler" ? "nao" : "ler")}><span>Ler a resposta<em>Depois da pausa</em></span><i class="v-chave"></i></button>
+    <button class="v-op" role="switch" aria-checked={pref.graduado} onclick={() => { pref.graduado = !pref.graduado; parar(); i = 0; }}><span>Voltar cada cartão mais duas vezes<em>Com o intervalo crescendo dentro da fila</em></span><i class="v-chave"></i></button>
+  </div>
+{/snippet}
+
+{#snippet comoTocar()}
+  <div class="v-secoes">
+    <details>
+      <summary><span>Como tocar<em>{pref.velocidade.toFixed(2).replace(".", ",")}×, pausa de {pref.pausaBase.toFixed(1).replace(".", ",")} s, {pref.ordem === "frente" ? "frente e verso" : "português primeiro"}</em></span></summary>
+      {@render ajustes()}
+    </details>
+  </div>
+{/snippet}
+
+<svelte:window onkeydown={tecla} />
 
 <div class="v-ex escuta">
   <header class="cab">
@@ -240,34 +291,26 @@
           <div class="controles">
             <button class="lado" data-rapido onclick={() => pular(-1)} aria-label="Cartão anterior" disabled={i === 0}><Icone nome="voltar" tamanho={28} /></button>
             {#if tocando}<button class="v-grava" onclick={parar} aria-label="Pausar"><Icone nome="pausar" tamanho={36} /></button>
-            {:else}<button class="v-grava" onclick={() => { if (terminou) { i = 0; terminou = false; } tocar(); }} aria-label={terminou ? "Ouvir de novo" : i ? "Continuar" : "Começar"}><Icone nome={terminou ? "desfazer" : "tocar"} tamanho={36} /></button>{/if}
+            {:else}<button class="v-grava" onclick={comecar} aria-label={terminou ? "Ouvir de novo" : i ? "Continuar" : "Começar"}><Icone nome={terminou ? "desfazer" : "tocar"} tamanho={36} /></button>{/if}
             <button class="lado" data-rapido onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= seq.length - 1}><Icone nome="seta" tamanho={28} /></button>
           </div>
-          <button class="v-quieto" onclick={esqueci} disabled={!atual || terminou || esquecidos.includes(atual.id)}>{atual && esquecidos.includes(atual.id) ? "Marcado para rever" : "Marcar para rever depois"}</button>
+          <button class="v-quieto" onclick={esqueci} disabled={!atual || terminou || esquecidos.includes(atual.id)}>{atual && esquecidos.includes(atual.id) ? "Marcado para rever" : "Marcar para rever depois"} <kbd>M</kbd></button>
         {/snippet}
         {#snippet depois()}
-          <div class="v-secoes">
-            <details>
-              <summary><span>Como tocar<em>{pref.velocidade.toFixed(2).replace(".", ",")}×, pausa de {pref.pausaBase.toFixed(1).replace(".", ",")} s, {pref.ordem === "frente" ? "frente e verso" : "português primeiro"}</em></span></summary>
-              <div class="ajustes">
-                <label class="v-faixa-valor" for="esc-vel"><span>Velocidade</span><output>{pref.velocidade.toFixed(2).replace(".", ",")}×</output></label>
-                <input id="esc-vel" class="v-faixa" type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} style:--p="{((pref.velocidade - 0.7) / 0.7) * 100}%" />
-                <label class="v-faixa-valor" for="esc-pausa"><span>Pausa para lembrar</span><output>{pref.pausaBase.toFixed(1).replace(".", ",")} s</output></label>
-                <input id="esc-pausa" class="v-faixa" type="range" min="1" max="8" step="0.5" bind:value={pref.pausaBase} style:--p="{((pref.pausaBase - 1) / 7) * 100}%" />
-                <p class="v-rotulo">Ordem</p>
-                <div class="v-seg" role="radiogroup" aria-label="Ordem"><button role="radio" aria-checked={pref.ordem === "frente"} onclick={() => { pref.ordem = "frente"; parar(); i = 0; }}>Frente e verso</button><button role="radio" aria-checked={pref.ordem === "pt-en"} onclick={() => { pref.ordem = "pt-en"; parar(); i = 0; }}>Português primeiro</button></div>
-                <p class="v-rotulo">Repetir a frase</p>
-                <div class="v-seg" role="radiogroup" aria-label="Repetir a frase">{#each [1, 2, 3] as n (n)}<button role="radio" aria-checked={pref.repetir === n} onclick={() => (pref.repetir = n)}>{n} {n === 1 ? "vez" : "vezes"}</button>{/each}</div>
-                <button class="v-op" role="switch" aria-checked={pref.resposta === "ler"} onclick={() => (pref.resposta = pref.resposta === "ler" ? "nao" : "ler")}><span>Ler a resposta<em>Depois da pausa</em></span><i class="v-chave"></i></button>
-                <button class="v-op" role="switch" aria-checked={pref.graduado} onclick={() => { pref.graduado = !pref.graduado; parar(); i = 0; }}><span>Voltar cada cartão mais duas vezes<em>Com o intervalo crescendo dentro da fila</em></span><i class="v-chave"></i></button>
-              </div>
-            </details>
-          </div>
-          <p class="v-credito">Ouvir não conta como revisão. No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado continua.</p>
+          {#if !LARGA.current}{@render comoTocar()}{/if}
+          <p class="v-credito">Ouvir não conta como revisão.{#if !LARGA.current}{" "}No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado continua.{/if}</p>
         {/snippet}
       </Mesa>
     {/if}
   </div>
+  {#if LARGA.current && !carregando && itens.length}
+    <aside class="ao-lado">
+      <section class="na-fila" aria-labelledby="esc-fila"><h2 id="esc-fila">Na fila</h2>
+        <ol bind:this={lista}>{#each seq as k, n (n)}<li><button aria-current={n === i && !terminou ? "true" : undefined} class:foi={n < i || terminou} onclick={() => pular(n - i)}>{textoFalado(ordemDosLados(itens[k])[0])}</button></li>{/each}</ol>
+      </section>
+      {@render comoTocar()}
+    </aside>
+  {/if}
 </div>
 
 <style>
@@ -286,5 +329,21 @@
   .ajustes { padding-bottom: 16px; }
   .ajustes .v-seg { margin: 0 0 18px; }
   .ajustes .v-rotulo { margin-top: 14px; }
-  @media (min-width: 68.75em) { .escuta { max-width: 700px; padding-top: 24px; } .corpo :global(> .mesa > .cartao) { min-height: 360px; } }
+  .corpo .v-quieto kbd { display: none; }
+  /* 70/30: o cartão, e ao lado como tocar e o que vem na fila */
+  @media (min-width: 68.75em) {
+    .escuta { max-width: min(90rem, 100% - 96px); height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 28vw, 420px); column-gap: clamp(40px, 5vw, 88px); padding-top: 16px; }
+    .cab { grid-column: 1 / -1; padding: 8px 0 0; }
+    .corpo { width: 100%; max-width: 45rem; justify-self: center; padding: 20px 0 0; min-height: 0; overflow-y: auto; }
+    .corpo :global(> .mesa > .cartao) { min-height: min(360px, 46dvh); }
+    .ao-lado { min-height: 0; margin-left: -10px; padding: 20px 0 0 10px; display: grid; grid-template-rows: minmax(12rem, 1fr) auto; gap: 16px; overflow-y: auto; }
+    .ao-lado h2 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; }
+    .na-fila { min-height: 0; display: flex; flex-direction: column; }
+    .na-fila ol { flex: 1; min-height: 0; margin: 0 0 0 -10px; padding: 0 6px 0 0; overflow: hidden auto; list-style: none; position: relative; }
+    .na-fila button { width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .na-fila button:hover { background: var(--ritmo-suave); }
+    .na-fila button.foi { color: var(--grafite); }
+    .na-fila button[aria-current] { background: var(--superficie-2); font-weight: 680; }
+    .corpo .v-quieto kbd { display: inline-block; }
+  }
 </style>

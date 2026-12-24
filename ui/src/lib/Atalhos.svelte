@@ -24,6 +24,7 @@
       ["Ctrl Espaço", "Ouvir de novo (ditado)"], ["Espaço", "Ouvir de novo (sons parecidos)"],
     ] },
     { tela: "Leitura", itens: [["← →", "Palavra anterior e próxima, com a tradução"], ["Enter", "Criar o cartão da palavra aberta"], ["Esc", "Fechar a palavra"]] },
+    { tela: "Ouvir", itens: [["Espaço", "Tocar ou pausar"], ["← →", "Cartão anterior e próximo"], ["M", "Marcar para rever depois"]] },
     { tela: "Vídeo com legenda", itens: [["R", "Repetir a frase"], ["← →", "Frase anterior e próxima"], ["Espaço", "Tocar ou pausar"]] },
   ];
   const grupos = $derived(so ? GRUPOS.filter((g) => g.tela === so || g.tela === "Em qualquer tela") : GRUPOS);
