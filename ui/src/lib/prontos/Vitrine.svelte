@@ -50,7 +50,7 @@
   .prontas { list-style: none; display: flex; gap: 14px; margin: 0 calc(-1 * var(--beira)); padding: 10px var(--beira) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 22px; overscroll-behavior-x: contain; scrollbar-width: none; }
   .prontas::-webkit-scrollbar { display: none; }
   li { flex: 0 0 164px; scroll-snap-align: start; }
-  button { width: 100%; display: grid; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .cartao { position: relative; height: 124px; margin-bottom: 8px; overflow: hidden; border-radius: 14px; background: var(--frente); container-type: size; transition: transform var(--d-toque, 90ms) var(--mola); }
   .dentro { --p: min(100cqi / 164, 100cqb / 124); position: absolute; inset: 0; padding: calc(13 * var(--p)) calc(28 * var(--p)) calc(12 * var(--p)) calc(14 * var(--p)); color: var(--frente-texto); font-size: calc(var(--l, 16) * var(--p)); font-weight: 640; line-height: 1.2; font-stretch: 104%; letter-spacing: -0.012em; text-wrap: pretty; overflow-wrap: break-word; }
   .cartao::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 10.4%; background: var(--dobra); clip-path: polygon(48% 0, 100% 0, 100% 100%, 76% 100%); transform-origin: 100% 50%; transition: transform var(--d-rapida) var(--mola); }
@@ -69,7 +69,7 @@
   @media (hover: hover) { button:hover .cartao::after { transform: scaleX(1.5); } }
   .sozinha { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 22px 14px; margin: 0; padding: 4px 0 0; overflow: visible; }
   @media (min-width: 45em) {
-    .prontas { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 9vw, 220px), 1fr)); gap: 22px 18px; margin: 0; padding: 12px 0 0; overflow: visible; }
+    .prontas { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(9.375rem, 9vw, 13.75rem), 1fr)); gap: 22px 18px; margin: 0; padding: 12px 0 0; overflow: visible; }
     .cartao { height: 132px; }
     /* sozinhas na folha, enchem a altura dela: quatro por fila, e os cartões dividem o que houver */
     .sozinha { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); min-height: 100%; gap: 20px 18px; padding: 4px 0 0; }

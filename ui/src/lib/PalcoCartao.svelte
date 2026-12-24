@@ -105,8 +105,12 @@
     transition: height var(--d-media) var(--mola);
   }
   .palco.cheio { height: 100%; }
+  /* coberto o papel da frente, o fundo passa a ser o do verso: com a tela a 125%, a cor de baixo vazava num fio em volta */
+  .palco { background-image: linear-gradient(var(--lombada), var(--lombada)); background-repeat: no-repeat; background-size: 0 100%; }
+  .palco.virado { background-color: var(--cor-verso); background-size: 4px 100%; transition: height var(--d-media) var(--mola), background-color 0s var(--vira), background-size 0s var(--vira); }
+  .palco.proprio.virado { background-size: 0 100%; }
   /* no tema claro o verso é quase da cor do fundo */
-  .palco.virado:not(.proprio)::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--fio-verso); pointer-events: none; }
+  .palco.virado:not(.proprio)::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--fio-verso); clip-path: polygon(5px 0, 100% 0, 100% 100%, 13px 100%); pointer-events: none; }
   .palco.proprio { --cor-frente: var(--superficie); --cor-verso: var(--superficie); }
   .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
 
@@ -127,6 +131,6 @@
   .dobra { position: absolute; inset: 0 auto 0 0; width: 21px; background: var(--dobra); will-change: opacity; }
   .virado .dobra { opacity: 0; transition: opacity 200ms linear 40ms; }
 
-  @media (prefers-reduced-motion: reduce) { .palco { --vira: 0ms; } .palco, .virado .dobra { transition: none; } }
-  :global(.sem-movimento) .palco { --vira: 0ms; transition: none; }
+  @media (prefers-reduced-motion: reduce) { .palco { --vira: 0ms; } .palco, .palco.virado, .virado .dobra { transition: none; } }
+  :global(.sem-movimento) .palco, :global(.sem-movimento) .palco.virado { --vira: 0ms; transition: none; }
 </style>

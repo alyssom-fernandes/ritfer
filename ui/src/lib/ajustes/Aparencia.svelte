@@ -62,5 +62,9 @@
     .amostra { grid-area: 1 / 2; position: sticky; top: 40px; align-self: start; max-width: 620px; min-height: clamp(250px, 26vw, 400px); margin: 4px 8px 0 0; padding: 36px 76px 36px 36px; align-items: flex-start; rotate: -1.4deg; }
     .amostra p { font-size: min(calc(2.25rem * var(--escala, 1)), 19.5cqi); }
     .amostra.modelo { align-items: center; }
+    /* letra bem maior num arranjo largo (o Safari não escala as medidas da janela com ela): uma coluna só */
+    :global(:root[data-letra-grande]) .aparencia { grid-template-columns: minmax(0, 1fr) !important; }
+    :global(:root[data-letra-grande]) .aparencia .amostra { grid-area: auto; position: relative; top: 0; }
+    :global(:root[data-letra-grande]) .aparencia .escolhas { grid-area: auto; grid-template-columns: minmax(0, 1fr); }
   }
 </style>

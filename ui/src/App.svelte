@@ -815,7 +815,7 @@
   /* ---------------------------------------------------------------- computador: a coluna */
   @media (min-width: 68.75em) {
     .topo, .abas-celular { display: none; }
-    .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 236px; }
+    .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 var(--lateral); }
     /* fazer um exercício é como estudar: a lateral sai, e volta com o "voltar" */
     .app.com-navegacao:has(:global(.v-ex)) { padding-left: 0; }
     .app:has(:global(.v-ex)) > :global(nav.coluna) { display: none; }

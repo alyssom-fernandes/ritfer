@@ -227,10 +227,12 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Ouvir no computador | cartão, e ao lado a fila e "Como tocar" recolhido | os ajustes abertos em cima | abertos, espremiam a fila em duas linhas | 1cd50ef |
 | Ler no computador | tipo e ordem ao lado da busca | atrás do botão Filtrar, como no celular | há largura, e o botão escondia o que estava ligado | ef76542 |
 | Letra do sistema a 200% no computador | menu e índice em rem, sem partir palavra | largura fixa | "Ma-té-rias" saía em três pedaços | d11d4a9 |
-| Ditado do fim da lição | no A1, a frase mais curta | a que a pessoa errou, ou a mais comprida | a primeira lição da vida fechava com 14 palavras de ouvido | este commit |
-| Quem erra a frase inteira | "A frase era esta" | "14 palavras passaram despercebidas" | contar tudo como distração soa a deboche | este commit |
-| Hoje depois da lição | "1 lição feita hoje" e "Fazer mais uma lição" | o mesmo cartão de antes | parecia que a lição não tinha contado | este commit |
-| Exercícios de falar no teclado | Espaço grava e para, Enter segue, à vista no computador | só no mouse | a lição travava no teclado no passo de repetir | este commit |
+| Ditado do fim da lição | no A1, a frase mais curta | a que a pessoa errou, ou a mais comprida | a primeira lição da vida fechava com 14 palavras de ouvido | 25d4c49 |
+| Quem erra a frase inteira | "A frase era esta" | "14 palavras passaram despercebidas" | contar tudo como distração soa a deboche | 25d4c49 |
+| Hoje depois da lição | "1 lição feita hoje" e "Fazer mais uma lição" | o mesmo cartão de antes | parecia que a lição não tinha contado | 25d4c49 |
+| Exercícios de falar no teclado | Espaço grava e para, Enter segue, à vista no computador | só no mouse | a lição travava no teclado no passo de repetir | 25d4c49 |
+| Hífen com letra grande | só em palavra de 15 letras ou mais, e nunca em título nem menu | em qualquer palavra | saía "Consti-tucional" com lugar para a palavra inteira | depois de 25d4c49 |
+| Link dentro de texto | cor do texto com o traço da marca | azul do navegador | o azul não é do app e some no escuro | depois de 25d4c49 |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
 
 ### Testes mudados nesta parte, e por quê
@@ -244,3 +246,4 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 - `regressao-licao.mjs`: mede depois do quadro pintado; antes media entre o botão nascer e a frase ceder.
 - `regressao-criacao.mjs`, `regressao-cartoes.mjs` e `regressao-estudo.mjs`: escolhem o campo de arquivo pela tela; o app ganhou um campo global, que os seletores soltos pegavam primeiro.
 - `regressao-licao.mjs`: no teclado, a segunda fala segue com Enter, sem gravar.
+- `regressao.mjs`, "C1 controle": nos dois lados só vale a gravação segurada; antes, outra gravação do app às vezes salvava a revisão e o controle falhava por sorte. A ordem do app passa sozinha, e a antiga perde.

@@ -67,6 +67,10 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-seg :is([aria-checked="true"], [aria-selected="true"]) { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
 /* a 320 px, "Automático, Reduzido, Completo" passava 6 px da tela */
 :root[data-apertada] .v-seg { font-size: min(0.9375rem, 4.4vw); }
+/* letra bem maior: as opções dividem a largura da caixa em que estão, e não a da janela */
+:root[data-letra-grande] .v-seg { font-size: min(1rem, 5cqi); grid-auto-columns: minmax(0, 1fr); }
+:root[data-letra-grande] .v-seg button { padding-inline: 2px; }
+:root[data-letra-grande] .secoes > section { container-type: inline-size; min-width: 0; }
 :root[data-apertada] .v-seg button { padding-inline: 3px; }
 
 /* chave: a peça vazada anda e enche */

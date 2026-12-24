@@ -158,6 +158,9 @@
   :global(.mesa .cartao[data-justa] .lado:is(.frente, .verso)) { padding-block: 6px; gap: 6px; }
   .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
   .folha { display: grid; position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
+  /* coberta a frente, o fundo passa a ser o do verso: com a tela a 125%, o roxo de baixo vazava num fio em volta */
+  .cartao { background-image: linear-gradient(var(--lombada), var(--lombada)); background-repeat: no-repeat; background-size: 0 100%; }
+  .virado { background-color: var(--verso); background-size: 5px 100%; transition: background-color 0s 360ms, background-size 0s 360ms; }
   .virado .folha { transform: translate3d(-13px, 0, 0); transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }
   .lombada { position: absolute; inset: 0 auto 0 0; width: 31px; background: var(--lombada); clip-path: polygon(0 0, 20px 0, 30px 100%, 0 100%); }
   .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); transform-origin: 0 100%; transition: transform 1s linear; }
@@ -196,6 +199,6 @@
     .frente { padding: 16px 12px 16px 18px; }
     .verso { padding: 16px 26px 16px 44px; }
   }
-  @media (prefers-reduced-motion: reduce) { .virado .folha, .virado .dobra, .virado .frente, .dobra { transition: none; } }
-  :global(.sem-movimento) :is(.folha, .dobra, .frente) { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .virado, .virado .folha, .virado .dobra, .virado .frente, .dobra { transition: none; } }
+  :global(.sem-movimento) :is(.folha, .dobra, .frente, .cartao) { transition: none !important; }
 </style>

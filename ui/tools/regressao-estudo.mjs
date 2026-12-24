@@ -730,6 +730,18 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (!/Um jeito de responder:\s+\S+/.test(await p.locator(".v-ex").innerText())) return "não mostra um modelo";
     return (await p.locator("button:has-text('Tentar de novo')").count()) ? "" : "não deixa tentar de novo";
   });
+  // com a tela a 125%, o papel de baixo aparece num fio em volta do cartão: depois de virar, ele tem de ser o do verso
+  await item("cartão virado: o papel de baixo é da cor do verso", async () => {
+    await abrir();
+    await estudar([["Um", "1"], ["Dois", "2"]]);
+    const cor = (s, v) => p.evaluate(([s, v]) => { const el = document.querySelector(s), x = document.createElement("i"); x.style.background = `var(${v})`; el.append(x); const r = [getComputedStyle(el).backgroundColor, getComputedStyle(x).backgroundColor]; x.remove(); return r; }, [s, v]);
+    let [a, b] = await cor(".palco", "--frente"); if (a !== b) return `a pergunta não está no papel dela: ${a} e ${b}`;
+    await p.locator(".mostrar").first().click(); await espera(900);
+    [a, b] = await cor(".palco", "--verso"); if (a !== b) return `no estudo, sobra a cor de baixo: ${a} e ${b}`;
+    await abrirOutro("Transformar e corrigir"); await p.locator(".v-ex .v-linhas button", { hasText: "Mais natural" }).click(); await p.waitForSelector(".mesa .v-ops button"); await espera(500);
+    await p.locator(".mesa .v-ops button").first().click(); await p.waitForSelector(".cartao.virado"); await espera(900);
+    [a, b] = await cor(".cartao.virado", "--verso"); return a === b ? "" : `no exercício, sobra a cor de baixo: ${a} e ${b}`;
+  });
   // Diálogos, Fala livre e Falar três vezes não tinham teclado nenhum: o computador obrigava a ir ao mouse
   await item("exercícios de falar: Espaço grava e para, Enter segue", async () => {
     await abrir();
@@ -737,11 +749,13 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     for (const nome of ["Falar sem modelo", "Falar três vezes", "Diálogos"]) {
       if (nome === "Falar sem modelo") await praticar(nome); else await abrirOutro(nome);
       if (nome !== "Falar três vezes") { await p.locator(".v-ex .v-linhas button").first().click(); await espera(400); }
-      if (nome === "Diálogos") { await p.locator(".v-ex [role=tab]", { hasText: "Falar" }).click(); await p.waitForSelector(".v-ex .v-grava", { timeout: 30000 }); }
-      await p.waitForSelector(".v-ex .v-grava"); await espaco();
+      if (nome === "Diálogos") { await p.locator(".v-ex [role=tab]", { hasText: "Falar" }).click(); await p.waitForSelector(".v-ex [data-enter]:visible", { timeout: 30000 }); }
+      // o WebKit do Playwright não tem microfone: ali não há o que gravar, e o Enter é o que vale
+      const grava = MOTOR === "chromium" || (await p.locator(".v-ex .v-grava").count()) > 0;
+      if (grava) { await p.waitForSelector(".v-ex .v-grava"); await espaco();
       if (!(await p.waitForSelector(".v-ex .v-parar", { timeout: 5000 }).then(() => true, () => false))) return `${nome}: o Espaço não grava`;
       await espera(500); await espaco();
-      if (!(await p.waitForSelector(".v-ex .v-parar", { state: "detached", timeout: 5000 }).then(() => true, () => false))) return `${nome}: o Espaço não para`;
+      if (!(await p.waitForSelector(".v-ex .v-parar", { state: "detached", timeout: 5000 }).then(() => true, () => false))) return `${nome}: o Espaço não para`; }
       if (nome === "Falar três vezes") continue;
       const antes = await p.locator(".v-ex").innerText(); await espera(300); await soltar(); await p.keyboard.press("Enter"); await espera(700);
       if ((await p.locator(".v-ex").innerText()) === antes) return `${nome}: o Enter não segue`;
@@ -828,7 +842,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.waitForSelector(".trilha .licao"); await espera(400);
     if (await p.locator(".escolher > summary").count()) { await p.locator(".escolher > summary").click(); await espera(300); }
     await p.locator(".trilha .passos button", { has: p.locator("b[lang=en]") }).first().click(); await p.waitForSelector(".v-ex"); await espera(500);
-    await p.locator("button", { hasText: /^Consegui$/ }).click(); await espera(1500);
+    await p.locator("button", { hasText: /^Consegui/ }).click(); await espera(1500);
     return (await p.locator("text=/Próximo passo:/").count()) ? "" : "não oferece";
   });
   await item("primeiro dia: nenhum prazo inventado na sugestão", async () => {

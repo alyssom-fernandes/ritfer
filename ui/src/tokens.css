@@ -161,7 +161,13 @@ html:has(dialog:modal) { background: var(--papel-veu); }
 html:has(dialog:modal) #app { min-height: 100%; background: var(--papel); }
 /* a letra do aparelho bem maior (lib/letra.svelte.ts): a palavra que não cabe na linha parte na sílaba, e a página
    nunca passa da largura da tela */
-:root[data-letra-grande] body { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+:root[data-letra-grande] body { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 15 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; overflow-wrap: break-word; }
+/* link sem estilo próprio: a tinta do texto e o traço da marca, nunca o azul do navegador */
+:where(a:any-link) { color: inherit; font-weight: 640; text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+/* a lateral cresce com a letra, sem tomar mais que uma parte da janela */
+:root { --lateral: clamp(236px, 14.75rem, 26vw); }
+/* título e menu não levam hífen: a palavra inteira desce para a linha de baixo */
+:root[data-letra-grande] body :is(h1, nav, .menu) { hyphens: manual; -webkit-hyphens: manual; }
 
 body {
   background: var(--papel);

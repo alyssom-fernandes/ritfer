@@ -196,9 +196,9 @@
   .linha.firme, .linha:has(.meio) { color: var(--tinta); }
   .linha .cheia { transform: none; }
 
-  .licao { position: relative; margin: 10px 0 12px; padding: 24px 50px 24px 24px; overflow: hidden; border-radius: 18px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .licao { container-type: inline-size; position: relative; margin: 10px 0 12px; padding: 24px 50px 24px 24px; overflow: hidden; border-radius: 18px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .licao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
-  .licao h4 { font-size: min(2.0625rem, 10.31vw); line-height: 1.06; font-weight: 750; font-stretch: 110%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+  .licao h4 { font-size: min(2.0625rem, 10.31vw, 13cqi); line-height: 1.06; font-weight: 750; font-stretch: 110%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
   .licao p { margin: 10px 0 0; font-size: 1rem; line-height: 1.35; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .partes { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   @media (max-width: 68.74em) { .partes:has(> li:nth-child(5)) { display: grid; grid-template-columns: repeat(3, max-content); gap: 12px 26px; } }
@@ -247,7 +247,7 @@
     .linha { min-height: 44px; padding: 4px 0; font-size: 1.03125rem; }
     .licao { padding: 28px 58px 28px 30px; }
     .licao::after { clip-path: polygon(calc(100% - 28px) 0, 100% 0, 100% 100%, calc(100% - 14px) 100%); }
-    .licao h4 { font-size: 2.5rem; }
+    .licao h4 { font-size: min(2.5rem, 13cqi); }
     .partes { gap: 8px 20px; }
     .partes li { display: flex; align-items: center; gap: 8px; }
     .partes .peca { width: 18px; height: 25px; }
@@ -264,10 +264,12 @@
   @media (min-width: 90em) {
     .licao { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; }
     .licao h4, .licao p { grid-column: 1 / -1; }
-    .licao h4 { font-size: 2.75rem; }
+    .licao h4 { font-size: min(2.75rem, 13cqi); }
     .partes, .partes:has(> li:nth-child(5)) { grid-row: 3; grid-column: 2; margin-top: 26px; display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 22px; }
     .partes:has(> li:nth-child(5)) { grid-template-columns: repeat(3, max-content); }
     .v-ir { grid-row: 3; grid-column: 1; margin-top: 26px; }
+    :global(:root[data-letra-grande]) .licao { display: block; }
+    :global(:root[data-letra-grande]) .licao .partes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), max-content)); }
   }
   /* com folga de sobra, o texto ganha a coluna dele. Os dois mínimos são zero: o caminho enche primeiro, e o resto é do lado */
   @media (min-width: 146em) {

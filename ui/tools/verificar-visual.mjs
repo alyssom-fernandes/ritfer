@@ -59,6 +59,7 @@ function examina(toque) {
     }
     if (quem) o.push(`quem alarga: <${quem.tagName.toLowerCase()}> ${String(quem.className.baseVal ?? quem.className).slice(0, 24)} "${(quem.textContent ?? "").trim().slice(0, 24)}"`);
   }
+  for (const e of document.querySelectorAll("a[href]")) if (vis(e) && /^rgb\((0, 0, 238|158, 158, 255)\)$/.test(getComputedStyle(e).color)) o.push(`link no azul do navegador: "${e.textContent.trim().slice(0, 30)}"`);
   // palavra que caberia numa linha e saiu partida ao meio, no menu ou no título: a caixa não acompanhou a letra
   for (const e of document.querySelectorAll("nav button, nav a, .menu button, h1")) {
     if (!vis(e)) continue;

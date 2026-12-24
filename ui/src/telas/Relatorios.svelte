@@ -656,7 +656,7 @@
   .progresso header { max-width: none; }
   .progresso header h1 { margin: 0; font-size: clamp(min(2.375rem, 11.88vw), 11.4vw, 2.875rem); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
   .quanto { white-space: nowrap; }
-  :global(:root[data-apertada]) .quanto { white-space: normal; }
+  :global(:root:is([data-apertada], [data-letra-grande])) .quanto { white-space: normal; }
   .sub { margin: 10px 0 0; font-size: 1rem; line-height: 1.4; color: var(--grafite); text-wrap: pretty; }
   .colunas { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .progresso header { margin-bottom: -6px; }

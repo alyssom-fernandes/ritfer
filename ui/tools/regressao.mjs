@@ -128,12 +128,10 @@ const contar = (par) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "c.db"), Buffer.from(par.db, "base64"));
   if (par.wal) writeFileSync(join(dir, "c.db-wal"), Buffer.from(par.wal, "base64"));
+  const db = new DatabaseSync(join(dir, "c.db"));
   try {
-    const db = new DatabaseSync(join(dir, "c.db"));
-    const r = { rev: db.prepare("select count(*) n from revlog").get().n, cart: db.prepare("select count(*) n from cards").get().n };
-    db.close();
-    return r;
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+    return { rev: db.prepare("select count(*) n from revlog").get().n, cart: db.prepare("select count(*) n from cards").get().n };
+  } finally { db.close(); rmSync(dir, { recursive: true, force: true }); }
 };
 
 // perfil novo + coleção de teste gravada no IndexedDB e a página reaberta
@@ -182,6 +180,8 @@ const entrarNoEstudo = async (pg) => {
 
 async function testeC1() {
   // a corrida: segura a lista do IndexedDB, fecha e reabre a coleção (backup) e responde de novo no meio
+  /** uma coleção gravada pela metade nem abre: é a perda no pior grau */
+  const abre = (par) => { try { return contar(par).rev; } catch { return -1; } };
   const rodar = async (controle) => {
     const t = await abrirPwa(controle ? "c1v" : "c1");
     try {
@@ -197,13 +197,15 @@ async function testeC1() {
         const orig = I.getRemoteSet;
         I.getRemoteSet = (mount, cb) => { I.getRemoteSet = orig; orig(mount, (e, rem) => { segurado.then(() => cb(e, rem)); }); };
         const p1 = new Promise((ok) => M.FS.syncfs(false, (e) => ok(e ? String(e) : "ok")));
+        // nos dois casos, as gravações seguintes do próprio app ficam de fora: só a ordem muda, e nenhuma outra salva a revisão
+        I.syncfs = (m, pop, cb) => cb(null);
         const bk = await window.__pedir({ m: "backup_criar" });
         const f2 = await window.__pedir({ m: "fila" });
         await window.__pedir({ m: "responder", card_id: f2.cartao.id, nota: 3, tempo_ms: 4000 });
         soltar();
         return { gravacao: await p1, backup: bk.nome || bk.erro, mem: await window.__memoria(), idb: await window.__idb() };
       });
-      return { mem: contar(r.mem).rev, idb: contar(r.idb).rev, inicio: t.inicio.rev, gravacao: r.gravacao };
+      return { mem: contar(r.mem).rev, idb: controle ? abre(r.idb) : contar(r.idb).rev, inicio: t.inicio.rev, gravacao: r.gravacao };
     } finally { await t.fechar(); }
   };
   await item("C1 corrida da gravação: o que está no IndexedDB é igual à memória (+2 revisões)", async () => {
@@ -213,9 +215,7 @@ async function testeC1() {
     if (r.idb !== r.mem) return `o IndexedDB tem ${r.idb} revisões e a memória ${r.mem}: revisão perdida`;
   });
   await item("C1 controle: com a ordem antiga o teste PEGA o defeito (o IndexedDB fica atrás da memória)", async () => {
-    // a perda depende da corrida: às vezes a gravação seguinte do próprio app chega a tempo e salva a revisão
-    let r = await rodar(true);
-    for (let k = 0; k < 2 && !(r.idb < r.mem); k++) r = await rodar(true);
+    const r = await rodar(true);
     if (!(r.idb < r.mem)) return `a ordem antiga não perdeu revisão (memória ${r.mem}, IndexedDB ${r.idb}): o teste não pega mais o defeito`;
   });
 }

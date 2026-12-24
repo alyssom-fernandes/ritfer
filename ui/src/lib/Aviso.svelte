@@ -73,7 +73,7 @@
   @media (min-width: 68.75em) {
     .geral { bottom: 34px; }
     /* ao lado da lateral, onde ficam as listas: no centro, ele batia no painel do cartão e subia para cima dele */
-    :global(.app.com-navegacao:not(.foco, .imersivo)) ~ .geral, :global(.app.com-navegacao:not(.foco, .imersivo)) .geral { left: calc(236px + var(--margem)); transform: none; }
+    :global(.app.com-navegacao:not(.foco, .imersivo)) ~ .geral, :global(.app.com-navegacao:not(.foco, .imersivo)) .geral { left: calc(var(--lateral) + var(--margem)); transform: none; }
   }
   @media (prefers-reduced-motion: reduce) { .geral, .geral.pronto { translate: 0 calc(0px - var(--sobe)); transition: none; } }
 </style>

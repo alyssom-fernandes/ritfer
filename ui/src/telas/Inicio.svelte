@@ -775,11 +775,13 @@
   .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 1.75px solid var(--campo); border-radius: 16px; overflow: hidden; }
   .em-branco::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-1.4deg); }
   .em-branco + .pe { margin-top: 18px; }
-  .da-licao { border: 0; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .da-licao { container-type: inline-size; border: 0; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .da-licao::after { inset: 0; width: auto; background: var(--dobra); transform: none; clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
   .inteira .em-branco.da-licao p { color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .inteira .ritmo { align-self: flex-start; margin: 0 0 22px; }
   .inteira h1 { font-size: min(2.1875rem, 10.94vw); line-height: 1.05; }
+  /* a palavra mais comprida de um título (Cumprimentar) cabe numa linha */
+  .inteira .da-licao h1 { font-size: min(2.1875rem, 13cqi); }
   .inteira > p, .inteira .em-branco p, .inteira .detalhe p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }
   .grande { min-height: 56px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 730; cursor: pointer; }
