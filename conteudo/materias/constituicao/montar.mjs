@@ -32,7 +32,8 @@ export function citar(sigla, art, disp) {
 }
 const normal = (t) => limpa(t).replace(/\s*[;:.,]+$/, "");
 
-/** linhas: "# Assunto" | "art|disp|texto [[lacuna]]" (» separa o começo do caput) | "?art|disp|pergunta|resposta" */
+/** linhas: "# Assunto" | "art|disp|texto [[lacuna]]" (» separa o começo do caput) | "?art|disp|pergunta|resposta"
+ *  de uma lista da lei, "art|disp|texto [[lacuna]]|I,II,III": os outros itens aparecem, na ordem da lei. Sem eles, qualquer item da lista serviria de resposta */
 export function montar({ lista, A, sigla, prefixo }) {
   const cartoes = [], falhas = [], chaves = new Set();
   let assunto = "";
@@ -52,9 +53,18 @@ export function montar({ lista, A, sigla, prefixo }) {
       const onde = i === ultima ? [alvo] : [...d.values()];
       if (!onde.some((t) => normal(t).includes(puro) || limpa(t).includes(puro))) falhas.push(`${art}|${disp} trecho não está na lei: ${puro}`);
     });
-    let texto = partes.map((p, i) => (i === ultima ? p : /[:,]$/.test(p) ? `${p} ` : `${p}… `)).join("");
+    // os outros itens da lista
+    let lista_ = partes[ultima];
+    if (y) {
+      const itens = y.split(","), falta = itens.filter((i) => i !== disp && !d.get(i));
+      if (falta.length || !itens.includes(disp)) { falhas.push(`${art}|${disp} lista errada: ${y}`); continue; }
+      lista_ = itens.map((i) => (i === disp ? partes[ultima] : normal(d.get(i)))).join("; ");
+    }
+    let texto = partes.map((p, i) => (i === ultima ? lista_ : /[:,]$/.test(p) ? `${p} ` : `${p}… `)).join("");
     texto = texto.replace(/^(\[\[)?\p{L}/u, (l) => l.toUpperCase());
-    if (!/[.!?]$/.test(texto)) texto = `${texto.replace(/[;:,]$/, "")}.`;
+    // trecho que para antes do fim do dispositivo termina em reticências, para não parecer a frase inteira
+    const inteiro = y || normal(alvo).endsWith(normal(partes[ultima].replace(/\[\[|\]\]/g, "")));
+    if (!/[.!?]$/.test(texto)) texto = `${texto.replace(/[;:,]$/, "")}${inteiro ? "." : "…"}`;
     cartoes.push({ k, a: assunto, tipo: "lacuna", texto: texto.replace(/\[\[(.+?)\]\]/g, "{{c1::$1}}"), extra: citar(sigla, art, disp) });
   }
   return { cartoes, falhas };

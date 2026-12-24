@@ -1,19 +1,19 @@
 # Princípios fundamentais
-1|I|A República Federativa do Brasil»tem como fundamentos:»a [[soberania]]
-1|II|A República Federativa do Brasil»tem como fundamentos:»a [[cidadania]]
-1|III|A República Federativa do Brasil»tem como fundamentos:»a [[dignidade da pessoa humana]]
-1|IV|A República Federativa do Brasil»tem como fundamentos:»os [[valores sociais do trabalho e da livre iniciativa]]
-1|V|A República Federativa do Brasil»tem como fundamentos:»o [[pluralismo político]]
+1|I|A República Federativa do Brasil»tem como fundamentos:»a [[soberania]]|I,II,III,IV,V
+1|II|A República Federativa do Brasil»tem como fundamentos:»a [[cidadania]]|I,II,III,IV,V
+1|III|A República Federativa do Brasil»tem como fundamentos:»a [[dignidade da pessoa humana]]|I,II,III,IV,V
+1|IV|A República Federativa do Brasil»tem como fundamentos:»os [[valores sociais do trabalho e da livre iniciativa]]|I,II,III,IV,V
+1|V|A República Federativa do Brasil»tem como fundamentos:»o [[pluralismo político]]|I,II,III,IV,V
 1|caput|A República Federativa do Brasil, formada pela união [[indissolúvel]] dos Estados e Municípios e do Distrito Federal
 1|pu|Todo o poder emana do [[povo]], que o exerce por meio de representantes eleitos ou diretamente
 2|caput|São Poderes da União, [[independentes e harmônicos]] entre si, o Legislativo, o Executivo e o Judiciário
 3|I|Constituem objetivos fundamentais da República Federativa do Brasil:»construir uma sociedade [[livre, justa e solidária]]
 3|II|Constituem objetivos fundamentais da República Federativa do Brasil:»[[garantir]] o desenvolvimento nacional
 3|III|Constituem objetivos fundamentais da República Federativa do Brasil:»erradicar a pobreza e a marginalização e [[reduzir]] as desigualdades sociais e regionais
-4|I|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[independência nacional]]
-4|II|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[prevalência dos direitos humanos]]
-4|III|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[autodeterminação]] dos povos
-4|IV|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[não-intervenção]]
+4|I|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[independência nacional]]|I,II,III,IV,V
+4|II|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[prevalência dos direitos humanos]]|I,II,III,IV,V
+4|III|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[autodeterminação]] dos povos|I,II,III,IV,V
+4|IV|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»[[não-intervenção]]|I,II,III,IV,V
 4|VII|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»solução [[pacífica]] dos conflitos
 4|VIII|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»repúdio ao [[terrorismo e ao racismo]]
 4|X|A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios:»concessão de [[asilo político]]
@@ -22,7 +22,7 @@
 5|II|ninguém será obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de [[lei]]
 5|IV|é livre a manifestação do pensamento, sendo vedado o [[anonimato]]
 5|V|é assegurado o direito de resposta, [[proporcional ao agravo]], além da indenização por dano material, moral ou à imagem
-5|VIII|ninguém será privado de direitos por motivo de crença religiosa ou de convicção filosófica ou política, salvo se as invocar para eximir-se de obrigação legal a todos imposta e [[recusar-se a cumprir prestação alternativa]]
+5|VIII|ninguém será privado de direitos por motivo de crença religiosa ou de convicção filosófica ou política, salvo se as invocar para eximir-se de obrigação legal a todos imposta e [[recusar-se a cumprir prestação alternativa]], fixada em lei
 5|IX|é livre a expressão da atividade intelectual, artística, científica e de comunicação, independentemente de [[censura ou licença]]
 5|X|são invioláveis a intimidade, a vida privada, a [[honra]] e a imagem das pessoas
 5|XI|a casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de [[flagrante delito ou desastre]], ou para prestar socorro
@@ -45,10 +45,10 @@
 5|XXXIV.b|são a todos assegurados, independentemente do pagamento de taxas:»a obtenção de [[certidões]] em repartições públicas, para defesa de direitos
 5|XXXVI|a lei não prejudicará o [[direito adquirido]], o ato jurídico perfeito e a coisa julgada
 5|XXXVII|não haverá juízo ou tribunal de [[exceção]]
-5|XXXVIII.a|é reconhecida a instituição do júri»assegurados:»a [[plenitude de defesa]]
-5|XXXVIII.b|é reconhecida a instituição do júri»assegurados:»o [[sigilo das votações]]
-5|XXXVIII.c|é reconhecida a instituição do júri»assegurados:»a [[soberania dos veredictos]]
-5|XXXVIII.d|é reconhecida a instituição do júri»assegurados:»a competência para o julgamento dos crimes [[dolosos contra a vida]]
+5|XXXVIII.a|é reconhecida a instituição do júri»assegurados:»a [[plenitude de defesa]]|XXXVIII.a,XXXVIII.b,XXXVIII.c,XXXVIII.d
+5|XXXVIII.b|é reconhecida a instituição do júri»assegurados:»o [[sigilo das votações]]|XXXVIII.a,XXXVIII.b,XXXVIII.c,XXXVIII.d
+5|XXXVIII.c|é reconhecida a instituição do júri»assegurados:»a [[soberania dos veredictos]]|XXXVIII.a,XXXVIII.b,XXXVIII.c,XXXVIII.d
+5|XXXVIII.d|é reconhecida a instituição do júri»assegurados:»a competência para o julgamento dos crimes [[dolosos contra a vida]]|XXXVIII.a,XXXVIII.b,XXXVIII.c,XXXVIII.d
 5|XL|a lei penal não retroagirá, salvo para [[beneficiar o réu]]
 5|XLII|a prática do racismo constitui crime [[inafiançável e imprescritível]]
 5|XLII|a prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de [[reclusão]]
@@ -56,9 +56,9 @@
 5|XLIV|constitui crime [[inafiançável e imprescritível]] a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado democrático
 5|XLV|nenhuma pena passará da pessoa do condenado, podendo a obrigação de reparar o dano e a decretação do perdimento de bens ser»estendidas aos sucessores e contra eles executadas, até o [[limite do valor do patrimônio transferido]]
 5|XLVII.a|não haverá penas:»de morte, salvo em caso de [[guerra declarada]]
-5|XLVII.b|não haverá penas:»de caráter [[perpétuo]]
-5|XLVII.c|não haverá penas:»de [[trabalhos forçados]]
-5|XLVII.d|não haverá penas:»de [[banimento]]
+5|XLVII.b|não haverá penas:»de caráter [[perpétuo]]|XLVII.a,XLVII.b,XLVII.c,XLVII.d,XLVII.e
+5|XLVII.c|não haverá penas:»de [[trabalhos forçados]]|XLVII.a,XLVII.b,XLVII.c,XLVII.d,XLVII.e
+5|XLVII.d|não haverá penas:»de [[banimento]]|XLVII.a,XLVII.b,XLVII.c,XLVII.d,XLVII.e
 5|LI|nenhum brasileiro será extraditado, salvo o [[naturalizado]], em caso de crime comum, praticado antes da naturalização
 5|LII|não será concedida extradição de estrangeiro por crime [[político ou de opinião]]
 5|LIV|ninguém será privado da liberdade ou de seus bens sem o [[devido processo legal]]
@@ -120,11 +120,11 @@
 12|§3.VI|São privativos de brasileiro nato os cargos:»de [[oficial]] das Forças Armadas
 12|§3.VII|São privativos de brasileiro nato os cargos:»de Ministro de Estado da [[Defesa]]
 13|§1|São símbolos da República Federativa do Brasil a bandeira, o hino, as [[armas e o selo]] nacionais
-14|I|A soberania popular será exercida pelo sufrágio universal e pelo voto direto e secreto»mediante:»[[plebiscito]]
-14|III|A soberania popular será exercida»mediante:»[[iniciativa popular]]
-14|§1.II.b|O alistamento eleitoral e o voto são»facultativos para:»os maiores de [[setenta anos]]
-14|§1.II.c|O alistamento eleitoral e o voto são»facultativos para:»os maiores de [[dezesseis e menores de dezoito]] anos
-14|§1.II.a|O alistamento eleitoral e o voto são»facultativos para:»os [[analfabetos]]
+14|I|A soberania popular será exercida pelo sufrágio universal e pelo voto direto e secreto»mediante:»[[plebiscito]]|I,II,III
+14|III|A soberania popular será exercida»mediante:»[[iniciativa popular]]|I,II,III
+14|§1.II.b|O alistamento eleitoral e o voto são»facultativos para:»os maiores de [[setenta anos]]|§1.II.a,§1.II.b,§1.II.c
+14|§1.II.c|O alistamento eleitoral e o voto são»facultativos para:»os maiores de [[dezesseis e menores de dezoito]] anos|§1.II.a,§1.II.b,§1.II.c
+14|§1.II.a|O alistamento eleitoral e o voto são»facultativos para:»os [[analfabetos]]|§1.II.a,§1.II.b,§1.II.c
 14|§2|Não podem alistar-se como eleitores os estrangeiros e, durante o período do serviço militar obrigatório, os [[conscritos]]
 14|§3.VI.a|São condições de elegibilidade, na forma da lei:»a idade mínima de:»[[trinta e cinco anos]] para Presidente e Vice-Presidente da República e Senador
 14|§3.VI.b|São condições de elegibilidade, na forma da lei:»a idade mínima de:»[[trinta anos]] para Governador e Vice-Governador de Estado e do Distrito Federal
@@ -148,10 +148,10 @@
 19|I|É vedado à União, aos Estados, ao Distrito Federal e aos Municípios:»estabelecer cultos religiosos ou igrejas, subvencioná-los»ressalvada, na forma da lei, a [[colaboração de interesse público]]
 20|§2|A faixa de até [[cento e cinquenta quilômetros]] de largura, ao longo das fronteiras terrestres, designada como faixa de fronteira, é considerada fundamental para defesa do território nacional
 22|I|Compete privativamente à União legislar sobre:»direito civil, comercial, [[penal]], processual, eleitoral
-22|XI|Compete privativamente à União legislar sobre:»[[trânsito e transporte]]
-22|XXIX|Compete privativamente à União legislar sobre:»[[propaganda comercial]]
+22|XI|Compete [[privativamente à União]] legislar sobre:»trânsito e transporte
+22|XXIX|Compete [[privativamente à União]] legislar sobre:»propaganda comercial
 22|pu|[[Lei complementar]] poderá autorizar os Estados a legislar sobre questões específicas
-24|I|Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre:»direito [[tributário, financeiro, penitenciário, econômico e urbanístico]]
+24|I|Compete [[à União, aos Estados e ao Distrito Federal]] legislar concorrentemente sobre:»direito tributário, financeiro, penitenciário, econômico e urbanístico
 24|§1|No âmbito da legislação concorrente, a competência da União limitar-se-á a estabelecer [[normas gerais]]
 24|§2|A competência da União para legislar sobre normas gerais não exclui a competência [[suplementar]] dos Estados
 24|§3|Inexistindo lei federal sobre normas gerais, os Estados exercerão a competência legislativa [[plena]]
@@ -220,23 +220,23 @@
 57|caput|O Congresso Nacional reunir-se-á, anualmente, na Capital Federal, de [[2 de fevereiro]] a 17 de julho
 57|§2|A sessão legislativa não será interrompida sem a aprovação do projeto de [[lei de diretrizes orçamentárias]]
 58|§3|As comissões parlamentares de inquérito, que terão poderes de investigação próprios das [[autoridades judiciais]]
-59|I|O processo legislativo compreende a elaboração de:»[[emendas à Constituição]]
-59|IV|O processo legislativo compreende a elaboração de:»leis [[delegadas]]
-59|VI|O processo legislativo compreende a elaboração de:»[[decretos legislativos]]
+59|I|O processo legislativo compreende a elaboração de:»[[emendas à Constituição]]|I,II,III,IV,V,VI,VII
+59|IV|O processo legislativo compreende a elaboração de:»leis [[delegadas]]|I,II,III,IV,V,VI,VII
+59|VI|O processo legislativo compreende a elaboração de:»[[decretos legislativos]]|I,II,III,IV,V,VI,VII
 60|I|A Constituição poderá ser emendada mediante proposta:»de [[um terço]], no mínimo, dos membros da Câmara dos Deputados ou do Senado Federal
 60|III|A Constituição poderá ser emendada mediante proposta:»de [[mais da metade]] das Assembléias Legislativas
 60|§1|A Constituição não poderá ser emendada na vigência de [[intervenção federal, de estado de defesa ou de estado de sítio]]
 60|§2|A proposta será discutida e votada em cada Casa do Congresso Nacional, em dois turnos»considerando-se aprovada se obtiver, em ambos, [[três quintos]] dos votos dos respectivos membros
 60|§3|A emenda à Constituição será promulgada pelas [[Mesas da Câmara dos Deputados e do Senado Federal]]
-60|§4.I|Não será objeto de deliberação a proposta de emenda tendente a abolir:»a forma [[federativa]] de Estado
-60|§4.II|Não será objeto de deliberação a proposta de emenda tendente a abolir:»o voto [[direto, secreto, universal e periódico]]
-60|§4.III|Não será objeto de deliberação a proposta de emenda tendente a abolir:»a [[separação dos Poderes]]
-60|§4.IV|Não será objeto de deliberação a proposta de emenda tendente a abolir:»os direitos e garantias [[individuais]]
+60|§4.I|Não será objeto de deliberação a proposta de emenda tendente a abolir:»a forma [[federativa]] de Estado|§4.I,§4.II,§4.III,§4.IV
+60|§4.II|Não será objeto de deliberação a proposta de emenda tendente a abolir:»o voto [[direto, secreto, universal e periódico]]|§4.I,§4.II,§4.III,§4.IV
+60|§4.III|Não será objeto de deliberação a proposta de emenda tendente a abolir:»a [[separação dos Poderes]]|§4.I,§4.II,§4.III,§4.IV
+60|§4.IV|Não será objeto de deliberação a proposta de emenda tendente a abolir:»os direitos e garantias [[individuais]]|§4.I,§4.II,§4.III,§4.IV
 60|§5|A matéria constante de proposta de emenda rejeitada ou havida por prejudicada não pode ser objeto de nova proposta na mesma [[sessão legislativa]]
 61|§2|A iniciativa popular pode ser exercida pela apresentação à Câmara dos Deputados de projeto de lei»projeto de lei subscrito por, no mínimo, [[um por cento]] do eleitorado nacional
 61|§2|A iniciativa popular pode ser exercida pela apresentação à Câmara dos Deputados de projeto de lei»distribuído pelo menos por [[cinco Estados]]
 62|caput|Em caso de [[relevância e urgência]], o Presidente da República poderá adotar medidas provisórias, com força de lei
-62|§1.I.b|É vedada a edição de medidas provisórias sobre matéria»relativa a:»[[direito penal, processual penal e processual civil]]
+62|§1.I.b|É vedada a edição de medidas provisórias sobre matéria»relativa a:»direito [[penal, processual penal]] e processual civil
 62|§1.III|É vedada a edição de medidas provisórias sobre matéria»reservada a [[lei complementar]]
 62|§3|As medidas provisórias»perderão eficácia, desde a edição, se não forem convertidas em lei no prazo de [[sessenta dias]]
 62|§6|Se a medida provisória não for apreciada em até [[quarenta e cinco dias]] contados de sua publicação, entrará em regime de urgência
@@ -276,7 +276,7 @@
 ?102|I.b|Quem julga o Presidente da República nas infrações penais comuns?|O Supremo Tribunal Federal
 ?52|pu|Quem preside o julgamento do Presidente no Senado, em crime de responsabilidade?|O Presidente do Supremo Tribunal Federal
 # Poder Judiciário
-92|I-A|São órgãos do Poder Judiciário:»o [[Conselho Nacional de Justiça]]
+92|I-A|São órgãos do Poder Judiciário:»o [[Conselho Nacional de Justiça]]|I,I-A,II
 92|§2|O Supremo Tribunal Federal e os Tribunais Superiores têm jurisdição em [[todo o território nacional]]
 93|I|ingresso na carreira»cujo cargo inicial será o de [[juiz substituto]], mediante concurso público de provas e títulos
 94|caput|Um [[quinto]] dos lugares dos Tribunais Regionais Federais, dos tribunais dos Estados, e do Distrito Federal e Territórios será composto de membros do Ministério Público
@@ -302,7 +302,7 @@
 104|caput|O Superior Tribunal de Justiça compõe-se de, no mínimo, [[trinta e três]] Ministros
 105|I.a|Compete ao Superior Tribunal de Justiça:»nos crimes comuns, os [[Governadores]] dos Estados e do Distrito Federal
 111-A|caput|O Tribunal Superior do Trabalho compõe-se de [[vinte e sete]] Ministros
-118|IV|São órgãos da Justiça Eleitoral:»as [[Juntas Eleitorais]]
+118|IV|São órgãos da Justiça Eleitoral:»as [[Juntas Eleitorais]]|I,II,III,IV
 119|caput|O Tribunal Superior Eleitoral compor-se-á, no mínimo, de [[sete]] membros
 120|caput|Haverá um Tribunal Regional Eleitoral na capital de cada [[Estado e no Distrito Federal]]
 121|§2|Os juízes dos Tribunais Eleitorais»servirão por dois anos, no mínimo, e nunca por mais de [[dois biênios]] consecutivos

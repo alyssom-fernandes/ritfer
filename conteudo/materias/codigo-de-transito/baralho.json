@@ -357,21 +357,21 @@
    "k": "ctb-29-ix-esquerda",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "A ultrapassagem de outro veículo em movimento deverá ser feita pela {{c1::esquerda}}.",
+   "texto": "A ultrapassagem de outro veículo em movimento deverá ser feita pela {{c1::esquerda}}…",
    "extra": "CTB, art. 29, IX"
   },
   {
    "k": "ctb-29-vi-batedores",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Os veículos precedidos de {{c1::batedores}} terão prioridade de passagem.",
+   "texto": "Os veículos precedidos de {{c1::batedores}} terão prioridade de passagem…",
    "extra": "CTB, art. 29, VI"
   },
   {
    "k": "ctb-29-xii-trilhos",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Os veículos que se deslocam sobre {{c1::trilhos}} terão preferência de passagem sobre os demais.",
+   "texto": "Os veículos que se deslocam sobre {{c1::trilhos}} terão preferência de passagem sobre os demais…",
    "extra": "CTB, art. 29, XII"
   },
   {
@@ -392,7 +392,7 @@
    "k": "ctb-29-p2-menores",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Os veículos de maior porte serão sempre responsáveis pela segurança dos {{c1::menores}}.",
+   "texto": "Os veículos de maior porte serão sempre responsáveis pela segurança dos {{c1::menores}}…",
    "extra": "CTB, art. 29, § 2º"
   },
   {
@@ -406,21 +406,21 @@
    "k": "ctb-30-ii-manter-se-naquela-na-qual-esta",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá: se estiver circulando pelas demais faixas, {{c1::manter-se naquela na qual está circulando}}.",
+   "texto": "Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá: se estiver circulando pelas demais faixas, {{c1::manter-se naquela na qual está circulando}}…",
    "extra": "CTB, art. 30, II"
   },
   {
    "k": "ctb-32-caput-curvas-e-em-aclives-sem-visibi",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "O condutor não poderá ultrapassar veículos em vias com duplo sentido de direção e pista única, nos trechos em {{c1::curvas e em aclives sem visibilidade suficiente}}.",
+   "texto": "O condutor não poderá ultrapassar veículos em vias com duplo sentido de direção e pista única, nos trechos em {{c1::curvas e em aclives sem visibilidade suficiente}}…",
    "extra": "CTB, art. 32"
   },
   {
    "k": "ctb-32-caput-passagens-de-nivel",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "O condutor não poderá ultrapassar veículos… nas {{c1::passagens de nível}}, nas pontes e viadutos.",
+   "texto": "O condutor não poderá ultrapassar veículos… nas {{c1::passagens de nível}}, nas pontes e viadutos…",
    "extra": "CTB, art. 32"
   },
   {
@@ -434,7 +434,7 @@
    "k": "ctb-35-caput-luz-indicadora-de-direcao",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Antes de iniciar qualquer manobra que implique um deslocamento lateral, o condutor deverá indicar seu propósito de forma clara e com a devida antecedência, por meio da {{c1::luz indicadora de direção}}.",
+   "texto": "Antes de iniciar qualquer manobra que implique um deslocamento lateral, o condutor deverá indicar seu propósito de forma clara e com a devida antecedência, por meio da {{c1::luz indicadora de direção}}…",
    "extra": "CTB, art. 35"
   },
   {
@@ -462,7 +462,7 @@
    "k": "ctb-40-iii-ultrapassar",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "A troca de luz baixa e alta, de forma intermitente e por curto período de tempo… só poderá ser utilizada para indicar a intenção de {{c1::ultrapassar}} o veículo.",
+   "texto": "A troca de luz baixa e alta, de forma intermitente e por curto período de tempo… só poderá ser utilizada para indicar a intenção de {{c1::ultrapassar}} o veículo…",
    "extra": "CTB, art. 40, III"
   },
   {
@@ -476,7 +476,7 @@
    "k": "ctb-40-p2-pista-simples",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Os veículos que não dispuserem de luzes de rodagem diurna deverão manter acesos os faróis nas rodovias de {{c1::pista simples}} situadas fora dos perímetros urbanos.",
+   "texto": "Os veículos que não dispuserem de luzes de rodagem diurna deverão manter acesos os faróis nas rodovias de {{c1::pista simples}} situadas fora dos perímetros urbanos…",
    "extra": "CTB, art. 40, § 2º"
   },
   {
@@ -504,14 +504,14 @@
    "k": "ctb-44-caput-moderada",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Ao aproximar-se de qualquer tipo de cruzamento, o condutor do veículo deve demonstrar prudência especial, transitando em velocidade {{c1::moderada}}.",
+   "texto": "Ao aproximar-se de qualquer tipo de cruzamento, o condutor do veículo deve demonstrar prudência especial, transitando em velocidade {{c1::moderada}}…",
    "extra": "CTB, art. 44"
   },
   {
    "k": "ctb-47-caput-embarque-ou-desembarque-de-pas",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Quando proibido o estacionamento na via, a parada deverá restringir-se ao tempo indispensável para {{c1::embarque ou desembarque de passageiros}}.",
+   "texto": "Quando proibido o estacionamento na via, a parada deverá restringir-se ao tempo indispensável para {{c1::embarque ou desembarque de passageiros}}…",
    "extra": "CTB, art. 47"
   },
   {
@@ -525,7 +525,7 @@
    "k": "ctb-48-p2-perpendicular",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "O estacionamento dos veículos motorizados de duas rodas será feito em posição {{c1::perpendicular}} à guia da calçada (meio-fio) e junto a ela.",
+   "texto": "O estacionamento dos veículos motorizados de duas rodas será feito em posição {{c1::perpendicular}} à guia da calçada (meio-fio) e junto a ela…",
    "extra": "CTB, art. 48, § 2º"
   },
   {
@@ -539,28 +539,28 @@
    "k": "ctb-64-caput-10-dez-anos",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "As crianças com idade inferior a {{c1::10 (dez) anos}} que não tenham atingido 1,45 m (um metro e quarenta e cinco centímetros) de altura devem ser transportadas nos bancos traseiros.",
+   "texto": "As crianças com idade inferior a {{c1::10 (dez) anos}} que não tenham atingido 1,45 m (um metro e quarenta e cinco centímetros) de altura devem ser transportadas nos bancos traseiros…",
    "extra": "CTB, art. 64"
   },
   {
    "k": "ctb-64-caput-1-45-m-um-metro-e-quarenta-e",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "As crianças com idade inferior a 10 (dez) anos que não tenham atingido {{c1::1,45 m (um metro e quarenta e cinco centímetros)}} de altura devem ser transportadas nos bancos traseiros.",
+   "texto": "As crianças com idade inferior a 10 (dez) anos que não tenham atingido {{c1::1,45 m (um metro e quarenta e cinco centímetros)}} de altura devem ser transportadas nos bancos traseiros…",
    "extra": "CTB, art. 64"
   },
   {
    "k": "ctb-65-caput-todas-as-vias",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "É obrigatório o uso do cinto de segurança para condutor e passageiros em {{c1::todas as vias}} do território nacional.",
+   "texto": "É obrigatório o uso do cinto de segurança para condutor e passageiros em {{c1::todas as vias}} do território nacional…",
    "extra": "CTB, art. 65"
   },
   {
    "k": "ctb-46-caput-sinalizacao-de-advertencia",
    "a": "Normas de circulação",
    "tipo": "lacuna",
-   "texto": "Sempre que for necessária a imobilização temporária de um veículo no leito viário, em situação de emergência, deverá ser providenciada a imediata {{c1::sinalização de advertência}}.",
+   "texto": "Sempre que for necessária a imobilização temporária de um veículo no leito viário, em situação de emergência, deverá ser providenciada a imediata {{c1::sinalização de advertência}}…",
    "extra": "CTB, art. 46"
   },
   {
@@ -631,7 +631,7 @@
    "k": "ctb-62-caput-metade",
    "a": "Velocidade e vias",
    "tipo": "lacuna",
-   "texto": "A velocidade mínima não poderá ser inferior à {{c1::metade}} da velocidade máxima estabelecida.",
+   "texto": "A velocidade mínima não poderá ser inferior à {{c1::metade}} da velocidade máxima estabelecida…",
    "extra": "CTB, art. 62"
   },
   {
@@ -662,7 +662,7 @@
    "k": "ctb-57-caput-direita",
    "a": "Velocidade e vias",
    "tipo": "lacuna",
-   "texto": "Os ciclomotores devem ser conduzidos pela {{c1::direita}} da pista de rolamento.",
+   "texto": "Os ciclomotores devem ser conduzidos pela {{c1::direita}} da pista de rolamento…",
    "extra": "CTB, art. 57"
   },
   {
@@ -729,14 +729,14 @@
    "k": "ctb-143-v-6-000-kg-seis-mil-quilogramas",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "Categoria E… cuja unidade acoplada, reboque, semirreboque, trailer ou articulada tenha {{c1::6.000 kg (seis mil quilogramas)}} ou mais de peso bruto total.",
+   "texto": "Categoria E… cuja unidade acoplada, reboque, semirreboque, trailer ou articulada tenha {{c1::6.000 kg (seis mil quilogramas)}} ou mais de peso bruto total…",
    "extra": "CTB, art. 143, V"
   },
   {
    "k": "ctb-143-p1-1-um-ano",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "Para habilitar-se na categoria C, o condutor deverá estar habilitado no mínimo há {{c1::1 (um) ano}} na categoria B.",
+   "texto": "Para habilitar-se na categoria C, o condutor deverá estar habilitado no mínimo há {{c1::1 (um) ano}} na categoria B…",
    "extra": "CTB, art. 143, § 1º"
   },
   {
@@ -757,7 +757,7 @@
    "k": "ctb-145-ii-a-dois-anos-na-categoria-b",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "Para habilitar-se nas categorias D e E… estar habilitado: no mínimo há {{c1::dois anos na categoria B}}, ou no mínimo há um ano na categoria C, quando pretender habilitar-se na categoria D.",
+   "texto": "Para habilitar-se nas categorias D e E… estar habilitado: no mínimo há {{c1::dois anos na categoria B}}, ou no mínimo há um ano na categoria C, quando pretender habilitar-se na categoria D…",
    "extra": "CTB, art. 145, II, a"
   },
   {
@@ -808,7 +808,7 @@
    "k": "ctb-148-p1-direcao-defensiva",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "A formação de condutores deverá incluir, obrigatoriamente, curso de {{c1::direção defensiva}}.",
+   "texto": "A formação de condutores deverá incluir, obrigatoriamente, curso de {{c1::direção defensiva}}…",
    "extra": "CTB, art. 148, § 1º"
   },
   {
@@ -837,7 +837,7 @@
    "k": "ctb-148-a-caput-c-d-e-e",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "Os condutores das categorias {{c1::C, D e E}} deverão comprovar resultado negativo em exame toxicológico.",
+   "texto": "Os condutores das categorias {{c1::C, D e E}} deverão comprovar resultado negativo em exame toxicológico…",
    "extra": "CTB, art. 148-A"
   },
   {
@@ -858,7 +858,7 @@
    "k": "ctb-159-p1-a-sistema-informatizado",
    "a": "Habilitação",
    "tipo": "lacuna",
-   "texto": "O porte do documento de habilitação será dispensado quando, no momento da fiscalização, for possível ter acesso ao {{c1::sistema informatizado}}.",
+   "texto": "O porte do documento de habilitação será dispensado quando, no momento da fiscalização, for possível ter acesso ao {{c1::sistema informatizado}}…",
    "extra": "CTB, art. 159, § 1-A"
   },
   {
@@ -957,14 +957,14 @@
    "k": "ctb-263-p2-dois-anos",
    "a": "Pontos e penalidades",
    "tipo": "lacuna",
-   "texto": "Decorridos {{c1::dois anos}} da cassação da Carteira Nacional de Habilitação, o infrator poderá requerer sua reabilitação.",
+   "texto": "Decorridos {{c1::dois anos}} da cassação da Carteira Nacional de Habilitação, o infrator poderá requerer sua reabilitação…",
    "extra": "CTB, art. 263, § 2º"
   },
   {
    "k": "ctb-267-caput-leve-ou-media",
    "a": "Pontos e penalidades",
    "tipo": "lacuna",
-   "texto": "Deverá ser imposta a penalidade de advertência por escrito à infração de natureza {{c1::leve ou média}}.",
+   "texto": "Deverá ser imposta a penalidade de advertência por escrito à infração de natureza {{c1::leve ou média}}…",
    "extra": "CTB, art. 267"
   },
   {
@@ -1008,7 +1008,7 @@
    "k": "ctb-257-p7-30-trinta-dias",
    "a": "Pontos e penalidades",
    "tipo": "lacuna",
-   "texto": "Quando não for imediata a identificação do infrator, o principal condutor ou o proprietário do veículo terá o prazo de {{c1::30 (trinta) dias}}, contado da notificação da autuação, para apresentá-lo.",
+   "texto": "Quando não for imediata a identificação do infrator, o principal condutor ou o proprietário do veículo terá o prazo de {{c1::30 (trinta) dias}}, contado da notificação da autuação, para apresentá-lo…",
    "extra": "CTB, art. 257, § 7º"
   },
   {
@@ -1436,7 +1436,7 @@
    "k": "ctb-304-caput-imediato-socorro",
    "a": "Crimes de trânsito",
    "tipo": "lacuna",
-   "texto": "Deixar o condutor do veículo, na ocasião do sinistro, de prestar {{c1::imediato socorro}} à vítima.",
+   "texto": "Deixar o condutor do veículo, na ocasião do sinistro, de prestar {{c1::imediato socorro}} à vítima…",
    "extra": "CTB, art. 304"
   },
   {
@@ -1451,14 +1451,14 @@
    "k": "ctb-305-caput-fugir-a-responsabilidade",
    "a": "Crimes de trânsito",
    "tipo": "lacuna",
-   "texto": "Afastar-se o condutor do veículo do local do sinistro, para {{c1::fugir à responsabilidade}} penal ou civil.",
+   "texto": "Afastar-se o condutor do veículo do local do sinistro, para {{c1::fugir à responsabilidade}} penal ou civil…",
    "extra": "CTB, art. 305"
   },
   {
    "k": "ctb-306-caput-psicomotora",
    "a": "Crimes de trânsito",
    "tipo": "lacuna",
-   "texto": "Conduzir veículo automotor com capacidade {{c1::psicomotora}} alterada em razão da influência de álcool.",
+   "texto": "Conduzir veículo automotor com capacidade {{c1::psicomotora}} alterada em razão da influência de álcool…",
    "extra": "CTB, art. 306"
   },
   {

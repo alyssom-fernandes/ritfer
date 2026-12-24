@@ -39,7 +39,7 @@ insulina|Que órgão produz a insulina?|O pâncreas
 insulina-funcao|Que hormônio faz a glicose do sangue entrar nas células?|A insulina
 glucagon|Que hormônio do pâncreas aumenta a glicose no sangue?|O glucagon
 absorcao|Em que órgão ocorre a maior parte da absorção de nutrientes?|No intestino delgado
-vilosidades|Que dobras do intestino delgado aumentam a área de absorção?|As vilosidades
+vilosidades|Que projeções finas da parede do intestino delgado aumentam a área de absorção?|As vilosidades
 agua-grosso|Que órgão absorve água e forma as fezes?|O intestino grosso
 # Respiração
 alveolos|Onde acontece a troca de gases nos pulmões?|Nos alvéolos
