@@ -190,6 +190,9 @@ jobs:
       # uma vez a instalação ficou 45 min parada, sem erro: cada tentativa tem 5 min
       - run: |
           cd ui
+          # servidor de pacotes que não responde: 20 s e tenta outra vez; e o índice do manual, que trava a instalação, não faz falta
+          printf 'Acquire::http::Timeout "20";\nAcquire::https::Timeout "20";\nAcquire::Retries "5";\n' | sudo tee /etc/apt/apt.conf.d/99prazo > /dev/null
+          sudo rm -f /var/lib/man-db/auto-update
           for i in 1 2 3; do
             timeout -k 10 300 npx playwright-core install --with-deps ${{ matrix.motor }} > /dev/null && exit 0
             echo "a instalação do navegador parou (tentativa $i)"

@@ -84,7 +84,7 @@
       <p role="alert">{erro}</p>
       <button class="v-grande" onclick={() => trazer(lingua.id)}>Tentar de novo</button>
     {:else}
-      <p>Textos, exercícios e dicionário ficam no aparelho e abrem sem internet. O seu progresso continua como estava.</p>
+      <p>Fica no aparelho e abre sem internet. O seu progresso continua.</p>
       <progress max={vindo?.total || 1} value={vindo?.feitos ?? 0} aria-label="Baixando"></progress>
       <p class="v-apoio" role="status">{vindo?.total ? `${mb(vindo.feitos)} de ${mb(vindo.total)} MB` : "Começando…"}</p>
     {/if}
@@ -92,7 +92,7 @@
 {:else if escolher}
   <section class="porta">
     <h2>Que língua você quer estudar?</h2>
-    <p>Cada uma vem com textos, exercícios e dicionário, que ficam no aparelho e abrem sem internet. Dá para ter mais de uma.</p>
+    <p>Fica no aparelho e abre sem internet. Dá para ter mais de uma.</p>
     <Linguas onescolher={(l) => { escolher = false; pronta = l; }} />
   </section>
 {/if}
