@@ -167,5 +167,4 @@
 <style>
   .v-credito b { color: var(--tinta); font-weight: 680; text-underline-offset: 4px; }
   .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; }
-  .v-traducao b { color: var(--tinta); font-weight: 680; }
 </style>

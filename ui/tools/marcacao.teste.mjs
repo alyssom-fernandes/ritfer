@@ -45,10 +45,10 @@ export function tituloSemTeto(s) {
 const prova4 = tituloSemTeto("h1 { font-size: 2rem; }\nh2 { font-size: min(2rem, 10vw) }\nh3 { --maior: clamp(1.9rem, 9vw, 3rem) }\n@media (min-width: 60em) { h1 { font-size: 3rem } }\np { font-size: 1.5rem }");
 if (prova4.map((x) => x[0]).join() !== "1,3") { console.log("FALHOU o próprio detector:", JSON.stringify(prova4)); process.exit(1); }
 /** margem da página escrita à mão, e tela estreita medida só pela @media: [linha, conserto] */
-export const larguraNaMao = (s) => [[/\b(?:janela|innerWidth)\s*[<>]=?\s*1\d{3}\b/g, "a moldura do app mede em letras: use new MediaQuery(\"(min-width: Nem)\")"], [/margin[a-z-]*:[^;{}]*-22px/g, "use calc(-1 * var(--beira))"], [/@media \(max-width: 2[23](?:\.5)?em\)/g, "o iPhone não passa a letra à @media: use :root[data-apertada]"]]
+export const larguraNaMao = (s) => [[/\b(?:janela|innerWidth)\s*[<>]=?\s*1\d{3}\b/g, "a moldura do app mede em letras: use new MediaQuery(\"(min-width: Nem)\")"], [/margin[a-z-]*:[^;{}]*-22px/g, "use calc(-1 * var(--beira))"], [/tabular-nums/g, "o 1 e o 0 tabulares da Mona Sans parecem de outra letra: deixe os algarismos proporcionais"], [/@media \(max-width: 2[23](?:\.5)?em\)/g, "o iPhone não passa a letra à @media: use :root[data-apertada]"]]
   .flatMap(([re, x]) => [...s.matchAll(re)].map((m) => [s.slice(0, m.index).split("\n").length, x]));
-const prova5 = larguraNaMao(".a { margin: 0 -22px; }\n.b { margin: 0 calc(-1 * var(--beira)); }\n@media (max-width: 22.5em) { .c { gap: 0 } }\n@media (max-height: 38.75em), (max-width: 22.5em) { .d { gap: 0 } }\nconst larga = $derived(janela >= 1100);\nconst x = innerWidth - 24;");
-if (prova5.map((x) => x[0]).sort().join() !== "1,3,5") { console.log("FALHOU o próprio detector:", JSON.stringify(prova5)); process.exit(1); }
+const prova5 = larguraNaMao(".a { margin: 0 -22px; }\n.b { margin: 0 calc(-1 * var(--beira)); }\n@media (max-width: 22.5em) { .c { gap: 0 } }\n@media (max-height: 38.75em), (max-width: 22.5em) { .d { gap: 0 } }\nconst larga = $derived(janela >= 1100);\nconst x = innerWidth - 24;\n.e { font-variant-numeric: tabular-nums; }");
+if (prova5.map((x) => x[0]).sort().join() !== "1,3,5,7") { console.log("FALHOU o próprio detector:", JSON.stringify(prova5)); process.exit(1); }
 const prova3 = letraEmPx("a { font-size: 14px; }\nb { font: 600 1rem/1 x; font-size: max(1rem, 16px); }\nc { --maior: 30px }");
 if (prova3.map((x) => x[0]).join() !== "1,3") { console.log("FALHOU o próprio detector:", JSON.stringify(prova3)); process.exit(1); }
 const prova2 = lidosDepoisDeLimpar('{@const q = pergunta}\n<b onclick={() => { pergunta = null; q.fazer(); }}></b>\n<b onclick={() => { const { fazer } = q; pergunta = null; fazer(); }}>{q.botao}</b>');

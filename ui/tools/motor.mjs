@@ -25,6 +25,9 @@ function outroInstalado() {
 }
 const extra = outroInstalado();
 // os argumentos de linha de comando são do Chromium; o WebKit nem abre com eles
+/** O Playwright esconde as barras de rolagem, e no computador de verdade elas ocupam lugar: um defeito delas só
+ *  aparecia no app do Windows. Aqui elas ficam; no celular emulado continuam por cima, como no aparelho. */
+const COM_BARRAS = { ignoreDefaultArgs: ["--hide-scrollbars"] };
 const limpar = (o) => (MOTOR === "webkit" ? (({ args, ...resto }) => resto)(o) : o);
 // O perfil dos testes é o de quem já estudava inglês: o conteúdo dele vem sozinho, como vem para essa pessoa.
 // Quem testa a primeira escolha de língua abre com { semLingua: true }.
@@ -86,13 +89,13 @@ function emDisco(semLingua) {
 export const motor = {
   async launch({ semLingua, ...o } = {}) {
     if (MOTOR === "webkit") return emDisco(semLingua);
-    const b = await base.launch({ ...extra, ...limpar(o) });
+    const b = await base.launch({ ...COM_BARRAS, ...extra, ...limpar(o) });
     if (!semLingua) for (const n of ["newContext", "newPage"]) { const novo = b[n].bind(b); b[n] = async (...x) => { const c = await novo(...x); await c.addInitScript(JA_ESTUDAVA); return c; }; }
     if (LETRA !== 1 || KANA_INTEIRO) { const novo = b.newContext.bind(b); b.newContext = async (...x) => paginasComLetra(await novo(...x)); }
     return paginasComLetra(b);
   },
   async launchPersistentContext(pasta, { semLingua, ...o } = {}) {
-    const c = await base.launchPersistentContext(pasta, { ...extra, ...limpar(o) });
+    const c = await base.launchPersistentContext(pasta, { ...(MOTOR === "webkit" ? {} : COM_BARRAS), ...extra, ...limpar(o) });
     if (!semLingua) await c.addInitScript(JA_ESTUDAVA);
     for (const p of c.pages()) await comLetra(p);
     return paginasComLetra(c);

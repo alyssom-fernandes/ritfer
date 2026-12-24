@@ -86,6 +86,8 @@
     o.observe(el, { childList: true, subtree: true, characterData: true }); r.observe(el);
     // um aviso que entra em cima do cartão empurra a mesa: a página cresce, e o cartão não
     r.observe(document.body);
+    // e o rodapé que cresce (os botões de depois de gravar) também: o corpo tem a altura da tela e não acusa
+    for (const irmao of el.parentElement?.children ?? []) if (irmao !== el) r.observe(irmao);
     void document.fonts?.ready.then(ajustar);
     return { destroy() { o.disconnect(); r.disconnect(); } };
   }

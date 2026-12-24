@@ -122,6 +122,22 @@ for (const larg of LARGURAS) {
     conferir((await total(DELA)) === 0, "o desfazer deixou cartões");
   });
 
+  // a bandeira quadrada (Suíça, Vaticano) tomava o cartão inteiro, e a pergunta ficava fora da vista
+  if (larg >= 1100) await item("no cartão ao lado da lista, a foto cede altura para a pergunta aparecer", larg, async (pg) => {
+    await folha(pg);
+    await pg.locator("dialog.folha [data-pronto=bandeiras]").click();
+    await pg.getByRole("button", { name: /^Adicionar/ }).click();
+    await pg.locator("dialog.folha").waitFor({ state: "detached", timeout: 60_000 });
+    try {
+      await pg.getByRole("heading", { name: "Bandeiras do mundo" }).first().waitFor();
+      await pg.locator(".mesa .v-busca").first().fill("Vaticano"); await espera(1500);
+      const q = pg.frames().filter((f) => f !== pg.mainFrame()).at(-1);
+      const r = await q.evaluate(() => { const d = document.documentElement, i = document.querySelector("img"); return { sobra: d.scrollHeight - d.clientHeight, foto: Math.round(i?.clientHeight ?? 0), texto: document.body.innerText.trim() }; });
+      await foto(pg, `foto-cede-${larg}`);
+      conferir(/país/.test(r.texto) && r.foto >= 100, `cartão errado: ${JSON.stringify(r)}`);
+      conferir(r.sobra <= 1, `o cartão rola ${r.sobra} px, com a foto de ${r.foto} px`);
+    } finally { await pedir({ m: "desfazer" }); }
+  });
   await item("sem os arquivos das prontas, a folha diz e a matéria nova se cria", larg, async (pg) => {
     // a lista já veio com as Matérias (no computador, elas a mostram embaixo): a página recomeça sem ela
     await pg.route("**/baralhos/**", (r) => r.abort()); await pg.reload(); await pg.waitForSelector("[data-tela=baralhos]:visible", { timeout: 40_000 }); await irParaMaterias(pg);

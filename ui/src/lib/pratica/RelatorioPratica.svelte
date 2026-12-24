@@ -212,7 +212,7 @@
 <style>
   .grade { columns: 4 340px; column-gap: var(--e4); margin-top: var(--e4); }
   .grade > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
-  .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tabela { width: 100%; border-collapse: collapse; }
   .tabela th, .tabela td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--linha); }
   .tabela thead th { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
   .tabela .n { text-align: right; white-space: nowrap; }
@@ -228,7 +228,7 @@
   .barra-marco span { display: block; height: 100%; background: var(--marca); transform-origin: left; }
   .importar { cursor: pointer; }
   .partes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--grafite); font-size: var(--t-1); }
-  .partes strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .partes strong { color: var(--tinta); }
   .arquivos summary { cursor: pointer; color: var(--grafite); font-size: var(--t-1); width: max-content; }
   .arquivos summary:hover { color: var(--tinta); }
   .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e2); }

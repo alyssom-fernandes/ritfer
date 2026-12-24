@@ -281,7 +281,6 @@
   input[type="number"] { width: 6em; }
   .titulo-lista { margin: var(--e3) 0 0; font-size: var(--t0); }
   .nota { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .bloco > .botao { justify-self: start; }
   /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas.
      São as fichas de Praticar (Sem som, Sem microfone): cinza cheio, sem contorno; a marcada enche */
   .dias-semana { display: flex; flex-wrap: wrap; gap: 4px; max-width: 460px; }

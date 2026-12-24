@@ -85,6 +85,9 @@
     if (e === "outra" && escolhas.includes(e)) requestAnimationFrame(() => { campo?.focus({ preventScroll: true }); campo?.scrollIntoView({ block: "nearest" }); });
   }
 
+  /** a sugestão chega depois do campo: sem rolar até ela, num aparelho lento ela nascia atrás do Continuar */
+  const aVista = (e: HTMLElement) => { requestAnimationFrame(() => e.scrollIntoView({ block: "nearest" })); };
+
   async function continuar(ev: Event) {
     ev.preventDefault();
     if (ocupado || !escolhas.length) return;
@@ -154,7 +157,7 @@
       <input class="qual" bind:this={campo} bind:value={nome} disabled={!!ocupado} maxlength="80" placeholder="Direito, Anatomia…" aria-label="Nome da matéria" autocomplete="off" enterkeyhint="go" />
       {#if parecida}
         {@const p = parecida}
-        <p class="v-apoio ja">Já existe pronta: <button type="button" class="v-elo" disabled={!!ocupado} onclick={() => (folha = { em: p })}>{p.nome}</button></p>
+        <p class="v-apoio ja" use:aVista>Já existe pronta: <button type="button" class="v-elo" disabled={!!ocupado} onclick={() => (folha = { em: p })}>{p.nome}</button></p>
       {/if}
     {/if}
   </li>
@@ -241,7 +244,7 @@
   .pecas { position: relative; flex: none; width: 20px; height: 28px; }
   .pecas::before, .pecas::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--campo); border-radius: 5px; background: var(--papel); }
   .pecas::before { rotate: 12deg; translate: 4px 1px; }
-  .ja { margin: -4px 0 8px; }
+  .ja { margin: -4px 0 8px; scroll-margin-bottom: 150px; }
   .lado { font-size: 0.90625rem; color: var(--grafite); }
   /* embaixo do campo cabe a linha "Já existe pronta", que aparece enquanto se escreve, sem ficar atrás do botão */
   .qual { scroll-margin-bottom: 200px; width: 100%; min-height: 54px; margin: 2px 0 12px; padding: 12px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1rem; }

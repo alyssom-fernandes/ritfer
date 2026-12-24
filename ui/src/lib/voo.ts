@@ -6,7 +6,7 @@
 import { tick } from "svelte";
 import { movimento } from "./movimento.svelte";
 
-interface Voo { finished: Promise<void>; skipTransition: () => void }
+interface Voo { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void }
 type ComVoo = Document & { startViewTransition?: (f: () => Promise<void>) => Voo };
 
 /** `pronto`: o cartão já está na tela nova. A tela antiga fica parada até lá, no máximo 260 ms. */
@@ -21,6 +21,8 @@ export function comVoo(trocar: () => void, pronto: () => boolean = () => true): 
     const ate = performance.now() + 260;
     while (!pronto() && performance.now() < ate) await new Promise((ok) => setTimeout(ok, 12));
   });
+  // interrompida antes de começar, `ready` falha: sem tratar, vira erro na página
+  v.ready.catch(() => {});
   const pular = () => v.skipTransition();
   addEventListener("pointerdown", pular, { once: true });
   addEventListener("keydown", pular, { once: true });

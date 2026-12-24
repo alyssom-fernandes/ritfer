@@ -129,7 +129,7 @@
   .qual small { font-size: 0.875rem; color: var(--grafite); white-space: nowrap; }
   .qual[aria-current] { color: var(--ritmo-tinta, inherit); }
   .mais { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--grafite); cursor: pointer; }
-  .vindo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 0 0 14px; font-size: 0.875rem; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .vindo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 0 0 14px; font-size: 0.875rem; color: var(--grafite); }
   .vindo progress { grid-column: 1 / -1; width: 100%; height: 6px; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--superficie-2); }
   .vindo progress::-webkit-progress-bar { background: var(--superficie-2); }
   .vindo progress::-webkit-progress-value { background: var(--marca); }

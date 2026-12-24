@@ -62,6 +62,11 @@ for (const [w, h] of LARGURAS) {
     await ctx.addInitScript((g) => { for (const [k, v] of Object.entries(g)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, { "ritfer:guia-visto": "1", "ritfer:objetivo-dispensado": "1", ...guardado });
     if (antes) await ctx.addInitScript(antes);
     const p = await ctx.newPage(); p.setDefaultTimeout(9000);
+    // o app instalado busca as línguas e as prontas na pasta ao lado dele (casca/tauri/src/main.rs); aqui, do servidor
+    await p.route("http://acervo.localhost/**", async (r) => {
+      const x = await fetch(r.request().url().replace("http://acervo.localhost", URL0)).catch(() => null);
+      return x ? r.fulfill({ status: x.status, headers: { "Access-Control-Allow-Origin": "*", "Content-Type": x.headers.get("content-type") ?? "" }, body: Buffer.from(await x.arrayBuffer()) }) : r.abort();
+    });
     if (semRede) await p.route(semRede, (r) => r.abort());
     const erros = [], pedidos = []; p.on("pageerror", (e) => erros.push(e.message));
     await p.route(`${URL0}/ritfer`, async (rota) => {

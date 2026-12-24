@@ -370,7 +370,8 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // desligada nos ajustes, fica com a letra do modelo, nas cores do cartão do Ritfer. O tamanho
   // escolhido (`escala`) vale para todos: na letra do Ritfer muda o corpo; nos outros, o zoom.
   const tema = letra
-    ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
+    ? `html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,${c.texto} 38%,transparent) transparent}
+.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
 body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:106%;letter-spacing:-.018em;text-align:left;text-wrap:balance;align-content:start}
 /* o trecho comprido (lei, definição) se lê como texto, e não como cartaz: a classe é posta em FaceCartao.svelte */
 html.corrido body.card{font-weight:500;font-stretch:100%;letter-spacing:-.003em;line-height:1.36;text-wrap:pretty}
@@ -384,9 +385,11 @@ b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-d
 img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(${px(15)}px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
 .ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}.ritfer-pt{font-size:1em;line-height:1.14;color:${c.texto}}.ritfer-palavra{margin-top:20px}.ritfer-palavra,.ritfer-def{font-size:${px(17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}`
     : v.ritfer
-      ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}b,strong,.cloze{color:inherit!important}.ritfer-pergunta{color:${c.suave}}`
+      ? `html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,${c.texto} 38%,transparent) transparent}
+.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}b,strong,.cloze{color:inherit!important}.ritfer-pergunta{color:${c.suave}}`
       : v.escuro
-        ? `.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
+        ? `html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,${c.texto} 38%,transparent) transparent}
+.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
         : `.card{background:transparent!important}`;
   // zoom da letra do modelo: o tamanho escolhido e, nas telas largas, mais 20%
   const zoom = (z: number) => `.ritfer-zoom{zoom:${+z.toFixed(3)}}img{max-height:${Math.round(v.imagemMax / z)}px}`;

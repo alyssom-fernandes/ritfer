@@ -182,7 +182,7 @@
   // ---- imagem, som, fórmula e código: entram onde o cursor estava
   let lugar: Range | null = null;
   let pedindo = $state<"som" | "formula" | null>(null);
-  let mudando: HTMLElement | null = null;
+  let mudando = $state.raw<HTMLElement | null>(null);
   let arquivo = $state<HTMLInputElement>();
   /** Guarda o lugar do cursor: a janela que abre leva o foco. */
   export function marcarLugar() {

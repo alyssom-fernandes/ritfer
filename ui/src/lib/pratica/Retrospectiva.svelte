@@ -64,5 +64,5 @@
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--e3); }
   dl div { display: grid; gap: 2px; }
   dt { color: var(--grafite); font-size: var(--t-1); }
-  dd { margin: 0; font-size: var(--t2); font-weight: 680; font-stretch: var(--largura-titulo); font-variant-numeric: tabular-nums; }
+  dd { margin: 0; font-size: var(--t2); font-weight: 680; font-stretch: var(--largura-titulo); }
 </style>

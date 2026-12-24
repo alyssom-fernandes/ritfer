@@ -79,7 +79,6 @@
   audio { width: 100%; margin: 6px 0 16px; }
   .v-contorno { margin-top: 10px; }
   .parar { width: 14px; height: 14px; border-radius: 3px; background: currentColor; }
-  time { font-variant-numeric: tabular-nums; }
   .ate { margin: 12px 0 0 !important; text-align: center; font-size: 0.90625rem; }
   .v-erro { margin: 14px 0 0 !important; color: var(--tinta) !important; }
 </style>

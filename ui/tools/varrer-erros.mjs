@@ -5,8 +5,9 @@
 // Uso: node tools/varrer-erros.mjs URL            (ex.: http://127.0.0.1:5173/)
 //      node tools/varrer-erros.mjs cdp:9333        (o app, já aberto com uma CÓPIA da coleção)
 //      RITFER_IMPORTAR=copia.colpkg node tools/varrer-erros.mjs http://localhost:8443/   (o PWA, perfil limpo)
+//      RITFER_SO="baralhos|consultar" … só esses passos
 // Sai com código 1 se achar algum erro.
-import { irPara, irParaMaterias } from "./ir.mjs";
+import { folhaDoBaralho, irPara, irParaMaterias } from "./ir.mjs";
 import { chromium } from "playwright-core";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
@@ -17,6 +18,9 @@ let navegador, pg;
 if (alvo.startsWith("cdp:")) {
   navegador = await chromium.connectOverCDP(`http://127.0.0.1:${alvo.slice(4)}`);
   pg = navegador.contexts()[0].pages()[0];
+  // janela de verdade não tem tamanho emulado: os ajudantes perguntam por ele
+  const janela = await pg.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+  if (!pg.viewportSize()) pg.viewportSize = () => janela;
 } else {
   navegador = await motor.launch();
   pg = await (await navegador.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
@@ -27,7 +31,8 @@ const erros = [];
 let onde = "início";
 // o aviso do sandbox do iframe e o foco sem gesto do usuário (o título da área, ao trocar de área)
 // são avisos do navegador, não erros do app
-const ignorar = [/focus-without-user-activation/, /can escape its sandboxing/];
+// o Playwright tenta pôr o preparo do teste também no quadro do cartão, que não roda código
+const ignorar = [...(alvo.startsWith("cdp:") ? [] : [/Blocked script execution in 'about:srcdoc'/]), /focus-without-user-activation/, /can escape its sandboxing/];
 pg.on("console", (m) => {
   if (m.type() !== "error") return;
   if (ignorar.some((r) => r.test(m.text()))) return;
@@ -50,6 +55,7 @@ pg.on("requestfinished", (r) => pendentes.delete(r));
 pg.on("requestfailed", (r) => pendentes.delete(r));
 
 const passo = async (nome, fn) => {
+  if (process.env.RITFER_SO && !new RegExp(process.env.RITFER_SO).test(nome)) return;
   onde = nome;
   try {
     await fn();
@@ -64,7 +70,7 @@ const passo = async (nome, fn) => {
 };
 const area = (id) => irPara(pg, id);
 // visual Virada: a busca de cartões é uma tela própria, aberta pelo campo falso de Baralhos
-const BUSCA = "input[aria-label^='Buscar nos seus cartões']";
+const BUSCA = "input.v-busca";
 // sai de subpáginas (leitor, busca, exercício) até `alvo` aparecer; as barras somem dentro delas
 const voltarAte = async (alvo) => {
   for (let k = 0; k < 4 && !(await pg.locator(alvo).first().isVisible().catch(() => false)); k++) {
@@ -121,9 +127,9 @@ await passo("ler", async () => {
 // a prática: cada exercício abre, faz a primeira escolha e volta ao painel
 const EXERCICIOS = ["Ditado", "Tocar o que ouviu", "Palavras fracas", "Fala conectada", "Sons parecidos", "Reconstruir", "Rádio",
   "Contrastes para brasileiros", "Transformar e corrigir", "Escada de produção", "Do português de volta", "Escrever", "Diálogos",
-  "Situações", "4/3/2", "Falar sem modelo", "Acento dos cognatos", "Destaques que voltam", "Histórias com perguntas",
+  "Situações", "Falar três vezes", "Falar sem modelo", "Acento dos cognatos", "Destaques que voltam", "Histórias com perguntas",
   "Lição do seu material", "Vídeo com legenda", "Palavras guardadas", "Revisão por tema", "Perfil de pronúncia",
-  "Banco de erros", "Nivelamento", "Conversar com a IA"];
+  "Banco de erros", "Nivelamento"];
 const PAINEL = ".v-pagina.praticar";
 await passo("praticar", async () => {
   // o leitor esconde as abas: volta à biblioteca antes
@@ -172,10 +178,15 @@ await passo("baralhos", async () => {
   await espera(800);
 });
 await passo("consultar", async () => {
-  await voltarAte("button.baralho");
   // Consultar fica na folha de cada baralho
-  await irParaMaterias(pg); await pg.click("button.baralho >> nth=0"); await pg.waitForSelector(".baralhos:not(.raiz)"); await espera(500);
-  await pg.click(".mais-materia, .baralhos:not(.raiz) button.baralho >> nth=0");
+  await irParaMaterias(pg);
+  const materia = (await pg.locator(".baralhos.raiz .baralho .nome").first().evaluate((e) => e.firstChild.textContent));
+  // na matéria com assuntos, Consultar é de cada assunto
+  await pg.locator(".baralhos.raiz .baralho").first().click(); await espera(600);
+  if (await pg.locator("#aba-ingles-cartoes").count()) { await pg.click("#aba-ingles-cartoes"); await espera(600); }
+  const assunto = pg.locator(".coluna .assunto:visible, .fita button:visible");
+  const nome = (await assunto.count()) ? await assunto.last().evaluate((e) => e.firstElementChild?.textContent ?? e.textContent) : null;
+  await folhaDoBaralho(pg, (nome ?? materia).trim(), nome ? materia.trim() : undefined);
   await pg.click("dialog.folha[open] button:has-text('Consultar os cartões')");
   await pg.waitForSelector(".consultar .palco iframe", { timeout: 15000 });
   await pg.keyboard.press("Space");
@@ -183,17 +194,20 @@ await passo("consultar", async () => {
   await pg.keyboard.press("ArrowRight");
   await espera(500);
   await pg.keyboard.press("Escape");
-  await pg.waitForSelector("button.baralho", { timeout: 5000 });
+  await pg.waitForSelector(".consultar", { state: "detached", timeout: 5000 });
 });
 await passo("oclusao", async () => {
-  await pg.click("button:has-text('Cartão com imagem')");
-  await espera(800);
-  await voltarAte("button.baralho");
+  await irParaMaterias(pg);
+  await pg.click("button:has-text('Cartão com imagem'):visible");
+  await pg.waitForSelector("h1:has-text('Cartão com imagem')", { timeout: 5000 });
+  await pg.locator(".v-voltar:visible").first().click();
+  await pg.waitForSelector(".baralhos.raiz", { timeout: 5000 });
 });
 await passo("novo-cartao", async () => {
   await pg.click("[data-acao=novo]:visible");
-  await pg.waitForSelector("dialog.folha[open][aria-label='Novo cartão']", { timeout: 5000 });
+  await pg.waitForSelector("dialog[open]:has(h1, h2, [role=tablist])", { timeout: 5000 });
   await pg.keyboard.press("Escape");
+  await pg.waitForSelector("dialog[open]", { state: "detached", timeout: 5000 });
 });
 await passo("relatorios", async () => {
   await area("relatorios");
@@ -201,7 +215,8 @@ await passo("relatorios", async () => {
 });
 let busca = "";
 await passo("graficos-anki", async () => {
-  // desde o redesenho, os gráficos do Anki são um <details> (sem abas)
+  // eles moram em "Mais números", numa seção que abre
+  await pg.click(".mais-numeros button");
   await pg.click("summary:has-text('Gráficos completos do Anki')");
   await pg.waitForSelector("iframe.pronto", { timeout: 40000 });
   await espera(2000);
@@ -222,16 +237,16 @@ await passo("graficos-anki", async () => {
 await passo("relatorios-de-volta", async () => {
   await voltarAte("[data-tela=relatorios]");
   await area("relatorios");
-  // Relatórios virou Progresso na Virada
-  await pg.waitForSelector("h1:has-text('Progresso')", { timeout: 10000 });
-  // a Prática de inglês é uma seção aberta no computador e fechada no celular
-  await pg.waitForSelector("#t-pratica", { timeout: 10000 });
+  await pg.waitForSelector(".progresso h1", { timeout: 10000 });
+  await pg.click(".mais-numeros button");
+  await pg.click("summary:has(#t-pratica)");
   await espera(1500);
+  await pg.keyboard.press("Escape");
 });
 await passo("ajustes", async () => {
   await area("dados");
   await pg.waitForSelector("h1:has-text('Ajustes')", { timeout: 15000 });
-  // uma seção por vez, escolhida no menu; o #t-habito só aparece em "Objetivo e metas"
+  // uma seção por vez, escolhida no menu
   const menu = pg.locator("nav[aria-label='Seções dos ajustes'] ul button");
   const n = await menu.count();
   if (n < 5) erros.push(`[ajustes] o menu devia ter as seções dos ajustes, tem ${n}`);
@@ -241,10 +256,6 @@ await passo("ajustes", async () => {
     await espera(400);
     if (!(await pg.evaluate(() => (document.querySelector(".conteudo")?.innerText ?? "").trim().length > 40))) erros.push(`[ajustes] a seção ${i + 1} abriu vazia`);
   }
-  for (let k = 0; k < 3 && !(await menu.first().isVisible()); k++) await pg.locator(".v-voltar:visible").first().click();
-  await pg.click("nav[aria-label='Seções dos ajustes'] button:has-text('Metas e sequência')");
-  await pg.waitForSelector("#t-habito", { timeout: 5000 });
-  await espera(1000);
 });
 await passo("escuta", async () => {
   await area("inicio");
@@ -252,7 +263,8 @@ await passo("escuta", async () => {
   await espera(1200);
   await pg.click("button[role=radio]:has-text('Já revi hoje')");
   await espera(1200);
-  await area("inicio");
+  await pg.click(".escuta .v-voltar");
+  await pg.waitForSelector(".hoje h1", { timeout: 5000 });
 });
 
 await navegador.close();

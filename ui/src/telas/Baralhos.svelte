@@ -643,11 +643,13 @@
   let menu = $state.raw<{ x: number; y: number; itens: Acao[]; rotulo: string } | null>(null);
   const cartaoEmFoco = $derived(busca?.itens.find((i) => i.id === emFoco) ?? null);
   const temAssunto = $derived(!atual || (assunto ? assunto.filhos.length > 0 : fita.length > 0));
+  /** a coluna do assunto tem a largura do nome mais comprido à vista: as linhas são grades separadas, e a conta é uma só */
+  const larguraDoAssunto = $derived(Math.ceil(Math.max(0, ...(busca?.itens ?? []).map((i) => nomeCurto(i.baralho).length)) * 0.52));
   const comErros = $derived(!!busca?.itens.some((i) => Number(i.lapsos) > 0));
   const COLUNAS = $derived([
     { id: "p", nome: "Pergunta", coluna: "frente" as Coluna, largura: "minmax(0, 1.25fr)" },
     ...(COM_RESPOSTA.current ? [{ id: "r", nome: "Resposta", coluna: "verso" as Coluna, largura: "minmax(0, 1fr)" }] : []),
-    ...(temAssunto ? [{ id: "a", nome: "Assunto", coluna: "baralho" as Coluna, largura: "clamp(130px, 19%, 220px)" }] : []),
+    ...(temAssunto ? [{ id: "a", nome: "Assunto", coluna: "baralho" as Coluna, largura: `clamp(130px, ${larguraDoAssunto}rem, 30%)` }] : []),
     { id: "v", nome: "Volta", coluna: "vencimento" as Coluna, largura: "104px" },
     // sem nenhum erro na matéria, a coluna seria só espaço em branco
     ...(comErros ? [{ id: "e", nome: "Erros", coluna: "lapsos" as Coluna, largura: "56px" }] : []),
@@ -1246,7 +1248,7 @@
   .fita { position: relative; display: flex; gap: 8px; margin: 0 calc(-1 * var(--beira)) 14px; padding: 2px var(--beira); overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
   .fita::-webkit-scrollbar { display: none; }
   .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
-  .fita em { font-style: normal; font-weight: 560; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .fita em { font-style: normal; font-weight: 560; color: var(--grafite); }
   .fita [aria-pressed="true"] { border-color: var(--marca); background: var(--marca); color: var(--marca-tinta); }
   .fita [aria-pressed="true"] em { color: inherit; }
   .baralho > :global(.icone) { flex: none; color: var(--grafite); }
@@ -1320,7 +1322,7 @@
   .barra { flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .barra .v-busca { flex: 1 1 auto; max-width: 460px; height: 44px; min-height: 44px; margin: 0; padding-block: 0; }
   .barra .v-busca::-webkit-search-cancel-button { display: none; }
-  .quantos { flex: 1; min-width: max-content; color: var(--grafite); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .quantos { flex: 1; min-width: max-content; color: var(--grafite); font-size: 0.9375rem; }
   .barra .v-grande { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 22px; font-size: 1rem; }
   .barra .mais-materia { width: 44px; height: 44px; border-radius: 11px; }
   .duas { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 600px); gap: clamp(28px, 2.6vw, 60px); }
@@ -1335,7 +1337,6 @@
   .fila > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fila b { font-weight: 620; }
   .fila span { color: var(--grafite); }
-  .fila .numero { font-variant-numeric: tabular-nums; }
   .fila.fora b { color: var(--grafite); font-weight: 500; }
   .fila[aria-selected="true"] { border-color: transparent; border-radius: 8px; background: var(--superficie-2); }
   .fila[aria-selected="true"] span { color: var(--tinta); }

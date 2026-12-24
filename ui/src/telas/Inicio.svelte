@@ -739,7 +739,7 @@
   .semana .descanso .peca { width: 6px; }
   .semana .guardada { background: linear-gradient(to top, var(--peca) 50%, transparent 50%); border-color: var(--peca); }
   .seguidos { margin: 0; line-height: 1; }
-  .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 1.125rem; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 1.125rem; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; }
   .seguidos :global(.chama) { width: 0.95em; height: 0.95em; }
   @media (max-width: 59.99em) {
     .qual, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

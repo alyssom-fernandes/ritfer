@@ -1212,7 +1212,7 @@
   .onde { flex: 1; min-width: 0; height: 1.35em; overflow: hidden; display: flex; flex-wrap: wrap; column-gap: 0.28em; line-height: 1.35; padding-left: 2px; font-size: 0.9375rem; }
   .par { max-width: 100%; min-width: 0; display: flex; gap: 9px; }
   .onde strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 660; }
-  .onde :is(.resta, .oque) { flex: none; color: var(--grafite); font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .onde :is(.resta, .oque) { flex: none; color: var(--grafite); font: inherit; white-space: nowrap; }
   .acoes-cab { flex: none; display: flex; }
   .acoes-cab button { padding: 0; }
   .acabou .onde { visibility: hidden; }
@@ -1279,7 +1279,7 @@
   /* o fim (a forma é de lib/Fecho.svelte): o número grande e o rótulo embaixo, lado a lado */
   .placar { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0 0; }
   .placar > span { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 0.875rem; line-height: 1.2; color: var(--grafite); }
-  .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 1.5625rem; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 1.5625rem; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; white-space: nowrap; }
   /* o foguinho aceso antes dos dias seguidos: o dia contou */
   .placar .com-chama :global(.chama) { width: 0.85em; height: 0.85em; }
   .extra { margin: 20px 0 0; font-size: 1.0625rem; color: var(--grafite); }

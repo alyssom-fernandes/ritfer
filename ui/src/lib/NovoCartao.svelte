@@ -540,7 +540,6 @@
 
   @media (min-width: 68.75em) {
     .texto { width: 44px; height: 44px; }
-    header .abas { position: absolute; }
     .abas button { min-height: 38px; padding: 0 18px; }
     .um { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); overflow: hidden; }
     .escrever { min-height: 0; overflow: auto; padding: 22px 26px 24px; display: flex; flex-direction: column; }

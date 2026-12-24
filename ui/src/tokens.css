@@ -55,6 +55,7 @@
   --cal-3: #945083;
   --cal-4: #6a2d5c;
   --veu: rgb(6 7 9 / 0.42);
+  --papel-veu: color-mix(in srgb, rgb(6 7 9) 42%, var(--papel));
   --sombra-palco: 0 0 0 1px var(--linha);
   --sombra-cartao: 0 18px 30px -18px rgb(30 20 28 / 0.45);
   --fio-verso: #d8cbd6;
@@ -137,6 +138,7 @@
   --cal-3: #b85a9f;
   --cal-4: #e2a9cf;
   --veu: rgb(6 7 9 / 0.68);
+  --papel-veu: color-mix(in srgb, rgb(6 7 9) 68%, var(--papel));
   --sombra-palco: 0 0 0 1px var(--linha);
   --sombra-cartao: 0 18px 30px -16px rgb(0 0 0 / 0.75);
   --fio-verso: transparent;
@@ -150,6 +152,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; height: 100%; }
+/* No Windows e no Linux a barra de rolagem ocupa lugar e nasce branca e larga: aqui é fina e nas cores do app.
+   O lugar dela fica guardado na página, para nada andar de lado quando uma tela rola e a outra não. */
+:where(*) { scrollbar-width: thin; }
+html { scrollbar-color: var(--linha-forte) transparent; scrollbar-gutter: stable; }
+/* o véu das folhas não chega ao lugar da barra: com uma aberta, quem escurece ali é o fundo da página */
+html:has(dialog:modal) { background: var(--papel-veu); }
+html:has(dialog:modal) #app { min-height: 100%; background: var(--papel); }
 /* a letra do aparelho bem maior (lib/letra.svelte.ts): a palavra que não cabe na linha parte na sílaba, e a página
    nunca passa da largura da tela */
 :root[data-letra-grande] body { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }

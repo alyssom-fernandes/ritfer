@@ -171,7 +171,7 @@
       const doc = quadro?.contentDocument;
       if (Math.abs(h - alturaVista) <= 8 || !doc || !mostrados.has(doc)) return;
       alturaVista = h;
-      requestAnimationFrame(() => { if (doc === quadro?.contentDocument) { encaixarFrase(doc); ajustarImagem(doc); } });
+      requestAnimationFrame(() => { if (doc === quadro?.contentDocument) { encaixarFrase(doc); ajustarImagem(doc); caberFoto(doc); } });
     });
     ro.observe(caixa);
     return () => ro.disconnect();
@@ -232,6 +232,19 @@
     corpo.style.overflowWrap = coube ? "normal" : "";
     hifen(coube ? "manual" : "");
   }
+  /** A foto comum cede altura para o texto aparecer junto dela, sem rolar (a bandeira quadrada escondia a pergunta).
+   *  Com menos de 120 px não se vê mais nada: aí ela fica do tamanho que tem, e o cartão rola. */
+  function caberFoto(doc: Document) {
+    const raiz = doc.documentElement, zoom = doc.querySelector<HTMLElement>(".ritfer-zoom");
+    if (!encaixar || !raiz || !zoom) return;
+    const fotos = [...zoom.querySelectorAll("img")].filter((i) => i.naturalWidth && !i.closest(".ritfer-io, table"));
+    for (const i of fotos) i.style.maxHeight = "";
+    const sobra = raiz.scrollHeight - raiz.clientHeight, maior = fotos.sort((a, b) => b.clientHeight - a.clientHeight)[0];
+    if (!maior || sobra <= 0) return;
+    const alto = maior.clientHeight - Math.ceil(sobra / (Number(doc.defaultView?.getComputedStyle(zoom).zoom) || 1));
+    if (alto >= 120) maior.style.maxHeight = `${alto}px`;
+  }
+
   /** A imagem com partes inteira no que o título e o nome deixam livre. Num cartão deitado, a prancha em pé vai para
    *  o lado do texto, na altura toda. Onde ela ainda ficaria miúda, cresce até o dobro com a parte perguntada no
    *  meio, e o dedo ou a roda do mouse corre o resto. A caixa e a imagem têm sempre a mesma medida, senão as partes
@@ -354,6 +367,7 @@
     if (revelado && onampliar) for (const i of doc.querySelectorAll("img")) if (!i.closest(".ritfer-io, a")) i.classList.add("ritfer-ampliavel");
     encaixarFrase(doc);
     ajustarImagem(doc);
+    caberFoto(doc);
     medir();
     ajustarVerso(doc);
     trocou = aparece;

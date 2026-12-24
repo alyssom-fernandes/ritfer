@@ -418,7 +418,7 @@
   .topo .v-elo { font-size: 0.9375rem; }
   .lados { flex: none; margin: 4px 22px 10px; }
   .espera { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 40px 22px; font-size: 1.0625rem; font-weight: 640; text-align: center; }
-  .espera p { margin: 0; font-variant-numeric: tabular-nums; }
+  .espera p { margin: 0; }
   .espera .v-vira { width: 26px; height: 37px; border-radius: 6px; }
 
   .origem { flex: none; display: flex; flex-direction: column; min-height: 0; }
@@ -454,7 +454,7 @@
   .troca svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .titulos { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: var(--tinta); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
   .conta { display: flex; align-items: center; gap: 18px; min-height: 48px; border-bottom: 1px solid var(--linha); font-size: 0.9375rem; }
-  .todos { flex: 1; min-height: 44px; padding: 0; display: flex; align-items: center; gap: 14px; border: 0; background: none; color: var(--tinta); font-size: 0.9375rem; font-weight: 660; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .todos { flex: 1; min-height: 44px; padding: 0; display: flex; align-items: center; gap: 14px; border: 0; background: none; color: var(--tinta); font-size: 0.9375rem; font-weight: 660; cursor: pointer; }
   .lista { list-style: none; margin: 0; padding: 0 22px calc(20px + env(safe-area-inset-bottom)); }
   li[data-item] { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 40px; padding: 12px 0; border-bottom: 1px solid var(--linha); content-visibility: auto; contain-intrinsic-size: auto 104px; }
   .marcar { width: 44px; height: 44px; margin: -6px 0 0 -8px; padding: 0 0 0 8px; display: grid; place-items: center start; border: 0; background: none; cursor: pointer; }

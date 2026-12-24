@@ -23,7 +23,7 @@
   function acomodar(fica = false) {
     if (!caixa) return;
     const c = caixa.getBoundingClientRect(), alto = innerHeight, chao = parseFloat(getComputedStyle(caixa).bottom), vv = window.visualViewport;
-    const coisas = [...document.querySelectorAll<HTMLElement>("main :is(button, a, input, select, textarea, [contenteditable=true], h1, h2, p), nav, [role=toolbar]")]
+    const coisas = [...document.querySelectorAll<HTMLElement>("main :is(button, a, input, select, textarea, [contenteditable=true], h1, h2, p, iframe), nav, [role=toolbar]")]
       .map((e) => ({ e, r: e.getBoundingClientRect() }))
       .filter(({ e, r }) => r.width && r.height && r.right > c.left && r.left < c.right && r.bottom > 0 && r.top < alto && !e.closest("[inert]") && getComputedStyle(e).visibility !== "hidden")
       .map(({ e, r }) => ({ cima: r.top, baixo: r.bottom, p: peso(e, r.height) }));
@@ -70,6 +70,10 @@
   .geral { bottom: calc(12px + env(safe-area-inset-bottom)); opacity: 0; translate: 0 calc(8px - var(--sobe)); }
   .geral.pronto { opacity: 1; translate: 0 calc(0px - var(--sobe)); transition: opacity var(--d-rapida) ease-out, translate var(--d-media) var(--mola); }
   .fecha { min-width: 44px; display: grid; place-items: center; text-decoration: none; }
-  @media (min-width: 68.75em) { .geral { bottom: 34px; } }
+  @media (min-width: 68.75em) {
+    .geral { bottom: 34px; }
+    /* ao lado da lateral, onde ficam as listas: no centro, ele batia no painel do cartão e subia para cima dele */
+    :global(.app.com-navegacao:not(.foco, .imersivo)) ~ .geral, :global(.app.com-navegacao:not(.foco, .imersivo)) .geral { left: calc(236px + var(--margem)); transform: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .geral, .geral.pronto { translate: 0 calc(0px - var(--sobe)); transition: none; } }
 </style>
