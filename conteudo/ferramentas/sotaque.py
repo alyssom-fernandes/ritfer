@@ -7,7 +7,9 @@ que palavra era. Responde a duas perguntas que o Whisper não responde, porque e
       quanto os sons de cada voz diferem dos que o texto pede. A régua é gente lendo ("gente:de_de", FLEURS, CC BY 4.0):
       a voz que erra muito mais que ela tem sotaque ou engole som. PASTA é a saída da banca de vozes (banca-vozes.py).
   python sotaque.py pares LISTA.jsonl PASTA SAIDA.jsonl
-      {"k", "l", "voz", "t": "schon", "contra": "schön"}: a gravação PASTA/<k>.mp3 está mais perto de qual das duas?
+      {"k", "l", "voz", "t": "schon", "contra": "schön"}: a gravação PASTA/<k>.mp3 está mais perto de qual das duas? Duas
+      opiniões: a dos sons ("margem") e a do Whisper obrigado a escolher entre as duas palavras ("palavra"). Cada uma tem
+      viés (uma palavra comum ganha sempre); quem o desconta, comparando os dois lados do par, é o pares-som.mjs.
 
 Copyright (C) 2026 Alyssom Fernandes
 Licença: GNU AGPL-3.0-or-later
@@ -153,13 +155,38 @@ def banca(lingua, pasta, pedidas):
                   + " ".join(f"{s} {por[s][0]}/{por[s][1]}" for s in SONS[lingua] if por[s][1]) + "; trocas " + " ".join(f"{k} {n}" for k, n in trocas.most_common(12)), flush=True)
 
 
+def chances(a, palavras, lingua):
+    """O log da chance que o Whisper dá a cada palavra, ouvindo a gravação (16 kHz)."""
+    import falar
+    if falar._whisper is None:
+        falar.ouvir(np.zeros(8000, np.float32), 16000, lingua)
+    w = falar._whisper
+    from faster_whisper.tokenizer import Tokenizer
+    from faster_whisper.transcribe import get_ctranslate2_storage
+    tk = Tokenizer(w.hf_tokenizer, True, task="transcribe", language=lingua)
+    x = np.concatenate([np.zeros(4800, np.float32), a, np.zeros(4800, np.float32)])
+    f = w.feature_extractor(x)
+    n = f.shape[-1]
+    cheia = np.zeros((f.shape[0], w.feature_extractor.nb_max_frames), dtype=np.float32)
+    cheia[:, :min(n, cheia.shape[1])] = f[:, :cheia.shape[1]]
+    ouvido = w.model.encode(get_ctranslate2_storage(cheia[None]))
+    r = []
+    for p in palavras:
+        # com inicial maiúscula e ponto, como o Whisper escreve uma palavra solta; vale a melhor das duas grafias
+        jeitos = [tk.encode(" " + y) for y in {p[:1].upper() + p[1:] + ".", p}]
+        r.append(max(float(np.log(np.maximum(w.model.align(ouvido, tk.sot_sequence, [j], [min(n, cheia.shape[1])])[0].text_token_probs, 1e-9)).sum()) for j in jeitos))
+    return r
+
+
 def pares(lista, pasta, saida):
     with open(lista, encoding="utf-8") as f:
         itens = [json.loads(x) for x in f if x.strip()]
     certos, por_voz = 0, collections.defaultdict(lambda: [0, 0])
     with open(saida, "w", encoding="utf-8") as fora:
         for x in itens:
-            p = probabilidades(ler(os.path.join(pasta, x["k"] + ".mp3")))
+            som = ler(os.path.join(pasta, x["k"] + ".mp3"))
+            p = probabilidades(som)
+            wa, wb = chances(som, (x["t"], x["contra"]), x["l"])
             a, b = (pedidos(x[c], x["l"]) for c in ("t", "contra"))
             # a diferença de comprimento entre as duas palavras não pode decidir sozinha: a perda é por palavra inteira
             pa, pb = perda(p, a), perda(p, b)
@@ -167,7 +194,7 @@ def pares(lista, pasta, saida):
             certos += certo
             por_voz[x["voz"]][0] += certo
             por_voz[x["voz"]][1] += 1
-            fora.write(json.dumps({**x, "certo": certo, "margem": round(pb - pa, 2), "ouviu": " ".join(ouvidos(p)), "quer": " ".join(a), "contra_sons": " ".join(b)}, ensure_ascii=False) + "\n")
+            fora.write(json.dumps({**x, "certo": certo, "margem": round(pb - pa, 2), "palavra": round(wa - wb, 2), "ouviu": " ".join(ouvidos(p)), "quer": " ".join(a), "contra_sons": " ".join(b)}, ensure_ascii=False) + "\n")
     print(f"{certos} de {len(itens)} mais perto da palavra certa; " + "; ".join(f"{v} {c}/{n}" for v, (c, n) in sorted(por_voz.items())), flush=True)
 
 

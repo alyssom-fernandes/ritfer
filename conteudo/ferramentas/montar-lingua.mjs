@@ -119,7 +119,9 @@ export function fontesDeAudio(levas, pacote) {
   const ler = (arq) => abertos.get(arq) ?? abertos.set(arq, readFileSync(arq)).get(arq);
   for (const p of levas) {
     const i = JSON.parse(readFileSync(join(p, "indice.json"), "utf8"));
-    for (const [k, [n, ini, tam, ms]] of Object.entries(i)) mapa.set(k, { arq: join(p, `audio-${String(n).padStart(3, "0")}.bin`), ini, tam, ms });
+    // ignorar.json: falas em que a segunda gravação saiu pior que a primeira
+    const fora = new Set(existsSync(join(p, "ignorar.json")) ? JSON.parse(readFileSync(join(p, "ignorar.json"), "utf8")) : []);
+    for (const [k, [n, ini, tam, ms]] of Object.entries(i)) if (!fora.has(k)) mapa.set(k, { arq: join(p, `audio-${String(n).padStart(3, "0")}.bin`), ini, tam, ms });
   }
   const man = join(pacote, "manifesto.json");
   if (existsSync(man)) {

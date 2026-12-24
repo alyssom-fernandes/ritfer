@@ -25,6 +25,7 @@ jobs:
           cache: npm
           cache-dependency-path: ui/package-lock.json
       - run: cd ui && npm ci --silent && npm run check && for t in $(find src tools -name "*.teste.mjs"); do echo "== $t"; node "$t" || exit 1; done
+      - run: for t in conteudo/ferramentas/*.teste.mjs; do echo "== $t"; node "$t" || exit 1; done
       - run: node conteudo/ferramentas/prova.mjs
       # as matérias prontas passam na régua, e o que vai para o ar é o que está em conteudo/materias
       - run: node conteudo/ferramentas/conferir-baralhos.mjs && node conteudo/ferramentas/montar-baralhos.mjs --saida /tmp/baralhos && diff -r /tmp/baralhos ui/public/baralhos
