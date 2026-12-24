@@ -76,7 +76,7 @@ const medir = (toque) => p.evaluate((toque) => {
   }
   return out;
 }, toque);
-const virou = () => p.locator(".cartao.virado").waitFor({ timeout: 4000 });
+const virou = () => p.locator(".mesa:not(.partida) .cartao.virado").waitFor({ timeout: 4000 });
 
 /** Responde o item da vez. `modo`: "toque" ou "teclas". */
 async function responder(x, motorDoEx, ok, modo) {
@@ -195,7 +195,7 @@ try {
     certo("Espaço ouve a frase antes de responder", (await p.evaluate(() => window.falas.length)) === 1);
     await p.keyboard.press("1"); await virou(); await p.waitForTimeout(80);
     const f0 = await p.evaluate(() => window.falas.length); await p.keyboard.press("Space"); await p.waitForTimeout(60);
-    certo("Espaço no verso ouve de novo e não avança", (await p.evaluate(() => window.falas.length)) === f0 + 1 && (await p.locator(".cartao.virado").count()) === 1);
+    certo("Espaço no verso ouve de novo e não avança", (await p.evaluate(() => window.falas.length)) === f0 + 1 && (await p.locator(".mesa:not(.partida) .cartao.virado").count()) === 1);
     await p.keyboard.press("Enter"); await p.waitForTimeout(60);
     certo("a pergunta nova recebe o foco", await p.evaluate(() => !!document.activeElement?.matches(".px-frente")));
     await p.keyboard.press("Tab"); await p.keyboard.press("Tab");

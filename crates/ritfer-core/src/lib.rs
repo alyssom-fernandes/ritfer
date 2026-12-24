@@ -442,14 +442,19 @@ impl Nucleo {
             // ações de emergência no estudo: as duas entram no desfazer do Anki
             "adiar" | "suspender" => {
                 use anki_proto::scheduler::bury_or_suspend_cards_request::Mode;
-                let id = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
+                // com note_id, a nota inteira (o "=" e o "!" do Anki)
+                let nota = p["note_id"].as_i64();
+                let id = p["card_id"].as_i64();
+                if nota.is_none() && id.is_none() {
+                    bail!("falta card_id");
+                }
                 let modo = if p["m"] == "adiar" { Mode::BuryUser } else { Mode::Suspend };
                 let r: anki_proto::collection::OpChangesWithCount = pt.chamar(
                     SCHED,
                     "bury_or_suspend_cards",
                     &anki_proto::scheduler::BuryOrSuspendCardsRequest {
-                        card_ids: vec![id],
-                        note_ids: vec![],
+                        card_ids: if nota.is_some() { vec![] } else { id.into_iter().collect() },
+                        note_ids: nota.into_iter().collect(),
                         mode: modo as i32,
                     },
                 )?;
@@ -770,7 +775,7 @@ impl Nucleo {
             1 => "aprendizado",
             _ => "revisao",
         };
-        let (tocar_sozinho, repetir_pergunta) = self.audio_do_baralho(card);
+        let op = self.opcoes_do_cartao(card);
         Ok(json!({
             "cartao": {
                 "id": card.id,
@@ -780,7 +785,10 @@ impl Nucleo {
                 // qual modelo do tipo de nota (0 = o primeiro): o Anki põe `card{ord+1}` no body
                 "ord": card.template_idx,
                 // as opções de áudio da predefinição do baralho, como o Anki lê (cards.py, autoplay e replay_question_audio_on_answer_side)
-                "audio": { "tocar_sozinho": tocar_sozinho, "repetir_pergunta": repetir_pergunta },
+                "audio": { "tocar_sozinho": !op.disable_autoplay, "repetir_pergunta": !op.skip_question_when_replaying_answer },
+                // cronômetro e avanço automático, da mesma predefinição (reviewer.py, timer e auto_advance)
+                "tempo": tempo_do_cartao(&op),
+                "bandeira": card.flags & 7,
                 "lapsos": card.lapses,
                 "fila": fila_nome,
                 "frente": frente,
@@ -795,12 +803,12 @@ impl Nucleo {
         }))
     }
 
-    /// (tocar o áudio sozinho, repetir a pergunta ao repetir o verso) da predefinição do
-    /// baralho do cartão; num filtrado, a do baralho de origem, como no Anki. Se a leitura
-    /// falhar, vale o padrão do Anki (os dois ligados): o estudo não pode parar por isso.
-    fn audio_do_baralho(&self, card: &anki_proto::cards::Card) -> (bool, bool) {
+    /// As opções da predefinição do baralho do cartão (áudio, cronômetro, avanço automático); num
+    /// filtrado, as do baralho de origem, como no Anki. Se a leitura falhar, vale o padrão do
+    /// Anki (áudio ligado, sem cronômetro): o estudo não pode parar por isso.
+    fn opcoes_do_cartao(&self, card: &anki_proto::cards::Card) -> anki_proto::deck_config::deck_config::Config {
         let did = if card.original_deck_id != 0 { card.original_deck_id } else { card.deck_id };
-        let ler = || -> Result<(bool, bool)> {
+        let ler = || -> Result<anki_proto::deck_config::deck_config::Config> {
             let deck: anki_proto::decks::Deck = self.ponte.chamar(DECKS, "get_deck", &DeckId { did })?;
             let dcid = match deck.kind {
                 Some(anki_proto::decks::deck::Kind::Normal(n)) => n.config_id,
@@ -811,11 +819,37 @@ impl Nucleo {
                 "get_deck_config",
                 &anki_proto::deck_config::DeckConfigId { dcid },
             )?;
-            let c = conf.config.unwrap_or_default();
-            Ok((!c.disable_autoplay, !c.skip_question_when_replaying_answer))
+            Ok(conf.config.unwrap_or_default())
         };
-        ler().unwrap_or((true, true))
+        ler().unwrap_or_default()
     }
+}
+
+/// O cronômetro e o avanço automático do Anki, com o nome do que acontece no fim de cada tempo.
+/// Zero segundo quer dizer que aquele lado espera a pessoa.
+fn tempo_do_cartao(c: &anki_proto::deck_config::deck_config::Config) -> Value {
+    use anki_proto::deck_config::deck_config::config::{AnswerAction, QuestionAction};
+    let na_pergunta = match QuestionAction::try_from(c.question_action) {
+        Ok(QuestionAction::ShowReminder) => "aviso",
+        _ => "resposta",
+    };
+    let na_resposta = match AnswerAction::try_from(c.answer_action) {
+        Ok(AnswerAction::AnswerAgain) => "1",
+        Ok(AnswerAction::AnswerHard) => "2",
+        Ok(AnswerAction::AnswerGood) => "3",
+        Ok(AnswerAction::ShowReminder) => "aviso",
+        _ => "adiar",
+    };
+    json!({
+        "mostrar": c.show_timer,
+        "parar_na_resposta": c.stop_timer_on_answer,
+        "teto_s": c.cap_answer_time_to_secs,
+        "pergunta_s": c.seconds_to_show_question,
+        "resposta_s": c.seconds_to_show_answer,
+        "na_pergunta": na_pergunta,
+        "na_resposta": na_resposta,
+        "espera_audio": c.wait_for_audio,
+    })
 }
 
 /// Reescreve o rótulo do Anki em pt-BR ("<10 min(s)", "1,8 mês(es)", "1,9 a", com marcas

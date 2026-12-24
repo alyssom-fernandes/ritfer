@@ -191,8 +191,16 @@ async function testeC1() {
       }
       const r = await t.pg.evaluate(async () => {
         const M = window.__M, I = M.IDBFS;
+        // as gravações do próprio app ficam de fora desde antes da primeira resposta, e ela é salva aqui,
+        // inteira: é com o aparelho já em dia que a lista velha deixava a revisão do meio para trás. Antes
+        // isso dependia de o app terminar a dele a tempo, e o controle às vezes não perdia nada (GitHub, 24/12)
+        const daVez = I.syncfs;
+        while (M.FS.syncFSRequests) await new Promise((r) => setTimeout(r, 50));
+        I.syncfs = (m, pop, cb) => cb(null);
         const f1 = await window.__pedir({ m: "fila" });
         await window.__pedir({ m: "responder", card_id: f1.cartao.id, nota: 3, tempo_ms: 4000 });
+        I.syncfs = daVez;
+        await new Promise((ok) => M.FS.syncfs(false, ok));
         let soltar; const segurado = new Promise((s) => (soltar = s));
         const orig = I.getRemoteSet;
         I.getRemoteSet = (mount, cb) => { I.getRemoteSet = orig; orig(mount, (e, rem) => { segurado.then(() => cb(e, rem)); }); };

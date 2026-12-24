@@ -18,7 +18,7 @@
 </script>
 
 <script lang="ts">
-  import { tick, type Snippet } from "svelte";
+  import { tick, untrack, type Snippet } from "svelte";
   import Icone from "../Icone.svelte";
   import Sinal from "./Sinal.svelte";
   import { somRetorno } from "../sons";
@@ -100,10 +100,11 @@
     return { destroy() { o.disconnect(); r.disconnect(); fora.disconnect(); } };
   }
 
-  let mesa: HTMLElement;
+  let mesa: HTMLElement | undefined;
   /** O cartão respondido sai pela esquerda e o próximo sobe, como no estudo. Quem sai é uma cópia: o exercício troca
    *  na hora, a cópia não recebe toque e o leitor de tela não a vê. */
   function seguir(acao: () => void) {
+    if (!mesa) { acao(); return; }
     const cartao = mesa.querySelector<HTMLElement>(":scope > .cartao"), tela = mesa.closest<HTMLElement>(".v-ex") ?? document.body;
     if (movimento.reduzido || !cartao) { acao(); return; }
     tela.querySelector(".mesa.partida")?.remove();
@@ -121,6 +122,15 @@
       nova.animate([{ transform: "translate3d(0, 14px, 0) scale(0.975)", opacity: 0.35 }, {}], { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" });
     });
   }
+
+  // a medida que vale é a do instante em que vira, antes de a tela mudar: a última peça pode ter aberto uma linha agora mesmo
+  $effect.pre(() => {
+    if (!retorno && !outro) return;
+    untrack(() => {
+      const c = mesa?.querySelector<HTMLElement>(":scope > .cartao:not(.virado)");
+      if (c) c.style.setProperty("--alta", `${c.offsetHeight}px`);
+    });
+  });
 
   let botao = $state<HTMLButtonElement>();
   let visto = false;

@@ -272,6 +272,34 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.keyboard.up("Enter"); await espera(500);
     return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total ? "respondeu" : (await p.locator(".notas").count()) ? "" : "não mostrou a resposta";
   });
+  await item("cronômetro e avanço sozinho seguem as opções do baralho, e uma janela por cima para a conta", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
+    const tempo = { mostrar: true, parar_na_resposta: false, teto_s: 60, pergunta_s: 1, resposta_s: 1, na_pergunta: "resposta", na_resposta: "3", espera_audio: false };
+    await p.route("**/ritfer", async (r) => {
+      const m = JSON.parse(r.request().postData() ?? "{}").m;
+      if (m !== "fila" && m !== "responder") return r.continue();
+      const x = await r.fetch(), j = await x.json(); for (const f of [j, j.proximo]) if (f?.cartao) f.cartao.tempo = tempo;
+      return r.fulfill({ json: j });
+    });
+    const feitos = async () => (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total;
+    try {
+      // a primeira resposta é à mão: o cartão seguinte já chega com o tempo
+      await revelar(); await p.click(".nota[data-nota='4']"); await p.waitForSelector(".mostrar"); await espera(1800);
+      if (!/^0:0[1-9]$/.test(await p.locator(".relogio").innerText())) return "o cronômetro não conta";
+      if (await p.locator(".notas").count()) return "avançou sem ninguém pedir";
+      await p.click("[aria-label^='Mais ações']"); await p.click("button:has-text('Avançar sozinho')"); await espera(500);
+      await p.click("[aria-label^='Mais ações']"); // vigia o tempo todo: em dois segundos ele responderia e já estaria na frente do cartão seguinte
+      for (let k = 0; k < 18; k++) { if (await p.locator(".notas").count()) return "a conta seguiu com a janela aberta"; await espera(100); }
+      await p.keyboard.press("Escape");
+      await p.waitForSelector(".notas", { timeout: 4000 });
+      for (let k = 0; k < 30 && (await feitos()) < 2; k++) await espera(150);
+      if ((await feitos()) < 2) return "a resposta não veio sozinha";
+      await p.waitForSelector(".mostrar"); await p.keyboard.press("Shift+A");
+      for (let k = 0; k < 18; k++) { if (await p.locator(".notas").count()) return "Shift+A não parou o avanço"; await espera(100); }
+      return "";
+    } finally { await p.unroute("**/ritfer"); }
+  });
   await item("toque duplo na folha não atravessa para o que está embaixo", async () => {
     await abrir();
     await p.evaluate(() => {
@@ -775,7 +803,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.locator(".mostrar").first().click(); await espera(900);
     [a, b] = await cor(".palco", "--verso"); if (a !== b) return `no estudo, sobra a cor de baixo: ${a} e ${b}`;
     await abrirOutro("Transformar e corrigir"); await p.locator(".v-ex .v-linhas button", { hasText: "Mais natural" }).click(); await p.waitForSelector(".mesa .v-ops button"); await espera(500);
-    await p.locator(".mesa .v-ops button").first().click(); await p.waitForSelector(".cartao.virado"); await espera(900);
+    await p.locator(".mesa .v-ops button").first().click(); await p.waitForSelector(".mesa:not(.partida) .cartao.virado"); await espera(900);
     [a, b] = await cor(".cartao.virado", "--verso"); return a === b ? "" : `no exercício, sobra a cor de baixo: ${a} e ${b}`;
   });
   // Diálogos, Fala livre e Falar três vezes não tinham teclado nenhum: o computador obrigava a ir ao mouse

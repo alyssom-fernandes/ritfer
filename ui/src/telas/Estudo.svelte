@@ -412,6 +412,7 @@
     explicacao = "";
     escrevendoDica = false;
     fraseAberta = false;
+    bandeira = f.cartao?.bandeira ?? 0;
     inicioCartao = performance.now();
     if (f.cartao && !somDoEstudo.mudo && tocaSozinho(f.cartao)) tocar(audioDoLado(f.cartao, "frente"));
     // um minuto parado no mesmo cartão (a ideia do Speed Focus do Anki): um lembrete, sem decidir nada
@@ -634,19 +635,60 @@
     if (lado && f.cartao) await mostrarVerso(f.cartao);
   }
 
-  /** Bandeira do Anki (Ctrl+1 a Ctrl+7); a mesma de novo tira (o app só sabe a que pôs nesta sessão). */
-  const bandeiras = new Map<number, number>();
+  /** Avanço automático do Anki (Shift+A): cada lado espera os segundos das opções do baralho e segue sozinho.
+   *  Vale só nesta sessão, como lá; uma janela aberta por cima ou outra aba na frente param a conta. */
+  let avanca = $state(false);
+  const temTempo = $derived(!!cartao?.tempo && (cartao.tempo.pergunta_s > 0 || cartao.tempo.resposta_s > 0));
+  function avancarSozinho() {
+    if (!avanca && !temTempo) { aviso = "Escolha os segundos nas opções do baralho, em Avanço automático."; return; }
+    avanca = !avanca;
+    aviso = avanca ? "Os cartões avançam sozinhos." : "Os cartões esperam você.";
+  }
+  const soando = () => !!(tocando && !tocando.paused && !tocando.ended) || !!globalThis.speechSynthesis?.speaking;
+  $effect(() => {
+    void serie;
+    const t = cartao?.tempo, verso = revelado;
+    if (!avanca || !t || noFim || semProximo || maisAberto || info || editando || excluindo || revendo || fraseAberta || escrevendoDica || atalhosAbertos) return;
+    const s = verso ? t.resposta_s : t.pergunta_s;
+    if (!(s > 0)) return;
+    let r = setTimeout(function fim() {
+      if (document.hidden) { avanca = false; return; }
+      if (ocupado || (t.espera_audio && soando())) { r = setTimeout(fim, 250); return; }
+      const faz = verso ? t.na_resposta : t.na_pergunta;
+      if (faz === "aviso") aviso = verso ? "Acabou o tempo da resposta." : "Acabou o tempo da pergunta.";
+      else if (faz === "resposta") void revelar();
+      else if (faz === "adiar") void tirar("adiar");
+      else void responder(Number(faz) as 1 | 2 | 3);
+    }, s * 1000);
+    return () => clearTimeout(r);
+  });
+
+  /** O cronômetro do Anki, quando a opção do baralho pede: conta até o teto e para (na resposta, se for o caso). */
+  let segundos = $state(0);
+  $effect(() => {
+    void serie;
+    const t = cartao?.tempo;
+    if (!t?.mostrar || (revelado && t.parar_na_resposta)) return;
+    const conta = () => (segundos = Math.min(t.teto_s || 3600, Math.floor((performance.now() - inicioCartao) / 1000)));
+    conta();
+    const r = setInterval(conta, 1000);
+    return () => clearInterval(r);
+  });
+
+  /** Bandeira do Anki (Ctrl+1 a Ctrl+7); a mesma de novo tira. */
+  let bandeira = $state(0);
+  let bandeirasAntes: number[] = [];
   /** as cores das bandeiras do Anki; o número dentro é o da tecla, para quem não distingue a cor */
   const TINTAS = ["#ff7b7b", "#f5aa41", "#86ce5d", "#6f9dff", "#f097e4", "#5ccfca", "#ab72dd"];
   const CORES = ["", "vermelha", "laranja", "verde", "azul", "rosa", "turquesa", "roxa"];
   async function porBandeira(n: number) {
     if (!cartao || ocupado) return;
-    const id = cartao.id;
-    const nova = bandeiras.get(id) === n ? 0 : n;
+    const id = cartao.id, nova = bandeira === n ? 0 : n;
     ocupado = true;
     try {
       await nucleo.bandeira([id], nova);
-      bandeiras.set(id, nova);
+      bandeirasAntes.push(bandeira);
+      bandeira = nova;
       feitos.push("bandeira");
       ultimaNota = null;
       aviso = nova ? `Bandeira ${CORES[nova]}.` : "Bandeira tirada.";
@@ -783,15 +825,16 @@
     }
   }
 
-  async function tirar(acao: "adiar" | "suspender") {
+  async function tirar(acao: "adiar" | "suspender", nota?: number) {
     if (!cartao || ocupado) return;
     ocupado = true;
     try {
-      await (acao === "adiar" ? nucleo.adiar(cartao.id) : nucleo.suspender(cartao.id));
+      const r = await (acao === "adiar" ? nucleo.adiar(cartao.id, nota) : nucleo.suspender(cartao.id, nota)), n = r.cartoes ?? 1;
       feitos.push(acao);
       ultimaNota = null;
       await carregar();
-      aviso = acao === "adiar" ? "Cartão adiado para amanhã." : "Cartão suspenso: não volta até você reativar.";
+      aviso = n > 1 ? (acao === "adiar" ? `${n} cartões da nota adiados para amanhã.` : `${n} cartões da nota suspensos: não voltam até você reativar.`)
+        : acao === "adiar" ? "Cartão adiado para amanhã." : "Cartão suspenso: não volta até você reativar.";
     } catch (e) {
       aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -824,6 +867,7 @@
           await redesenhar();
           aviso = ultimo === "marca" ? "A marca foi desfeita." : "A edição foi desfeita.";
         } else if (ultimo === "bandeira") {
+          bandeira = bandeirasAntes.pop() ?? 0;
           aviso = "A bandeira foi desfeita.";
         } else if (ultimo === "excluir") {
           aviso = "A nota voltou.";
@@ -868,6 +912,8 @@
     if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S" || e.key === "@") { tirar("suspender"); return; }
+    if (e.key === "=" || e.key === "!") { tirar(e.key === "=" ? "adiar" : "suspender", cartao?.note_id); return; }
+    if (e.key === "A" && e.shiftKey) { e.preventDefault(); avancarSozinho(); return; }
     if (e.key === "*") { e.preventDefault(); marcar(); return; }
     if (e.key === "i" || e.key === "I") { e.preventDefault(); verInfo(); return; }
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
@@ -919,6 +965,7 @@
         <span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>
     <div class="acoes-cab">
+      {#if !noFim && cartao?.tempo?.mostrar}<span class="relogio" aria-hidden="true">{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, "0")}</span>{/if}
       {#if noFim && feitos.length}
         <!-- no fim, o desfazer fica onde estava no estudo (no celular não há Ctrl+Z): um toque errado
              no último cartão ainda tem volta, sem uma quarta linha de botão embaixo -->
@@ -935,6 +982,7 @@
           <button onclick={mudar} aria-pressed={somDoEstudo.mudo} aria-label="Silenciar os cartões"
             title={somDoEstudo.mudo ? "Som desligado: cartões e falas não tocam sozinhos (M)" : "Silenciar os cartões e as falas (M)"}><Icone nome={somDoEstudo.mudo ? "sem-som" : "som"} tamanho={22} /></button>
         {/if}
+        {#if avanca}<button onclick={avancarSozinho} aria-label="Parar de avançar sozinho" title="Parar de avançar sozinho (Shift A)"><Icone nome="pausar" tamanho={22} /></button>{/if}
         <button onclick={() => (maisAberto = true)} disabled={!cartao} aria-label="Mais ações: gravar, editar, adiar, suspender" title="Mais ações"><Icone nome="pontos" tamanho={22} /></button>
       {/if}
     </div>
@@ -1171,13 +1219,14 @@
         {#if revelado && palavra}<li><button onclick={() => escolher(() => (fraseAberta = true))}><Icone nome="ler" tamanho={22} /><span>Frase nova com “{palavra}”<em>Não muda a data da revisão</em></span><kbd>F</kbd></button></li>{/if}
         <li><button onclick={() => escolher(editar)} disabled={ocupado}><Icone nome="lapis" tamanho={22} /><span>Editar</span><kbd>E</kbd></button></li>
         <li><button onclick={() => escolher(verInfo)} disabled={ocupado}><Icone nome="info" tamanho={22} /><span>Informações</span><kbd>I</kbd></button></li>
+        {#if temTempo}<li><button onclick={() => escolher(avancarSozinho)} aria-pressed={avanca}><Icone nome="tocar" tamanho={22} /><span>{avanca ? "Parar de avançar sozinho" : "Avançar sozinho"}<em>No tempo das opções do baralho</em></span><kbd>Shift A</kbd></button></li>{/if}
         <li><button onclick={() => escolher(() => tirar("adiar"))} disabled={ocupado}><Icone nome="amanha" tamanho={22} /><span>Adiar para amanhã<em>Sai só da sessão de hoje</em></span><kbd>-</kbd></button></li>
         <li><button onclick={() => escolher(() => tirar("suspender"))} disabled={ocupado}><Icone nome="pausar" tamanho={22} /><span>Suspender<em>Não volta até você reativar</em></span><kbd>S</kbd></button></li>
         <li><button onclick={() => escolher(pedirExcluir)} disabled={ocupado}><Icone nome="lixo" tamanho={22} /><span>Excluir<em>A nota e todos os cartões dela</em></span><kbd>Ctrl Delete</kbd></button></li>
       </ul>
       <div class="bandeiras" role="group" aria-label="Bandeira">
         {#each CORES.slice(1) as cor, k (cor)}
-          <button onclick={() => escolher(() => porBandeira(k + 1))} disabled={ocupado} aria-pressed={bandeiras.get(cartao.id) === k + 1} aria-label="Bandeira {cor}" title="Bandeira {cor} (Ctrl {k + 1})"><i style:background={TINTAS[k]}>{k + 1}</i></button>
+          <button onclick={() => escolher(() => porBandeira(k + 1))} disabled={ocupado} aria-pressed={bandeira === k + 1} aria-label="Bandeira {cor}" title="Bandeira {cor} (Ctrl {k + 1})"><i style:background={TINTAS[k]}>{k + 1}</i></button>
         {/each}
       </div>
     </Folha>
@@ -1228,6 +1277,7 @@
   .onde strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 660; }
   .onde :is(.resta, .oque) { flex: none; color: var(--grafite); font: inherit; white-space: nowrap; }
   .acoes-cab { flex: none; display: flex; }
+  .relogio { align-self: center; min-width: 2.6em; padding: 0 6px; text-align: right; color: var(--grafite); font-size: 0.9375rem; }
   .acoes-cab button { padding: 0; }
   .acabou .onde { visibility: hidden; }
   .rec { width: 14px; height: 14px; border-radius: 50%; background: var(--erro); }

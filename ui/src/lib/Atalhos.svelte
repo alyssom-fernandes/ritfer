@@ -14,7 +14,7 @@
     { tela: "Estudo", itens: [
       ["Espaço ou Enter", "Mostrar a resposta; depois, responder com o botão padrão"], ["1 2 3 4", "De novo, Difícil, Bom, Fácil"],
       ["Ctrl Z", "Desfazer"], ["R", "Ouvir de novo"], ["M", "Silenciar ou ligar o som dos cartões"], ["G", "Gravar a sua voz e comparar"], ["F", "Frase nova com a palavra do cartão"],
-      ["E", "Editar o cartão"], ["-", "Adiar para amanhã"], ["S ou @", "Suspender"], ["*", "Marcar"], ["I", "Informações do cartão"], ["Ctrl Delete", "Excluir"],
+      ["E", "Editar o cartão"], ["-", "Adiar para amanhã"], ["S ou @", "Suspender"], ["=", "Adiar a nota inteira"], ["!", "Suspender a nota inteira"], ["Shift A", "Avançar sozinho, no tempo das opções do baralho"], ["*", "Marcar"], ["I", "Informações do cartão"], ["Ctrl Delete", "Excluir"],
       ["Ctrl 1 a Ctrl 7", "Bandeira (a mesma de novo tira)"], ["Toque no cartão", "Mostrar a resposta"],
       ["?", "Mostrar esta lista"], ["Esc", "Sair do estudo"],
     ] },

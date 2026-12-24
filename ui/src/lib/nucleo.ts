@@ -24,6 +24,11 @@ export interface Cartao {
   ord?: number;
   /** as opções de áudio da predefinição do baralho (Opções, Áudio) */
   audio?: { tocar_sozinho: boolean; repetir_pergunta: boolean };
+  /** o cronômetro e o avanço automático da mesma predefinição (Opções, Cronômetros e Avanço automático); 0 s = aquele lado espera a pessoa */
+  tempo?: { mostrar: boolean; parar_na_resposta: boolean; teto_s: number; pergunta_s: number; resposta_s: number;
+    na_pergunta: "resposta" | "aviso"; na_resposta: "adiar" | "1" | "2" | "3" | "aviso"; espera_audio: boolean };
+  /** a bandeira do Anki, de 1 a 7; 0 = nenhuma */
+  bandeira?: number;
   lapsos?: number;
   fila: "novo" | "aprendizado" | "revisao";
   frente: string;
@@ -341,8 +346,9 @@ export const nucleo = {
                                      intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));
     return r;
   },
-  adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
-  suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
+  /** com `note_id`, a nota inteira (o "=" e o "!" do Anki) */
+  adiar: (card_id: number, note_id?: number) => pedir<{ ok: boolean; cartoes?: number }>({ m: "adiar", card_id, note_id }),
+  suspender: (card_id: number, note_id?: number) => pedir<{ ok: boolean; cartoes?: number }>({ m: "suspender", card_id, note_id }),
   /** Desfaz a última ação da coleção, seja qual for (responder, mover, etiquetar, suspender,
    *  excluir, importar, editar, opções...). `acao` é o nome dela em português, do nosso
    *  vocabulário ("Excluir cartões"); `desfeito` é o mesmo texto (nome antigo do campo). */

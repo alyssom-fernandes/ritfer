@@ -73,11 +73,13 @@ for (const [w, h] of LARGURAS) {
     const a = await licao(), x = a && semPecasAMais(a, passoDe(a)), ruim = [];
     if (!x) throw new Error("não há passo");
     await p.waitForSelector(".v-ex .pe, .v-ex .cena"); await espera(120);
+    // com movimento, a cópia do cartão respondido ainda está saindo, e o verso dela não é o deste passo
+    await p.waitForSelector(".mesa.partida", { state: "detached", timeout: 3000 });
     const ver = async (parte, rola) => { if (foto) { await espera(500); await p.screenshot({ path: join(FOTOS, `${foto}-${parte}.png`) }); } for (const y of await medir(rola)) ruim.push(`${x.id} (${x.tela}) ${parte}: ${y}`); };
     const onde = (await p.locator(".v-ex").first().innerText()).slice(0, 200);
     await ver("frente", x.tela === "situacao");
     if (ficar) return ruim;
-    const virou = async () => { await p.waitForSelector(".cartao.virado"); await ver("verso"); };
+    const virou = async () => { await p.waitForSelector(".mesa:not(.partida) .cartao.virado"); await ver("verso"); };
     const adiante = async () => { if (modo === "teclas") { await espera(80); await p.keyboard.press("Enter"); } else await clicar(grande()); };
     if (x.tela === "ouvir") {
       await adiante(); await p.waitForSelector(".conversa li:not(.falta)"); await espera(300);
@@ -90,7 +92,7 @@ for (const [w, h] of LARGURAS) {
       // a letra nova passa por conhecer, ouvir, reconhecer e escrever; escrever se pula, e a opção sai do que está na tela
       const y = x.x, como = () => p.locator(".v-ex .px-como").first().innerText(), certas = new Set([y.mostra ?? y.sinal, y.som, y.pt, y.palavra.k ?? y.som]);
       let errei = certo;
-      for (let k = 0; k < 9 && !(await p.locator(".cartao.virado").count()); k++) {
+      for (let k = 0; k < 9 && !(await p.locator(".mesa:not(.partida) .cartao.virado").count()); k++) {
         const t = await como();
         if (k) await ver(`letra${k}`);
         const pula = p.getByRole("button", { name: "Pular a escrita" }), segue = p.locator(".v-ex .pe .v-grande", { hasText: "Continuar" }), ops = p.locator(".v-ex .pe .v-ops > button"), partes = p.locator("[data-parte]");
@@ -102,7 +104,7 @@ for (const [w, h] of LARGURAS) {
           if (!errei) { errei = true; const m = (n + 1) % ts.length; await (modo === "teclas" ? p.keyboard.press(String(m + 1)) : clicar(ops.nth(m))); await espera(400); }
           await (modo === "teclas" ? p.keyboard.press(String(n + 1)) : clicar(ops.nth(n)));
         } else if (await segue.count()) await adiante();
-        for (let j = 0; j < 20 && !(await p.locator(".cartao.virado").count()) && (await como()) === t; j++) await espera(100);
+        for (let j = 0; j < 20 && !(await p.locator(".mesa:not(.partida) .cartao.virado").count()) && (await como()) === t; j++) await espera(100);
       }
       await virou(); await adiante();
     } else if (x.tela === "item") {
@@ -189,7 +191,7 @@ for (const [w, h] of LARGURAS) {
     await comecar();
     const total = (await licao()).licao.passos.length, ruim = [];
     for (let k = 1; k <= total; k++) ruim.push(...await passo({ foto: FOTOS ? `${w}-${String(k).padStart(2, "0")}` : "" }));
-    await p.waitForSelector(".fecho-acoes"); await p.waitForSelector(".cartao.virado"); await espera(500); if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-99-fim.png`) });
+    await p.waitForSelector(".fecho-acoes"); await p.waitForSelector(".mesa:not(.partida) .cartao.virado"); await espera(500); if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-99-fim.png`) });
     const fim = (await p.locator(".v-ex").innerText()).replace(/\s+/g, " "); ruim.push(...(await medir(true)).map((x) => `fim: ${x}`));
     if (!/tudo certo de primeira/.test(fim)) ruim.push(`o fim diz: ${fim.slice(0, 160)}`);
     if (!/Consigo /.test(fim)) ruim.push("o fim não diz o que a pessoa consegue");

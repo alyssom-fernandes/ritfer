@@ -232,6 +232,16 @@ if (!SO || "matéria".includes(SO)) {
   for (const [parte, frente, verso] of [["Direitos fundamentais", "O que é o habeas corpus?", "A ação que protege a liberdade de ir e vir."], ["Direitos fundamentais", "Quem pode propor ação popular?", "Qualquer cidadão, com o título de eleitor em dia."],
     ["Poderes", "Quem julga o presidente nos crimes comuns?", "O Supremo Tribunal Federal, depois da autorização da Câmara."], ["Poderes", "Quantos senadores cada estado elege?", "Três, com dois suplentes cada um."]]) await pedir({ m: "nota_criar", baralho: `${nome}::${parte}`, frente, verso, etiquetas: [] });
 }
+/** Troca o tema e só volta quando a tela inteira trocou: numa máquina cheia, o fundo já era o escuro e o texto ainda
+ *  o do claro, e a conta de contraste acusava a tela no meio do caminho. */
+async function trocarTema(p, tema, ms) {
+  await p.emulateMedia({ colorScheme: tema });
+  await p.waitForFunction((t) => document.documentElement.dataset.tema === t, tema === "dark" ? "escuro" : "claro", { timeout: 8000 }).catch(() => {});
+  await p.waitForTimeout(ms);
+  await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  await p.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))]));
+}
+
 const b = await motor.launch();
 let ruins = 0, vistas = 0;
 const erros = new Set();
@@ -277,9 +287,7 @@ async function grupo([w, h], telas) {
       await p.waitForTimeout(450);
       await verTravas(p, onde);
       for (const tema of ["dark", "light"]) {
-        await p.emulateMedia({ colorScheme: tema });
-        await p.waitForTimeout(nome === "frente" || nome === "verso" ? 450 : 120);
-        await p.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))]));
+        await trocarTema(p, tema, nome === "frente" || nome === "verso" ? 450 : 120);
         vistas++;
         if (process.env.RITFER_FOTOS && (!SO || nome.includes(SO))) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `${w}-${tema}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) });
         if (SO && !nome.includes(SO)) continue;
@@ -314,8 +322,7 @@ async function exercicios([w, h]) {
   const nomes = await p.locator(".praticar .ex > span").evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim()));
   const ver = async (nome) => {
     for (const tema of ["dark", "light"]) {
-      await p.emulateMedia({ colorScheme: tema });
-      await p.waitForTimeout(200);
+      await trocarTema(p, tema, 200);
       vistas++;
       const r = [...(await p.evaluate(examina, w < 720)), ...(await palavrasDoCartao(p))];
       if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }

@@ -1157,3 +1157,72 @@ fn baralho_pronto_com_erro_nao_deixa_nada_pela_metade() {
     let nomes = ok(&mut n, json!({ "m": "baralhos" }))["baralhos"].to_string();
     assert!(!nomes.contains("Teste pronto"), "{nomes}");
 }
+
+/// O cronômetro e o avanço automático da predefinição, e a bandeira, chegam com o cartão; "=" e "!" levam a nota toda.
+#[test]
+fn fila_traz_tempo_e_bandeira_e_a_nota_inteira_sai() {
+    use anki_proto::deck_config::DeckConfigsForUpdate;
+    use anki_proto::deck_config::UpdateDeckConfigsRequest;
+    let pasta = Pasta::nova("tempo");
+    let mut n = nucleo(&pasta);
+    // frente e verso invertido: dois cartões da mesma nota
+    let t = tipo(&mut n, 1);
+    let r = ok(&mut n, json!({ "m": "nota_adicionar", "baralho": "Tempo", "tipo_id": t, "campos": ["casa", "house"] }));
+    let did = r["deck_id"].as_i64().unwrap();
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    let c = ok(&mut n, json!({ "m": "fila" }))["cartao"].clone();
+    // de fábrica: nada aparece e nada anda sozinho
+    assert_eq!((&c["tempo"]["mostrar"], &c["tempo"]["pergunta_s"], &c["bandeira"]), (&json!(false), &json!(0.0), &json!(0)));
+
+    let o: DeckConfigsForUpdate = n
+        .ponte()
+        .chamar("BackendDeckConfigService", "get_deck_configs_for_update", &anki_proto::decks::DeckId { did })
+        .unwrap();
+    let mut p = o.defaults.clone().unwrap();
+    p.name = "Com tempo".into();
+    let k = p.config.as_mut().unwrap();
+    (k.show_timer, k.stop_timer_on_answer, k.cap_answer_time_to_secs) = (true, true, 45);
+    (k.seconds_to_show_question, k.seconds_to_show_answer, k.wait_for_audio) = (6.0, 2.5, true);
+    (k.question_action, k.answer_action) = (1, 2);
+    let _: anki_proto::collection::OpChanges = n
+        .ponte()
+        .chamar(
+            "BackendDeckConfigService",
+            "update_deck_configs",
+            &UpdateDeckConfigsRequest {
+                target_deck_id: did,
+                configs: vec![p],
+                removed_config_ids: vec![],
+                mode: 0,
+                card_state_customizer: o.card_state_customizer,
+                limits: o.current_deck.and_then(|d| d.limits),
+                new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
+                fsrs: o.fsrs,
+                apply_all_parent_limits: o.apply_all_parent_limits,
+                fsrs_reschedule: false,
+                fsrs_health_check: o.fsrs_health_check,
+            },
+        )
+        .unwrap();
+    ok(&mut n, json!({ "m": "bandeira", "card_ids": [c["id"]], "bandeira": 3 }));
+    let c = ok(&mut n, json!({ "m": "fila" }))["cartao"].clone();
+    assert_eq!(c["bandeira"], 3);
+    assert_eq!(
+        c["tempo"],
+        json!({ "mostrar": true, "parar_na_resposta": true, "teto_s": 45, "pergunta_s": 6.0, "resposta_s": 2.5,
+            "na_pergunta": "aviso", "na_resposta": "3", "espera_audio": true })
+    );
+
+    // a nota inteira: os dois cartões saem, e um desfazer só traz os dois
+    let nota = c["note_id"].clone();
+    for (acao, busca) in [("suspender", "is:suspended"), ("adiar", "is:buried")] {
+        let r = ok(&mut n, json!({ "m": acao, "card_id": c["id"], "note_id": nota }));
+        assert_eq!(r["cartoes"], 2, "{acao}");
+        assert_eq!(achados(&mut n, busca).len(), 2, "{acao}");
+        ok(&mut n, json!({ "m": "desfazer" }));
+        assert_eq!(achados(&mut n, busca).len(), 0, "{acao}");
+    }
+    // sem a nota, só o cartão
+    assert_eq!(ok(&mut n, json!({ "m": "suspender", "card_id": c["id"] }))["cartoes"], 1);
+    assert!(erro(&mut n, json!({ "m": "suspender" })).contains("card_id"));
+}

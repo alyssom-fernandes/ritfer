@@ -244,11 +244,17 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Último cartão da sessão | fica na mesa até a conta do fim chegar e sai como os outros | mesa vazia enquanto a conta é feita | com a conta atrasada de propósito eram 33 quadros vazios | 368c053 |
 | Título novo da sequência | um cartão com o título de antes, que vira para o novo | uma linha de texto | é raro, e o pedido dá capricho dobrado a este momento; nesse dia ele toma o lugar da pergunta que volta amanhã | 368c053 |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
+| Cronômetro do Anki | aparece junto dos botões do alto quando a opção do baralho pede, e para no teto dela | sempre à vista, ou só nas informações do cartão | é o que a predefinição da pessoa já diz; de fábrica vem desligado | (este commit) |
+| Avanço automático | Shift+A ou "Mais ações", com os segundos e as ações das opções do baralho; uma janela por cima para a conta | tela própria de ajustes no Ritfer | as opções já existem no Anki e valem nos dois; no celular a linha só aparece se houver segundos marcados | (este commit) |
+| Nota inteira | `=` adia e `!` suspende a nota, como no Anki | só o cartão | quem vem do Anki usa os quatro atalhos | (este commit) |
+| Bandeira do cartão | vem com o cartão da fila | guardada só na tela | a bandeira posta no Anki não aparecia no estudo | (este commit) |
 
 ### Testes mudados nesta parte, e por quê
 - `motor.mjs`, `KANA_INTEIRO`: no Windows os testes medem com Meiryo, de largura cheia, como iPhone e Android; a letra que o Windows escolhia escondia o estouro.
 - `motor.mjs`, barras de rolagem à vista: o Playwright as escondia, e um defeito delas só apareceu no app do Windows.
-- `regressao.mjs`, "C1 controle": até três tentativas; a perda provocada depende da corrida com a gravação do próprio app. O que se exige do app não mudou.
+- `regressao.mjs`, "C1 controle": a primeira resposta é gravada por inteiro e só então as gravações ficam presas. Antes, uma gravação do app em curso às vezes salvava a revisão, e o controle passava ou falhava por sorte.
+- `regressao-licao.mjs` e `regressao-proprios.mjs`: procuram o cartão virado fora da cópia que sai pela esquerda; por 0,34 s há dois na tela.
+- `verificar-visual.mjs`: espera a troca de tema acabar antes de medir contraste; no WebKit com a máquina cheia, media a cor no meio do caminho.
 - `regressao-progresso.mjs`: o app instalado passou a buscar as línguas na pasta ao lado; o teste serve essa pasta.
 - `varrer-erros.mjs`: percurso refeito para as três áreas e a tela de criar; o que ele acusa não mudou.
 
