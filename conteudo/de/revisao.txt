@@ -3154,3 +3154,7 @@ hey: interj ei, oi
 min: s minuto
 abs: s parágrafo
 john: np John
+einen: art um
+einem: art um
+einer: art uma | pron alguém
+eines: art de um

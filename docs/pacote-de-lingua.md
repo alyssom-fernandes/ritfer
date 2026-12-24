@@ -12,6 +12,10 @@ Cada língua do Ritfer é um pacote: textos, exercícios, dicionário, frases e 
 | `conteudo/<l>/proprios/<exercicio>.json` | exercícios que só essa língua tem | à mão |
 | `conteudo/<l>/correcoes.json` | palavra → `{ classe: [traduções], "so"?: 1 }`, no lugar da automática (falsos cognatos, as mais comuns); com `so`, só as classes escritas ficam | à mão |
 | `conteudo/<l>/revisao.txt` | o dicionário revisto linha por linha: `ejercer: v exercer`, ou `juan: -` para tirar. Vale por cima das fontes e por baixo de `correcoes.json` | revisão em blocos, em duas leituras |
+| `conteudo/<l>/voz.json` | só o que se fala: palavra → como a voz deve ler (`"Chefin": "Scheffin"`), para o texto escrito não mudar. `leitura-voz.mjs` também abre número, hora, sigla e abreviatura; no alemão e no francês | à mão |
+| `conteudo/<l>/pares-fora.json` | palavra → vozes que não separam aquele som do par | `pares-fora.mjs`, a partir da medida de `sotaque.yml` |
+| `conteudo/ja/leitura-verbete.json` | a leitura de um kanji solto no sentido que o dicionário ensina (辛い, からい ou つらい) | à mão |
+| `conteudo/ja/vozes/*.wav` | a amostra que fixa cada voz desenhada | `irodori.py` |
 | `conteudo/<l>/dados/` | frases, dicionário, formas e frequência gerados de fontes livres | `lingua.mjs`; fora do git |
 | `conteudo/<l>/audio/lista.jsonl` | as falas que ainda não têm gravação; o GitHub (`audio.yml`) devolve os lotes, que entram no pacote com `--levas` | `montar-lingua.mjs <l> falas` |
 | `ui/public/pacotes/<l>/` | o pacote que o app baixa | `montar-lingua.mjs` |
@@ -116,7 +120,9 @@ O que vale em qualquer língua:
 - **tocar:** quando `palavra` está dentro de uma frase `f`, o montador põe em `ap` a gravação só da palavra.
 - **exemplo:** duas amostras do exercício (`exemplo: "embarazada, exquisito"`), para a lista.
 - **k** e **pista** (inglês): `k` é a chave do histórico de antes dos pacotes, que não pode mudar; `pista`, o que a frase pede, em português.
-- **pares:** o par com `"controle"` no fim nunca aparece no treino e mede se a pessoa ouve a diferença em palavra nova. O montador põe em `sons` a gravação de cada palavra nas vozes do exercício.
+- **pares:** o par com `"controle"` no fim nunca aparece no treino e mede se a pessoa ouve a diferença em palavra nova. O montador põe em `sons` a gravação de cada palavra nas vozes do exercício, na ordem delas, com `null` na voz que está em `pares-fora.json`. A tela só pergunta na voz em que as duas palavras têm som, e a prova cobra pelo menos duas por par.
+- **O alemão:** `inicio` é o que já vem escrito antes das peças, `verbo` é o infinitivo à mostra, `destaca` são as peças que o verso marca, `lema` é a palavra do dicionário de quem se pergunta o papel, e `vaos: true` põe o toque no vão entre as partes.
+- **O japonês:** `figura: ["maca", 3]` desenha o que se conta; `semLeitura` lista as palavras que aparecem sem furigana; `tempos` e `sentidos`, nos pares, são as batidas e a tradução de cada palavra; `cortes` leva a leitura dos trechos que não são frase do pacote; `mostra` é o kanji em cena, `as` a gravação do sinal e `af` a da frase.
 - **O que a tela registra:** `detalhe.volta: true` é a segunda tentativa de um item errado e não conta como item visto. Em pares, `item` é `grupo:palavra`, com `detalhe.teste` no controle.
 
 ### Ferramentas de quem escreve
@@ -128,6 +134,7 @@ O que vale em qualquer língua:
 | `node conteudo/ferramentas/ditado-lingua.mjs LINGUA gravar` | escolhe as frases do ditado no Tatoeba, por nível. `ditado-revisao.tsv` manda: `id<TAB>fora`, `id<TAB>tradução nova` ou `novo<TAB>nível<TAB>frase<TAB>tradução` |
 | `node conteudo/ferramentas/revisar.mjs LINGUA …` | aplica as correções de uma revisão, conferindo o trecho antigo |
 | `node conteudo/ferramentas/conferir.mjs LINGUA [parte]` | confere tudo e conta a régua |
+| `node conteudo/ferramentas/pares-fora.mjs LINGUA medida.jsonl gravar` | tira de cada par as vozes que não o separam e lista o par que ficou com menos de duas |
 | `node conteudo/ferramentas/prova.mjs` | confere os pacotes publicados: arquivos, conteúdo em dia com a fonte, aspas, dicionário, som de cada fala, fontes e licenças |
 
 ## Dados gerados
@@ -172,7 +179,9 @@ O que vale em qualquer língua:
 
 ### Leitura do japonês (`leituras`)
 
-`{ frase: "友[とも]だち|が|来[き]ます>来る|。" }`: palavras separadas por `|`, a leitura entre colchetes só nos kanji e a forma de dicionário depois de `>` quando é outra. Calculada na montagem por `leituras.py` (fugashi e UniDic), o mesmo analisador que a voz usa: o que se lê é o que se ouve.
+`{ frase: "友[とも]だち|が|来[き]ます>来る|。" }`: palavras separadas por `|`, a leitura entre colchetes só nos kanji e a forma de dicionário depois de `>` quando é outra. Calculada na montagem por `leituras.py` (fugashi e UniDic), o mesmo analisador que a voz usa: o que se lê é o que se ouve. Número ganha a leitura inteira entre chaves (`4,000円{よんせんえん}`). O `le` escrito à mão vale para a voz e só chega à tela quando a leitura automática está errada.
+
+O dicionário do japonês sai do JMdict e do KANJIDIC2 (`jmdict.py`, `completarJapones`), com o português revisto à mão. As letras latinas em cima da palavra não estão no pacote: o app as calcula da leitura (`romaji.ts`) e as mostra só nas letras que a pessoa ainda não firmou.
 
 ### Do lado do app (`ui/src/lib/lingua`)
 
@@ -200,8 +209,9 @@ Provas: `node src/lib/lingua/lingua.teste.mjs`, `node src/lib/lingua/pacotes.tes
 - Lotes `.bin` de até 2 MB, com MP3 inteiros colados, e um índice `{ chave: [lote, início, tamanho, ms] }`. O Cloudflare não atende pedido de trecho em arquivo estático; por isso o lote é pequeno e o trecho se corta no aparelho.
 - O que se usa junto (um texto, um diálogo) fica no mesmo lote.
 - Sem o pacote de áudio baixado, o app busca o lote na hora e o guarda. Sem rede e sem lote, usa a voz do sistema da mesma língua; sem ela, avisa.
-- Toda fala passa por um reconhecedor (Whisper), que transcreve e compara. Acima de 12% de diferença, a fala é refeita ou entra numa lista para revisão. Palavra solta não dá contexto a ele ("ajo" virava "Nacho"): ela é ouvida também depois de uma frase da mesma voz ("La palabra es… ajo"), e vale a melhor das duas escutas.
-- Voz: o nome de um timbre do Kokoro (`ef_dora`), uma mistura (`ef_dora+if_sara*2`, com peso) ou uma do Piper (`piper:<modelo>`, com `#n` para escolher o falante).
+- Toda fala passa por um reconhecedor (Whisper), que transcreve e compara. Acima de 12% de diferença, a fala é refeita ou entra numa lista para revisão. No japonês quem confere é um reconhecedor de sons, e a frase é refeita acima de 6%: gente falando fica em 2,5%, e o Whisper, que escreve kanji, não acusa a leitura trocada. Palavra solta não dá contexto a ele ("ajo" virava "Nacho"): ela é ouvida também depois de uma frase da mesma voz ("La palabra es… ajo"), e vale a melhor das duas escutas.
+- Voz: o nome de um timbre do Kokoro (`ef_dora`), uma mistura (`ef_dora+if_sara*2`, com peso) uma do Piper (`piper:<modelo>`, com `#n` para escolher o falante), do Pocket (`pocket:german_24l#anna`) ou da Irodori (`irodori:haruka#1`, desenhada de uma descrição, sem copiar ninguém).
+- Uma leva com gravação pior que a anterior leva um `ignorar.json`, com as chaves que não valem dela.
 
 ## A prova de uma língua
 
