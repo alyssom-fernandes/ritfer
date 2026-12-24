@@ -9,7 +9,10 @@ que palavra era. Responde a duas perguntas que o Whisper não responde, porque e
   python sotaque.py pares LISTA.jsonl PASTA SAIDA.jsonl
       {"k", "l", "voz", "t": "schon", "contra": "schön"}: a gravação PASTA/<k>.mp3 está mais perto de qual das duas? Duas
       opiniões: a dos sons ("margem") e a do Whisper obrigado a escolher entre as duas palavras ("palavra"). Cada uma tem
-      viés (uma palavra comum ganha sempre); quem o desconta, comparando os dois lados do par, é o pares-som.mjs.
+      viés (uma palavra comum ganha sempre); quem o desconta, comparando os dois lados do par, é o pares-fora.mjs.
+  python sotaque.py regravar LISTA.jsonl PASTA SAIDA.jsonl
+      grava cada palavra várias vezes, com a voz dela, e fica com a que mais se afasta das vizinhas (LISTA é a do
+      pares-regravar.mjs). Só escreve PASTA/<k>.mp3 e a medida nova quando alguma saiu melhor que a de antes.
 
 Copyright (C) 2026 Alyssom Fernandes
 Licença: GNU AGPL-3.0-or-later
@@ -198,8 +201,61 @@ def pares(lista, pasta, saida):
     print(f"{certos} de {len(itens)} mais perto da palavra certa; " + "; ".join(f"{v} {c}/{n}" for v, (c, n) in sorted(por_voz.items())), flush=True)
 
 
+# devagar, a vogal se abre; depressa, a consoante se marca. As vozes que sorteiam mudam também na mesma velocidade
+JEITOS = [1.0, 0.92, 0.85, 1.08, 0.78, 0.96, 0.88, 1.0, 0.82, 1.04]
+
+
+def nota(m, w):
+    """Uma nota só para as duas opiniões. Passar muito de certo não compensa a outra opinião em dúvida."""
+    return min(m, 3.0) / 2 + min(w, 5.0) / 4
+
+
+def regravar(lista, pasta, saida):
+    import falar
+    with open(lista, encoding="utf-8") as f:
+        itens = [json.loads(x) for x in f if x.strip()]
+    os.makedirs(pasta, exist_ok=True)
+    melhores = 0
+    with open(saida, "w", encoding="utf-8") as fora, open(os.path.join(pasta, "relatorio-1.jsonl"), "w", encoding="utf-8") as rel:
+        for i, x in enumerate(itens, 1):
+            lingua, vizinhas = x["l"], x["contras"]
+            quer, outras = pedidos(x["t"], lingua), [pedidos(c["contra"], lingua) for c in vizinhas]
+            cand = []
+            for vez, f in enumerate(JEITOS):
+                a, taxa = falar.sintetizar(x["voz"], x.get("le") or x["t"], float(x.get("v", 1.0)) * f, vez=vez)
+                a = falar.aparar(np.asarray(a, dtype=np.float32), taxa)
+                a16 = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / taxa)), np.arange(len(a)), a).astype(np.float32)
+                p = probabilidades(a16)
+                if p.shape[0] < len(quer) + 1:
+                    continue
+                certa = perda(p, quer)
+                cand.append((min(perda(p, o) - certa for o in outras) - 0.3 * certa / len(quer), a, taxa, a16, [perda(p, o) - certa for o in outras], " ".join(ouvidos(p))))
+            # o Whisper demora: só ouve as quatro que os sons mais aprovaram
+            cand.sort(key=lambda c: -c[0])
+            antes = min(nota(c["margem"], c["palavra"]) for c in vizinhas)
+            melhor = None
+            for _, a, taxa, a16, ms, ouviu in cand[:4]:
+                w = chances(a16, (x["t"], *(c["contra"] for c in vizinhas)), lingua)
+                ws = [w[0] - y for y in w[1:]]
+                n = min(nota(m, y) for m, y in zip(ms, ws))
+                if melhor is None or n > melhor[0]:
+                    melhor = (n, a, taxa, ms, ws, ouviu)
+            if melhor and melhor[0] > antes + 0.2:
+                melhores += 1
+                _, a, taxa, ms, ws, ouviu = melhor
+                falar.gravar_mp3(a, taxa, os.path.join(pasta, x["k"] + ".mp3"), int(x.get("kbps", 32)))
+                rel.write(json.dumps({"k": x["k"], "voz": x["voz"], "t": x["t"], "ouviu": ouviu, "erro": 0, "ms": round(1000 * len(a) / taxa)}, ensure_ascii=False) + "\n")
+                for c, m, w in zip(vizinhas, ms, ws):
+                    fora.write(json.dumps({"k": x["k"], "l": lingua, "voz": x["voz"], "t": x["t"], **c, "certo": m > 0, "margem": round(m, 2), "palavra": round(w, 2), "ouviu": ouviu}, ensure_ascii=False) + "\n")
+            if i % 20 == 0:
+                print(f"{i} de {len(itens)}, {melhores} melhores", flush=True)
+    print(f"pronto: {melhores} de {len(itens)} saíram melhores", flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "banca":
         banca(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif sys.argv[1] == "regravar":
+        regravar(*sys.argv[2:5])
     else:
         pares(*sys.argv[2:5])

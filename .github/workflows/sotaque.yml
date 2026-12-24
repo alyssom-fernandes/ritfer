@@ -63,9 +63,22 @@ jobs:
           levas=(); for p in baixado/*/; do [ -f "$p/indice.json" ] && levas+=(--levas "$p"); done
           node conteudo/ferramentas/pares-som.mjs ${{ matrix.t.lingua }} pares "${levas[@]}"
           python conteudo/ferramentas/sotaque.py pares pares/lista.jsonl pares sotaque.jsonl | tee sotaque.txt
+      # "de": a medida dos pares; sai uma leva com as gravações que ficaram melhores e a medida delas
+      - name: Regravar os pares que não se separam
+        if: matrix.t.que == 'regravar'
+        env:
+          RITFER_MODELOS: ${{ github.workspace }}/modelos
+        run: |
+          node conteudo/ferramentas/pares-regravar.mjs ${{ matrix.t.lingua }} baixado/*/sotaque.jsonl refazer.jsonl
+          bash conteudo/ferramentas/motores-voz.sh refazer.jsonl
+          bash conteudo/ferramentas/modelos-voz.sh "$RITFER_MODELOS" refazer.jsonl
+          python conteudo/ferramentas/sotaque.py regravar refazer.jsonl falas sotaque.jsonl | tee sotaque.txt
+          node conteudo/ferramentas/lotes.mjs refazer.jsonl falas lotes
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sotaque ${{ matrix.t.nome }}
-          path: sotaque.*
+          path: |
+            sotaque.*
+            lotes
           retention-days: 14
