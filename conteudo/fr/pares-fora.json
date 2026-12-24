@@ -1,0 +1,34 @@
+{
+ "banc": [
+  "piper:fr_FR-tom-medium",
+  "piper:fr_FR-upmc-medium#1"
+ ],
+ "bon": [
+  "piper:fr_FR-tom-medium",
+  "piper:fr_FR-upmc-medium#1"
+ ],
+ "cent": [
+  "piper:fr_FR-tom-medium"
+ ],
+ "lent": [
+  "piper:fr_FR-upmc-medium#1"
+ ],
+ "lin": [
+  "piper:fr_FR-upmc-medium#1"
+ ],
+ "saint": [
+  "piper:fr_FR-tom-medium"
+ ],
+ "train": [
+  "ff_siwis"
+ ],
+ "très": [
+  "ff_siwis"
+ ],
+ "vent": [
+  "piper:fr_FR-upmc-medium#1"
+ ],
+ "vin": [
+  "piper:fr_FR-upmc-medium#1"
+ ]
+}

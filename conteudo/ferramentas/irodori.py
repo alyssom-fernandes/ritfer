@@ -11,6 +11,7 @@ Copyright (C) 2026 Alyssom Fernandes
 Licença: GNU AGPL-3.0-or-later
 """
 import os
+import re
 import sys
 
 import numpy as np
@@ -43,6 +44,14 @@ _motor = {}
 
 def moras(le):
     return sum(c not in "ぁぃぅぇぉゃゅょゎ" and ("ぁ" <= c <= "ゔ" or c in "ーヴ") for c in le)
+
+
+def sem_silencio(a, taxa):
+    """A fala sem o silêncio das pontas, com 40 ms de folga."""
+    n = int(taxa * 0.01)
+    forca = np.sqrt(np.square(a[:len(a) // n * n].astype(np.float64)).reshape(-1, n).mean(1))
+    com_voz = np.flatnonzero(forca > max(0.004, 0.04 * forca.max(initial=0)))
+    return a[max(0, com_voz[0] - 4) * n:(com_voz[-1] + 5) * n] if len(com_voz) else a
 
 
 def depois_da_pausa(a, taxa):
@@ -97,7 +106,20 @@ def desenhar(voz):
     return len(a) / taxa
 
 
+def frases(texto):
+    """As frases do texto, cada uma com a sua pontuação; fala entre aspas não se parte."""
+    if "「" in texto or "『" in texto:
+        return [texto]
+    return [x for x in re.findall(r"[^。？！?!]+[。？！?!]*", texto) if x.strip()]
+
+
 def falar(voz, texto, velocidade=1.0, semente=1, le=None, solto=False):
+    # do terceiro sorteio em diante, uma frase de cada vez: com duas curtas juntas, a voz às vezes engole a primeira
+    pedacos = frases(texto) if semente > 2 and semente % 2 else [texto]
+    if len(pedacos) > 1:
+        partes = [pedir(FALA, p, ref_wavs=[arquivo(voz)], duration_scale=1.0 / velocidade, seed=int(semente)) for p in pedacos]
+        taxa, vao = partes[0][1], np.zeros(int(partes[0][1] * 0.3), np.float32)
+        return np.concatenate([x for a, _ in partes for x in (sem_silencio(a, taxa), vao)][:-1]), taxa
     resto = dict(ref_wavs=[arquivo(voz)], duration_scale=1.0 / velocidade, seed=int(semente))
     if le and not solto and moras(le) <= CURTA:
         a, taxa = pedir(FALA, ANTES + texto.rstrip("。") + ("" if texto[-1] in "？！?!" else "。"), **resto)

@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from irodori import CURTA, depois_da_pausa, moras
+from irodori import CURTA, depois_da_pausa, frases, moras, sem_silencio
 from ouvir_ja import partes
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -36,6 +36,13 @@ a = depois_da_pausa(som((0.2, 0), (1.6, 1), (0.5, 0), (0.15, 1), (0.14, 0), (0.1
 ver("corte na pausa", 0.8 < len(a) / T < 0.98, True)
 ver("sem pausa que separe", depois_da_pausa(som((0.2, 0), (1.6, 1), (0.1, 0), (0.2, 1), (0.2, 0)), T), None)
 ver("silêncio", depois_da_pausa(np.zeros(T, np.float32), T), None)
+
+# frase por frase
+ver("duas frases", frases("ありがとうございます。待っています。"), ["ありがとうございます。", "待っています。"])
+ver("pergunta e exclamação", frases("えっ、山？じゃ、今井さんも山ですね！"), ["えっ、山？", "じゃ、今井さんも山ですね！"])
+ver("uma só", frases("はい、今、持っています。"), ["はい、今、持っています。"])
+ver("entre aspas não parte", frases("太郎は「麺でしょ？知ってるよ」と言った。"), ["太郎は「麺でしょ？知ってるよ」と言った。"])
+ver("sem silêncio nas pontas", round(len(sem_silencio(som((0.5, 0), (1, 1), (0.7, 0)), T)) / T, 1), 1.1)
 
 # a fala comprida: pedaços de até 8 s, emendados sem sobra, com o corte dentro de uma pausa
 x = som((5, 1), (0.4, 0), (5.5, 1), (0.4, 0), (4.5, 1))
