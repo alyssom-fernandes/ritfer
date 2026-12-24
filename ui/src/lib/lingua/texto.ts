@@ -117,3 +117,13 @@ export function buscas(palavra: string, lema: string | undefined, formas: Record
 
 export const paraHiragana = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 export const semSinais = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
+
+/** As palavras de um pedaço da frase, com o corte e a leitura que têm nela: cortado sozinho, "ございます" virava
+ *  "go za i masu". Nulo quando o pedaço não é da frase ou começa no meio de uma palavra. */
+export function pedaco(frase: Token[], p: string): Token[] | null {
+  for (let i = 0; i < frase.length; i++) {
+    let t = "";
+    for (let j = i; j < frase.length && t.length < p.length; j++) { t += frase[j].t; if (t === p) return frase.slice(i, j + 1); }
+  }
+  return null;
+}

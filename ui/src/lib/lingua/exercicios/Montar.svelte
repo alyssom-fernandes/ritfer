@@ -121,11 +121,11 @@
         <!-- o molde reserva a altura de todas as peças: nada desce quando a segunda linha começa -->
         <div class="molde" aria-hidden="true">{#each x.pecas as p, n (n)}<i class="v-palavra" class:sobra={sobram.has(n)}>{p}</i>{/each}</div>
         <div class="linha">
-          {#if base}<span class="inicio"><TextoLingua a={ap} t={x.pecas[presa]} /></span>{/if}
+          {#if base}<span class="inicio"><TextoLingua a={ap} t={x.pecas[presa]} de={x.r[0]} /></span>{/if}
           {#each frase.slice(base) as n, i (n)}
             {@const k = i + base}
             <button class="v-palavra" class:cola={k > 0 && (x.pecas[n].startsWith("-") || x.pecas[frase[k - 1]].endsWith("-"))} class:casa={casas.includes(k)} data-n={n} animate:flip={{ duration: semMovimento() ? 0 : 180 }}
-              onclick={(e) => void tirar(k, e.detail === 0)} aria-label="Tirar {x.pecas[n]}"><TextoLingua a={ap} t={x.pecas[n].replace(/^-|-$/g, "")} /></button>
+              onclick={(e) => void tirar(k, e.detail === 0)} aria-label="Tirar {x.pecas[n]}"><TextoLingua a={ap} t={x.pecas[n].replace(/^-|-$/g, "")} de={x.r[0]} /></button>
           {/each}
           {#each vazios as k (k)}<i class="lugar" class:casa={casas.includes(k)} animate:flip={{ duration: semMovimento() ? 0 : 180 }}></i>{/each}
         </div>
@@ -145,7 +145,7 @@
   {/snippet}
   {#snippet pe()}
     <div class="v-palavras banco" class:px-ja={ap.l === "ja"} role="group" aria-label="Peças" lang={tag} bind:this={banco}>
-      {#each x.pecas as p, n (n)}{#if n !== presa}<button class="v-palavra" data-n={n} disabled={frase.includes(n)} onclick={(e) => void por(n, e.detail === 0)}><TextoLingua a={ap} t={p} />{#if n < 9}<kbd>{n + 1}</kbd>{/if}</button>{/if}{/each}
+      {#each x.pecas as p, n (n)}{#if n !== presa}<button class="v-palavra" data-n={n} disabled={frase.includes(n)} onclick={(e) => void por(n, e.detail === 0)}><TextoLingua a={ap} t={p} de={x.r[0]} />{#if n < 9}<kbd>{n + 1}</kbd>{/if}</button>{/if}{/each}
     </div>
     <button class="v-grande" bind:this={conferir} disabled={frase.length <= base} onclick={responder}>Conferir <kbd>Enter</kbd></button>
   {/snippet}

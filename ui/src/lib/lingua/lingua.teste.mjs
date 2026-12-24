@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
 import "../../../tools/ts-no-node.mjs";
 import { readFileSync } from "node:fs";
-const { tokens, palavras, lerCorte, buscas, grupos, vaos } = await import("./texto.ts");
+const { tokens, palavras, lerCorte, buscas, grupos, pedaco, vaos } = await import("./texto.ts");
 const { comparar, compararVarias, longe, porExtenso, normalizar } = await import("./comparar.ts");
 const { linguaDaMarca } = await import("./linguas.ts");
 let ruins = 0, n = 0;
@@ -144,6 +144,12 @@ perto("faltou o fim", "es", "Vivo en la calle del Río.", "vivo en la", false);
 perto("frase de duas palavras", "de", "Guten Tag!", "ja", false);
 perto("sobrou muito, mas disse tudo", "de", "Ich trinke Kaffee.", "ja also ich trinke immer gern Kaffee", false);
 
+// ---- a peça de montar tem o corte da frase, e não o de quem a lê sozinha
+const FRASE = lerCorte("302|号室[ごうしつ]|の|ラウラ|です|。|今日[きょう]|は");
+igual("peça com o corte da frase", pedaco(FRASE, "のラウラです。")?.map((t) => t.t), ["の", "ラウラ", "です", "。"]);
+igual("peça com a leitura da frase", pedaco(FRASE, "今日は")?.[0].leitura, FRASE[6].leitura);
+igual("peça que não é da frase", pedaco(FRASE, "車"), null);
+igual("peça que parte uma palavra", pedaco(FRASE, "ラウ"), null);
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
 for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);

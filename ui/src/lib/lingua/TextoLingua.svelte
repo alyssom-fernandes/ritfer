@@ -4,12 +4,12 @@
 <script lang="ts">
   import { LINGUAS } from "./linguas";
   import { tokensDe, type ApoioLingua } from "./conteudo";
-  import { grupos, vaos, type Token } from "./texto";
+  import { grupos, pedaco, vaos, type Token } from "./texto";
   import Leitura from "./Leitura.svelte";
   import { letrasJa } from "./letrasJa.svelte";
 
-  let { a, t, furigana = true, tocar, classe, descreve }: {
-    a: ApoioLingua; t: string; furigana?: boolean;
+  let { a, t, de, furigana = true, tocar, classe, descreve }: {
+    a: ApoioLingua; t: string; /** a frase de onde `t` saiu: o corte e a leitura são os de lá */ de?: string; furigana?: boolean;
     /** com ela, cada palavra vira um botão; `n` é a posição da palavra na frase */
     tocar?: (k: Token, n: number, botao: HTMLElement) => void;
     /** a classe de cada palavra (nova, em estudo, a escolhida) */
@@ -20,7 +20,7 @@
   $effect(() => { if (a.l === "ja") void letrasJa.carregar(); });
   const partes = $derived.by(() => {
     let n = 0, m = 0;
-    const ts = tokensDe(a, t), gs = grupos(a.l, a.l === "ja" ? ts.map(letrasJa.emCima) : ts), espaco = furigana ? vaos(gs.flat()) : [];
+    const ts = (de && a.l === "ja" && pedaco(tokensDe(a, de), t)) || tokensDe(a, t), gs = grupos(a.l, a.l === "ja" ? ts.map(letrasJa.emCima) : ts), espaco = furigana ? vaos(gs.flat()) : [];
     return gs.map((g) => ({ g: g.map((k) => ({ k, vao: espaco[m++], n: k.palavra ? n++ : -1 })), solto: g.length === 1 && g[0].t === " ", longa: g.reduce((s, k) => s + k.t.length, 0) > (a.l === "ja" ? 12 : 24) }));
   });
 </script>

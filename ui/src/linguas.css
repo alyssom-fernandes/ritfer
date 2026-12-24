@@ -2,7 +2,10 @@
    Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
    O mesmo kanji tem desenhos diferentes no Japão e na China: sem dizer a língua e a letra, o aparelho
    escolhe o desenho chinês (直, 骨, 今). A letra é a do sistema: a do Mac e do iPhone, a do Windows, a do Android. */
-:lang(ja) { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", system-ui, sans-serif; letter-spacing: 0; font-stretch: normal; }
+/* As letras latinas e os números no meio do japonês (302, ohayou) são os do app, iguais em todo aparelho: a do sistema
+   muda de largura, e no Linux o que cabia na tela passava dela. Só eles: a pontuação é a japonesa. */
+@font-face { font-family: "Mona Latina"; font-style: normal; font-display: swap; font-weight: 200 900; font-stretch: 75% 125%; src: url("@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2") format("woff2-variations"); unicode-range: U+0020-007E; }
+:lang(ja) { font-family: "Mona Latina", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", system-ui, sans-serif; letter-spacing: 0; font-stretch: normal; }
 /* a frase não se parte no meio de uma palavra onde o navegador sabe; no resto, a pontuação nunca abre linha */
 :lang(ja) { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
 :lang(ja) :is(ruby, button) { word-break: keep-all; }

@@ -38,7 +38,15 @@ const RAIZ_MAIOR = (v) => {
   const por = () => { document.documentElement.style.fontSize = v; };
   if (document.documentElement) por(); else new MutationObserver((_, o) => { if (document.documentElement) { por(); o.disconnect(); } }).observe(document, { childList: true });
 };
+/** No Windows, a letra japonesa do app (Yu Gothic UI) tem kana mais estreito que o do iPhone e o do Android, e um teste
+ *  daqui aprovava o que lá passava da tela. Nos testes vale a Meiryo, em que cada letra ocupa o quadrado inteiro. */
+const KANA_INTEIRO = process.platform === "win32";
+const LETRA_JA = () => {
+  const por = () => { const s = document.createElement("style"); s.textContent = ':lang(ja) { font-family: "Mona Latina", Meiryo, sans-serif !important; }'; document.head.append(s); };
+  if (document.head) por(); else addEventListener("DOMContentLoaded", por, { once: true });
+};
 async function comLetra(p) {
+  if (KANA_INTEIRO) await p.addInitScript(LETRA_JA);
   if (LETRA === 1) return p;
   if (MOTOR === "webkit") { await p.addInitScript(RAIZ_MAIOR, `${LETRA * 100}%`); return p; }
   const s = await p.context().newCDPSession(p);
@@ -48,7 +56,7 @@ async function comLetra(p) {
 }
 /** toda página aberta por este contexto (ou navegador) já nasce com a letra pedida */
 function paginasComLetra(de) {
-  if (LETRA === 1) return de;
+  if (LETRA === 1 && !KANA_INTEIRO) return de;
   const nova = de.newPage.bind(de);
   de.newPage = async (...x) => comLetra(await nova(...x));
   return de;
@@ -80,7 +88,7 @@ export const motor = {
     if (MOTOR === "webkit") return emDisco(semLingua);
     const b = await base.launch({ ...extra, ...limpar(o) });
     if (!semLingua) for (const n of ["newContext", "newPage"]) { const novo = b[n].bind(b); b[n] = async (...x) => { const c = await novo(...x); await c.addInitScript(JA_ESTUDAVA); return c; }; }
-    if (LETRA !== 1) { const novo = b.newContext.bind(b); b.newContext = async (...x) => paginasComLetra(await novo(...x)); }
+    if (LETRA !== 1 || KANA_INTEIRO) { const novo = b.newContext.bind(b); b.newContext = async (...x) => paginasComLetra(await novo(...x)); }
     return paginasComLetra(b);
   },
   async launchPersistentContext(pasta, { semLingua, ...o } = {}) {

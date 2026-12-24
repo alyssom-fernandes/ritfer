@@ -59,15 +59,33 @@
       largura = el.clientWidth;
       for (const f of el.querySelectorAll<HTMLElement>(".v-frase")) {
         f.style.setProperty("--n", String(tamanho(f)));
-        f.style.fontSize = ""; f.style.overflowWrap = "normal";
+        f.style.fontSize = ""; f.style.overflowWrap = "normal"; f.style.removeProperty("--linha-lida");
         if (f.clientWidth && f.scrollWidth > f.clientWidth + 1) f.style.fontSize = `${Math.max(20, Math.floor((parseFloat(getComputedStyle(f).fontSize) * f.clientWidth) / f.scrollWidth))}px`;
         // coube (ou passou menos de um pixel): sem a quebra, para a última letra não ir sozinha à linha de baixo
         if (!f.clientWidth || f.scrollWidth > f.clientWidth + 1) f.style.overflowWrap = "";
       }
+      ceder();
     };
+    /** A frase em japonês tem a linha alta, por causa da leitura em cima, e a letra muda de largura de um aparelho para
+     *  outro: se a página passou da tela, ela diminui até caber, sem descer de 20 px. */
+    const passa = () => document.documentElement.scrollHeight > innerHeight + 1;
+    function ceder() {
+      if (!passa()) return;
+      for (const f of el.querySelectorAll<HTMLElement>(el.classList.contains("virado") ? ".verso .v-frase" : ".frente .v-frase")) {
+        const ja = /[\u3040-\u30ff\u3400-\u9fff]/.test(f.textContent ?? "");
+        // as outras já nascem no tamanho certo; só no aparelho mais baixo a pergunta cede às peças
+        if (!f.clientWidth || (!ja && innerHeight > 620)) continue;
+        const menor = (ja ? 20 : 18) * Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16);
+        for (let px = Math.floor(parseFloat(getComputedStyle(f).fontSize)) - 1; px >= menor && passa(); px--) f.style.fontSize = `${px}px`;
+        // no aparelho mais baixo as linhas também se aproximam, até onde a leitura ainda não encosta na de cima
+        for (let l = 1.8; l >= 1.59 && passa(); l -= 0.1) f.style.setProperty("--linha-lida", l.toFixed(1));
+      }
+    }
     ajustar();
-    const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); });
+    const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); else ceder(); });
     o.observe(el, { childList: true, subtree: true, characterData: true }); r.observe(el);
+    // um aviso que entra em cima do cartão empurra a mesa: a página cresce, e o cartão não
+    r.observe(document.body);
     void document.fonts?.ready.then(ajustar);
     return { destroy() { o.disconnect(); r.disconnect(); } };
   }
