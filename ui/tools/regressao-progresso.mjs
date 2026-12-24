@@ -149,6 +149,8 @@ for (const [w, h] of LARGURAS) {
   await item("progresso sem nenhuma resposta", async (p) => {
     await progresso(p); await foto(p, "prog-nada"); const t = await corpo(p);
     if (await p.locator(".carga, .estante").count()) return "gráfico vazio na tela";
+    if (/Mais números|Deixar os/.test(t)) return "mostra seção vazia";
+    if (await p.locator(".v-vazio .v-grande").innerText() !== "Começar") return "sem o botão de começar";
     return /6 novos/.test(t) ? "" : "não diz o que há para hoje";
   }, NADA);
   await item("progresso sem nenhum cartão: uma frase e o que fazer", async (p) => {
