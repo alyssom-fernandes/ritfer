@@ -212,6 +212,12 @@ impl Nucleo {
     /// guardada antes que sumiu ou que tinha `mtime` maior é gravada de novo. Devolve as
     /// regravadas; quem chamou sincroniza outra vez se houver alguma.
     fn juntar_chaves(&mut self, antes: Vec<(String, Value)>) -> Result<Vec<String>> {
+        // depois de sincronizar, a data da coleção é a do relógio do servidor
+        let data = |n: &Self| -> Result<i64> {
+            let linhas = n.ponte.consultar("select mod from col", json!([]))?;
+            Ok(linhas.first().and_then(|l| l[0].as_i64()).unwrap_or(0))
+        };
+        let do_servidor = data(self)?;
         let mut regravadas = Vec::new();
         for (chave, local) in antes {
             let remoto = self.ler_config(&chave)?;
@@ -220,6 +226,12 @@ impl Nucleo {
                 self.gravar_config(&chave, &local)?;
                 regravadas.push(chave);
             }
+        }
+        // a tabela config vai inteira do lado mais novo. Com o relógio deste aparelho atrasado, gravar agora
+        // deixaria a coleção mais velha que a do servidor, e a segunda sincronização traria a config de lá
+        // por cima do que acabou de ser juntado
+        if !regravadas.is_empty() && data(self)? <= do_servidor {
+            self.ponte.consultar("update col set mod = ?", json!([do_servidor + 1]))?;
         }
         Ok(regravadas)
     }
@@ -384,6 +396,38 @@ mod testes {
         assert_eq!(n.ler_config("ritfer:local-nova").unwrap()["v"], "local");
         assert_eq!(n.ler_config("ritfer:sumiu").unwrap()["v"], "local");
         assert_eq!(n.ler_config("ritfer:servidor-nova").unwrap()["v"], "servidor");
+
+        n.fechar().unwrap();
+        drop(n);
+        let _ = std::fs::remove_dir_all(&pasta);
+    }
+
+    /// Com o relógio do aparelho atrás do relógio do servidor, a chave juntada ainda deixa a coleção mais nova que
+    /// a de lá: sem isso, a segunda sincronização traz a config do servidor por cima e a mudança se perde.
+    #[test]
+    fn juncao_vale_com_o_relogio_do_aparelho_atrasado() {
+        let pasta = std::env::temp_dir().join(format!("ritfer-teste-relogio-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&pasta);
+        std::fs::create_dir_all(&pasta).unwrap();
+        let mut n = Nucleo::novo(DESCRIPTORS).unwrap();
+        n.abrir(&pasta.join("collection.anki2")).unwrap();
+        let data = |n: &Nucleo| n.ponte.consultar("select mod from col", json!([])).unwrap()[0][0].as_i64().unwrap();
+
+        n.gravar_config("ritfer:plano", &json!({ "v": "local", "mtime": 2_000 })).unwrap();
+        let antes = n.chaves_ritfer().unwrap();
+        // o que o servidor, um minuto e meio adiantado, teria deixado aqui
+        n.gravar_config("ritfer:plano", &json!({ "v": "servidor", "mtime": 1_000 })).unwrap();
+        let do_servidor = crate::agora_ms() + 90_000;
+        n.ponte.consultar("update col set mod = ?", json!([do_servidor])).unwrap();
+
+        assert_eq!(n.juntar_chaves(antes).unwrap(), vec!["ritfer:plano"]);
+        assert_eq!(n.ler_config("ritfer:plano").unwrap()["v"], "local");
+        assert!(data(&n) > do_servidor, "a coleção ficou mais velha que a do servidor");
+
+        // sem nada para juntar, a data fica como o servidor deixou
+        let (iguais, agora) = (n.chaves_ritfer().unwrap(), data(&n));
+        assert!(n.juntar_chaves(iguais).unwrap().is_empty());
+        assert_eq!(data(&n), agora);
 
         n.fechar().unwrap();
         drop(n);

@@ -14,6 +14,7 @@ Etapas, todas em cópias e com o servidor local:
  5. O mesmo conflito com a regra do Ritfer (escopo 17.13): antes de sincronizar,
     guardar as chaves `ritfer:*`; depois, juntar por chave (vence o maior
     `mtime`), gravar o que mudou e sincronizar de novo.
+ 6. O conflito da 5 com o relógio de A atrás do relógio do servidor.
 
 Uso: python chaves_config.py DIR_SAIDA
 """
@@ -46,10 +47,12 @@ def chaves_ritfer(col) -> dict:
     return {k: v for k, v in col.all_config().items() if k.startswith("ritfer:")}
 
 
-def sincronizar_com_juncao(col, auth) -> str:
-    """Regra do Ritfer: por chave, vence o maior mtime; nada da tabela inteira se perde."""
+def sincronizar_com_juncao(col, auth, atraso: int = 0) -> str:
+    """Regra do Ritfer: por chave, vence o maior mtime; nada da tabela inteira se perde.
+    `atraso`: quantos ms o relógio deste lado está atrás do relógio do servidor."""
     antes = chaves_ritfer(col)
     feito = sincronizar(col, auth)
+    do_servidor = col.db.scalar("select mod from col")
     mudou = False
     for k, local in antes.items():
         remoto = col.get_config(k, None)
@@ -57,6 +60,12 @@ def sincronizar_com_juncao(col, auth) -> str:
             col.set_config(k, local)
             mudou = True
     if mudou:
+        if atraso:
+            col.db.execute("update col set mod = mod - ?", atraso)
+        # como no núcleo (sync.rs, juntar_chaves): quem manda a config é o lado mais novo, e gravar no mesmo
+        # milésimo do servidor, ou com o relógio atrasado, faria a segunda sincronização não levar nada
+        if col.db.scalar("select mod from col") <= do_servidor:
+            col.db.execute("update col set mod = ?", do_servidor + 1)
         feito += " + junção + " + sincronizar(col, auth)
     return feito
 
@@ -133,6 +142,19 @@ def main() -> None:
             conferir("5. conflito com a junção do Ritfer: a mudança de A sobrevive",
                      va == v3 and vb == v3 and revlog_igual(a, b),
                      f"A: {fa}; A ficou com versao {va['versao']}, B com {vb['versao']}")
+
+            time.sleep(1.1)
+            v4 = dict(v1, versao=4, mtime=int(time.time() * 1000))
+            a.set_config(CHAVE, v4)
+            time.sleep(1.1)
+            responder(b, 1)
+            sincronizar_com_juncao(b, auth_b)
+            sincronizar_com_juncao(a, auth_a, atraso=60_000)
+            sincronizar_com_juncao(b, auth_b)
+            va, vb = a.get_config(CHAVE, None), b.get_config(CHAVE, None)
+            conferir("6. o mesmo conflito com o relógio de A um minuto atrasado",
+                     va == v4 and vb == v4 and revlog_igual(a, b),
+                     f"A ficou com versao {va['versao']}, B com {vb['versao']}")
         finally:
             a.close()
             b.close()

@@ -28,6 +28,7 @@ O que o Ritfer faz na sincronização, o que vem do Anki e o que ainda falta. Os
 1. antes de sincronizar, guardar todas as chaves `ritfer:*` (cada valor tem `mtime`, gravado pelo `config_gravar`);
 2. sincronizar;
 3. para cada chave guardada, se o valor local tiver `mtime` maior que o que veio do servidor (ou se a chave sumiu), gravar o local de novo;
+   se a data da coleção não passou da que o servidor deixou (relógio deste aparelho atrasado, ou tudo no mesmo milésimo), ela vira a do servidor mais 1 ms: a config vai inteira do lado mais novo, e sem isso a segunda sincronização traria a de lá por cima (`juncao_vale_com_o_relogio_do_aparelho_atrasado`);
 4. se algo foi regravado, sincronizar outra vez.
 
 Com isso, a mudança feita offline sobreviveu. **Limite:** uma mudança feita num aparelho que nunca mais roda o Ritfer se perde. A junção está no `ritfer-core` (`sync.rs`) e tem teste com o núcleo em Rust (`oraculo/nucleo_teste.py`, parte C).
