@@ -278,6 +278,7 @@ button.v-fala { cursor: pointer; }
 .v-vazio { display: grid; justify-items: start; gap: 0; padding-top: 8vh; }
 .v-vazio > i { width: 74px; height: 104px; margin-bottom: 28px; border: 3px solid var(--campo); border-radius: 14px; }
 .v-vazio > .v-pergunta { font-size: min(1.9375rem, 9.69vw); }
+.v-vazio > .v-pergunta + .v-apoio { margin-top: 10px; }
 .v-vazio > :is(.v-contorno, .v-grande) { margin-top: 26px; }
 .praticar .v-secoes > details > summary { min-height: 76px; font-size: 1.25rem; font-weight: 720; font-stretch: 105%; letter-spacing: -0.01em; }
 .praticar .v-secoes > details > summary em { font-stretch: 100%; letter-spacing: 0; }
