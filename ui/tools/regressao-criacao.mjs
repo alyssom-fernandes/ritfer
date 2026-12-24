@@ -567,7 +567,7 @@ try {
       const o = await pedir({ m: "novo_cartao_opcoes" }).catch(() => null), inv = o?.tipos?.find((t) => t.estoque === 1);
       if (inv) await pedir({ m: "nota_adicionar", tipo_id: inv.id, deck_id: await id(D2), campos: [`Invertido ${m}`, "x"], etiquetas: [m] });
       await baralhos();
-      await p.setInputFiles("input[type=file][accept*='.csv']", { name: `ossos ${m}.csv`, mimeType: "text/csv", buffer: Buffer.from(`Termo,Definição,Onde fica\nfêmur${m},osso da coxa,perna\ntíbia${m},osso da canela,perna\n`) });
+      await p.setInputFiles("input[accept='.apkg,.csv,.tsv,.txt']", { name: `ossos ${m}.csv`, mimeType: "text/csv", buffer: Buffer.from(`Termo,Definição,Onde fica\nfêmur${m},osso da coxa,perna\ntíbia${m},osso da canela,perna\n`) });
       await p.waitForSelector(".previa"); await p.waitForSelector("dialog .quantas");
       const t = await p.innerText("dialog .quantas"); if (!t.includes("2 linhas, 2 cartões")) return `a conta: ${t}`;
       if ((await p.locator(".previa .fixo").first().innerText()) !== `fêmur${m}`) return "a prévia mostra a linha dos títulos";

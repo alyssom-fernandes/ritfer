@@ -205,7 +205,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   });
   await item("importar uma planilha com a prévia como cartão", async () => {
     await irParaMaterias(p);
-    await p.setInputFiles("input[type=file][accept*='.csv']", { name: "frases.csv", mimeType: "text/csv", buffer: Buffer.from(`vela ${palavra},candle\nsela ${palavra},saddle\n`) });
+    await p.setInputFiles("input[accept='.apkg,.csv,.tsv,.txt']", { name: "frases.csv", mimeType: "text/csv", buffer: Buffer.from(`vela ${palavra},candle\nsela ${palavra},saddle\n`) });
     await p.waitForSelector(".previa");
     const frente = await p.locator(".previa .fixo").first().innerText();
     await p.click("[aria-label='Próxima linha']");
