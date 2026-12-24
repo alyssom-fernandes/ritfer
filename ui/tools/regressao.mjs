@@ -213,7 +213,9 @@ async function testeC1() {
     if (r.idb !== r.mem) return `o IndexedDB tem ${r.idb} revisões e a memória ${r.mem}: revisão perdida`;
   });
   await item("C1 controle: com a ordem antiga o teste PEGA o defeito (o IndexedDB fica atrás da memória)", async () => {
-    const r = await rodar(true);
+    // a perda depende da corrida: às vezes a gravação seguinte do próprio app chega a tempo e salva a revisão
+    let r = await rodar(true);
+    for (let k = 0; k < 2 && !(r.idb < r.mem); k++) r = await rodar(true);
     if (!(r.idb < r.mem)) return `a ordem antiga não perdeu revisão (memória ${r.mem}, IndexedDB ${r.idb}): o teste não pega mais o defeito`;
   });
 }
