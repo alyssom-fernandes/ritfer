@@ -334,8 +334,8 @@ export const nucleo = {
   notaLer: (alvo: { card_id?: number; note_id?: number }) => pedir<Nota>({ m: "nota_ler", ...alvo }),
   notaGravar: (note_id: number, campos: string[], etiquetas: string[]) =>
     pedir<{ ok: boolean; mudou: boolean }>({ m: "nota_gravar", note_id, campos, etiquetas }),
-  buscar: async (busca: string, limite = 100) => {
-    const r = await pedir<Busca>({ m: "buscar", busca, limite });
+  buscar: async (busca: string, limite = 100, inicio = 0) => {
+    const r = await pedir<Busca>({ m: "buscar", busca, limite, ...(inicio ? { inicio } : {}) });
     r.itens = r.itens.map((i) => ({ ...i, pergunta: formulasNaLinha(limpar(i.pergunta)), resposta: formulasNaLinha(limpar(i.resposta)),
                                      baralho: limpar(i.baralho), vence: limpar(i.vence),
                                      intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));

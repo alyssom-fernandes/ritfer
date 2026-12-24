@@ -69,5 +69,21 @@ export function linguaDosCampos(cartoes: string[][]): IdLingua | null {
     return [c[p.indexOf(Math.max(...p))], c[p.indexOf(Math.min(...p))]];
   });
   const l = adivinhar(lados.map((x) => x[1]), 4, 3);
-  return l && l !== "pt" && adivinhar(lados.map((x) => x[0])) === "pt" ? l : null;
+  if (l && l !== "pt" && adivinhar(lados.map((x) => x[0])) === "pt") return l;
+  return maioria(lados);
+}
+
+/** Um voto por cartão: alguns de outra matéria no meio ("O que é a casa?" num baralho de inglês) somam sinais do
+ *  português dos dois lados e derrubavam a conta acima, mas não mudam o que o baralho é. A língua precisa de 8 cartões, de um
+ *  terço de todos e do dobro dos que têm português dos dois lados; o cartão curto demais para dizer não vota. */
+function maioria(lados: string[][]): IdLingua | null {
+  const votos = new Map<Id, number>();
+  let contra = 0;
+  for (const [a, b] of lados) {
+    const pa = pontos(a), { pt = 0, ...outras } = pontos(b), [l, v] = Object.entries(outras).sort((x, y) => y[1] - x[1])[0] ?? [];
+    if (l && v! >= 0.5 && v! >= pt * 1.6 && (pa.pt ?? 0) >= (pa[l as Id] ?? 0)) votos.set(l as Id, (votos.get(l as Id) ?? 0) + 1);
+    else if (pt >= 0.8 && pt > (v ?? 0)) contra++;
+  }
+  const [l, n] = [...votos].sort((x, y) => y[1] - x[1])[0] ?? [];
+  return l && n! >= 8 && n! * 3 >= lados.length && n! >= contra * 2 ? (l as IdLingua) : null;
 }

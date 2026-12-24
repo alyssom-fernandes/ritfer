@@ -768,7 +768,7 @@
   .corpo :global(.palavra.estudando) { text-decoration: underline dotted; text-decoration-color: var(--grafite); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .corpo.sem-marcas :global(.palavra) { text-decoration: none; }
   .corpo :global(.palavra.separada) { box-shadow: 0 0 0 2px var(--ritmo); }
-  .corpo :global(.palavra.atual) { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 0 0 4px var(--marca); text-decoration: none; }
+  .corpo :global(.palavra.atual) { background: var(--marca); color: var(--marca-tinta); /* dos lados só 2 px: com 4, o ponto final sumia embaixo da cor */ box-shadow: 0 -3px 0 2px var(--marca), 0 3px 0 2px var(--marca); text-decoration: none; }
   /* com a leitura em cima, a caixa acaba mais cedo: não cobre a leitura da linha de baixo */
   .corpo :global(.lida .palavra.atual) { position: relative; isolation: isolate; background: none; box-shadow: none; }
   .corpo :global(.lida .palavra.atual)::before { content: ""; position: absolute; inset: -5px -3px 0.2em; z-index: -1; border-radius: 6px; background: var(--marca); }
