@@ -1,0 +1,70 @@
+name: sotaque
+
+# A voz faz os sons da língua? Um reconhecedor de fonemas julga as vozes da banca e cada palavra dos pares de sons
+# parecidos. Dispara quando muda conteudo/audio/sotaque.json; o resultado sai no registro e como artefato.
+on:
+  push:
+    branches: [nivel-mundial]
+    paths: ["conteudo/audio/sotaque.json"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plano:
+    runs-on: ubuntu-24.04
+    outputs:
+      trabalhos: ${{ steps.p.outputs.trabalhos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "trabalhos=$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("conteudo/audio/sotaque.json", "utf8")))')" >> "$GITHUB_OUTPUT"
+
+  ouvir:
+    needs: plano
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        t: ${{ fromJSON(needs.plano.outputs.trabalhos) }}
+    name: ${{ matrix.t.nome }}
+    env:
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Bibliotecas
+        run: |
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet transformers phonemizer soundfile numpy huggingface_hub -r conteudo/ferramentas/falar-requisitos.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      # "de": artefatos de outras execuções, [execução, nome]
+      - name: Gravações
+        run: |
+          node -e 'for (const [r, n] of JSON.parse(process.argv[1])) console.log(r + "\t" + n)' '${{ toJSON(matrix.t.de) }}' | while IFS=$'\t' read -r r n; do
+            gh run download "$r" -n "$n" -D "baixado/$n" < /dev/null
+          done
+      - name: Sotaque
+        if: matrix.t.que == 'banca'
+        run: python conteudo/ferramentas/sotaque.py banca ${{ matrix.t.lingua }} baixado | tee sotaque.txt
+      - name: Pares
+        if: matrix.t.que == 'pares'
+        run: |
+          levas=(); for p in baixado/*/; do [ -f "$p/indice.json" ] && levas+=(--levas "$p"); done
+          node conteudo/ferramentas/pares-som.mjs ${{ matrix.t.lingua }} pares "${levas[@]}"
+          python conteudo/ferramentas/sotaque.py pares pares/lista.jsonl pares sotaque.jsonl | tee sotaque.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sotaque ${{ matrix.t.nome }}
+          path: sotaque.*
+          retention-days: 14

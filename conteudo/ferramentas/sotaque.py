@@ -1,0 +1,178 @@
+"""Ritfer: a voz faz os sons da língua?
+
+Um reconhecedor de fonemas (facebook/wav2vec2-lv-60-espeak-cv-ft, Apache-2.0) ouve a fala e escreve os sons, sem saber
+que palavra era. Responde a duas perguntas que o Whisper não responde, porque ele completa a palavra pelo sentido:
+
+  python sotaque.py banca LINGUA PASTA [VOZ...]
+      quanto os sons de cada voz diferem dos que o texto pede. A régua é gente lendo ("gente:de_de", FLEURS, CC BY 4.0):
+      a voz que erra muito mais que ela tem sotaque ou engole som. PASTA é a saída da banca de vozes (banca-vozes.py).
+  python sotaque.py pares LISTA.jsonl PASTA SAIDA.jsonl
+      {"k", "l", "voz", "t": "schon", "contra": "schön"}: a gravação PASTA/<k>.mp3 está mais perto de qual das duas?
+
+Copyright (C) 2026 Alyssom Fernandes
+Licença: GNU AGPL-3.0-or-later
+"""
+import collections
+import glob
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.stdout.reconfigure(encoding="utf-8")
+MODELO = "facebook/wav2vec2-lv-60-espeak-cv-ft"
+ESPEAK = {"de": "de", "fr": "fr-fr", "es": "es-419", "en": "en-us"}
+# o que o brasileiro mais precisa ouvir certo em cada língua
+SONS = {"de": ["y", "yː", "øː", "œ", "ç", "x", "ʃ", "ts", "ʁ", "ɾ", "ɐ", "ə", "ŋ", "h", "v", "z"],
+        "fr": ["y", "ø", "œ", "ɛ̃", "ɑ̃", "ɔ̃", "ʁ", "ʒ", "ə", "ɲ", "z", "u"],
+        "es": ["r", "ɾ", "x", "tʃ", "ɲ", "ʝ", "s", "β", "ɣ", "ð"],
+        "en": ["θ", "ð", "ɪ", "iː", "æ", "ʌ", "h", "ŋ", "ɹ", "ʊ", "uː"]}
+# grafias do espeak para o mesmo som: valem como certas entre si
+IGUAIS = {"r": "ʁ", "ɾ": "ʁ", "ɹ": "ʁ", "ʀ": "ʁ"}
+_m = None
+
+
+def modelo():
+    global _m
+    if _m is None:
+        import torch
+        from transformers import AutoFeatureExtractor, AutoModelForCTC, AutoTokenizer
+        torch.set_num_threads(os.cpu_count() or 4)
+        _m = (AutoFeatureExtractor.from_pretrained(MODELO), AutoTokenizer.from_pretrained(MODELO), AutoModelForCTC.from_pretrained(MODELO).eval())
+    return _m
+
+
+def ler(arquivo):
+    """Qualquer áudio em 16 kHz, um canal."""
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", arquivo, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32)
+
+
+def probabilidades(a):
+    import torch
+    fe, _, m = modelo()
+    x = fe(a, sampling_rate=16000, return_tensors="pt").input_values
+    with torch.no_grad():
+        return torch.log_softmax(m(x).logits[0], dim=-1)
+
+
+def ouvidos(p):
+    """Os sons ouvidos, na ordem."""
+    _, tk, _ = modelo()
+    ids, antes, saida = p.argmax(-1).tolist(), None, []
+    for i in ids:
+        if i != antes and i not in (tk.pad_token_id, tk.bos_token_id, tk.eos_token_id, tk.unk_token_id):
+            saida.append(tk.convert_ids_to_tokens(i))
+        antes = i
+    return saida
+
+
+def pedidos(texto, lingua):
+    _, tk, _ = modelo()
+    v = tk.get_vocab()
+    return [f for f in tk.phonemize(texto, phonemizer_lang=ESPEAK[lingua]).split() if f in v]
+
+
+def alinhar(a, b, igual):
+    """Distância de edição e os pares que casaram: [(pedido, ouvido ou None)]."""
+    n, m = len(a), len(b)
+    d = np.zeros((n + 1, m + 1), dtype=np.int32)
+    d[:, 0], d[0, :] = np.arange(n + 1), np.arange(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            d[i, j] = min(d[i - 1, j] + 1, d[i, j - 1] + 1, d[i - 1, j - 1] + (not igual(a[i - 1], b[j - 1])))
+    pares, i, j = [], n, m
+    while i or j:
+        if i and j and d[i, j] == d[i - 1, j - 1] + (not igual(a[i - 1], b[j - 1])):
+            i, j = i - 1, j - 1
+            pares.append((a[i], b[j]))
+        elif i and d[i, j] == d[i - 1, j] + 1:
+            i -= 1
+            pares.append((a[i], None))
+        else:
+            j -= 1
+    return int(d[n, m]), pares[::-1]
+
+
+def curto(f):
+    f = f.replace("ː", "")
+    return IGUAIS.get(f, f)
+
+
+def mesma(a, b):
+    return b is not None and curto(a) == curto(b)
+
+
+def perda(p, sons):
+    """Quanto a gravação se afasta destes sons (perda do CTC, por som)."""
+    import torch
+    _, tk, _ = modelo()
+    alvo = torch.tensor([tk.convert_tokens_to_ids(s) for s in sons])
+    return float(torch.nn.functional.ctc_loss(p.unsqueeze(1), alvo.unsqueeze(0), torch.tensor([p.shape[0]]), torch.tensor([len(alvo)]),
+                                              blank=tk.pad_token_id, reduction="sum", zero_infinity=False))
+
+
+def banca(lingua, pasta, pedidas):
+    from importlib import import_module
+    vozes = {}
+    for f in sorted(glob.glob(os.path.join(pasta, "**", "*.json"), recursive=True)):
+        with open(f, encoding="utf-8") as x:
+            linhas = json.load(x)
+        if linhas and not linhas[0]["voz"].startswith("gente:") and (not pedidas or linhas[0]["voz"] in pedidas):
+            vozes[linhas[0]["voz"]] = [(y["t"], f[:-5] + f"-{i:02d}.mp3") for i, y in enumerate(linhas)]
+    regua = {"de": "gente:de_de", "fr": "gente:fr_fr", "es": "gente:es_419", "en": "gente:en_us"}[lingua]
+
+    def falas(voz):
+        if voz == regua:
+            for t, a, taxa in import_module("banca-vozes").gente(voz[6:]):
+                yield t, np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / taxa)), np.arange(len(a)), a).astype(np.float32)
+        else:
+            for t, f in vozes[voz]:
+                if os.path.exists(f):
+                    yield t, ler(f)
+
+    for voz in [regua, *vozes]:
+        erros = total = 0
+        pe, por, trocas = 0.0, collections.defaultdict(lambda: [0, 0]), collections.Counter()
+        for t, a in falas(voz):
+            p, quer = probabilidades(a), pedidos(t, lingua)
+            if not quer or p.shape[0] < len(quer):
+                continue
+            d, pares = alinhar(quer, ouvidos(p), mesma)
+            erros, total, pe = erros + d, total + len(quer), pe + perda(p, quer)
+            for x, y in pares:
+                por[x][0] += mesma(x, y)
+                por[x][1] += 1
+                if not mesma(x, y):
+                    trocas[f"{x}>{y or '-'}"] += 1
+        if total:
+            print(f"{voz}: sons errados {100 * erros / total:.1f}% de {total}; perda por som {pe / total:.3f}; "
+                  + " ".join(f"{s} {por[s][0]}/{por[s][1]}" for s in SONS[lingua] if por[s][1]) + "; trocas " + " ".join(f"{k} {n}" for k, n in trocas.most_common(12)), flush=True)
+
+
+def pares(lista, pasta, saida):
+    with open(lista, encoding="utf-8") as f:
+        itens = [json.loads(x) for x in f if x.strip()]
+    certos, por_voz = 0, collections.defaultdict(lambda: [0, 0])
+    with open(saida, "w", encoding="utf-8") as fora:
+        for x in itens:
+            p = probabilidades(ler(os.path.join(pasta, x["k"] + ".mp3")))
+            a, b = (pedidos(x[c], x["l"]) for c in ("t", "contra"))
+            # a diferença de comprimento entre as duas palavras não pode decidir sozinha: a perda é por palavra inteira
+            pa, pb = perda(p, a), perda(p, b)
+            certo = pa < pb
+            certos += certo
+            por_voz[x["voz"]][0] += certo
+            por_voz[x["voz"]][1] += 1
+            fora.write(json.dumps({**x, "certo": certo, "margem": round(pb - pa, 2), "ouviu": " ".join(ouvidos(p)), "quer": " ".join(a), "contra_sons": " ".join(b)}, ensure_ascii=False) + "\n")
+    print(f"{certos} de {len(itens)} mais perto da palavra certa; " + "; ".join(f"{v} {c}/{n}" for v, (c, n) in sorted(por_voz.items())), flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "banca":
+        banca(sys.argv[2], sys.argv[3], sys.argv[4:])
+    else:
+        pares(*sys.argv[2:5])
