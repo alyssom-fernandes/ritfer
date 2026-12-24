@@ -9,13 +9,15 @@
   import type { FinalDeHoje } from "../lib/prova/provas.svelte";
   import type { LicaoDeAgora } from "../lib/pratica/licaoDeAgora";
   import type { Dias } from "../lib/dias";
-  /** Como a tela estava quando a pessoa saiu dela. Se nada mudou, ela volta inteira na hora, e a leitura de sempre confere por baixo. */
-  let antes: {
-    mudancas: number; saude: Saude | null; habito: Habito; finais: FinalDeHoje[]; novosRapido: { novos: number; antigos: number } | null;
+  /** Como a tela estava quando a pessoa saiu dela. Se nada mudou, ela volta inteira na hora, e a leitura de sempre confere por baixo.
+      Lida só na volta: o que ainda carregava na saída (a semana, a lição) chega depois e também entra. */
+  let antes: { mudancas: number; ler: () => Guardada } | null = null;
+  interface Guardada {
+    saude: Saude | null; habito: Habito; finais: FinalDeHoje[]; novosRapido: { novos: number; antigos: number } | null;
     recomendada: { ex: string; titulo: string; min: number; motivo: string } | null; licao: LicaoDeAgora | null; destaquesHoje: number; diasEst: Dias | null;
     proximos: { nome: string; n: number }[]; feitosDe: Record<string, number>; primeiroCartao: Cartao | null; assunto: string; deAmanha: string;
     ultimaSync: number | null | undefined; falhou: boolean; erradosHoje: number; voltamAmanha: number | null;
-  } | null = null;
+  }
 </script>
 
 <script lang="ts">
@@ -76,7 +78,7 @@
 
   let hoje = $state.raw<Hoje | null>(contaGuardada());
   /** o resto da tela de antes, se nada mudou */
-  const g = untrack(() => hoje) && antes?.mudancas === colecao.mudancas ? antes : null;
+  const g = untrack(() => hoje) && antes?.mudancas === colecao.mudancas ? antes.ler() : null;
   const resumo = $derived(hoje?.resumo ?? null);
   const conta = $derived(hoje?.conta ?? null);
   const feitasHoje = $derived(hoje?.feitasHoje ?? 0);
@@ -449,7 +451,7 @@
   // com a conta ainda valendo, a tela se guarda inteira para a volta
   onDestroy(() => {
     antes = hoje?.mudancas === colecao.mudancas
-      ? { mudancas: colecao.mudancas, saude, habito: $state.snapshot(habito), finais, novosRapido, recomendada, licao, destaquesHoje, diasEst, proximos, feitosDe, primeiroCartao, assunto, deAmanha, ultimaSync, falhou, erradosHoje, voltamAmanha }
+      ? { mudancas: colecao.mudancas, ler: () => ({ saude, habito: $state.snapshot(habito), finais, novosRapido, recomendada, licao, destaquesHoje, diasEst, proximos, feitosDe, primeiroCartao, assunto, deAmanha, ultimaSync, falhou, erradosHoje, voltamAmanha }) }
       : null;
   });
 

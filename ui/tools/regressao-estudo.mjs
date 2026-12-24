@@ -50,7 +50,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   const erros = [];
   let p;
   /** uma página nova, com o armazenamento limpo; `antes` roda nela antes do app */
-  const abrir = async (antes, extra = {}) => {
+  const abrir = async (antes, extra = {}, rede) => {
     await p?.context().close();
     const c = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: cel, isMobile: cel, permissions: ["microphone"], ...extra });
     p = await c.newPage();
@@ -58,6 +58,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     p.on("pageerror", (e) => erros.push(e.message));
     await p.addInitScript(falaDoSistema, MOTOR === "webkit");
     if (antes) await p.addInitScript(antes);
+    if (rede) await rede(p);
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
     await p.waitForSelector(".hoje h1, .inteira h1", { timeout: 40000 });
   };
@@ -118,29 +119,30 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   }));
   const caixa = (sel) => p.locator(sel).first().boundingBox();
 
+  // troca de área pela navegação e diz em quanto tempo a tela veio e o que mudou nela depois de aparecer
+  const ir = (tela, pronto) => p.evaluate(([tela, pronto]) => new Promise((ok) => {
+    // o assunto no pé do cartão nasce com o desenho dele, um instante depois: pode entrar, mas não pode sumir
+    const pe = () => document.querySelector("main .palco .pe")?.innerText ?? "", h1 = () => document.querySelector("main h1")?.innerText ?? "";
+    const main = () => (document.querySelector("main")?.innerText ?? "").replace(pe(), "").replace(/\s+/g, " ").trim();
+    const t = performance.now();
+    [...document.querySelectorAll(`[data-tela=${tela}]`)].find((e) => e.offsetParent).click();
+    const olha = () => {
+      const e = [...document.querySelectorAll(pronto)].find((x) => x.offsetParent && x.getBoundingClientRect().height);
+      if (!e) return performance.now() - t > 20000 ? ok({ em: -1 }) : requestAnimationFrame(olha);
+      const em = Math.round(performance.now() - t), logo = main(), titulo = h1(), assunto = pe();
+      setTimeout(() => {
+        if (assunto && pe() !== assunto) return ok({ em, troca: `o assunto "${assunto}" sumiu do cartão` });
+        const d = main(); let i = 0; while (i < logo.length && logo[i] === d[i]) i++;
+        ok({ em, titulo, tituloDepois: h1(), troca: logo === d ? "" : `"${logo.slice(Math.max(0, i - 15), i + 40)}" virou "${d.slice(Math.max(0, i - 15), i + 40)}"` });
+      }, 1800);
+    };
+    requestAnimationFrame(olha);
+  }), [tela, pronto]);
+  const HOJE = ".hoje h1", PROGRESSO = ".mais-numeros", MATERIAS = ".baralhos.raiz";
   // Quem sai do Hoje para as Matérias e volta sem ter estudado encontra a tela como deixou: inteira, no primeiro
   // quadro, e nada troca na frente dela. Depois de uma resposta vale o contrário: o número velho não pode aparecer.
   await item("voltar ao Hoje e ao Progresso com nada mudado: a tela volta inteira e na hora", async () => {
     await abrir();
-    const ir = (tela, pronto) => p.evaluate(([tela, pronto]) => new Promise((ok) => {
-      // o assunto no pé do cartão nasce com o desenho dele, um instante depois: pode entrar, mas não pode sumir
-      const pe = () => document.querySelector("main .palco .pe")?.innerText ?? "", h1 = () => document.querySelector("main h1")?.innerText ?? "";
-      const main = () => (document.querySelector("main")?.innerText ?? "").replace(pe(), "").replace(/\s+/g, " ").trim();
-      const t = performance.now();
-      [...document.querySelectorAll(`[data-tela=${tela}]`)].find((e) => e.offsetParent).click();
-      const olha = () => {
-        const e = [...document.querySelectorAll(pronto)].find((x) => x.offsetParent && x.getBoundingClientRect().height);
-        if (!e) return performance.now() - t > 20000 ? ok({ em: -1 }) : requestAnimationFrame(olha);
-        const em = Math.round(performance.now() - t), logo = main(), titulo = h1(), assunto = pe();
-        setTimeout(() => {
-          if (assunto && pe() !== assunto) return ok({ em, troca: `o assunto "${assunto}" sumiu do cartão` });
-          const d = main(); let i = 0; while (i < logo.length && logo[i] === d[i]) i++;
-          ok({ em, titulo, tituloDepois: h1(), troca: logo === d ? "" : `"${logo.slice(Math.max(0, i - 15), i + 40)}" virou "${d.slice(Math.max(0, i - 15), i + 40)}"` });
-        }, 1800);
-      };
-      requestAnimationFrame(olha);
-    }), [tela, pronto]);
-    const HOJE = ".hoje h1", PROGRESSO = ".mais-numeros", MATERIAS = ".baralhos.raiz";
     await espera(2500); await ir("relatorios", PROGRESSO); await ir("inicio", HOJE);
     const ruins = [];
     for (const [tela, sel] of [["relatorios", PROGRESSO], ["inicio", HOJE], ["baralhos", MATERIAS], ["inicio", HOJE], ["relatorios", PROGRESSO]]) {
@@ -155,6 +157,21 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const r = await ir("relatorios", PROGRESSO).then(() => ir("inicio", HOJE));
     if (r.titulo !== r.tituloDepois) ruins.push(`depois de responder, "${r.titulo}" virou "${r.tituloDepois}"`);
     return ruins.join("; ");
+  });
+  // A semana, a lição e o aviso chegam depois do número. Quem saía antes disso encontrava, na volta, a tela
+  // pela metade, e a semana entrava no meio dela. Aqui a primeira leitura da semana demora 3 s.
+  await item("sair do Hoje antes de a semana chegar: na volta ela já está lá", async () => {
+    let lentas = 0;
+    await abrir(undefined, {}, (q) => q.route("**/ritfer", async (r) => {
+      const x = JSON.parse(r.request().postData() ?? "{}");
+      if (x.m === "config_ler" && /dias/i.test(JSON.stringify(x)) && !lentas++) await espera(3000);
+      await r.continue();
+    }));
+    await ir("relatorios", PROGRESSO); await espera(3000);
+    const r = await ir("inicio", HOJE);
+    if (!lentas) return "a leitura da semana não passou pelo atraso: o teste não mede nada";
+    if (!(await p.$$(".semana li")).length) return "o Hoje voltou sem a semana";
+    return r.troca && "o Hoje mudou depois de voltar: " + r.troca;
   });
   await item("toque duplo em Mostrar resposta não responde", async () => {
     await abrir();
@@ -732,8 +749,26 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const temas = pacote("en").ler("pratica").contrastes.map((x) => x.titulo);
     const antes = await p.locator(".mesa").innerText(), dado = temas.find((t) => antes.toLowerCase().includes(t.toLowerCase()));
     if (dado) return `o cartão entrega o assunto: ${dado}`;
+    let lotes = 0; await nosLotes((r) => { lotes++; return r.continue(); });
     await p.locator(".mesa .v-ops button").first().click(); await espera(900);
+    if (!lotes) return "a frase certa não foi dita";
+    if (!(await p.getByRole("button", { name: "Ouvir a frase" }).count())) return "sem o botão de ouvir de novo";
     return (await p.locator(".mesa .v-traducao").count()) ? "" : "sem tradução depois da resposta";
+  });
+  // Em 24/12/2026 a chave da gravação estava no lugar de uma das duas frases: a escolha era entre uma frase e um código.
+  await item("mais natural: as duas frases por extenso, e a certa dita depois", async () => {
+    await abrir();
+    let lotes = 0; await nosLotes((r) => { lotes++; return r.continue(); });
+    await praticar("Transformar e corrigir"); await p.locator(".v-ex .v-linhas button", { hasText: "Mais natural" }).click(); await p.waitForSelector(".mesa .v-ops button"); await espera(500);
+    const ops = await p.locator(".mesa .v-ops button").evaluateAll((l) => l.map((b) => [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("").trim()));
+    if (ops.length !== 2 || ops.some((t) => !/^\S+(\s+\S+)+$/.test(t))) return `opção que não é frase: ${JSON.stringify(ops)}`;
+    if (lotes) return "o som veio antes da resposta e entrega a certa";
+    await p.keyboard.press("1"); await espera(900);
+    if (!lotes) return "a frase certa não foi dita";
+    if (!(await p.getByRole("button", { name: "Ouvir a frase" }).count())) return "sem o botão de ouvir de novo";
+    await p.keyboard.press("Enter"); await espera(600);
+    const de = await p.locator(".mesa .v-ops button").evaluateAll((l) => l.map((b) => b.innerText).join()), foco = await p.evaluate(() => document.activeElement?.outerHTML.slice(0, 80));
+    return de && !de.includes(ops[0]) ? "" : `o Enter não seguiu para a próxima (foco em ${foco})`;
   });
   await item("diálogo, Montar: a fala fora da vez aparece na hora e sai", async () => {
     await abrir();
