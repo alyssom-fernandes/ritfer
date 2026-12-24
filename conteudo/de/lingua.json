@@ -4,20 +4,89 @@
   "propria": "Deutsch",
   "regiao": "Alemanha",
   "escrita": "latina",
-  "vozSistema": ["de-DE", "de-AT", "de-CH", "de"],
+  "vozSistema": [
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "de"
+  ],
   "vozes": {
-    "piper:de_DE-thorsten-high": { "nome": "Thorsten", "genero": "m", "motor": "Piper, base Thorsten-Voice", "licenca": "CC0 1.0" },
-    "piper:de_DE-karlsson-low": { "nome": "Karlsson", "genero": "m", "motor": "Piper, base M-AILABS", "licenca": "M-AILABS" },
-    "piper:de_DE-kerstin-low": { "nome": "Kerstin", "genero": "f", "motor": "Piper, base Kerstin", "licenca": "CC0 1.0" },
-    "piper:de_DE-ramona-low": { "nome": "Ramona", "genero": "f", "motor": "Piper, base M-AILABS", "licenca": "M-AILABS" }
+    "piper:de_DE-thorsten-high": {
+      "nome": "Thorsten",
+      "genero": "m",
+      "motor": "Piper, base Thorsten-Voice",
+      "licenca": "CC0 1.0"
+    },
+    "pocket:german_24l#paul": {
+      "nome": "Paul",
+      "genero": "m",
+      "motor": "Pocket TTS, voz do VCTK",
+      "licenca": "CC BY 4.0"
+    },
+    "pocket:german_24l#anna": {
+      "nome": "Anna",
+      "genero": "f",
+      "motor": "Pocket TTS, voz do VCTK",
+      "licenca": "CC BY 4.0"
+    },
+    "pocket:german_24l#alba": {
+      "nome": "Alba",
+      "genero": "f",
+      "motor": "Pocket TTS, voz de Alba MacKenna",
+      "licenca": "CC BY 4.0"
+    }
   },
   "fontes": [
-    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
-    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
-    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário, pronúncia, gênero e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
-    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
-    { "nome": "Piper, voz Thorsten", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high", "licenca": "CC0 1.0", "usa": "voz" },
-    { "nome": "Piper, voz Kerstin", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/low", "licenca": "CC0 1.0", "usa": "voz" },
-    { "nome": "Piper, vozes Karlsson e Ramona", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE", "licenca": "M-AILABS", "usa": "vozes" }
+    {
+      "nome": "Ritfer",
+      "url": "https://github.com/alyssom-fernandes/ritfer",
+      "licenca": "CC0 1.0",
+      "usa": "textos, diálogos, situações, contrastes e exercícios"
+    },
+    {
+      "nome": "Tatoeba",
+      "url": "https://tatoeba.org",
+      "licenca": "CC BY 2.0 FR",
+      "usa": "frases com tradução e ditado, com o autor de cada uma",
+      "versao": "exportação de 19/12/2026"
+    },
+    {
+      "nome": "Wiktionary em inglês e em português",
+      "url": "https://kaikki.org",
+      "licenca": "CC BY-SA 4.0",
+      "usa": "dicionário, pronúncia, gênero e formas, extraídos pelo Kaikki",
+      "versao": "dezembro de 2026"
+    },
+    {
+      "nome": "wordfreq",
+      "url": "https://github.com/rspeer/wordfreq",
+      "licenca": "CC BY-SA 4.0",
+      "usa": "ordem das palavras mais comuns",
+      "versao": "3.1.1"
+    },
+    {
+      "nome": "Piper, voz Thorsten",
+      "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high",
+      "licenca": "CC0 1.0",
+      "usa": "voz"
+    },
+    {
+      "nome": "Pocket TTS, da Kyutai",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+      "licenca": "CC BY 4.0",
+      "usa": "modelo das vozes Anna, Paul e Alba"
+    },
+    {
+      "nome": "VCTK, vozes Anna e Paul",
+      "url": "https://huggingface.co/kyutai/tts-voices/tree/main/vctk",
+      "licenca": "CC BY 4.0",
+      "usa": "vozes, do Centre for Speech Technology Research, Universidade de Edimburgo"
+    },
+    {
+      "nome": "Alba MacKenna, voz Alba",
+      "url": "https://huggingface.co/kyutai/tts-voices/tree/main/alba-mackenna",
+      "licenca": "CC BY 4.0",
+      "usa": "voz"
+    }
   ]
 }

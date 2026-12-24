@@ -1,6 +1,6 @@
 name: audio
 
-# Gera a voz do conteúdo (Kokoro e Piper), confere com o Whisper e junta em lotes.
+# Gera a voz do conteúdo (Kokoro, Piper, Pocket e Irodori), confere com um reconhecedor e junta em lotes.
 # O que gerar está em conteudo/audio/pedido.json: {"nome": "es", "lista": "conteudo/audio/es.jsonl", "partes": 12};
 # para refazer o que saiu ruim, "ouvinte" (um reconhecedor maior) e "tentativas" (quantas vezes por fala).
 # O resultado sai como artefato ("lotes <nome>"); nada é publicado daqui.
@@ -54,15 +54,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: conteudo/ferramentas/falar-requisitos.txt
-      - uses: actions/cache@v4
-        with:
-          path: |
-            modelos
-            ~/.cache/huggingface
-          key: modelos-voz-${{ hashFiles('conteudo/ferramentas/modelos-voz.sh') }}
       - name: Modelos e bibliotecas
         run: |
-          pip install --quiet -r conteudo/ferramentas/falar-requisitos.txt
+          bash conteudo/ferramentas/motores-voz.sh "${{ needs.plano.outputs.lista }}"
           bash conteudo/ferramentas/modelos-voz.sh "$RITFER_MODELOS" "${{ needs.plano.outputs.lista }}"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Falar e conferir
