@@ -183,6 +183,11 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) 
 
 /** Japonês: a leitura de cada verbete, do JMdict (jmdict.py), e as palavras do nosso conteúdo que não são verbete de
  *  ninguém. 買える e お城 levam a 買う e 城 pelas formas; o nome de gente ou de lugar vira um verbete com as letras latinas. */
+/** As palavras do JMdict com a leitura; o kanji solto fica com a leitura do sentido que o dicionário ensina (優 é ゆう, não やさ). */
+export function alvoDoJapones() {
+  const ler = (...p) => JSON.parse(readFileSync(join(RAIZ, "conteudo", "ja", ...p), "utf8")), mao = ler("leitura-verbete.json");
+  return ler("dados", "alvo.json").map((x) => (mao[x.w] ? { ...x, le: mao[x.w] } : x));
+}
 export function completarJapones(dic, formas, alvo, nossas) {
   const kanji = /[一-鿿々]/, vale = (w) => dic[w]?.sentidos.some((s) => s.pt.length);
   for (const x of alvo) if (dic[x.w] && kanji.test(x.w)) dic[x.w].leitura = x.le;
@@ -344,7 +349,7 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   if (existsSync(join(dados, "dicionario.json"))) {
     const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao, lingua === "en");
     const formas = formasDoApp(lingua, JSON.parse(readFileSync(join(dados, "formas.json"), "utf8")), dic, readFileSync(join(dados, "frases.tsv"), "utf8"), new Map(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).map((w, i) => [w, i])));
-    if (lingua === "ja") completarJapones(dic, formas, ...["alvo", "nossas"].map((f) => JSON.parse(readFileSync(join(dados, f + ".json"), "utf8"))));
+    if (lingua === "ja") completarJapones(dic, formas, alvoDoJapones(), JSON.parse(readFileSync(join(dados, "nossas.json"), "utf8")));
     palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
     grava("base", "dicionario", json(dic));
     grava("base", "frequencia", json(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).slice(0, 25000)));

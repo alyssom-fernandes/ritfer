@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ler, completar, RAIZ } from "./conferir.mjs";
-import { dicionarioDoApp } from "./montar-lingua.mjs";
+import { alvoDoJapones, dicionarioDoApp } from "./montar-lingua.mjs";
 
 const [lingua = "es", semente = "1", saida = `amostra-${lingua}-${semente}.md`] = process.argv.slice(2);
 const d = ler(lingua);
@@ -39,15 +39,17 @@ for (const x of tira(d.perguntas, NUM.perguntas, (x) => x.id)) poe(`pergunta ${x
 for (const x of tira(d.ditado, NUM.ditado, (x) => x.id)) poe(`ditado ${x.id}`, [`Frase, nível ${x.nivel}: ${x.t}`, `PT: ${x.pt}`]);
 for (const [p, x] of tira(d.proprios.flatMap((p) => p.itens.map((x) => [p, x])), NUM.proprios, ([p, x]) => p.ex + x.id)) {
   if (p.motor === "pares") poe(`próprio ${p.ex} ${x.id}`, [`Pares que mudam por um som só: ${x.pares.map((y) => y.slice(0, 2).join(" × ")).join(", ")}`, `Dica: ${x.dica}`]);
+  else if ((x.motor ?? p.motor) === "escrita") poe(`próprio ${p.ex} ${x.id}`, [`${p.ex === "kana" ? `Letra: ${x.sinal}, som ${x.som}` : `Kanji: ${x.sinal}`}${x.sentido ? `, sentido "${x.sentido}"` : ""}`, x.palavra && `Palavra: ${x.palavra.t}${x.palavra.k ? `（${x.palavra.k}）` : ""} = ${x.palavra.pt ?? x.pt}`, x.leituras && `Leituras erradas de propósito: ${x.leituras.join(", ")}`, x.sentidos && `Sentidos errados de propósito: ${x.sentidos.join(", ")}`, x.f && `Frase: ${x.f}`, x.dica && `Dica: ${x.dica}`, x.e && `Explicação: ${x.e}`]);
   else poe(`próprio ${p.ex} ${x.id}`, [x.f && `Frase: ${x.f}`, x.palavra && `Palavra: ${x.palavra}`, x.situacao && `Situação: ${x.situacao}`, x.pergunta, x.o && esc(x.o, x.c), x.o2 && `Motivo: ${esc(x.o2, x.c2)}`, x.r && `Respostas aceitas: ${x.r.join(" | ")}`, x.partes && `Partes: ${x.partes.join("·")}  certas: ${x.certas.map((c) => x.partes[c] ?? c).join(", ")}`, x.pt && `PT: ${x.pt}`, x.e && `Explicação: ${x.e}`, x.par && `Para dizer "${x.par.pt}": ${x.par.t}. ${x.par.f ?? ""}`]);
 }
-const NOMES = { noun: "substantivo", verb: "verbo", adj: "adjetivo", adv: "advérbio", prep: "preposição", conj: "conjunção", pron: "pronome", det: "determinante", article: "artigo", intj: "interjeição", num: "numeral", name: "nome próprio", particle: "partícula", phrase: "expressão", contraction: "contração" };
+const NOMES = { noun: "substantivo", verb: "verbo", adj: "adjetivo", adv: "advérbio", prep: "preposição", conj: "conjunção", pron: "pronome", det: "determinante", article: "artigo", intj: "interjeição", num: "numeral", name: "nome próprio", particle: "partícula", phrase: "expressão", contraction: "contração", prefix: "prefixo", suffix: "sufixo" };
 const dic = join(RAIZ, "conteudo", lingua, "dados", "dicionario.json");
 if (existsSync(dic)) {
   // como o app mostra: com as correções à mão, e só o que quem lê encontra ao tocar na palavra
   const D = dicionarioDoApp(JSON.parse(readFileSync(dic, "utf8")), d.correcoes, d.revisao), F = JSON.parse(readFileSync(join(RAIZ, "conteudo", lingua, "dados", "frequencia.json"), "utf8"));
+  const LE = new Map(lingua === "ja" ? alvoDoJapones().map((x) => [x.w, x.le]) : []);
   const comuns = (Array.isArray(F) ? F : Object.keys(F)).slice(0, 5000).filter((w) => !D[w]?.depois && D[w]?.sentidos.some((s) => s.pt.length));
-  for (const w of tira(comuns, NUM.dicionario, (x) => x)) poe(`dicionário ${w}`, [`Dicionário: ${D[w].t ?? w}`, ...D[w].sentidos.filter((s) => s.pt.length).map((s) => `- ${NOMES[s.classe] ?? s.classe}: ${s.pt.join(", ")}`)]);
+  for (const w of tira(comuns, NUM.dicionario, (x) => x)) poe(`dicionário ${w}`, [`Dicionário: ${D[w].t ?? w}${LE.has(w) && LE.get(w) !== w ? `（${LE.get(w)}）` : ""}`, ...D[w].sentidos.filter((s) => s.pt.length).map((s) => `- ${NOMES[s.classe] ?? s.classe}: ${s.pt.join(", ")}`)]);
 }
 // ordem misturada, para os tipos não virem em bloco
 const ordem = itens.map((x) => [sorte("ordem" + x.origem), x]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1]);

@@ -403,7 +403,7 @@
 野菜: s verdura, legume, vegetais
 おはよう: interj bom dia
 よろしく: loc prazer, bem, adequadamente
-ああ: adv assim, desse jeito
+ああ: interj ah, é, sim | adv daquele jeito
 今朝: s esta manhã | adv hoje de manhã
 暑い: adj quente, abafado, ardente
 冷蔵庫: s geladeira
@@ -3856,7 +3856,7 @@
 徒: s seguidores, bando
 手本: s modelo, exemplo, exemplar
 取り引き: s transação, negócio, negociação | v negociar, fazer negócio
-ロング: adj longo | s comprimento longo
+ロング: adj longo, comprido
 救急車: s ambulância
 温まる: v aquecer-se, esquentar
 何処: pron onde, que lugar, quanto
@@ -6012,7 +6012,7 @@
 学園: s escola, instituição de ensino
 将来: s futuro, perspectivas
 手段: s meio, maneira, método
-末: s fim, final, ponta
+末: suf fim de, final de | s fim, ponta
 業: s trabalho, negócio, estudo
 楽天: s otimismo | np Rakuten
 死に: s morte
@@ -6790,7 +6790,7 @@
 古代: s antiguidade, tempos antigos | adj antigo
 基: s origem, base, fundamento
 外交: s diplomacia, venda porta a porta
-嬢: s moça, senhorita | suf sufixo feminino
+嬢: suf senhorita | s moça
 想い: s pensamento, sentimento | suf desejo, esperança
 拡散: s dispersão, difusão, espalhamento | v dispersar-se, difundir-se
 新品: s artigo novo, novidade | adj novo em folha
