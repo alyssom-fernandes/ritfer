@@ -2,6 +2,7 @@
 // conteudo/<l>, com a aspa dela, com som em toda fala e com a origem de tudo.
 // Uso: node conteudo/ferramentas/prova.mjs [PASTA dos pacotes]
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
+import { ptEstranho } from "./pt.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -54,6 +55,8 @@ for (const x of lista) {
   let comPt = 0;
   for (const [w, v] of Object.entries(dic)) {
     if (v.sentidos.some((s) => s.pt.length)) comPt++;
+    // português de hoje e do Brasil, sem sobra de verbete ("cinqüenta", "por exemplo)", "de/em equipe")
+    for (const s of v.sentidos) for (const p of s.pt) if (ptEstranho(p)) certo(false, `${l}: tradução malfeita em ${w}: "${p}"`);
     if (!v.sentidos.every((s) => s.pt.every((p) => typeof p === "string" && p) && (s.defs ?? []).every((y) => typeof y === "string"))) certo(false, `${l}: verbete ${w} com sentido que não é texto`);
   }
   certo(comPt >= 15000, `${l}: ${comPt} palavras com português`);

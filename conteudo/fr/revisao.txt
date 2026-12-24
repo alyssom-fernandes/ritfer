@@ -1,0 +1,1709 @@
+# Dicionário revisto linha por linha. palavra: classe tradução, tradução | classe tradução. "-" tira o verbete.
+anciens: adj antigo, velho | s antigos, antepassados
+eh: interj ei, ah
+port: s porto, porta de comunicação
+étranger: adj estrangeiro, estranho | s estrangeiro
+charles: -
+dossier: s arquivo, pasta, processo
+joué: v jogar, brincar, atuar
+ouvrir: v abrir, inaugurar, ligar
+puissance: s potência, poder, força
+drôle: adj engraçado, divertido, estranho
+john: -
+blanche: adj branco, branca
+jacques: -
+poser: v colocar, pôr, fazer
+dame: s senhora, dama, mulher
+envers: s avesso, verso | prep em relação a, para com
+parlé: v falar | adj falado
+lettres: s letras, cartas, literatura
+appris: v aprender | adj aprendido
+arrêt: s parada, interrupção, prisão
+hollande: np Holanda
+sac: s bolsa, saco, sacola
+siège: s assento, sede, cerco
+centrale: adj central | s central elétrica, central telefônica
+nicolas: -
+servir: v servir, utilizar, ajudar
+désolé: adj triste, desolado | interj desculpe, sinto muito
+prévu: adj previsto, planejado | v prever
+envoyé: adj enviado | v enviar
+nul: adj péssimo, ruim, nulo | det nenhum | pron ninguém
+sainte: adj santo, santa | s santa
+largement: adv amplamente, consideravelmente, em grande parte
+martin: -
+parcours: s percurso, trajetória, caminho
+partage: s compartilhamento, divisão, partilha
+remettre: v colocar de volta, devolver, entregar
+football: s futebol
+lycée: s escola de ensino médio
+assurance: s seguro, confiança, garantia
+lecture: s leitura
+masse: s massa, grande quantidade
+noire: adj preto, preta
+twitter: -
+élu: adj eleito | s eleito, representante eleito
+atteindre: v atingir, alcançar, afetar
+chargé: adj carregado, encarregado
+découvert: adj descoberto | s cheque especial
+rejoindre: v juntar-se, encontrar, alcançar
+roman: adj românico | s romance
+certes: adv certamente, sem dúvida, é verdade
+reprendre: v retomar, recomeçar, recuperar
+robert: -
+sentiment: s sentimento, sensação, opinião
+tente: s barraca, tentativa
+web: s web, internet
+baisse: s queda, diminuição, redução
+claude: -
+collège: s colégio, escola de ensino fundamental
+max: -
+moteur: s motor, mecanismo | adj motor, motriz
+ouvrage: s obra, livro, trabalho
+permettant: adj permitindo
+fortement: adv fortemente, intensamente
+amie: s amiga
+indique: v indica
+tv: s TV, televisão
+lesquels: pron quais
+scolaire: adj escolar
+bernard: np Bernardo
+hasard: s acaso, sorte
+porté: adj inclinado, dedicado
+us: s costume, hábito
+histoires: s histórias, casos
+suivante: adj seguinte
+post: s postagem, post
+portant: adj portador
+reprise: s retomada, repetição
+andré: np André
+henri: np Henrique
+islam: s islã, islamismo
+présidentielle: s eleição presidencial | adj presidencial
+réellement: adv realmente
+sarkozy: np Sarkozy
+daniel: np Daniel
+relativement: adv relativamente
+black: adj negro | s negro
+brésil: np Brasil
+denis: np Denis
+monte: -
+pc: s PC, computador
+attendu: adj esperado
+bac: s exame final do ensino médio, balsa, tanque
+bel: adj belo
+murs: s muros, paredes
+perso: adj pessoal
+remise: s entrega, desconto
+vendu: adj vendido | s traidor, vendido
+archives: s arquivos
+fier: adj orgulhoso
+mini: adj mini | s minissaia
+orient: np Oriente
+patrick: -
+scénario: s roteiro
+tort: s erro, culpa
+tournée: s turnê, rodada
+venue: s chegada, vinda
+allemande: adj alemã | s alemã
+cache: s esconderijo, cache
+casse: s quebra, prejuízo
+collectif: adj coletivo | s coletivo
+condamné: adj condenado | s condenado
+effectivement: adv de fato, realmente
+hausse: s alta, aumento
+judiciaire: adj judicial
+suffisamment: adv bastante, o suficiente
+tire: s tiro, disparo
+alexandre: -
+attente: s espera, expectativa
+dette: s dívida
+frappe: s golpe, ataque
+grève: s greve
+ha: interj ah, ha
+jusque: prep até
+san: -
+surpris: adj surpreso
+actualité: s atualidades, notícias
+agréable: adj agradável
+bête: s animal, bicho | adj bobo, estúpido
+city: -
+donnée: s dado, informação
+live: s transmissão ao vivo | adj ao vivo
+score: s placar, pontuação
+superbe: adj magnífico, ótimo
+tiré: adj tirado, extraído
+antoine: -
+commis: s funcionário, auxiliar
+emmanuel: -
+fondation: s fundação
+immobilier: s mercado imobiliário | adj imobiliário
+imposer: v impor
+joseph: -
+normale: adj normal | s normal
+poisson: s peixe
+régler: v resolver, acertar
+touché: adj tocado, atingido
+acquis: adj adquirido | s conquistas
+chocolat: s chocolate
+gay: adj gay | s gay
+guillaume: np Guilherme
+immeuble: s prédio
+pub: s propaganda, anúncio
+re: -
+rentrée: s volta às aulas, retorno
+séjour: s estadia, viagem
+taxe: s taxa, imposto
+disque: s disco
+georges: -
+morale: s moral
+poche: s bolso
+prenant: adj envolvente, cativante
+prénom: s prenome, nome
+déjeuner: v almoçar | s almoço
+go: -
+luc: -
+big: -
+bière: s cerveja
+jack: -
+jusqu'en: prep até
+poursuivre: v prosseguir, continuar, perseguir
+relève: s substituição, revezamento
+récit: s relato, narrativa
+ultra: adj ultra | adv extremamente
+charte: s carta, estatuto
+christian: -
+connaissances: s conhecimentos
+démarche: s iniciativa, passo, conduta
+julien: -
+man: -
+parlant: adj falante
+plait: v agradar
+show: s show, espetáculo
+simon: -
+traite: s tráfico, trata, ordenha
+aise: s conforto, bem-estar
+news: -
+sondage: s pesquisa, enquete
+alerte: adj alerta | s alerta
+henry: -
+mail: s e-mail
+réussite: s sucesso, êxito
+alimentation: s alimentação
+arrondissement: s distrito, bairro
+corse: adj corso | s corso | np Córsega
+fillon: -
+financier: adj financeiro | s financista
+liquide: adj líquido | s líquido, dinheiro
+lot: s lote, prêmio
+manqué: adj perdido, fracassado
+paye: s salário, pagamento
+prime: s bônus, prêmio
+prévenir: v avisar, prevenir, advertir
+supprimer: v eliminar, suprimir, apagar
+catherine: -
+engager: v contratar, iniciar, comprometer
+folle: adj louca | s louca
+indiqué: adj indicado
+manche: s manga, cabo, rodada
+rappel: s lembrete, chamada, bis
+accusé: adj acusado | s acusado
+adopté: adj adotado, aprovado
+business: s negócios
+christophe: -
+coté: -
+couvert: adj coberto | s talher, abrigo
+culte: s culto | adj de culto, cultuado
+job: s trabalho, emprego
+lâche: adj covarde, frouxo | s covarde
+ménage: s lar, casal, tarefas domésticas
+priorité: s prioridade
+ramener: v trazer de volta, levar de volta
+sachant: v sabendo
+trump: -
+aimez: v ama, gosta
+assuré: adj seguro, garantido | s segurado
+balance: s balança, balanço, equilíbrio
+licence: s licença, licenciatura
+raté: adj fracassado, perdido | s fracasso
+rennes: np Rennes
+roy: -
+sportif: adj esportivo | s esportista, atleta
+écart: s diferença, distância, desvio
+battu: adj derrotado, batido
+cf: -
+chronique: adj crônico | s crônica
+envoi: s envio, remessa
+fondé: adj fundado, fundamentado
+foyer: s lar, saguão, foco
+frappé: adj atingido, gelado
+fruit: s fruta, fruto
+guy: -
+maintien: s manutenção, permanência
+maîtrise: s domínio, controle, mestrado
+pute: s prostituta
+remonter: v subir, voltar, remontar
+restauration: s restauração, alimentação
+sarah: -
+toile: s tela, tecido, teia
+vues: s vistas, opiniões, visualizações
+adaptation: s adaptação
+adjoint: adj adjunto | s adjunto, vice, assistente
+alex: -
+consacré: adj consagrado, dedicado
+durable: adj sustentável, duradouro, durável
+fermeture: s fechamento, encerramento
+frank: -
+indice: s índice, sinal, pista
+iran: np Irã
+paie: s salário, pagamento
+pascal: adj pascal
+pis: adv pior | s pior, úbere
+seuil: s limiar, limite, soleira
+voyant: adj chamativo | s vidente, luz indicadora
+accent: s sotaque, acento
+bassin: s bacia, piscina
+canon: s canhão, cânone
+carrément: adv totalmente, francamente
+ch: -
+col: s gola, pescoço, passagem
+frédéric: -
+hyper: adj hiper | adv muito
+maurice: -
+monaco: np Mônaco
+préciser: v especificar, esclarecer
+stop: interj pare | s parada, placa de pare
+accéder: v acessar
+attentat: s atentado, ataque
+copain: s amigo, namorado, camarada
+dingue: adj louco, maluco | s louco, maluco
+facteur: s fator, carteiro
+gagnant: adj vencedor | s vencedor
+kim: -
+maria: -
+marre: loc estar farto, estar cheio
+roger: -
+victor: -
+aménagement: s organização, adaptação, reforma
+atlantique: adj atlântico | s Atlântico
+atteinte: s dano, violação, alcance
+diable: s diabo
+motif: s motivo, padrão
+prévue: adj prevista
+retenir: v reter, lembrar, segurar
+répartition: s distribuição, repartição
+suède: np Suécia
+taper: v bater, digitar
+vivement: adv vivamente, intensamente
+adam: -
+albert: -
+canadiens: s canadenses
+censé: adj suposto
+conséquent: adj consequente, coerente, considerável
+design: s design
+fac: s faculdade
+open: s torneio aberto
+relative: adj relativa
+rempli: adj cheio, preenchido
+sortant: adj cessante, que sai
+soutenu: adj sustentado, formal
+trompe: s tromba, trompa
+bill: -
+bob: s chapéu bucket | s corte chanel
+bruno: -
+ed: -
+fi: interj eca, credo
+gérard: -
+nu: adj nu | s nudez
+préfecture: s sede da administração regional
+préfet: s representante do governo, autoridade regional
+rené: -
+dominique: -
+enseigne: s placa, letreiro
+gilles: -
+jugé: adj julgado
+julie: -
+kevin: -
+lorsqu'on: loc quando se, quando a gente
+maillot: s camisa esportiva, maiô
+mark: -
+moto: s moto, motocicleta
+olympiques: adj olímpicos
+parisienne: adj parisiense | s parisiense
+parlez: v falam, falem
+plate: adj plana, achatada
+remplacé: adj substituído, trocado
+thierry: -
+volant: adj voador | s volante, direção
+age: -
+constituent: v constituem
+gamin: s menino, garoto, moleque
+hop: interj opa, pronto
+iphone: -
+quelconque: det qualquer | adj qualquer, comum
+rayon: s raio, seção, prateleira
+biais: s viés, perspectiva
+coach: s treinador, técnico
+del: -
+der: -
+fine: adj fina, delicada
+ile: -
+jo: -
+milan: s milhafre
+sophie: -
+adapté: adj adaptado, adequado
+coupé: adj cortado | s cupê
+mike: -
+orléans: np Orleães
+partagé: adj compartilhado, dividido
+arthur: -
+bouffe: s comida, rango
+ceinture: s cinto, cinturão
+da: -
+dan: -
+environs: s arredores, proximidades, vizinhança
+législatives: adj legislativas | s eleições legislativas
+poussé: adj avançado, aprofundado
+progressivement: adv progressivamente, gradualmente
+relais: s revezamento, retransmissão, relé
+relever: v levantar, destacar, ressaltar
+william: -
+économies: s economias, poupanças
+at: -
+bénéficier: v beneficiar-se, usufruir de, receber
+fourni: adj fornecido, farto
+napoléon: -
+restant: adj restante, que resta
+scrutin: s votação, eleição, escrutínio
+basket: s basquete | s tênis
+benoît: adj abençoado, beatífico
+carton: s papelão, caixa de papelão
+cinquante: num cinquenta
+grenoble: -
+hugo: -
+jules: -
+justin: -
+marcel: -
+partant: adj disposto, interessado
+plaindre: v lamentar, ter pena de, compadecer-se de
+rassemblement: s reunião, concentração, manifestação
+smith: -
+tape: s tapa, pancada, batida
+tenant: s detentor, defensor
+tombée: s queda, anoitecer
+bite: s pênis
+conformément: adv conforme, de acordo com
+cote: s cotação, classificação, nota
+effectif: adj efetivo | s efetivo, quadro de pessoal
+entourage: s círculo, pessoas próximas, convivência
+forfait: s pacote, preço fixo, taxa fixa
+joint: s junta, articulação | s baseado
+laval: -
+mince: adj magro, fino, delgado | interj poxa, droga
+nancy: -
+trouble: adj turvo, confuso | s transtorno
+éventuellement: adv eventualmente, possivelmente
+néo: -
+vs: prep contra
+bail: s contrato de aluguel
+li: -
+procéder: v proceder, agir
+baby: s bebê
+bancaire: adj bancário
+bertrand: np Bertrand
+caroline: np Carolina
+management: s gestão, administração
+ordonnance: s receita, ordem
+originaire: adj originário, natural
+retenu: adj retido, contido
+var: np Var
+xavier: np Xavier
+ampleur: s amplitude, alcance
+blonde: s loira | adj loira
+bloqué: adj bloqueado, travado
+conclu: adj concluído
+duquel: pron do qual
+dépit: s despeito, desgosto
+genoux: s joelhos
+jones: np Jones
+jérôme: np Jerônimo
+menu: s menu | adj pequeno
+av: s avenida
+figaro: np Figaro
+flash: s flash, notícia urgente
+issu: adj oriundo, proveniente
+jeté: adj jogado, atirado
+jusqu'aux: prep até os
+prononcé: adj pronunciado
+prévenu: s acusado | adj avisado
+purement: adv puramente
+sébastien: np Sebastião
+déposé: adj depositado, registrado
+lancée: s embalo, impulso
+lorraine: np Lorena
+pleinement: adv plenamente
+spécialisé: adj especializado
+accordé: adj concedido, acordado
+camille: np Camila
+case: s casa, casinha
+encontre: prep contra
+ford: np Ford
+isabelle: np Isabel
+levée: s levantamento, coleta
+libéré: adj liberado, solto
+reproche: s reprovação, censura
+rigueur: s rigor
+robin: np Robin
+alice: np Alice
+condamnation: s condenação
+doublé: adj dobrado, dublado | s dobradinha
+lucas: -
+mémoires: s memórias
+oscar: s Oscar
+pique: s espadas, pique | s espada
+pr: -
+psg: -
+renault: -
+rouler: v rodar, dirigir, rolar
+sûreté: s segurança, certeza
+vus: -
+appart: s apartamento
+brown: -
+constructeur: s fabricante, construtor
+gabriel: -
+hamon: -
+hélas: interj infelizmente, ai de mim
+inclus: adj incluído, incluso
+junior: s júnior | adj júnior
+malin: adj esperto | s esperto
+moche: adj feio
+christine: -
+connerie: s besteira, bobagem
+correspondance: s correspondência, conexão
+die: -
+francis: -
+life: -
+ryan: -
+sèche: adj seca
+assisté: adj assistido
+caen: np Caen
+contrainte: s restrição, obrigação, pressão
+difficilement: adv dificilmente
+débarrasser: v livrar, limpar, desocupar
+envisager: v considerar, cogitar, prever
+exprès: adv de propósito, propositalmente
+hélène: -
+inconnue: s desconhecida, incógnita
+jackson: -
+liban: np Líbano
+loisirs: s lazer, passatempos
+opposer: v opor, contrapor
+poster: v postar, enviar | s cartaz
+reposer: v descansar, repousar, recolocar
+alentours: s arredores
+brian: -
+clos: adj fechado, encerrado
+clément: adj clemente, ameno
+constat: s constatação, boletim
+disposer: v dispor
+emma: -
+fifa: -
+gendarmerie: s polícia, gendarmeria
+look: s visual, aparência
+ordonné: adj ordenado, organizado
+retenue: s retenção, detenção
+saisi: adj apreendido, tomado
+salarié: s trabalhador, assalariado | adj assalariado
+susceptible: adj suscetível, sensível
+aborder: v abordar, tratar
+ayez: v tenham
+contraint: adj forçado, obrigado
+dispute: s briga, discussão, disputa
+débile: adj idiota, fraco | s idiota
+enjeu: s desafio, questão, risco
+florence: np Florença
+guinée: np Guiné
+house: -
+josé: -
+lady: -
+lourdes: np Lourdes
+léon: -
+pic: s pico
+problématique: adj problemático | s problemática
+reims: np Reims
+roland: -
+thread: -
+back: -
+cri: s grito
+jacob: -
+like: s curtida
+mohamed: -
+parquet: s promotoria, ministério público, assoalho
+pizza: s pizza
+polonais: adj polonês | s polonês, polonesa
+prétendre: v afirmar, alegar, pretender
+rapprocher: v aproximar
+repartir: v voltar, partir de novo
+soviétique: adj soviético | s soviético, soviética
+surement: adv certamente, com certeza
+taylor: -
+toulon: np Toulon
+virer: v demitir, virar, transferir
+williams: -
+ban: s proibição, banimento
+chelsea: -
+clermont: -
+comptable: s contador, contabilista | adj contábil
+comptant: adv à vista | adj à vista
+davis: -
+duel: s duelo
+ferroviaire: adj ferroviário
+gilbert: -
+heu: interj hum, ã
+just: -
+madeleine: s bolinho madeleine
+nathalie: -
+nintendo: -
+ras: adj rente, nivelado
+requis: adj exigido, necessário
+spécialité: s especialidade, prato típico
+télécharger: v baixar, fazer download
+accompli: adj realizado, cumprido
+assises: s sessões do tribunal, bases, fundamentos
+cuba: -
+diego: -
+emprunter: v pegar emprestado, tomar emprestado
+favoris: s favoritos, costeletas
+intégrité: s integridade
+pressé: adj apressado, com pressa
+rachat: s recompra, resgate, aquisição
+rêvé: adj sonhado, idealizado
+sanitaire: adj sanitário, de saúde | s instalações sanitárias
+ticket: s bilhete, ingresso, passagem
+traitant: adj responsável pelo tratamento
+valentin: -
+ado: s adolescente
+cdi: s contrato por tempo indeterminado
+chili: np Chile | s chili
+domestique: adj doméstico | s empregado doméstico
+fa: s fá
+frigo: s geladeira
+hervé: -
+lisa: -
+nicole: -
+opposant: s opositor | adj opositor
+pa: -
+pan: s painel, parte, aba
+reporter: v adiar, relatar | s repórter
+rer: -
+victoria: -
+vraisemblablement: adv provavelmente
+buteur: s artilheiro
+caution: s caução, garantia, fiança
+emmener: v levar
+eva: -
+id: s identificação, identidade
+lionel: -
+marais: s pântano, brejo
+more: -
+oise: -
+prochainement: adv em breve, futuramente
+pékin: np Pequim
+recherché: adj procurado, rebuscado, sofisticado
+refait: adj refeito, renovado | v refazer
+socio: s sociologia
+traversée: s travessia
+wilson: -
+amont: s montante, parte superior
+ap: -
+aîné: adj mais velho | s filho mais velho, primogênito
+bonnet: s gorro, touca, boné
+bouffer: v comer, devorar
+concrètement: adv concretamente
+conçue: adj concebida, projetada
+embauche: s contratação, admissão
+grandement: adv muito, consideravelmente
+instar: loc à semelhança de
+jessica: -
+ken: -
+rapporter: v trazer, relatar, devolver
+tri: s triagem, seleção
+téléphonique: adj telefônico
+agissant: adj atuante, ativo | v agir
+ba: -
+buzz: s repercussão, burburinho
+crash: s acidente, pane, queda
+cure: s cura, tratamento
+fût: s barril, tonel
+galère: s perrengue, dificuldade, situação complicada
+honoré: -
+lambert: -
+manifestement: adv claramente, evidentemente
+miller: -
+pack: s pacote, conjunto
+palmarès: s lista de conquistas, histórico de títulos
+procurer: v proporcionar, conseguir, obter
+report: s adiamento, transferência
+régie: s gestão, administração
+sfr: -
+svp: adv por favor
+valérie: -
+vietnam: np Vietnã
+ô: interj ó
+appartenance: s pertencimento, vínculo
+augustin: -
+beach: -
+brune: s morena | adj morena
+chirac: -
+clause: s cláusula
+comble: s auge, cúmulo
+concerné: adj envolvido, interessado, afetado
+crédible: adj convincente, plausível, confiável
+dominante: adj dominante | s dominante
+expliquent: v explicar
+hautement: adv altamente
+intégrale: adj integral | s integral
+lou: -
+poursuites: s processo, perseguição
+relance: s relançamento, retomada
+amours: s amores
+annie: -
+céline: -
+dead: -
+dernièrement: adv ultimamente, recentemente
+diane: s Diana
+détresse: s angústia, desamparo
+encadrement: s supervisão, moldura, enquadramento
+essor: s impulso, desenvolvimento
+exécuté: adj executado
+fuck: -
+hard: adj pesado, difícil
+hubert: -
+julia: -
+nathan: -
+réchauffement: s aquecimento
+çà: adv aqui
+étienne: -
+dom: s dom
+dépose: s depósito, retirada
+félix: -
+glisse: s deslize, esqui
+ier: adj primeiro
+impériale: adj imperial
+masses: s massas, multidão
+moque: v zomba
+nuire: v prejudicar
+patrice: -
+pervers: adj perverso | s perverso
+raphaël: -
+spa: np Spa
+ter: s trem regional
+aisément: adv facilmente
+arnaque: s golpe, fraude
+bâti: s construção, estrutura
+casting: s elenco
+combler: v preencher, satisfazer
+conseillé: adj recomendado
+couillard: -
+couverte: s coberta
+kit: s kit
+mutuelle: s plano de saúde
+philosophique: adj filosófico
+renaud: -
+barbara: -
+grégoire: -
+harper: -
+leclerc: -
+merveilleuse: -
+mix: s mistura
+notoriété: s notoriedade, fama
+parker: -
+quentin: -
+successivement: adv sucessivamente
+vaincu: adj vencido
+aboutir: v resultar, chegar a
+ados: s adolescentes
+alfred: -
+avoué: s advogado
+contestation: s contestação
+dupont: -
+départemental: adj departamental
+homo: adj gay | s gay
+rédacteur: s redator
+arranger: v arrumar, organizar, resolver
+auberge: s pousada, albergue, estalagem
+caire: np Cairo
+cia: -
+ciné: s cinema
+claque: s tapa, bofetada
+clark: -
+distributeur: s distribuidor, caixa eletrônico
+fosse: s fossa, vala, cova
+ipad: -
+juliette: -
+lacs: s lagos
+martine: -
+meeting: s comício, reunião
+particularité: s particularidade
+pere: s pai
+peugeot: -
+pipe: s cachimbo, boquete
+rayonnement: s brilho, irradiação, radiação
+relancer: v relançar, retomar, reiniciar
+répondant: s fiador, autoridade
+turque: adj turca | s turca
+volée: s bando, saraivada, surra
+xbox: -
+équitable: adj justo, equitativo, imparcial
+carter: s cárter
+coincé: adj preso, travado, tímido
+comédien: s ator, comediante
+détente: s relaxamento, distensão, gatilho
+edouard: -
+loge: s camarote, loja
+mans: np Mans
+planification: s planejamento
+raid: s incursão, ataque, batida
+sanitaires: s banheiros, sanitários
+sylvain: adj silvestre
+villeneuve: -
+virginie: -
+académique: adj acadêmico | s acadêmico
+accroche: s gancho, slogan
+accrocher: v pendurar, prender, enganchar
+bannière: s estandarte, faixa, bandeira
+bmw: -
+bull: -
+bush: -
+clara: -
+cécile: -
+désaccord: s desacordo, discórdia
+entrain: s animação, entusiasmo
+expo: s exposição
+firme: s empresa, firma
+line: -
+lucien: -
+maitre: s mestre, doutor, advogado
+meuf: s garota, mina, namorada
+ouvrière: adj operária | s operária
+parrain: s padrinho
+pau: np Pau
+précaution: s precaução, cautela
+rousseau: -
+single: s single, solteiro | adj solteiro
+éclaté: adj estourado, dividido
+allocation: s auxílio, benefício, alocação
+appellation: s denominação, nome
+battue: s batida | adj derrotada
+bizarrement: adv estranhamente, bizarramente
+brève: adj breve | s nota
+cinquantaine: s uns cinquenta, cinquentena
+convoi: s comboio, cortejo
+cross: s cross, motocross
+derby: s clássico, dérbi
+enculé: s desgraçado, idiota
+garanti: adj garantido
+gestionnaire: s gestor, administrador | adj gestor
+guerrier: s guerreiro | adj guerreiro
+indienne: adj indiana | s indiana, índia
+jan: -
+levant: s levante, leste
+linux: -
+léo: -
+matthieu: -
+michelle: -
+rez: s térreo
+singapour: np Singapura
+staff: s equipe, pessoal
+stopper: v parar, deter
+sylvie: -
+about: -
+bang: interj bang
+bastia: np Bastia
+bidon: s galão, barriga | adj falso
+cuisson: s cozimento
+damien: -
+dylan: -
+déploiement: s implantação, mobilização, desdobramento
+détendre: v relaxar, acalmar, afrouxar
+eugène: -
+han: interj ah, hã
+informe: adj informe, disforme
+islamiste: adj islamista | s islamista
+landes: np Landes
+languedoc: np Languedoc
+london: np Londres
+mohammed: -
+nostalgie: s nostalgia, saudade
+pete: -
+phil: -
+prés: s prados
+ratio: s proporção, índice, razão
+sapin: s pinheiro, abeto
+sara: -
+sympathie: s simpatia, compaixão
+teint: s tom de pele, tez | adj tingido
+vignes: s vinhedos
+adrien: -
+affichage: s exibição, afixação
+app: s aplicativo
+appelant: s apelante, recorrente
+atout: s trunfo, vantagem
+battant: s folha, batente | adj combativo
+bourbon: s bourbon
+cie: s companhia
+combattant: s combatente, guerreiro | adj combatente
+cuit: adj cozido
+cyril: -
+dénoncé: adj denunciado
+enfermé: adj trancado, fechado
+entrainement: s treinamento, treino
+fixation: s fixação
+gage: s garantia, penhor
+illustré: adj ilustrado
+incontournable: adj incontornável, essencial, imperdível
+low: -
+maigre: adj magro, escasso | s corvina
+mitterrand: -
+opus: s obra, opus
+piqué: adj picado | s mergulho
+précoce: adj precoce, prematuro
+prélèvement: s coleta, retirada, desconto
+purée: s purê
+rachel: -
+regroupement: s agrupamento, reagrupamento
+répandu: adj difundido, comum
+sauté: adj salteado, refogado | s salto
+vitre: s vidro, vidraça
+vôtre: pron o seu, o vosso
+alias: adv vulgo | s pseudônimo
+berne: np Berna | s meio mastro
+borne: s marco, limite, terminal
+brigitte: -
+colin: s merluza
+contrepartie: s contrapartida, compensação
+doubler: v dobrar, ultrapassar, dublar
+engin: s aparelho, máquina, engenho
+exigence: s exigência, demanda
+fonte: s fundição, derretimento
+francophonie: s francofonia
+geneviève: -
+imprimerie: s gráfica, tipografia
+laurence: -
+lucie: -
+marianne: -
+molière: -
+mousse: s espuma, musse, musgo
+nina: -
+rail: s trilho
+randonnée: s trilha, caminhada
+renouveau: s renovação, renascimento
+stone: -
+tag: s grafite, etiqueta
+yann: -
+abraham: -
+agnès: -
+audrey: -
+cavalier: s cavaleiro, cavalo
+chloé: -
+commençant: adj iniciante | s iniciante
+contrer: v contrariar, bloquear
+deal: s acordo, negócio
+déclencher: v desencadear, provocar, ativar
+dépêche: s notícia, despacho
+emprise: s influência, domínio, controle
+fréquentation: s frequência, visitação, público
+habillé: adj vestido
+indirectement: adv indiretamente
+jusqu'alors: adv até então
+light: -
+marina: -
+marquant: adj marcante, importante
+marseillais: adj marselhês | s marselhês
+mathématique: adj matemático | s matemática
+metal: -
+parcouru: adj percorrido
+pokémon: -
+poli: adj polido, educado, liso
+priver: v privar
+redonner: v devolver, dar de novo
+russell: -
+sensiblement: adv consideravelmente, sensivelmente
+simone: -
+sursis: s suspensão condicional, adiamento, prorrogação
+taf: s trabalho
+tarder: v demorar, tardar
+terminale: s ano final, terminal
+trudeau: -
+vannes: np Vannes
+écarter: v afastar, separar, descartar
+épicerie: s mercearia, armazém
+antisémitisme: s antissemitismo
+christopher: -
+craquer: v estalar, rachar, ceder
+doyen: s decano, reitor
+dubois: -
+démissionner: v pedir demissão, renunciar
+gaston: -
+grandit: v cresce, cresceu
+justesse: s precisão, exatidão, justiça
+lorient: np Lorient
+massivement: adv massivamente, em massa
+mons: np Mons
+prestigieux: adj prestigioso
+repéré: adj identificado, localizado
+rubrique: s seção, coluna, rubrica
+sierra: s serra
+store: s persiana, cortina
+system: -
+valorisation: s valorização
+vigne: s videira, vinha
+astuce: s truque, dica
+aude: -
+baguette: s baguete, varinha
+branle: s agitação, movimento
+cam: -
+comporter: v incluir, envolver, implicar
+coulisses: s bastidores
+country: s música country
+crue: s cheia, enchente, inundação
+cuite: adj cozida | s bebedeira
+dépens: s despesas, custas
+endormir: v adormecer, fazer dormir
+grey: -
+gueules: -
+halloween: s Halloween
+intérim: s trabalho temporário, interinidade
+marshall: np Ilhas Marshall
+moreau: -
+négligeable: adj insignificante, desprezível
+propagation: s propagação, difusão
+prusse: np Prússia
+pâle: adj pálido
+rh: s recursos humanos
+souche: s toco, cepa, origem
+strict: adj rigoroso, estrito
+tirant: s tirante, calado
+versement: s pagamento, depósito, transferência
+yes: -
+échéance: s vencimento, prazo
+étroit: adj estreito
+afro: adj afro | s afro
+benalla: -
+bercy: np Bercy
+bonaparte: -
+bœuf: s boi, carne bovina
+constantinople: np Constantinopla
+distribué: adj distribuído
+emparer: v apoderar-se, tomar
+entame: v começa | s começo
+gamine: s menina, garota
+hebdo: adj semanal | s semanário
+maxi: adj grande, máximo
+phoenix: np Phoenix
+recourir: v recorrer, recorrer a, apelar
+saône: np Saône
+télécommunications: s telecomunicações
+éventuel: adj eventual, possível
+aaron: -
+allo: interj alô
+assurément: adv certamente, sem dúvida
+bouchon: s rolha, tampa, engarrafamento
+clin: s piscadela
+concile: s concílio
+consécutive: adj consecutivo, consecutiva
+cotisation: s contribuição, mensalidade
+coupure: s corte, interrupção, recorte
+coupée: adj cortada
+cédé: adj cedido
+dégagé: adj livre, desimpedido, descontraído
+enfermer: v fechar, trancar, prender
+fabrice: -
+julian: -
+licenciement: s demissão, dispensa
+mas: s casa de campo
+mêlée: s confusão, briga, tumulto
+nîmes: np Nîmes
+poignet: s pulso
+recueilli: adj recolhido, sereno, reservado
+redoutable: adj temível, formidável, perigoso
+relire: v reler
+repère: s referência, marco, ponto de referência
+techno: s música techno
+terriblement: adv terrivelmente, extremamente
+thérèse: -
+tél: s telefone
+vachement: adv muito, pra caramba
+vanessa: -
+équipée: s expedição, aventura, escapada
+abords: s arredores, proximidades
+accrue: adj aumentado, ampliado, crescente
+contester: v contestar, questionar
+deschamps: -
+eiffel: -
+enseigné: adj ensinado
+europa: np Europa
+ferrand: -
+gironde: np Gironde
+intégral: adj integral, completo
+jouir: v desfrutar, gozar
+lens: np Lens
+méga: adv muito, extremamente
+orienté: adj orientado
+prolongement: s prolongamento, extensão
+puy: s monte vulcânico
+sicile: np Sicília
+sire: s senhor
+speed: s anfetamina
+stp: loc por favor
+teinte: s tonalidade, matiz, cor
+transformée: adj transformada
+vichy: s tecido xadrez
+vosges: np Vosges
+édouard: -
+ais: s tábua
+chassé: adj expulso, caçado
+délinquance: s criminalidade, delinquência
+entraînant: adj envolvente, cativante
+finesse: s sutileza, delicadeza, finura
+intégralement: adv integralmente
+land: s estado, unidade federativa
+legault: -
+livrée: s uniforme, farda
+progressif: adj progressivo, gradual
+reins: s rins
+rousse: adj ruiva | s ruiva
+sorbonne: np Sorbonne
+suzanne: -
+sénégalais: adj senegalês | s senegalês
+andrea: -
+avènement: s advento, chegada, ascensão
+british: adj britânico
+burger: s hambúrguer
+conteste: v contestar
+cp: s primeiro ano do ensino fundamental
+dresser: v arrumar, montar, preparar
+délivrer: v entregar, libertar, emitir
+ferdinand: -
+hmm: interj hmm
+leroy: -
+mathilde: -
+merkel: -
+relâche: s pausa, intervalo, trégua
+sensibilisation: s conscientização, sensibilização
+sou: s moeda antiga, tostão
+souffrant: adj doente, que sofre
+troyes: np Troyes
+avancement: s avanço, progresso, promoção
+bayrou: -
+blaise: -
+carla: -
+certifié: adj certificado, credenciado
+consistant: adj consistente, substancial, encorpado
+couramment: adv comumente, habitualmente, fluentemente
+cran: s coragem, fibra, determinação
+détournement: s desvio, apropriação indébita, peculato
+gauthier: -
+intra: -
+isaac: -
+isère: np Isère
+java: s dança popular
+namur: np Namur
+pat: s empate por afogamento
+ph: -
+pilotage: s pilotagem, condução
+possédant: v possuindo
+ris: s riso, rir
+régis: -
+rémy: -
+ste: s santa
+affrontement: s confronto, embate
+annuaire: s anuário, lista telefônica
+bouygues: -
+brin: s fio, pedacinho
+cape: s capa
+efface: s borracha
+foulée: s passada
+fréquenté: adj frequentado
+gard: np Gard
+gravé: adj gravado
+gêné: adj constrangido, tímido
+parution: s publicação, lançamento
+progressiste: adj progressista | s progressista
+renvoi: s devolução, demissão
+sas: s eclusa
+spot: s anúncio, holofote
+surnommé: adj apelidado
+tee: s tee
+verdun: np Verdun
+vo: s versão original
+yvelines: np Yvelines
+épargner: v poupar, economizar
+étroitement: adv estreitamente, intimamente
+accroissement: s aumento, crescimento
+balader: v passear
+chaudière: s caldeira
+composante: s componente
+concertation: s concertação, diálogo
+cs: -
+girard: -
+khan: s cã
+notation: s notação, avaliação
+radicalement: adv radicalmente
+ramadan: s Ramadã
+rapporteur: s relator
+river: v rebitar
+sécuritaire: adj de segurança
+verticale: s vertical
+abou: -
+aout: s agosto
+arraché: adj arrancado
+baccalauréat: s exame final do ensino médio, bacharelado
+camus: -
+charente: np Charente
+coéquipier: s companheiro de equipe
+entretenu: adj bem cuidado, mantido
+ernest: -
+fanny: -
+finistère: np Finistère
+gustave: -
+millier: s milhar
+morin: -
+méfier: v desconfiar
+nanterre: np Nanterre
+oxford: s oxford
+poitou: np Poitou
+roussillon: np Roussillon
+scooter: s scooter, lambreta
+sos: -
+soucieux: adj preocupado
+sécurisé: adj seguro, protegido
+valises: -
+ému: adj emocionado
+équité: s equidade
+armand: -
+attrape: -
+barré: adj riscado
+casier: s ficha, escaninho
+charleroi: np Charleroi
+confondu: adj confundido
+correspondre: v corresponder
+cursus: s currículo, curso
+danielle: -
+fouille: s escavação, busca
+fournier: -
+hugues: -
+hérault: np Hérault
+indes: np Índias
+influencé: adj influenciado
+linda: -
+léonard: -
+npd: -
+versant: s encosta, vertente
+abonné: s assinante | adj inscrito
+alphonse: -
+auxiliaire: adj auxiliar | s auxiliar
+barça: -
+brutalement: adv brutalmente
+check: -
+conne: adj idiota, burra | s idiota
+cédric: -
+dénonciation: s denúncia
+entamer: v começar, iniciar
+essonne: np Essonne
+expliquez: v expliquem
+foncier: adj fundiário, imobiliário
+gaule: np Gália | s vara
+gautier: -
+identitaire: adj identitário
+instaurer: v instaurar, estabelecer
+nouvellement: adv recentemente, recém
+planning: s planejamento, cronograma
+remontant: adj que remonta | s tônico
+repoussé: adj adiado, repelido
+rémi: -
+résidant: adj residente
+saintes: np Saintes
+sandra: -
+self: s refeitório
+sherbrooke: np Sherbrooke
+stéphanie: -
+vestiaire: s vestiário
+électro: s música eletrônica | adj eletrônico
+avéré: adj comprovado, confirmado
+bb: -
+bella: -
+boeing: -
+cadet: s caçula, cadete | adj mais novo
+chantal: -
+chevet: s cabeceira
+chi: -
+comics: s quadrinhos
+converti: adj convertido | s convertido
+douloureuse: adj dolorosa | s conta
+déployer: v implantar, mobilizar, desdobrar
+dérives: s abusos, desvios
+fisc: s fisco, receita federal
+fleury: -
+galles: np Gales
+gendarme: s policial, guarda
+gout: s gosto, sabor
+merlin: s machado, marreta
+mutuellement: adv mutuamente
+nourri: adj alimentado, nutrido
+quinquennat: s quinquênio, mandato
+ram: -
+redressement: s recuperação, reestruturação
+roulé: adj enrolado
+surcroît: s acréscimo, excesso
+switch: -
+tarn: np Tarn
+ultérieurement: adv posteriormente, mais tarde
+zen: adj zen, tranquilo
+amas: s amontoado, monte
+bouchard: -
+cdd: s contrato temporário
+coquille: s concha, casca, erro de digitação
+croisée: adj cruzada | s encruzilhada
+dieudonné: -
+dion: -
+dynamisme: s dinamismo
+déconner: v falar besteira, brincar
+délivrance: s libertação, entrega
+florian: -
+fourrure: s pele, pelo
+haleine: s hálito, fôlego
+manifesté: adj manifestado, demonstrado
+maya: adj maia | s maia
+metteur: s encenador, diretor
+panama: np Panamá | s panamá
+pince: s alicate, pinça
+prédit: adj predito, previsto
+prétendu: adj suposto, alegado
+rallier: v unir, reunir, juntar-se
+recteur: s reitor
+roms: s ciganos
+sacre: s coroação, sagração
+sensibiliser: v sensibilizar, conscientizar
+spencer: -
+succéder: v suceder
+terroir: s região, origem
+touraine: np Touraine
+traction: s tração
+valenciennes: np Valenciennes
+wagon: s vagão
+aidant: adj que ajuda | s cuidador
+anglophone: adj anglófono | s anglófono
+aurélie: -
+aveu: s confissão
+boulet: s bola de ferro, peso morto
+branché: adj conectado, ligado, moderno
+cambridge: np Cambridge
+cartier: -
+cb: s cartão bancário
+coffret: s caixa, estojo
+cola: s refrigerante de cola
+conservatrice: adj conservadora | s conservadora
+creusé: adj cavado
+désireux: adj desejoso
+exploitant: s operador, explorador
+fabien: -
+gabrielle: -
+inauguré: adj inaugurado
+lnh: -
+mercato: s janela de transferências
+mulhouse: np Mulhouse
+once: s onça
+pm: -
+pochette: s pasta, capa, bolsa
+prescrit: adj prescrito, receitado
+rom: -
+sanguin: adj sanguíneo
+sonné: adj tocado, atordoado
+souplesse: s flexibilidade
+staline: -
+sécuriser: v proteger, tornar seguro
+tronche: s cara, focinho
+tuant: adj exaustivo, matador
+vicieux: adj vicioso, perverso
+abstenir: v abster-se
+ancienneté: s antiguidade, tempo de serviço
+antisémite: adj antissemita | s antissemita
+arles: np Arles
+attrait: s atração, encanto
+bourgeoise: adj burguesa | s burguesa
+bénéficiaire: s beneficiário | adj beneficiário
+chypre: np Chipre
+clean: adj limpo, sóbrio
+condé: -
+crack: s crack, craque | interj crac
+denise: -
+drague: s paquera, draga
+dumas: -
+dérouler: v desenrolar, desenvolver
+farce: s brincadeira, farsa, recheio
+hector: -
+hidalgo: s fidalgo
+mare: s lagoa, poça
+mesuré: adj medido, moderado
+nullement: adv de modo algum, de forma alguma
+olivia: -
+orthodoxe: adj ortodoxo | s ortodoxo
+polonaise: adj polonesa | s polonesa
+pratiquant: adj praticante | s praticante, fiel
+premium: adj premium, de primeira
+provisoirement: adv provisoriamente
+pv: s multa, auto de infração
+remonté: adj remontado, irritado, animado
+situer: v situar, localizar
+slip: s cueca, calcinha
+soft: adj suave, leve
+souscription: s assinatura, subscrição
+survenue: s ocorrência, surgimento
+trinité: s trindade, trio
+valoriser: v valorizar
+varié: adj variado, diverso
+émile: -
+alexandra: -
+annecy: np Annecy
+anticiper: v antecipar, prever
+ariane: -
+basculer: v tombar, virar, mudar
+brandon: s tocha, brandão
+carcassonne: np Carcassonne
+charest: -
+coloris: s cor, tonalidade
+contentieux: adj contencioso | s contencioso, litígio
+défoncer: v arrombar, quebrar, destruir
+ecclésiastique: adj eclesiástico | s eclesiástico
+enrichissement: s enriquecimento
+eure: np Eure
+fourmis: s formigas
+garant: adj garantidor | s fiador, garantidor
+garnier: -
+généraliste: adj generalista | s clínico geral, generalista
+honoraires: s honorários
+induit: adj induzido, indireto
+kid: s criança, garoto
+lola: -
+mozart: -
+présomption: s presunção, suposição
+raser: v barbear, raspar, arrasar
+roubaix: np Roubaix
+rush: s correria, pressa, pico
+réélu: adj reeleito
+saguenay: np Saguenay
+sahara: np Saara
+villageois: adj rural | s aldeão
+vip: -
+yang: s yang
+acharnement: s empenho, obstinação, perseguição
+ailier: s ponta, extremo
+arizona: np Arizona
+bagnole: s carro
+chaleureux: adj caloroso, acolhedor
+chartres: np Chartres
+constantin: -
+crs: -
+cégep: s colégio técnico
+durand: -
+durement: adv duramente, severamente
+déclenchement: s desencadeamento, início
+dérivé: adj derivado | s derivado
+einstein: -
+fnac: -
+habit: s roupa, traje
+idéalement: adv idealmente
+immatriculation: s registro, matrícula, emplacamento
+jacqueline: -
+justine: -
+messagerie: s mensagens, caixa de mensagens, mensageria
+minoritaire: adj minoritário, da minoria
+monique: -
+moyennant: prep mediante, por meio de
+multiple: adj múltiplo | s múltiplo
+patricia: -
+peuplé: adj povoado, populoso
+polytechnique: adj politécnico | s escola politécnica
+poursuivant: adj perseguidor | s perseguidor, pretendente
+regrouper: v agrupar, reunir
+repli: s recuo, retirada, recolhimento
+rex: -
+spider: -
+superman: -
+survivant: adj sobrevivente | s sobrevivente
+tristan: -
+vignoble: s vinhedo
+élargissement: s ampliação, alargamento, aumento
+adèle: -
+barrer: v barrar, bloquear, riscar
+blâme: s repreensão, censura
+bobo: s machucadinho, dodói
+china: -
+conformer: v conformar, adaptar
+consigne: s instrução, ordem, guarda-volumes
+cumul: s acúmulo, cumulação
+cyrus: -
+demeurant: adj restante | adv aliás
+dépassement: s ultrapassagem, excesso, superação
+erdogan: -
+fondamentalement: adv fundamentalmente
+fourniture: s fornecimento, suprimento
+frappant: adj impressionante, marcante
+gratter: v coçar, raspar, arranhar
+humaniste: adj humanista | s humanista
+imagerie: s imagens, imaginário, imagética
+insolite: adj incomum, insólito
+labo: s laboratório
+loto: s loteria, bingo
+lévy: -
+manquant: adj faltante, ausente
+michelin: -
+niquer: v transar, enganar
+octroi: s concessão, outorga
+patriote: adj patriota | s patriota
+péri: adj morto, perecido
+rame: s remo, trem
+rigolo: adj engraçado, divertido | s engraçadinho
+sonia: -
+suffire: v bastar, ser suficiente
+thibault: -
+toc: interj toc | s mania, tique
+tournure: s rumo, forma, expressão
+tremblay: -
+tuerie: s matança, massacre
+vera: -
+wallon: adj valão | s valão
+yannick: -
+zemmour: -
+éventail: s leque, gama, variedade
+aa: -
+aisé: adj fácil, abastado, confortável
+amitiés: s amizades, cumprimentos
+axel: -
+beauvais: np Beauvais
+berry: np Berry
+carmen: -
+chrono: s cronômetro, tempo
+chut: interj silêncio, psiu
+citroën: -
+cyr: -
+das: -
+disposé: adj disposto, arranjado
+doublement: adv duplamente
+dégradé: s degradê, gradiente
+edgar: -
+edmond: -
+encaisser: v receber, cobrar | v aguentar, suportar
+marois: -
+monstrueux: adj monstruoso, horrível
+méprise: s engano, desprezo
+pointé: adj apontado, marcado
+prairie: s pradaria, campo
+raoul: -
+redevance: s taxa, tarifa, royalties
+retomber: v cair novamente, recair
+ruth: -
+tailler: v cortar, aparar, esculpir
+achille: -
+actu: s atualidades, notícias
+bavière: np Baviera
+beaulieu: -
+blindé: adj blindado, lotado
+botte: s bota, molho
+châtelet: -
+corne: s chifre, buzina
+csa: -
+desquelles: pron das quais
+engouement: s entusiasmo, fascínio, febre
+favorisant: adj favorável
+gatineau: -
+gazette: s jornal, gazeta
+imam: s imã, líder religioso muçulmano
+insu: loc sem o conhecimento de
+investiture: s posse, investidura
+jusqu'où: loc até onde
+localisé: adj localizado
+morbihan: -
+médiateur: s mediador, intermediário
+preneur: s comprador, tomador, locatário
+résolument: adv decididamente, firmemente
+shop: s loja
+suspense: s suspense
+vincennes: -
+économiquement: adv economicamente
+atlanta: np Atlanta
+beaumont: -
+blair: -
+blois: -
+body: s body, collant
+béziers: -
+cale: s cunha, calço | s porão
+carrée: adj quadrada
+chantant: adj alegre, melodioso
+choper: v pegar, agarrar, contrair
+conrad: -
+cookie: s biscoito, cookie
+coquine: adj travessa, maliciosa
+courtier: s corretor, intermediário
+dumont: -
+décentralisation: s descentralização
+far: s bolo bretão
+haineux: adj odioso, rancoroso
+halle: s mercado coberto, pavilhão
+hameau: s aldeia, povoado
+insulté: adj insultado, ofendido
+lefebvre: -
+limitant: adj limitante
+léa: -
+masquer: v mascarar, disfarçar, esconder
+mcdo: -
+performant: adj eficiente, de alto desempenho
+perpétuité: s prisão perpétua, perpetuidade
+pénalité: s penalidade, punição, multa
+regretté: adj falecido, saudoso
+restitution: s restituição, devolução
+shit: -
+suspens: adj suspenso
+texture: s textura
+tintin: -
+tranchée: s trincheira, vala
+triplé: s trigêmeo | adj triplo
+vivres: s mantimentos, provisões
+abat: s miúdos, vísceras
+ancêtre: s ancestral, antepassado
+anticipation: s antecipação, previsão
+approprier: v apropriar-se
+arcade: s arcada, fliperama
+bp: -
+carole: -
+christiane: -
+couronné: adj coroado
+desjardins: -
+défaillance: s falha, defeito, desmaio
+détacher: v soltar, desamarrar, destacar
+embarras: s constrangimento, dificuldade, embaraço
+fernand: -
+finalité: s finalidade, objetivo
+finition: s acabamento, finalização
+ibrahim: -
+laurier: s louro, loureiro
+morel: -
+nadia: -
+pallier: v remediar, contornar, suprir
+patronat: s patronato, classe empresarial
+perche: s vara, poleiro | s perca
+raide: adj rígido, íngreme, duro
+ravages: s estragos, devastação
+sacha: -
+samantha: -
+sente: s trilha, caminho estreito
+solidité: s solidez, resistência
+soulèvement: s revolta, levante, insurreição
+soupçon: s suspeita, indício | s toque, pitada
+td: -
+viole: s viola da gamba
+vtt: s bicicleta de montanha
+érable: s bordo, árvore de bordo
+auxerre: -
+baroque: adj barroco | s barroco
+calédonie: np Caledônia
+caractérisé: adj caracterizado, marcado
+centré: adj centrado
+chanel: -
+collectivement: adv coletivamente
+demandeur: s requerente, solicitante
+dépistage: s rastreamento, triagem, detecção
+export: s exportação
+filiation: s filiação, descendência
+griller: v grelhar, queimar, torrar
+hercule: np Hércules
+impuissance: s impotência, incapacidade
+incarné: adj encarnado
+kansas: np Kansas
+klein: -
+mod: s moda
+montaigne: np Montaigne
+relou: adj chato
+réfugier: v refugiar
+schmidt: -
+schneider: -
+syndic: s síndico
+trek: s trilha
+wi: -
+comparativement: adv comparativamente
+crevé: adj exausto
+dealer: s traficante
+folk: adj folk | s folk
+forest: -
+ga: -
+incompréhension: s incompreensão
+intégrant: adj integrante
+lacroix: -
+léopold: -
+neuilly: np Neuilly
+ores: adv agora
+pe: -
+prépa: s cursinho
+quimper: np Quimper
+redevenir: v voltar a ser
+refonte: s reformulação
+restructuration: s reestruturação
+strauss: -
+stream: s streaming
+surréaliste: adj surrealista | s surrealista
+timing: s timing
+vêtu: adj vestido
+blabla: s conversa fiada
+brice: -
+calmement: adv calmamente
+chelem: s grand slam
+colmar: np Colmar
+décalé: adj deslocado, fora do comum
+emmanuelle: -
+feeling: s intuição
+gâchis: s desperdício
+généralisé: adj generalizado
+jaurès: -
+javier: -
+licencié: s demitido, licenciado
+montparnasse: np Montparnasse
+montréalais: adj montrealense | s montrealense
+perquisition: s busca e apreensão
+pompidou: -
+périple: s périplo, viagem
+ravitaillement: s abastecimento
+roch: -
+sarko: -
+signifiant: s significado
+ségolène: -
+volkswagen: np Volkswagen
+arménie: np Armênia
+balzac: -
+bled: s interior, roça
+covid: s Covid
+daech: np Estado Islâmico
+dax: np Dax
+delphine: -
+enchaîner: v encadear
+freinage: s frenagem
+hlm: s conjunto habitacional
+horizontale: s horizontal
+ka: s ka
+minime: adj mínimo
+perrin: -
+ralentissement: s desaceleração
+rangé: adj arrumado, comportado
+reconnaitre: v reconhecer
+rochefort: np Rochefort
+tac: s tac
+trail: s trilha
+vacance: s férias
+wc: s banheiro
+équiper: v equipar
+affluence: s afluência, movimento
+belfort: np Belfort
+building: s edifício
+chiottes: s vaso sanitário
+esther: -
+infantile: adj infantil

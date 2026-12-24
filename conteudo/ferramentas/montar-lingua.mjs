@@ -8,6 +8,7 @@
 //        monta o pacote; sem --parcial, para se houver erro no conteúdo ou fala sem áudio
 // --levas: pasta com lotes novos (indice.json e audio-NNN.bin de lotes.mjs). O que já está no pacote
 // montado antes também serve de fonte: depois de montar, a pasta da leva pode sair.
+import { limpaLista } from "./pt.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -140,6 +141,11 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) 
       // a correção substitui: a tradução errada não fica como segunda opção
       v.sentidos.unshift({ ...s, pt: l, ...(ingles ? {} : { defs: undefined }), certo: 1 });
     }
+  }
+  // português de hoje e do Brasil, sem sobra de verbete; o sentido que fica vazio sai
+  for (const [w, v] of Object.entries(out)) {
+    v.sentidos = v.sentidos.map((s) => ({ ...s, pt: limpaLista(s.pt) })).filter((s) => s.pt.length || s.defs?.length || s.trad);
+    if (!v.sentidos.length) delete out[w];
   }
   return out;
 }

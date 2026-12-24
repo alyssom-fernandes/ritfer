@@ -150,6 +150,9 @@ if (etapas.includes("dicionario") && lingua !== "en") {
     for (const w of new Set([...origens.keys(), ...vezes.keys()])) if (w.includes("ß") && !velha(w)) { const k = w.replace(/ß/g, "ss"); (deSs.get(k) ?? deSs.set(k, new Set()).get(k)).add(w); }
     // "Masse" é palavra por si, e fica mesmo que as frases só tragam "Maße"; "Strasse" é só o jeito suíço de escrever
     const suico = (w, n = 0) => { const a = origens.get(w)?.filter((x) => !x.nome); return !a?.length || (n < 4 && a.every((x) => x.suica || (x.de && suico(x.de, n + 1)))); };
+    // sem uso nas frases, a conta de cima não sabe: estas escrevem-se com ss (ou levam só um dos dois ß)
+    const ASSIM = { boß: "boss", roß: "ross", vermeßen: "vermessen", ablaßen: "ablassen", abgelaßen: "abgelassen", mißhandelt: "misshandelt", mißverstehen: "missverstehen", reißverschluß: "reißverschluss",
+      schloßen: "schlossen", geschoß: "geschoss", geschoße: "geschosse", obergeschoß: "obergeschoss", untergeschoß: "untergeschoss" };
     const nova = [], tem = new Set();
     let trocadas = 0;
     for (const [w, v] of lista) {
@@ -158,7 +161,7 @@ if (etapas.includes("dicionario") && lingua !== "en") {
       const ficam = !outras.length ? [w] : total >= 3 ? [...outras, w].filter((x) => n(x) / total >= 0.1).sort((a, b) => n(b) - n(a)) : [...outras];
       if (outras.length && !ficam.includes(w) && (total < 3 ? !suico(w) : origens.get(w)?.some((x) => x.verbete && !x.velha))) ficam.push(w);
       if (!ficam.includes(w)) trocadas++;
-      for (const x of ficam) if (!tem.has(x)) { tem.add(x); nova.push([x, v]); }
+      for (const f of ficam) { const x = ASSIM[f] ?? f; if (!tem.has(x)) { tem.add(x); nova.push([x, v]); } }
     }
     console.log(`ß: ${trocadas} palavras da lista de frequência voltaram à grafia alemã`);
     return nova;

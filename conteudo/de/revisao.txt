@@ -1,0 +1,1822 @@
+# Dicionário revisto linha por linha. palavra: classe tradução, tradução | classe tradução. "-" tira o verbete.
+so: adv tão, assim, dessa forma | conj então
+bei: prep em, junto a, durante
+wie: adv como, quão | conj como, quanto
+wenn: conj se, quando
+über: prep sobre, acima de, mais de | adv acima
+habe: s bens, haveres
+vor: prep antes de, na frente de, há
+durch: prep por, através de, pelo | adv através
+immer: adv sempre, constantemente
+können: v poder, conseguir, saber
+gut: adj bom, boa | adv bem | interj bem, tudo bem
+gegen: prep contra, por volta de, em troca de
+also: adv então, portanto, assim | conj portanto, logo
+zeit: s tempo, época, hora
+ganz: adj inteiro, completo, todo | adv completamente, totalmente, bem
+machen: v fazer, tornar, causar
+mein: det meu, minha
+soll: s débito, meta
+seiner: pron seu, sua, dele
+müssen: v ter de, precisar, dever
+ihrer: pron seu, sua, deles
+andere: pron outro, outra, outros
+warum: adv por que
+mann: s homem, marido
+bitte: adv por favor | interj por favor | s pedido
+wegen: prep por causa de, devido a
+frau: s mulher, esposa, senhora
+gehen: v ir, andar, funcionar
+genau: adj exato, preciso | adv exatamente, justamente
+danke: interj obrigado, obrigada
+the: -
+recht: adj certo, justo | adv bastante, bem | s direito
+finden: v encontrar, achar
+gleich: adj igual, mesmo | adv já, logo, igualmente
+richtig: adj certo, correto | adv corretamente, bem
+de: -
+meiner: pron meu, minha
+klar: adj claro, evidente | adv claro, com certeza
+sicher: adj seguro, certo | adv certamente, com certeza
+allen: pron todos, todas
+darauf: adv nisso, sobre isso, depois
+hatten: v tinham, tínhamos, tiveram
+meinen: v achar, pensar, querer dizer
+schön: adj bonito, belo, lindo | adv bem, muito
+sogar: adv até, inclusive, mesmo
+zwar: adv de fato, na verdade, embora
+allerdings: adv no entanto, porém, contudo
+art: s tipo, maneira, espécie
+schnell: adj rápido, veloz | adv rápido, rapidamente
+gerne: adv com prazer, de bom grado
+wenig: adj pouco | det pouco, poucos | adv pouco
+oft: adv frequentemente, muitas vezes
+land: s país, terra, campo
+neben: prep ao lado de, além de
+statt: prep em vez de, em lugar de | conj em vez de
+geschichte: s história, conto
+ne: det uma, um | adv né
+nehmen: v pegar, tomar, levar
+darüber: adv sobre isso, acima disso
+kurz: adj curto, breve | adv brevemente, logo
+morgen: adv amanhã | s manhã
+sonst: adv senão, caso contrário, de resto
+unser: det nosso, nossa
+haus: s casa, prédio
+je: adv alguma vez, já, cada | prep por
+weit: adj longe, amplo, vasto | adv longe, muito
+eben: adv justamente, exatamente, agora mesmo | adj plano
+gewesen: v sido, estado
+außerdem: adv além disso
+leider: adv infelizmente
+online: adj online | adv online
+stellen: v colocar, pôr, fazer
+tage: s dias
+bleiben: v ficar, permanecer, continuar
+namen: s nome, nomes
+halt: adv simplesmente, mesmo, né | s parada
+nacht: s noite
+stand: s posição, estado, nível
+stunden: s horas
+genug: adv suficiente, bastante | pron o suficiente
+allein: adj sozinho, só | adv sozinho, apenas, só
+überhaupt: adv de modo algum, afinal, mesmo
+anders: adv diferente, de outro modo
+essen: v comer | s comida, refeição
+lang: adj longo, comprido | adv durante, por
+abend: s noite, fim de tarde
+eher: adv antes, mais, de preferência
+hinter: prep atrás de | adv atrás
+alten: s velhos, idosos, antigos
+nachdem: conj depois que
+bringen: v trazer, levar
+danach: adv depois, em seguida
+us: adj americano, dos EUA
+damals: adv naquela época, então
+endlich: adv finalmente, enfim | adj finito
+gefunden: v encontrado, achado
+schwer: adj difícil, pesado
+gesellschaft: s sociedade, empresa, companhia
+hoch: adj alto, elevado | adv para cima
+letzte: adj último, última, passado
+alter: s idade, velhice | s cara, velho
+gegenüber: prep em frente a, perante | adv em frente
+kind: s criança, filho, filha
+rund: adj redondo | adv cerca de, aproximadamente
+spd: -
+eltern: s pais
+gott: s deus, Deus
+los: interj vamos, bora | adv solto | s sorte, destino
+mutter: s mãe
+is: -
+schreiben: v escrever, anotar
+treffen: v encontrar, acertar, atingir | s encontro
+trotzdem: adv mesmo assim, apesar disso, no entanto
+deutsch: adj alemão | s alemão
+herr: s senhor, Sr., homem
+mehrere: det vários, várias
+niemand: pron ninguém
+zunächst: adv inicialmente, em primeiro lugar, por enquanto
+bisschen: pron um pouco | adv um pouco
+denken: v pensar, achar
+oh: interj oh, ah
+dürfen: v poder, ter permissão
+früher: adv antigamente, antes | adj anterior
+prozent: s por cento, porcentagem
+spaß: s diversão, brincadeira, piada
+stelle: s lugar, vaga, ponto
+groß: adj grande, alto
+mensch: s pessoa, ser humano, homem
+fahren: v ir, dirigir, viajar
+fest: adj firme, fixo, sólido | adv firmemente | s festa
+frei: adj livre, grátis, disponível
+neues: s novidade, novidades
+passiert: v aconteceu, acontece, passado
+raus: adv para fora, fora
+super: adj ótimo, excelente | adv super, muito
+wert: adj digno, que vale | s valor
+freunde: s amigos
+ziemlich: adv bastante, razoavelmente
+dadurch: adv com isso, dessa forma
+afd: -
+aufgrund: prep devido a, por causa de
+klasse: adj ótimo, sensacional | s classe, turma
+ok: adj certo, tudo bem | adv certo, tudo bem | interj ok, certo
+rein: adj puro, limpo | adv para dentro, dentro
+rolle: s papel, rolo, função
+stimmt: v está certo, confere | interj verdade, exato
+tagen: v reunir-se, deliberar, amanhecer
+zudem: adv além disso
+außer: prep exceto, além de, fora de | conj exceto, a não ser que
+cdu: -
+gern: adv com prazer, de bom grado
+meist: adv na maioria das vezes, geralmente
+märz: s março
+na: interj bem, ora, e aí
+trotz: prep apesar de
+vorbei: adv acabado, passado, por aqui
+anderes: pron outra coisa, outras coisas
+dagegen: adv contra isso, por outro lado
+führen: v levar, conduzir, liderar
+name: s nome
+partei: s partido, parte
+wobei: adv no que, onde, sendo que
+zweite: adj segundo, segunda
+jungen: adj jovens, novos | s meninos, rapazes
+moment: s momento, instante
+schlecht: adj ruim, mau | adv mal
+sowohl: conj tanto
+deiner: pron teu, tua, seu
+einigen: v chegar a um acordo, unir | pron alguns, algumas
+frankfurt: np Frankfurt
+insbesondere: adv especialmente, principalmente, sobretudo
+peter: -
+tatsächlich: adj real, verdadeiro | adv de fato, na verdade
+links: adv à esquerda | adj esquerdo
+nämlich: adv pois, ou seja, a saber
+schaffen: v conseguir, criar, fazer
+setzen: v colocar, pôr, sentar
+einsatz: s uso, operação, empenho
+großer: adj grande, maior
+rahmen: s quadro, moldura, contexto
+michael: -
+wohnung: s apartamento, moradia
+mitarbeiter: s funcionário, colaborador
+sorgen: v cuidar, preocupar-se | s preocupações
+sprache: s língua, idioma, linguagem
+weise: s maneira, jeito | adj sábio
+zumindest: adv pelo menos
+übrigens: adv aliás, a propósito
+band: s fita, banda, volume
+hinaus: adv para fora
+langsam: adj lento | adv devagar, lentamente
+selber: pron mesmo, próprio
+erklärt: adj explicado
+gleichen: v ser igual, parecer
+laufen: v correr, andar, funcionar
+medien: s mídia, meios
+weiterhin: adv ainda, além disso
+ziehen: v puxar, tirar, mudar
+überall: adv em toda parte, em todo lugar
+bahn: s trem, ferrovia, pista
+berliner: s berlinense, sonho
+dezember: s dezembro
+guter: adj bom
+somit: adv portanto
+thomas: -
+toll: adj ótimo, incrível
+tragen: v carregar, levar, usar
+gutes: s coisa boa
+jeweils: adv cada vez, respectivamente
+nähe: s proximidade, vizinhança
+stuttgart: np Stuttgart
+fertig: adj pronto, terminado
+stimme: s voz, voto
+erreichen: v alcançar, conseguir, chegar
+februar: s fevereiro
+heraus: adv para fora
+informationen: s informações
+nochmal: adv de novo, novamente
+warten: v esperar, aguardar | s espera
+darin: adv nisso, nele
+deutscher: s alemão
+kamen: v vieram
+lass: v deixa
+verwendet: adj usado, utilizado
+ausbildung: s formação, treinamento
+beispielsweise: adv por exemplo
+grünen: adj verde
+mittlerweile: adv já, entretanto
+rechte: s direita, direitos
+regel: s regra
+weder: conj nem
+martin: -
+selten: adj raro | adv raramente
+sieben: num sete | s sete
+sowas: pron algo assim
+unbedingt: adj incondicional | adv sem falta, absolutamente
+unterwegs: adv a caminho
+verbindung: s ligação, conexão, relação
+wenigstens: adv pelo menos
+bürger: s cidadão
+indem: conj ao, enquanto
+zimmer: s quarto, cômodo
+entfernt: adj distante, afastado
+genauso: adv do mesmo jeito, exatamente assim
+hans: -
+schauen: v olhar, ver
+soweit: adv até aqui | conj até onde
+stimmen: v estar certo, concordar, votar
+dran: adv nisso
+erwartet: adj esperado
+inzwischen: adv entretanto, já
+komplett: adj completo | adv completamente
+schau: s mostra, exposição
+staaten: s estados, países
+verfügung: s disposição
+erneut: adj novo | adv de novo, novamente
+genannt: adj chamado, mencionado
+klein: adj pequeno, menor
+linie: s linha, rota
+max: -
+schuld: s culpa, dívida | adj culpado
+top: adj ótimo, excelente
+wahrheit: s verdade
+etc: adv etcétera
+gmbh: s sociedade limitada
+knapp: adj escasso, apertado | adv quase
+satz: s frase, sentença, conjunto
+teilen: v dividir, compartilhar, partir
+vermutlich: adv provavelmente
+bezeichnet: adj denominado, designado
+freuen: v ficar feliz, alegrar-se
+lehrer: s professor
+runde: s rodada, volta
+veröffentlicht: adj publicado
+bank: s banco
+beitrag: s contribuição, artigo, mensalidade
+erkennen: v reconhecer, perceber
+gleiche: s mesmo, igual
+jedenfalls: adv de qualquer forma, em todo caso
+nahe: adj próximo | prep perto de
+ehe: s casamento | conj antes que
+geht's: loc como vai
+karl: -
+nix: pron nada
+no: -
+rechten: adj direito
+sitzen: v estar sentado
+start: s início, largada
+verdient: adj merecido
+verhalten: s comportamento | v comportar-se
+bildung: s educação, formação
+darunter: adv entre eles, embaixo
+eh: adv de qualquer forma
+englisch: adj inglês | s inglês
+gefragt: adj procurado, perguntado
+großes: s coisa grande
+irgendwann: adv em algum momento
+linken: adj esquerdo
+offenbar: adj evidente | adv evidentemente
+post: s correio, postagem, correspondência
+ruhe: s calma, silêncio, descanso
+werk: s obra, fábrica
+drin: adv dentro
+freien: adj livre
+schönen: adj bonito, belo
+verfahren: s processo, procedimento | v proceder
+verkauft: adj vendido
+york: np York
+christian: -
+leistung: s desempenho, serviço, potência
+regelmäßig: adj regular | adv regularmente
+versuch: s tentativa, experimento
+zusammenhang: s relação, contexto
+daraus: adv disso, daí
+grenzen: v fazer fronteira, beirar
+baden: v tomar banho, nadar | s banho
+bau: s construção, obra
+bloß: adj mero | adv apenas, somente
+erstmal: adv por enquanto, primeiro
+geführt: adj conduzido, liderado
+hintergrund: s fundo, contexto, segundo plano
+immerhin: adv afinal, pelo menos
+karte: s cartão, ingresso, mapa
+langen: adj longo
+solange: conj enquanto
+website: s site
+bestehen: v consistir, passar, existir
+frank: -
+laden: v carregar, convidar | s loja
+paul: -
+schloss: s castelo, fechadura
+studium: s curso universitário, estudos
+gewonnen: adj ganho, vencido
+heißen: v chamar-se, significar
+legen: v pôr, colocar
+leid: s sofrimento
+naja: interj bem, pois é
+gratis: adj grátis | adv grátis
+hermann: -
+letztlich: adv no fim das contas, afinal
+ohnehin: adv de qualquer forma, mesmo assim
+personal: s pessoal, equipe
+spur: s pista, vestígio, rastro
+standort: s localização, sede, local
+vorsitzender: s presidente, diretor
+weh: adj dolorido | adv mal | interj ai
+witzig: adj engraçado, espirituoso
+worauf: adv no que, sobre o que, em que
+zumal: conj ainda mais que, sobretudo porque
+achtung: s atenção, respeito | interj atenção, cuidado
+anstatt: prep em vez de | conj em vez de
+auftreten: v aparecer, surgir, atuar | s aparição
+christoph: -
+daraufhin: adv em seguida, com isso, depois disso
+hergestellt: v fabricado, produzido, feito
+hm: interj hum
+kochen: v cozinhar, ferver | s culinária
+story: s história, story
+tasche: s bolsa, bolso, sacola
+tom: -
+abhängig: adj dependente | adv dependendo
+aufnehmen: v acolher, gravar, absorver
+behauptet: v afirmou, afirma, alegado
+haltung: s postura, atitude
+kurzer: s dose, shot
+mist: s porcaria, esterco | interj droga, merda
+sturm: s tempestade, vendaval
+versehen: v prover, munir | s descuido
+verzichten: v abrir mão, renunciar
+webseite: s site, página da web
+öfter: adv com mais frequência, frequentemente
+angesehen: adj respeitado, conceituado
+auflage: s edição, tiragem, exigência
+beobachten: v observar, acompanhar
+betroffen: adj afetado, atingido
+elf: num onze | s onze
+erfolgen: v ocorrer, acontecer, realizar-se
+gespannt: adj ansioso, curioso, tenso
+hierzu: adv sobre isso, para isso
+kreuz: s cruz, coluna
+nerven: v irritar, encher o saco
+philipp: -
+planung: s planejamento
+rollen: v rolar | s papel, papéis
+shop: s loja
+spuren: v obedecer, andar na linha | s pistas
+unternehmer: s empresário, empreendedor
+vielmehr: adv antes pelo contrário, mais precisamente
+übersicht: s visão geral, resumo
+bundesrepublik: np República Federal
+dingen: v contratar | s coisas
+frankfurter: adj de Frankfurt | s frankfurtiano
+german: adj germânico
+geöffnet: adj aberto | v abriu
+hochschule: s universidade, faculdade
+joachim: -
+pflege: s cuidado, assistência
+sender: s emissora, canal, transmissor
+sinnvoll: adj útil, sensato, que faz sentido
+soviel: adv tanto, pelo que | pron tanto
+statistik: s estatística, estatísticas
+umfeld: s ambiente, meio, círculo
+vergeben: v perdoar, conceder, atribuir
+anhand: prep com base em, por meio de
+bundeswehr: np Exército Alemão, Forças Armadas Alemãs
+einerseits: adv por um lado
+eventuell: adv talvez, possivelmente | adj eventual
+ficken: v transar, foder
+gerhard: -
+hochzeit: s casamento
+quasi: adv praticamente, quase
+ausgaben: s despesas, gastos
+belegt: adj ocupado, comprovado
+bord: s bordo, prateleira
+genügend: adj suficiente | adv suficientemente
+hitler: -
+prüfen: v verificar, conferir, testar
+server: s servidor
+verfolgen: v acompanhar, seguir, perseguir
+vorstand: s diretoria, conselho
+begründung: s justificativa, motivo, fundamentação
+bezeichnen: v designar, chamar, denominar
+bezüglich: prep a respeito de, quanto a
+blöd: adj bobo, idiota, chato
+bock: s vontade, bode
+ermöglichen: v possibilitar, permitir
+großbritannien: np Grã-Bretanha
+keinerlei: det nenhum, nenhuma
+management: s gestão, administração
+nazi: s nazista | adj nazista
+ordentlich: adj arrumado, direito, bom
+sichern: v garantir, proteger, assegurar
+trend: s tendência, moda
+verschwinden: v desaparecer, sumir
+viertel: s quarto, bairro
+bedenken: v considerar, ponderar | s dúvida
+bescheid: s aviso, resposta, decisão
+business: s negócios, negócio
+carl: -
+dahinter: adv por trás disso, atrás
+dieter: -
+drücken: v apertar, pressionar, empurrar
+engagement: s engajamento, comprometimento, dedicação
+helmut: -
+interessieren: v interessar, despertar interesse
+karlsruhe: np Karlsruhe
+leise: adj baixo, silencioso, quieto | adv baixo
+lese: s colheita, vindima
+locker: adj solto, tranquilo, descontraído | adv tranquilamente
+mario: -
+nato: np OTAN
+umsetzung: s implementação, execução, realização
+umso: adv tanto mais, ainda mais
+verband: s associação, federação, curativo
+weisen: v apontar, indicar, mostrar
+weitgehend: adv em grande parte, amplamente
+anschauen: v olhar, ver, assistir
+dankbar: adj grato, agradecido
+dicht: adj denso, fechado | adv perto, junto
+fluss: s rio
+fritz: -
+gestaltung: s criação, design, configuração
+günstig: adj barato, acessível, favorável
+herstellung: s fabricação, produção
+horst: -
+inklusive: prep inclusive, incluindo | adv inclusive
+irgendwelche: det alguns, quaisquer
+kunde: s cliente
+lauter: adj mais alto | det muitos, puros
+mannheim: np Mannheim
+nachfrage: s procura, demanda
+sebastian: -
+solch: det tal
+stammen: v vir, originar-se, descender
+stärke: s força, ponto forte, espessura
+vermögen: s patrimônio, fortuna | v poder
+vorgehen: v agir, proceder | s procedimento
+we: -
+wodurch: adv pelo que, com o que, por meio do qual
+zuständig: adj responsável, encarregado
+anfrage: s solicitação, pedido, consulta
+autobahn: s rodovia, autoestrada
+bauer: s agricultor, fazendeiro, peão
+bmw: -
+dicke: s espessura, grossura
+forderung: s exigência, reivindicação, cobrança
+forderungen: s exigências, reivindicações, cobranças
+großteil: s maior parte, grande parte
+gymnasium: s ensino médio, ginásio
+herzlich: adj caloroso, cordial | adv cordialmente
+iran: np Irã
+konkurrenz: s concorrência, competição
+markus: -
+matthias: -
+nieder: adj inferior | adv para baixo
+runden: v arredondar
+scharf: adj afiado, picante, nítido
+schlag: s golpe, pancada, batida
+schnelle: s rapidez
+schweigen: v calar-se | s silêncio
+spannend: adj empolgante, emocionante
+treiben: v impulsionar, praticar, tocar
+ulrich: -
+wahren: v preservar, manter
+weile: s um tempo
+wiesbaden: np Wiesbaden
+wozu: adv para quê, por quê
+ben: -
+ei: s ovo
+erledigt: adj concluído, resolvido
+ermittelt: adj apurado, investigado
+fassen: v pegar, compreender, agarrar
+gabriel: -
+game: s jogo
+geraten: v ir parar, sair-se
+gestaltet: adj projetado, desenhado
+jederzeit: adv a qualquer hora
+kerl: s sujeito, cara
+marie: -
+merken: v perceber, notar, memorizar
+messe: s feira, missa
+meyer: -
+vs: -
+wofür: adv para quê, pelo quê
+überblick: s visão geral, panorama
+überwiegend: adj predominante | adv principalmente
+ausbau: s expansão, ampliação
+beamten: s funcionários públicos
+betrachten: v olhar, considerar
+beziehen: v referir-se, receber
+go: -
+münchner: adj muniquense | s muniquense
+out: -
+pop: s pop
+reduziert: adj reduzido
+umfang: s extensão, alcance
+unterhalten: v conversar, entreter
+wachstum: s crescimento
+absatz: s parágrafo, vendas, salto
+account: s conta
+ausgesprochen: adj pronunciado, declarado, marcante
+beschäftigen: v empregar, ocupar-se
+em: s campeonato europeu
+erhoben: adj elevado, levantado
+ernährung: s alimentação, nutrição
+felix: -
+fraktion: s bancada, facção
+fördern: v promover, incentivar
+geprägt: adj marcado, caracterizado
+harry: -
+kevin: -
+negativ: adj negativo | s negativo
+richten: v dirigir, julgar
+tanzen: v dançar
+wagner: -
+albert: -
+angela: -
+annehmen: v aceitar, supor, assumir
+ausgehen: v sair, partir, acabar
+bernd: -
+bestes: s o melhor
+betont: adj enfatizado, acentuado
+bezogen: adj referente, revestido
+darmstadt: np Darmstadt
+datum: s data
+deal: s acordo, negócio
+franken: s franco | np Francônia
+gefühlt: adj sentido, percebido
+gelungen: adj bem-sucedido
+gering: adj pequeno, baixo
+heidelberg: np Heidelberg
+hut: s chapéu
+jener: det aquele, aquela
+oliver: -
+putin: -
+rauchen: v fumar
+regelung: s regulamentação, regra
+umgehen: v lidar, contornar
+umgesetzt: adj implementado, convertido
+vermisst: adj desaparecido
+wiederholt: adj repetido | adv repetidamente
+würzburg: np Würzburg
+übersetzt: adj traduzido
+abgelehnt: adj rejeitado, recusado
+angebracht: adj adequado, apropriado
+aufstieg: s ascensão, subida
+aufwand: s esforço, gasto
+auseinander: adv separados, um do outro
+bio: adj orgânico
+blatt: s folha, jornal
+einsetzen: v usar, inserir, nomear
+entwurf: s esboço, projeto, rascunho
+feste: s fortaleza
+französisch: adj francês | s francês
+freizeit: s tempo livre, lazer
+gelöst: adj resolvido, solto
+löschen: v apagar, excluir
+mehrmals: adv várias vezes
+nordrhein: np Renânia do Norte
+schreibe: v escrevo
+schwerpunkt: s foco, ênfase
+schwimmen: v nadar | s nado
+telekom: np Telekom
+tim: -
+versicherung: s seguro
+versorgung: s fornecimento, atendimento, abastecimento
+zwecke: s fins, propósitos
+übergeben: v entregar, passar
+überlassen: v deixar, ceder
+adam: -
+android: np Android
+aussicht: s vista, perspectiva
+beziehungsweise: adv ou melhor, respectivamente
+bleibe: s abrigo, moradia
+cup: s copa, taça
+entlassen: v demitir, liberar
+fach: s matéria, área, compartimento
+freier: s pretendente, cliente
+fremde: s estranho, estrangeira
+gelegen: adj situado, localizado
+gemeldet: adj registrado, comunicado
+göttingen: np Göttingen
+hauptsache: s coisa principal
+henry: -
+heutzutage: adv hoje em dia
+hinsicht: s aspecto, respeito
+hinweg: adv por cima, além
+insofern: adv nesse sentido
+julia: -
+kassel: np Kassel
+kiel: s quilha | np Kiel
+rainer: -
+rechtzeitig: adj pontual | adv a tempo
+altes: s coisa velha, algo antigo
+angegriffen: adj atacado
+angelegt: adj investido, aplicado, criado
+beratung: s aconselhamento, consultoria, consulta
+bernhard: -
+center: s centro, pivô
+decke: s teto, cobertor, manta
+einkommen: s renda
+festen: adj sólido
+glückwunsch: s parabéns | interj parabéns
+he: interj ei
+schießen: v atirar, disparar, chutar
+spannung: s tensão, suspense, voltagem
+träume: s sonhos
+verbreitung: s disseminação, propagação
+weber: s tecelão, weber
+wenden: v virar, dirigir-se
+abgeben: v entregar, dar, emitir
+arschloch: s babaca
+barbara: -
+berufen: adj nomeado, convocado
+betreiben: v operar, praticar
+bielefeld: np Bielefeld
+blauen: adj azul
+existieren: v existir
+gefordert: adj exigido, solicitado
+haushalt: s domicílio, orçamento
+hierfür: adv para isso, por isso
+krebs: s câncer, caranguejo
+lady: s dama
+miete: s aluguel
+militär: s militares, exército
+mond: s lua
+peinlich: adj constrangedor, embaraçoso
+sprecher: s porta-voz, falante, locutor
+vorkommen: v ocorrer, aparecer | s ocorrência
+überlegt: adj ponderado
+alex: -
+anhalt: np Anhalt
+ausgestattet: adj equipado
+branche: s setor, ramo
+demnächst: adv em breve
+don: -
+eva: -
+event: s evento
+rostock: np Rostock
+schnellen: v disparar, saltar
+spanisch: adj espanhol | s espanhol
+stadtteil: s bairro, distrito
+stream: s transmissão, stream
+zweitens: adv em segundo lugar
+albrecht: -
+bewerben: v candidatar-se, divulgar
+boy: s garoto, rapaz
+dennis: -
+down: adj para baixo, deprimido | adv para baixo
+eric: -
+fresse: s focinho, cara
+haupt: s cabeça, chefe
+hinweisen: v indicar, apontar, alertar
+konrad: -
+marcel: -
+noten: s notas, partitura
+pfund: s libra, meio quilo
+schlampe: s vagabunda, vadia
+sophie: -
+umbau: s reforma, reestruturação
+weiterbildung: s capacitação, formação continuada
+wolfsburg: np Wolfsburg
+zuviel: s excesso
+beck: -
+becker: -
+erheben: v levantar, cobrar, arrecadar
+erledigen: v resolver, fazer, concluir
+erreichbar: adj acessível, alcançável
+fake: adj falso, fake | s fake
+fische: s peixes | np Peixes
+hoffmann: -
+konstruktion: s construção, estrutura
+leipziger: adj de Leipzig | s habitante de Leipzig
+marcus: -
+miss: s miss, senhorita
+nunmehr: adv agora, doravante
+paderborn: np Paderborn
+rauch: s fumaça
+schicht: s camada, turno
+schmecken: v ter gosto, saber bem, provar
+springer: s saltador, cavalo
+sprung: s salto, pulo, rachadura
+verlaufen: v decorrer, perder-se
+vorliegen: v existir, estar presente, constar
+wolken: s nuvens
+angestellt: adj empregado
+anziehen: v vestir, atrair, puxar
+arnold: -
+aufstellung: s escalação, lista, montagem
+bahnen: v abrir caminho
+begegnen: v encontrar, deparar-se com
+beleidigt: adj ofendido, magoado
+binnen: prep dentro de, em
+check: s verificação, checagem
+claudia: -
+eingeschränkt: adj restrito, limitado
+erhebung: s levantamento, pesquisa, elevação
+früchte: s frutas, frutos
+funk: s rádio, comunicação por rádio
+gießen: v regar, despejar, derramar
+gregor: -
+handwerk: s ofício, artesanato
+herrlich: adj magnífico, maravilhoso, delicioso
+kfz: s veículo, automóvel
+klub: s clube
+manuel: -
+mithilfe: prep com a ajuda de
+non: -
+office: s escritório
+pleite: adj falido, quebrado | s falência
+rüber: adv para lá, para cá
+scheibe: s fatia, vidro, disco
+solo: adj sozinho, solteiro | adv sozinho | s solo
+susanne: -
+texten: v mandar mensagem, escrever
+vorfeld: s véspera, preliminar, preparação
+werder: np Werder
+aufpassen: v tomar conta, prestar atenção, cuidar
+bestimmung: s determinação, disposição, destino
+gemein: adj maldoso, comum, vulgar
+girl: s garota, menina
+green: -
+herausgegeben: adj publicado, editado
+id: s identidade, ID
+katharina: -
+konzentriert: adj concentrado | adv concentradamente
+konzern: s grupo empresarial, corporação, empresa
+matt: adj fosco, opaco, cansado
+may: -
+michel: -
+part: s parte, papel
+trier: np Trévia, Trier
+volker: -
+whatsapp: np WhatsApp
+zoo: s zoológico
+angeschlossen: adj conectado, filiado, anexado
+arbeitsplatz: s local de trabalho, emprego, posto de trabalho
+axel: -
+coach: s treinador, técnico, coach
+einblick: s visão, noção, perspectiva
+emma: -
+festhalten: v segurar, registrar, manter
+florian: -
+heimlich: adj secreto, escondido | adv às escondidas, secretamente
+häusern: s casas
+kennzeichen: s placa, característica, sinal
+kommende: adj próximo, seguinte
+lukas: -
+mg: s miligrama, metralhadora
+norbert: -
+opel: np Opel
+pack: s corja, pacote, bando
+rate: s parcela, prestação, taxa
+samsung: np Samsung
+steigern: v aumentar, elevar, intensificar
+streichen: v cancelar, cortar, pintar
+untereinander: adv entre si, uns com os outros
+wehren: v defender-se, resistir
+wenns: conj se
+aufruf: s chamado, apelo, acesso
+bewerten: v avaliar, classificar
+bruno: -
+camp: s acampamento
+christine: -
+freilich: adv é claro, certamente, porém
+fressen: v comer, devorar
+geradezu: adv praticamente, quase, verdadeiramente
+heran: adv para perto, até aqui
+hervorragend: adj excelente, magnífico, excepcional
+inhaltlich: adj de conteúdo | adv quanto ao conteúdo
+konstanz: s constância | np Constança
+kranken: v sofrer, padecer
+line: -
+nachbarschaft: s vizinhança
+problemlos: adj sem problemas, fácil | adv sem problemas, facilmente
+queen: s rainha
+reinhard: -
+toilette: s banheiro
+wiesen: s prados, pastos
+wundern: v surpreender, admirar-se
+zeitweise: adv temporariamente, às vezes
+andré: -
+berücksichtigung: s consideração
+bewerbung: s candidatura
+bremer: adj de Bremen | s habitante de Bremen
+einzelner: s indivíduo
+einzug: s entrada, mudança
+erhalt: s recebimento, preservação
+eröffnen: v abrir, inaugurar
+gemütlich: adj aconchegante, confortável
+gescheitert: adj fracassado
+hit: s sucesso, hit
+mathe: s matemática
+melde: -
+moritz: -
+nördlich: adj do norte
+ofen: s forno, aquecedor
+orientierung: s orientação
+rasen: s gramado | v correr, enfurecer-se
+rechtlich: adj legal, jurídico
+sabine: -
+sicherung: s fusível, proteção
+spielzeit: s temporada, duração do jogo
+stellungnahme: s posicionamento, declaração
+trauen: v confiar, casar
+verfasst: adj escrito, redigido
+verliehen: adj concedido, emprestado
+zwang: s coerção, compulsão
+ähm: interj hum, é
+öfters: adv com frequência, muitas vezes
+überlebt: adj sobrevivido
+anblick: s vista, visão
+anfragen: v perguntar, solicitar
+anleitung: s instruções, manual
+anstelle: prep em vez de
+aufhalten: v deter, atrasar, estar
+ausmaß: s dimensão, extensão
+bargeld: s dinheiro em espécie
+bauarbeiten: s obras
+berücksichtigen: v considerar, levar em conta
+charlotte: -
+comic: s história em quadrinhos
+datenschutz: s proteção de dados
+dirk: -
+einstieg: s entrada, início
+enger: adj mais estreito, mais apertado
+errichtung: s construção, criação
+erwachsen: adj adulto | v crescer
+frühe: s manhã cedo
+gedenken: v lembrar, homenagear | s homenagem
+gekennzeichnet: adj marcado, identificado
+geladen: adj carregado, convidado
+graben: v cavar | s vala, trincheira
+gutschein: s cupom, vale
+hartz: -
+junior: s júnior, filho
+maßgeblich: adj decisivo, determinante
+mitleid: s pena, compaixão
+nachhaltig: adj sustentável, duradouro
+nachweis: s prova, comprovante
+nachweisen: v comprovar, provar
+nachwuchs: s filhos, nova geração
+nick: -
+ober: adj superior, de cima
+oberhalb: prep acima de
+platten: s placas, discos
+pressemitteilung: s comunicado de imprensa
+registriert: adj registrado
+schichten: v empilhar
+siemens: np Siemens
+stoßen: v empurrar, esbarrar, bater
+strauß: s buquê | s avestruz
+verabschiedet: adj aprovado, despedido
+verdienst: s mérito, salário
+verschaffen: v conseguir, proporcionar
+wall: s muralha, baluarte
+wiedersehen: v rever, ver de novo
+abholen: v buscar, pegar
+angeordnet: adj ordenado, determinado
+asylbewerber: s solicitante de asilo
+ausrichtung: s orientação, alinhamento
+back: -
+blasen: v soprar
+cover: s capa, cover
+dna: s DNA
+dreier: s trio, três
+ey: interj ei
+feedback: s retorno, feedback
+flach: adj plano, raso
+gewerbe: s comércio, negócio, indústria
+herunter: adv para baixo
+hugo: -
+innsbruck: np Innsbruck
+jeans: s calça jeans
+lena: -
+leverkusen: np Leverkusen
+lübeck: np Lübeck
+nachträglich: adj posterior | adv depois
+ralf: -
+salat: s salada, alface
+sehnsucht: s saudade, desejo
+senken: v baixar, reduzir
+teenager: s adolescente
+vermehrt: adj aumentado | adv cada vez mais
+versichert: adj segurado, garantido
+wuchs: s crescimento, porte
+wurst: s linguiça, salsicha
+ankommen: v chegar, depender
+antreten: v assumir, enfrentar, concorrer
+ausgerichtet: adj orientado, alinhado
+behinderung: s deficiência
+bundesweit: adj em todo o país | adv em todo o país
+circa: adv cerca de, aproximadamente
+cloud: s nuvem
+cola: s refrigerante de cola
+demonstration: s manifestação, demonstração
+eingetragen: adj registrado
+einigermaßen: adv mais ou menos, razoavelmente
+energiewende: s transição energética
+ferdinand: -
+frischen: adj fresco
+gaming: s jogos
+horn: s chifre, buzina
+informatik: s informática, computação
+irgendjemand: pron alguém
+knast: s prisão
+kündigung: s rescisão, demissão
+mitbekommen: v perceber, ficar sabendo
+mitgenommen: adj abalado, levado
+mittelmeer: np Mar Mediterrâneo
+nice: -
+osnabrück: np Osnabrück
+over: -
+schwäche: s fraqueza, ponto fraco
+stufen: v classificar, escalonar
+umsetzen: v implementar, converter
+untergang: s declínio, queda, naufrágio
+unterschieden: adj diferenciado, distinto
+vielfach: adv muitas vezes, frequentemente
+vorübergehend: adj temporário | adv temporariamente
+weimar: np Weimar
+weitaus: adv muito, bem mais
+zielen: v visar, mirar
+andre: -
+anordnung: s ordem, disposição
+anstrengend: adj cansativo, exigente
+becken: s bacia, pelve, piscina
+bemühen: v esforçar-se
+eingebaut: adj embutido, incorporado
+eishockey: s hóquei no gelo
+ensemble: s conjunto, elenco
+gemeinderat: s conselho municipal, vereador
+gewollt: adj intencional, desejado
+hintern: s bunda, traseiro
+koblenz: np Koblenz
+lars: -
+leinwand: s tela, lona
+lücke: s lacuna, falha
+mars: np Marte
+mauern: s muros, paredes | v levantar muro
+mix: s mistura, mix
+nina: -
+quote: s taxa, cota
+schriftlich: adj escrito | adv por escrito
+stift: s caneta, lápis
+urkunde: s documento, certidão
+verdanken: v dever, agradecer a
+vertrieb: s vendas, distribuição
+warnen: v alertar, avisar
+wiese: s prado, gramado
+abfahrt: s partida, saída
+abgebrochen: adj interrompido, quebrado
+abwehr: s defesa
+amtszeit: s mandato
+angeben: v indicar, declarar, ostentar
+annähernd: adv aproximadamente, quase
+anschließen: v conectar, juntar-se
+auffällig: adj chamativo, evidente | adv visivelmente
+aufstellen: v montar, colocar, estabelecer
+ausflug: s passeio, excursão
+ausgeben: v gastar, emitir
+auswertung: s análise, avaliação
+bamberg: np Bamberg
+bekanntlich: adv como se sabe
+belastet: adj sobrecarregado, onerado
+beruflich: adj profissional | adv profissionalmente
+betreut: adj atendido, acompanhado
+buchen: v reservar, contabilizar
+crew: s equipe, tripulação
+diebstahl: s furto, roubo
+dietrich: -
+erscheinung: s fenômeno, aparição
+football: s futebol americano
+gedrückt: adj pressionado, apertado
+geistig: adj intelectual, mental
+gerüchte: s rumores
+geschwister: s irmãos
+geäußert: adj expresso, manifestado
+grauen: s horror | v ter pavor
+gustav: -
+hab's: loc eu tenho, consegui
+hä: interj hein, como
+innenminister: s ministro do Interior
+jonas: -
+klo: s banheiro, vaso sanitário
+landgericht: s tribunal regional
+letztere: pron este último, esta última
+möbel: s móveis
+münzen: v cunhar
+ruhestand: s aposentadoria
+verarbeitet: adj processado
+läufer: s corredor, bispo
+mo: s segunda-feira
+osteuropa: np Leste Europeu
+priorität: s prioridade
+realistisch: adj realista
+reinigung: s limpeza, lavanderia
+schaffung: s criação
+schließe: s fecho, fivela
+schämen: v ter vergonha, envergonhar-se
+taktik: s tática
+timo: -
+verbergen: v esconder, ocultar
+vietnam: np Vietnã
+vincent: -
+weib: s mulher
+workshop: s workshop, oficina
+zueinander: adv um ao outro, entre si
+überfallen: v assaltar, atacar, invadir
+abgebaut: adj desmontado, reduzido
+abschließen: v concluir, fechar, trancar
+akzeptanz: s aceitação
+allesamt: adv todos juntos, todos
+anstellen: v contratar, fazer, ligar
+aufsatz: s redação, ensaio, artigo
+bravo: interj bravo, muito bem
+cannabis: s maconha, cannabis
+challenge: s desafio
+deckung: s cobertura, proteção
+dicker: s gordo, cara
+engagieren: v engajar-se, contratar
+family: -
+folglich: adv consequentemente, portanto
+gabe: s dom, presente
+karin: -
+ketten: v acorrentar | s correntes
+lutz: -
+meier: -
+namentlich: adv nominalmente, especialmente
+neumann: -
+porto: s frete, porte
+ralph: -
+ruhr: np Ruhr | s disenteria
+ruhrgebiet: np Vale do Ruhr
+rückstand: s desvantagem, resíduo, atraso
+schiedsrichter: s árbitro
+speed: s velocidade
+sun: -
+tageszeitung: s jornal diário
+udo: -
+umkreis: s arredores, raio, entorno
+untergrund: s subsolo, clandestinidade
+vermieden: v evitado
+verzeichnis: s lista, índice, diretório
+volkswagen: np Volkswagen
+willy: -
+zocken: v jogar, apostar
+abstimmen: v votar, coordenar, ajustar
+angeführt: adj liderado, citado
+aufforderung: s pedido, intimação, convocação
+aufm: prep no, na
+ausgeliefert: adj entregue, à mercê
+begründen: v justificar, fundamentar
+beurteilung: s avaliação, julgamento
+brandt: -
+christina: -
+diana: -
+drachen: s pipa, dragão
+durchgehend: adj contínuo | adv continuamente, sem parar
+eigens: adv especialmente, propositalmente
+einrichten: v mobiliar, configurar, montar
+entlassung: s demissão, alta, liberação
+erlassen: v promulgar, decretar, perdoar
+erotik: s erotismo
+feststellung: s constatação, declaração
+fächer: s matérias, disciplinas, leque
+hang: s encosta, inclinação
+hofer: -
+homo: s gay
+lahm: adj lento, manco, sem graça
+nudeln: s macarrão, massa
+philip: -
+psychisch: adj psíquico, psicológico
+redakteur: s editor, jornalista
+reichstag: np Reichstag
+saarbrücken: np Saarbrücken
+schiller: -
+schmid: -
+steinen: s pedras
+vize: s vice
+xbox: np Xbox
+anstalt: s instituição, hospício
+ausgetauscht: v trocado, substituído
+begeistern: v entusiasmar, encantar
+bescheuert: adj idiota, babaca, absurdo
+chip: s chip, ficha
+claude: -
+darsteller: s ator, intérprete
+einsicht: s compreensão, discernimento, acesso
+fabian: -
+geliebte: s amante, amada, amado
+gladbach: np Gladbach
+grill: s churrasqueira, grelha
+großeltern: s avós
+heimspiel: s jogo em casa
+his: -
+huber: -
+java: s Java
+krefeld: np Krefeld
+lenken: v dirigir, guiar, desviar
+löhne: s salários
+marion: -
+monika: -
+mozart: -
+och: interj ah, puxa
+olaf: -
+radweg: s ciclovia
+ruth: -
+südtirol: np Tirol do Sul
+süßes: s doces
+tags: adv durante o dia
+tina: -
+traut: adj íntimo, acolhedor
+treffpunkt: s ponto de encontro
+vertrieben: adj expulso
+zugegeben: adv é verdade, admito
+zwangsläufig: adv inevitavelmente, necessariamente
+absturz: s queda, colisão
+behinderte: s deficientes, pessoa com deficiência
+bewältigen: v superar, lidar com, dar conta
+bl: -
+deuten: v interpretar, indicar
+dutzende: num dezenas | s dezenas
+eingestuft: v classificado
+entziehen: v privar, retirar, esquivar-se
+ermittlung: s investigação
+final: adj final | adv finalmente
+gönnen: v permitir-se, conceder
+heiko: -
+hofmann: -
+intern: adj interno | adv internamente
+jessica: -
+kate: -
+kram: s tralha, coisas, bagunça
+kugeln: s bolas, esferas | v rolar
+kult: s culto, veneração
+latein: s latim
+letztens: adv recentemente, outro dia
+leuchten: v brilhar, iluminar
+lose: adj solto, frouxo
+nachvollziehbar: adj compreensível, lógico
+naturschutz: s preservação ambiental, conservação da natureza
+netto: adj líquido | adv líquido
+rechtsstaat: s Estado de direito
+sachlich: adj objetivo, imparcial | adv objetivamente
+schauspiel: s espetáculo, peça
+silvester: s réveillon, véspera de Ano-Novo
+steven: -
+stundenlang: adj de horas | adv por horas
+transfer: s transferência
+ungern: adv de má vontade, a contragosto
+unterliegen: v estar sujeito, perder, sucumbir
+vera: -
+weimarer: adj de Weimar
+zack: interj pá, vapt-vupt
+zeugnis: s boletim, certificado, testemunho
+abgerissen: v demolido | adj maltrapilho
+adrian: -
+after: -
+ahnen: v pressentir, suspeitar
+befreundet: adj amigo
+caroline: -
+country: -
+derby: s clássico, dérbi
+dose: s lata, caixa, tomada
+eduard: -
+einhaltung: s cumprimento, observância
+energy: -
+entspannung: s relaxamento
+feder: s pena, mola
+feierabend: s fim do expediente
+fortan: adv de agora em diante
+geheimdienst: s serviço secreto
+genre: s gênero
+golden: adj dourado, de ouro
+großstadt: s cidade grande, metrópole
+grundsatz: s princípio
+hard: -
+hauch: s sopro, toque
+hinunter: adv para baixo
+indianer: s indígena, índio
+jedermann: pron todo mundo, cada um
+jugendlicher: s jovem, adolescente
+krankenversicherung: s seguro-saúde, plano de saúde
+lehmann: -
+mandat: s mandato
+nebeneinander: adv lado a lado
+nebst: prep junto com, além de
+nico: -
+nintendo: np Nintendo
+ortsteil: s bairro, distrito
+outfit: s visual, roupa
+präsent: adj presente | s presente
+register: s registro, índice
+schale: s tigela, casca
+selbstbewusstsein: s autoconfiança
+solide: adj sólido, confiável
+straßenverkehr: s trânsito
+tanja: -
+terrasse: s terraço, varanda
+unterrichten: v ensinar
+verbraucht: adj usado, esgotado
+verknüpft: adj ligado, vinculado
+verleihung: s concessão, entrega
+verschlossen: adj fechado, reservado
+vollzeit: s tempo integral
+weltbild: s visão de mundo
+weser: np Weser
+östlich: adj do leste, oriental
+überwachen: v vigiar, monitorar
+abbruch: s interrupção, demolição
+abgrenzung: s delimitação, demarcação
+akte: s dossiê, arquivo
+angel: s anzol, dobradiça
+aufregen: v irritar, agitar
+banner: s faixa, banner
+benedikt: -
+beschwert: adj onerado
+bestreiten: v contestar, negar
+bewährung: s liberdade condicional
+bundesstaat: s estado federado
+cottbus: np Cottbus
+daimler: -
+einbringen: v trazer, apresentar, render
+eingebunden: adj integrado, envolvido
+emil: -
+ergreifen: v agarrar, tomar
+hannah: -
+hannes: -
+klarheit: s clareza
+lila: adj lilás | s lilás
+linda: -
+lorenz: -
+lufthansa: np Lufthansa
+mainzer: s morador de Mainz | adj de Mainz
+marianne: -
+nüchtern: adj sóbrio, objetivo
+optisch: adj visual, ótico
+periode: s período, menstruação
+rené: -
+rita: -
+steffen: -
+strahlen: v brilhar, irradiar
+sub: -
+thematik: s temática, tema
+türkisch: adj turco | s turco
+umfassen: v abranger, incluir
+unterscheidung: s distinção, diferenciação
+verstoßen: v violar, infringir
+weltcup: s Copa do Mundo
+wohnhaus: s casa, prédio residencial
+word: -
+xi: -
+überschrift: s título, manchete
+übersetzen: v traduzir
+abhalten: v realizar, impedir, deter
+akzent: s sotaque, acento
+austauschen: v trocar, substituir
+beiseite: adv de lado, à parte
+bonner: s morador de Bonn | adj de Bonn
+brigitte: -
+bundesstraße: s rodovia federal
+champion: s campeão
+einbezogen: adj incluído
+einführen: v introduzir, apresentar
+erwünscht: adj desejado, bem-vindo
+fell: s pelagem, pelo, pele
+fetten: v engraxar, lubrificar
+fotze: s vagina
+frost: s geada, frio
+fürth: np Fürth
+gebot: s mandamento, oferta
+gesamt: adj total, inteiro
+geschäften: s negócios
+grube: s cova, mina
+kaiserslautern: np Kaiserslautern
+kanzlei: s escritório de advocacia, chancelaria
+kostüm: s fantasia, traje
+lasten: s cargas, encargos | v pesar
+lesung: s leitura, leitura pública
+mehrheitlich: adv majoritariamente, em sua maioria
+napoleon: -
+order: s pedido, ordem
+platt: adj plano, banal
+poster: s pôster, cartaz
+ram: -
+release: s lançamento
+roller: s patinete, motoneta
+run: -
+rückblick: s retrospectiva
+samuel: -
+scheiden: v separar, divorciar-se
+schubert: -
+simone: -
+staatssekretär: s secretário de Estado
+streben: v buscar, aspirar
+stützen: v apoiar, sustentar
+summen: v zumbir, cantarolar
+tätigen: v fazer, realizar
+uff: interj ufa
+unsicherheit: s insegurança, incerteza
+vertreiben: v expulsar, espantar, vender
+wanderung: s caminhada, migração
+zusatz: s complemento, acréscimo
+übergabe: s entrega, transferência
+abgebildet: adj retratado, ilustrado
+abschneiden: v cortar, sair-se
+areal: s área, terreno
+ausgefallen: adj cancelado, incomum
+ausstrahlung: s carisma, radiação, emissão
+austritt: s saída, renúncia
+befragung: s pesquisa, entrevista, interrogatório
+befürchtet: adj temido
+beliebig: adj qualquer, arbitrário
+besonderheit: s particularidade, característica
+bundeskanzlerin: s chanceler federal
+defekt: s defeito | adj com defeito
+erforschung: s pesquisa, exploração
+feuerwerk: s fogos de artifício
+gehäuse: s carcaça, caixa, invólucro
+grundrechte: s direitos fundamentais
+gunsten: s benefício, favor
+heidi: -
+holger: -
+jersey: s camiseta, jérsei
+katja: -
+kopfhörer: s fones de ouvido
+kurier: s entregador, mensageiro
+laufzeit: s duração, prazo
+lecken: v lamber, vazar
+lindner: -
+migrationshintergrund: s origem migratória
+passau: np Passau
+paulus: -
+petrus: -
+port: s porto
+ratgeber: s guia, conselheiro
+räuber: s ladrão
+schräg: adj inclinado, torto
+siedlung: s povoado, assentamento
+sonderlich: adv especialmente, particularmente
+stadium: s estágio, fase
+streitkräfte: s forças armadas
+tesla: np Tesla
+verdrängt: adj reprimido, deslocado
+vorläufig: adj provisório | adv por enquanto
+vögeln: v transar
+wahlbeteiligung: s participação eleitoral
+walker: -
+wolff: -
+zivilisation: s civilização
+zürcher: s morador de Zurique | adj de Zurique
+arg: adj ruim, grave | adv muito
+auszeit: s pausa, intervalo
+basteln: v fazer artesanato, montar
+beleg: s comprovante, recibo
+bestritten: adj contestado, disputado
+beta: s beta
+diesbezüglich: adv a esse respeito
+double: s dublê, dobro
+erstellung: s criação, elaboração
+eugen: -
+fertigstellung: s conclusão, finalização
+finanzamt: s repartição fiscal
+fucking: -
+future: -
+gleichwohl: adv mesmo assim, no entanto
+glocke: s sino, campainha
+halloween: s Halloween
+handschrift: s caligrafia, letra
+herrschen: v governar, predominar
+hetze: s incitação ao ódio
+heulen: v chorar, uivar
+hülle: s capa, invólucro, casca
+irrtum: s erro, engano
+isoliert: adj isolado
+kläger: s autor, reclamante
+korb: s cesta, cesto
+krankenkasse: s plano de saúde, caixa de seguro-saúde
+landstraße: s estrada, rodovia estadual
+lebewesen: s ser vivo
+list: s astúcia, truque
+madame: -
+milf: -
+nachdruck: s ênfase, reimpressão
+newsletter: s newsletter, boletim
+packung: s embalagem, pacote
+paula: -
+peters: -
+pascal: np Pascal | s pascal
+privatleben: s vida privada, vida pessoal
+referent: s palestrante, relator, especialista
+richtigkeit: s exatidão, veracidade, correção
+rühren: v mexer, comover, tocar
+schenk: v dê, presenteie
+schlaganfall: s derrame, AVC
+sommerferien: s férias de verão
+tower: s torre
+verkleidet: adj fantasiado, disfarçado
+verlegung: s transferência, mudança, adiamento
+vorrunde: s fase de grupos, primeira fase
+zimmern: v construir, martelar, carpintejar
+zuhörer: s ouvinte, espectador
+zuschauen: v assistir, observar
+zuwanderung: s imigração
+adidas: np Adidas
+anja: -
+antun: v fazer, infligir
+aufarbeitung: s elaboração, revisão, processamento
+bedienung: s atendimento, serviço, operação
+bekanntschaft: s conhecimento, conhecido
+beutel: s saco, sacola, bolsa
+bisweilen: adv às vezes, de vez em quando
+celsius: np Celsius
+chefredakteur: s editor-chefe, redator-chefe
+controller: s controlador
+dato: adv data
+denis: -
+dergleichen: pron algo assim, coisas do gênero
+durchweg: adv inteiramente, consistentemente, sem exceção
+einmalig: adj único, singular
+ente: s pato, pata
+entfalten: v desenvolver, desdobrar, revelar
+erlernen: v aprender
+griechisch: adj grego | s grego
+gucke: -
+jeher: adv sempre
+kleinigkeiten: s pequenas coisas, detalhes, ninharias
+klinge: s lâmina
+krause: -
+maier: -
+martha: -
+metro: s metrô, atacadão
+milliarde: num bilhão | s bilhão
+mithalten: v acompanhar, competir
+mittelfeld: s meio-campo, meio
+mom: -
+montags: adv às segundas-feiras
+neuauflage: s reedição, reimpressão
+patent: adj engenhoso, ótimo | s patente
+polo: s polo
+regulierung: s regulamentação, regulação
+rudi: -
+samstags: adv aos sábados
+saniert: v reformado, saneado
+schloßen: v fecharam
+singapur: np Singapura
+staunen: v admirar-se, espantar-se | s espanto
+straftat: s crime, delito
+telefonisch: adj por telefone | adv por telefone
+venus: np Vênus
+vergabe: s concessão, atribuição, distribuição
+verzögerung: s atraso, demora
+vielfältig: adj variado, diverso, múltiplo
+vorlesung: s aula universitária, palestra
+wahlkreis: s distrito eleitoral
+walther: -
+wanderer: s caminhante, trilheiro, andarilho
+überdies: adv além disso
+andauernd: adj contínuo, constante | adv o tempo todo, constantemente
+anno: prep no ano de
+arbeitsgemeinschaft: s grupo de trabalho, consórcio
+attentat: s atentado
+aufteilung: s divisão, distribuição
+ausgemacht: adj combinado, acertado
+ausweichen: v desviar, esquivar-se, evitar
+betreffend: adj em questão, referente | prep quanto a
+birgit: -
+bug: s proa, bug
+christiane: -
+dessau: np Dessau
+dienstleistung: s serviço, prestação de serviços
+döner: s kebab, döner
+erschießen: v fuzilar, matar a tiros, balear
+fiat: np Fiat
+gefesselt: adj amarrado, fascinado
+hauptrolle: s papel principal
+heine: -
+inklusion: s inclusão
+inland: s interior, país
+inter: -
+klimaanlage: s ar-condicionado
+konstruiert: adj construído, forçado
+kraus: adj crespo, encrespado, confuso
+lara: -
+lea: -
+louise: -
+ludwigsburg: np Ludwigsburg
+misstrauen: v desconfiar | s desconfiança
+nicolas: -
+oktoberfest: np Oktoberfest | s Oktoberfest
+pan: -
+regelrecht: adj verdadeiro, autêntico | adv literalmente, verdadeiramente
+revier: s delegacia, território, área
+schlangen: s cobras, filas
+sonja: -
+sperre: s bloqueio, suspensão, barreira
+staffeln: v escalonar
+tötung: s homicídio, morte
+umland: s arredores, entorno
+versaut: adj estragado, indecente
+vorgeschichte: s antecedentes, histórico, pré-história
+vorüber: adv passado, acabado
+wayne: -
+wehr: s barragem, defesa
+winkler: -
+zurückgreifen: v recorrer, lançar mão
+zusammenleben: v conviver, morar junto | s convivência
+übereinstimmung: s concordância, conformidade, coincidência
+überzogen: adj exagerado, coberto
+abziehen: v retirar, subtrair, deduzir
+acker: s lavoura, campo
+agnes: -
+angeregt: adj animado, estimulado
+angucken: v olhar, ver, assistir
+anlehnung: s inspiração, referência, apoio
+anzutreffen: v encontrar
+aufheben: v guardar, cancelar, pegar
+ausgeprägt: adj acentuado, marcante, pronunciado
+bernard: -
+betreuer: s orientador, cuidador, responsável
+checken: v verificar, entender, conferir
+dichtung: s poesia, vedação
+einhalten: v cumprir, respeitar, manter
+entlastung: s alívio, exoneração, desoneração
+fachbereich: s departamento, área
+freistaat: s estado livre
+fügen: v acrescentar, submeter-se
+gesundheitswesen: s sistema de saúde, saúde pública
+herrin: s senhora, dona
+ingo: -
+jubel: s júbilo, comemoração, vibração
+kant: -
+katrin: -
+knacken: v quebrar, estalar, decifrar
+lampen: s lâmpadas, luminárias
+lego: np Lego | s lego
+lehrbuch: s livro didático, manual
+luise: -
+mitwirkung: s participação, colaboração
+nationalspieler: s jogador da seleção
+notruf: s chamada de emergência, número de emergência
+residenz: s residência
+reutlingen: np Reutlingen
+same: s semente, sêmen
+sessel: s poltrona
+sympathie: s simpatia, afinidade
+unruhe: s inquietação, agitação, tumulto
+unterhaltsam: adj divertido, agradável
+verschenken: v dar de presente, doar, desperdiçar
+weitestgehend: adv na maior parte, amplamente
+äußerung: s declaração, comentário, manifestação
+anbetracht: s consideração
+aufräumen: v arrumar, limpar, organizar
+aufwendig: adj trabalhoso, complexo, custoso
+auswirken: v repercutir, afetar, influenciar
+auswärts: adv fora, fora de casa
+besessen: adj obcecado, possuído
+bettina: -
+bismarck: -
+bon: s recibo, cupom fiscal
+brecht: -
+dubai: np Dubai
+durchgehen: v passar por, revisar, aprovar
+durchlaufen: v percorrer, passar por
+elena: -
+funken: v transmitir por rádio, mandar mensagem, faíscar
+gebannt: adj banido, fascinado
+gruselig: adj assustador
+helena: -
+herkommen: v vir, originar-se
+hilflos: adj desamparado, indefeso
+holding: s holding, empresa controladora
+hörer: s ouvinte, fone
+infiziert: adj infectado
+kieler: s morador de Kiel | adj de Kiel
+klammern: v prender, agarrar-se
+knall: s estouro, explosão
+kundgebung: s manifestação, comício
+kur: s tratamento, cura termal
+lat: -
+leihen: v emprestar, pegar emprestado
+mittelstand: s classe média, pequenas e médias empresas
+moll: s menor
+mum: -
+noah: -
+nominierung: s indicação, nomeação
+notfalls: adv se necessário, em último caso
+penny: s centavo, pêni
+preisträger: s premiado, vencedor
+rausch: s euforia, intoxicação
+resonanz: s repercussão, ressonância
+spezial: adj especial
+strafbar: adj punível
+taunus: np Taunus
+zuwachs: s crescimento, aumento
+abgestellt: adj estacionado, desligado
+anregung: s sugestão, estímulo
+anschein: s aparência
+auseinandersetzen: v lidar, discutir, separar
+basler: s morador da Basileia | adj da Basileia
+beileid: s pêsames, pesar
+betrachter: s observador, espectador
+brandenburger: s morador de Brandemburgo | adj de Brandemburgo
+bremerhaven: np Bremerhaven
+dienstleister: s prestador de serviços
+ehrenamtlich: adj voluntário | adv voluntariamente
+einbau: s instalação, montagem
+eingefallen: adj ocorrido, desabado
+einspruch: s objeção, recurso
+erregt: adj excitado, agitado
+fesseln: v amarrar, fascinar
+freud: -
+gekürzt: adj cortado, abreviado
+geltung: s validade, vigência
+gleichstellung: s igualdade, equiparação
+grant: -
+heck: s traseira, popa
+hermes: np Hermes
+homer: -
+innenministerium: s Ministério do Interior
+justizminister: s ministro da Justiça
+komitee: s comitê
+kurzzeitig: adj breve, de curta duração | adv por pouco tempo
+landwirt: s agricultor, fazendeiro
+leichtigkeit: s leveza, facilidade
+lügenpresse: s imprensa mentirosa
+magnus: -
+matthäus: -
+mobbing: s assédio moral, bullying
+most: s suco, mosto
+nahverkehr: s transporte local
+nike: np Nike
+obergeschoß: s andar superior
+orleans: np Orléans
+pflaster: s curativo, pavimento
+rast: s pausa, descanso
+referat: s palestra, apresentação
+scheißegal: adj indiferente
+schleife: s laço, loop, curva
+stammtisch: s mesa cativa, encontro regular
+stumpf: s toco | adj sem corte, embotado
+switch: s interruptor, switch
+sylvia: -
+toyota: np Toyota
+turbo: s turbo
+unweit: prep perto de, não longe de
+vernachlässigt: adj negligenciado
+vorfreude: s expectativa, alegria antecipada
+wartezeit: s tempo de espera
+weitergegeben: adj repassado, transmitido
+wirbel: s redemoinho, vértebra
+zeitplan: s cronograma, horário
+zusammenstellung: s compilação, composição
+übernachten: v pernoitar, passar a noite
+adenauer: -
+annette: -
+apparat: s aparelho, dispositivo
+aschaffenburg: np Aschaffenburg
+attentäter: s autor de atentado
+auskommen: v bastar, dar-se bem, sobreviver | s sustento
+baumann: -
+boeing: np Boeing
+break: -
+brenner: s queimador, maçarico
+dietmar: -
+einlegen: v inserir, colocar, conservar
+einordnung: s classificação, enquadramento
+engels: -
+foundation: -
+geheimdienste: s serviços secretos
+gereinigt: adj limpo, purificado
+geschäftsstelle: s escritório, sede
+groko: s grande coalizão
+hack: s carne moída, truque
+helen: -
+helga: -
+herab: adv para baixo
+hunter: -
+jammern: v reclamar, lamentar-se
+jobcenter: s centro de emprego
+karlsruher: s morador de Karlsruhe | adj de Karlsruhe
+kick: s chute, impulso
+klausur: s prova, clausura
+klärung: s esclarecimento
+laster: s caminhão, vício
+legislaturperiode: s legislatura, mandato legislativo
+lieblings: adj favorito
+linden: s tílias
+meinetwegen: adv por mim, por minha causa
+menschenleben: s vida humana, vidas
+mitbewohner: s colega de apartamento
+mitgliederversammlung: s assembleia de membros
+morden: v assassinar, matar
+nachweisbar: adj comprovável
+parade: s desfile, parada
+promi: s celebridade
+prominente: s celebridade | adj proeminente
+prägen: v cunhar, moldar, marcar
+pullover: s suéter, blusa
+päckchen: s pacotinho
+rege: adj ativo, movimentado
+renoviert: adj reformado, renovado
+renovierung: s reforma, renovação
+rückgängig: adj revertido, desfeito
+sachs: -
+schläger: s agressor, taco, raquete
+schrittweise: adv passo a passo, gradualmente
+speck: s bacon, toucinho
+stürmen: v invadir, assaltar
+transporter: s furgão, van
+uh: interj hum
+unterdrücken: v oprimir, reprimir
+urheber: s autor, causador
+vermeidung: s prevenção
+verschrieben: adj prescrito, comprometido
+vorstandsmitglied: s membro da diretoria
+weiters: adv além disso, ainda
+worin: adv em que, no que
+wurm: s minhoca, verme
+zugute: adv em benefício, a favor
+zuständigkeit: s competência, responsabilidade
+aalen: v relaxar, esticar-se
+ablenkung: s distração, diversão
+anhieb: loc de primeira
+aufbruch: s partida, início, ruptura
+ausbreitung: s propagação, expansão
+ausweitung: s ampliação, expansão
+bastard: s bastardo, desgraçado
+begehrt: adj cobiçado, desejado
+beheben: v corrigir, resolver
+beinhalten: v incluir, conter
+beschaffung: s aquisição, obtenção
+boulevard: s bulevar, avenida
+braten: v fritar, assar | s assado
+bundespolizei: s polícia federal
+bunker: s bunker, abrigo
+crystal: -
+daniela: -
+dominik: -
+durchziehen: v atravessar, concluir
+ehesten: adv mais cedo, de preferência
+eifel: np Eifel
+eingesperrt: adj preso, trancado
+einheitlich: adj uniforme, padronizado
+erforschen: v pesquisar, investigar
+erkunden: v explorar, reconhecer
+erlangt: adj obtido, alcançado
+ersparen: v poupar, economizar
+fertigung: s produção, fabricação
+fortbildung: s formação continuada, aperfeiçoamento
+frechheit: s atrevimento, insolência
+freibad: s piscina ao ar livre
+freiburger: s morador de Friburgo | adj de Friburgo
+garde: s guarda
+gasthaus: s restaurante, pousada, bar
+gekonnt: adj habilidoso, bem-feito
+gesinnung: s convicção, mentalidade
+getriebe: s câmbio, transmissão
+grundstein: s pedra fundamental
+handelsblatt: np Handelsblatt
+hexen: s bruxas | v fazer bruxaria
+hochladen: v enviar, fazer upload
+homburg: np Homburg
+huren: v prostituir-se
+insoweit: adv nesse sentido
+investment: s investimento
+karton: s caixa de papelão, papelão
+kommunalwahl: s eleição municipal
+lenz: s primavera
+leyen: -
+marvin: -
+mona: -
+neuss: np Neuss
+oberbayern: np Alta Baviera
+pep: s ânimo, energia
+pforzheim: np Pforzheim
+pin: s alfinete, pin
+pärchen: s casalzinho, par
+rafael: -
+random: -
