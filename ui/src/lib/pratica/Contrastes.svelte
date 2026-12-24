@@ -10,7 +10,12 @@
   import Mesa from "./Mesa.svelte";
   import Certeza from "./Certeza.svelte";
   import Fim from "./Fim.svelte";
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
+  import { ouvirFala } from "../lingua/tocador";
+  import Som from "../lingua/exercicios/Som.svelte";
+  import { teclado } from "../lingua/exercicios/tela";
+  import { parar } from "./audio";
+  import { semSom } from "./semSom.svelte";
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import NaLingua from "../lingua/NaLingua.svelte";
@@ -58,9 +63,13 @@
   /** a frase em volta da lacuna; a resposta no começo da frase ganha maiúscula */
   const pedacos = (f: string | undefined, o?: string) => { const [antes, ...resto] = (f ?? "").split("___"), cheia = o === undefined ? "" : completar(f ?? "", o); return { antes, depois: resto.join("___"), meio: o === undefined ? "" : cheia.slice(antes.length, cheia.length - resto.join("___").length) || o }; };
 
+  /** a frase certa em voz alta: sozinha ao responder, e de novo no botão ou no Espaço */
+  const tocar = async (sozinho = false) => { if (!atual) return; const t = preenchida(atual.item.f, certa), chaveSom = atual.item.a; if (!(await ouvirFala(chaveSom, t).catch(() => false)) && sozinho) semSom.limpar(); };
+  onDestroy(parar);
   async function escolher(o: string) {
     if (escolha !== null || !atual) return;
     escolha = o;
+    void tocar(true);
     const ok = o === certa;
     const chave = chaveContraste(atual.p, atual.item);
     await registrar({ tipo: "contraste", item: chave, ok, novo: !vistos.has(chave), ...(certeza ? { detalhe: { certeza: true } } : {}) });
@@ -74,13 +83,13 @@
       await registrarErro(atual.p.id, atual.p.titulo, { errado: preenchida(atual.item.f, o), certo: preenchida(atual.item.f, certa) });
     }
   }
-  function proximo() { escolha = null; certeza = false; verPt = false; i++; }
+  function proximo() { parar(); semSom.limpar(); escolha = null; certeza = false; verPt = false; i++; }
   function tecla(e: KeyboardEvent) {
     if (!emSessao || !atual) return;
+    if (escolha !== null) return teclado(e, { espaco: () => void tocar(), enter: proximo });
     const n = Number(e.key);
-    if (escolha === null && n >= 1 && n <= atual.opcoes.length) { e.preventDefault(); escolher(atual.opcoes[n - 1]); }
-    else if (escolha === null && (e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); certeza = !certeza; }
-    else if (escolha !== null && e.key === "Enter") { e.preventDefault(); proximo(); }
+    if (n >= 1 && n <= atual.opcoes.length) { e.preventDefault(); escolher(atual.opcoes[n - 1]); }
+    else if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); certeza = !certeza; }
   }
 </script>
 
@@ -123,6 +132,7 @@
         </div>
         <Certeza bind:certeza semTecla />
       {/snippet}
+      {#snippet extra()}<Som ontocar={() => tocar()} rotulo="Ouvir a frase" />{/snippet}
       {#snippet depois()}{#if escolha !== null && escolha !== certa}<ExplicarIa frase={atual.item.f ?? ""} certa={preenchida(atual.item.f, certa)} tentativa={preenchida(atual.item.f, escolha)} />{/if}{/snippet}
     </Mesa>
   {:else}

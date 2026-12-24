@@ -11,7 +11,12 @@
   import Mesa from "./Mesa.svelte";
   import Correcao from "./Correcao.svelte";
   import Fim from "./Fim.svelte";
-  import { onMount, tick } from "svelte";
+  import { onDestroy, onMount, tick } from "svelte";
+  import { ouvirFala } from "../lingua/tocador";
+  import Som from "../lingua/exercicios/Som.svelte";
+  import { teclado } from "../lingua/exercicios/tela";
+  import { parar } from "./audio";
+  import { semSom } from "./semSom.svelte";
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import { chaveSistema, embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
@@ -69,26 +74,31 @@
       else await registrarErro(pad, ROTULOS_PADRAO[pad] ?? pad, { errado, certo });
     }
   }
+  /** a frase certa em voz alta: sozinha ao responder, e de novo no botão ou no Espaço */
+  const tocar = async (sozinho = false) => { if (!atual) return; const t = atual.modo === "natural" ? atual.x[atual.x.c] : atual.x.r[0], chaveSom = atual.modo === "natural" ? atual.x.som : atual.x.a; if (!(await ouvirFala(chaveSom, t).catch(() => false)) && sozinho) semSom.limpar(); };
+  onDestroy(parar);
   async function conferir() {
     if (!atual || atual.modo === "natural" || resultado) return;
     resultado = await compararVarias(atual.x.r, escrito);
+    void tocar(true);
     await anotar(resultado.certo, atual.x.padrao, escrito, atual.x.r[0]);
   }
   async function escolher(l: "a" | "b") {
     if (!atual || atual.modo !== "natural" || escolha) return;
     escolha = l;
+    void tocar(true);
     const ok = l === atual.x.c;
     if (ok) acertos++;
     await registrar({ tipo: "sistema", item: chave(atual), ok, novo: !vistos.has(chave(atual)), detalhe: { modo: "natural" } });
     vistos.add(chave(atual));
   }
-  function proximo() { i++; limpar(); }
+  function proximo() { parar(); semSom.limpar(); i++; limpar(); }
   function tecla(e: KeyboardEvent) {
     if (!atual) return;
+    if (resultado || escolha) return teclado(e, { espaco: () => void tocar(), enter: proximo });
     if (e.key === "Enter") {
-      if (resultado || escolha) { e.preventDefault(); proximo(); }
-      else if (atual.modo !== "natural") { e.preventDefault(); void conferir(); }
-    } else if (atual.modo === "natural" && !escolha && (e.key === "1" || e.key === "2")) { e.preventDefault(); void escolher(atual.ordem[Number(e.key) - 1]); }
+      if (atual.modo !== "natural") { e.preventDefault(); void conferir(); }
+    } else if (atual.modo === "natural" && (e.key === "1" || e.key === "2")) { e.preventDefault(); void escolher(atual.ordem[Number(e.key) - 1]); }
   }
   const MODOS: { id: Modo | "misto"; t: string; d: string }[] = [
     { id: "transformar", t: "Transformar", d: "Passe a frase para a negativa, a pergunta, o passado..." },
@@ -127,6 +137,7 @@
             <div class="v-ops">{#each atual.ordem as l, n (l)}<button lang={lingua.id} onclick={() => escolher(l)}><kbd>{n + 1}</kbd>{atual.x[l]}</button>{/each}</div>
           {/if}
         {/snippet}
+        {#snippet extra()}<Som ontocar={() => tocar()} rotulo="Ouvir a frase" />{/snippet}
       </Mesa>
     {:else}
       <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: resultado.certo ? "Certo" : "Quase: veja a diferença", anuncio: resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
@@ -148,6 +159,7 @@
           <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
           {#if dica < 2}<button class="v-quieto" onclick={() => dica++}>{dica ? "Mais uma pista" : "Pedir uma pista"}</button>{/if}
         {/snippet}
+        {#snippet extra()}<Som ontocar={() => tocar()} rotulo="Ouvir a frase certa" />{/snippet}
         {#snippet depois()}{#if resultado && !resultado.certo}<ExplicarIa frase={atual.x.f} certa={atual.x.r[0]} tentativa={escrito} />{/if}{/snippet}
       </Mesa>
     {/if}

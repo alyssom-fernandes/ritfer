@@ -35,13 +35,26 @@ const aspas = (lingua, s) => (ASPAS[lingua] && typeof s === "string" ? s.replace
 /** Põe a chave do áudio em cada item e devolve a lista de falas, na ordem do uso.
  *  `caixa` junta em lotes o que se baixa junto: mudar um texto só refaz o lote da caixa dele. */
 export function falar(d) {
+  if (d.lingua !== "ja") return porFalas(d);
+  // em japonês a voz lê a nossa leitura, já conferida: corrigir uma leitura muda a chave, e só aquela fala se regrava
+  const pedidos = new Map(), nome = (t, corte) => t + "\n" + (corte ?? "");
+  porFalas(d, (t, corte) => { pedidos.set(nome(t, corte), [t, corte ?? null]); return "-"; });
+  const lidas = analisador([...pedidos.values()], "--voz"), onde = new Map([...pedidos.keys()].map((k, i) => [k, lidas[i]]));
+  return porFalas(d, (t, corte) => onde.get(nome(t, corte)));
+}
+const KANA = (t) => t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+/** `lida(texto, corte)`: a leitura para a voz, no japonês */
+function porFalas(d, lida) {
   const { lingua, ficha } = d, vozes = ficha.vozes, todas = Object.keys(vozes);
+  /** o item da vez: é dele o corte feito à mão */
+  let item = null;
   const doGenero = (g) => { const l = todas.filter((v) => vozes[v].genero === g); return l.length ? l : todas; };
   const falas = new Map();
   const poe = (caixa, grupo, voz, t, v, le) => {
     // o reconhecedor e a voz leem o texto com espaço comum; data, hora e palavra de fora a voz lê por extenso
     const comum = t.replace(/[\u00a0\u202f]/g, " ");
-    le ??= leituraDaVoz(lingua, comum);
+    // a letra sozinha ("は") se lê como letra, não como partícula
+    le = lida ? (le?.letra ? KANA(comum) : lida(le ?? comum, le ? null : item?.cortes?.[comum] ?? (item?.palavra?.t === comum ? item.palavra.corte : null))) : (le ?? leituraDaVoz(lingua, comum));
     const f = { voz, t: comum, ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
     const k = chave(f);
     const ja = falas.get(k);
@@ -74,17 +87,21 @@ export function falar(d) {
     }
   }
   for (const x of d.contrastes) x.itens.forEach((i, j) => { i.a = poe(`contrastes ${x.nivel}`, "c:" + x.id, escolhe(todas, x.id + j), completar(i.f, i.o[i.c]), VELOCIDADE[x.nivel], i.le); });
-  for (const k of ["transformar", "corrigir", "natural"]) for (const x of d.sistema[k]) x.a = poe("sistema", null, escolhe(todas, x.id), k === "natural" ? x[x.c] : x.r[0], VELOCIDADE[x.nivel], x.le);
+  for (const k of ["transformar", "corrigir", "natural"]) for (const x of d.sistema[k]) x[k === "natural" ? "som" : "a"] = poe("sistema", null, escolhe(todas, x.id), k === "natural" ? x[x.c] : x.r[0], VELOCIDADE[x.nivel], x.le);
   for (const x of d.perguntas) { const q = escolhe(todas, x.id), r = todas.filter((v) => v !== q); x.a = poe("perguntas", "p:" + x.id, q, x.t, VELOCIDADE[x.nivel], x.le); x.am = poe("perguntas", "p:" + x.id, escolhe(r.length ? r : todas, x.id + "m"), x.modelo, VELOCIDADE[x.nivel], x.le_modelo); }
   for (const x of d.ditado) x.a = poe(`ditado ${x.nivel}`, null, escolhe(todas, x.id), x.t, VELOCIDADE[x.nivel], x.le);
   for (const p of d.proprios) {
     if (p.motor === "pares") p.vozes = (p.vozes ?? todas).filter((v) => vozes[v]);
     for (const x of p.itens) {
+      item = x;
       const v = escolhe(todas, p.ex + x.id), rap = VELOCIDADE[x.nivel];
       if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = (x.vozes ?? p.vozes).filter((z) => vozes[z]).map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
       const motor = x.motor ?? p.motor;
       const f = motor === "lacunas" ? x.f.replace(/[[\]]/g, "") : motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
       x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
+      // o kana sozinho sai sempre na mesma voz; o kanji traz a frase inteira
+      if (motor === "escrita" && x.f) x.af = poe("proprios " + p.ex, null, v, x.f, rap);
+      else if (motor === "escrita") x.as = x.mostra ? poe("proprios " + p.ex, null, todas[0], x.mostra, 0.9) : poe("proprios " + p.ex, null, todas[0], x.sinal, 0.9, { letra: true });
       // montar aceita mais de uma ordem: cada resposta tem a sua gravação
       if (motor === "montar" && x.r.length > 1) x.ar = x.r.map((r, i) => (i ? poe("proprios " + p.ex, null, v, r, rap) : x.a));
       if (x.par?.f) x.par.a = poe("proprios " + p.ex, null, v, x.par.f, rap);
@@ -150,10 +167,10 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) 
   return out;
 }
 
-/** Cortes e leituras do japonês, calculados com o mesmo analisador da voz (leituras.py). */
-function leituras(textos) {
+/** Cortes e leituras do japonês (leituras.py): furigana para a tela e, com "--voz", a leitura para a voz. */
+function analisador(textos, ...modo) {
   const py = join(RAIZ, ".ferramentas", "kokoro", "Scripts", "python.exe");
-  const r = spawnSync(existsSync(py) ? py : "python3", ["-I", join(RAIZ, "conteudo", "ferramentas", "leituras.py")], { input: JSON.stringify(textos), encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
+  const r = spawnSync(existsSync(py) ? py : "python3", ["-I", join(RAIZ, "conteudo", "ferramentas", "leituras.py"), ...modo], { input: JSON.stringify(textos), encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
   if (r.status !== 0) throw new Error("leituras.py: " + (r.stderr || r.error?.message));
   return JSON.parse(r.stdout);
 }
@@ -216,7 +233,14 @@ export function conteudoDoPacote(lingua, d) {
   const passa = (v, k) => (Array.isArray(v) ? v.map((x) => passa(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, c.startsWith("_") || c === "pt" ? x : passa(x, c)])) : tipografia(lingua, k === "t" || k === "f" ? aspas(lingua, v) : v));
   if (ASPAS[lingua]) for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
   // as falas põem a chave do áudio em cada item: antes da cópia, senão o item vai mudo para o pacote
+  const PARTES = ["textos", "livres", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "capacidades", "proprios"], escrito = structuredClone(Object.fromEntries(PARTES.map((k) => [k, d[k]])));
   const falas = falar(d);
+  // nada do que se escreveu pode sair trocado: a chave da voz já apagou a frase "a" de "Qual soa mais natural?"
+  const confere = (antes, depois, onde) => {
+    if (typeof antes === "string") { if (antes !== depois) throw new Error(`${lingua} ${onde}: "${antes}" virou "${depois}"`); }
+    else if (antes && typeof antes === "object") for (const [k, v] of Object.entries(antes)) if (k !== "vozes") confere(v, depois?.[k], `${onde}.${v?.id ?? k}`);
+  };
+  confere(escrito, d, "");
   const limpo = (x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => !k.startsWith("_") && !["nomes_", "le", "lugar"].includes(k) && v !== undefined));
   const quantas = (x) => palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length;
   return {
@@ -299,11 +323,13 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   } else if (!parcial) throw new Error(`faltam os dados: rode lingua.mjs ${lingua} frases dicionario`);
   if (lingua === "ja") {
     const ts = new Set();
-    const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v.replace(/[[\]]/g, "")); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
+    const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id", "corte", "k", "le", "som", "leituras", "confunde", "tracos", "tempos", "grupo", "sinal", "mostra", "a", "as", "af"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v.replace(/[[\]]/g, "")); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
     // o verso do cartão mostra a frase completa, que não está escrita em lugar nenhum
     const completa = (v) => { if (v && typeof v === "object") { if (typeof v.f === "string" && v.f.includes("___") && v.o?.[v.c] !== undefined) ts.add(completar(v.f, v.o[v.c])); for (const x of Object.values(v)) completa(x); } };
     for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) { cata(d[k], k); completa(d[k]); }
-    grava("base", "leituras", json(leituras([...ts])));
+    // e as frases de exemplo, que chegam sem corte nenhum
+    for (const l of readFileSync(join(dados, "frases.tsv"), "utf8").split("\n")) if (l) ts.add(l.split("\t")[0]);
+    grava("base", "leituras", json(analisador([...ts])));
   }
   if (falas.length) grava("base", "falas", json(indice));
 

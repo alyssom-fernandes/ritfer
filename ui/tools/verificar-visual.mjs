@@ -274,7 +274,7 @@ async function grupo([w, h], telas) {
     } catch (e) {
       ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160));
       // onde a página estava: sem isto, uma falha rara no GitHub não deixa pista
-      console.log("   no ar:", pedidosNoAr(p));
+      console.log("   no ar:", pedidosNoAr(p), "| na tela:", await p.evaluate(() => document.querySelector("main h1, .v-ex h1, h1")?.innerText ?? "nada").catch(() => "página fechada"));
       console.log("   estava em:", p.url(), "|", await p.evaluate(() => (document.querySelector("dialog[open]") ?? document.body).innerText.replace(/\s+/g, " ").slice(0, 220)).catch((x) => String(x).slice(0, 120)));
       if (process.env.RITFER_FOTOS) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `ERRO-${w}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
     }

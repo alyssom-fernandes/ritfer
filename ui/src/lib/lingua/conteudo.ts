@@ -28,7 +28,7 @@ export interface NoSituacao { t: string; pt: string; a?: string; opcoes?: { t: s
 export interface Situacao { id: string; nivel: Nivel; capacidade: string; titulo: string; papel: string; inicio: string; nos: Record<string, NoSituacao> }
 export interface Transformar { k?: string; id: string; nivel: Nivel; f: string; pede: string; r: string[]; padrao: string; a?: string }
 export interface Corrigir { k?: string; id: string; nivel: Nivel; f: string; r: string[]; padrao: string; e: string; a?: string }
-export interface Natural { k?: string; id: string; nivel: Nivel; a: string; b: string; c: "a" | "b"; e: string }
+export interface Natural { k?: string; id: string; nivel: Nivel; /** as duas frases */ a: string; b: string; c: "a" | "b"; e: string; /** a gravação da certa */ som?: string }
 export interface Pergunta { id: string; nivel: Nivel; capacidade: string; t: string; pt: string; ajuda: string; modelo: string; a?: string; am?: string }
 export interface FraseDitado { id: string; nivel: Nivel; t: string; pt: string; fonte: string; ids?: number[]; autores?: string[]; a?: string }
 export type Passo = { tipo: "dialogo" | "contraste" | "situacao" | "fala" | "texto"; id: string } | { tipo: "proprio"; ex: string; tags?: string[] };
