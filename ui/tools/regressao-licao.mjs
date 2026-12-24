@@ -57,13 +57,15 @@ for (const [w, h] of LARGURAS) {
   const licaoDaTela = async () => { await p.waitForSelector(".inteira"); const t = await p.locator(".inteira").innerText(); return /lição/i.test(t) ? "" : `o Hoje mostra "${t.slice(0, 60)}"`; };
   const grande = () => p.locator(".v-ex .pe .v-grande:visible").last();
   /** o que não cabe: a página larga, o botão fora da tela, a mesa que rola */
-  const medir = (rola) => p.evaluate((rola) => {
+  // o que se mede é o quadro pintado: a frase cede entre o botão que nasce e a pintura, e no meio disso a página ainda passa da tela
+  const pintado = () => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 0)))));
+  const medir = async (rola) => { await pintado(); return p.evaluate((rola) => {
     const d = document.documentElement, o = [];
     if (d.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${d.scrollWidth}`);
     if (!rola && d.scrollHeight > innerHeight + 1) o.push(`a tela rola: ${d.scrollHeight} em ${innerHeight} (${[".cab", ".trilho", ".mesa", ".cartao", ".lado.frente > *", ".v-montada", ".pe", ".depois"].map((s) => { const e = document.querySelector(`.v-ex ${s}`); return e ? `${s} ${Math.round(e.getBoundingClientRect().top)}+${Math.round(e.getBoundingClientRect().height)}` : ""; }).filter(Boolean).join(", ")})`);
     for (const b of document.querySelectorAll(".v-ex button")) { const r = b.getBoundingClientRect(); if (!r.width || b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue; if (r.right > document.documentElement.clientWidth + 1 || r.left < -1) o.push(`fora da tela "${b.textContent.trim().slice(0, 24)}"`); if (!rola && b.matches(".v-grande") && r.bottom > innerHeight + 1) o.push(`botão abaixo da tela "${b.textContent.trim().slice(0, 24)}"`); }
     return o;
-  }, rola);
+  }, rola); };
 
   /** Faz o passo de agora. Devolve o que achou de errado na tela. */
   async function passo({ certo = true, foto = "", ficar = false } = {}) {

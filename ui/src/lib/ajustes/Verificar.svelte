@@ -142,7 +142,7 @@
 </section>
 
 {#snippet quais(lista: string[])}
-  <details><summary>Ver quais</summary><ul>{#each lista.slice(0, 200) as x, i (i)}<li>{x}</li>{/each}</ul></details>
+  <details><summary>Ver quais</summary><ul>{#each lista.slice(0, 1000) as x, i (i)}<li>{x}</li>{/each}{#if lista.length > 1000}<li>e mais {n.format(lista.length - 1000)}</li>{/if}</ul></details>
 {/snippet}
 
 <style>

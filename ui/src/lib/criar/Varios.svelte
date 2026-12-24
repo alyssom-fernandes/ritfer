@@ -122,6 +122,16 @@
     if (texto.trim() || t.trim().length < 25) return;
     e.preventDefault(); receber(t, "Texto colado");
   }
+  /** quem acabou de escolher "Vários" cola direto, sem clicar no campo antes */
+  function colouFora(e: ClipboardEvent) {
+    const alvo = e.target as HTMLElement | null;
+    if (!aberta || !area || e.defaultPrevented || alvo?.closest("input, textarea, select, [contenteditable]")) return;
+    colouNaArea(e);
+    if (e.defaultPrevented) return;
+    const t = e.clipboardData?.getData("text/plain") ?? "";
+    if (!t) return;
+    e.preventDefault(); area.focus(); document.execCommand("insertText", false, t);
+  }
   const mudarTabela = (m: Partial<Tabela>) => { if (!tabela) return; const r = propor(texto, { ...tabela, ...m, ...(m.cabecalho === false ? { juntas: [] } : {}) }); tabela = r.tabela; itens = r.propostas.map(emItem); };
   const pronto = () => { clearTimeout(relogio); if (!texto.trim()) return; const eraVazia = !origem; tirar(texto); origem ||= "Texto escrito"; editando = false; if (eraVazia) lado = itens.length ? "cartoes" : "texto"; };
 
@@ -279,6 +289,8 @@
   // a tela muda de forma: o foco da lista não fica num cartão que saiu
   $effect(() => { const l = itens; untrack(() => { if (foco !== null && !l.some((i) => i.id === foco)) foco = null; }); });
 </script>
+
+<svelte:window onpaste={colouFora} />
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="varios" class:vazia ondragover={(e) => e.preventDefault()} ondrop={soltar}>

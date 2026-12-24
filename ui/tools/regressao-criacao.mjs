@@ -392,6 +392,11 @@ try {
     const pintado = () => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
     const verTexto = async () => { if (w < 1100) await p.click(".lados button:has-text('Texto')"); await p.waitForSelector(".fonte"); await pintado(); };
     const verCartoes = async () => { if (w < 1100) await p.click(".lados button:has-text('Cartões')"); };
+    await item("vários: colar logo depois de escolher a aba já vale, sem clicar no campo", async () => {
+      await varios(); await p.click("#aba-varios"); await espera(150);
+      await colar("#aba-varios", `Remo ${m}: barco sem vela\nQuilha ${m}: base do casco`); await espera(500);
+      return igual(await p.locator(PROPOSTO).count(), 2, "propostos");
+    });
     await item("vários: a tabela colada perde o título, troca de coluna e se cria com um desfazer", async () => {
       await varios(`Órgão\tFunção\nSenado ${m}\tJulga o Presidente\nCâmara ${m}\tAutoriza o processo`);
       const n = igual(await p.locator(PROPOSTO).count(), 2, "propostos"); if (n) return n;

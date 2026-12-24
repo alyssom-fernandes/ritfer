@@ -143,6 +143,17 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await desfazer();
     return igual(await quantos(`tag:${palavra}`), 0, "com a etiqueta depois de desfazer");
   });
+  await item("mover só pelo teclado: o foco nasce no primeiro destino, a letra pula e Enter move", async () => {
+    await buscar(palavra); await escolherCartoes(p, 0); await agirNosCartoes(p, "Mover"); await p.waitForSelector("dialog .v-linhas button"); await espera(150);
+    const nomes = (await p.locator("dialog .v-linhas button span").allInnerTexts()).map((x) => x.trim()), emFoco = () => p.evaluate(() => document.activeElement?.querySelector("span")?.textContent?.trim() ?? document.activeElement?.tagName);
+    const f = igual(await emFoco(), nomes[0], "o foco ao abrir"); if (f) return f;
+    await p.keyboard.press("End"); const u = igual(await emFoco(), nomes.at(-1), "End"); if (u) return u;
+    await p.keyboard.press("Home"); const letra = nomes.at(-1)[0].toLowerCase(); await p.keyboard.press(letra);
+    if ((await emFoco())[0].toLowerCase() !== letra) return `a letra ${letra} levou a ${await emFoco()}`;
+    const antes = await quantos(`deck:"${DA}"`), destino = await emFoco(); await p.keyboard.press("Enter"); await espera(900);
+    if (destino !== DA && antes - await quantos(`deck:"${DA}"`) !== 1) return `Enter não moveu para ${destino}`;
+    if (destino !== DA) await desfazer();
+  });
   await item("mover para um baralho novo e desfazer", async () => {
     await buscar(palavra);
     await escolherCartoes(p, 0); await agirNosCartoes(p, "Mover"); await p.fill("dialog input", DB); await p.click("dialog .rodape button"); await espera(900);

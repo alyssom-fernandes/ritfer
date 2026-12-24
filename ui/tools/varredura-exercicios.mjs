@@ -5,9 +5,10 @@
 // O último argumento divide a lista em partes, para rodar uma de cada vez.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { motor, pagina } from "./motor.mjs";
 
 const [URL0 = "http://127.0.0.1:8788", QUAIS = "", PARTE = "1/1"] = process.argv.slice(2);
@@ -16,7 +17,21 @@ const todas = await (await fetch(`${URL0}/pacotes/linguas.json`)).json();
 const linguas = todas.filter((x) => !QUAIS || QUAIS.split(",").includes(x.lingua));
 let ruins = 0, abertos = 0;
 
+/** as frases do próprio pacote que falam de inglês ("O senhor fala inglês?"): são da língua, não um texto da interface */
+const liso = (t) => t.replace(/\s+/g, " ").trim();
+function frasesSobreIngles(lingua) {
+  const pasta = new URL(`../public/pacotes/${lingua}/`, import.meta.url), achadas = new Set();
+  const olhar = (v) => { if (typeof v === "string") { if (/\bingl(ê|e)s/i.test(v)) achadas.add(liso(v)); } else if (v && typeof v === "object") Object.values(v).forEach(olhar); };
+  for (const f of readdirSync(pasta)) {
+    if (!/^(frases|pratica|textos)-/.test(f)) continue;
+    const t = gunzipSync(readFileSync(new URL(f, pasta))).toString("utf8");
+    if (/^[[{]/.test(t)) olhar(JSON.parse(t)); else for (const linha of t.split("\n")) if (/ingl(ê|e)s/i.test(linha)) linha.split("\t").forEach(olhar);
+  }
+  return [...achadas].sort((a, b) => b.length - a.length);
+}
+
 for (const l of linguas) {
+  const doConteudo = l.lingua === "en" ? [] : frasesSobreIngles(l.lingua);
   const perfil = mkdtempSync(join(tmpdir(), "ritfer-varre-"));
   const ctx = await motor.launchPersistentContext(perfil, { semLingua: true, ...pagina(390, 844) });
   try {
@@ -69,7 +84,8 @@ for (const l of linguas) {
       for (const t of [t1, t2]) {
         if (t.trim().length < 25) falhas.push("tela vazia");
         const m = t.match(/undefined|\[object|\bNaN\b|\bnull\b/); if (m) falhas.push(`texto quebrado: ${m[0]}`);
-        if (l.lingua !== "en" && /\bingl(ê|e)s(a|es)?\b/i.test(t)) falhas.push(`fala em inglês: ${t.match(/.{0,30}\bingl(?:ê|e)s.{0,20}/i)[0]}`);
+        const daTela = doConteudo.reduce((x, f) => x.replaceAll(f, ""), liso(t));
+        if (l.lingua !== "en" && /\bingl(ê|e)s(a|es)?\b/i.test(daTela)) falhas.push(`fala em inglês: ${daTela.match(/.{0,30}\bingl(?:ê|e)s.{0,20}/i)[0]}`);
       }
       if (sons[1].length) falhas.push(`voz do sistema: ${sons[1][0]}`);
       if (/^Ouvir/.test(grupo) && !sons[0].length) falhas.push("nada tocou");

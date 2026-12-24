@@ -88,8 +88,11 @@
     r.observe(document.body);
     // e o rodapé que cresce (os botões de depois de gravar) também: o corpo tem a altura da tela e não acusa
     for (const irmao of el.parentElement?.children ?? []) if (irmao !== el) r.observe(irmao);
+    // um aviso que entra acima da mesa com o cartão já no menor tamanho não muda a altura de nada disto
+    const fora = new MutationObserver((l) => { if (l.some((m) => !el.contains(m.target))) requestAnimationFrame(ceder); });
+    const tela = el.closest(".v-ex"); if (tela) fora.observe(tela, { childList: true, subtree: true });
     void document.fonts?.ready.then(ajustar);
-    return { destroy() { o.disconnect(); r.disconnect(); } };
+    return { destroy() { o.disconnect(); r.disconnect(); fora.disconnect(); } };
   }
 
   let botao = $state<HTMLButtonElement>();
