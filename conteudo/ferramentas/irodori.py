@@ -1,0 +1,73 @@
+"""Ritfer: vozes japonesas da Irodori-TTS v5 (código e pesos MIT; a ficha pede para não imitar ninguém).
+
+As vozes não copiam pessoa: cada uma nasce de uma descrição (VOZES) e de uma semente. O modelo grande desenha uma amostra
+de meio minuto, que fica guardada, e o rápido (quatro passos) fala tudo com ela:
+  python irodori.py PASTA aoi#1 aoi#2 ...    desenha as amostras em PASTA/<nome>-<semente>.wav
+  falar("aoi#1", texto, velocidade, semente)
+A leitura do kanji é do modelo, e às vezes sai outra: falar.py confere os sons e, se preciso, manda a palavra em kana.
+O código é instalado do repositório oficial, no commit de REPOSITORIO (vozes.yml, audio.yml).
+
+Copyright (C) 2026 Alyssom Fernandes
+Licença: GNU AGPL-3.0-or-later
+"""
+import os
+import sys
+
+import numpy as np
+
+REPOSITORIO = "https://github.com/Aratako/Irodori-TTS@92a16b7d851bcf9492ffe49131cc96b31a35c729"
+DESENHA, FALA = "Aratako/Irodori-TTS-v5-Small", "Aratako/Irodori-TTS-v5-Small-MF"
+SOM = "Aratako/Semantic-DACVAE-Japanese-32dim-Fast-Decoder"
+AMOSTRAS = os.environ.get("RITFER_AMOSTRAS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ja", "vozes"))
+VOZES = {
+    "aoi": "明るく澄んだ響きを持つ、やや高めの若い女性の声。濁りのない、なめらかでクリアな質感。",
+    "haruka": "落ち着いた中音域の大人の女性の声。温かみのある響きで、なめらかで聞き取りやすい質感。",
+    "sota": "明るく若々しい、中音域の若い男性の声。よく通る響きで、なめらかでクリアな質感。",
+    "kenji": "低めの音域を持つ大人の男性の声。温かみのある落ち着いた響きで、なめらかで聞き取りやすい質感。",
+}
+ESTILO = "はっきりした発音で、自然な抑揚をつけて、落ち着いた中くらいの速さで話す。"
+AMOSTRA = ("今日は、日本の町を歩きながら、よく使う言葉を一緒に練習しましょう。駅の近くには、小さなパン屋さんと、古い本屋さんがあります。"
+           "朝の空気は少し冷たいですが、歩いていると、だんだん体が温かくなってきます。次の角を右に曲がると、大きな公園が見えますよ。"
+           "ゆっくりで大丈夫ですから、声に出して言ってみてください。")
+_motor = {}
+
+
+def motor(qual):
+    if qual not in _motor:
+        import torch
+        from irodori_tts.inference_runtime import InferenceRuntime, RuntimeKey, download_hf_checkpoint
+        torch.set_num_threads(os.cpu_count() or 4)
+        _motor[qual] = InferenceRuntime.from_key(RuntimeKey(checkpoint=download_hf_checkpoint(qual), model_device="cpu", codec_repo=SOM, codec_device="cpu"))
+    return _motor[qual]
+
+
+def pedir(qual, texto, **resto):
+    from irodori_tts.inference_runtime import SamplingRequest
+    r = motor(qual).synthesize(SamplingRequest(text=texto, style_caption=ESTILO, **resto))
+    return r.audio.detach().cpu().float().numpy().reshape(-1), int(r.sample_rate)
+
+
+def arquivo(voz):
+    nome, _, semente = voz.partition("#")
+    return os.path.join(AMOSTRAS, f"{nome}-{semente or 1}.wav")
+
+
+def desenhar(voz):
+    import soundfile as sf
+    nome, _, semente = voz.partition("#")
+    a, taxa = pedir(DESENHA, "[calm, clear]" + AMOSTRA, voice_caption=VOZES[nome], seed=int(semente or 1), t_schedule_mode="nonuniform")
+    os.makedirs(AMOSTRAS, exist_ok=True)
+    sf.write(arquivo(voz), np.clip(a, -1, 1), taxa)
+    return len(a) / taxa
+
+
+def falar(voz, texto, velocidade=1.0, semente=1):
+    return pedir(FALA, texto, ref_wavs=[arquivo(voz)], duration_scale=1.0 / velocidade, seed=int(semente))
+
+
+if __name__ == "__main__":
+    import time
+    AMOSTRAS = sys.argv[1]
+    for v in sys.argv[2:]:
+        t = time.time()
+        print(f"{v}: {desenhar(v):.1f} s de voz em {time.time() - t:.0f} s", flush=True)

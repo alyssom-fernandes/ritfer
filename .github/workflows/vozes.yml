@@ -23,7 +23,7 @@ jobs:
   banca:
     needs: plano
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +34,7 @@ jobs:
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
       RITFER_WHISPER: large-v3-turbo
       PYTHONUTF8: "1"
+      RITFER_AMOSTRAS: ${{ github.workspace }}/banca/amostras
       # o torch.hub pergunta à API do GitHub de quem é o repositório; sem a chave da execução, o limite por endereço acaba
       GITHUB_TOKEN: ${{ github.token }}
     steps:
@@ -45,11 +46,14 @@ jobs:
           cache-dependency-path: conteudo/ferramentas/falar-requisitos.txt
       - name: Bibliotecas e modelos
         run: |
-          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet -r conteudo/ferramentas/falar-requisitos.txt pocket-tts kokoro "misaki[en]" --extra-index-url https://download.pytorch.org/whl/cpu
           printf '%s\n' ${{ matrix.grupo.vozes }} | sed 's/@.*//; s/.*/{"voz": "&"}/' > lista.jsonl
+          bash conteudo/ferramentas/motores-voz.sh lista.jsonl
           bash conteudo/ferramentas/modelos-voz.sh "$RITFER_MODELOS" lista.jsonl | tail -n 2
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - name: Desenhar as vozes que nascem de uma descrição
+        run: |
+          d=$(printf '%s\n' ${{ matrix.grupo.vozes }} | sed -n 's/^irodori://p')
+          [ -z "$d" ] || python conteudo/ferramentas/irodori.py "$RITFER_AMOSTRAS" $d
       - name: Banca
         run: python conteudo/ferramentas/banca-vozes.py ${{ matrix.grupo.lingua }} banca ${{ matrix.grupo.vozes }}
       - uses: actions/upload-artifact@v4

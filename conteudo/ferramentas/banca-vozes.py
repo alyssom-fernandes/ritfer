@@ -1,6 +1,8 @@
 """Ritfer: banca de vozes. As mesmas frases na boca de várias vozes livres, medidas sem ouvido humano:
   - quanto o reconhecedor (Whisper) entende diferente do texto, nas curtas e nas compridas;
   - a naturalidade prevista (UTMOS, de 1 a 5) e a certeza de que a língua é aquela (sotaque forte a derruba);
+  - no japonês, os fonemas ouvidos contra a leitura em kana ("sons") e a entonação das palavras ("tom", de -1 a 1, e em
+    quantos grupos a voz cai na mora certa), que mudam o sentido (ouvir_ja.py);
   - "gente:de_de" é gente de verdade lendo (FLEURS, CC BY 4.0), a régua das outras.
 
   python conteudo/ferramentas/banca-vozes.py LINGUA SAIDA VOZ...
@@ -40,21 +42,30 @@ def gente(quais, n=40):
                 yield textos[nome][0], a, taxa
 
 
+def medir_ja(t, le, a, taxa):
+    import ouvir_ja
+    from kana_sons import diferenca, fonemas
+    le = le or falar.leitura(t)
+    p = ouvir_ja.quadros(a, taxa)
+    ouviu = ouvir_ja.fones(a, taxa, p)
+    return {"sons": round(diferenca(fonemas(le), ouviu), 3), "fones": " ".join(ouviu), **ouvir_ja.tom(t, a, taxa, p, le)}
+
+
 def main():
     lista, saida, *vozes = sys.argv[1:]
     lingua = lista[:2]
     import torch
     nota = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
     with open(f"conteudo/audio/banca-{lista}.jsonl", encoding="utf-8") as f:
-        frases = [json.loads(x)["t"] for x in f if x.strip()]
+        frases = [json.loads(x) for x in f if x.strip()]
     os.makedirs(saida, exist_ok=True)
     for voz in vozes:
         nome, linhas, t0 = re.sub(r"[^\w-]+", "_", voz), [], time.time()
 
         def falas():
-            for t in frases:
-                a, taxa = falar.sintetizar(voz, t, 1.0)
-                yield t, falar.aparar(np.asarray(a, dtype=np.float32), taxa), taxa
+            for x in frases:
+                a, taxa = falar.sintetizar(voz, x["t"], 1.0, le=x.get("le"))
+                yield x["t"], falar.aparar(np.asarray(a, dtype=np.float32), taxa), taxa
         try:
             seg = 0.0
             for i, (t, a, taxa) in enumerate(gente(voz[6:]) if voz.startswith("gente:") else falas()):
@@ -71,6 +82,10 @@ def main():
                     mos = float(nota(torch.from_numpy(x).unsqueeze(0), 16000))
                 linhas.append({"voz": voz, "t": t, "ouviu": ouviu, "erro": round(erro, 3),
                                "mos": round(mos, 3), "lingua": round(dict(todas).get(lingua, 0), 3), "ms": round(1000 * len(a) / taxa)})
+                if lingua == "ja":
+                    linhas[-1].update(medir_ja(t, next((x["le"] for x in frases if x["t"] == t), None), a, taxa))
+                if i % 12 == 11:
+                    print(f"  {voz}: {i + 1} em {time.time() - t0:.0f} s", flush=True)
                 if not voz.startswith("gente:"):
                     falar.gravar_mp3(a, taxa, os.path.join(saida, f"{nome}-{i:02d}.mp3"), 48)
         except Exception as e:  # uma voz que não abre não derruba a banca
@@ -82,6 +97,10 @@ def main():
             media = lambda l, c: sum(x[c] for x in l) / len(l)  # noqa: E731
             print(f"{voz}: nota {media(linhas, 'mos'):.2f} (curtas {media(curtas, 'mos'):.2f}); erro {media(linhas, 'erro'):.3f} (curtas {media(curtas, 'erro'):.3f}); "
                   f"mal entendidas {sum(x['erro'] > 0.12 for x in linhas)} de {len(linhas)}; língua {media(linhas, 'lingua'):.2f}; {time.time() - t0:.0f} s para {seg:.0f} s de fala", flush=True)
+            if lingua == "ja":
+                com = [x for x in linhas if x["grupos"]] or [{"ordem": 0, "grupos": 1, "quedas": 0}]
+                print(f"{voz}: sons errados {media(linhas, 'sons'):.3f} (curtas {media(curtas, 'sons'):.3f}), {sum(x['sons'] > 0.05 for x in linhas)} falas com mais de 5%; "
+                      f"tom {media(com, 'ordem'):.2f}; queda certa em {sum(x['quedas'] for x in com)} de {sum(x['grupos'] for x in com)} grupos", flush=True)
 
 
 if __name__ == "__main__":

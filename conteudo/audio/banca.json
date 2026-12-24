@@ -1,8 +1,9 @@
 [
-  {"nome":"de curtas solto","lingua":"de-curtas","vozes":"piper:de_DE-thorsten-high@solto piper:de_DE-karlsson-low@solto piper:de_DE-kerstin-low@solto piper:de_DE-ramona-low@solto"},
-  {"nome":"de curtas apoio","lingua":"de-curtas","vozes":"piper:de_DE-thorsten-high piper:de_DE-karlsson-low piper:de_DE-kerstin-low piper:de_DE-ramona-low"},
-  {"nome":"de curtas calmo","lingua":"de-curtas","vozes":"piper:de_DE-thorsten-high@calmo piper:de_DE-karlsson-low@calmo piper:de_DE-kerstin-low@calmo piper:de_DE-ramona-low@calmo"},
-  {"nome":"fr curtas solto","lingua":"fr-curtas","vozes":"piper:fr_FR-tom-medium@solto piper:fr_FR-upmc-medium#0@solto piper:fr_FR-upmc-medium#1@solto ff_siwis"},
-  {"nome":"fr curtas apoio","lingua":"fr-curtas","vozes":"piper:fr_FR-tom-medium piper:fr_FR-upmc-medium#0 piper:fr_FR-upmc-medium#1"},
-  {"nome":"fr curtas calmo","lingua":"fr-curtas","vozes":"piper:fr_FR-tom-medium@calmo piper:fr_FR-upmc-medium#0@calmo piper:fr_FR-upmc-medium#1@calmo"}
+  {"nome":"ja kokoro","lingua":"ja","vozes":"gente:ja_jp jf_alpha jm_kumo jf_gongitsune jf_tebukuro jf_nezumi"},
+  {"nome":"ja irodori aoi","lingua":"ja","vozes":"irodori:aoi#1 irodori:aoi#2 irodori:aoi#3"},
+  {"nome":"ja irodori haruka","lingua":"ja","vozes":"irodori:haruka#1 irodori:haruka#2 irodori:haruka#3"},
+  {"nome":"ja irodori sota","lingua":"ja","vozes":"irodori:sota#1 irodori:sota#2 irodori:sota#3"},
+  {"nome":"ja irodori kenji","lingua":"ja","vozes":"irodori:kenji#1 irodori:kenji#2 irodori:kenji#3"},
+  {"nome":"de curtas mulheres","lingua":"de-curtas","vozes":"pocket:german_24l#anna pocket:german_24l#alba pocket:german_24l#fantine pocket:german_24l#jane"},
+  {"nome":"de curtas homens","lingua":"de-curtas","vozes":"pocket:german_24l#paul pocket:german_24l#michael pocket:german_24l#charles pocket:german_24l#george piper:de_DE-thorsten-high"}
 ]

@@ -4,13 +4,15 @@
 #
 # Uso: python falar.py LISTA.jsonl SAIDA [parte/total]
 #   LISTA: uma fala por linha: {"k": chave, "voz": "ef_dora", "t": "texto", "v": 1.0, "kbps": 32, "le": "leitura"}
-#          (v, kbps e le são opcionais; "le" é o texto que a voz lê quando ele difere do que se mostra)
+#          (v, kbps e le são opcionais; "le" é o texto que a voz lê quando ele difere do que se mostra; no japonês, é a
+#          leitura em kana, palavra por palavra, que leituras.py escreve e que a conferência usa)
 #          "outras": ["voz", …] são as vozes a experimentar quando a primeira não acerta: só para palavra solta,
 #          porque numa conversa ou num texto a voz não pode trocar no meio
 #   SAIDA/<k>.mp3 e SAIDA/relatorio-<parte>.jsonl (o que o reconhecedor ouviu e a taxa de erro)
 # Vozes: Kokoro-82M (Apache-2.0) pelo nome; "ef_dora+if_sara" mistura os dois timbres em partes iguais e
 #        "ef_dora*0+if_sara" usa só o segundo, com a pronúncia da língua do primeiro ("*n" é o peso);
-#        "piper:<modelo>" usa um modelo do Piper na pasta de modelos ("#n" escolhe o falante).
+#        "piper:<modelo>" usa um modelo do Piper na pasta de modelos ("#n" escolhe o falante);
+#        "pocket:german_24l#anna" usa o Pocket TTS (Kyutai) e "irodori:aoi#2" uma voz japonesa desenhada (irodori.py).
 # Variáveis: RITFER_MODELOS (pasta com kokoro-v1.0.onnx, voices-v1.0.bin e os modelos do Piper),
 #            RITFER_OUVIR=0 desliga a conferência, RITFER_WHISPER (padrão "small"),
 #            RITFER_TENTATIVAS (padrão 3): quantas vezes refazer uma fala que o reconhecedor não entendeu.
@@ -34,7 +36,6 @@ LINGUA_DE = {"a": "en", "b": "en", "e": "es", "f": "fr", "j": "ja", "p": "pt"}
 
 _kokoro = None
 _piper = {}
-_ja = None
 
 
 def kokoro():
@@ -45,13 +46,14 @@ def kokoro():
     return _kokoro
 
 
-def fonemas_ja(texto):
-    global _ja
-    if _ja is None:
-        from misaki import ja
-        _ja = ja.JAG2P()
-    f = _ja(texto)
-    return f[0] if isinstance(f, tuple) else f
+def lingua_da_voz(voz):
+    if voz.startswith("piper:"):
+        return voz[6:8]
+    if voz.startswith("irodori:"):
+        return "ja"
+    if voz.startswith("pocket:"):
+        return {"german": "de", "french": "fr", "spanish": "es", "english": "en"}[re.match("[a-z]+", voz[7:])[0]]
+    return LINGUA_DE.get(voz[0], "en")
 
 
 def fonemas_espeak(texto, lingua):
@@ -77,8 +79,18 @@ def estilo(voz):
 _pocket = {}
 
 
+def esticar(a, taxa, velocidade):
+    """Mais devagar ou mais depressa sem mudar a altura da voz, para o motor que não tem esse ajuste."""
+    if abs(velocidade - 1) < 0.01:
+        return a
+    cru = ["-f", "f32le", "-ar", str(taxa), "-ac", "1"]
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", *cru, "-i", "-", "-filter:a", f"atempo={velocidade}", *cru, "-"],
+                       input=np.asarray(a, dtype=np.float32).tobytes(), stdout=subprocess.PIPE, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32)
+
+
 def pocket(voz, texto, velocidade):
-    """Pocket TTS (Kyutai, CC BY 4.0): "german_24l#juergen". Sorteia a cada vez; a velocidade vem da voz."""
+    """Pocket TTS (Kyutai, CC BY 4.0): "german_24l#anna". Sorteia a cada vez."""
     modelo, _, nome = voz.partition("#")
     if modelo not in _pocket:
         from pocket_tts import TTSModel
@@ -86,7 +98,8 @@ def pocket(voz, texto, velocidade):
     m, estados = _pocket[modelo]
     if nome not in estados:
         estados[nome] = m.get_state_for_audio_prompt(nome)
-    return m.generate_audio(estados[nome], texto).detach().cpu().numpy().reshape(-1), m.sample_rate
+    a = m.generate_audio(estados[nome], texto).detach().cpu().numpy().reshape(-1)
+    return esticar(a, m.sample_rate, velocidade), m.sample_rate
 
 
 _kikiri = {}
@@ -226,7 +239,38 @@ def enxuta(a, taxa, folga=0.03):
     return a
 
 
-def sintetizar(voz, texto, velocidade, jeito=""):
+# ------------------------------------------------------------------ japonês
+def leitura(texto):
+    from leituras import pronuncia
+    return pronuncia(texto)
+
+
+def conferir_ja(a, taxa, le):
+    """O que se ouviu, fonema por fonema, e quanto difere da leitura pedida (de 0 a 1)."""
+    from kana_sons import diferenca, fonemas
+    from ouvir_ja import fones
+    ouviu = fones(a, taxa)
+    return diferenca(fonemas(le), ouviu), " ".join(ouviu)
+
+
+def dentro(parte, todo):
+    return any(todo[i:i + len(parte)] == parte for i in range(len(todo) - len(parte) + 1))
+
+
+def com_kana(texto, le, ouviu=None):
+    """O texto com kana no lugar dos kanji que a voz leu de outro jeito (ou de todos, sem `ouviu`): a Irodori lê o kanji
+    sozinha, e às vezes lê outra palavra. A leitura escrita à mão (telefone, número de quarto) manda no texto inteiro."""
+    from kana_sons import fonemas
+    from leituras import RE_KANJI, chata, cortar, pronuncia
+    if chata(pronuncia(texto)) != chata(le):
+        solta = {"わ": "は", "え": "へ", "お": "を"}
+        return "".join(solta.get(x, x) if i else x for i, x in enumerate(le.split()))
+    falhou = lambda pr: ouviu is None or not dentro(fonemas("".join(pr)), ouviu.split())  # noqa: E731
+    return "".join(lido if lido and RE_KANJI.search(s) and falhou(pr) else s for s, lido, _, _, pr in cortar(texto))
+
+
+def sintetizar(voz, texto, velocidade, jeito="", le=None, vez=0):
+    """`le` é a leitura em kana, para o japonês; `vez` muda o sorteio das vozes que sorteiam."""
     # "piper:de_DE-kerstin-low@solto" pede um jeito pelo nome da voz: é como a banca compara os jeitos
     voz, _, pedido = voz.partition("@")
     if voz.startswith("piper:"):
@@ -235,8 +279,12 @@ def sintetizar(voz, texto, velocidade, jeito=""):
         return pocket(voz[7:], texto, velocidade)
     if voz.startswith("kikiri:"):
         return kikiri(voz[7:], texto, velocidade)
+    if voz.startswith("irodori:"):
+        import irodori
+        return irodori.falar(voz[8:], texto, velocidade, vez + 1)
     if voz.startswith("j"):
-        return kokoro().create(fonemas_ja(texto), voice=estilo(voz), speed=velocidade, is_phonemes=True)
+        from kana_sons import sons as sinais
+        return kokoro().create(sinais(le or leitura(texto)), voice=estilo(voz), speed=velocidade, is_phonemes=True)
     return kokoro().create(fonemas_espeak(texto, KOKORO_LINGUA[voz[0]]), voice=estilo(voz), speed=velocidade, is_phonemes=True)
 
 
@@ -459,21 +507,32 @@ def main():
             destino = os.path.join(saida, x["k"] + ".mp3")
             if os.path.exists(destino):
                 continue
-            lingua = x.get("l") or (x["voz"][6:8] if x["voz"].startswith("piper:") else LINGUA_DE.get(x["voz"][0], "en"))
+            lingua = x.get("l") or lingua_da_voz(x["voz"])
             base, melhor = float(x.get("v", 1.0)), None
-            jeitos = [(x["voz"], f) for f in FATORES[:tentativas]] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
+            # quem sorteia já sai diferente a cada vez; os outros mudam com a velocidade
+            fatores = [1.0] * tentativas if x["voz"].startswith(("pocket:", "irodori:")) else FATORES[:tentativas]
+            jeitos = [(x["voz"], f) for f in fatores] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
+            le = (x.get("le") or leitura(x["t"])) if lingua == "ja" else None
+            dito = x["t"] if lingua == "ja" else x.get("le") or x["t"]
             for tentativa, (voz, fator) in enumerate(jeitos):
                 t = time.time()
-                a, taxa = sintetizar(voz, x.get("le") or x["t"], base * fator)
+                if voz.startswith("irodori:") and tentativa and melhor:
+                    # primeiro só as palavras que saíram trocadas; na última vez, a frase toda em kana
+                    dito = com_kana(x["t"], le, melhor[1] if tentativa < tentativas - 1 else None)
+                a, taxa = sintetizar(voz, dito, base * fator, le=le, vez=tentativa)
                 a = aparar(np.asarray(a, dtype=np.float32), taxa)
                 seg_voz += time.time() - t
                 erro, ouviu = 0.0, None
-                if conferir:
+                if conferir and lingua == "ja":
+                    t = time.time()
+                    erro, ouviu = conferir_ja(a, taxa, le)
+                    seg_ouvir += time.time() - t
+                elif conferir:
                     t = time.time()
                     ouviu = ouvir(a, taxa, lingua)
                     seg_ouvir += time.time() - t
                     erro = quanto_errou(x["t"], ouviu, lingua)
-                    if erro > 0.12 and len(normal(x["t"], lingua)) <= (6 if lingua == "ja" else 12) and lingua in APOIO:
+                    if erro > 0.12 and len(normal(x["t"], lingua)) <= 12 and lingua in APOIO:
                         com, outra = ouvir_curta(a, taxa, lingua, voz, x["t"])
                         if com < erro:
                             erro, ouviu = com, outra
