@@ -27,17 +27,21 @@ TROCAS = {
     "今日中": "きょうじゅう", "明日中": "あしたじゅう", "一日中": "いちにちじゅう", "中学校": "ちゅうがっこう", "階": "かい", "枚": "まい", "箱": "はこ", "米": "こめ", "歳": "さい", "通": "つう", "扇風機": "せんぷうき", "洗濯物": "せんたくもの", "洗面所": "せんめんじょ",
     "停留所": "ていりゅうじょ", "休憩所": "きゅうけいじょ", "御社": "おんしゃ", "川沿い": "かわぞい", "鶏肉": "とりにく", "豚汁": "とんじる", "餃子": "ぎょうざ", "一滴": "いってき", "一行": "いちぎょう", "月末": "げつまつ",
     "大通": "おおどおり", "大船": "おおふな", "三線": "さんしん", "奈良漬": "ならづけ", "雪吊り": "ゆきづり", "九十歳": "きゅうじゅっさい",
-    # nomes de gente dos textos, como o autor os lê
+    "側": "がわ", "札": "ふだ", "お札": "おさつ", "角": "かど", "販売所": "はんばいじょ", "数": "かず", "半身揚げ": "はんみあげ", "何対何": "なんたいなん", "一部屋": "ひとへや", "何匹": "なんびき", "何時ごろ": "なんじごろ", "何時頃": "なんじごろ",
+    "町中": "まちじゅう", "小倉トースト": "おぐらとーすと", "烏丸通": "からすまどおり",
+    # nomes de gente e de lugar dos textos, como o autor os lê
+    "真理": "まり", "颯太": "そうた", "信夫": "のぶお", "伸子": "のぶこ", "武": "たけし", "純一": "じゅんいち", "潤": "じゅん", "透": "とおる", "航": "わたる", "陽子": "ようこ", "孝": "たかし", "満": "みのる",
+    "樹": "いつき", "西田": "にしだ", "高山": "たかやま",
     "文雄": "ふみお", "麻里": "まり", "綾": "あや", "梓": "あずさ", "楓": "かえで", "浩": "ひろし", "宏": "ひろし", "大谷": "おおたに", "有紀": "ゆき", "勝": "まさる", "朱里": "あかり", "彩": "あや",
 }
 # as que se flexionam: a leitura do analisador trocada no radical (丸い não é まりい, nem 言う é ゆう)
-RADICAIS = {"丸い": ("まり", "まる"), "言う": ("ゆ", "い"), "辛い": ("つら", "から"), "汚す": ("けが", "よご"), "描く": ("えが", "か"), "描ける": ("えが", "か")}
+RADICAIS = {"丸い": ("まり", "まる"), "言う": ("ゆ", "い"), "辛い": ("つら", "から"), "汚す": ("けが", "よご"), "描く": ("えが", "か"), "描ける": ("えが", "か"), "塗れる": ("まみ", "ぬ"), "抱く": ("いだ", "だ")}
 # 中 depois do nome: o lugar ou o tempo inteiro (世界中 せかいじゅう); no resto, durante (仕事中 しごとちゅう)
 JUU = {"世界", "一日", "1日", "一年", "1年", "一晩", "日本", "町", "街", "家", "国", "今日", "明日", "今年", "体", "部屋", "県", "市", "村", "島", "学校", "店", "会場", "顔", "年"}
 # 人 depois do nome: a pessoa que faz aquilo (案内人 あんないにん); no resto, a gente de um lugar ou de um jeito (ブラジル人 じん)
 NIN = {"案内", "管理", "世話", "保証", "料理", "通行", "見物", "弁護", "使用", "配達", "代理", "差出", "受取", "同居", "支配", "相談", "怪我", "苦労"}
 # 何 antes destas é なに; antes das outras (で, と, の, です) é なん
-NANI = ("を", "が", "も", "に", "へ", "から", "まで", "より", "か")
+NANI = ("を", "が", "も", "に", "へ", "から", "まで", "より", "か", "新聞", "色", "語", "県", "料理", "味", "線")
 
 
 LADOS = "駅海山川北南東西右左上下前奥町店橋島港森空窓門"
@@ -48,7 +52,33 @@ def sufixo(s, le, antes):
         return "じゅう" if antes in JUU else "ちゅう"
     if s == "人":
         return "にん" if antes in NIN else "じん"
+    if s == "味":
+        return "み" if antes in ("真剣", "人間", "新鮮", "現実") else "あじ"
     return {"後": "ご", "行き": "ゆき"}.get(s, le)
+
+
+def pelo_lugar(s, le, p1, base, frase, ini):
+    """O que só o resto da frase decide: 窓が開く あく e 本を開く ひらく, 道を通って とおって e 学校に通って かよって."""
+    antes, depois = re.split("[。、？！「」]", frase[:ini])[-1], frase[ini + len(s):]
+    if base == "開く" and le.startswith("ひら") and "を" not in antes and not depois.startswith("れ"):
+        return "あ" + le[2:]
+    if s.startswith("通っ") and le[:2] in ("かよ", "とお"):
+        return ("かよ" if antes.endswith("に") or antes.endswith("へ") else "とお") + le[2:]
+    if s.startswith("行っ") and le.startswith("おこな") and "を" not in antes:
+        return "い" + le[3:]
+    if s == "間" and p1 != "接尾辞":
+        return "ま" if re.match("を(?:置|あけ|空)|が(?:悪|持)", depois) else "あいだ" if re.search("[のるたい]$", antes) else le
+    if s == "後" and antes.endswith("その"):
+        return "ご" if re.match("[、。のは]", depois) else "あと"
+    if s == "角" and antes.endswith("鹿の"):
+        return "つの"
+    if s == "額" and (frase == s or re.match("に(?!入れ|飾)|の(?:汗|傷|しわ)|を(?:拭|ふ|ぶつ)|が(?:広|熱)", depois)):
+        return "ひたい"
+    if s == "月" and re.match(N + "(?:円|回)", depois) and not re.search("[0-9０-９一二三四五六七八九十何毎今来先]$", antes):
+        return "つき"
+    if s == "通" and p1 in ("名詞", "接尾辞") and re.search(f"[{KANJI}]$", antes) and not re.search(N + "$|何$", antes):
+        return "どおり"
+    return None
 KANJI = r"\u3400-\u9fff\uf900-\ufaff々〆ヵヶ"
 RE_KANJI = re.compile(f"[{KANJI}0-9０-９]")
 NUM = {"0": "", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご", "6": "ろく", "7": "なな", "8": "はち", "9": "きゅう"}
@@ -162,6 +192,10 @@ INICIAIS = ("でも", "では", "じゃあ", "ですが", "だけど")
 
 
 def analisar(frase):
+    # a lacuna de um exercício separa duas frases para o analisador
+    if "___" in frase:
+        lados = re.split("(_{3,})", frase)
+        return "|".join(p if p[0] == "_" else analisar(p) for p in lados if p)
     # 1. números com contador têm leitura própria e formam uma palavra só
     fixos = {}
     for m in RE_CONT.finditer(frase):
@@ -178,7 +212,14 @@ def analisar(frase):
         if le:
             fixos[m.start()] = (m.end(), le)
     itens, pos = [], 0
-    for w in tagger(frase):
+    # 3日休みたい: o analisador junta 日休; o contador acaba onde a conta diz (三日月 é uma palavra só e fica)
+    cortes, cru = [], [(w.surface) for w in tagger(frase)]
+    onde = 0
+    for x in cru:
+        a, onde = frase.index(x, onde), frase.index(x, onde) + len(x)
+        cortes += [fim for i0, (fim, _) in fixos.items() if i0 < a < fim < onde]
+    dividida = "".join(c + (" " if i + 1 in cortes else "") for i, c in enumerate(frase)) if cortes else frase
+    for w in tagger(dividida):
         ini = frase.index(w.surface, pos)
         pos = ini + len(w.surface)
         f = w.feature
@@ -223,11 +264,12 @@ def analisar(frase):
             elif s == "方" and p1 == "名詞":
                 # a pessoa (かた); o lado ou a comparação (ほう) têm sinais à volta
                 prox = "".join(x[1] for x in itens[i + 1:i + 2])
-                le = "ほう" if (prox == "が" and "より" in frase) or (prox in ("へ", "に", "から", "を") and re.search(f"[{LADOS}]の$", frase[:ini])) else "かた"
+                le = "ほう" if (prox == "が" and "より" in frase) or (prox in ("へ", "に", "から", "を") and re.search(f"(?<!以)[{LADOS}]の$", frase[:ini])) else "かた"
             elif base in RADICAIS and le.startswith(RADICAIS[base][0]):
                 le = RADICAIS[base][1] + le[len(RADICAIS[base][0]):]
-            elif not cf or cf == "*":
+            elif (not cf or cf == "*") and p1 != "接頭辞":
                 le = TROCAS.get(s, le)
+            le = pelo_lugar(s, le, p1, base, frase, ini) or le
             # 月曜日, 誕生日, 給料日: uma palavra só, e o 日 vira び
             if s == "日" and p1 == "名詞" and ant and ant[3] == "名詞" and re.search(f"[{KANJI}]$", ant[0]):
                 ant[0] += s
