@@ -323,7 +323,7 @@ ed: -
 fi: interj eca, credo
 gérard: -
 nu: adj nu | s nudez
-préfecture: s sede do governo do departamento, capital do departamento
+préfecture: s sede do governo do departamento
 préfet: s representante do governo, autoridade regional
 rené: -
 dominique: -
@@ -1876,3 +1876,24 @@ regretter: v lamentar, arrepender-se de
 coque: s casca, casco, capinha
 tien: pron teu, seu
 tienne: pron tua, sua
+nippon: adj japonês
+dupe: s trouxa, enganado
+épicier: s merceeiro, dono de mercearia
+charlot: s palhaço
+zapper: v mudar de canal, trocar de canal
+malbouffe: s comida porcaria, junk food
+luge: s trenó
+loch: s lago escocês
+goute: -
+het: -
+bou: -
+pé: -
+sal: -
+marly: -
+fane: s folhagem
+cauchemardesque: adj de pesadelo
+besace: s bolsa a tiracolo
+groom: s mensageiro de hotel
+nacré: adj perolado
+pogrom: s pogrom
+bolo: adj à bolonhesa

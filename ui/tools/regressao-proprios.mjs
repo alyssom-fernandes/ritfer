@@ -1,6 +1,6 @@
 // Ritfer: prova das telas dos exercícios próprios (src/lib/lingua/exercicios) no navegador. Sobe o próprio Vite
 // na porta 5191 e o encerra no fim. Na raiz do repositório:
-//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|frances|alemao|japones|fotos] [--lingua fr]
+//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|pares|cabe|teclado|frances|alemao|japones|fotos] [--lingua fr]
 // RITFER_MOTOR=webkit roda no motor do iPhone.
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -49,6 +49,8 @@ async function abrir(w, h, q, tema, parado = false) {
   await cx?.close();
   cx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS ? 2 : 1, colorScheme: tema === "escuro" ? "dark" : "light", reducedMotion: parado ? "reduce" : "no-preference" }) });
   p = await cx.newPage();
+  // a palavra como se escreve: sem a leitura que o japonês põe em cima dela (kana ou letras latinas)
+  await p.addInitScript(() => { window.escrita = (x) => { const c = (x.querySelector(".tl") ?? x).cloneNode(true); c.querySelectorAll(".leitura").forEach((y) => y.remove()); return c.textContent.trim(); }; });
   p.on("pageerror", (e) => erros.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") erros.push(m.text()); });
   await p.goto(`${BASE}?${q}${tema ? `&tema=${tema}` : ""}`, { waitUntil: "load" });
   await p.locator(".v-ex").waitFor({ timeout: 60000 });
@@ -127,16 +129,16 @@ try {
     const m = await medir(w < 720); certo(`  ${nome}: fim sem sobra`, !m.length, m.join());
   }
 
-  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["fr", "sons", "an-on"], ["ja", "sons", "longo"], ["ja", "duracao", "vogal-longa"], ["de", "laute", "longa-breve"]].filter(([l]) => !LINGUA || l === LINGUA)) {
+  if (quer("rodadas") || quer("pares")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["fr", "sons", "an-on"], ["ja", "sons", "longo"], ["ja", "duracao", "vogal-longa"], ["de", "laute", "longa-breve"]].filter(([l]) => !LINGUA || l === LINGUA)) {
     const modo = w < 720 ? "toque" : "teclas";
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
     const problemas = [];
     if (ex !== "sons" || l !== "ja") { for (const y of await medir(w < 720)) if (!y.startsWith("altura")) problemas.push("lista: " + y); await p.locator(".v-linhas button").first().click(); await p.waitForTimeout(400); }
     for (let i = 0; i < 20; i++) {
       // a fala e o par mudam em momentos diferentes: só vale responder com a tela já no par da fala
-      await p.waitForFunction(() => { const d = window.falas.at(-1)?.split("|")[1]; return !!d && [...document.querySelectorAll(".v-ops > button")].some((x) => (x.querySelector(".tl") ?? x).textContent.trim() === d); }, null, { timeout: 5000 });
+      await p.waitForFunction(() => { const d = window.falas.at(-1)?.split("|")[1]; return !!d && [...document.querySelectorAll(".v-ops > button")].some((x) => window.escrita(x) === d); }, null, { timeout: 5000 });
       const dita = (await p.evaluate(() => window.falas.splice(0).at(-1))).split("|")[1];
-      const ops = await p.locator(".v-ops > button").evaluateAll((b) => b.map((x) => (x.querySelector(".tl") ?? x).textContent.trim()));
+      const ops = await p.locator(".v-ops > button").evaluateAll((b) => b.map((x) => window.escrita(x)));
       const k = ops.indexOf(dita), alvo = i % 5 === 0 ? 1 - k : k;
       if (k < 0) problemas.push(`${dita} não está em ${ops}`);
       if (i < 2) for (const y of await medir(w < 720)) problemas.push(`frente: ${y}`);

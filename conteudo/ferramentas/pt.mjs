@@ -14,12 +14,15 @@ const VELHA = [
 ];
 const soUma = (l) => l.replace(/([\p{L}-]+)\s?\/\s?[\p{L}-]+(?:\s?\/\s?[\p{L}-]+)*/gu, "$1");
 
+// definição ou nota de gramática no lugar da tradução ("fazer algo ficar azul", "presente do verbo borrow"): não serve de resposta num cartão
+const DEFINE = /^(?:fazer algo |tornar algo |dar formato d|ato de |algo que |aquele que |usad[oa] (?:para|em|no|na) |utilizad[oa] (?:para|em) |diz-se d|relativ[oa] (?:a|à|ao|ou) |(?:presente|passado|particípio)(?: simples)? do verbo |plural de \p{L}+$|leitura em katakana|imperativo |variante (?:ortográfica )?de |grafia (?:alternativa|obsoleta|antiga) |prenome (?:masc|fem)|nome (?:da|de) (?:oitava |décima\S* )?letra|nome de diversas|o nome d|o gerenciamento |um certo tipo |a centésima |indicando |suprir um |more commonly)/iu;
 /** Uma tradução limpa, ou "" quando o que sobrou não diz nada. */
 export function limpaPt(p) {
   let x = p.trim();
   if (AQUI[x]) return AQUI[x];
   if (/^\(?(?:eu|você|ele|ela|nós|eles|elas)(?:\/\p{L}+)?\)/u.test(x)) return x; // "(eu) sou" ensina quem fala
-  if (/^[^(]*\)/.test(x) || /^etc\.?$/i.test(x)) return "";
+  if (/^[^(]*\)/.test(x) || /^etc\.?$/i.test(x) || DEFINE.test(x)) return "";
+  x = x.replace(/ m (?:headshot|or f .*|crise .*)$/, "");
   x = x.replace(/\((-se|para)\)/g, "$1");
   while (/\([^()]*\)/.test(x)) x = x.replace(/\([^()]*\)/g, " ");
   x = x.replace(/\(.*$/, " ").replace(/["“”]/g, "").replace(/[!…]+$/, "").replace(/\s*\.\.\.\s*/g, " … ");

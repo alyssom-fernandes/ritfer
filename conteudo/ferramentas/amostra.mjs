@@ -19,7 +19,7 @@ const tira = (lista, n, id) => [...lista].map((x, i) => [sorte(id(x, i)), x]).so
 const NUM = { textos: 22, contrastes: 11, dialogos: 11, situacoes: 7, transformar: 4, corrigir: 4, natural: 4, perguntas: 5, ditado: 9, proprios: 9, dicionario: 14 };
 const itens = [];
 const poe = (origem, linhas) => itens.push({ origem, texto: linhas.filter(Boolean).join("\n") });
-const esc = (o, c) => o.map((x, i) => `${"abc"[i] ?? i + 1}) ${x}`).join("  ") + `  [resposta: ${"abc"[c] ?? c + 1}]`;
+const esc = (o, c) => o.map((x, i) => `${"abcde"[i] ?? i + 1}) ${x}`).join("  ") + `  [resposta: ${"abcde"[c] ?? c + 1}]`;
 
 for (const t of tira(d.textos, NUM.textos, (x) => x.id)) {
   // três frases de um parágrafo ou duas falas seguidas, e uma das perguntas com a frase de onde sai a resposta

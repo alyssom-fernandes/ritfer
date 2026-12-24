@@ -1647,3 +1647,21 @@ alien: s alienígena
 ne: -
 val: -
 bon: -
+celestina: s alcoviteira
+sobremesa: s conversa depois da refeição
+cambista: s cambista
+ausentar: v ausentar
+géminis: np Gêmeos
+naco: adj cafona, brega
+probador: s provador
+trifulca: s briga, confusão
+ajedrecista: s enxadrista
+abollar: v amassar
+merodear: v rondar
+abadesa: s abadessa
+cueca: s cueca, dança típica do Chile
+bolo: adj bêbado | s boliche
+ele: -
+erre: -
+divine: -
+att: -

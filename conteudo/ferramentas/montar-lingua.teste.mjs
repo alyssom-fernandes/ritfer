@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { completar } from "./conferir.mjs";
 import { fontesDeAudio, completarJapones, textoDaVoz } from "./montar-lingua.mjs";
+import { limpaPt } from "./pt.mjs";
 
 let n = 0, ruins = 0;
 const igual = (nome, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { ruins++; console.log("FALHOU", nome, "|", JSON.stringify(a), "≠", JSON.stringify(b)); } };
@@ -44,6 +45,10 @@ igual("aspa do francês", [textoDaVoz("fr", `Il dit « Bonjour ».`), textoDaVoz
 igual("aspa do alemão", [textoDaVoz("de", "„Hallo“, sagt er."), textoDaVoz("de", "“Hallo”, sagt er."), textoDaVoz("de", "Zu Hause.“") + textoDaVoz("de", "Zu Hause.”")], ["„Hallo“, sagt er.", "„Hallo“, sagt er.", "Zu Hause.“Zu Hause.“"]);
 igual("aspa do japonês", [textoDaVoz("ja", "「はい」と言う。"), textoDaVoz("ja", "“はい”と言う。")], Array(2).fill("「はい」と言う。"));
 igual("lacuna completa com o espaço francês", [completar("Tu as ___ la chance !", "de"), completar("Tu as ___ la chance\u202f!", "de")], Array(2).fill("Tu as de la chance !"));
+
+// ---- definição não é tradução: num cartão, "fazer algo ficar azul" não ensina blue
+igual("definição fora", ["fazer algo ficar azul", "presente do verbo borrow", "ato de fumar", "aquele que move algo", "relativo à impressão", "prenome feminino", "plural de cat"].map(limpaPt), Array(7).fill(""));
+igual("tradução fica", ["fazer", "relativo", "plural", "ato", "usado", "nome", "sem querer"].map(limpaPt), ["fazer", "relativo", "plural", "ato", "usado", "nome", "sem querer"]);
 
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);
 process.exitCode = ruins ? 1 : 0;

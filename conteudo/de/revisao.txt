@@ -1076,7 +1076,7 @@ sg: np SG
 trage: s maca, padiola
 vorhin: adv há pouco, agorinha
 zurecht: adv a tempo, em ordem
-abitur: s exame de conclusão do ensino médio
+abitur: s exame final do ensino médio
 akzeptiert: adj aceito
 aufgeführt: adj apresentado, listado
 autorin: s autora
@@ -2235,7 +2235,7 @@ wellness: s bem-estar
 wirt: s dono de bar, estalajadeiro
 zwecks: prep para, com o objetivo de
 abgelaufen: adj vencido, expirado
-abi: s exame de conclusão do ensino médio
+abi: s exame final do ensino médio
 ai: -
 aufbewahrt: adj guardado, armazenado
 ausgeglichen: adj equilibrado
@@ -3019,7 +3019,7 @@ platzieren: v colocar, posicionar
 rebecca: -
 schlussendlich: adv finalmente, por fim
 schmitz: -
-sehenswert: adj que vale a pena ver
+sehenswert: adj que vale a visita
 seinerseits: adv por sua vez, da parte dele
 sichtlich: adv visivelmente, evidentemente
 sol: -
@@ -3133,3 +3133,12 @@ jeder: det cada, todo | pron cada um, todos
 kein: det nenhum, nenhuma
 sein: v ser, estar | det seu, sua, dele | s ser, existência
 zu: prep para, a | adv demais | adj fechado
+tief: adj fundo, profundo, baixo | adv profundamente | s baixa pressão
+erstmalig: adj inédito, primeiro | adv pela primeira vez
+weiche: s desvio, agulha
+glückauf: interj boa sorte
+unaufgeregt: adj tranquilo, sereno
+cruiser: s cruzador
+petit: -
+mehrwertsteuer: s imposto sobre vendas
+umsatzsteuer: s imposto sobre vendas

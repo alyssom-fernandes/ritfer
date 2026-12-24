@@ -637,3 +637,39 @@ queen: s rainha, dama
 coast: s costa, litoral
 heart: s coração
 handsome: adj bonito
+without: prep sem
+working: adj em funcionamento, que trabalha | s funcionamento
+voice: s voz | v expressar, dar voz a
+cash: s dinheiro vivo, dinheiro | v descontar, trocar por dinheiro
+kit: s kit, conjunto, equipamento
+script: s roteiro, texto | v escrever o roteiro de
+bass: s baixo, contrabaixo | adj grave
+cap: s boné, tampa, limite | v limitar
+shade: s sombra, tom, tonalidade | v sombrear
+batch: s lote, leva, fornada
+breakfast: s café da manhã | v tomar café da manhã
+photoshop: v editar no Photoshop, retocar
+blindfold: s venda | v vendar
+vibe: s clima, energia, vibe
+vector: s vetor
+tina: -
+parole: s liberdade condicional
+probation: s liberdade condicional, período de experiência
+prank: s trote, pegadinha | v pregar uma peça em
+paisley: s estampa caxemira
+outage: s queda de energia, interrupção do serviço
+auctioneer: s leiloeiro
+patchwork: s colcha de retalhos, retalhos
+verbatim: adv palavra por palavra | adj literal
+monogram: s monograma
+titular: adj titular
+seine: np Sena
+oni: s demônio japonês
+capa: s capa de toureiro
+carpenter: s carpinteiro, marceneiro
+cozy: adj aconchegante, acolhedor
+dear: adj querido, caro | s querido
+full-time: adj em tempo integral | adv em tempo integral
+gutter: s sarjeta, calha
+predictor: s indicador, previsor
+username: s nome de usuário
