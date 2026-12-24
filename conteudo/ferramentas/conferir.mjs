@@ -37,6 +37,8 @@ export function palavrasDe(lingua, t) {
 }
 /** a frase com a opção no lugar da lacuna */
 export function completar(f, o) {
+  // o espaço francês antes de ? ! : chega comum (do escritor) ou estreito (já no pacote): a frase completa é a mesma
+  f = f.replace(/[\u00a0\u202f]/g, " ");
   let s = f.replace("___", o === NADA ? "" : o).replace(/\s+/g, " ").replace(/\s+([.,;:!?…。、？！])/g, (m, p, i, t) => (/[;:!?]/.test(p) && /\S\s[;:!?]/.test(t.slice(i - 1)) && f.includes(" " + p) ? " " + p : p)).trim();
   return s.replace(/^([¿¡«„"]?\s*)(\p{Ll})/u, (m, a, b) => a + b.toUpperCase());
 }

@@ -3,7 +3,8 @@
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fontesDeAudio, completarJapones } from "./montar-lingua.mjs";
+import { completar } from "./conferir.mjs";
+import { fontesDeAudio, completarJapones, textoDaVoz } from "./montar-lingua.mjs";
 
 let n = 0, ruins = 0;
 const igual = (nome, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { ruins++; console.log("FALHOU", nome, "|", JSON.stringify(a), "≠", JSON.stringify(b)); } };
@@ -36,6 +37,13 @@ igual("formas", formas, { 買える: "買う", お城: "城" });
 igual("a forma não fica como verbete vazio", "買える" in dic, false);
 igual("nomes", ["健太さん", "大野さん", "井上さん", "裕子さん", "トムさん", "新宿"].map((w) => dic[w].sentidos[0].pt[0]), ["Kenta", "Ono", "Inoue", "Yuko", "Tom", "Shinjuku"]);
 igual("leitura do nome com o tratamento", dic.健太さん.leitura, "けんたさん");
+
+// ---- a citação tem a mesma chave na lista de falas e no pacote, com a aspa da língua ou com a do teclado
+const NB = "\u00a0";
+igual("aspa do francês", [textoDaVoz("fr", `Il dit « Bonjour ».`), textoDaVoz("fr", `Il dit «${NB}Bonjour${NB}».`), textoDaVoz("fr", "Il dit “Bonjour”.")], Array(3).fill("Il dit “Bonjour”."));
+igual("aspa do alemão", [textoDaVoz("de", "„Hallo“, sagt er."), textoDaVoz("de", "“Hallo”, sagt er."), textoDaVoz("de", "Zu Hause.“") + textoDaVoz("de", "Zu Hause.”")], ["„Hallo“, sagt er.", "„Hallo“, sagt er.", "Zu Hause.“Zu Hause.“"]);
+igual("aspa do japonês", [textoDaVoz("ja", "「はい」と言う。"), textoDaVoz("ja", "“はい”と言う。")], Array(2).fill("「はい」と言う。"));
+igual("lacuna completa com o espaço francês", [completar("Tu as ___ la chance !", "de"), completar("Tu as ___ la chance\u202f!", "de")], Array(2).fill("Tu as de la chance !"));
 
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);
 process.exitCode = ruins ? 1 : 0;

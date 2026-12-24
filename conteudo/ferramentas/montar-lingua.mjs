@@ -32,7 +32,15 @@ const tipografia = (lingua, s) => (lingua === "fr" && typeof s === "string" ? s.
 
 /** Aspas de cada língua: o escritor digita “ ”, o leitor vê as de lá. Só no que está escrito na língua (t e f). */
 const ASPAS = { fr: ["«\u00a0", "\u00a0»"], de: ["„", "“"], ja: ["「", "」"] };
-const aspas = (lingua, s) => (ASPAS[lingua] && typeof s === "string" ? s.replace(/[“”]/g, (c) => ASPAS[lingua][c === "“" ? 0 : 1]) : s);
+// em alemão a aspa que fecha (“) é a que abre em português: quem diz qual é qual é o lugar dela, não o sinal
+const aspas = (lingua, s) => (!ASPAS[lingua] || typeof s !== "string" ? s : lingua === "de" ? s.replace(/”/g, "“").replace(/(^|[\s(])“(?=\S)/g, "$1„") : s.replace(/[“”]/g, (c) => ASPAS[lingua][c === "“" ? 0 : 1]));
+
+/** O texto como a voz o recebe: espaço comum e uma aspa só por língua. A lista de falas sai antes da troca das aspas e o pacote
+ *  sai depois; sem desfazer a troca, a mesma frase teria duas chaves e a citação iria muda. */
+export const textoDaVoz = (lingua, s) => {
+  const t = s.replace(/[\u00a0\u202f]/g, " ");
+  return lingua === "fr" ? t.replace(/« ?/g, "“").replace(/ ?»/g, "”") : lingua === "de" || lingua === "ja" ? aspas(lingua, t) : t;
+};
 
 /** Põe a chave do áudio em cada item e devolve a lista de falas, na ordem do uso.
  *  `caixa` junta em lotes o que se baixa junto: mudar um texto só refaz o lote da caixa dele. */
@@ -56,7 +64,7 @@ function porFalas(d, lida) {
   const falas = new Map();
   const poe = (caixa, grupo, voz, t, v, le) => {
     // o reconhecedor e a voz leem o texto com espaço comum; data, hora e palavra de fora a voz lê por extenso
-    const comum = t.replace(/[\u00a0\u202f]/g, " ");
+    const comum = textoDaVoz(lingua, t);
     // a letra sozinha ("は") se lê como letra, não como partícula
     le = lida ? (le?.letra ? KANA(comum) : lida(comum, item?.cortes?.[comum] ?? (item?.palavra?.t === comum ? item.palavra.corte : null), le)) : (le ?? leituraDaVoz(lingua, comum, voz.startsWith("pocket:")));
     const f = { voz, t: comum, ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
