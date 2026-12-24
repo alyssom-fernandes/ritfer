@@ -395,6 +395,21 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const u = await certa("Lisboa");
     return /Certo/.test(u) ? "deu Lisboa como certa" : "";
   });
+  // Um artigo de lei na letra de cartaz cansava, e a fonte ("CF, art. 37") saía do tamanho da pergunta.
+  await item("trecho de lei com lacuna: letra de leitura, igual nos dois lados, fonte miúda e sem rolar", async () => {
+    await abrir();
+    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; nomesCriados.push(nome);
+    const texto = "É vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários… a de {{c1::dois cargos de professor}}; a de um cargo de professor com outro de qualquer natureza; a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas.";
+    await pedir({ m: "notas_criar", baralho: nome, estoque: 4, notas: [{ campos: [texto, "CF, art. 37, XVI, a"] }] });
+    await entrar(nome);
+    const ver = (lado) => quadro(lado).locator("body").evaluate((b) => { const e = getComputedStyle(b), d = b.ownerDocument.documentElement, m = b.querySelector(".ritfer-nota"); return { px: parseFloat(e.fontSize), peso: +e.fontWeight, rola: d.scrollHeight - d.clientHeight, nota: m && m.textContent + " " + parseFloat(getComputedStyle(m).fontSize) }; });
+    const a = await ver("frente"); await revelar(); const v = await ver("verso");
+    if (a.peso > 540) return `a frente está em peso ${a.peso}`;
+    if (Math.abs(a.px - v.px) > 2) return `a letra pula de ${a.px} para ${v.px} ao virar`;
+    if (a.rola > 1 || v.rola > 1) return `rola ${a.rola} e ${v.rola} px`;
+    if (!v.nota?.startsWith("CF, art. 37, XVI, a ") || parseFloat(v.nota.split(" ").at(-1)) > v.px * 0.8) return `a fonte da lei: ${v.nota}`;
+  });
+
   await item("Consultar mostra a resposta de digitar, sem código", async () => {
     await abrir();
     const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13" nomesCriados.push(nome);

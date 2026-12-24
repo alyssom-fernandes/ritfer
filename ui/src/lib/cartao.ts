@@ -117,6 +117,8 @@ export interface Visual {
   largura: number;
   /** o modelo do cartão (0 = o primeiro): o Anki põe `card{ord+1}` no body */
   ord?: number;
+  /** a frente deste cartão, para o verso saber o que é novo nele */
+  frente?: string;
   /** aparelho de toque: o AnkiMobile e o AnkiDroid põem `mobile` (e `iphone`/`android`) no body */
   movel?: "iphone" | "android" | "outro";
 }
@@ -326,6 +328,14 @@ export function traducaoPrimeiro(html: string): string {
   return `${m[1]}<span class="ritfer-pt">${resto[1].trim()}</span><span class="ritfer-palavra">${m[2]}</span><span class="ritfer-def" lang="en">${def}</span>${resto[2]}`;
 }
 
+/** A lacuna do Anki põe o "Verso extra" na última linha, do tamanho da frase. Curto e ausente da frente, é a fonte
+ *  ("CF, art. 37") ou uma nota: vai em letra miúda. */
+export function notaNoFim(html: string, frente: string): string {
+  const m = /<br\s*\/?>\s*([^<>\n]{2,120}?)\s*$/i.exec(html);
+  if (!m || !/class=["']?cloze/.test(html) || /id=["']?answer/.test(html) || frente.includes(m[1])) return html;
+  return `${html.slice(0, m.index)}<div class="ritfer-nota">${m[1]}</div>`;
+}
+
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
   const c = v.cores;
@@ -333,7 +343,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   const px = (n: number) => Math.round(n * escala);
   // a letra do Ritfer: só no cartão de fábrica, e se não foi desligada nos ajustes
   const letra = v.ritfer && (v.letra ?? true);
-  if (lado === "verso" && v.ritfer) html = traducaoPrimeiro(html);
+  if (lado === "verso" && v.ritfer) html = notaNoFim(traducaoPrimeiro(html), v.frente ?? "");
   let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html, v.ritfer))));
   const comPartes = corpo.includes("ritfer-io-janela");
   const parte = lado === "verso" ? html.slice((html.match(/<hr id=["']?answer["']?\s*\/?>/i)?.index ?? -1) + 1).replace(/^hr[^>]*>/, "") : html;
@@ -362,6 +372,11 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   const tema = letra
     ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
 body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:106%;letter-spacing:-.018em;text-align:left;text-wrap:balance;align-content:start}
+/* o trecho comprido (lei, definição) se lê como texto, e não como cartaz: a classe é posta em FaceCartao.svelte */
+html.corrido body.card{font-weight:500;font-stretch:100%;letter-spacing:-.003em;line-height:1.36;text-wrap:pretty}
+html.corrido :is(b,strong,.cloze){font-weight:760;font-stretch:104%;text-decoration-thickness:2px}
+html.corrido .ritfer-resposta{font-weight:500}
+.ritfer-nota{margin-top:.8em;font-size:max(${px(16)}px,.5em);line-height:1.35;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
 .ritfer-resposta{font-weight:680}
 b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-decoration-thickness:3px;text-underline-offset:.17em;text-decoration-skip-ink:none}
 .ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.35;font-weight:520;font-stretch:100%;letter-spacing:0;text-wrap:pretty;color:${c.suave}}

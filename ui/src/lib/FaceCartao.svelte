@@ -137,6 +137,7 @@
       // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
       imagemMax: Math.round(innerHeight * 0.4),
       ord: cartao.ord,
+      frente: cartao.frente,
       movel,
     });
   });
@@ -193,7 +194,12 @@
     if (alto < 60 || largo < 80) return;
     const escala = letra.escala;
     // com `teto` é a amostra do Hoje, que não rola: com a letra do aparelho no máximo, ela ainda cabe inteira
-    const min = Math.round(20 * (teto ? Math.min(escala, 1) : escala)), max = Math.round((teto || (largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
+    // a conta é sem a resposta da lacuna: a frente e o verso ficam com a mesma letra
+    const texto = conteudo.querySelector(".ritfer-resposta") ?? conteudo;
+    const lacuna = [...texto.querySelectorAll(".cloze, .ritfer-nota")].reduce((n, e) => n + (e.textContent?.length ?? 0), 0);
+    const corrido = !teto && !conteudo.querySelector(".ritfer-pt") && (texto.textContent ?? "").trim().length - lacuna > 150;
+    raiz.classList.toggle("corrido", corrido);
+    const min = Math.round((corrido ? 17 : 20) * (teto ? Math.min(escala, 1) : escala)), max = Math.round((teto || (corrido ? (largo >= 460 ? 30 : 26) : largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
     // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
     const hifen = (v: string) => { for (const p of ["hyphens", "-webkit-hyphens"]) corpo.style.setProperty(p, v); };
     corpo.style.overflowWrap = "normal";
@@ -211,7 +217,7 @@
       return baixo;
     };
     let melhor = { px: 0, largura: 106 };
-    for (const largura of [106, 98, 90]) {
+    for (const largura of corrido ? [100] : [106, 98, 90]) {
       corpo.style.fontStretch = `${largura}%`;
       const px = maior();
       if (px > melhor.px * 1.05) melhor = { px, largura };
@@ -220,7 +226,7 @@
     corpo.style.fontStretch = `${melhor.largura}%`;
     // com a letra do aparelho no dobro, a palavra pode não caber na linha nem no menor tamanho: ela cede até o menor
     // de sempre, em vez de passar por baixo da dobra (o que sobra na altura rola)
-    for (cabe(melhor.px); melhor.px > 20 && conteudo.scrollWidth > largo + 1; cabe(melhor.px)) melhor.px = Math.max(20, melhor.px - 2);
+    for (cabe(melhor.px); melhor.px > Math.min(20, min) && conteudo.scrollWidth > largo + 1; cabe(melhor.px)) melhor.px = Math.max(Math.min(20, min), melhor.px - 2);
     // coube com até 1 px de sobra: a quebra fica desligada, senão a última letra (ou o "?") cai sozinha na linha de baixo
     const coube = cabe(melhor.px) || conteudo.scrollWidth <= largo + 1;
     corpo.style.overflowWrap = coube ? "normal" : "";
