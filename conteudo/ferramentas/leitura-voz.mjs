@@ -80,11 +80,14 @@ function algarismosDe(s) {
     .replace(/(?<![\d.,])(\d{1,4})([a-z]?)(?![\d]|[.,:]\d)/g, (_, n, letra) => um(n) + (letra ? " " + letra.toUpperCase() : ""));
 }
 const REGRAS = { de: alemao, fr: frances };
+/** aviso escrito em maiúsculas ("CHERS VOISINS"): a voz soletraria; sigla sozinha (WLAN) fica como está */
+const gritado = (l, t) => t.replace(/(?<![\p{L}'’])\p{Lu}[\p{Lu}'’]*(?:,? \p{Lu}[\p{Lu}'’]*)+(?![\p{L}'’])/gu, (m) => !/\p{Lu}{4}/u.test(m) ? m
+  : l === "de" ? m.replace(/\p{Lu}+/gu, (p) => p[0] + p.slice(1).toLowerCase()) : m[0] + m.slice(1).toLowerCase());
 /** `escrita`: a voz lê a palavra escrita, e não os fonemas do espeak (Pocket): só número, data e hora mudam. */
 export function leituraDaVoz(lingua, texto, escrita = false) {
-  const r = REGRAS[lingua];
-  if (escrita) { const lido = r ? r(texto) : texto, novo = lingua === "de" ? algarismosDe(lido) : lido; return novo === texto ? undefined : novo; }
+  const r = REGRAS[lingua], falado = gritado(lingua, texto);
+  if (escrita) { const lido = r ? r(falado) : falado, novo = lingua === "de" ? algarismosDe(lido) : lido; return novo === texto ? undefined : novo; }
   // a tabela vem antes das emendas: ela conhece as palavras inteiras
-  const lido = porTabela(lingua, r ? r(texto) : texto), novo = lingua === "de" ? emendas(macios(lido)) : lido;
+  const lido = porTabela(lingua, r ? r(falado) : falado), novo = lingua === "de" ? emendas(macios(lido)) : lido;
   return novo === texto ? undefined : novo;
 }

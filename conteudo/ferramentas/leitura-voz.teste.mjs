@@ -18,15 +18,15 @@ const casos = {
   },
   fr: {
     "Le mercredi : de 10 h à 18 h.": "Le mercredi : de 10 heures à 18 heures.", "Le film commence à 21 h 30.": "Le film commence à 21 heures 30.", "à 1 h du matin": "à une heure du matin",
-    "Vas-y, d'un coup sec !": "Vas-i, d'un coup sec !", "Bonjour, comment allez-vous ?": "Bonjour, comment-t-allez-vous ?", "Il y a du vent.": undefined, "J'y vais.": undefined, "12 hommes": undefined,
+    "Vas-y, d'un coup sec !": "Vas-i, d'un coup sec !", "Bonjour, comment allez-vous ?": "Bonjour, comment-t-allez-vous ?", "Il y a du vent.": undefined, "J'y vais.": undefined, "12 hommes": undefined, "AVIS AUX RÉSIDENTS": "Avis aux résidents", "MAIRIE D'AURILLAC : nos conseils": "Mairie d'aurillac : nos conseils",
     "Elle a quatre-vingt-huit ans.": "Elle a quatre-vin-huit ans.", "quatre-vingts ans": undefined, "Pull bleu, pull rouge.": "Pule bleu, pule rouge.", "À partir d'aujourd'hui": "À partir d'aujourdui", "Je vis à Metz.": "Je vis à Mèsse.", "Il tourne une petite vis.": "Il tourne une petite visse.",
   },
-  es: { "Son las 8.": undefined },
+  es: { "Son las 8.": undefined, "¡PROHIBIDO FUMAR!": "¡Prohibido fumar!", "La ONU y la UE.": undefined },
 };
 for (const [l, x] of Object.entries(casos)) for (const [t, e] of Object.entries(x)) quer(leituraDaVoz(l, t), e, `${l}: ${t}`);
 // a voz que lê a palavra escrita: só número, data e hora mudam
 for (const [t, e] of Object.entries({ "Frohe Weihnachten am Dienstagabend!": undefined, "Du sprichst mit der Chefin in der Altstadt.": undefined, "Um 7:45 Uhr am 14. Jänner.": "Um sieben Uhr fünfundvierzig am vierzehnten Jänner.", "Das Konzil hat 1414 begonnen.": "Das Konzil hat vierzehnhundertvierzehn begonnen.",
   "Telefon 089 44 12 90": "Telefon null acht neun, vierundvierzig, zwölf, neunzig", "Rufen Sie sofort an: 112.": "Rufen Sie sofort an: eins, eins, zwei.", "Nadine aus der 9b?": "Nadine aus der neun B?",
-  "Ich bin 74 und habe 31 Jahre gewartet.": "Ich bin vierundsiebzig und habe einunddreißig Jahre gewartet.", "Ich wohne seit 2020 hier.": "Ich wohne seit zweitausendzwanzig hier." })) quer(leituraDaVoz("de", t, true), e, `de, escrita: ${t}`);
+  "Ich bin 74 und habe 31 Jahre gewartet.": "Ich bin vierundsiebzig und habe einunddreißig Jahre gewartet.", "Ich wohne seit 2020 hier.": "Ich wohne seit zweitausendzwanzig hier.", "TSCHÜSS, HERR NACHBAR!": "Tschüss, Herr Nachbar!", "Mein WLAN fällt aus.": undefined })) quer(leituraDaVoz("de", t, true), e, `de, escrita: ${t}`);
 console.log(`${certas} de ${certas + erradas} certas`);
 process.exit(erradas ? 1 : 0);
