@@ -649,7 +649,7 @@
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => irPara("baralhos", { opcoes: id })} onpraticar={(ex) => irPara("ler", { ex })} onmateria={abrirMateria} />
+        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => irPara("baralhos", { opcoes: id })} onpraticar={(ex) => irPara("ler", { ex })} onmateria={abrirMateria} onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />

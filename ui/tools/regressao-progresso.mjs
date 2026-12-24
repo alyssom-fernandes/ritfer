@@ -46,6 +46,9 @@ const POUCO = { ...comum,
   relatorios: relatorio({ total_revisoes: 34, carga: [{ dia: 0, cartoes: 3 }, { dia: 1, cartoes: 5 }, { dia: 3, cartoes: 4 }] }),
   resumo: resumo({ vencidos: 3, respostas_na_media: 34, cartoes: 40, dia_do_anki: 1 }), historico: { dia_do_anki: 1, dias: [{ dias_atras: 1, revisoes: 34, ms: 300000 }] },
   baralhos: { atual: 1, baralhos: [baralho(1, "Anatomia", 20, 3, 40)] }, buscar: buscar([/^-is:new/, 12], [/is:review.*due<=0/, 3]) };
+/** a coleção sem nenhum cartão */
+const VAZIA = { ...comum, relatorios: relatorio(), resumo: resumo({ respostas_na_media: 0, media_ms_resposta: 0, cartoes: 0, dia_do_anki: 0 }), historico: { dia_do_anki: 0, dias: [] },
+  baralhos: { atual: 1, baralhos: [baralho(1, "Padrão", 0, 0, 0)] }, buscar: buscar() };
 /** quem nunca respondeu nada */
 const NADA = { ...comum, relatorios: relatorio(), resumo: resumo({ respostas_na_media: 0, media_ms_resposta: 0, cartoes: 6, dia_do_anki: 0 }), historico: { dia_do_anki: 0, dias: [] },
   baralhos: { atual: 1, baralhos: [baralho(1, "Direito", 6, 0, 6)] }, buscar: buscar() };
@@ -102,7 +105,7 @@ for (const [w, h] of LARGURAS) {
   const casa = (p) => p.waitForSelector("[data-tela=relatorios]:visible", { timeout: 40000 });
 
   // ------------------------------------------------------------------ Progresso
-  const progresso = async (p) => { await casa(p); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".progresso .mais-numeros", { timeout: 20000 }); await p.waitForTimeout(300); };
+  const progresso = async (p) => { await casa(p); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".progresso :is(.mais-numeros, .v-vazio)", { timeout: 20000 }); await p.waitForTimeout(300); };
   /** a prática de dois idiomas, no aparelho */
   const praticar = (p) => p.evaluate(async () => {
     const m = await import("/src/lib/pratica/armazem.ts");
@@ -148,6 +151,12 @@ for (const [w, h] of LARGURAS) {
     if (await p.locator(".carga, .estante").count()) return "gráfico vazio na tela";
     return /6 novos/.test(t) ? "" : "não diz o que há para hoje";
   }, NADA);
+  await item("progresso sem nenhum cartão: uma frase e o que fazer", async (p) => {
+    await progresso(p); await foto(p, "prog-vazio"); const t = await corpo(p);
+    if (/Mais números|Mudar quantos|Nenhum cartão/.test(t)) return "mostra seção vazia";
+    if (!/Seu progresso começa/.test(t)) return "sem a frase";
+    return await p.locator(".v-vazio .v-grande").count() === 1 ? "" : "sem o que fazer";
+  }, VAZIA);
 
   // ------------------------------------------------------------------ Ajustes
   const ajustes = async (p) => { await casa(p); await p.locator("[data-tela=dados]:visible").first().click(); await p.waitForSelector(".menu .v-busca:visible"); await p.waitForTimeout(250); };

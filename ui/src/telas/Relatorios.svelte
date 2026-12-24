@@ -51,7 +51,7 @@
   import { inicioDe, lerSequencia } from "../lib/dias";
   import { tituloDe } from "../lib/sequencia";
 
-  let { ondados, onbuscar, onpraticar, onopcoes, onmateria }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void; onmateria?: (m: Materia) => void } = $props();
+  let { ondados, onbuscar, onpraticar, onopcoes, onmateria, onnovo }: { onnovo?: () => void; ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void; onmateria?: (m: Materia) => void } = $props();
   /** os gráficos do Anki carregam só quando a seção é aberta (é uma página inteira num iframe) */
   let ankiAberto = $state(false);
   /** a seção da calibração foi aberta (o núcleo atende um pedido por vez: só calcula a pedido) */
@@ -524,6 +524,13 @@
         <summary><span>Gráficos completos do Anki<em>{fsrs === false ? "Previsão, revisões, intervalos, acerto por hora" : "Previsão, intervalos, estabilidade, dificuldade"}</em></span></summary>
         {#if ankiAberto}<TelaAnki {onbuscar} baralho={nomeAtual} />{/if}
       </details>
+    </div>
+  {:else if !r.total_revisoes && !feitos.n && !fraseHoje && !estante.length}
+    <!-- nada feito e nada marcado: em vez de seções vazias, o que faz o progresso começar -->
+    <div class="v-vazio"><i></i>
+      <h1 class="v-pergunta" tabindex="-1">Seu progresso começa {lingua.escolhida ? "na primeira lição" : "no primeiro cartão"}</h1>
+      {#if lingua.escolhida && onpraticar}<button class="v-grande" onclick={() => onpraticar("pronta")}>Começar a lição</button>
+      {:else if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}
     </div>
   {:else}
     {@const lembra = ret ? Math.round(pct(ret.acertos, ret.revisoes)) : null}
