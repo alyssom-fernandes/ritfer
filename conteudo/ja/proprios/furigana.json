@@ -712,9 +712,9 @@
    "f": "彼は忙しいと言いながら、毎晩飲みに行っています。",
    "pt": "Ele diz que está ocupado, mas sai para beber toda noite.",
    "o": [
-    "Diz que não bebe e bebe",
-    "Diz que não tem tempo e sai toda noite",
-    "Trabalha muito e ganha pouco"
+    "Não bebe, mas foi ao bar",
+    "Sem tempo, mas sai à noite",
+    "Trabalha, mas ganha pouco"
    ],
    "c": 1,
    "e": "ながら liga aqui duas coisas que não combinam.",

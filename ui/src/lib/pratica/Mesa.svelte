@@ -43,12 +43,22 @@
 
   /** A frase curta enche o cartão, como no estudo, e a comprida encolhe (controles.css usa --n). Palavra que não
    *  caiba na linha encolhe a frase, em vez de partir. */
+  /** quantas letras latinas a frase ocupa: o kanji e o kana valem quase duas, e a leitura em cima só conta onde alarga a palavra */
+  function tamanho(f: HTMLElement) {
+    const t = (f.textContent ?? "").trim(), largas = t.match(/[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/g)?.length ?? 0;
+    if (!largas) return t.length;
+    let base = 0, vaos = 0;
+    const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) if (!w.currentNode.parentElement!.closest(".leitura")) for (const c of w.currentNode.textContent!.trim()) base += c > "\u2fff" ? 1.9 : 1;
+    for (const k of f.querySelectorAll<HTMLElement>(".kanji")) vaos += Math.max(0, parseFloat(k.style.marginLeft) || 0) + Math.max(0, parseFloat(k.style.marginRight) || 0);
+    return Math.round(base + vaos * 1.9);
+  }
   function medida(el: HTMLElement) {
     let largura = 0;
     const ajustar = () => {
       largura = el.clientWidth;
       for (const f of el.querySelectorAll<HTMLElement>(".v-frase")) {
-        f.style.setProperty("--n", String((f.textContent ?? "").trim().length));
+        f.style.setProperty("--n", String(tamanho(f)));
         f.style.fontSize = ""; f.style.overflowWrap = "normal";
         if (f.clientWidth && f.scrollWidth > f.clientWidth + 1) f.style.fontSize = `${Math.max(20, Math.floor((parseFloat(getComputedStyle(f).fontSize) * f.clientWidth) / f.scrollWidth))}px`;
         // coube (ou passou menos de um pixel): sem a quebra, para a última letra não ir sozinha à linha de baixo

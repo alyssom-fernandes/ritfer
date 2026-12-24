@@ -320,8 +320,10 @@ try {
     certo("com menos movimento, a ordem aparece numerada e parada", (await p.locator(".numero").count()) === x.tracos.length && (await p.locator(".mostra").count()) === 0);
     await abrir(390, 844, "l=ja&ex=kana&so=ka-010&voz=nenhuma"); await p.getByRole("button", { name: "Pular a escrita" }).tap(); await p.waitForTimeout(1700);
     certo("sem voz no aparelho, reconhece à vista e não reclama", /som é este/.test(await pergunta()) && (await p.locator(".sem-som").count()) === 0, await pergunta());
-    await abrir(1280, 720, "l=ja&ex=furigana&so=f8-01"); const antes = await p.locator(".frente .leitura").count(); await p.keyboard.press("1"); await virou();
-    certo("furigana: a leitura conhecida some até a resposta e volta no verso", antes === 0 && (await p.locator(".verso .leitura").count()) === 3, String(antes));
+    // só as palavras com kanji: quem ainda não lê kana vê letras latinas em cima de は, e essas não entregam a resposta
+    const comKanji = (onde) => p.locator(onde + " .kanji").evaluateAll((l) => l.filter((x) => x.querySelector(".leitura") && /\p{Script=Han}/u.test(x.firstChild.textContent)).length);
+    await abrir(1280, 720, "l=ja&ex=furigana&so=f8-01"); const antes = await comKanji(".frente"); await p.keyboard.press("1"); await virou();
+    certo("furigana: a leitura conhecida some até a resposta e volta no verso", antes === 0 && (await comKanji(".verso")) === 3, `${antes} e ${await comKanji(".verso")}`);
     await abrir(1280, 720, "l=ja&ex=contadores", "", true); const semDesenho = []; for (const y of await itens()) { await trocar("contadores", [y.id]); if (!(await p.locator(".frente svg[role=img]").count())) semDesenho.push(y.id); } certo("contadores: todo item tem o desenho", !semDesenho.length, semDesenho.join());
   }
 
