@@ -673,3 +673,4 @@ full-time: adj em tempo integral | adv em tempo integral
 gutter: s sarjeta, calha
 predictor: s indicador, previsor
 username: s nome de usuário
+bored: adj entediado

@@ -6103,7 +6103,7 @@
 展示: s exibição, mostra | v exibir, mostrar
 所有: s posse, propriedade | v possuir, ter
 搭載: s instalação, equipamento | v instalar, equipar
-新作: s obra nova, novo trabalho | v criar nova obra
+新作: s obra nova, lançamento
 模様: s padrão, desenho, estado
 背景: s fundo, cenário, contexto
 閲覧: s leitura, consulta | v ler, consultar, navegar na web
@@ -7181,7 +7181,7 @@
 集まり: s reunião, encontro, assembleia
 黒人: s pessoa negra, negro, negra
 かた: s ombro, pessoa | suf jeito de fazer
-かわいそう: adj coitado, digno de pena | s pena, dó
+かわいそう: adj coitado, digno de pena
 ってか: conj ou melhor, ou então
 カリフォルニア: s Califórnia
 ギャル: s garota, moça
