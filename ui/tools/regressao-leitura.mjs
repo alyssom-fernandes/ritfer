@@ -140,6 +140,18 @@ for (const [w, h] of LARGURAS) {
     await p.getByRole("button", { name: "Criar o cartão" }).click(); await p.waitForSelector(".palavra-painel .feito"); await p.waitForTimeout(500);
     return (await p.locator(".palavra-painel").innerText()).replace(/\s+/g, " ");
   };
+  await item("TECLAS as setas andam pelas palavras e o Enter guarda a que está aberta", async (p) => {
+    await irLer(p); await pronto(p); await abrirLongo(p);
+    const aberta = () => p.locator(".palavra-painel strong").first().innerText(), marcada = () => p.evaluate(() => [...document.querySelectorAll(".corpo .palavra")].findIndex((x) => x.classList.contains("atual")));
+    await p.keyboard.press("ArrowRight"); await p.waitForSelector(".palavra-painel"); const a = await marcada();
+    await p.keyboard.press("ArrowRight"); await p.waitForTimeout(300); if (await marcada() !== a + 1) return `a seta foi de ${a} para ${await marcada()}`;
+    await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(300); if (await marcada() !== a) return "a seta para trás não voltou";
+    for (let i = 0; i < 60 && !(await p.getByRole("button", { name: "Criar o cartão" }).count()); i++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(80); }
+    const w = await aberta(); await p.keyboard.press("Enter"); await p.waitForSelector(".palavra-painel .feito", { timeout: 5000 });
+    if (await aberta() !== w) return "o Enter trocou de palavra";
+    const painel = await p.locator(".palavra-painel").innerText(); if (/Ver depois|Já sei|cartão que você estuda/.test(painel)) return `sobra no painel de quem já guardou: ${painel.replace(/\s+/g, " ")}`;
+    await p.keyboard.press("Escape"); await p.waitForTimeout(400); return await p.locator(".palavra-painel").count() ? "o Esc não fechou a palavra" : "";
+  }, { ...NOVA, ...cria, baralhos: baralhos(3), buscar: { total: 3, por: "cartao", itens: [] } });
   await item("T19 guardar a palavra diz quando ela volta", async (p) => {
     const t = await guardar(p);
     if (/::|Nota criada|reconhecer|baralho da/i.test(t)) return `linguagem de dentro do app: ${t.slice(0, 200)}`;

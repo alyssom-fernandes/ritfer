@@ -108,6 +108,27 @@ igual("fr porta e vestir", lemas("fr", "Il porte un manteau devant la porte."), 
 igual("a frase de antes não conta", lemas("en", "I know the. Building it now"), { Building: "building" });
 igual("flexão de uma leitura só fica com a tabela", lemas("en", "The children"), {});
 
+// ---- o sentido que a palavra tem nesta frase
+const { pelaFrase, antesDe } = await import("./sentido.ts");
+{
+  const vb = (...ss) => ({ ipa: null, sentidos: ss.map(([classe, ...pt]) => ({ classe, pt })) });
+  const diz = (v, onde) => pelaFrase(v, onde).sentidos[0].pt[0];
+  const cough = vb(["verb", "tossir"], ["noun", "tosse"]), work = vb(["verb", "trabalhar", "funcionar"], ["noun", "trabalho"]), brush = vb(["verb", "escovar"], ["noun", "escova"]), call = vb(["verb", "chamar", "ligar"], ["noun", "ligação"]);
+  igual("sentido: a cough, com a tradução", diz(cough, { lingua: "en", palavra: "cough", lema: "cough", antes: "a", pt: "Você está com tosse?" }), "tosse");
+  igual("sentido: a cough, sem a tradução", diz(cough, { lingua: "en", palavra: "cough", lema: "cough", antes: "a" }), "tosse");
+  igual("sentido: I cough", diz(cough, { lingua: "en", palavra: "cough", lema: "cough", antes: "I", pt: "Eu tusso à noite." }), "tossir");
+  igual("sentido: she brushes", diz(brush, { lingua: "en", palavra: "brushes", lema: "brush", antes: "and", pt: "Ela lava o rosto e escova os dentes." }), "escovar");
+  igual("sentido: go to work", diz(work, { lingua: "en", palavra: "work", lema: "work", antes: "to", pt: "Vou para o trabalho." }), "trabalho");
+  igual("sentido: want to work", diz(work, { lingua: "en", palavra: "work", lema: "work", antes: "to", pt: "Quero trabalhar aqui." }), "trabalhar");
+  igual("sentido: I work", diz(work, { lingua: "en", palavra: "work", lema: "work", antes: "I", pt: "Eu trabalho aqui." }), "trabalhar");
+  igual("sentido: a outra tradução do mesmo verbo", diz(call, { lingua: "en", palavra: "called", lema: "call", antes: "He", pt: "Ele ligou ontem." }), "ligar");
+  igual("sentido: alemão com minúscula não é nome", diz(vb(["noun", "compra"], ["verb", "comprar"]), { lingua: "de", palavra: "kauft", lema: "kaufen", antes: "Achim", pt: "Achim compra um sanduíche." }), "comprar");
+  igual("sentido: espanhol pela tradução", diz(vb(["adv", "amanhã"], ["noun", "manhã"]), { lingua: "es", palavra: "mañana", lema: "mañana", antes: "esta", pt: "O técnico veio hoje de manhã." }), "manhã");
+  igual("sentido: sem pista, fica a ordem do dicionário", diz(cough, { lingua: "en", palavra: "cough", lema: "cough", antes: "and", pt: "Outra coisa." }), "tossir");
+  igual("sentido: palavra de função não muda", diz(vb(["article", "um"], ["noun", "letra"]), { lingua: "en", palavra: "a", lema: "a", antes: "have", pt: "Uma letra." }), "um");
+  igual("a palavra de antes para no ponto", [antesDe([{ t: "Hi", palavra: true }, { t: ". ", palavra: false }, { t: "Cough", palavra: true }], 1), antesDe([{ t: "a", palavra: true }, { t: " ", palavra: false }, { t: "cough", palavra: true }], 1)], [undefined, "a"]);
+}
+
 // ---- e a tabela que o montador escreve
 const { formasDoApp } = await import("../../../../conteudo/ferramentas/montar-lingua.mjs");
 const v = (...s) => ({ sentidos: s.map(([classe, ...pt]) => ({ classe, pt })) });

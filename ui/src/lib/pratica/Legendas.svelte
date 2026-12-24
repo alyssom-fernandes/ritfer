@@ -19,6 +19,9 @@
   import { lema } from "../idioma/conhecidas";
   import { nomeDaClasse } from "../lingua/classes";
   import { tokens } from "../lingua/texto";
+  import { tokensDe } from "../lingua/conteudo";
+  import { apoioDaTela } from "../lingua/apoio.svelte";
+  import { antesDe, pelaFrase } from "../lingua/sentido";
   import { dicionario, type Verbete } from "../idioma/pacote";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
@@ -98,7 +101,8 @@
   }
   async function tocarPalavra(w: string, frase: string) {
     const l = lema(w), d = await dicionario();
-    palavra = { w, lema: l, v: d[l] ?? d[w.toLowerCase()] ?? null, frase };
+    const v = d[l] ?? d[w.toLowerCase()] ?? null, ts = tokensDe(apoioDaTela(), frase), n = ts.filter((x) => x.palavra).findIndex((x) => x.t === w);
+    palavra = { w, lema: l, v: v && pelaFrase(v, { lingua: lingua.id, palavra: w, lema: l, antes: antesDe(ts, n) }), frase };
   }
   async function guardar() {
     if (!palavra) return;

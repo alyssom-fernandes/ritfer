@@ -25,7 +25,8 @@
   import { dicionario, formas, frequencia, textos, type Texto, type Verbete } from "../lib/idioma/pacote";
   import { apoioDaTela } from "../lib/lingua/apoio.svelte";
   import { nomeDaClasse } from "../lib/lingua/classes";
-  import { achar } from "../lib/lingua/conteudo";
+  import { antesDe, pelaFrase } from "../lib/lingua/sentido";
+  import { achar, tokensDe } from "../lib/lingua/conteudo";
   import { mp3DaFala } from "../lib/lingua/som";
   import type { Token } from "../lib/lingua/texto";
   import TextoLingua from "../lib/lingua/TextoLingua.svelte";
@@ -213,7 +214,10 @@
     const w = tk.t, l = lemaDe(tk), [d, fs] = await Promise.all([dicionario(), formas()]);
     // a forma de dicionário já vem escolhida pela frase ("she saw" é "see"); as outras leituras ficam em "também"
     const a = achar(d, fs, w, l);
-    escolhida = { w, lema: l, verbete: a?.verbete ?? d[l] ?? d[w.toLowerCase()] ?? null, tambem: a?.tambem ?? [], formas: await formasDe(l), frase, pos };
+    const v = a?.verbete ?? d[l] ?? d[w.toLowerCase()] ?? null, fr = frase === null ? undefined : frasesLeitor[frase];
+    // o sentido que ela tem nesta frase vem na frente: "a cough" é tosse, e não tossir
+    const aqui = v && fr ? pelaFrase(v, { lingua: lingua.id, palavra: w, lema: l, antes: antesDe(tokensDe(apoioDaTela(), fr.t), pos), pt: fr.pt }) : v;
+    escolhida = { w, lema: l, verbete: aqui, tambem: a?.tambem ?? [], formas: await formasDe(l), frase, pos };
     tocada = el;
     void manterAVista();
   }
@@ -379,6 +383,36 @@
     nova: "Palavra nova para você",
   };
 
+  /** o que se sabe da palavra, com a conta dos cartões na mesma frase */
+  function sobrePalavra(e: EstadoPalavra, quantos = 0): string {
+    if (e === "nova" && soNome) return "Nome próprio";
+    if (quantos < 2) return ROTULO[e];
+    return e === "aprendida" ? `Você já aprendeu esta palavra em ${quantos} cartões` : e === "estudando" ? `Está em ${quantos} cartões que você estuda` : e === "vista" ? `Aparece em ${quantos} cartões seus` : ROTULO[e];
+  }
+  /** O texto só pelo teclado: as setas andam pelas palavras e o Enter guarda a que está aberta. */
+  const podeGuardar = $derived(!!escolhida && escolhida.frase !== null && !!escolhida.verbete?.sentidos[0] && !criadasJa.has(escolhida.lema));
+  function teclaNoTexto(e: KeyboardEvent) {
+    if (vista.nome !== "leitor" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || document.querySelector("dialog[open]")) return;
+    const alvo = e.target as HTMLElement, noTexto = !!alvo.closest?.(".corpo .palavra");
+    if (!noTexto && alvo.closest?.("button, a, input, textarea, select, audio, [contenteditable], [role=radio]")) return;
+    if (e.key === "Enter") {
+      if (!podeGuardar || criandoJa || e.repeat || (noTexto && !alvo.classList.contains("atual"))) return;
+      e.preventDefault();
+      void cartaoJa();
+      return;
+    }
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const ps = [...document.querySelectorAll<HTMLElement>(".corpo .palavra")];
+    const de = noTexto ? ps.indexOf(alvo.closest<HTMLElement>(".palavra")!) : ps.findIndex((x) => x.classList.contains("atual"));
+    const cabeca = document.querySelector(".cab")?.getBoundingClientRect().bottom ?? 0;
+    // sem palavra aberta, começa na primeira que está à vista
+    const para = de < 0 ? ps.find((x) => x.getBoundingClientRect().top >= cabeca) : ps[de + (e.key === "ArrowRight" ? 1 : -1)];
+    if (!para) return;
+    e.preventDefault();
+    para.focus({ preventScroll: true });
+    para.click();
+  }
+
   /** Kenta, Lisboa: nome de gente ou de lugar não é "palavra nova", e o cartão deixa de ser o passo principal. */
   const soNome = $derived(!!escolhida?.verbete?.sentidos.length && escolhida.verbete.sentidos.every((s) => s.classe === "name"));
 
@@ -454,6 +488,8 @@
     frasesLeitor = frasesDoTexto(t);
   }
 </script>
+
+<svelte:window onkeydown={teclaNoTexto} />
 
 <div class={vista.nome === "biblioteca" || vista.nome === "colar" ? "v-pagina ler" : "ler"}>
   {#if erro}
@@ -581,6 +617,7 @@
       <aside class="lado" aria-label="Palavra e áudio">
         {#if escolhida}
           {@const e = k?.estados.get(escolhida.lema) ?? "nova"}
+          {@const jaTem = e === "estudando" || e === "aprendida"}
           <section class="palavra-painel" aria-label="Palavra {escolhida.lema}">
             <div class="cab-palavra">
               <strong lang={lingua.id}><NaLingua t={escolhida.lema} /></strong>
@@ -597,17 +634,17 @@
             {:else}
               <p class="v-apoio">Esta palavra não está no dicionário do app.</p>
             {/if}
-            <p class="v-apoio estado-palavra">{e === "nova" && soNome ? "Nome próprio" : ROTULO[e]}{k?.alvos.get(escolhida.lema) ? `, em ${k.alvos.get(escolhida.lema)} ${k.alvos.get(escolhida.lema)! > 1 ? "cartões" : "cartão"}` : ""}.</p>
+            {#if !criadasJa.has(escolhida.lema)}<p class="v-apoio estado-palavra">{sobrePalavra(e, k?.alvos.get(escolhida.lema))}.</p>{/if}
 
             {#if criadasJa.has(escolhida.lema)}<p class="feito" role="status">{criadasJa.get(escolhida.lema)}</p>
             {:else if escolhida.frase !== null && escolhida.verbete?.sentidos[0]}
-              <button class={soNome ? "v-contorno" : "v-grande"} onclick={cartaoJa} disabled={criandoJa} title="Com esta frase do texto, o significado do dicionário e o áudio">{criandoJa ? "Criando…" : "Criar o cartão"}</button>
+              <button class={soNome || jaTem ? "v-contorno" : "v-grande"} onclick={cartaoJa} disabled={criandoJa} title="Com esta frase do texto, o significado do dicionário e o áudio">{#if criandoJa}Criando…{:else}{jaTem ? "Criar outro cartão" : "Criar o cartão"} <kbd>Enter</kbd>{/if}</button>
             {/if}
-            <div class="par">
+            {#if !criadasJa.has(escolhida.lema)}<div class="par">
               {#if e === "sei"}<button class="v-quieto" onclick={() => jaSei(escolhida!.lema, false)}>Não sei ainda</button>
               {:else if !CONHECIDOS.includes(e)}<button class="v-quieto" onclick={() => jaSei(escolhida!.lema, true)}>Já sei</button>{/if}
-              <button class="v-quieto" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Na lista" : "Ver depois"}</button>
-            </div>
+              {#if !jaTem}<button class="v-quieto" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Na lista" : "Ver depois"}</button>{/if}
+            </div>{/if}
             {#if avisoCartao}<p class="v-erro" role="alert">{avisoCartao}</p>{/if}
 
             <button class="mais-palavra" onclick={() => { maisPalavra = !maisPalavra; void manterAVista(); }} aria-expanded={maisPalavra}>Mais sobre a palavra</button>
@@ -637,7 +674,7 @@
             {/if}
           </section>
         {:else}
-          <p class="v-apoio so-largo convida">Toque numa palavra do texto para ver o que ela quer dizer.</p>
+          <p class="v-apoio so-largo convida">Escolha uma palavra do texto para ver o que ela quer dizer.</p>
           {#if separadas.length}
             <button class="v-grande separadas" onclick={() => (vista = { nome: "fabrica", alvos: [...separadas] })}>Criar {separadas.length === 1 ? "o cartão" : `os ${separadas.length} cartões`} de {separadas.slice(0, 2).join(", ")}{separadas.length > 2 ? "…" : ""}</button>
           {/if}
@@ -764,6 +801,7 @@
   .estado-palavra { margin: 8px 0 16px; }
   .feito { margin: 0 0 8px; color: var(--certo-texto); font-weight: 690; }
   .par { display: flex; gap: 8px; margin-top: 4px; }
+  .par:empty { display: none; }
   .mais-palavra { width: 100%; min-height: 48px; margin-top: 6px; padding: 0; border: 0; border-top: 1px solid var(--linha); background: none; color: var(--tinta); font-weight: 640; text-align: left; cursor: pointer; }
   .sentidos { margin: 0 0 12px; padding-left: 1.1em; display: grid; gap: 8px; }
   .def { display: block; }
