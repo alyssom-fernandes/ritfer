@@ -76,5 +76,12 @@
 "afin": {"prep":["a fim de","para"],"so":1},
 "autour": {"adv":["em volta","ao redor"],"so":1},
 "affaires": {"noun":["negócios","coisas","pertences"],"so":1},
-"propos": {"noun":["palavras","comentários","assunto"],"so":1}
+"propos": {"noun":["palavras","comentários","assunto"],"so":1},
+ "auprès": {"adv":["junto a","perto de"]},
+ "delà": {"adv":["além"]},
+ "lorsqu'il": {"phrase":["quando ele"]},
+ "lorsqu'elle": {"phrase":["quando ela"]},
+ "puisqu'il": {"phrase":["já que ele"]},
+ "consiste": {"verb":["consiste"]},
+ "musée": {"noun":["museu"]}
 }

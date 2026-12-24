@@ -126,5 +126,14 @@
 "usw": {"adv":["etc.","e assim por diante"],"so":1},
 "daran": {"adv":["nisso","disso","a isso"],"so":1},
 "hin": {"adv":["para lá"],"so":1},
-"egal": {"adj":["indiferente","tanto faz"],"so":1}
+"egal": {"adj":["indiferente","tanto faz"],"so":1},
+ "beispielsweise": {"adv":["por exemplo"]},
+ "vorne": {"adv":["na frente","adiante"]},
+ "täter": {"noun":["autor do crime","agressor"]},
+ "bessere": {"adj":["melhor"]},
+ "sämtliche": {"pron":["todos","todas"]},
+ "gibts": {"phrase":["há","tem"]},
+ "nen": {"article":["um"]},
+ "jährige": {"adj":["de idade","em anos"]},
+ "jährigen": {"adj":["de idade","em anos"]}
 }

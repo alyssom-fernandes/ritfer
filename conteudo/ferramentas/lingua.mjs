@@ -151,7 +151,7 @@ if (etapas.includes("dicionario") && lingua !== "en") {
     // "Masse" é palavra por si, e fica mesmo que as frases só tragam "Maße"; "Strasse" é só o jeito suíço de escrever
     const suico = (w, n = 0) => { const a = origens.get(w)?.filter((x) => !x.nome); return !a?.length || (n < 4 && a.every((x) => x.suica || (x.de && suico(x.de, n + 1)))); };
     // sem uso nas frases, a conta de cima não sabe: estas escrevem-se com ss (ou levam só um dos dois ß)
-    const ASSIM = { boß: "boss", roß: "ross", vermeßen: "vermessen", ablaßen: "ablassen", abgelaßen: "abgelassen", mißhandelt: "misshandelt", mißverstehen: "missverstehen", reißverschluß: "reißverschluss",
+    const ASSIM = { rußen: "russen", boß: "boss", roß: "ross", vermeßen: "vermessen", ablaßen: "ablassen", abgelaßen: "abgelassen", mißhandelt: "misshandelt", mißverstehen: "missverstehen", reißverschluß: "reißverschluss",
       schloßen: "schlossen", geschoß: "geschoss", geschoße: "geschosse", obergeschoß: "obergeschoss", untergeschoß: "untergeschoss" };
     const nova = [], tem = new Set();
     let trocadas = 0;

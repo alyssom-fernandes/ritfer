@@ -1,6 +1,13 @@
 # Dicionário revisto linha por linha. palavra: classe tradução, tradução | classe tradução. "-" tira o verbete.
+abord: loc primeiro (em "d'abord")
+formation: s formação, curso
+travers: loc através (em "à travers")
+quant: loc quanto a (em "quant à")
+jusqu'au: prep até o
+pro: s profissional
+final: adj final
 anciens: adj antigo, velho | s antigos, antepassados
-eh: interj ei, ah
+eh: interj ei
 port: s porto, porta de comunicação
 étranger: adj estrangeiro, estranho | s estrangeiro
 charles: -
@@ -20,6 +27,7 @@ lettres: s letras, cartas, literatura
 appris: v aprender | adj aprendido
 arrêt: s parada, interrupção, prisão
 hollande: np Holanda
+musée: s museu
 sac: s bolsa, saco, sacola
 siège: s assento, sede, cerco
 centrale: adj central | s central elétrica, central telefônica
@@ -30,7 +38,7 @@ prévu: adj previsto, planejado | v prever
 envoyé: adj enviado | v enviar
 nul: adj péssimo, ruim, nulo | det nenhum | pron ninguém
 sainte: adj santo, santa | s santa
-largement: adv amplamente, consideravelmente, em grande parte
+largement: adv amplamente
 martin: -
 parcours: s percurso, trajetória, caminho
 partage: s compartilhamento, divisão, partilha
