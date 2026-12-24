@@ -100,7 +100,7 @@
 車: s carro, automóvel, veículo
 時間: s tempo, hora, aula
 住む: v morar, residir, habitar
-わかる: v entender, compreender, ficar claro
+わかる: v entender, saber
 雨: s chuva, tempo chuvoso
 水: s água, líquido, enchente
 よい: adj bom, ótimo, suficiente
@@ -207,7 +207,7 @@
 多い: adj muitos, numerosos, frequente
 おいしい: adj gostoso, delicioso, saboroso
 赤い: adj vermelho, rubro
-フランス: s França
+フランス: np França
 えっ: interj hein, o quê
 毎朝: s toda manhã | adv diariamente de manhã
 顔: s rosto, cara, expressão
@@ -847,7 +847,7 @@
 いろいろ: adj vários, diversos | adv de várias formas
 ご主人: s seu marido, marido dela
 よろしい: adj bom, adequado, tudo bem
-マイク: s microfone
+マイク: s microfone | np Mike
 外国: s país estrangeiro, exterior
 もちろん: adv claro, certamente
 駅前: s frente da estação
@@ -1083,7 +1083,7 @@
 夏休み: s férias de verão
 鉛筆: s lápis
 朝ごはん: s café da manhã
-ジム: s academia, ginásio
+ジム: s academia | np Jim
 後悔: s arrependimento | v arrepender-se
 活動: s atividade, ação, operação | v atuar
 なぁ: interj ei, puxa, nossa | part né
@@ -1094,7 +1094,7 @@
 訳す: v traduzir, interpretar
 起こる: v ocorrer, acontecer, suceder
 みる: v ver, olhar, examinar
-ジョン: s panqueca coreana salgada
+ジョン: np John
 戦争: s guerra | v guerrear
 ドイツ: s Alemanha
 兄弟: s irmãos, irmãs, parceiro
@@ -1154,7 +1154,7 @@
 届ける: v entregar, enviar, notificar
 任せる: v confiar, deixar a cargo, entregar
 飲み物: s bebida
-番: s número, vez, turno | suf contador de números
+番: suf número, vez | s vez, turno
 付く: v grudar, aderir, ficar marcado
 工場: s fábrica, usina
 お返事: s resposta | v responder
@@ -1215,7 +1215,7 @@
 全く: adv totalmente, completamente | interj que nada
 日焼け: s queimadura de sol, bronzeado | v bronzear-se
 カナダ: s Canadá
-じゃん: interj tcharam, pronto, eis que
+じゃん: part né, não é
 燃える: v queimar, arder, animar-se
 レモン: s limão
 昼休み: s intervalo do almoço
@@ -1574,7 +1574,7 @@
 サンドイッチ: s sanduíche
 履く: v calçar, vestir parte de baixo
 桜: s cerejeira, flor de cerejeira, rosa-claro
-念: s ideia, cuidado, atenção
+念: s ideia, sentimento, atenção
 アナ: np Ana
 咲く: v florescer, abrir-se, florir
 落とす: v deixar cair, perder, remover
@@ -1615,7 +1615,7 @@
 神: s deus, divindade | adj incrível
 誇り: s orgulho, honra
 これら: pron estes, estas
-イエス: s Jesus, Cristo
+イエス: np Jesus | interj sim
 助け: s ajuda, auxílio, socorro
 ローマ: s Roma
 自殺: s suicídio | v suicidar-se
@@ -1668,11 +1668,11 @@
 がんばる: v esforçar-se, persistir, aguentar
 だるま: s boneco tradicional japonês sem braços
 管理人: s zelador, administrador, síndico
-ピー: adv piu, apito, bipe
+ピー: interj bipe, piu
 小学校: s escola primária
 指す: v apontar, indicar, nomear
 目覚まし: s despertador, ato de despertar
-畳: suf tatame, medida de área japonesa
+畳: s tatame | suf contador de tatames
 何分: s quantos minutos, que minuto
 部品: s peça, componente, acessório
 湯: s água quente, banho quente
@@ -1760,7 +1760,7 @@
 中学生: s estudante do ensino fundamental dois
 舞台: s palco, cenário, palco de eventos
 当店: s esta loja, nossa loja
-開店: s abertura de loja | v inaugurar loja, abrir loja
+開店: s abertura de loja | v abrir a loja
 とんび: s milhafre-preto, ladrão sorrateiro
 向ける: v virar, dirigir, apontar
 被害: s dano, prejuízo, estrago
@@ -1843,7 +1843,7 @@
 そば屋: s restaurante de sobá
 雷: s trovão, raio, relâmpago
 背広: s terno, traje social
-マスター: s dono de bar, mestre | v dominar técnica
+マスター: s dono de bar, mestre | v dominar
 お仕事: s trabalho, emprego, serviço
 体重: s peso corporal
 固い: adj duro, firme, rígido
@@ -1899,7 +1899,7 @@
 茶碗: s tigela de arroz, xícara de chá
 残す: v deixar, guardar, reservar
 時代: s época, era, período
-論: s argumento, teoria, ensaio
+論: s teoria, argumento
 いびき: s ronco
 バス停: s ponto de ônibus
 ザ: pref o verdadeiro, por excelência
@@ -1915,7 +1915,7 @@
 花粉: s pólen
 お祭り: s festival, festa tradicional
 洗濯物: s roupa para lavar, roupa lavada
-対: s contra, versus, proporção
+対: part contra, versus | s par
 利用: s uso, utilização | v utilizar
 所長: s diretor, chefe de unidade
 たって: part mesmo que, ainda que
@@ -1999,6 +1999,7 @@
 さえ: part até mesmo, sequer, contanto que
 リエル: s riel
 お誕生日: s aniversário
+例えば: adv por exemplo
 筈: s dever, expectativa, entalhe
 敵: s inimigo, adversário, ameaça
 他人: s outra pessoa, estranho, desconhecido
@@ -2057,7 +2058,7 @@
 招く: v convidar, chamar, acenar
 栗鼠: s esquilo
 満ちる: v encher-se, subir a maré, crescer a lua
-マリア: s Maria, Virgem Maria
+マリア: np Maria
 叔母さん: s tia
 首都: s capital, metrópole
 踊る: v dançar
@@ -2185,7 +2186,7 @@
 邪魔: s incômodo, obstáculo, atrapalho | v atrapalhar, incomodar
 何個: s quantas unidades, quantos
 かたい: adj duro, rígido, firme
-凛: adj imponente, frio, austero
+凛: adj altivo, sereno
 どんどん: adv rapidamente, sem parar, um após outro
 ねこ: s gato
 ベル: s sino, campainha
@@ -2287,7 +2288,7 @@
 値札: s etiqueta de preço
 金魚: s peixe dourado, peixinho dourado
 しおり: s marcador de página, guia
-場: s lugar, espaço, ocasião
+場: s lugar, situação, cena
 日差し: s luz do sol, raios solares
 かしげる: v inclinar a cabeça, pender
 セット: s conjunto, arrumação | v montar, preparar, arrumar
@@ -2335,7 +2336,7 @@
 あいだ: s intervalo, espaço entre, período | adv enquanto, durante
 運送: s transporte, frete, remessa | v transportar, enviar
 牡蠣: s ostra
-山本: s sopé da montanha, mina
+山本: np Yamamoto
 つながる: v conectar-se, ligar-se, resultar em
 チーム: s equipe, time
 熱心: adj dedicado, entusiasmado, fervoroso | s dedicação, entusiasmo
@@ -2367,7 +2368,7 @@
 含む: v conter, incluir, ter em mente
 傾向: s tendência, inclinação, propensão
 積もる: v acumular-se, empilhar-se, estimar
-スライド: s transparência para projeção, lâmina de microscópio | v deslizar, escorregar
+スライド: s slide | v deslizar
 現状: s situação atual, estado atual | adj atual
 瞬間: s momento, instante, segundo | adv num instante, momentaneamente
 板: s tábua, placa, tábua de corte
@@ -2376,7 +2377,7 @@
 夢中: adj absorvido, imerso, louco por | s transe, devaneio
 ますます: adv cada vez mais
 返信: s resposta | v responder mensagem
-行: s linha de texto, verso, fileira
+行: s linha de texto | suf rumo a
 お会計: s conta do restaurante
 しち: num sete
 ようかん: s doce de feijão em barra
@@ -2407,7 +2408,7 @@
 純一: adj puro, homogêneo | s pureza
 苦しい: adj doloroso, difícil, apertado
 会館: s salão de eventos, centro de convenções
-重: s caixa laqueada japonesa em camadas | adj pesado
+重: pref pesado, grave | s caixa laqueada de comida
 代表: s representante, representação, líder | v representar
 民謡: s canção folclórica
 ランプ: s luminária, lâmpada, luz
@@ -2481,7 +2482,7 @@
 苦労: s dificuldade, sofrimento | v passar dificuldade
 暗記: s memorização | v memorizar, decorar
 コース: s percurso, curso, raia
-カイ: s qui
+カイ: np Kai
 カ: s mosquito
 料理人: s cozinheiro, chef de cozinha
 航空: s aviação, voo
@@ -2761,7 +2762,7 @@
 英国: s Reino Unido, Grã-Bretanha
 国民: s povo, cidadãos, nação
 異常: adj anormal, incomum, extraordinário | s anomalia, anormalidade
-ホワイト: s branco, corretivo líquido
+ホワイト: s branco | np White
 積極的: adj proativo, positivo, participativo
 せいぜい: adv no máximo, quando muito
 上等: adj de primeira qualidade, excelente | interj ótimo, pode vir
@@ -2818,7 +2819,7 @@
 だいじょうぶ: adj tudo bem, seguro | adv com certeza | interj estou bem
 木の葉: s folha de árvore, folhagem
 豚肉: s carne de porco
-ハンバーグ: s bife de hambúrguer sem pão
+ハンバーグ: s hambúrguer no prato, sem pão
 火星: s Marte
 最悪: adj pior, péssimo, horrível | interj que horror
 事件: s incidente, caso, acontecimento
@@ -2923,7 +2924,7 @@
 写す: v copiar, retratar, imitar
 条: s artigo, cláusula, seção | suf contador de linhas
 禁止: s proibição, veto | v proibir, vetar
-バッハ: s compositor alemão Johann Sebastian Bach
+バッハ: np Bach
 足し: s complemento, reforço, ajuda
 はっきり: adv claramente, nitidamente, definitivamente
 住まう: v morar, residir
@@ -2940,7 +2941,7 @@
 ハクビシン: s civeta-de-palmeira-mascarada
 片づく: v arrumar-se, resolver-se, terminar
 手放す: v soltar, abrir mão, deixar ir
-たとえば: adv supondo
+たとえば: adv por exemplo, supondo
 か所: suf contador para lugares, partes, trechos
 年寄り: s idoso, pessoa mais velha
 たんす: s cômoda, armário
@@ -2949,7 +2950,7 @@
 水抜き: s drenagem de água, ralo | v drenar
 空ける: v esvaziar, desocupar, ausentar-se
 洗剤: s detergente, produto de limpeza
-右隣: s vizinho da direita
+右隣: s o lado direito, vizinho da direita
 資格: s qualificação, requisito, capacidade
 勤務: s serviço, expediente, trabalho | v trabalhar
 芝刈り: s corte de grama
@@ -3025,7 +3026,6 @@
 男湯: s banho masculino em casa pública
 女湯: s banho feminino em casa pública
 取り: s ato de pegar, atração principal final
-昭: pref era Showa 1926 a 1989
 追う: v perseguir, seguir, expulsar
 記念: s comemoração, lembrança, recordação | v comemorar, celebrar
 運転士: s motorista profissional, maquinista, oficial náutico
@@ -3078,7 +3078,7 @@
 薫: s aroma agradável, fragrância
 かつお節: s flocos secos de peixe bonito
 反則: s falta, infração, violação | v cometer falta
-苦: s dor, angústia, sofrimento
+苦: s sofrimento, dor
 ご注意: s atenção, cuidado, aviso | v ter cuidado
 越す: v atravessar, superar, passar o tempo
 お孫さん: s neto de alguém, neta de alguém
@@ -3093,7 +3093,7 @@
 建材: s material de construção
 先方: s outra parte, destino, à frente
 語尾: s terminação da palavra, fim da frase
-弁: s fala, dialeto, marmita japonesa
+弁: s dialeto, fala, válvula
 早退: s saída antecipada | v sair mais cedo
 すき焼き: s cozido japonês de carne e legumes
 工務店: s empreiteira, construtora
@@ -3130,7 +3130,7 @@
 明太: s escamudo-do-alasca, ovas apimentadas de escamudo
 ご両親: s pais de alguém
 新米: s arroz novo, iniciante, novato
-綾: s desenho, sarja, figura de linguagem
+綾: s padrão de tecido
 土手: s barranco, ensopado de tendão bovino com missô
 骨付き: adj com osso | s esqueleto
 わかす: v ferver, aquecer, empolgar
@@ -3216,7 +3216,7 @@
 先ほど: adv há pouco, agora mesmo | s momento atrás
 小倉トースト: s torrada com pasta de feijão doce e manteiga
 調律師: s afinador de pianos
-呉: s cidade japonesa de Kure
+呉: np Kure
 給食室: s refeitório escolar
 皿洗い: s lavagem de louça
 振り向く: v virar-se, olhar para trás, dar atenção
@@ -3287,7 +3287,7 @@
 趣旨: s propósito, intenção, essência
 曜日: s dia da semana
 仕入れ: s compra de estoque, abastecimento
-岡山: s província japonesa de Okayama
+岡山: np Okayama
 焦げる: v queimar, chamuscar, torrar
 方々: s pessoas, todos, cada um
 身構える: v pôr-se em guarda, preparar-se
@@ -3378,7 +3378,7 @@
 奨学金: s bolsa de estudos, crédito educativo
 衣装: s roupa, fantasia, traje
 いかなご: s peixe galeota-do-pacífico
-漁: s pesca, coleta de frutos do mar, pescaria
+漁: s pesca
 くぎ煮: s conservas de peixinhos cozidos doces
 解禁: s liberação, abertura de temporada | v liberar
 あちこち: adv aqui e ali, por toda parte, em vários lugares
@@ -3776,7 +3776,7 @@
 にゃ: interj miau
 にゅうがく: s ingresso escolar, matrícula | v matricular-se
 にょうぼう: s esposa, dama da corte
-ヒューズ: s fusível
+ヒューズ: s fusível | np Hughes
 ひょう: s leopardo
 みゃく: s pulso, veia, cordilheira
 ミュージック: s música
@@ -3818,9 +3818,6 @@
 ガ: s mariposa
 グラス: s copo, vidro, óculos
 ゲスト: s convidado
-デ: part de
-ディ: suf dia
-フェ: s enxada
 ウェブ: s rede, teia mundial
 チェ: interj droga, puxa, tsc
 シェフ: s chefe de cozinha, cozinheiro-chefe
@@ -3838,11 +3835,11 @@
 意識: s consciência, percepção, senso | v estar consciente, perceber
 不明: adj incerto, obscuro, desconhecido | s ignorância, falta de clareza
 おりる: v descer, desembarcar, desistir
-ジョー: s mandíbula, queixo
+ジョー: np Joe
 除く: v remover, excluir, excetuar
 逆らう: v opor-se, desobedecer, ir contra
 空巣: s furto a residência vazia, casa vazia
-つり: s pesca, troco, isca de cliques
+つり: s pesca, troco
 奇麗: adj bonito, limpo, puro
 知り合い: s conhecido, conhecida
 煙草: s tabaco, cigarro, charuto
@@ -3856,7 +3853,7 @@
 あやまち: s erro, falha, deslize
 ゆるす: v permitir, perdoar, isentar
 肯定的: adj afirmativo, positivo
-徒: s bando, grupo, turma
+徒: s seguidores, bando
 手本: s modelo, exemplo, exemplar
 取り引き: s transação, negócio, negociação | v negociar, fazer negócio
 ロング: adj longo | s comprimento longo
@@ -3897,7 +3894,7 @@
 徹夜: s noite em claro, virar a noite | v passar a noite acordado
 目前: s diante dos olhos, iminência | adj iminente
 迫る: v aproximar-se, chegar perto, pressionar, coagir
-割引き: s desconto, abatimento | suf décimos de desconto
+割引き: s desconto, abatimento
 隣人: s vizinho, vizinha, vizinhança
 遭う: v encontrar, deparar-se com, sofrer, passar por
 昏睡: s coma, sono profundo | v entrar em coma, dormir profundamente
@@ -3928,13 +3925,13 @@
 通信: s comunicação, correspondência, transmissão | v comunicar-se, transmitir
 かみつく: v morder, atacar com mordida, responder rispidez, atacar verbalmente
 街路: s rua, avenida, via
-たずねる: v visitar, fazer visita
+たずねる: v perguntar, visitar
 訴える: v apelar, chamar atenção, reclamar
 適する: v adequar-se, convir
 生計: s sustento, meio de vida
 つつ: part enquanto, embora, apesar de
 降り止む: v parar de chover ou nevar
-片手: s uma mão, cinco unidades de dinheiro
+片手: s uma mão
 怠惰: adj preguiçoso, ocioso, indolente | s preguiça, ociosidade
 校舎: s prédio escolar
 建設中: s em construção
@@ -4055,11 +4052,11 @@
 有り金: s dinheiro disponível, dinheiro em mão
 委託: s encargo, consignação | v encarregar, confiar
 空腹: s fome, estômago vazio | adj faminto, com fome
-頂ける: v poder receber, poder aceitar, poder comer ou beber, ser aceitável
+頂ける: v poder receber, poder comer
 行き着く: v chegar ao destino, chegar a uma conclusão
 ぜんぶ: s tudo, totalidade | adv inteiramente, totalmente
 ほどよい: adj moderado, adequado, ideal, na medida
-日替わり: s mudança diária | adj que muda todo dia
+日替わり: adj do dia, que muda todo dia
 定食: s refeição em prato feito, teishoku
 冷静: s calma, compostura | adj calmo, sereno
 わずか: adj pouco, pequeno, escasso | adv apenas, só, meramente
@@ -4086,7 +4083,7 @@
 駆ける: v correr, disparar, galopar
 弁護: s defesa, justificação | v defender, advogar
 ペンキ: s tinta
-難: s dificuldade, problema, defeito
+難: s dificuldade | pref difícil de
 ねだる: v implorar, importunar
 思える: v parecer, dar a impressão
 ショック: s choque, impacto, crise
@@ -4108,7 +4105,6 @@
 飼い慣らす: v domar, domesticar
 いな: interj não | s recusa, objeção
 そる: v raspar, barbear-se, curvar-se
-ジュ: s suco
 議会: s congresso, parlamento, assembleia
 ちがい: s diferença, distinção, erro, engano
 堅い: adj duro, sólido, firme
@@ -4133,7 +4129,6 @@
 授業中: s durante a aula
 怪我: s ferimento, lesão, acidente | v machucar-se, ferir
 死亡: s morte, mortalidade | v morrer, falecer
-アル: v ser, estar verbo auxiliar
 バル: s bar espanhol
 知性: s inteligência
 休息: s descanso, repouso | v descansar
@@ -4167,7 +4162,7 @@
 ネギ: s cebolinha, alho-poró japonês
 見捨てる: v abandonar, desertar, largar
 殴る: v bater, espancar, atingir
-等: s classe, ordem | suf etcétera, e outros, igual, iso
+等: suf entre outros | s classe, categoria | adj igual
 シカゴ: s Chicago
 投げつける: v arremessar, atirar, dirigir insultos, destratar
 野原: s campo, planície
@@ -4269,7 +4264,7 @@
 金髪: s cabelo loiro | adj loiro
 復讐: s vingança | v vingar-se
 作家: s autor, escritor, romancista
-アラン: s Alan nome próprio
+アラン: np Alan
 ハンバーガー: s hambúrguer
 借り: s empréstimo, dívida, favor devido, ressentimento
 癌: s câncer
@@ -4549,7 +4544,7 @@
 典型的: adj típico, representativo
 イギリス人: s britânico, inglês
 しびれる: v amortecer, formigar, levar choque elétrico, ficar extasiado
-イブ: s véspera, noite anterior
+イブ: s véspera | np Eva
 予防: s prevenção, proteção, precaução | v prevenir, proteger
 国際: adj internacional
 障害者: s pessoa com deficiência
@@ -4580,7 +4575,7 @@
 だらしない: adj desleixado, relaxado, fraco, sem vontade
 受動的: adj passivo
 新製品: s produto novo, lançamento
-開発: s desenvolvimento, cultivo, exploração | v desenvolver, cultivar, explorar
+開発: s desenvolvimento, exploração | v desenvolver, explorar
 為: s bem, benefício, propósito | adv por, para, por causa de
 鉄道: s ferrovia, estrada de ferro, transporte ferroviário
 解決: s solução, resolução, acordo | v resolver, solucionar
@@ -4602,7 +4597,7 @@
 気楽: adj despreocupado, confortável, à vontade | s despreocupação, conforto
 こつ: s jeito, macete, habilidade, osso
 なか: s dentro, interior, meio
-核: s caroço, semente, núcleo, cerne
+核: s núcleo, energia nuclear
 兵器: s armas, armamento, arma
 答: s resposta, réplica, solução
 信頼: s confiança, fé, crédito | v confiar, ter fé
@@ -4715,7 +4710,7 @@
 藁: s palha
 煉瓦: s tijolo
 肖像: s retrato, imagem, semelhança
-画: s quadro, desenho, pintura
+画: suf pintura, imagem
 掛かる: v levar tempo, custar, pendurar
 雛菊: s margarida
 摘む: v colher, arrancar, cortar
@@ -4734,14 +4729,14 @@
 凱旋: s retorno triunfal | v voltar em triunfo
 ペニシリン: s penicilina
 功績: s feito, mérito, serviço distinguido
-見分け: s distinção, discriminação
+見分け: s distinção
 やせる: v emagrecer, perder peso, empobrecer
 外相: s ministro das Relações Exteriores, chanceler
 代理: s representação, agência, procurador | adj substituto, interino
-諸国: s vários países, várias regiões
+諸国: s vários países
 支援: s apoio, suporte, ajuda | v apoiar, sustentar, ajudar
 皮肉: s ironia, sarcasmo, cinismo | adj irônico, sarcástico
-数多く: adv em grande número | adj numerosos
+数多く: adv em grande número
 有用: adj útil, proveitoso | s utilidade
 発明: s invenção | adj inteligente, esperto
 生み出す: v criar, produzir, inventar
@@ -4765,7 +4760,7 @@
 設ける: v preparar, providenciar, estabelecer, organizar
 ステージ: s palco, apresentação, fase
 サンタクロース: s Papai Noel
-オレ: interj olé
+オレ: pron eu
 兄貴: s irmão mais velho, chefe, veterano
 大多数: s grande maioria
 ギリギリ: adv por pouco, no limite | adj apertado
@@ -4852,13 +4847,13 @@
 財政的: adj financeiro, fiscal
 善良: adj bondoso, virtuoso
 法律: s lei, legislação, ato
-千葉: s Chiba cidade e província
+千葉: np Chiba
 情けない: adj miserável, lamentável, vergonhoso
 移民: s imigração, emigração, imigrante | v imigrar, emigrar
 同化: s assimilação, absorção, adaptação | v assimilar, absorver, adaptar-se
 米国: s Estados Unidos, América
 民族: s povo, nação, etnia
-山間: s entre montanhas | adj montanhoso
+山間: s região entre montanhas
 農民: s fazendeiro, camponês, agricultor | adj rural
 民間: adj privado, não governamental, popular, folclórico
 適用: s aplicação | v aplicar
@@ -4895,7 +4890,7 @@
 創る: v fazer, produzir, preparar comida, criar
 ボード: s quadro, placa, prancha
 駒: s peça de jogo, cavalete
-一昨: s anteontem, anterior
+一昨: pref retrasado
 暮らし向き: s condições de vida, situação financeira
 一案: s ideia, plano
 光り輝く: v brilhar, cintilar, reluzir
@@ -4918,7 +4913,7 @@
 アーム: s braço, suporte
 チェアー: s cadeira
 長居: s visita longa, demora | v demorar-se
-てる: v estar fazendo, estar em estado
+てる: suf estar fazendo, estar em um estado
 気前: s generosidade
 標識: s placa, sinal, marcador
 苛立つ: v irritar-se, perder a paciência
@@ -4935,7 +4930,7 @@
 勤勉: adj diligente, trabalhador, esforçado | s diligência, trabalho duro
 名古屋: s Nagoya cidade no Japão
 こじる: v forçar, abrir com alavanca
-ポマト: s pomato cruzamento de tomate e batata
+ポマト: s pomato, planta de tomate com batata
 おしなべて: adv em geral, em suma
 いよいよ: adv cada vez mais, finalmente, enfim
 大会: s convenção, torneio, competição
@@ -5024,7 +5019,7 @@
 サーブ: s saque, serviço | v sacar, servir
 好きずき: s questão de gosto
 くたくた: adj exausto, esgotado, mole
-徒歩: s a pé, caminhada
+徒歩: s caminhada | adv a pé
 ニュー: adj novo
 オープン: s abertura | adj aberto, franco
 搬送: s transporte, remoção | v transportar, hospitalizar
@@ -5045,7 +5040,7 @@
 水着: s roupa de banho, maiô, sunga
 キリキリ: adv rangendo, apertado, girando rápido
 黒服: s terno preto, roupa de luto, funcionário de preto
-ケイタイ: s celular | v carregar consigo
+ケイタイ: s celular
 要する: v precisar, exigir, levar
 はちみつ: s mel
 花びん: s vaso de flores
@@ -5073,7 +5068,7 @@
 遊山: s passeio, excursão, piquenique
 あー: interj ah, oh, sim
 めんどくさい: adj chato, incômodo, trabalhoso
-楼: s torre, edifício alto, mirante
+楼: s torre, pavilhão
 幻影: s fantasma, visão, ilusão | adj ilusório, fantasmagórico
 しんどい: adj cansado, exausto, penoso
 姿勢: s postura, posição, atitude
@@ -5084,7 +5079,7 @@
 有益: adj benéfico, útil, proveitoso
 バスケ: s basquete
 中央: s centro, meio, capital | adj central
-水中: s debaixo d'água | adj subaquático
+水中: s dentro da água | adj subaquático
 シドニー: s Sydney
 妄想: s delírio, ideia maluca, fantasia | v delirar, fantasiar
 講義: s palestra, aula expositiva | v palestrar, dar aula
@@ -5111,7 +5106,7 @@
 裏返し: s do avesso, lado oposto | adj invertido
 不味い: adj de gosto ruim, ruim, feio
 はさまる: v ficar entre, ficar preso
-チン: adv som de campainha, aquecimento no micro-ondas
+チン: s plim, sino do micro-ondas | v esquentar no micro-ondas
 漸く: adv finalmente, aos poucos, mal
 心地良い: adj agradável, confortável
 ボディガード: s guarda-costas
@@ -5165,7 +5160,7 @@
 スウェーデン: s Suécia
 彫像: s estátua, escultura
 キャンディー: s bala, doce
-こっけい: adj engraçado, cômico, ridículo | s comicidade
+こっけい: adj cômico, engraçado
 四苦: s quatro sofrimentos do budismo
 八苦: s oito sofrimentos do budismo
 宇宙人: s alienígena, extraterrestre
@@ -5211,7 +5206,7 @@
 ばっかり: part só, apenas, cerca de
 ケモナー: s fã de personagens animais humanizados
 爽やか: adj fresco, refrescante, claro
-正: s verdadeiro, regular, original | num dez duodecilhões
+正: adj certo, verdadeiro | pref oficial
 派遣: s envio, dispensa | v enviar, destacar
 公立: s público, instituição pública
 公立校: s escola pública
@@ -5343,7 +5338,7 @@
 不可能: adj impossível | s impossibilidade
 天体: s corpo celeste, objeto astronômico
 オクスフォード: s Oxford
-幾つ: adv quantos, quant
+幾つ: pron quantos, quantos anos
 外食: s comer fora
 満月: s lua cheia | adj de lua cheia
 あなた達: pron vocês
@@ -5381,7 +5376,7 @@
 デンマーク: s Dinamarca
 なめる: v lamber, chupar, provar, passar por dificuldade
 両方とも: pron ambos, os dois | adv tanto um quanto outro
-な〜: interj ei, olha, ora, bom
+な〜: part né, puxa
 かくれんぼ: s esconde-esconde
 レッスン: s aula, lição
 パンク: s pneu furado, estouro, lotação | v furar pneu, estourar, lotar
@@ -5433,7 +5428,7 @@
 額縁: s moldura, caixilho
 付き合い: s convivência, socialização, obrigação social, acompanhar
 アルゼンチン: s Argentina
-共: s junto com | pref ambos, todos | suf mesmo
+共: suf junto com, mesmo | pref ambos, todos
 堪能: adj proficiente, hábil | s satisfação plena | v desfrutar plenamente
 ぬいぐるみ: s bicho de pelúcia, fantasia de corpo inteiro
 吐く: v exalar, dizer, vomitar
@@ -5446,8 +5441,8 @@
 トイレット: s toalete, banheiro
 ペーパー: s papel, artigo científico, lixa
 食前: s antes das refeições | adv antes de comer
-おでこ: s testa, fronte, não pescar nada
-寒: s inverno rigoroso, dias mais frios
+おでこ: s testa
+寒: s frio, auge do inverno
 告る: v confessar amor, declarar-se
 機内: s interior do avião | adj de bordo
 モード: s modo, ajuste, estado
@@ -5500,7 +5495,7 @@
 婚: suf casamento
 イチジク: s figo, figueira
 種: s tipo, espécie, variedade
-無し: s sem, ausência | adj inaceitável, não dá
+無し: suf sem | s ausência | adj inaceitável
 原本: s original, documento original, origem, fonte
 明朝: s amanhã de manhã | adv amanhã cedo
 繊細: adj delicado, fino, sensível, sutil
@@ -5510,7 +5505,7 @@
 復活祭: s Páscoa
 反省: s reflexão, reconsideração, arrependimento | v refletir, arrepender-se
 大方: s maior parte, maioria | adv em geral, quase
-マシ: adj melhor, preferível | suf adicional, a mais
+マシ: adj melhor, menos ruim
 些細: adj trivial, insignificante
 ミス: s erro, engano, falha | v errar
 高所: s lugar alto, altura, ponto de vista amplo
@@ -5528,7 +5523,7 @@
 位置: s posição, localização, lugar
 設置: s instalação, estabelecimento | v instalar, estabelecer
 たい: s pargo | suf querer
-しゃぶしゃぶ: s shabu-shabu cozido de fatias finas
+しゃぶしゃぶ: s cozido de fatias finas de carne
 二十: num vinte
 象徴的: adj simbólico
 騒ぐ: v fazer barulho, alvoroçar, festejar
@@ -5538,7 +5533,7 @@
 名付ける: v nomear, chamar, batizar
 感傷的: adj sentimental, emotivo
 カチカチ: adv tique-taque, duro, congelado
-バイク: s moto, motocicleta, bicicleta
+バイク: s moto, motocicleta
 恋: s amor romântico, paixão
 真剣: adj sério, sincero | s espada de verdade
 からかう: v provocar, zombar, brincar
@@ -5559,7 +5554,7 @@
 ばかばかしい: adj absurdo, ridículo, bobo
 カ国: suf contador de países
 イイ: s Irã-Iraque
-ロン: s vitória ao pegar peça descartada
+ロン: np Ron
 ナチス: s nazista, partido nazista
 リャマ: s lhama
 苺: s morango
@@ -5571,7 +5566,7 @@
 本質: s essência, natureza verdadeira
 故郷: s terra natal, cidade natal
 身内: s parentes, família, pessoas próximas
-まる: s círculo, totalidade, inteiro, dinheiro
+まる: s círculo, redondo | pref inteiro
 のんびり: adv tranquilamente, sem pressa | v relaxar, sossegar
 ゾウ: s elefante
 ジェンダー: s gênero
@@ -5611,9 +5606,9 @@
 情報: s informação, notícia, informática
 本当に: adv realmente, verdadeiramente, de verdade
 ちゃん: suf sufixo afetuoso
-位: s trono, coroa, posição, cargo
+位: part cerca de | s posição, nível
 様: suf senhor, senhora, polidez | s estado, situação, aparência
-しまう: v terminar, acabar, fechar, encerrar
+しまう: v guardar, acabar fazendo, terminar
 によって: loc segundo, conforme, devido a, por meio de
 内: s dentro, interior | adv durante, entre
 だって: conj porque, afinal, mas
@@ -5621,7 +5616,7 @@
 用: s tarefa, assunto, uso
 による: loc por meio de, devido a, por causa de
 いつも: adv sempre, o tempo todo | adj habitual, regular
-高: s quantidade, valor, volume
+高: pref alto | suf quantia, volume
 サイト: s página, local
 超: pref extremamente, super | adv com certeza, absolutamente
 一番: s primeiro lugar, número um | adv mais, melhor
@@ -5665,7 +5660,7 @@
 室: s quarto, sala
 撮影: s fotografia, filmagem | v fotografar, filmar
 やすい: adj fácil | suf propenso a, fácil de
-戦: s guerra, batalha, campanha
+戦: s batalha, partida | suf guerra de
 決定: s decisão, determinação | v decidir, determinar
 王: s rei, soberano, campeão
 シリーズ: s série
@@ -5678,7 +5673,7 @@
 個: suf contador de coisas pequenas, contador de unidades militares | s indivíduo
 効果: s efeito, eficácia
 寝: s sono, dormida
-書: s carta, livro, escrito
+書: s caligrafia, livro | suf documento
 過去: s passado
 派: s grupo, facção, corrente política, escola de pensamento
 こいつ: pron este, esse, este aqui
@@ -5698,7 +5693,7 @@
 週間: s semana
 その後: adv depois disso, em seguida
 なんで: adv por quê, para quê, como
-主: adj principal, chefe | s papel principal
+主: adj principal | s dono, senhor
 社: s santuário xintoísta
 議員: s parlamentar, deputado, membro da assembleia
 データ: s dados
@@ -5722,7 +5717,7 @@
 億: num cem milhões
 流れ: s fluxo, corrente, curso
 表示: s indicação, exibição, display, mostrador | v indicar, exibir
-かい: part né, não é, será
+かい: s vez, concha, reunião | part é
 施設: s instalação, estabelecimento, abrigo, asilo
 観: s aparência, aspecto, espetáculo, vista
 誕生: s nascimento, criação | v nascer
@@ -5731,7 +5726,7 @@
 とりあえず: adv primeiro, por enquanto, pelo menos
 ほぼ: adv quase, aproximadamente, mal, dificilmente
 保護: s proteção, preservação | v proteger, preservar
-官: s governo, burocracia, cargo público
+官: s governo, autoridade
 権: suf direito | s autoridade, poder
 詳細: s detalhes, pormenores | adj detalhado, específico
 調べ: s investigação, exame, melodia
@@ -5750,7 +5745,7 @@
 国内: s dentro do país | adj doméstico, interno
 巻: s rolo, volume
 師: s mestre, mentor, líder religioso | suf especialista
-未: s ovelha signo do zodíaco
+未: s signo da ovelha | pref ainda não
 現実: s realidade, fato
 アップ: s aumento, subida, upload | v aumentar, subir
 ガン: s câncer, arma de fogo
@@ -5776,7 +5771,7 @@
 監督: s supervisão, diretor, supervisor | v supervisionar, dirigir
 素晴らしい: adj maravilhoso, esplêndido, magnífico
 経営: s administração, gestão | v administrar, gerir
-良: s bom, boa qualidade, conceito bom
+良: adj bom | s boa qualidade
 読み: s leitura, interpretação, julgamento
 または: conj ou
 セックス: s sexo, relação sexual
@@ -5805,7 +5800,7 @@
 どういう: adj que tipo de, qual
 に関して: loc a respeito de, sobre
 低: pref baixo, inferior
-専用: s uso exclusivo, privativo | adj dedicado, exclusivo | v usar exclusivamente
+専用: s uso exclusivo | adj exclusivo
 当: pref este, nosso | s justiça, acerto, conta corrente
 指定: s designação, especificação | v designar, especificar
 機関: s órgão, instituição, motor
@@ -5826,7 +5821,7 @@
 ランキング: s classificação, lista dos melhores
 凄い: adj incrível, impressionante, terrível | adv muito, extremamente
 枠: s moldura, quadro, limite
-級: s série escolar, ano, classe, nível | suf kyu graduação
+級: s nível, classe, ano escolar
 すでに: adv já, anteriormente, sem dúvida
 それでも: conj mesmo assim, ainda assim, no entanto
 はじめ: s começo, início, origem
@@ -5852,9 +5847,9 @@
 株式会社: s sociedade anônima, empresa
 科: s departamento, curso, família
 費: suf custo, despesa
-いずれ: pron qual, onde, quem | adv de qualquer forma, cedo ou tarde
+いずれ: adv cedo ou tarde, um dia | pron qual
 っぽい: suf meio, parecido com, propenso a, aparentemente
-やっぱ: adv também, igualmente, ainda, como antes
+やっぱ: adv como eu pensava, afinal, no fim
 スタート: s início, começo, largada | v começar, partir
 メッセージ: s mensagem
 メーカー: s fabricante, produtor
@@ -5864,10 +5859,10 @@
 団体: s grupo, organização, associação
 定期: s período fixo, passe de transporte | adj regular, periódico
 導入: s introdução, implantação | v introduzir, implantar
-杯: s copo de saquê, troca ritual de copos
+杯: suf contador de copos cheios | s copo de saquê
 様々: adj vários, diversos
 公演: s apresentação pública, espetáculo | v apresentar-se
-合: s gō unidade de volume, gō décimo de montanha
+合: s gō, medida de cerca de 180 ml
 報道: s reportagem, notícia, cobertura | v noticiar, reportar
 感覚: s sensação, sentido, sentimento
 指導: s orientação, liderança, instrução | v orientar, instruir
@@ -5880,13 +5875,12 @@
 バンド: s banda, faixa, pulseira
 メイン: adj principal | s prato principal, parte principal
 安: pref barato | suf descuidado, imprudente
-最: pref o mais, extremo | adj supremo, conspicuo
+最: pref o mais
 殺し: s assassinato, homicídio, assassino
 雰囲気: s atmosfera, clima, ambiente
 頂く: v receber, comer, beber
 すら: part até, mesmo
 そこで: conj então, por isso
-っと: part né, certo, ali, eu vou
 ものの: conj embora, apesar de
 勝ち: s vitória
 友: s amigo, companheiro, acompanhamento, complemento
@@ -5917,7 +5911,7 @@
 連れ: s acompanhante, companhia, terceiro protagonista
 および: conj e, bem como
 ごめんなさい: loc desculpe, perdão, sinto muito
-だい: part é?, não é?, ser, é
+だい: part é, não é
 アイテム: s item, objeto
 カラー: s cor, colarinho
 世代: s geração
@@ -5934,7 +5928,7 @@
 キャラクター: s personagem, personalidade, caráter
 ベース: s base, baixo
 主人公: s protagonista, personagem principal, herói
-優勝: s campeonato, vitória geral, êxtase, paraíso | v sagrar-se campeão
+優勝: s título, campeonato | v ser campeão
 周辺: s arredores, entorno, periferia
 団: s grupo, corpo, partido
 実験: s experimento, experiência | v experimentar
@@ -5949,14 +5943,14 @@
 アカウント: s conta
 エネルギー: s energia, força, fonte de energia
 リアル: adj real, realista, sério, autêntico | s blog em tempo real
-付: suf datado, data, data de vigência
+付: suf com data de
 再生: s restauração, reciclagem, reprodução | v restaurar, reciclar, reproduzir
 取得: s obtenção, aquisição | v obter, adquirir
 回復: s recuperação, restauração | v recuperar-se, restaurar
 姫: s princesa, moça nobre, menina
 実行: s execução, prática | v executar, realizar
 引き: s puxão, influência, tração, espaço para recuar câmera
-界: s fronteira, limite, área
+界: suf mundo, meio | s fronteira, limite
 総合: s síntese, combinação, integração | adj geral, combinado
 類: s tipo, espécie, semelhantes
 おれ: pron eu
@@ -5983,11 +5977,11 @@
 剤: suf remédio, agente, substância
 基地: s base militar
 声優: s dublador, dubladora
-帯: suf faixa, cinturão
+帯: suf faixa, zona | s faixa
 扱い: s tratamento, atendimento, manuseio, operação
 支持: s apoio, suporte, endosso | v apoiar, sustentar
 料: suf taxa, preço | s material
-昭和: adj nostálgico da era Shōwa, antiquado
+昭和: s era Showa, de 1926 a 1989 | adj antiquado
 本来: adv originalmente, primordialmente, essencialmente | adj próprio, legítimo
 注目: s atenção, observação | v observar, prestar atenção
 消し: s redução de influência, jogada de redução
@@ -6003,13 +5997,13 @@
 園: s jardim, pomar, parque
 放題: suf à vontade, sem controle
 構成: s composição, construção, formação | v compor, formar
-脚: s pé, pata, perna, marcha
+脚: s perna, pé
 製造: s fabricação, produção | v fabricar, produzir
 詐欺: s fraude, golpe, estelionato
 速: suf marcha, velocidade, contador de marchas
 すみません: interj desculpe, com licença, obrigado
 デビュー: s estreia | v estrear
-ヤバい: adj perigoso, arriscado, terrível, péssimo
+ヤバい: adj perigoso, incrível, péssimo
 人類: s humanidade, espécie humana
 作成: s elaboração, redação | v elaborar, redigir
 内部: s interior, parte interna | adj interno
@@ -6018,10 +6012,10 @@
 学園: s escola, instituição de ensino
 将来: s futuro, perspectivas
 手段: s meio, maneira, método
-末: s fim, ponta, topo, final do ano ou mês
+末: s fim, final, ponta
 業: s trabalho, negócio, estudo
-楽天: s otimismo
-死に: s morte, morrer | pref inútil, morto, maldito
+楽天: s otimismo | np Rakuten
+死に: s morte
 毛: s pelo, cabelo, pelagem
 確保: s garantia, obtenção, belay escalada | v garantir, assegurar
 税: s imposto, tributo
@@ -6078,7 +6072,7 @@
 目指し: s objetivo, meta, olhar
 落とし: s queda, perda, esquecimento, omissão
 連載: s publicação em série | v publicar em série
-院: suf câmara legislativa | s pós-graduação, instituição médica
+院: suf hospital, instituição | s pós-graduação
 首相: s primeiro-ministro, chanceler
 オリンピック: s Olimpíadas, Jogos Olímpicos
 ブランド: s marca, marca de luxo
@@ -6120,7 +6114,7 @@
 処分: s descarte, venda, medida, providência
 分野: s área, campo, esfera
 医師: s médico, médica
-図: s desenho, figura, diagrama
+図: s figura, diagrama, desenho
 投げ: s arremesso, lançamento, desistência de jogo, venda com prejuízo
 最強: adj o mais forte
 男女: s homens e mulheres, ambos os sexos
@@ -6139,12 +6133,12 @@
 相: suf ministro
 認定: s autorização, reconhecimento | v autorizar, reconhecer
 調整: s ajuste, regulagem, coordenação | v ajustar, regular
-電: s relâmpago, raio
+電: pref elétrico
 あまりに: adv demais, excessivamente, muito
 くそ: interj droga, merda | s fezes
 世: s mundo, sociedade, época
 住宅: s moradia, residência, habitação
-副: pref assistente, vice- | s cópia, duplicata, advérbio
+副: pref vice-, auxiliar | s cópia
 単位: s unidade, crédito, ponto
 少なくとも: adv pelo menos, no mínimo
 建築: s construção, arquitetura | v construir
@@ -6166,7 +6160,7 @@
 ショー: s espetáculo, apresentação, exposição
 バランス: s equilíbrio, balanço | v equilibrar-se
 レッド: s vermelho
-和: s soma, harmonia, paz
+和: s estilo japonês, harmonia, soma
 埼玉: s Saitama cidade e província
 座: s assento, lugar, posição, status
 思い出: s lembrança, memória, recordação
@@ -6200,7 +6194,7 @@
 ノー: interj não | pref sem
 ミニ: pref mini- | s minissaia
 体制: s sistema, estrutura, regime
-即: adv instantaneamente, imediatamente | pref igual a, é | s unidade dos opostos
+即: adv imediatamente
 当たり: s acerto, êxito, palpite, previsão
 生物: s ser vivo, organismo, biologia
 産: s parto, nascimento | suf nativo de, produto de
@@ -6217,23 +6211,23 @@
 別れ: s despedida, separação, término
 否定: s negação, recusa | v negar, rejeitar
 回転: s rotação, giro, circulação | v girar, rodar
-将軍: s general
+将軍: s general, xogum
 強制: s coerção, compulsão, imposição | v forçar, obrigar
 当選: s eleição, vitória | v ser eleito, ganhar prêmio
 感動: s emoção, comoção, entusiasmo | v emocionar-se, comover-se
 憲法: s constituição, regras
-本格: s método original | adj genuíno, autêntico
+本格: adj autêntico, genuíno
 炎: s chama, labareda, paixão
 特殊: adj especial, peculiar
-現地: s local real, cena, lugar onde se vive
+現地: s local, lugar dos fatos
 美少女: s bela garota, menina bonita
 装備: s equipamento | v equipar
 酷い: adj cruel, terrível, intenso
 そのもの: loc a própria coisa | suf em si mesmo
-とっても: adv muito, extremamente, de modo algum
+とっても: adv muito
 どうしても: adv de jeito nenhum, de qualquer maneira, querendo ou não, de forma alguma
-やばい: adj perigoso, arriscado, terrível, péssimo
-アレ: pron aquilo, aquele, aquela pessoa | s então, naquele momento
+やばい: adj perigoso, incrível, péssimo
+アレ: pron aquilo, aquele
 オタク: s fã obsessivo, pessoa obcecada por cultura pop
 オフィス: s escritório
 カット: s corte, redução | v cortar, omitir
@@ -6241,7 +6235,7 @@
 グッズ: s produtos, mercadorias
 パターン: s padrão, modelo, comportamento previsível
 共同: s cooperação, colaboração, uso comum | adj comum, conjunto
-剛: s força, robustez | adj forte, resistente
+剛: s força, rigidez
 奴隷: s escravo, escrava, servidão
 怒り: s raiva, ira, fúria
 戦略: s estratégia, tática
@@ -6272,7 +6266,7 @@
 伝: s intermediário, contato, conexão
 公: adj oficial, público, governamental
 兵: s soldado, tropa, exército
-匹: suf contador de rolos de tecido | s rolo de tecido
+匹: suf contador de animais pequenos
 取材: s coleta de informações, reportagem | v entrevistar, cobrir
 学習: s aprendizado, estudo | v aprender, estudar
 容疑: s suspeita, acusação
@@ -6299,7 +6293,7 @@
 愛知: s Aichi província
 整備: s manutenção, preparação | v manter, preparar
 標準: s padrão, critério, média
-深: pref augusto, belo
+深: pref profundo
 特集: s reportagem especial, edição especial | v fazer matéria especial
 育て: s criação, educação
 育成: s criação, formação | v criar, formar
@@ -6313,7 +6307,7 @@
 スペース: s espaço, lugar
 ダメージ: s dano, prejuízo
 マシン: s máquina, carro de corrida
-一時: s uma hora | adv uma vez, temporariamente, antigamente
+一時: s uma hora | adv por um tempo, certa vez
 一瞬: s instante, momento | adv num instante
 世の中: s sociedade, mundo, época
 働き: s trabalho, função, salário
@@ -6328,13 +6322,13 @@
 殺害: s assassinato, homicídio | v assassinar, matar
 流: suf estilo, escola, classe
 特典: s privilégio, vantagem especial
-現: s realidade, consciência
+現: pref atual, presente | s realidade
 異: pref diferente, outro | adj estranho, incomum
 看護: s enfermagem, cuidado | v cuidar, tratar
 聖: adj sagrado, santo, puro | s santa
 職業: s profissão, ocupação, emprego
 視る: v ver, observar, examinar
-通: s autoridade, perito | suf contador de mensagens
+通: suf contador de cartas | s conhecedor
 運命: s destino, sorte, fado
 グリーン: s verde | adj ecológico
 コミック: s quadrinhos, história em quadrinhos | adj cômico
@@ -6359,7 +6353,7 @@
 芸能: s artes performáticas, entretenimento
 著作: s obra, livro, escrita | v escrever
 計: s plano, medidor, total
-連: s duas resmas de papel, estrofe
+連: suf consecutivos, liga | pref em série
 進行: s avanço, progresso, andamento | v avançar, progredir
 飯: s arroz cozido, comida, refeição
 駐車: s estacionamento | v estacionar
@@ -6489,7 +6483,7 @@
 環: s anel, círculo, roda
 色んな: adj vários, diversos
 表情: s expressão facial, expressão, aparência
-関: s vida mútua no tabuleiro
+関: s barreira, posto de controle | suf relativo a
 もともと: adv originalmente, desde o início | adj igual a antes
 アクション: s ação
 アーティスト: s artista, músico, música
@@ -6517,7 +6511,7 @@
 ヒーロー: s herói
 ファッション: s moda
 休日: s feriado, folga, dia de folga
-入: s entrada, ingresso, público, comparecimento
+入: s entrada
 冊: suf contador de livros
 出現: s aparecimento, surgimento | v aparecer, surgir
 刀: s espada japonesa
@@ -6528,7 +6522,7 @@
 幼稚園: s jardim de infância, pré-escola
 強力: adj poderoso, forte | s força, poder
 攻略: s conquista, captura, vitória | v conquistar, derrotar
-教: suf ismo religioso
+教: suf religião, doutrina
 有り: adj existente, aceitável
 本体: s corpo principal, substância, forma verdadeira
 糞: interj droga, merda | s fezes
@@ -6542,7 +6536,7 @@
 陣: s formação de batalha, grupo, bando
 雇用: s emprego, contratação | v empregar, contratar
 項目: s item, categoria, verbete
-香: s lança
+香: s incenso, aroma
 やや: adv um pouco, ligeiramente
 キャリア: s carreira, experiência profissional
 ソース: s molho
@@ -6552,7 +6546,7 @@
 任務: s missão, dever, função
 余計: adj desnecessário, supérfluo | adv ainda mais
 制服: s uniforme
-原発: s usina nuclear | adj primário
+原発: s usina nuclear
 受験: s prestação de exame | v prestar exame
 各種: s todos os tipos | adj diversos
 嫁: s noiva, nora, esposa
@@ -6568,18 +6562,18 @@
 艦隊: s frota naval, armada
 路線: s linha, rota, rumo
 酸: s ácido, acidez
-そいつ: pron esse, isso, aquele
+そいつ: pron esse cara, isso
 だいぶ: adv bastante, muito, consideravelmente
 イケメン: s cara bonito, galã
 センス: s bom gosto, senso, talento
-タダ: adj comum, gratuito | adv de graça
+タダ: adj grátis, comum | adv de graça
 ドライバー: s motorista, chave de fenda, taco de golfe
 ニコニコ: adv sorrindo, com sorriso
 ボク: pron eu, você
 ミサイル: s míssil
 ヤバイ: adj perigoso, arriscado, incrível, demais
 ルーム: s quarto, sala
-丁: suf contador de objetos longos
+丁: suf contador de ferramentas e pratos de comida
 中継: s transmissão, relay | v transmitir
 介護: s cuidado de idosos | v cuidar
 依存: s dependência | v depender
@@ -6598,9 +6592,9 @@
 手法: s técnica, método
 抜き: s omissão, exclusão | suf sem, excluindo
 披露: s apresentação, anúncio | v apresentar, anunciar
-有料: adj pago, tarifado | s estrada com pedágio
+有料: adj pago
 極: adv muito, extremamente
-活: s vida, atividade | suf ativo
+活: s atividade, vida | suf atividade de, preparação para
 減少: s redução, diminuição, queda | v reduzir, diminuir
 渡し: s entrega, passagem, balsa
 無線: s comunicação por rádio | adj sem fio
@@ -6619,7 +6613,7 @@
 もう一度: adv mais uma vez, de novo
 パス: s aprovação, passe, passagem | v passar, aprovar
 パートナー: s parceiro, parceira, cônjuge
-ポール: s poste, mastro, vara
+ポール: np Paul | s poste, mastro
 リード: s liderança, vantagem | v liderar
 主催: s organização, promoção | v organizar, promover
 勘違い: s mal-entendido, engano | v enganar-se, confundir-se
@@ -6639,7 +6633,7 @@
 軸: s eixo, centro, haste
 遺伝子: s gene
 配布: s distribuição | v distribuir
-里: s medida antiga de distância
+里: s aldeia, terra natal, medida antiga de 4 km
 金属: s metal
 飛行機: s avião
 お客: s cliente, visitante, convidado
@@ -6684,7 +6678,7 @@
 けっこう: adj esplêndido, bom, suficiente | adv bastante, não precisa
 ついてる: v estar com sorte, estar incluído
 もうすぐ: adv em breve, logo, daqui a pouco
-オフ: s desligado, fora de temporada
+オフ: s folga, desligado, desconto
 クロス: s cruz, cruzamento | v cruzar
 ケツ: s bunda, traseiro, fim
 コイン: s moeda, ficha
@@ -6704,7 +6698,7 @@
 地上: s superfície, solo | adj terrestre
 塾: s escola preparatória particular
 大幅: adj drástico, grande | s tecido de largura total
-好: s amizade, relações amistosas
+好: pref bom, favorável
 対立: s confronto, oposição | v confrontar, opor-se
 廃止: s abolição, extinção, cancelamento | v abolir, extinguir
 引用: s citação, referência | v citar
@@ -6713,7 +6707,7 @@
 校: suf escola | s revisão, prova
 民主党: s Partido Democrático do Japão
 直前: s logo antes, imediatamente antes | adv pouco antes
-石川: s Ishikawa província
+石川: np Ishikawa
 視点: s ponto de vista, perspectiva
 通販: s venda por catálogo, comércio eletrônico | v vender a distância
 閉鎖: s fechamento, encerramento | v fechar, encerrar
@@ -6724,13 +6718,13 @@
 ライフ: s vida
 一致: s acordo, concordância, união | v concordar, coincidir
 不正: s injustiça, irregularidade, fraude | adj injusto, irregular
-優: pref gentil, carinhoso
+優: s nota máxima | adj gentil
 出力: s saída, potência de saída | v emitir, produzir saída
 多様: adj diverso, variado
 形成: s formação, modelagem | v formar, modelar
 微妙: adj sutil, delicado, duvidoso
 我: pron eu
-才: suf anos de idade
+才: suf anos de idade | s talento
 族: suf tribo, povo, grupo
 朝鮮: s Coreia
 武装: s armamento, armas | v armar-se
@@ -6748,9 +6742,9 @@
 軽: pref leve | s carro leve
 連合: s união, aliança | v unir, aliar
 すいません: loc desculpe, com licença
-もしか: adv talvez, caso
+もしか: adv por acaso
 アイデア: s ideia
-オール: s tudo | v virar a noite
+オール: s tudo, remo | v virar a noite
 クリ: s castanha japonesa
 クリック: s clique | v clicar
 クール: adj fresco, calmo, estiloso
@@ -6763,7 +6757,7 @@
 乳首: s mamilo, bico do peito
 五輪: s Olimpíadas, Jogos Olímpicos, anéis olímpicos
 体調: s condição física, estado de saúde
-兵庫: s Hyogo província
+兵庫: np Hyogo
 創造: s criação | v criar
 化粧: s maquiagem, cosméticos | v maquiar-se
 吸収: s absorção, sucção, atração | v absorver
@@ -6805,7 +6799,7 @@
 決勝: s final, decisão
 浮気: s traição, caso extraconjugal, infidelidade | v trair
 現役: s serviço ativo, estudante que passa direto no vestibular
-稼げる: v trabalhar, ganhar dinheiro
+稼げる: v conseguir ganhar dinheiro
 素: s natureza, eu verdadeiro | adj simples, sem enfeite
 経過: s decurso, transcurso | v decorrer, passar
 統計: s estatística, estatísticas | v fazer estatísticas
@@ -6836,7 +6830,7 @@
 接触: s contato, toque, relação | v tocar, entrar em contato
 支払い: s pagamento
 攻める: v atacar, desafiar, ousar
-明: s sabedoria | pref próximo
+明: pref próximo | s luz, clareza
 柄: s padrão, desenho, caráter
 格: s status, posição, categoria | suf estilo, regra
 検証: s verificação, confirmação, inspeção | v verificar, confirmar
@@ -6849,15 +6843,15 @@
 稼ぎ: s ganhos, renda
 署: s delegacia, repartição
 至る: v chegar a, atingir, levar a
-茨城: s Ibaraki província
+茨城: np Ibaraki
 表記: s notação, escrita, inscrição | v escrever, notar
 課金: s cobrança, compra virtual | v cobrar
 謝罪: s pedido de desculpas | v pedir desculpas
 輸送: s transporte | v transportar
 逆転: s reversão, virada | v inverter, virar
 金額: s valor, quantia, soma
-項: s nuca
-いじめ: s intimidação, provocação, perseguição
+項: s item, cláusula, termo
+いじめ: s bullying, perseguição
 それほど: adv tanto assim, a esse ponto
 にかけて: loc até, ao longo de, a respeito de
 ぶ: s parte, seção, clube
@@ -6867,7 +6861,7 @@
 テープ: s fita
 パフォーマンス: s apresentação, desempenho, show para chamar atenção
 ラボ: s laboratório
-乙: s segundo, B | adj estiloso, esquisito
+乙: s segundo, B | interj bom trabalho
 亀: s tartaruga, cágado
 予告: s aviso prévio, trailer | v anunciar previamente
 人材: s talento, recursos humanos
@@ -6900,10 +6894,10 @@
 アダルト: adj adulto, pornográfico
 ガール: s garota, menina
 コール: s chamada, grito | v chamar, ligar
-ナイト: s cavaleiro
+ナイト: s noite, cavaleiro
 ヒロイン: s heroína, protagonista
 上映: s exibição de filme | v exibir
-京: num dez quatrilhões
+京: s capital, Quioto
 人事: s recursos humanos, assuntos pessoais, esforço humano
 信仰: s fé, crença, credo | v crer, acreditar
 前日: s véspera, dia anterior
@@ -6918,7 +6912,7 @@
 挿入: s inserção, interpolação | v inserir, introduzir
 損: s perda, prejuízo | adj prejudicial
 替え: s troca, substituição | suf substituto, reposição
-桁: s viga, coluna, dígito
+桁: s dígito, ordem numérica, viga
 楽曲: s música, composição musical
 汚れ: s sujeira, mancha
 竜: s dragão
@@ -7031,7 +7025,7 @@
 統合: s integração, unificação, unidade | v integrar, unificar
 繋がる: v estar ligado, conectar-se, levar
 通報: s denúncia, notificação | v denunciar, comunicar
-郎: suf filho número | s cavalheiro
+郎: suf fim de nome masculino
 関与: s participação, envolvimento | v participar, envolver-se
 けども: conj mas, porém | part embora
 ところで: conj a propósito, por falar nisso | part mesmo que
@@ -7131,7 +7125,7 @@
 損害: s dano, prejuízo, perda | v danificar, prejudicar
 時刻: s hora, horário, momento
 根拠: s base, fundamento, reduto
-洋: s mar aberto
+洋: pref ocidental | s oceano
 消化: s digestão, assimilação, consumo | v digerir, assimilar, consumir
 班: s grupo, equipe | suf turma, seção
 理: s razão, princípio, lógica
@@ -7204,7 +7198,7 @@
 合成: s composição, síntese, mistura | v compor, sintetizar
 売上: s vendas, faturamento
 売却: s venda, alienação | v vender, alienar
-工: s artesão, artífice, habilidade
+工: s trabalho manual | suf operário de
 巻き込む: v enrolar, envolver, arrastar
 形状: s forma, formato
 撤退: s retirada, evacuação, revogação | v retirar-se, evacuar
@@ -7234,8 +7228,8 @@
 らん: s coluna, seção, campo
 コラボ: s colaboração, parceria | v colaborar
 チップ: s gorjeta, ponta
-ハワイ: s Havaí
-ミラー: s espelho, retrovisor
+ハワイ: np Havaí
+ミラー: s espelho | np Miller
 メジャー: adj importante, grande, maior | s liga principal
 ライバル: s rival, concorrente
 リズム: s ritmo
@@ -7310,7 +7304,7 @@
 瞳: s pupila, olhos, olhar
 稼働: s funcionamento, operação | v operar, funcionar
 突入: s invasão, entrada brusca | v invadir, irromper
-紅: s vermelho profundo, carmesim
+紅: s vermelho vivo, batom
 群馬: s Gunma
 脂肪: s gordura, banha
 表明: s declaração, manifestação, indicação | v declarar, manifestar
@@ -7330,7 +7324,7 @@
 スコア: s placar, pontuação, partitura
 スポット: s ponto, local, holofote
 トレンド: s tendência, moda
-ワシントン: s Washington
+ワシントン: np Washington
 中毒: s envenenamento, intoxicação, vício | v intoxicar-se, viciar-se
 入荷: s chegada de mercadoria | v chegar mercadoria
 分解: s desmontagem, decomposição, fatoração | v desmontar, decompor
@@ -7376,7 +7370,7 @@
 オーク: s carvalho
 ジェット: s jato, avião a jato
 ダーク: adj escuro, sombrio | s escuridão
-トランプ: s baralho, cartas
+トランプ: s baralho | np Trump
 ペア: s par, dupla, conjunto de dois
 ホラー: s terror, horror
 ポート: s porto, porta, bombordo
@@ -7392,7 +7386,7 @@
 和歌山: s Wakayama cidade e província
 孤独: s solidão, isolamento | adj solitário, sozinho
 学び: s aprendizado, estudo
-尚: adv ainda, mais | conj além disso
+尚: adv ainda, além disso
 師匠: s mestre, professor
 廃棄: s descarte, eliminação | v descartar, abolir
 所得: s renda, ganhos
@@ -7403,7 +7397,7 @@
 活性: s atividade | adj ativo
 清水: s água de fonte, água pura
 無くなる: v sumir, acabar, desaparecer
-熟: adv profundamente, atentamente
+熟: adv profundamente, bem
 生存: s existência, sobrevivência | v existir, sobreviver
 生涯: s vida, carreira | adv por toda a vida
 用途: s uso, finalidade, utilidade
@@ -7550,7 +7544,7 @@
 ルー: s molho espesso, molho de caril
 丘: s colina, morro, elevação
 乾燥: s secagem, ressecamento | v secar
-仏: s França
+仏: s Buda, França
 仮想: s imaginação, suposição | adj virtual
 共感: s empatia, simpatia, identificação | v empatizar, identificar-se
 分間: suf minutos de duração
@@ -7564,7 +7558,7 @@
 検出: s detecção | v detectar
 機動: s manobra | adj móvel, ágil
 法的: adj legal, jurídico
-済: suf concluído, resolvido
+済: suf já feito, concluído
 満: pref cheio | s anos completos
 滋賀: s Shiga província
 灯: s luz, lâmpada, lamparina
@@ -7593,7 +7587,7 @@
 ニキビ: s espinha, acne
 ノン: pref não, sem
 パーカー: s moletom com capuz, jaqueta com capuz
-フジテレビ: s Fuji TV emissora japonesa
+フジテレビ: np Fuji TV
 ブース: s cabine, estande, compartimento
 プライベート: adj privado, particular | s vida pessoal, privacidade
 プロレス: s luta livre profissional
@@ -7653,7 +7647,7 @@
 スケジュール: s agenda, cronograma, calendário
 ゾーン: s zona
 ハーフ: s metade, mestiço, meio japonês
-フランク: adj franco, sincero
+フランク: np Frank | adj franco
 ミリ: pref mili | s milímetro
 ライター: s isqueiro
 レーザー: s laser
@@ -7691,7 +7685,7 @@
 装着: s instalação, colocação, equipamento | v instalar, colocar, equipar
 見方: s ponto de vista, modo de ver, interpretação
 言: s palavra, declaração, observação
-調: s tributo, imposto
+調: suf tom, estilo | s tom musical
 賠償: s indenização, reparação, compensação | v indenizar, compensar
 贅沢: s luxo, extravagância | adj luxuoso, extravagante
 転職: s troca de emprego | v mudar de emprego
@@ -7723,7 +7717,7 @@
 ワイド: adj largo, amplo | s aposta em dois cavalos
 一生懸命: adv com todo o esforço, muito | adj esforçado, dedicado
 交際: s convívio, namoro | v relacionar-se, namorar
-介: s marisco, concha
+介: s mediação
 侵略: s invasão, agressão, incursão | v invadir
 内側: s interior, lado de dentro | adj interno
 出品: s exibição, mostra | v expor, apresentar
@@ -7746,7 +7740,7 @@
 東大: s Universidade de Tóquio
 水分: s água, líquido
 流通: s circulação, distribuição | v circular, distribuir
-片: pref um de um par | adj incompleto
+片: pref um dos dois, meio
 生かす: v aproveitar, utilizar, manter vivo
 甲: s carapaça, primeiro lugar, dorso da mão
 皇帝: s imperador
@@ -7794,15 +7788,15 @@
 助手: s assistente, ajudante, auxiliar
 反射: s reflexo, reflexão, reverberação | v refletir
 合理: s racionalidade
-商: s quociente, comércio, comerciante
+商: s comércio, quociente
 報: s informação, notícia | suf relatório
 大島: s ilha grande, tecido Oshima
-守: s babá, guarda, proteção
+守: s guarda, proteção
 実習: s prática, treinamento prático | v praticar
 将棋: s xadrez japonês
 少数: s minoria, poucos | adj minoritário
 崩れ: s desmoronamento, ruína, ex-alguém, decadente
-幕: s cortina, ato, fim
+幕: s cortina, ato
 延期: s adiamento, prorrogação | v adiar, prorrogar
 悲劇: s tragédia, calamidade, desastre
 愛用: adj preferido, de uso habitual | v usar com carinho
@@ -7881,7 +7875,6 @@
 取り入れ: s adoção, colheita
 在住: s residência, moradia | v residir, morar
 地帯: s zona, área, faixa
-奈: s marmelo chinês
 徳島: s Tokushima cidade e província
 教員: s professor, docente
 晒し: s branqueamento, exposição pública na internet
@@ -7897,7 +7890,6 @@
 見つめる: v olhar fixamente, encarar, fitar
 誘惑: s tentação, sedução, atração | v tentar, seduzir
 貿易: s comércio exterior, importação e exportação | v comerciar
-辛: s oitavo na ordem, signo do calendário chinês
 陰謀: s conspiração, trama, intriga
 陸上: s terra firme, atletismo
 音源: s fonte de som, arquivo de áudio
@@ -7920,7 +7912,7 @@
 フラッシュ: s clarão, luz do obturador, notícia urgente
 ベイ: s baía
 ボケ: s bobo, idiota, demência
-マット: s tapete, colchonete, lona
+マット: s tapete, colchonete | np Matt
 マネー: s dinheiro
 ラウンド: adj redondo | s rodada, assalto
 ラッキー: adj sortudo | interj que sorte, oba
@@ -7930,7 +7922,7 @@
 乗客: s passageiro, passageira
 互いに: adv mutuamente, um ao outro, reciprocamente
 侍: s samurai, pessoa talentosa
-信: s honestidade, confiança, fé
+信: s confiança, fé
 公認: s reconhecimento oficial | adj oficial
 再会: s reencontro | v reencontrar-se
 定番: s item clássico, básico | adj tradicional
@@ -7949,7 +7941,7 @@
 明け: s amanhecer | suf fim de, início de
 本音: s intenção real, opinião sincera
 残: s resto, restante | pref remanescente
-沙: s areia, cascalho
+沙: s areia
 炎上: s incêndio, polêmica na internet
 甲子園: s estádio Koshien, torneio de beisebol escolar
 異性: s sexo oposto, isomeria
@@ -7977,8 +7969,8 @@
 プレート: s placa, chapa, prato
 プロセス: s processo
 ボート: s barco, bote, canoa
-マックス: s máximo | adv ao máximo
-ラリー: s troca de bola, rali, manifestação
+マックス: np Max | s máximo
+ラリー: s troca de bola, rali | np Larry
 世帯: s domicílio, família
 何事: s o que, que coisa, tudo, qualquer coisa
 保健: s saúde, higiene, educação sanitária
@@ -8022,7 +8014,7 @@
 開: pref aberto, início
 階級: s classe social, posto, grau
 静: s quietude, silêncio
-飛: s torre, bola voadora
+飛: pref voador
 馬場: s pista de corrida, hipódromo
 ばら: s rosa
 アカデミー: s academia
@@ -8041,7 +8033,7 @@
 主体: s parte principal, núcleo, sujeito
 主役: s papel principal, protagonista, figura central
 主流: s corrente principal, mainstream | adj principal
-仁: s núcleo, amêndoa
+仁: s benevolência
 光景: s cena, espetáculo, vista
 冷凍: s congelamento, refrigeração | v congelar
 割り: s proporção, taxa | suf um décimo
@@ -8063,7 +8055,7 @@
 軽減: s redução, alívio, diminuição | v reduzir, aliviar
 重力: s gravidade, gravitação
 隊員: s membros da equipe, tropa
-題: s título, tema, questão
+題: s título, tema
 願望: s desejo, vontade, aspiração | v desejar
 鳥取: s Tottori cidade e província
 れい: s exemplo, zero, agradecimento
@@ -8096,13 +8088,13 @@
 在籍: s matrícula, vínculo | v estar matriculado, pertencer
 子育て: s criação de filhos | v criar filhos
 密: adj denso, espesso, íntimo | s densidade, intimidade
-建: s contrato, compromisso | suf construção
+建: suf prédio de tantos andares | s construção
 弓: s arco
 捕まる: v ser preso, ser pego, agarrar-se, segurar
 推薦: s recomendação, indicação | v recomendar, indicar
 敗: s derrota, perda | suf contador de derrotas
 敗北: s derrota, perda | v ser derrotado, perder
-永: pref longo
+永: pref eterno, longo
 沖: s mar aberto, Okinawa
 液体: s líquido
 無罪: s inocência | adj inocente
@@ -8110,7 +8102,7 @@
 笑える: v rir, cair na risada, ser engraçado, dar risada
 経歴: s histórico, trajetória, carreira
 絵本: s livro ilustrado, livro infantil
-被: pref sufixo de paciente, -ado
+被: pref que sofre a ação
 角度: s ângulo
 誇る: v orgulhar-se de, gabar-se de
 貧困: s pobreza, miséria, falta | adj pobre
@@ -8222,7 +8214,7 @@
 黒髪: s cabelo preto | adj de cabelo preto
 いし: s pedra, intenção, médico
 いっしょ: s junto, mesma categoria | adj mesmo, igual
-いつの間にか: adv sem perceber, de repente
+いつの間にか: adv sem que se perceba, quando se vê
 お話し: s história, conto, conversa, discussão
 じっくり: adv cuidadosamente, sem pressa, minuciosamente
 そういった: loc desse tipo, assim
@@ -8244,7 +8236,7 @@
 信者: s fiel, crente, fã fanático
 免疫: s imunidade, imunização, costume
 典型: s tipo, modelo, padrão
-切: adj ansioso, ardente | s desligado
+切: adj sincero, premente
 国土: s território, país, domínio
 外側: s exterior, lado de fora | adj externo
 大学院: s pós-graduação
@@ -8266,12 +8258,12 @@
 特急: s trem expresso limitado, grande pressa
 着ける: v colocar, vestir, anexar, juntar
 知能: s inteligência, intelecto
-短: s defeito, ponto fraco, carta de 5 pontos
+短: s ponto fraco | pref curto
 砂漠: s deserto
 考察: s consideração, investigação, análise | v considerar, investigar
 良心: s consciência
 芽: s broto, botão, germe
-著: s obra, livro | suf escrito por
+著: suf escrito por | s obra
 葬儀: s funeral, cerimônia fúnebre
 賞金: s premiação em dinheiro, prêmio
 贈り物: s presente, dádiva
@@ -8281,7 +8273,7 @@
 食材: s ingrediente, alimento
 高額: s quantia alta | adj de valor elevado
 魔王: s Satanás, diabo, rei dos demônios
-カート: s carrinho de compras, carrinho de corrida
+カート: s carrinho de compras, kart | np Kurt
 クリスタル: s cristal, cristal de rocha, vidro cristal
 ストア: s loja, armazenamento | v armazenar
 スペック: s especificações, características técnicas
@@ -8299,11 +8291,11 @@
 切断: s corte, amputação, seção | v cortar, amputar
 前年: s ano anterior | adv no ano passado
 加盟: s filiação, adesão | v filiar-se, aderir
-卿: suf lorde, sir
+卿: suf lorde
 参り: s visita a santuário ou templo
 否: interj não | s discordância, objeção
 固め: s endurecimento, fortificação, promessa, voto
-完: loc fim, The End | suf conclusão
+完: s fim, concluído
 尺: s shaku medida japonesa, régua, escala
 局長: s diretor de repartição, chefe
 平野: s planície, campo aberto
@@ -8315,7 +8307,7 @@
 歩行: s caminhada, marcha | v caminhar
 水準: s nível, padrão, nível da água
 泥棒: s ladrão, assaltante, roubo | v roubar
-注: s anotação, comentário | v anotar, comentar
+注: s nota, observação
 活発: adj ativo, vigoroso | s vivacidade
 爆笑: s gargalhada, risada geral | v rir muito
 生き方: s modo de viver, estilo de vida
@@ -8413,7 +8405,7 @@
 コロナ: s coroa, coronavírus, doença do coronavírus
 シンガポール: s Singapura
 スクリーン: s tela, cortina
-テキサス: s Texas
+テキサス: np Texas
 トレード: s troca, negociação | v trocar, negociar
 ピアス: s brinco, perfuração corporal | v furar a orelha
 ピーク: s pico, auge
@@ -8471,7 +8463,7 @@
 蒼: s azul, azul-céu | adj verde
 迷い: s hesitação, dúvida, ilusão
 鑑定: s avaliação, perícia | v avaliar, periciar
-除: s divisão
+除: pref exceto, sem
 鯖: s cavala
 おち: s desfecho da piada, falha
 お陰: s graça, bênção, ajuda
@@ -8717,7 +8709,7 @@
 傑作: s obra-prima, absurdo hilário | adj hilário, absurdo
 公正: s justiça, equidade, imparcialidade | adj justo, imparcial
 分裂: s divisão, ruptura, cisão | v dividir-se, romper, cindir
-創: s ferimento, corte, defeito
+創: s criação, ferimento
 同一: adj idêntico, mesmo, igual
 坊主: s monge budista, cabeça raspada, zero
 守備: s defesa | v defender
@@ -8799,7 +8791,7 @@
 拾い: s coleta, recolhimento, seleção de tipos | suf pessoa que recolhe
 挟む: v segurar entre, inserir, prender
 時に: conj a propósito, aliás | adv às vezes, ocasionalmente, exatamente naquele momento
-更: adv alternadamente, sucessivamente
+更: adv ainda mais, de novo
 杏: s damasco, fruta
 比例: s proporção, representação proporcional | v ser proporcional
 泡: s bolha, espuma
@@ -8862,7 +8854,7 @@
 出店: s abertura de loja, barraca | v abrir loja, montar barraca
 前向き: adj voltado para frente, positivo, construtivo
 品種: s tipo, variedade, raça
-唯: adj comum, ordinário, intacto, seguro | adv grátis, de graça
+唯: adv só, apenas
 壊滅: s destruição total, aniquilação | v destruir totalmente, aniquilar
 大将: s general, almirante, chefe
 室内: adj interno, dentro do quarto | s interior
@@ -8875,7 +8867,7 @@
 撤去: s remoção, retirada | v remover, retirar
 日刊: s publicação diária | adj diário
 最速: adj o mais rápido
-果: s fruto, resultado, iluminação
+果: s fruto, resultado
 決済: s liquidação, pagamento | v liquidar, pagar
 渋滞: s congestionamento, engarrafamento, atraso | v congestionar, atrasar
 満点: s nota máxima, pontuação perfeita | adj perfeito, excelente
@@ -8931,7 +8923,7 @@
 守護: s proteção, salvaguarda, governador militar | v proteger, salvaguardar
 審判: s julgamento, decisão, arbitragem | v julgar, arbitrar
 封印: s selo, lacre | v selar, lacrar
-導: s guia, orientação
+導: s guia
 左翼: s esquerda, asa esquerda, flanco esquerdo | adj de esquerda
 庶民: s povo comum, pessoas comuns, massas
 怪物: s monstro
@@ -8976,7 +8968,7 @@
 遂に: adv finalmente, por fim, afinal
 運行: s operação, circulação, funcionamento | v operar, circular, funcionar
 遥か: adj distante, longínquo | adv muito longe, há muito tempo
-銭: s centésimo de iene, moeda antiga
+銭: s dinheiro, centésimo de iene
 陥る: v cair em, entrar em, sucumbir
 陸軍: s exército
 隅: s canto, recanto
@@ -9042,7 +9034,7 @@
 隔離: s isolamento, segregação, separação | v isolar, segregar, separar
 隙: s brecha, abertura, intervalo
 震度: s intensidade sísmica
-響: s eco, som, reverberação
+響: s eco, som
 高める: v elevar, aumentar, intensificar
 魔法使い: s mago, feiticeiro, bruxo
 えと: interj bem, é, deixa eu ver
@@ -9100,7 +9092,7 @@
 推移: s transição, mudança, progresso | v mudar, passar
 放射能: s radioatividade, radiação, material radioativo
 放映: s exibição na televisão, transmissão | v exibir, transmitir
-政: s governo, administração, política
+政: s governo, política
 未成年: s menor de idade, menoridade
 東洋: s Oriente, Ásia Oriental, Japão
 染め: s tingimento, estamparia
@@ -9185,7 +9177,7 @@
 直ちに: adv imediatamente, de imediato, diretamente
 短期間: s curto prazo, pouco tempo
 突き: s estocada, golpe, empurrão
-精: s espírito, energia, vigor
+精: s energia, espírito
 紀: s período, era | suf período de
 給食: s merenda, refeição fornecida | v fornecer refeição
 絵柄: s desenho, estampa, padrão
@@ -9230,7 +9222,7 @@
 収納: s armazenamento, recebimento, colheita | v guardar
 受け止める: v aparar, segurar, aceitar
 名無し: s anonimato, sem nome | adj anônimo
-哲: s sábio, filósofo, sabedoria
+哲: s filosofia, sabedoria
 商標: s marca registrada
 回戦: suf rodada, partida da rodada
 売春: s prostituição | v prostituir-se
@@ -9273,14 +9265,14 @@
 薔薇: s rosa
 行なう: v fazer, realizar, executar
 補正: s correção, ajuste, compensação | v corrigir, ajustar, compensar
-解: s solução, resposta, explicação
+解: s solução, resposta
 諸島: s arquipélago, grupo de ilhas
 豪雨: s chuva torrencial, temporal, aguaceiro
 貝: s molusco, concha
 起用: s nomeação, escalação, promoção | v nomear, escalar, promover
 込: suf incluindo, com tudo incluído | s conjunto, pacote
 透ける: v transparecer, ficar transparente
-郷: s aldeia, interior, terra natal
+郷: s terra natal, aldeia
 都心: s centro da cidade, centro de Tóquio
 難い: adj difícil, duro
 革: s couro
@@ -9438,7 +9430,7 @@
 洗浄: s lavagem, limpeza | v lavar, limpar
 混合: s mistura | v misturar
 漏らす: v deixar vazar, revelar, desabafar
-爆: interj gargalhada, explosão de riso | pref em grande quantidade
+爆: pref explosivo | interj risada alta
 狐: s raposa, pessoa astuta, macarrão com tofu frito
 狙撃: s tiro de precisão, franco-atirador | v atirar, sniper
 珍: adj raro, estranho, curioso
@@ -9458,7 +9450,7 @@
 藍: s índigo planta e cor
 衰退: s declínio, decadência | v declinar, decair
 講習: s curso curto, treinamento | v treinar, instruir
-起: s origem, causa
+起: s início
 進撃: s avanço, carga | v avançar, atacar
 運び: s progresso, ritmo, transporte, carregamento
 間もなく: adv logo, em breve, sem tempo para
@@ -9497,12 +9489,12 @@
 下旬: s última terça parte do mês, dias 21 ao fim
 中立: s neutralidade
 仮説: s hipótese, suposição
-住: s moradia, residência
+住: s moradia
 体系: s sistema, organização
 何だ: interj quê, ora
 債務: s dívida, obrigação
 全米: s todos os Estados Unidos, toda a América
-典: s cerimônia, celebração, código legal, Suécia
+典: s cerimônia, obra clássica
 吾: pron eu, mim
 周回: s volta, órbita, circunferência | v dar voltas, orbitar
 国道: s rodovia nacional
@@ -9670,7 +9662,7 @@
 休止: s pausa, suspensão, descanso | v pausar, suspender
 体育館: s ginásio esportivo
 何もかも: pron tudo, absolutamente tudo | adv de tudo
-余: adj outro, restante | suf mais de | pron eu, nós régio
+余: suf mais de, e pouco | s sobra
 佳: adj belo, bom, excelente
 入国: s entrada no país | v entrar no país
 入札: s licitação, lance | v licitar, dar lance
@@ -9705,13 +9697,12 @@
 楽園: s paraíso
 欠: s falta, deficiência, ausência, não comparecimento
 浄化: s purificação, limpeza | v purificar, limpar
-漢: s homem entre homens, macho
+漢: s China antiga, homem de verdade
 無用: adj inútil, fútil, desnecessário, não autorizado
 産む: v dar à luz, pôr ovos, produzir
 皆無: adj inexistente, nenhum | s nada, zero
 盛ん: adj próspero, popular, ativo
 県警: s polícia prefeitoral
-羅: s tecido leve, gaze de seda
 耐性: s resistência, tolerância
 英文: s texto em inglês, literatura inglesa
 解ける: v ser resolvido, soltar-se, desatar, ser suspenso
@@ -9766,7 +9757,7 @@
 呪文: s feitiço, encantamento
 問い: s pergunta, questão
 国有: s propriedade estatal | adj nacional, estatal
-坊: s monge budista, menino, garoto
+坊: s monge, menino
 外来: adj estrangeiro, importado | s ambulatório, paciente externo
 奨学: s incentivo ao estudo
 宅配: s entrega em domicílio | v entregar em casa
@@ -9872,7 +9863,7 @@
 物体: s objeto, corpo
 独裁: s ditadura, despotismo | v governar despoticamente
 理系: s ciências exatas e naturais, área de ciências | adj de ciências
-申: s Macaco do zodíaco chinês
+申: s macaco do zodíaco
 留める: v parar, deter, fixar
 監修: s supervisão editorial, edição geral | v supervisionar, editar
 直面: s confronto | v enfrentar, encarar
@@ -9882,7 +9873,7 @@
 落語: s comédia narrativa tradicional japonesa
 蓄積: s acúmulo, acúmulação, reserva | v acumular, guardar, reservar
 複: pref composto, múltiplo, duplo | s duplas, aposta colocada
-財: s fortuna, riquezas, bens
+財: s fortuna, bens
 辞職: s demissão, renúncia | v demitir-se, renunciar
 通じる: v conectar-se, passar, ser entendido
 野獣: s fera, animal selvagem, bruto
@@ -9896,7 +9887,7 @@
 ウォッチ: s relógio, observação, vigilância | v observar, vigiar, acompanhar
 エイリアン: s alienígena, extraterrestre
 エサ: s ração, comida de animal, isca
-エリック: s Eric
+エリック: np Eric
 キリ: s fim, limite, ponto de parar
 コラ: interj ei, escuta aqui
 コーラ: s refrigerante de cola
@@ -9932,7 +9923,6 @@
 小児: s criança pequena, bebê
 小物: s acessórios, artigos pequenos, pessoa insignificante
 居心地: s conforto do ambiente, sensação do lugar
-張: suf folhas, peças esticadas
 必然: adj inevitável, necessário, certo | s inevitabilidade, necessidade
 快楽: s prazer
 手足: s mãos e pés, membros, braço direito
@@ -9956,12 +9946,12 @@
 菊: s crisântemo
 計測: s medição, medida | v medir
 課税: s tributação, imposto | v tributar
-転: s mudança de sentido, virada
+転: s mudança
 追及: s investigação, interrogatório, alcance | v investigar, pressionar, alcançar
 郵送: s envio pelo correio, postagem | v enviar pelo correio, postar
 鉱山: s mina
 電圧: s tensão elétrica, voltagem
-飛鳥: s pássaro em voo, ave voadora
+飛鳥: np Asuka
 駆除: s extermínio, erradicação, eliminação | v exterminar, erradicar, eliminar
 あだ名: s apelido | v apelidar
 うける: v receber, pegar, ser atingido
@@ -10028,8 +10018,8 @@
 掴む: v agarrar, pegar, compreender
 揺れる: v balançar, tremer, oscilar
 教材: s material didático, material de ensino
-断: s decisão, julgamento, resolução
-暗: s escuridão, trevas
+断: s decisão, corte
+暗: pref escuro, oculto
 暫く: adv por um momento, por algum tempo, por enquanto
 染: s tingimento, estamparia
 桐: s paulônia
@@ -10040,7 +10030,7 @@
 水族館: s aquário
 決定的: adj decisivo, definitivo, final
 注入: s injeção, infusão, despejo | v injetar, infundir, despejar
-津: s cidade japonesa de Tsu, porto, balsa
+津: s porto
 満喫: s aproveitamento total, satisfação plena | v aproveitar ao máximo, desfrutar plenamente
 特異: adj único, peculiar, singular | s singularidade, peculiaridade
 白目: s branco do olho, olhar frio
@@ -10049,7 +10039,7 @@
 素早い: adj rápido, ágil, esperto
 絞り: s tingimento amarrado japonês, abertura do diafragma, aperto
 締結: s celebração de contrato, conclusão, fechamento | v celebrar, concluir, fechar
-荒: s espinhas e restos de peixe, defeito, farelo de arroz | pref áspero, bruto
+荒: pref bruto, violento
 蜜: s néctar, mel
 見守る: v vigiar, cuidar de, observar atentamente
 観念: s ideia, conceito, resignação
@@ -10120,17 +10110,17 @@
 当社: s esta empresa, nossa empresa, este santuário
 御用: s assunto, pedido, serviço oficial
 愚痴: s reclamação, queixa, lamúria | adj queixoso
-懐: s seio, bolso interno, coração
+懐: s bolso interno, peito
 批評: s crítica, resenha | v criticar, resenhar
 技法: s técnica, método
 担保: s garantia, caução | v garantir
-持: s empate
+持: s posse
 挑発: s provocação | v provocar
 探検: s exploração, expedição | v explorar
 改変: s alteração, mudança, modificação | v alterar, mudar, modificar
 敬意: s respeito, honra, consideração
 日数: s número de dias, quantidade de dias
-是: s justiça, retidão, certo
+是: s o certo, princípio
 晒す: v expor, alvejar, enxaguar
 東南アジア: s Sudeste Asiático
 架空: adj aéreo, suspenso, fictício
@@ -10172,7 +10162,7 @@
 インスタ: s Instagram
 カンパニー: s empresa, companhia
 クッション: s almofada, amortecimento
-グレイ: s cinza
+グレイ: np Gray | s cinza
 ゴールデン: adj dourado, de ouro
 テール: s cauda, rabo, traseira
 デッド: adj morto, parado, sem reverberação | s dinheiro parado
@@ -10203,7 +10193,7 @@
 天候: s tempo, clima, condições do tempo
 宣告: s sentença, declaração, anúncio | v sentenciar, declarar
 寄生: s parasitismo | v parasitar
-尊: s vaso chinês antigo de vinho | suf imagens de Buda
+尊: pref respeitável
 崇拝: s adoração, veneração, admiração | v adorar, venerar
 強め: adj um pouco forte, bem forte, firme
 役人: s funcionário público, autoridade
@@ -10285,7 +10275,7 @@
 基金: s fundo, fundação
 壁紙: s papel de parede, imagem de fundo
 多発: s ocorrência repetida, frequência | v ocorrer repetidamente
-奏: s relatório ao imperador
+奏: s execução musical
 宛: s destino, objetivo, expectativa
 実務: s trabalho prático, prática comercial, assuntos de negócios
 広大: adj vasto, extenso, imenso
@@ -10302,7 +10292,7 @@
 東部: s parte oriental, leste
 柳: s salgueiro
 根性: s força de vontade, garra, caráter
-桂: s cercidifilo
+桂: s árvore katsura
 森林: s floresta, mata
 歌声: s voz cantando, canto
 気の毒: adj coitado, lamentável, infeliz
@@ -10328,7 +10318,6 @@
 途上: s caminho, processo | adv no meio de
 適合: s conformidade, compatibilidade, adequação | v conformar-se, ser compatível, adequar-se
 間近: adj próximo, perto, iminente | s proximidade, iminência
-阿: s primeira letra sânscrita, África, antiga província japonesa de Awa
 除け: suf proteção contra, repelente de | s proteção, repelente
 音量: s volume do som
 順次: adv em ordem, sequencialmente, um após outro
@@ -10345,7 +10334,7 @@
 ヒップ: s quadris, bunda | adj descolado, na moda
 ヒール: s salto de sapato, vilão, salto
 ブラッド: s sangue
-ホームズ: s casas
+ホームズ: np Holmes
 ミーティング: s reunião
 リハビリ: s reabilitação, fisioterapia
 リーク: s vazamento | v vazar
@@ -10356,7 +10345,7 @@
 作り出す: v produzir, fabricar, criar
 優遇: s tratamento favorável, hospitalidade | v tratar bem
 兎: s coelho, lebre
-冷: s geladeira, refrigeração
+冷: pref frio, gelado
 制裁: s sanções, punição | v sancionar, punir
 原点: s ponto de partida, origem
 原画: s desenho original, quadro-chave
@@ -10495,7 +10484,7 @@
 斬る: v matar com lâmina, cortar, decepar
 曇り: s tempo nublado, embaçamento, tristeza
 梱: s baú de vime, bagagem de vime
-模: s bloco de impressão de madeira
+模: s modelo, imitação
 模索: s busca às cegas, tateio, procura | v tatear, buscar às cegas, procurar
 殺意: s intenção de matar, vontade de matar
 母乳: s leite materno
@@ -10521,7 +10510,7 @@
 荒らし: s provocador, vandalismo, assalto
 補強: s reforço, fortalecimento | v reforçar, fortalecer
 西側: s lado oeste, margem oeste | adj ocidental, do oeste
-酷: adj severo, duro, rigoroso | s severidade, dureza
+酷: adj cruel, severo
 集落: s povoado, aldeia, comunidade
 青色: s azul, cor azul
 面会: s encontro, visita | v encontrar-se, visitar
@@ -10566,7 +10555,7 @@
 不適切: adj inadequado, impróprio
 主観: s subjetividade, opinião pessoal
 云々: loc e assim por diante | s comentário, crítica
-交: adv alternadamente, sucessivamente
+交: s relação, troca
 他国: s país estrangeiro, outra província, terra estranha
 使い勝手: s facilidade de uso, usabilidade
 便器: s vaso sanitário, urinol, penico
@@ -10592,7 +10581,7 @@
 明白: adj óbvio, claro
 暴力団: s organização criminosa japonesa
 最多: adj o maior número, o mais numeroso
-朱: s vermelho, vermelhão, cinábrio
+朱: s vermelhão
 椿: s camélia
 模倣: s imitação, cópia | v imitar, copiar
 歌舞伎: s teatro tradicional japonês
@@ -10660,7 +10649,7 @@
 上流: s curso superior do rio, classe alta | adj rio acima
 中傷: s difamação, calúnia | v difamar, caluniar
 事案: s caso, assunto, ocorrência que vira problema
-使: s mensageiro, chefe policial e judicial da era Heian, klesha impureza mental
+使: s uso, mensageiro
 保全: s preservação, conservação | v preservar, conservar
 偽造: s falsificação, contrafação | v falsificar
 光学: s óptica
@@ -10831,13 +10820,13 @@
 ギャング: s gangue, gângster
 コロコロ: adv rolando, rodando, tilintando, alegremente
 シアター: s teatro, cinema
-ジェリー: s gelatina, geleia
+ジェリー: np Jerry | s gelatina
 スクエア: s praça, quadrado | adj formal, metódico
 スナック: s lanche, barzinho, salgadinho
 スバル: s Subaru montadora
 ソックス: s meias
 ダサい: adj cafona, brega
-テイラー: s alfaiate
+テイラー: np Taylor
 ババ: s velha, coringa de jogo
 バルセロナ: s Barcelona
 プライス: s preço
@@ -10959,7 +10948,6 @@
 倍率: s ampliação, alavancagem, concorrência
 免除: s isenção, dispensa | v isentar, dispensar
 割り当て: s alocação, atribuição, cota
-勃: s Bulgária
 南米: s América do Sul
 却下: s rejeição, indeferimento | v rejeitar, indeferir
 只: adj comum, gratuito | adv de graça
@@ -11056,7 +11044,6 @@
 及ぼす: v exercer influência, causar dano
 反動: s reação, recuo, reação política
 台無し: adj arruinado, estragado | s ruína, perda
-呂: s registro grave na música japonesa, escala gagaku
 和風: s estilo japonês, brisa leve
 啓発: s esclarecimento, conscientização | v esclarecer, conscientizar
 固有: adj característico, peculiar | pref eigen-
@@ -11079,7 +11066,7 @@
 敗れる: v ser derrotado, ser vencido
 既婚: adj casado | s pessoa casada
 日和: s tempo, condições climáticas, dia claro, situação
-景: s sombra, silhueta, reflexo, imagem
+景: s paisagem, cena
 死去: s morte, falecimento | v morrer, falecer
 法制: s legislação, leis
 炭水化物: s carboidrato
@@ -11096,7 +11083,7 @@
 着手: s início do trabalho | v começar a trabalhar
 積み重ね: s pilha, acúmulo
 答弁: s resposta, réplica | v responder, replicar
-籍: s registro familiar, domicílio, nacionalidade, filiação a clube
+籍: s registro de família, filiação
 納める: v guardar, colocar dentro, pagar taxas, entregar
 脂: s gordura, sebo, banha
 自発: s espontaneidade, passiva espontânea
@@ -11231,7 +11218,7 @@
 ジャージ: s jersey tecido, agasalho esportivo, uniforme esportivo
 スピン: s giro, rotação, fita marcadora | v girar
 セーフ: adj salvo, dentro, válido
-チャック: s zíper
+チャック: s zíper | np Chuck
 トースト: s torrada | v torrar
 ハチ: s abelha, vespa, marimbondo
 ハッカー: s hacker
@@ -11253,7 +11240,7 @@
 公益: s interesse público, bem público
 共闘: s luta conjunta, frente comum | v lutar juntos
 別名: s outro nome, sinônimo, pseudônimo
-刻: s entalhe, gravura, rigor, crueldade
+刻: s hora, momento
 北東: s nordeste
 十字架: s cruz
 半田: s solda
@@ -11371,12 +11358,11 @@
 多用: adj muito ocupado, muito usado | s uso frequente
 大都市: s metrópole, cidade grande
 天空: s céu, firmamento
-姦: s maldade astuta, pessoa astuta e má | adj astuto e mau
 宝くじ: s loteria, bilhete de loteria
 寛: s tolerância, gentileza | adj tolerante, gentil
 将校: s oficial militar
 年内: s resto do ano, até o fim do ano
-廉: s motivo, acusação, suspeita
+廉: s preço baixo
 憧れる: v desejar muito, ansiar por, admirar
 抹消: s apagamento, eliminação, cancelamento | v apagar, eliminar, cancelar
 提起: s apresentação, proposta, ajuizamento | v levantar, propor, ajuizar
@@ -11424,7 +11410,7 @@
 陰陽: s forças cósmicas opostas
 雛: s pintinho, filhote de ave, novato
 題名: s título, legenda, cabeçalho
-飲: s bebida, ato de beber, festa com bebida
+飲: s bebida
 馬車: s carruagem, coche, carroça
 高騰: s alta acentuada de preços, disparada | v subir acentuadamente, disparar
 鳴き声: s grito de animal, canto, chamado
@@ -11439,7 +11425,7 @@
 エッセイ: s ensaio
 エンターテイメント: s entretenimento
 ガールズ: s meninas, mulheres | adj feminino, de meninas
-キャロル: s cântico natalino, canção de Natal
+キャロル: np Carol | s canção de Natal
 クレイ: np Clay | s argila
 サクサク: adv crocante, com som crocante, eficientemente | v ficar crocante, avançar bem
 サンデー: s sundae, domingo
@@ -11481,7 +11467,7 @@
 大山: s grande montanha, montanha grande
 奪還: s retomada, recuperação, reconquista | v retomar, recuperar, reconquistar
 妨げ: s obstáculo, impedimento
-委: suf comitê, comissão, conselho
+委: s comitê
 孝: s piedade filial, respeito aos pais
 季: s estação, ano
 孤児: s órfão
@@ -11490,7 +11476,7 @@
 島田: s penteado japonês feminino antigo
 弱る: v enfraquecer, desanimar, ficar perplexo
 強行: s imposição, execução forçada, avanço forçado | v forçar, impor, levar adiante
-律: s lei, regulamento, regras monásticas budistas
+律: s lei, regra
 後世: s posteridade, gerações futuras, vida futura | adv para a posteridade, no futuro
 従って: conj portanto, por isso, consequentemente
 愛子: s filho amado, criança querida
@@ -11567,7 +11553,7 @@
 モダン: adj moderno | s ponteira de óculos
 ヤマハ: s Yamaha
 リアクション: s reação, resposta
-リリー: s lírio
+リリー: np Lily | s lírio
 レンガ: s tijolo
 ロフト: s mezanino, sótão, apartamento com mezanino
 一角: s pilar, membro, narval
@@ -11655,7 +11641,7 @@
 まったり: adv suave, encorpado, relaxado
 ゆでる: v ferver, cozinhar em água
 エンタープライズ: s empresa
-オスカー: s Oscar, prêmio da Academia
+オスカー: np Oscar
 オーケストラ: s orquestra, música orquestral
 キッズ: s crianças
 キムチ: s kimchi
@@ -11803,8 +11789,8 @@
 僧: s monge, padre budista, comunidade budista
 公言: s declaração pública | v declarar publicamente
 凄まじい: adj terrível, assustador, impressionante
-凸: s testa, saliência, protuberância
-判: s tamanho de papel
+凸: s saliência, convexo
+判: s carimbo, tamanho de papel
 前髪: s franja, topete
 創価学会: s Soka Gakkai, organização budista
 勝率: s taxa de vitórias
@@ -11827,7 +11813,7 @@
 平行: s paralelismo, simultaneidade | v ser paralelo
 急性: adj agudo
 感触: s tato, textura, impressão
-投: s arremesso, contador de lançamentos
+投: s arremesso
 抹殺: s eliminação, negação, apagamento | v eliminar, apagar
 振り回す: v brandir, exibir, abusar de
 振込: s depósito bancário, descarte vencedor no mahjong
@@ -11866,7 +11852,6 @@
 細工: s trabalho manual, artifício | v trabalhar, tramar
 給油: s abastecimento, lubrificação | v abastecer, lubrificar
 考案: s ideia, plano | v idealizar
-舫: s cabo de amarração
 葛藤: s conflito, dilema | v ficar em conflito
 表れ: s manifestação, expressão
 覆い: s cobertura, capa
@@ -11959,7 +11944,7 @@
 情緒: s emoção, atmosfera
 憎悪: s ódio, aversão, repulsa | v odiar, detestar
 打線: s escalação de rebatedores
-承: s segundo verso de poema chinês
+承: s aceitação
 接点: s ponto de contato, contato elétrico, ponto em comum
 掲示: s aviso, cartaz | v afixar, divulgar
 支払: s pagamento
@@ -11975,7 +11960,7 @@
 気絶: s desmaio, perda de consciência | v desmaiar
 気象庁: s agência meteorológica japonesa
 治癒: s cura | v curar, sarar
-浪: suf anos de cursinho
+浪: s onda, ano de cursinho
 王座: s trono, primeiro lugar, título
 異様: adj estranho, esquisito
 監獄: s prisão, cárcere
@@ -12018,7 +12003,7 @@
 チョー: pref super, muito | adv extremamente
 テレ朝: s emissora TV Asahi
 ナトリウム: s sódio
-ナポレオン: s Napoleão, jogo de cartas japonês
+ナポレオン: np Napoleão
 ナレーション: s narração
 ニュアンス: s nuance, matiz
 ネーミング: s escolha de nome | v batizar
@@ -12063,7 +12048,7 @@
 小便: s urina, xixi | v urinar, fazer xixi
 尼: s freira
 尽きる: v acabar, esgotar-se, resumir-se a
-巧: s habilidade, destreza
+巧: s habilidade
 差し上げる: v levantar, oferecer, dar
 市街地: s área urbana
 引き出す: v tirar, retirar, sacar
@@ -12082,7 +12067,7 @@
 気持: s sentimento, sensação, humor
 気遣い: s consideração, preocupação
 波動: s movimento ondulatório, onda, ondulação
-渋: s suco de caqui verde
+渋: s adstringência | pref sóbrio
 滑り: s gosma, muco, viscosidade
 漏洩: s vazamento | v vazar, divulgar
 火傷: s queimadura | v queimar-se
@@ -12255,10 +12240,10 @@
 サントリー: s Suntory, empresa de bebidas
 シチュー: s ensopado cremoso
 シリアス: adj sério
-ジョナサン: s Jonathan, rede de restaurantes
+ジョナサン: np Jonathan
 スクロール: s rolagem | v rolar a tela
 スパイス: s especiaria, tempero
-ソフィア: s Sófia
+ソフィア: np Sofia
 タスク: s tarefa
 チェコ: s República Tcheca, Tchéquia
 トリオ: s trio
@@ -12456,7 +12441,7 @@
 番外: s exceção, extra
 社名: s nome da empresa
 精力: s energia, vigor
-絶: s carta de abertura no hanafuda
+絶: pref absolutamente, extremo
 総集編: s compilação de melhores momentos
 膨張: s expansão, inchaço, aumento | v expandir-se, inchar
 藝: s arte, ofício
@@ -12566,7 +12551,7 @@
 格好いい: adj atraente, bonito, estiloso
 檻: s jaula, cercado, cela
 歯磨き: s escovação de dentes, pasta de dente | v escovar os dentes
-没: s morte, rejeição de manuscrito
+没: s morte, ideia recusada
 浪人: s vestibulando repetente, desempregado | v repetir vestibular
 浪費: s desperdício, extravagância | v desperdiçar
 浸水: s inundação | v alagar
@@ -12594,7 +12579,7 @@
 興: s interesse, diversão
 色合い: s tonalidade, nuance
 芝生: s gramado, grama
-苗: s muda, broto de arroz
+苗: s muda de planta
 草原: s campo de grama, pradaria, pastagem
 要約: s resumo, sumário | v resumir
 見返り: s recompensa, compensação, garantia
@@ -12935,7 +12920,7 @@
 化け物: s monstro, aparição, duende
 単品: s item avulso
 占い師: s vidente, cartomante, adivinho
-参: num três
+参: num três | s participação
 参画: s participação | v participar do planejamento
 叔母: s tia
 右腕: s braço direito
@@ -13081,7 +13066,7 @@
 山岳: s cadeia de montanhas, montanhas
 差し替え: s substituição, correção
 帰属: s pertencimento, atribuição | v pertencer, reverter
-幾: pref alguns, quantos
+幾: pref quantos, alguns
 度胸: s coragem, bravura, ousadia
 強固: adj firme, sólido
 強気: adj confiante, otimista
@@ -13112,7 +13097,7 @@
 素朴: adj simples, ingênuo | s simplicidade
 総数: s total
 緑茶: s chá verde
-繁: s complexidade, caractere tradicional
+繁: s abundância, trabalho excessivo
 老化: s envelhecimento, deterioração senil | v envelhecer
 胎児: s feto, embrião
 至り: s ápice, extremo, resultado
@@ -13132,7 +13117,7 @@
 銃弾: s bala de fuzil
 障壁: s muro, cerca, barreira
 電脳: s computador, cérebro digital
-頂: s topo da cabeça, cume, vitória fácil
+頂: s topo, cume
 食える: v ser saboroso, dar para viver, ser comestível
 あっという間: s instante, piscar de olhos
 いち早く: adv rapidamente, logo, antes dos outros
@@ -13300,7 +13285,7 @@
 プログラマー: s programador
 ベール: s véu
 ボコボコ: adv borbulhando | adj amassado, esburacado
-マーガレット: s margarida, penteado com trança em laço
+マーガレット: np Margaret | s margarida
 ユニオン: s união, sindicato
 ワークショップ: s oficina, seminário prático
 一人称: s primeira pessoa
@@ -13548,7 +13533,7 @@
 アイロン: s ferro de passar, chapinha de cabelo
 インターナショナル: adj internacional
 インフレ: s inflação
-ウォーカー: s caminhante, andador
+ウォーカー: np Walker
 カゴ: s cesta, gaiola
 カツオ: s bonito-listrado
 ガンプラ: s modelo plástico de Gundam
@@ -13592,7 +13577,7 @@
 失調: s desequilíbrio, ataxia
 就労: s trabalho, emprego | v trabalhar, empregar-se
 帝王: s soberano, imperador, monarca
-幼: pref pequeno, jovem
+幼: s infância | pref pequeno
 引きずる: v arrastar, prolongar, arrastar alguém
 弱者: s fraco, vulnerável
 彷彿: s semelhança vívida | v lembrar vividamente
@@ -13793,7 +13778,7 @@
 エクセル: s Excel
 キャラメル: s caramelo, bala de caramelo
 クイック: adj rápido
-クリスチャン: s cristão
+クリスチャン: s cristão | np Christian
 コメンテーター: s comentarista
 コロラド: s Colorado
 ザル: s peneira de bambu, coador, algo furado
@@ -13832,7 +13817,7 @@
 勝る: v superar, exceder, prevalecer
 協同: s cooperação, colaboração | v cooperar
 即効: s efeito imediato
-受: s sensação, recepção
+受: s recepção
 号泣: s choro desesperado | v chorar copiosamente
 同伴: s acompanhamento | v acompanhar
 含有: s teor | v conter
@@ -13991,7 +13976,7 @@
 後遺症: s sequela, efeito posterior
 徘徊: s perambulação | v vagar, perambular
 心拍: s batimento cardíaco
-応: interj sim, certo, ok
+応: s resposta | interj sim
 悪党: s canalha, patife, vilão
 憲兵: s polícia militar
 戦法: s tática, estratégia
@@ -14029,7 +14014,7 @@
 褐色: s marrom-escuro, cor de pele bronzeada
 言い出す: v começar a dizer, propor, sugerir
 論点: s ponto em discussão, questão central
-講: s palestra budista, associação religiosa, associação de ajuda mútua
+講: s palestra, aula
 賑やか: adj movimentado, cheio, animado
 質感: s textura, sensação do material
 軍勢: s exército, tropas, forças militares
@@ -14043,7 +14028,7 @@
 長老: s ancião, mais velho, patriarca
 間抜け: adj burro, tolo | s idiota, bobalhão
 難点: s defeito, ponto fraco, ponto difícil
-震: s trigrama do trovão
+震: s tremor
 食パン: s pão de forma
 あらためて: adv de novo, outra vez, formalmente
 そうなると: loc nesse caso, se for assim
@@ -14256,7 +14241,7 @@
 左利き: s canhoto, canhotismo, apreciador de bebida
 年賀状: s cartão de Ano-Novo
 引き分け: s empate
-征: s escada no jogo de go
+征: s conquista, expedição
 後進: s geração mais nova, discípulo | v dar marcha à ré
 必至: adj inevitável, certo, fatal
 必需: adj indispensável, essencial
@@ -14272,7 +14257,7 @@
 押し寄せる: v avançar em massa, afluir, invadir
 招致: s convite, candidatura para sediar | v convidar, sediar
 摘出: s extração cirúrgica, remoção | v extrair, retirar
-斎: s luto, abstinência, purificação religiosa
+斎: s purificação
 映り: s reflexo, imagem, combinação
 松原: s pinhal
 桜木: s cerejeira, madeira de cerejeira
@@ -14318,7 +14303,7 @@
 製法: s método de fabricação, receita, fórmula
 西暦: s era cristã, calendário gregoriano
 見極め: s verificação, discernimento
-覚: s Satori, criatura que lê mentes
+覚: s percepção, memória
 貯まる: v acumular-se, juntar-se
 退役: s reforma militar, aposentadoria militar | v reformar-se, deixar o serviço militar
 透視: s visão através, radioscopia, clarividência | v ver através
@@ -14423,7 +14408,7 @@
 思い切り: adv à vontade, com toda a força | s determinação, decisão
 憶測: s palpite, especulação, suposição | v especular, supor
 懐疑: s dúvida, ceticismo | v duvidar, ter ceticismo
-或: adj certo, algum
+或: adj um certo
 所定: adj estipulado, determinado, prescrito
 手話: s língua de sinais
 採る: v adotar, colher, extrair
@@ -14450,7 +14435,6 @@
 用具: s ferramenta, utensílio, instrumento
 留守番: s guarda da casa, zelador | v ficar tomando conta da casa
 白衣: s roupa branca, jaleco branco
-例えば: adv por exemplo
 ドン: np Dom | s chefão
 ワン: interj au-au
 きみ: pron você | s gema
@@ -14505,6 +14489,23 @@
 ナナ: np Nana
 マツ: s pinheiro
 あね: s irmã mais velha
+ず: part sem, forma negativa
+こ: s criança, filho
+てん: s ponto
+ゆう: v dizer
+ゆ: s água quente, banho termal
+くせ: s mania, hábito
+へん: s arredores, região | adj estranho
+デカ: adj enorme | s detetive
+ゲー: s vômito
+もち: s bolinho de arroz, mochi | suf que tem
+ハン: np Han
+フォン: s fone, telefone
+エル: s letra L
+ウソ: s mentira
+チャン: suf sufixo carinhoso
+廉価: adj barato
+アシュリー: np Ashley
 トム: np Tom
 メアリー: np Mary
 ジミー: np Jimmy
