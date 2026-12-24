@@ -2,6 +2,7 @@
 // conteudo/<l>, com a aspa dela, com som em toda fala e com a origem de tudo.
 // Uso: node conteudo/ferramentas/prova.mjs [PASTA dos pacotes]
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
+import { inteirasDe } from "./inteiras-ja.mjs";
 import { ptEstranho } from "./pt.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -64,7 +65,8 @@ for (const x of lista) {
   // letra solta fica fora do dicionário de propósito (era "m: frade"), então não entra na conta
   // "peter: -" na revisão é decisão (nome de gente não vira cartão), não buraco
   const revisao = join(RAIZ, "conteudo", l, "revisao.txt"), fora = new Set(existsSync(revisao) ? readFileSync(revisao, "utf8").split(/\r?\n/).filter((x) => x.endsWith(": -")).map((x) => x.slice(0, -3)) : []);
-  const semNada = fr.slice(0, 2000).filter((w) => [...w].length > 1 && !fora.has(w) && ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
+  const semNada = fr.slice(0, 2000).filter((w) => [...w].length > 1 && !(l === "ja" && /^[a-z]+$/.test(w)) && !fora.has(w) && ![w, ...[fo[w] ?? []].flat(), ...(l === "ja" ? inteirasDe(w) : [])].some((x) => Object.hasOwn(dic, x)));
+  // (no japonês, o que vem em letras latinas é só isso: "the", "twitter", "kg")
   // nome de gente e de lugar, sigla e palavra inglesa da internet não têm verbete em português
   certo(semNada.length <= 32, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
   // ---- item da prática com fala e sem a chave do som ficaria mudo no app
