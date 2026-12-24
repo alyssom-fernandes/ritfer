@@ -2,6 +2,7 @@
 // quando a pessoa pede, e o cartão de amostra desenhado como o núcleo vai gravar (crates/ritfer-core/src/prontos.rs).
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { doAcervo } from "../acervo";
 import { cartoesDaNota, tipoPadrao } from "../criar/previa";
 
 export interface Fonte { nome: string; url?: string; licenca: string; em: string }
@@ -30,7 +31,7 @@ const PASTA = "/baralhos/";
 export const SEM_REDE = "Sem internet, não dá para ver os cartões prontos.";
 async function pedir(nome: string, sinal?: AbortSignal): Promise<Response> {
   let r: Response;
-  try { r = await fetch(PASTA + nome, { signal: sinal, cache: nome === "indice.json" ? "no-cache" : "default" }); } catch (e) { if (sinal?.aborted) throw e; throw new Error(SEM_REDE); }
+  try { r = await fetch(doAcervo(PASTA + nome), { signal: sinal, cache: nome === "indice.json" ? "no-cache" : "default" }); } catch (e) { if (sinal?.aborted) throw e; throw new Error(SEM_REDE); }
   // um endereço que não existe devolve a página do app, com 200
   if (!r.ok || !/json/.test(r.headers.get("content-type") ?? "")) throw new Error("Os cartões prontos não responderam. Tente de novo.");
   return r;

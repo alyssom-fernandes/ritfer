@@ -25,5 +25,5 @@ serde_json = "1.0.140"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots"] }
 
 [features]
-# a compilação de produção embute ui/dist; sem ela, o app usa o Vite (devUrl)
+# a compilação de produção embute casca/tauri/app (montar.mjs); sem ela, o app usa o Vite (devUrl)
 custom-protocol = ["tauri/custom-protocol"]

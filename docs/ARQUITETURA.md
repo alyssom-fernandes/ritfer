@@ -88,7 +88,8 @@ Fica na tabela `config` da coleção, em chaves `ritfer:*` (escopo 17.9). Hoje e
 | O quê | Comando | Observação |
 |---|---|---|
 | Núcleo, oráculo e casca | `cargo build -p ritfer-desktop` (na raiz) | Rust 1.99.0; `anki-upstream` e `experimentos` ficam fora do workspace |
-| Interface | `npm run build` (em `ui/`) | gera `ui/dist`, embutido pela casca |
+| Interface | `npm run build` (em `ui/`) | gera `ui/dist` |
+| App do Windows | `node casca/tauri/montar.mjs`, `cargo build --release -p ritfer-desktop --features custom-protocol` e `node casca/tauri/montar.mjs --acervo target/release/acervo` | a interface vai dentro do programa (`casca/tauri/app`); os pacotes das línguas e os baralhos prontos, mais de 400 MB, ficam na pasta `acervo` ao lado dele e saem pelo protocolo `acervo` |
 | Wasm | ver `docs/fase-0.md`, 0.5 | workspace separado, Rust nightly e emsdk 4.0.7 |
 
 A máquina de desenvolvimento tem 5,9 GB de RAM. Por isso, `jobs = 2` em `.cargo/config.toml` e o perfil `dev` sem dados de depuração.

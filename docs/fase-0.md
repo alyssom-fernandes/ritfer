@@ -253,7 +253,9 @@ O registro também revelou um defeito, já corrigido: a tela gravava o plano na 
 
 **Sessão de estudo na janela (feita pelo autor, 14/12):** o registro mostra `escolher_baralho`, 3 pedidos de `fila` e 2 de `responder`, todos sem erro. A cópia ficou com as 2 revisões no `revlog` (as duas com nota 3, Bom).
 
-**Falta:** a compilação de produção, que embute `ui/dist` em vez de usar o Vite.
+**Compilação de produção:** feita. Desde 24/12/2026 ela não leva mais o acervo dentro do programa: `montar.mjs` monta a interface sem os pacotes e põe `pacotes` e `baralhos` na pasta `acervo`, ao lado do `ritfer.exe`. Os comandos estão em [ARQUITETURA.md](ARQUITETURA.md), em "Compilação".
+
+**Para testar sem tocar na coleção de verdade:** abrir com `RITFER_COLECAO` (o arquivo da cópia), `RITFER_DADOS` (a pasta de dados do app) e `WEBVIEW2_USER_DATA_FOLDER` (o perfil da janela). Sem elas, o app usa a coleção de quem está no computador.
 
 ### Marca
 

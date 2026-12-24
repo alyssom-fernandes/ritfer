@@ -12,10 +12,15 @@
 // embutidos no executável com o resto da interface, e `POST /_anki/<método>` vai ao núcleo
 // (Nucleo::tela_anki, que só aceita os métodos liberados para as telas).
 //
+// Os pacotes das línguas e os baralhos prontos passam de 400 MB, e não vão dentro do programa: ficam na pasta
+// `acervo`, ao lado dele (ou na de RITFER_ACERVO), e saem pelo protocolo `acervo` (http://acervo.localhost/),
+// que só entrega o que está em `pacotes` e `baralhos`.
+//
 // A coleção: a variável RITFER_COLECAO, ou <dados do app>/colecao/collection.anki2.
 // Na primeira abertura não há coleção: a interface oferece importar um backup do
 // Anki (.colpkg), escolhido numa janela de arquivo aberta aqui, no lado Rust; a
-// interface nunca passa caminho de arquivo ao núcleo.
+// interface nunca passa caminho de arquivo ao núcleo. RITFER_DADOS troca a pasta de dados do app (backups e
+// preferências do núcleo): os testes usam as duas, para nunca tocar na coleção de verdade.
 //
 // Voz do Google (texto para fala): `tts_google` chama a API do Google Cloud Text-to-Speech
 // com a chave que o usuário digitou nas Preferências. A chamada sai daqui, e não da
@@ -253,6 +258,46 @@ fn caminho_da_colecao(app: &tauri::App) -> PathBuf {
         .unwrap_or_else(|_| PathBuf::from("collection.anki2"))
 }
 
+fn pasta_do_acervo() -> PathBuf {
+    if let Ok(p) = std::env::var("RITFER_ACERVO") {
+        return PathBuf::from(p);
+    }
+    // compilação de desenvolvimento (sem custom-protocol): os arquivos do repositório
+    if cfg!(debug_assertions) {
+        return std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../ui/public");
+    }
+    std::env::current_exe()
+        .ok()
+        .and_then(|e| e.parent().map(|p| p.join("acervo")))
+        .unwrap_or_else(|| PathBuf::from("acervo"))
+}
+
+/// Um arquivo do acervo. `caminho` é "/pacotes/en/manifesto.json" ou "/baralhos/indice.json".
+fn arquivo_do_acervo(raiz: &std::path::Path, caminho: &str) -> Response<Vec<u8>> {
+    let negar = |codigo: u16| {
+        Response::builder()
+            .status(codigo)
+            .header("Access-Control-Allow-Origin", "*")
+            .body(Vec::new())
+            .unwrap()
+    };
+    let nome = decodificar(caminho.trim_start_matches('/'));
+    let limpo = nome
+        .split('/')
+        .all(|p| !p.is_empty() && !p.starts_with('.') && !p.contains(['\\', ':']));
+    if !limpo || !(nome.starts_with("pacotes/") || nome.starts_with("baralhos/")) {
+        return negar(404);
+    }
+    match std::fs::read(raiz.join(&nome)) {
+        Ok(dados) => Response::builder()
+            .header("Content-Type", if nome.ends_with(".json") { "application/json" } else { tipo_midia(&nome) })
+            .header("Access-Control-Allow-Origin", "*")
+            .body(dados)
+            .unwrap(),
+        Err(_) => negar(404),
+    }
+}
+
 fn pasta_de_midia(colecao: &std::path::Path) -> PathBuf {
     let base = colecao.with_extension("");
     PathBuf::from(format!("{}.media", base.to_string_lossy()))
@@ -322,10 +367,11 @@ fn main() {
         .plugin(tauri_plugin_notification::init())
         .setup(|app| {
             let colecao = caminho_da_colecao(app);
-            let dados = app
-                .path()
-                .app_data_dir()
-                .unwrap_or_else(|_| PathBuf::from("ritfer-dados"));
+            let dados = std::env::var("RITFER_DADOS").map(PathBuf::from).unwrap_or_else(|_| {
+                app.path()
+                    .app_data_dir()
+                    .unwrap_or_else(|_| PathBuf::from("ritfer-dados"))
+            });
             let mut nucleo = Nucleo::novo(DESCRIPTORS)?.com_pasta_dados(dados);
             if colecao.exists() {
                 match nucleo.abrir(&colecao) {
@@ -360,6 +406,13 @@ fn main() {
                 _ => negar(404),
             }
         })
+        .register_asynchronous_uri_scheme_protocol("acervo", |_ctx, pedido, responder| {
+            let caminho = pedido.uri().path().to_string();
+            // um lote de áudio tem mais de 1 MB: lê fora da thread da janela
+            tauri::async_runtime::spawn_blocking(move || {
+                responder.respond(arquivo_do_acervo(&pasta_do_acervo(), &caminho));
+            });
+        })
         .register_asynchronous_uri_scheme_protocol("anki", |ctx, pedido, responder| {
             let app = ctx.app_handle().clone();
             let caminho = pedido.uri().path().to_string();
@@ -391,4 +444,20 @@ fn main() {
         .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq, avisar, abrir_link])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn acervo_so_entrega_o_que_e_dele() {
+        let raiz = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../ui/public");
+        let codigo = |c: &str| arquivo_do_acervo(&raiz, c).status().as_u16();
+        assert_eq!(codigo("/pacotes/linguas.json"), 200);
+        assert_eq!(codigo("/baralhos/indice.json"), 200);
+        for fora in ["/sw.js", "/pacotes/../sw.js", "/pacotes/..%2Fsw.js", "/pacotes/%2e%2e/sw.js", "/pacotes/..%5Csw.js", "/pacotes", "/pacotes/", "/C:/Windows/win.ini", "/pacotes/nada.json"] {
+            assert_eq!(codigo(fora), 404, "{fora}");
+        }
+    }
 }

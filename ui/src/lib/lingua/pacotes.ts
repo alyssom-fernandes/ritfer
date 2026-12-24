@@ -8,6 +8,7 @@
 // tudo o que ele cita já está no aparelho. Aqui não há nada da pessoa: remover um pacote não toca em
 // cartões, palavras nem gravações.
 
+import { doAcervo } from "../acervo";
 import { colecao } from "../mudancas";
 import type { IdLingua } from "./linguas";
 
@@ -47,7 +48,7 @@ const endereco = (l: IdLingua, arq: string) => `${BASE}${l}/${arq}`;
 
 async function buscar(url: string, sinal?: AbortSignal): Promise<Response> {
   let r: Response;
-  try { r = await fetch(url, { cache: "no-store", signal: sinal }); } catch (e) { throw emErro(e); }
+  try { r = await fetch(doAcervo(url), { cache: "no-store", signal: sinal }); } catch (e) { throw emErro(e); }
   // no Cloudflare, o que não existe volta como a página do app, com 200
   if (r.status !== 200 || /^text\/html/i.test(r.headers.get("Content-Type") ?? "")) throw new ErroPacote("fora");
   return r;

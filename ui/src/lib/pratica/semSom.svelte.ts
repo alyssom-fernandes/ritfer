@@ -4,6 +4,8 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
+import { doAcervo } from "../acervo";
+
 export type MotivoSemSom = "rede" | "arquivo" | "voz";
 let motivo = $state<MotivoSemSom | null>(null);
 let denovo: (() => Promise<unknown>) | null = null;
@@ -14,7 +16,7 @@ export async function porQue(url: string | null): Promise<MotivoSemSom> {
   if (!url) return "voz";
   if (navigator.onLine === false) return "rede";
   try {
-    const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+    const r = await fetch(doAcervo(url), { method: "HEAD", cache: "no-store" });
     if (r.status >= 500) return "rede";
     return r.ok && /audio|octet/.test(r.headers.get("content-type") ?? "audio") ? "rede" : "arquivo";
   } catch { return "rede"; }

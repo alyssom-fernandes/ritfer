@@ -178,6 +178,8 @@ Conferido em 22/12/2026. Cada linha é uma função que a pessoa percebe usando.
 
 ## As 10 lacunas que mais pesam
 
+A lista é a de 22/12/2026. Em 24/12/2026 estão fechadas a 1 (as cinco línguas têm pacote com áudio), a 2 (lição pronta e Trilha de 45 capacidades), a 3 (texto, tabela, foto e PDF viram cartões, com prévia), a 4 (imagem, áudio, código e fórmula), a 6 (12 matérias prontas), a 7 (kana, kanji, furigana e escrita pelo teclado japonês) e a 9. Continuam abertas a 5, em parte (há prova com data, mas não simulado), a 8 e a 10.
+
 1. **Só há inglês.** Não existem pacotes de espanhol, francês, alemão nem japonês (`ui/public/pacotes` tem só `en`). O Duolingo anuncia conteúdo até o B2 nas cinco [D6].
 2. **Não há um caminho do zero para seguir.** A Trilha é uma lista de 15 capacidades e a prática é um catálogo; quem começa precisa escolher sozinho. Duolingo e Busuu entregam a próxima lição [D3, B1].
 3. **Transformar material em cartões é trabalho manual.** Não há cartões a partir de PDF, foto ou texto inteiro. Quizlet e RemNote fazem [Q1, R1]. É o que separa o app do uso em prova, faculdade e concurso.

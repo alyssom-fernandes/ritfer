@@ -25,6 +25,7 @@ A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. 
 ### A mídia
 
 - **Tauri** (`casca/tauri/src/main.rs`): o protocolo `midia` só entrega **um nome de arquivo**. Ele recusa `/`, `\` e `..`, e confere, depois de resolver o caminho, que o arquivo está dentro da pasta de mídia (17.5c).
+- **Acervo no Tauri** (mesmo arquivo): o protocolo `acervo` só entrega o que está em `pacotes` e `baralhos`. Recusa `..`, `\`, `:` e nome que comece com ponto, antes e depois de decodificar o endereço; o teste `acervo_so_entrega_o_que_e_dele` tenta sair da pasta de nove jeitos.
 - **Servidor de desenvolvimento**: a mesma regra. Ele ouve só em 127.0.0.1.
 - **PWA** (`ui/src/lib/wasm.ts`, `urlMidiaWasm`): a mídia sai do sistema de arquivos da página como URL `blob:`. O nome também tem de ser um nome só: com `/`, `\`, `.` ou `..`, nada é lido (antes, `..%2F..%2Fapp%2Fsincronizacao.json` num cartão lia a chave da sincronização para a memória). As URLs ficam num cache com limite e são liberadas; um arquivo trocado com o mesmo nome ganha URL nova. A origem da mídia no PWA é a do app mais `blob:`.
 
@@ -36,7 +37,7 @@ A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. 
 
 ### A janela do Tauri
 
-- A CSP da janela (`casca/tauri/tauri.conf.json`): scripts só do próprio app; imagem e áudio só da própria origem e do protocolo de mídia; nada de rede externa.
+- A CSP da janela (`casca/tauri/tauri.conf.json`): scripts só do próprio app; imagem e áudio só da própria origem e do protocolo de mídia; dados só do próprio app e do protocolo do acervo; nada de rede externa. O Tauri põe sozinho um código (nonce) na regra de scripts, o que fica; na de estilos isso fica desligado (`dangerousDisableAssetCspModification: ["style-src"]`), porque o código anula o `'unsafe-inline'` da própria regra e o cartão, que é um quadro com estilo dentro, saía sem desenho nenhum.
 - Os comandos expostos à janela são 7: `ritfer` (o núcleo), `importar_colecao`, `criar_colecao`, `tts_google`, `ia_groq`, `avisar` e `abrir_link` (`main.rs`, `generate_handler!`). Os plugins dialog e notification são usados só pelo lado Rust. A capacidade (`capabilities/padrao.json`) continua só `core:default`: nenhum plugin fica exposto ao JavaScript.
 
 ### O PWA publicado (Cloudflare)

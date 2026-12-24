@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "identifier": "dev.ritfer.app",
   "build": {
-    "frontendDist": "../../ui/dist",
+    "frontendDist": "app",
     "devUrl": "http://127.0.0.1:5173"
   },
   "app": {
@@ -15,11 +15,12 @@
         "height": 820,
         "minWidth": 380,
         "minHeight": 560,
-        "backgroundColor": "#141226"
+        "backgroundColor": "#ececee"
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http://midia.localhost data: blob:; media-src 'self' http://midia.localhost data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; frame-src 'self' about: data: http://anki.localhost"
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http://midia.localhost data: blob:; media-src 'self' http://midia.localhost data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://acervo.localhost; frame-src 'self' about: data: http://anki.localhost"
     }
   },
   "bundle": {

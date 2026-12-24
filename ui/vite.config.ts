@@ -13,5 +13,6 @@ export default defineConfig({
     host: "127.0.0.1",
     proxy: { "/ritfer": "http://127.0.0.1:27800", "/midia": "http://127.0.0.1:27800" },
   },
-  build: { target: "es2022", outDir: "dist", emptyOutDir: true },
+  // RITFER_SEM_PUBLICO: a montagem do app do Windows (casca/tauri/montar.mjs) escolhe o que copia de public/
+  build: { target: "es2022", outDir: "dist", emptyOutDir: true, copyPublicDir: !process.env.RITFER_SEM_PUBLICO },
 });
