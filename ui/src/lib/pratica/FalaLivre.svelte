@@ -207,7 +207,7 @@
   const chavesTexto = $derived(texto ? texto.palavras.map((k) => k.f ?? k.t).slice(0, 8) : []);
 </script>
 
-<Exercicio titulo={modo === "pergunta" ? "Responder" : modo === "foto" ? "Descrever uma foto" : modo === "recontar" ? "Recontar" : "Falar sem modelo"}
+<Exercicio teclas titulo={modo === "pergunta" ? "Responder" : modo === "foto" ? "Descrever uma foto" : modo === "recontar" ? "Recontar" : "Falar sem modelo"}
   onvoltar={modo && !id ? sairDoModo : onvoltar} voltar={modo && !id ? "Temas" : "Praticar"}
   progresso={modo === "pergunta" && !id && !acabou ? `${Math.min(POR_RODADA, notas.length + (travou ? 0 : 1))} de ${POR_RODADA}` : undefined}
   dica="Fale em voz alta sem ler. Gravar é opcional: ouvir a própria voz mostra onde travou. Escrever o que disse ajuda a achar os erros que se repetem.">
@@ -269,11 +269,11 @@
         {:else}
           {#if temGravador()}
             <button class="v-grava" class:feita={!!minha && !rec} onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
-            <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado. Toque para gravar de novo" : "Gravar é opcional"}</p>
+            <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado. Toque para gravar de novo" : "Gravar é opcional"}<kbd aria-hidden="true">Espaço</kbd></p>
           {/if}
           {#if avisoVoz}<p class="v-traducao" role="alert">{avisoVoz}</p>{/if}
           {#if minha && !rec}<button class="v-contorno" onclick={() => tocarGravacao(minha!)}><Icone nome="tocar" tamanho={18} />Ouvir a minha gravação</button>{/if}
-          <div class="v-par"><button class="v-contorno" onclick={travei}>Travei</button><button class={(minha && !rec) || !temGravador() ? "v-grande" : "v-contorno"} onclick={() => concluir(modo === "recontar" ? usadas.size >= Math.ceil(chavesTexto.length / 2) : true)}>{modo === "recontar" ? "Contei tudo" : "Consegui"}</button></div>
+          <div class="v-par"><button class="v-contorno" onclick={travei}>Travei</button><button data-enter class={(minha && !rec) || !temGravador() ? "v-grande" : "v-contorno"} onclick={() => concluir(modo === "recontar" ? usadas.size >= Math.ceil(chavesTexto.length / 2) : true)}>{modo === "recontar" ? "Contei tudo" : "Consegui"} <kbd>Enter</kbd></button></div>
         {/if}
       {/snippet}
       {#snippet depois()}

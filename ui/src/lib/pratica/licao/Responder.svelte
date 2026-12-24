@@ -78,10 +78,10 @@
     {:else}
       {#if grava}
         <button class="v-grava" class:feita={!!minha && !rec} onclick={() => void gravar()} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
-        <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : minha ? "Gravar de novo" : "Gravar é opcional"}</p>
+        <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : minha ? "Gravar de novo" : "Gravar é opcional"}<kbd aria-hidden="true">Espaço</kbd></p>
         {#if aviso}<p class="v-traducao" role="alert">{aviso}</p>{/if}
       {/if}
-      <div class="v-par"><button class="v-contorno" disabled={!!rec} onclick={() => virar(false)}>Travei</button><button class={minha || !grava ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => virar(true)}>Já respondi</button></div>
+      <div class="v-par"><button class="v-contorno" disabled={!!rec} onclick={() => virar(false)}>Travei</button><button class={minha || !grava ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => virar(true)}>Já respondi <kbd>Enter</kbd></button></div>
     {/if}
   {/snippet}
   {#snippet extra()}

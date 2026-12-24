@@ -198,7 +198,8 @@ html { -webkit-tap-highlight-color: transparent; }
 /* a tecla da ficha, como a das opções: só onde há teclado */
 .v-palavra kbd { margin-left: 8px; }
 .v-palavra:disabled kbd { visibility: hidden; }
-@media (pointer: coarse), (max-width: 45em) { .v-palavra kbd { display: none; } }
+.v-grava-rotulo kbd { margin-left: 8px; }
+@media (pointer: coarse), (max-width: 45em) { :is(.v-palavra, .v-grava-rotulo) kbd { display: none; } }
 /* o que veio da IA: uma caixa fina com o aviso */
 .v-ia { padding: 14px 16px; display: grid; gap: 6px; border: 1px solid var(--linha); border-radius: 13px; background: var(--superficie); }
 .v-ia p { margin: 0; font-size: 1rem; line-height: 1.5; }

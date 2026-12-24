@@ -104,6 +104,7 @@
     else if (e.ctrlKey && e.key === " ") { e.preventDefault(); void tocarAtual(); }
   }
   const tituloDo = (r: Resultado) => r.certo ? "Frase inteira, sem erro"
+    : longe(r.ops) ? "A frase era esta"
     : r.escuta === 0 ? (r.grafia === 1 ? "Você ouviu tudo. Uma palavra se escreve de outro jeito" : "Você ouviu tudo. Faltou só a escrita")
     : r.escuta === 1 ? "Uma palavra passou despercebida" : `${r.escuta} palavras passaram despercebidas`;
 </script>

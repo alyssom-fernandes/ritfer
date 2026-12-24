@@ -15,6 +15,7 @@
   import { ondeInstalarVoz } from "../voz";
   import { lingua } from "../lingua/atual.svelte";
   import { semSom } from "./semSom.svelte";
+  import { teclado } from "../lingua/exercicios/tela";
 
   // com o teclado do celular aberto, a altura útil é a da parte à vista, e não a da tela
   let alto = $state(0);
@@ -35,7 +36,9 @@
   const curto = $derived(!!semSom.motivo && semSom.motivo === dito);
   async function tentarSom() { tentando = true; await semSom.tentar().catch(() => {}); tentando = false; }
 
-  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, raiz = false, children, lado }: {
+  let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, raiz = false, teclas = false, children, lado }: {
+    /** exercícios de falar: Espaço grava e para, Enter é o botão principal */
+    teclas?: boolean;
     /** a própria lição pronta, e não um exercício dentro dela */
     raiz?: boolean;
     /** a pergunta de agora só existe com o som: sem ele, dá para passar adiante sem contar */
@@ -71,10 +74,20 @@
   const PROXIMO: Record<NivelSom, NivelSom> = { desligado: "discreto", discreto: "claro", claro: "desligado" };
   const ROTULO: Record<NivelSom, string> = { desligado: "Sons desligados", discreto: "Sons discretos", claro: "Sons claros" };
   function trocarSom() { som = PROXIMO[som]; gravarNivelSom(som); }
+
+  let caixa = $state<HTMLElement>();
+  function tecla(e: KeyboardEvent) {
+    if (!teclas || !caixa || document.querySelector("dialog[open]")) return;
+    const achar = (q: string) => [...caixa!.querySelectorAll<HTMLElement>(q)].find((x) => x.checkVisibility() && !(x as HTMLButtonElement).disabled);
+    const grava = achar(".v-grava"), segue = achar("[data-enter]") ?? achar(".v-grande");
+    teclado(e, { espaco: grava && (() => grava.click()), enter: segue && (() => segue.click()) });
+  }
 </script>
 
+<svelte:window onkeydown={tecla} />
+
 {#if naLicao}{@render children()}{:else}
-<div class="v-ex" style:--alto={alto ? `${alto}px` : undefined}>
+<div class="v-ex" bind:this={caixa} style:--alto={alto ? `${alto}px` : undefined}>
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
     <h1 tabindex="-1"><span>{titulo}</span>{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>

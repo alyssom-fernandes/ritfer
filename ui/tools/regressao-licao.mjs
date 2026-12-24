@@ -15,7 +15,7 @@ const { passoDe, semPecasAMais } = await import("../src/lib/pratica/licao.ts");
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, ""), FOTOS = process.env.RITFER_FOTOS, SO = process.env.RITFER_SO, L = process.env.RITFER_LINGUA ?? "en";
 if (FOTOS) mkdirSync(FOTOS, { recursive: true });
-const LARGURAS = [[390, 844], [320, 568], [1280, 720], [1536, 864]].filter(([w]) => (process.env.RITFER_LARGURAS ?? "390,1280").split(",").includes(String(w)));
+const LARGURAS = [[390, 844], [320, 568], [1280, 720], [1536, 864], [1000, 700], [2560, 1440]].filter(([w]) => (process.env.RITFER_LARGURAS ?? "390,1280").split(",").includes(String(w)));
 // um microfone de mentira: grava silêncio, e o navegador não pergunta
 const nav = await motor.launch(MOTOR === "chromium" ? { args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"] } : {});
 let falhas = 0, feitos = 0;
@@ -28,6 +28,7 @@ function ordem(pecas, r) {
 
 for (const [w, h] of LARGURAS) {
   const celular = w < 720, modo = celular ? "toque" : "teclas";
+  let jaRepetiu = 0;
   let ctx, p, erros;
   const espera = (ms) => p.waitForTimeout(ms);
   async function abrir({ som = true, tema = process.env.RITFER_TEMA } = {}) {
@@ -121,8 +122,12 @@ for (const [w, h] of LARGURAS) {
       await p.locator(".escreve input").fill(certo ? x.x.r[0] : "zzz"); await p.keyboard.press("Enter"); await virou(); await adiante();
     } else if (x.tela === "repetir") {
       const g = p.locator(".v-grava");
-      if (await g.count() && MOTOR === "chromium") {
-        await clicar(g); await p.waitForSelector(".v-parar", { timeout: 6000 }); await espera(500); await clicar(g);
+      // no teclado: a primeira se grava com o espaço, e a outra se diz e segue com o Enter
+      const segunda = modo === "teclas" && (jaRepetiu++ > 0);
+      const gravar = () => (modo === "teclas" ? p.keyboard.press("Space") : clicar(g));
+      if (segunda) await p.keyboard.press("Enter");
+      else if (await g.count() && MOTOR === "chromium") {
+        await gravar(); await p.waitForSelector(".v-parar", { timeout: 6000 }); await espera(500); await gravar();
         await p.getByRole("button", { name: /^Continuar/ }).waitFor(); await ver("gravado"); await clicar(p.getByRole("button", { name: /^Continuar/ }));
       } else await clicar(p.getByRole("button", { name: "Já repeti" }));
     } else if (x.tela === "responder") {
@@ -156,6 +161,11 @@ for (const [w, h] of LARGURAS) {
     console.log(`${r ? "FALHOU" : "ok    "} ${w} ${nome}${r ? ": " + r.slice(0, 700) : ""}`);
   };
 
+  /** a coleção de quem ainda não criou nada */
+  const semCartoes = () => p.route("**/ritfer", async (r) => {
+    if (r.request().postDataJSON?.()?.m !== "resumo") return r.continue();
+    const x = await r.fetch(), j = await x.json(), alvo = "cartoes" in j ? j : (j.ok ?? j.resumo ?? j); alvo.cartoes = 0; await r.fulfill({ response: x, json: j });
+  });
   await item("a lição inteira, do começo ao fim", async () => {
     await abrir(); await trilha();
     if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-00-trilha.png`) });
@@ -174,6 +184,11 @@ for (const [w, h] of LARGURAS) {
     if (await licao()) ruim.push("a lição terminada continua guardada");
     await clicar(p.getByRole("button", { name: "Terminar" })); await p.waitForSelector(".trilha .licao");
     if (!(await p.locator(".trilha .meio").count())) ruim.push("a trilha não mostra que a capacidade começou");
+    // de volta ao Hoje, quem só tem a língua vê que a lição contou
+    await semCartoes(); await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible"); await clicar(p.locator("[data-tela=inicio]:visible").first());
+    await p.waitForSelector(".da-licao p"); await espera(1500); if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-hoje-depois.png`) });
+    const hoje = (await p.locator(".inteira").innerText()).replace(/\s+/g, " ");
+    if (!/1 lição feita hoje/.test(hoje) || !/Fazer mais uma lição/.test(hoje)) ruim.push(`o Hoje não conta a lição feita: ${hoje.slice(0, 160)}`);
     return ruim.length ? `${titulo}: ${ruim.join(" | ")}` : "";
   });
   await item("o que se erra volta depois de três e a conta é a da primeira", async () => {
@@ -249,16 +264,14 @@ for (const [w, h] of LARGURAS) {
   });
   await item("só a língua, sem cartões: o Hoje abre a lição, e nada pisca no caminho", async () => {
     await abrir(); await trilha();
-    // a coleção de quem ainda não criou nada
-    await p.route("**/ritfer", async (r) => {
-      if (r.request().postDataJSON?.()?.m !== "resumo") return r.continue();
-      const x = await r.fetch(), j = await x.json(), alvo = "cartoes" in j ? j : (j.ok ?? j.resumo ?? j); alvo.cartoes = 0; await r.fulfill({ response: x, json: j });
-    });
+    await semCartoes();
     await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible");
     await clicar(p.locator("[data-tela=inicio]:visible").first());
     const nome = await licaoDaTela(); if (nome) return nome;
     await espera(1800); if (FOTOS) await p.screenshot({ path: join(FOTOS, `hoje-so-lingua-${w}.png`) });
     for (const x of await medir(true)) return x;
+    const cartao = await p.evaluate(() => { const h = document.querySelector(".da-licao h1"), s = document.querySelector(".da-licao p"), t = h.firstChild, r = document.createRange(); let partida = ""; for (const m of t.data.matchAll(/\S+/g)) { r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) partida = m[0]; } return partida ? `a palavra ${partida} partiu` : getComputedStyle(s).color === getComputedStyle(document.querySelector(".semana li") ?? document.body).color ? "o subtítulo do cartão tem a cor do papel" : ""; });
+    if (cartao) return cartao;
     await p.evaluate(() => { const v = (window.__visto = []); (function olha() { const f = document.querySelector(".faixa"), s = f && getComputedStyle(f); if (f && s.display !== "none" && s.visibility === "visible") v.push(f.innerText.replace(/\s+/g, " ")); if (!document.querySelector(".v-ex .cartao")) requestAnimationFrame(olha); })(); });
     if (celular) await clicar(p.locator(".comecar")); else await p.keyboard.press("Enter");
     // japonês, primeira vez: a pergunta das letras vem antes da lição

@@ -99,6 +99,8 @@ for (const l of readdirSync(PACOTES).filter((x) => existsSync(join(PACOTES, x, "
         }
         if (p.tela === "escrever") certo(`${onde}: escrever com som ou lacuna`, !!(p.x.a || p.x.f) && p.x.r.length > 0, p.id);
       }
+      const fim = L.fechamento({ licao: x, i: 0, fila: [], feitas: [], gasto: 0 }), montadas = por("montar").filter((p) => p.x?.motor === "montar").map((p) => p.x.r[0].length);
+      if (x.nivel === "A1" && fim?.x?.modo === "ditado") certo(`${onde}: no A1, o ditado do fim é a frase mais curta`, fim.x.t.length === Math.min(...montadas), `${fim.x.t} (${montadas})`);
       fontes.push(`${x.fonte.tipo}:${x.fonte.id}:${falas[0]?.t}`); tamanhos.push(x.passos.length);
       // na segunda lição, erra dois: um volta antes do fim, e o fechamento é ele digitado
       const f = fazer(x, em, (p, i) => !(v === 2 && p.bloco === "notar" && i < 40 && p.id === por("notar")[0]?.id));

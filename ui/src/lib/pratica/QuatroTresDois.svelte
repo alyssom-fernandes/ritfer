@@ -88,7 +88,7 @@
   const proxima = $derived(Math.ceil(rodada));
 </script>
 
-<Exercicio titulo="Falar três vezes" {onvoltar} progresso={rodada >= 0 && rodada < 3 ? `${Math.floor(rodada) + 1} de 3` : ""}
+<Exercicio teclas titulo="Falar três vezes" {onvoltar} progresso={rodada >= 0 && rodada < 3 ? `${Math.floor(rodada) + 1} de 3` : ""}
   dica="Fale sobre o mesmo tema três vezes seguidas, cada vez com menos tempo: 2:00, 1:30 e 1:00, ou 4, 3 e 2 minutos (a técnica 4/3/2, de Paul Nation). Na segunda e na terceira vez as palavras já estão à mão e saem mais rápido: é treino de fluência, não de vocabulário novo. Não pare para corrigir; anote depois o que faltou.">
   {#if !tema}
     <p class="v-traducao" aria-busy="true">Escolhendo um tema…</p>
@@ -114,10 +114,10 @@
       {#snippet pe()}
         {#if falando}
           <button class="v-grava" onclick={terminarRodada} aria-label="Terminar esta vez"><i class="v-parar"></i></button>
-          <p class="v-grava-rotulo">{rodada > 0 ? "O mesmo conteúdo, mais rápido" : "Fale sem parar"}</p>
+          <p class="v-grava-rotulo">{rodada > 0 ? "O mesmo conteúdo, mais rápido" : "Fale sem parar"}<kbd aria-hidden="true">Espaço</kbd></p>
         {:else}
           <button class="v-grava" onclick={() => comecarRodada(rodada === -1 ? 0 : proxima)} aria-label={rodada === -1 ? "Começar a falar" : `Começar a ${proxima + 1}ª vez`}><Icone nome="microfone" tamanho={36} /></button>
-          <p class="v-grava-rotulo">{rodada === -1 ? "Toque e comece a falar" : "Respire. Agora em menos tempo"}</p>
+          <p class="v-grava-rotulo">{rodada === -1 ? "Toque e comece a falar" : "Respire. Agora em menos tempo"}<kbd aria-hidden="true">Espaço</kbd></p>
           {#if rodada === -1}
             <div class="v-par"><button class="v-quieto" onclick={outroTema}>Outro tema</button><button class="v-quieto" onclick={() => (curto = !curto)}>{curto ? "Tempos longos" : "Tempos curtos"}</button></div>
           {/if}

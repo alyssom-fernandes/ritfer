@@ -730,6 +730,23 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (!/Um jeito de responder:\s+\S+/.test(await p.locator(".v-ex").innerText())) return "não mostra um modelo";
     return (await p.locator("button:has-text('Tentar de novo')").count()) ? "" : "não deixa tentar de novo";
   });
+  // Diálogos, Fala livre e Falar três vezes não tinham teclado nenhum: o computador obrigava a ir ao mouse
+  await item("exercícios de falar: Espaço grava e para, Enter segue", async () => {
+    await abrir();
+    const espaco = async () => { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press("Space"); }, soltar = () => p.evaluate(() => document.activeElement?.blur());
+    for (const nome of ["Falar sem modelo", "Falar três vezes", "Diálogos"]) {
+      if (nome === "Falar sem modelo") await praticar(nome); else await abrirOutro(nome);
+      if (nome !== "Falar três vezes") { await p.locator(".v-ex .v-linhas button").first().click(); await espera(400); }
+      if (nome === "Diálogos") { await p.locator(".v-ex [role=tab]", { hasText: "Falar" }).click(); await p.waitForSelector(".v-ex .v-grava", { timeout: 30000 }); }
+      await p.waitForSelector(".v-ex .v-grava"); await espaco();
+      if (!(await p.waitForSelector(".v-ex .v-parar", { timeout: 5000 }).then(() => true, () => false))) return `${nome}: o Espaço não grava`;
+      await espera(500); await espaco();
+      if (!(await p.waitForSelector(".v-ex .v-parar", { state: "detached", timeout: 5000 }).then(() => true, () => false))) return `${nome}: o Espaço não para`;
+      if (nome === "Falar três vezes") continue;
+      const antes = await p.locator(".v-ex").innerText(); await espera(300); await soltar(); await p.keyboard.press("Enter"); await espera(700);
+      if ((await p.locator(".v-ex").innerText()) === antes) return `${nome}: o Enter não segue`;
+    }
+  });
   await item("gravação que não coube avisa", async () => {
     await abrir(() => { const add = IDBObjectStore.prototype.add, put = IDBObjectStore.prototype.put; const nega = (f) => function (...a) { if (this.name === "gravacoes") throw new DOMException("cheio", "QuotaExceededError"); return f.apply(this, a); }; IDBObjectStore.prototype.add = nega(add); IDBObjectStore.prototype.put = nega(put); });
     await praticar("Falar sem modelo"); await p.locator(".v-linhas button").first().click();

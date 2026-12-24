@@ -56,7 +56,7 @@
   function medida(el: HTMLElement) {
     let largura = 0;
     const ajustar = () => {
-      largura = el.clientWidth;
+      largura = el.clientWidth; delete el.dataset.justa;
       for (const f of el.querySelectorAll<HTMLElement>(".v-frase")) {
         f.style.setProperty("--n", String(tamanho(f)));
         f.style.fontSize = ""; f.style.overflowWrap = "normal"; f.style.removeProperty("--linha-lida");
@@ -80,6 +80,8 @@
         // no aparelho mais baixo as linhas também se aproximam, até onde a leitura ainda não encosta na de cima
         for (let l = 1.8; l >= 1.59 && passa(); l -= 0.1) f.style.setProperty("--linha-lida", l.toFixed(1));
       }
+      // por último, o respiro em volta da frase
+      if (passa()) el.dataset.justa = "";
     }
     ajustar();
     const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); else ceder(); });
@@ -152,6 +154,8 @@
     /* quem estica é a grade: com altura em porcentagem, o Safari não deixava o cartão encolher */
     padding: 26px 34px 26px 50px; background: var(--verso); color: var(--tinta);
   }
+  :global(.mesa .cartao[data-justa]) { min-height: 130px; }
+  :global(.mesa .cartao[data-justa] .lado:is(.frente, .verso)) { padding-block: 6px; gap: 6px; }
   .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
   .folha { display: grid; position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
   .virado .folha { transform: translate3d(-13px, 0, 0); transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }

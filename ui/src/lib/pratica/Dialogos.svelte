@@ -148,7 +148,7 @@
   const fimDoPapel = $derived(etapa === "papel" && d && vez >= d.falas.length);
 </script>
 
-<Exercicio titulo={d ? d.titulo : "Diálogos"} onvoltar={d && !id ? () => { pararTudo(); d = null; } : onvoltar} voltar={d && !id ? "Diálogos" : "Praticar"}
+<Exercicio teclas titulo={d ? d.titulo : "Diálogos"} onvoltar={d && !id ? () => { pararTudo(); d = null; } : onvoltar} voltar={d && !id ? "Diálogos" : "Praticar"}
   dica="Três etapas: ouvir a conversa, montar as falas na ordem e fazer um dos papéis em voz alta. A sua resposta não recebe nota automática: compare a sua gravação com o modelo e diga se saiu.">
   {#if !d}
     <div>
@@ -191,13 +191,13 @@
           {#if !mostrarEn}
             {#if temGravador()}
               <button class="v-grava" class:feita={!!minha && !rec} onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
-              <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado" : "Gravar é opcional"}</p>
+              <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado" : "Gravar é opcional"}<kbd aria-hidden="true">Espaço</kbd></p>
               {#if avisoVoz}<p class="v-traducao" role="alert">{avisoVoz}</p>{/if}
             {/if}
-            <button class={minha || !temGravador() ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => { mostrarEn = true; void (minha ? compararComModelo() : ouvirModelo()); }}>{minha ? "Comparar com o modelo" : "Já disse. Ouvir o modelo"}</button>
+            <button data-enter class={minha || !temGravador() ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => { mostrarEn = true; void (minha ? compararComModelo() : ouvirModelo()); }}>{minha ? "Comparar com o modelo" : "Já disse. Ouvir o modelo"} <kbd>Enter</kbd></button>
           {:else}
             <button class="v-quieto" onclick={() => void (minha ? compararComModelo() : ouvirModelo())}>{minha ? "Ouvir a minha e o modelo" : "Ouvir o modelo de novo"}</button>
-            <div class="v-par"><button class="v-contorno" onclick={() => avaliar(false)}>Não saiu</button><button class="v-grande" onclick={() => avaliar(true)}>Saiu</button></div>
+            <div class="v-par"><button class="v-contorno" onclick={() => avaliar(false)}>Não saiu</button><button class="v-grande" data-enter onclick={() => avaliar(true)}>Saiu <kbd>Enter</kbd></button></div>
           {/if}
         {/if}
         <button class="v-quieto" onclick={() => comecarPapel(papel === "A" ? "B" : "A")}>Você é {papel}. Trocar para {papel === "A" ? "B" : "A"}</button>

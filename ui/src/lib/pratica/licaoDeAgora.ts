@@ -30,12 +30,13 @@ export function minutosPorLicao(eventos: Evento[]): number | null {
   return ms.length < 3 ? null : Math.max(1, Math.round(ms[ms.length >> 1] / 60_000));
 }
 
-export interface LicaoDeAgora { capacidade: Capacidade; vez: number; /** o passo em que parou, se começou hoje */ passo: number; bloco?: Bloco; total: number; minutos: number | null; /** japonês: a lição ensina ou revê letras */ letras?: boolean }
+export interface LicaoDeAgora { capacidade: Capacidade; vez: number; /** o passo em que parou, se começou hoje */ passo: number; bloco?: Bloco; total: number; minutos: number | null; /** quantas lições já terminou hoje */ hoje: number; /** japonês: a lição ensina ou revê letras */ letras?: boolean }
 export async function licaoDeAgora(h?: Passado): Promise<LicaoDeAgora | null> {
   const [caps, meia] = await Promise.all([capacidades(), licaoPelaMetade()]);
   const p = h ?? await passadoDe(caps), minutos = minutosPorLicao(p.eventos);
+  const hoje = licoesDe(p.eventos).filter((e) => dia(e.em) === dia()).length;
   const c = (meia && caps.find((x) => x.id === meia.licao.capacidade)) || capacidadeDaVez(caps, p);
   if (!c) return null;
-  if (meia && c.id === meia.licao.capacidade) return { capacidade: c, vez: meia.licao.vez, passo: meia.fila[meia.i].k + 1, bloco: passoDe(meia)?.bloco, total: meia.licao.passos.length, minutos, letras: meia.licao.passos.some((x) => x.tela === "letra") };
-  return { capacidade: c, vez: licoesDe(p.eventos).filter((e) => e.item === c.id).length + 1, passo: 0, total: 0, minutos, letras: lingua.id === "ja" && letrasJa.faltam };
+  if (meia && c.id === meia.licao.capacidade) return { capacidade: c, vez: meia.licao.vez, passo: meia.fila[meia.i].k + 1, bloco: passoDe(meia)?.bloco, total: meia.licao.passos.length, minutos, hoje, letras: meia.licao.passos.some((x) => x.tela === "letra") };
+  return { capacidade: c, vez: licoesDe(p.eventos).filter((e) => e.item === c.id).length + 1, passo: 0, total: 0, minutos, hoje, letras: lingua.id === "ja" && letrasJa.faltam };
 }

@@ -14,7 +14,7 @@
   import { LINGUAS } from "../../lingua/linguas";
   import { tremer } from "../../movimento.svelte";
   import BotaoOuvir from "../BotaoOuvir.svelte";
-  import { compararVarias, type Resultado } from "../comparar";
+  import { compararVarias, longe, type Resultado } from "../comparar";
   import Correcao from "../Correcao.svelte";
   import type { ItemEscrever } from "../licao";
   import Mesa from "../Mesa.svelte";
@@ -28,7 +28,7 @@
   $effect(() => { if (ditado && semSom.motivo) lendo = true; });
   /** no ditado vale ter ouvido tudo; na palavra que falta, só ela certa */
   const ok = $derived(!!r && (r.certo || (ditado && r.escuta === 0)));
-  const titulo = $derived(!r ? "" : r.certo ? "Certo" : !ditado ? `Você escreveu “${escrito.trim()}”` : r.escuta === 0 ? `Você ${lendo ? "lembrou de" : "ouviu"} tudo. Faltou só a escrita`
+  const titulo = $derived(!r ? "" : r.certo ? "Certo" : !ditado ? `Você escreveu “${escrito.trim()}”` : longe(r.ops) ? "A frase era esta" : r.escuta === 0 ? `Você ${lendo ? "lembrou de" : "ouviu"} tudo. Faltou só a escrita`
     : r.escuta === 1 ? `Uma palavra ${lendo ? "escapou" : "passou despercebida"}` : `${r.escuta} palavras ${lendo ? "escaparam" : "passaram despercebidas"}`);
   onMount(() => { campo?.focus({ preventScroll: true }); if (ditado) tocar(); });
   const tocar = (sozinho = false) => void ouvir(x.a, x.t, sozinho);

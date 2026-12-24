@@ -349,8 +349,9 @@ export function fechamento(a: Andamento): PassoLicao | null {
     return { ...base, como: "Agora sem as opções: escreva o que falta", reg: lacuna.reg, x: { id: x.id, modo: "lacuna", f: x.f, t: completar(x.f!, certa), pt: x.pt, r: [certa], e: x.e, a: x.a } };
   }
   const montadas = ps.filter((p) => p.bloco === "montar" && p.tela === "item" && p.x.motor === "montar");
-  // com letras ainda por aprender, escreve-se de ouvido a mais curta
-  const frase = ps.some((p) => p.tela === "letra") ? montadas[0] : montadas.find((p) => erradas.includes(p)) ?? montadas.at(-1);
+  // com letras ainda por aprender, ou no A1, escreve-se de ouvido a mais curta: 14 palavras no primeiro dia só desanimam
+  const letrasDe = (p: PassoLicao) => (p.tela === "item" && p.x.motor === "montar" ? p.x.r[0].length : Infinity);
+  const frase = a.licao.nivel === "A1" || ps.some((p) => p.tela === "letra") ? montadas.reduce<PassoLicao | undefined>((m, p) => (!m || letrasDe(p) < letrasDe(m) ? p : m), undefined) : montadas.find((p) => erradas.includes(p)) ?? montadas.at(-1);
   if (frase?.tela === "item" && frase.x.motor === "montar") {
     const x = frase.x;
     return { ...base, como: "Para fechar, escreva o que ouvir", reg: frase.reg, x: { id: x.id, modo: "ditado", t: x.r[0], pt: x.pt, r: [x.r[0]], a: x.a } };

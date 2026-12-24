@@ -54,7 +54,7 @@
     try { rec = (await mic.gravar()) ?? rec; } catch { aviso = MICROFONE_FECHADO; }
   }
   function continuar() { conta(false); seguir(); }
-  function tecla(e: KeyboardEvent) { teclado(e, { espaco: () => void (grava ? gravar() : modelo()), enter: minha || !grava ? continuar : undefined }); }
+  function tecla(e: KeyboardEvent) { teclado(e, { espaco: () => void (grava ? gravar() : modelo()), enter: rec ? undefined : continuar }); }
 </script>
 
 <svelte:window onkeydown={tecla} />
@@ -76,13 +76,13 @@
   {#snippet pe()}
     {#if grava}
       <button class="v-grava" class:feita={!!minha && !rec} onclick={() => void gravar()} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a sua voz"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
-      <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : soando === "minha" ? "A sua voz" : soando === "modelo" && minha ? "O modelo" : minha ? "Gravar de novo" : mudo ? "Toque e leia" : "Toque e repita"}</p>
+      <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : soando === "minha" ? "A sua voz" : soando === "modelo" && minha ? "O modelo" : minha ? "Gravar de novo" : mudo ? "Toque e leia" : "Toque e repita"}<kbd aria-hidden="true">Espaço</kbd></p>
       {#if aviso}<p class="v-traducao" role="alert">{aviso}</p>{/if}
     {/if}
     {#if minha && !rec}
       <div class="v-par"><button class="v-contorno" onclick={() => void asDuas()}>Ouvir as duas</button><button class="v-grande" onclick={continuar}>Continuar <kbd>Enter</kbd></button></div>
     {:else if !rec}
-      <div class="v-par"><button class="v-quieto" onclick={semFalar}>Agora não posso falar</button><button class={grava ? "v-contorno" : "v-grande"} onclick={continuar}>Já repeti</button></div>
+      <div class="v-par"><button class="v-quieto" onclick={semFalar}>Agora não posso falar</button><button class={grava ? "v-contorno" : "v-grande"} onclick={continuar}>Já repeti <kbd>Enter</kbd></button></div>
     {/if}
   {/snippet}
 </Mesa>

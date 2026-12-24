@@ -140,6 +140,8 @@
   let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(g?.recomendada ?? null);
   /** a lição pronta da língua: com ela, a prática solta não aparece aqui */
   let licao = $state.raw<LicaoDeAgora | null>(g?.licao ?? null);
+  /** quem já fez a lição de hoje vê que ela contou */
+  const comeco = $derived(licao?.hoje ? `${licao.hoje === 1 ? "1 lição feita" : `${licao.hoje} lições feitas`} hoje. ` : `Lição de ${lingua.nome}. `);
   let destaquesHoje = $state(g?.destaquesHoje ?? 0);
   // os dias de estudo pelo dia do Anki (cartões ou prática; lib/dias.ts) e a sequência
   let diasEst = $state<Dias | null>(g?.diasEst ?? null);
@@ -515,10 +517,10 @@
     {#if diasSemana}{@render ritmo()}{/if}
     <div class="em-branco da-licao">
       <h1 tabindex="-1">{licao?.capacidade.titulo ?? "Sua lição"}</h1>
-      <p>Lição de {lingua.nome}. {licao?.passo ? `Você parou no ${licao.passo} de ${licao.total}` : `Cerca de ${licao?.minutos ?? 5} min`}</p>
+      <p>{comeco}{licao?.passo ? `Você parou no ${licao.passo} de ${licao.total}` : licao && licao.vez > 1 ? "Agora com outra conversa" : `Cerca de ${licao?.minutos ?? 5} min`}</p>
     </div>
     <div class="pe">
-      <button class="grande comecar" onclick={() => onpraticar("pronta")}>{licao?.passo ? "Continuar a lição" : "Começar a lição"} <kbd>Enter</kbd></button>
+      <button class="grande comecar" onclick={() => onpraticar("pronta")}>{licao?.passo ? "Continuar a lição" : licao?.hoje ? "Fazer mais uma lição" : "Começar a lição"} <kbd>Enter</kbd></button>
       {#if onler}<button class="quieto" onclick={onler}>Ler um texto</button>{/if}
       {#if onnovo}<button class="quieto" onclick={onnovo}>Criar cartão</button>{/if}
       <button class="quieto" onclick={ondados}>Importar ou sincronizar</button>
@@ -634,7 +636,7 @@
             <li><button onclick={() => onbuscar("rated:1:1 -is:suspended")}><span>{erradosHoje === 1 ? "Repassar o que você errou hoje" : `Repassar os ${erradosHoje} que você errou hoje`}</span><Icone nome="seta" tamanho={18} /></button></li>
           {/if}
           {#if licao && onpraticar}
-            <li><button onclick={() => onpraticar("pronta")}><span>{licao.capacidade.titulo}<em>{licao.passo ? `Lição de ${lingua.nome}. Você parou no ${licao.passo} de ${licao.total}` : `Lição de ${lingua.nome}: ouvir, montar e falar`}</em></span><small>uns {licao.minutos ?? 5} min</small></button></li>
+            <li><button onclick={() => onpraticar("pronta")}><span>{licao.capacidade.titulo}<em>{licao.passo ? `Lição de ${lingua.nome}. Você parou no ${licao.passo} de ${licao.total}` : licao.hoje ? `${comeco}Fazer mais uma` : `Lição de ${lingua.nome}: ouvir, montar e falar`}</em></span><small>uns {licao.minutos ?? 5} min</small></button></li>
           {:else if recomendada && onpraticar}
             <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
           {:else if !praticaLida && lingua.escolhida && onpraticar}
@@ -775,10 +777,10 @@
   .em-branco + .pe { margin-top: 18px; }
   .da-licao { border: 0; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .da-licao::after { inset: 0; width: auto; background: var(--dobra); transform: none; clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
-  .inteira .da-licao p { color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
+  .inteira .em-branco.da-licao p { color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .inteira .ritmo { align-self: flex-start; margin: 0 0 22px; }
   .inteira h1 { font-size: min(2.1875rem, 10.94vw); line-height: 1.05; }
-  .inteira p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); text-wrap: pretty; }
+  .inteira > p, .inteira .em-branco p, .inteira .detalhe p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }
   .grande { min-height: 56px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 730; cursor: pointer; }
   .quieto { min-height: 52px; border: 0; background: none; color: var(--tinta); font-size: 1rem; font-weight: 660; cursor: pointer; }
@@ -817,7 +819,7 @@
     .livre .ritmo { margin-bottom: 0; }
     .semana-linha { gap: 22px; }
     .semana { gap: 14px; }
-    .semana li { gap: 7px; }
+    .semana li { grid-template-rows: 19px auto; gap: 7px; }
     .semana .peca { width: 14px; height: 19px; border-radius: 3px; }
     .seguidos { display: grid; justify-items: center; gap: 5px; }
     .seguidos b { font-size: 1.3125rem; line-height: 19px; }
@@ -840,8 +842,15 @@
     .vazado { min-height: 200px; padding: 32px 64px 32px 36px; font-size: 2.25rem; }
     .depois { display: grid; grid-template-columns: minmax(0, 620px) minmax(280px, 420px); gap: 0 clamp(40px, 6vw, 96px); margin-top: 40px; align-items: start; }
     .livre .agora { min-height: 0; }
+    /* só a língua: o cartão da lição de um lado; a semana e o que fazer, do outro */
+    .inteira:has(> .da-licao) { max-width: 1120px; min-height: calc(100dvh - 176px); padding: 24px clamp(32px, 3.6vw, 56px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-content: center; gap: 0 clamp(40px, 5vw, 80px); }
+    .inteira > .da-licao { grid-area: 1 / 2 / 3 / 3; container-type: inline-size; max-height: none; min-height: min(56dvh, 480px); padding: 40px 68px 44px 40px; }
+    .inteira .da-licao h1 { font-size: min(3.75rem, 12.6cqi); }
+    .inteira .em-branco.da-licao p { font-size: 1.125rem; }
+    .inteira:has(> .da-licao) > .ritmo { grid-area: 1 / 1; align-self: end; margin: 0 0 28px; }
+    .inteira > .da-licao + .pe { grid-area: 2 / 1; align-self: start; margin: 0; }
   }
-  @media (min-width: 68.75em) { .so-largo { display: block; } }
+  @media (min-width: 68.75em) { .so-largo { display: block; } .inteira:has(> .da-licao) { min-height: min(calc(100dvh - 64px), 860px); padding-block: 40px; } }
   /* monitor grande: tudo cresce na mesma proporção, e o bloco fica no meio do espaço */
   @media (min-width: 112em) {
     .hoje { max-width: 1840px; margin: 0 auto; padding-top: 56px; }
@@ -854,6 +863,10 @@
     .linha { margin-top: 20px; }
     .comecar { min-height: 64px; font-size: 1.25rem; }
     .ritmo { margin-bottom: 32px; }
+    .inteira:has(> .da-licao) { max-width: 1480px; min-height: calc(100dvh - 64px); }
+    .inteira > .da-licao { min-height: 600px; padding: 56px 110px 60px 56px; }
+    .inteira .da-licao h1 { font-size: min(5.5rem, 12.6cqi); }
+    .inteira .em-branco.da-licao p { font-size: 1.375rem; }
     .depois { grid-template-columns: minmax(0, 760px) minmax(320px, 620px); }
   }
   /* janela baixa: o título cede para o cartão e as matérias */

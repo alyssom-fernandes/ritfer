@@ -155,7 +155,8 @@ try {
     certo(`${tela} ${l}/${ex}: 16 de treino e 4 de teste`, !problemas.length && (await p.locator(".fim h2").innerText()).replace(/\s+/g, " ").startsWith("12 de 16"), problemas.join("\n       ") + (await p.locator(".v-ex").innerText()));
   }
 
-  if (quer("cabe")) for (const [w, h] of [[320, 568], [375, 667], [390, 844]]) for (const [l, ex] of PROVAS) {
+  const BAIXA = Number(process.env.RITFER_BAIXA ?? 0);
+  if (quer("cabe")) for (const [w, h] of BAIXA ? [[320, 568 - BAIXA]] : [[320, 568], [375, 667], [390, 844]]) for (const [l, ex] of PROVAS) {
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
     const d = await itens(), ruim = [], padrao = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar", ...MOTOR_FR }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
     for (const x of d) {
