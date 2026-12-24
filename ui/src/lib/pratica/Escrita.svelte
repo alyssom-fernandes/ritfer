@@ -159,7 +159,7 @@
       <button class="v-elo" onclick={diarioDeHoje}>Diário de hoje</button>
     </div>
   </div>
-  {#if semOlhar !== null}<p class="v-traducao">Reescreva o mesmo texto de memória. Ao concluir, ele vira a versão seguinte, e o histórico mostra se as marcas caíram. <button class="v-elo" onclick={() => { texto = semOlhar ?? ""; semOlhar = null; }}>Ver o anterior</button></p>{/if}
+  {#if semOlhar !== null}<p class="v-traducao">Reescreva o mesmo texto de memória. Ao concluir, o histórico mostra se as marcas caíram. <button class="v-elo" onclick={() => { texto = semOlhar ?? ""; semOlhar = null; }}>Ver o anterior</button></p>{/if}
   <label class="v-campo"><span>Seu texto, em inglês</span>
     <textarea class="folha" bind:value={texto} lang="en" rows="9" spellcheck="false"></textarea>
     <small class="v-apoio">{palavrasN} {palavrasN === 1 ? "palavra" : "palavras"}</small></label>

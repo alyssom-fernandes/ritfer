@@ -78,6 +78,8 @@
     .grupo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
     .item { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--grafite); font-size: 0.9375rem; font-weight: 560; text-align: left; cursor: pointer; transition: background 140ms, color 140ms; }
     .item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* o nome que a pessoa deu se lê inteiro: até duas linhas, em vez de "Direito Constitucion…" */
+    .item:is([data-materia], .assunto) > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; padding-block: 6px; white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
     .item em { margin-left: auto; font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
     .item kbd { margin-left: auto; opacity: 0; transition: opacity 140ms; }
     .item:hover kbd, .item:focus-visible kbd { opacity: 1; }

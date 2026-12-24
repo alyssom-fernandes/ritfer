@@ -222,8 +222,8 @@
           {#each novas.slice(0, 40) as n (n.lema)}<button aria-pressed={escolhidas.has(n.lema)} title={guardadas.has(n.lema) ? "Já guardada" : undefined} onclick={() => alternar(n.lema)}>{n.lema}</button>{/each}
         </div>
         <div class="fazer">
-          <button class="v-contorno" disabled={!escolhidas.size} onclick={montarPrevia}>Criar {escolhidas.size === 1 ? "1 cartão" : `${escolhidas.size} cartões`}</button>
-          <button class="v-quieto" disabled={!escolhidas.size || [...escolhidas].every((l) => guardadas.has(l))} onclick={guardarEscolhidas}>{escolhidas.size && [...escolhidas].every((l) => guardadas.has(l)) ? "Guardadas" : "Guardar para depois"}</button>
+          <button class="v-contorno" disabled={!escolhidas.size} onclick={montarPrevia}>{!escolhidas.size ? "Escolha as palavras" : escolhidas.size === 1 ? "Criar 1 cartão" : `Criar ${escolhidas.size} cartões`}</button>
+          {#if escolhidas.size}<button class="v-quieto" disabled={[...escolhidas].every((l) => guardadas.has(l))} onclick={guardarEscolhidas}>{[...escolhidas].every((l) => guardadas.has(l)) ? "Guardadas" : "Guardar para depois"}</button>{/if}
         </div>
       {/if}
       {#if previa}

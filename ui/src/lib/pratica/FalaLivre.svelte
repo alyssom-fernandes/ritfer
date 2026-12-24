@@ -292,7 +292,7 @@
                 {#if marcas}
                   {#if marcas.length}
                     <ul class="marcas">{#each marcas as m (m.inicio)}<li><p lang={lingua.id}><s>{m.trecho}</s> <b>{m.sugestao}</b></p><p class="v-traducao">{m.explica}</p></li>{/each}</ul>
-                  {:else}<p class="v-traducao">Não achei nenhum dos erros comuns que o app conhece. Isso não quer dizer que está tudo certo: ele não confere a frase inteira.</p>{/if}
+                  {:else}<p class="v-traducao">Não achei nenhum dos erros comuns que o app conhece. Ele não confere a frase inteira.</p>{/if}
                 {/if}
                 {#if corrigido}<div class="v-ia"><p class="v-rot">Sugestão da IA, que pode errar</p><p class="pre">{corrigido}</p></div>{/if}
                 {#if erroIa}<p class="v-traducao" role="alert">{erroIa}</p>{/if}

@@ -112,7 +112,7 @@
       {:else}<h1 tabindex="-1">Você está começando</h1>
         <p class="diz">O app vai contar só o que estiver nos seus cartões.</p>{/if}
     </section>
-    <p class="v-apoio">É uma estimativa, usada para ordenar frases e textos. Nada conta como aprendido por causa dela, e o “Já sei” ajusta palavra por palavra.</p>
+    <p class="v-apoio">É uma estimativa para ordenar frases e textos. Nada conta como aprendido por causa dela.</p>
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     <div class="acoes">
       <button class="v-grande" onclick={guardar} disabled={guardando}>Usar este resultado</button>

@@ -530,7 +530,7 @@
         <summary><span>Precisão das datas<em>{fsrs === false ? "Dá para o app aprender com as suas respostas" : "Quanto o app acerta o dia de rever"}</em></span></summary>
         <div class="corpo" data-nome="Precisão das datas">
         {#if fsrs === false}
-          <p>Hoje, cada cartão volta por uma regra fixa. Existe outra, que aprende com as suas respostas e calcula o dia em que você está perto de esquecer: chama-se FSRS e está desligada nesta coleção.</p>
+          <p>Hoje, cada cartão volta por uma regra fixa. O FSRS aprende com as suas respostas e calcula o dia em que você está perto de esquecer. Nesta coleção, ele está desligado.</p>
           <p>Para ligar: Matérias, toque num baralho, Opções, Todas as opções do Anki, FSRS. Vale para todos os baralhos.</p>
         {:else if calib}
           <p><b class="destaque">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b> de erro no baralho {calib.baralho}. {calib.rmse < 0.05 ? "Abaixo de 5%: as previsões batem bem." : calib.rmse < 0.1 ? "Entre 5% e 10%: razoável. Ajustar o FSRS nas opções do baralho pode melhorar." : "Acima de 10%: vale ajustar o FSRS nas opções do baralho."}{calib.otimizados ? "" : " Este baralho nunca foi ajustado ao seu histórico."}</p>
