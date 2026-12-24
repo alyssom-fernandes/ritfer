@@ -6,6 +6,8 @@
   - "gente:de_de" é gente de verdade lendo (FLEURS, CC BY 4.0), a régua das outras.
 
   python conteudo/ferramentas/banca-vozes.py LINGUA SAIDA VOZ...
+  python conteudo/ferramentas/banca-vozes.py peneira ARQUIVO QUANTAS VOZ...   das vozes desenhadas (irodori:), mede só a
+      amostra de cada uma e escreve no arquivo as melhores: a voz fala limpo quando a amostra é limpa
 
 As frases estão em conteudo/audio/banca-<língua>.jsonl; "de-curtas" lê banca-de-curtas.jsonl, só com falas de frase curta,
 onde o Piper e a Irodori tropeçam. Numa voz deles, "@solto" pede a fala sem o apoio, e "@calmo" com menos sorteio (falar.py).
@@ -51,11 +53,39 @@ def medir_ja(t, le, a, taxa):
     return {"sons": round(diferenca(fonemas(le), ouviu), 3), "fones": " ".join(ouviu), **ouvir_ja.tom(t, a, taxa, p, le)}
 
 
+def utmos():
+    import torch
+    return torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+
+
+def peneira(arquivo, quantas, *vozes):
+    import irodori
+    import ouvir_ja
+    import soundfile as sf
+    import torch
+    from kana_sons import diferenca, fonemas
+    nota, le, linhas = utmos(), fonemas(falar.leitura(irodori.AMOSTRA)), []
+    for voz in vozes:
+        a, taxa = sf.read(irodori.arquivo(voz.partition(":")[2]), dtype="float32")
+        x = ouvir_ja.em16k(a if a.ndim == 1 else a.mean(1), taxa)
+        with torch.no_grad():
+            mos = [float(nota(torch.from_numpy(x[de:ate]).unsqueeze(0), 16000)) for de, ate in ouvir_ja.partes(x) if ate - de > 16000]
+        errou, st = diferenca(le, ouvir_ja.fones(x, 16000)), ouvir_ja.altura(x, 16000)[1]
+        linhas.append((sum(mos) / len(mos) - 5 * errou, voz))
+        print(f"{voz}: amostra com nota {sum(mos) / len(mos):.2f}, sons errados {errou:.3f}, altura {100 * 2 ** (float(np.nanmedian(st)) / 12):.0f} Hz", flush=True)
+    boas = [v for _, v in sorted(linhas, reverse=True)[:int(quantas)]]
+    print("ficam:", *boas, flush=True)
+    with open(arquivo, "w", encoding="utf-8") as f:
+        f.write(" ".join(boas))
+
+
 def main():
+    if sys.argv[1] == "peneira":
+        return peneira(*sys.argv[2:])
     lista, saida, *vozes = sys.argv[1:]
     lingua = lista[:2]
     import torch
-    nota = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+    nota = utmos()
     with open(f"conteudo/audio/banca-{lista}.jsonl", encoding="utf-8") as f:
         frases = [json.loads(x) for x in f if x.strip()]
     os.makedirs(saida, exist_ok=True)

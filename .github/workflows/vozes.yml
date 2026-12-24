@@ -55,7 +55,10 @@ jobs:
           d=$(printf '%s\n' ${{ matrix.grupo.vozes }} | sed -n 's/^irodori://p' | sed 's/@.*//' | sort -u)
           [ -z "$d" ] || python conteudo/ferramentas/irodori.py "$RITFER_AMOSTRAS" $d
       - name: Banca
-        run: python conteudo/ferramentas/banca-vozes.py ${{ matrix.grupo.lingua }} banca ${{ matrix.grupo.vozes }}
+        run: |
+          echo "${{ matrix.grupo.vozes }}" > quais.txt
+          [ -z "${{ matrix.grupo.peneira }}" ] || python conteudo/ferramentas/banca-vozes.py peneira quais.txt ${{ matrix.grupo.peneira }} ${{ matrix.grupo.vozes }}
+          python conteudo/ferramentas/banca-vozes.py ${{ matrix.grupo.lingua }} banca $(cat quais.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

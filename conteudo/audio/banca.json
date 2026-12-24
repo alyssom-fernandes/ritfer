@@ -1,5 +1,20 @@
 [
-  {"nome":"ja curtas haruka","lingua":"ja-curtas","vozes":"irodori:haruka#1 irodori:haruka#1@solto"},
-  {"nome":"ja irodori yui","lingua":"ja","vozes":"irodori:yui#1 irodori:yui#2 irodori:yui#3 irodori:yui#4"},
-  {"nome":"ja irodori naomi","lingua":"ja","vozes":"irodori:naomi#1 irodori:naomi#2 irodori:naomi#3 irodori:naomi#4"}
+ {
+  "nome": "ja irodori ren",
+  "lingua": "ja",
+  "peneira": 2,
+  "vozes": "irodori:ren#1 irodori:ren#2 irodori:ren#3 irodori:ren#4 irodori:ren#5 irodori:ren#6 irodori:ren#7 irodori:ren#8"
+ },
+ {
+  "nome": "ja irodori daichi",
+  "lingua": "ja",
+  "peneira": 2,
+  "vozes": "irodori:daichi#1 irodori:daichi#2 irodori:daichi#3 irodori:daichi#4 irodori:daichi#5 irodori:daichi#6 irodori:daichi#7 irodori:daichi#8"
+ },
+ {
+  "nome": "ja irodori mio",
+  "lingua": "ja",
+  "peneira": 2,
+  "vozes": "irodori:mio#1 irodori:mio#2 irodori:mio#3 irodori:mio#4 irodori:mio#5 irodori:mio#6 irodori:mio#7 irodori:mio#8"
+ }
 ]
