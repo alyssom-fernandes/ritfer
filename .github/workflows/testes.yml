@@ -165,6 +165,7 @@ jobs:
           - { nome: "lição em espanhol", modo: dev, env: "RITFER_LARGURAS=390,1280 RITFER_LINGUA=es", cmd: "node tools/regressao-licao.mjs" }
           - { nome: "lição em francês", modo: dev, env: "RITFER_LARGURAS=320,390,1280 RITFER_LINGUA=fr", cmd: "node tools/regressao-licao.mjs" }
           - { nome: "lição em alemão", modo: dev, env: "RITFER_LARGURAS=320,390,1280 RITFER_LINGUA=de", cmd: "node tools/regressao-licao.mjs" }
+          - { nome: "lição em japonês", modo: dev, env: "RITFER_LARGURAS=320,390,1280 RITFER_LINGUA=ja", cmd: "node tools/regressao-licao.mjs" }
     name: ${{ matrix.parte.nome }} (${{ matrix.motor }})
     env:
       RITFER_MOTOR: ${{ matrix.motor }}

@@ -525,7 +525,7 @@
         {#if ankiAberto}<TelaAnki {onbuscar} baralho={nomeAtual} />{/if}
       </details>
     </div>
-  {:else if !r.total_revisoes && !feitos.n && !estante.length}
+  {:else if !r.total_revisoes && !feitos.n && !estante.length && soHoje}
     <!-- nada feito ainda: em vez de seções vazias, o que faz o progresso começar -->
     <div class="v-vazio"><i></i>
       <h1 class="v-pergunta" tabindex="-1">Seu progresso começa {!fraseHoje && lingua.escolhida ? "na primeira lição" : "no primeiro cartão"}</h1>

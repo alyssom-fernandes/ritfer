@@ -68,20 +68,20 @@ for (const larg of LARGURAS) {
   });
   await item("o que se digita deixa só as prontas sobre isso, e o resto volta ao apagar", larg, async (pg) => {
     await folha(pg);
-    const todas = await pg.locator("[data-pronto]").count();
+    const todas = await pg.locator("dialog.folha [data-pronto]").count();
     conferir(todas >= 10, `${todas} prontas à mostra`);
     const cortadas = await capasCortadas(pg); conferir(!cortadas, `a capa corta: ${cortadas}`);
     await foto(pg, `folha-${larg}`);
     await pg.fill("dialog.folha input", "Direito Constitucional");
-    await pg.waitForFunction(() => document.querySelectorAll("[data-pronto]").length === 1);
-    conferir((await pg.locator("[data-pronto]").getAttribute("data-pronto")) === "constituicao", "não achou a Constituição");
+    await pg.waitForFunction(() => document.querySelectorAll("dialog.folha [data-pronto]").length === 1);
+    conferir((await pg.locator("dialog.folha [data-pronto]").getAttribute("data-pronto")) === "constituicao", "não achou a Constituição");
     await pg.fill("dialog.folha input", "Contabilidade");
-    await pg.waitForFunction((n) => document.querySelectorAll("[data-pronto]").length === n, todas);
+    await pg.waitForFunction((n) => document.querySelectorAll("dialog.folha [data-pronto]").length === n, todas);
   });
 
   await item("a prévia vira o cartão, troca de cartão e volta para a lista", larg, async (pg) => {
     await folha(pg);
-    await pg.locator("[data-pronto=capitais]").click();
+    await pg.locator("dialog.folha [data-pronto=capitais]").click();
     const quadro = pg.frameLocator("dialog.folha .palco iframe:not(.espera)");
     await quadro.first().getByText("Brasil").first().waitFor();
     await foto(pg, `previa-${larg}`);
@@ -93,13 +93,13 @@ for (const larg of LARGURAS) {
     await pg.waitForFunction(() => !document.querySelector("dialog.folha .palco.virado"));
     // um toque fora do palco não fecha; o voltar leva à lista, com a folha aberta
     await pg.goBack();
-    await pg.locator("[data-pronto=capitais]").waitFor();
+    await pg.locator("dialog.folha [data-pronto=capitais]").waitFor();
     conferir(await pg.locator("dialog.folha[open]").count() === 1, "o voltar fechou a folha inteira");
   });
 
   await item("adicionar, estudar na ordem da lista e desfazer", larg, async (pg) => {
     await folha(pg);
-    await pg.locator("[data-pronto=capitais]").click();
+    await pg.locator("dialog.folha [data-pronto=capitais]").click();
     await pg.getByRole("radio", { name: "5", exact: true }).click();
     await pg.getByRole("button", { name: /^Adicionar/ }).click();
     await pg.locator("dialog.folha").waitFor({ state: "detached", timeout: 60_000 });
@@ -114,7 +114,7 @@ for (const larg of LARGURAS) {
     // de novo: a vitrine diz que ela já está aqui, e a prévia abre a matéria em vez de repetir
     await irParaMaterias(pg);
     await folha(pg);
-    await pg.locator("[data-pronto=capitais]", { hasText: "Já está nas suas matérias" }).click();
+    await pg.locator("dialog.folha [data-pronto=capitais]", { hasText: "Já está nas suas matérias" }).click();
     conferir(await pg.getByRole("button", { name: /^Adicionar/ }).count() === 0, "ofereceu adicionar de novo");
     await pg.getByRole("button", { name: "Abrir", exact: true }).click();
     await pg.getByRole("heading", { name: "Capitais do mundo" }).first().waitFor();
@@ -123,7 +123,9 @@ for (const larg of LARGURAS) {
   });
 
   await item("sem os arquivos das prontas, a folha diz e a matéria nova se cria", larg, async (pg) => {
-    await pg.route("**/baralhos/**", (r) => r.abort());
+    // a lista já veio com as Matérias (no computador, elas a mostram embaixo): a página recomeça sem ela
+    await pg.route("**/baralhos/**", (r) => r.abort()); await pg.reload(); await pg.waitForSelector("[data-tela=baralhos]:visible", { timeout: 40_000 }); await irParaMaterias(pg);
+    conferir(!(await pg.locator(".para-comecar").count()), "sem os arquivos, sobrou a vitrine vazia nas Matérias");
     await pg.locator("button", { hasText: /^\s*Nova matéria/ }).filter({ visible: true }).first().click();
     await pg.locator("dialog.folha .prontas [role=alert]").waitFor();
     conferir(await pg.locator("dialog.folha input").isEnabled(), "o campo ficou preso");

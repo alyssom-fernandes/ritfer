@@ -146,11 +146,12 @@ async function telasIngles(pg, registrar) {
   await espera(500);
   await registrar("28-leitor-audio");
   await pg.click("[data-tela=relatorios]:visible");
-  await pg.click("#aba-pratica");
-  await pg.waitForSelector("#t-retro");
+  await pg.waitForSelector("h1:has-text('Relatórios')");
   await espera(1500);
-  await registrar("29-relatorios-pratica");
-  await pg.click("#aba-resumo");
+  await registrar("29-relatorios");
+  await pg.click("button.ver-mais");
+  await espera(1500);
+  await registrar("29b-relatorios-mais");
   await pg.click("[data-tela=baralhos]:visible");
   await pg.waitForSelector("tbody .estudar");
   await pg.locator("button.consultar").first().evaluate((b) => b.click());
@@ -229,6 +230,7 @@ for (const f of formatos) {
     await pg.click("[data-tela=dados]:visible");
     await pg.waitForSelector("h1:has-text('Ajustes')");
     await foto("10-dados");
+    await pg.click(".ajustes button:has-text('Dados e backups')");
     await pg.click("button:has-text('Criar backup agora')");
     await pg.waitForSelector(".aviso", { timeout: 20000 });
     await foto("11-dados-backup");
