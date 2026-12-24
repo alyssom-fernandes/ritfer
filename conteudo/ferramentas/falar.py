@@ -74,6 +74,44 @@ def estilo(voz):
     return (soma / total).astype(np.float32)
 
 
+_pocket = {}
+
+
+def pocket(voz, texto, velocidade):
+    """Pocket TTS (Kyutai, CC BY 4.0): "german_24l#juergen". Sorteia a cada vez; a velocidade vem da voz."""
+    modelo, _, nome = voz.partition("#")
+    if modelo not in _pocket:
+        from pocket_tts import TTSModel
+        _pocket[modelo] = (TTSModel.load_model(language=modelo), {})
+    m, estados = _pocket[modelo]
+    if nome not in estados:
+        estados[nome] = m.get_state_for_audio_prompt(nome)
+    return m.generate_audio(estados[nome], texto).detach().cpu().numpy().reshape(-1), m.sample_rate
+
+
+_kikiri = {}
+KIKIRI = {
+    "victoria": ("kikiri-tts/kikiri-german-victoria", "kikiri_german_victoria_ep10.pth", "voices/victoria.pt"),
+    "martin": ("kikiri-tts/kikiri-german-martin", "kikiri_german_martin_ep10.pth", "voices/martin.pt"),
+    "kerstin": ("cryptomilk/kokoro-german-kerstin", None, "voices/df_kerstin.pt"),
+}
+
+
+def kikiri(nome, texto, velocidade):
+    """Kokoro treinado em alemão (Apache-2.0), com os fonemas do espeak ajeitados pelo misaki."""
+    if nome not in _kikiri:
+        from huggingface_hub import hf_hub_download
+        from kokoro import KModel, KPipeline
+        from misaki import espeak
+        repo, pesos, voz = KIKIRI[nome]
+        m = KModel(repo_id="hexgrad/Kokoro-82M", model=hf_hub_download(repo, pesos) if pesos else None).eval()
+        p = KPipeline(lang_code="e", repo_id="hexgrad/Kokoro-82M", model=m)
+        p.g2p = espeak.EspeakG2P(language="de")
+        _kikiri[nome] = (p, hf_hub_download(repo, voz))
+    p, voz = _kikiri[nome]
+    return np.concatenate([r.audio.detach().cpu().numpy() for r in p(texto, voice=voz, speed=velocidade)]), 24000
+
+
 def sintetizar(voz, texto, velocidade):
     if voz.startswith("piper:"):
         from piper import PiperVoice, SynthesisConfig
@@ -84,6 +122,10 @@ def sintetizar(voz, texto, velocidade):
         cfg = SynthesisConfig(length_scale=1.0 / velocidade, speaker_id=int(falante) if falante else None)
         partes = [c.audio_float_array for c in _piper[nome].synthesize(texto, syn_config=cfg)]
         return np.concatenate(partes), _piper[nome].config.sample_rate
+    if voz.startswith("pocket:"):
+        return pocket(voz[7:], texto, velocidade)
+    if voz.startswith("kikiri:"):
+        return kikiri(voz[7:], texto, velocidade)
     if voz.startswith("j"):
         return kokoro().create(fonemas_ja(texto), voice=estilo(voz), speed=velocidade, is_phonemes=True)
     return kokoro().create(fonemas_espeak(texto, KOKORO_LINGUA[voz[0]]), voice=estilo(voz), speed=velocidade, is_phonemes=True)
@@ -156,7 +198,7 @@ def por_extenso(m, lingua):
 
 def normal(t, lingua):
     """Só o que se ouve: sem sinal, sem maiúscula, número por extenso e grafias de mesmo som juntas."""
-    t = unicodedata.normalize("NFC", t).lower()
+    t = re.sub(r"(\d)[.:]00(?=\s?uhr)", r"\1", unicodedata.normalize("NFC", t).lower())
     if lingua != "ja":
         try:
             t = re.sub(r"(?<=\d)[.\u202f\u00a0 ,](?=\d{3}(?!\d))", "", t).replace("%", POR_CENTO.get(lingua, "%"))
@@ -196,6 +238,7 @@ def som(t, lingua):
         EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
         _espeak[lingua] = EspeakBackend(ESPEAK[lingua], preserve_punctuation=False, with_stress=False, language_switch="remove-flags")
     h = HORAS[lingua]
+    t = re.sub(r"(\d)[.:]00(?=\s?Uhr)", r"\1", t)
     t = re.sub(r"(\d+)\s*h\s*(\d+)", rf"\1{h}\2", t) if lingua == "fr" else re.sub(r"(\d+)[:.](\d\d)\s*(?:Uhr)?(?!\d)", rf"\1{h}\2", t)
     if lingua == "fr":
         t = re.sub(r"(\d)\s*h\b", r"\1 heures", t).replace(" et demie", " 30").replace("M. ", "monsieur ").replace("Mme ", "madame ")
@@ -206,14 +249,74 @@ def som(t, lingua):
     return (f[0] if f else "").replace("œ̃", "ɛ̃").translate(JUNTA)
 
 
+MOEDA = {
+    "en": {"$": ("dollars", "cents"), "£": ("pounds", "pence"), "€": ("euros", "cents")},
+    "de": {"$": ("Dollar", "Cent"), "€": ("Euro", "Cent")},
+    "fr": {"$": ("dollars", "cents"), "€": ("euros", "centimes")},
+    "es": {"$": ("pesos", "centavos"), "€": ("euros", "céntimos")},
+}
+
+
+def lidas(ouviu, lingua):
+    """O reconhecedor escreve em algarismos o que ouve por extenso ("$5.50", "3. Mai", "1960", "2,80 Euro"). Devolve as
+    leituras possíveis do que ele escreveu, para a comparação não acusar uma fala certa."""
+    from num2words import num2words
+    if lingua == "ja" or not re.search(r"\d", ouviu):
+        return [ouviu]
+    t, e = ouviu, {"en": " and ", "de": " ", "fr": " ", "es": " con "}[lingua]
+    for sinal, (inteiro, parte) in MOEDA[lingua].items():
+        s = re.escape(sinal)
+        t = re.sub(s + r"\s?(\d[\d,. ]*?)[.,](\d\d)(?!\d)", lambda m: f"{m[1]} {inteiro}{e}{m[2]} {parte}", t)
+        t = re.sub(s + r"\s?(\d+(?:[,.]\d{3})*)", rf"\1 {inteiro}", t)
+        t = re.sub(r"(\d+(?:[,.]\d{3})*)\s?" + s, rf"\1 {inteiro}", t)
+    t = re.sub(r"(\d)\s?GB\b", r"\1 gigabytes", t)
+    # "2,80 Euro" e "2,50 Meter": a unidade vai no meio, como se fala
+    t = re.sub(r"(\d+),(\d\d)\s+(Euro|Meter|euros|mètres|metros)\b", r"\1 \3 \2", t)
+    t = re.sub(r"(?<=\d)[.,](?=\d{3}(?!\d))", "", t)
+
+    def dito(m, jeito):
+        n = int(m[1])
+        if m[2] and lingua == "de" and n <= 31:
+            return num2words(n, lang="de", to="ordinal") + ("n" if jeito % 2 == 0 else "")
+        if m[2] and lingua == "en":
+            return num2words(n, lang="en", to="ordinal")
+        if 1100 <= n <= 1999 and jeito >= 2 and lingua in ("en", "de"):
+            alto, baixo = divmod(n, 100)
+            if lingua == "de":
+                return num2words(alto, lang="de") + "hundert" + (num2words(baixo, lang="de") if baixo else "")
+            if jeito == 2 and baixo:
+                return num2words(alto, lang="en") + " " + num2words(baixo, lang="en")
+            return num2words(alto, lang="en") + " hundred" + (" and " + num2words(baixo, lang="en") if baixo else "")
+        if lingua == "fr" and jeito % 2 and 70 <= n % 100 <= 79 or lingua == "fr" and jeito % 2 and n % 100 >= 90:
+            dezena, resto = ("septante", n % 100 - 70) if n % 100 < 80 else ("nonante", n % 100 - 90)
+            antes = num2words(n - n % 100, lang="fr") + " " if n >= 100 else ""
+            return antes + dezena + (" et un" if resto == 1 else "-" + num2words(resto, lang="fr") if resto else "")
+        dito_todo = num2words(n, lang=lingua)
+        # "Hundert Euro", "tausend Leute": o "ein" da frente é facultativo
+        return re.sub(r"^ein(?=hundert|tausend)", "", dito_todo) if lingua == "de" and jeito % 2 else dito_todo
+
+    ordinal = r"(\d{1,2})(\.)(?=\s+[A-ZÄÖÜ]|\s+bis)|(\d+)" if lingua == "de" else r"(\d+)(st|nd|rd|th)\b|(\d+)"
+    saida = [ouviu]
+    for jeito in range(4):
+        try:
+            saida.append(re.sub(ordinal, lambda m: dito([m[0], m[1] or m[3], m[2]], jeito), t))
+        except Exception:
+            pass
+    return list(dict.fromkeys(saida))
+
+
 def quanto_errou(texto, ouviu, lingua):
     """O menor entre a diferença das letras e a dos sons, de 0 a 1."""
-    alvo = normal(texto, lingua)
-    erro = distancia(alvo, normal(ouviu, lingua)) / max(1, len(alvo))
-    if erro and lingua in ESPEAK:
-        a = som(texto, lingua)
-        erro = min(erro, distancia(a, som(ouviu, lingua)) / max(1, len(a)))
-    return erro
+    alvo, a, menor = normal(texto, lingua), None, None
+    for dito in lidas(ouviu, lingua):
+        erro = distancia(alvo, normal(dito, lingua)) / max(1, len(alvo))
+        if erro and lingua in ESPEAK:
+            a = a or som(texto, lingua)
+            erro = min(erro, distancia(a, som(dito, lingua)) / max(1, len(a)))
+        menor = erro if menor is None else min(menor, erro)
+        if not menor:
+            break
+    return menor
 
 
 def distancia(a, b):

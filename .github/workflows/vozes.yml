@@ -1,0 +1,58 @@
+name: vozes
+
+# Banca de vozes: as mesmas frases em várias vozes livres, medidas pelo reconhecedor e pela naturalidade prevista.
+# Dispara quando muda a lista de conteudo/audio/banca.json. O resultado sai no registro e como artefato; nada é publicado.
+on:
+  push:
+    branches: [nivel-mundial]
+    paths: ["conteudo/audio/banca.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  plano:
+    runs-on: ubuntu-24.04
+    outputs:
+      grupos: ${{ steps.p.outputs.grupos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "grupos=$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("conteudo/audio/banca.json", "utf8")))')" >> "$GITHUB_OUTPUT"
+
+  banca:
+    needs: plano
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: ${{ fromJSON(needs.plano.outputs.grupos) }}
+    name: ${{ matrix.grupo.nome }}
+    env:
+      RITFER_MODELOS: ${{ github.workspace }}/modelos
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      RITFER_WHISPER: large-v3-turbo
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: conteudo/ferramentas/falar-requisitos.txt
+      - name: Bibliotecas e modelos
+        run: |
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet -r conteudo/ferramentas/falar-requisitos.txt pocket-tts kokoro "misaki[en]" --extra-index-url https://download.pytorch.org/whl/cpu
+          printf '%s\n' ${{ matrix.grupo.vozes }} | sed 's/.*/{"voz": "&"}/' > lista.jsonl
+          bash conteudo/ferramentas/modelos-voz.sh "$RITFER_MODELOS" lista.jsonl | tail -n 2
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - name: Banca
+        run: python conteudo/ferramentas/banca-vozes.py ${{ matrix.grupo.lingua }} banca ${{ matrix.grupo.vozes }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banca ${{ matrix.grupo.nome }}
+          path: banca
+          retention-days: 14
