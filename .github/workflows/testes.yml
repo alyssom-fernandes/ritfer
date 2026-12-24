@@ -29,6 +29,18 @@ jobs:
       # as matérias prontas passam na régua, e o que vai para o ar é o que está em conteudo/materias
       - run: node conteudo/ferramentas/conferir-baralhos.mjs && node conteudo/ferramentas/montar-baralhos.mjs --saida /tmp/baralhos && diff -r /tmp/baralhos ui/public/baralhos
 
+  # a leitura do japonês e a conferência da voz, em Python
+  leituras:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy soundfile num2words phonemizer espeakng-loader fugashi unidic-lite
+      - run: for t in conteudo/ferramentas/*.teste.py; do echo "== $t"; python "$t" || exit 1; done
+
   nucleo:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -145,6 +157,8 @@ jobs:
           - { nome: "matérias prontas", modo: dev, env: "RITFER_LARGURAS=320,390,1280,1920", cmd: "node tools/regressao-prontos.mjs" }
           - { nome: "prova 390", modo: dev, env: "RITFER_LARGURAS=320,390", cmd: "node tools/regressao-prova.mjs" }
           - { nome: "prova 1280", modo: dev, env: "RITFER_LARGURAS=1280,1920", cmd: "node tools/regressao-prova.mjs" }
+          - { nome: "progresso, ajustes e abertura 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-progresso.mjs" }
+          - { nome: "progresso, ajustes e abertura 1536", modo: dev, env: "RITFER_LARGURAS=1536", cmd: "node tools/regressao-progresso.mjs" }
           - { nome: "lição 390", modo: dev, env: "RITFER_LARGURAS=390,320", cmd: "node tools/regressao-licao.mjs" }
           - { nome: "lição 1280", modo: dev, env: "RITFER_LARGURAS=1280,1536", cmd: "node tools/regressao-licao.mjs" }
           - { nome: "lição em espanhol", modo: dev, env: "RITFER_LARGURAS=390,1280 RITFER_LINGUA=es", cmd: "node tools/regressao-licao.mjs" }

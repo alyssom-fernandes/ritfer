@@ -133,7 +133,7 @@ const TELAS = [
     const r = sub.cloneNode(true); r.dataset.extra = ""; r.textContent = "Você fez 128 dias seguidos. A contagem recomeça hoje. Se hoje estiver corrido, 20 cartões já valem a pena."; sub.after(r);
     for (let i = l.length; i < 9; i++) { const c = l[i % l.length].cloneNode(true); c.dataset.extra = ""; l.at(-1).after(c); }
   })],
-  ["ritmo", async (p) => { await p.evaluate(() => document.querySelectorAll(".hoje [data-extra]").forEach((e) => e.remove())); const b = p.locator(".atraso .elo"); if (await b.count()) await b.click(); else return false; }],
+  ["ritmo", async (p) => { await p.evaluate(() => document.querySelectorAll(".hoje [data-extra]").forEach((e) => e.remove())); const b = p.locator(".hoje button:has-text('Fazer aos poucos'):visible"); if (!(await b.count())) return false; await b.click(); await p.waitForSelector("[role=dialog]:visible, dialog[open]"); await p.waitForTimeout(450); }],
   ["novo cartão", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-acao=novo]:visible"); await p.waitForTimeout(700); }],
   ["frente", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click("[data-tela=inicio]:visible"); await p.click(".comecar"); await p.waitForSelector(".palco .aparece"); await p.waitForTimeout(400); }],
   ["verso", async (p) => { await p.click(".mostrar"); await p.waitForSelector(".palco.virado"); await p.waitForTimeout(500); }],
@@ -235,6 +235,14 @@ async function verTravas(p, onde) {
   travas.push([ms, onde]);
   if (ms > TRAVA) { ruins++; console.log(onde, `TRAVOU por ${ms} ms ao abrir`); }
 }
+// o que a página pediu e ainda não recebeu: quando uma tela não abre, é quase sempre um pedido preso que explica
+const noAr = new WeakMap();
+const seguir = (p) => {
+  const m = new Map(); noAr.set(p, m);
+  p.on("request", (r) => m.set(r, Date.now()));
+  for (const fim of ["requestfinished", "requestfailed"]) p.on(fim, (r) => m.delete(r));
+};
+const pedidosNoAr = (p) => [...(noAr.get(p) ?? [])].map(([r, t]) => `${((Date.now() - t) / 1000).toFixed(1)} s ${new URL(r.url()).pathname.slice(-60)} ${(r.postData() ?? "").slice(0, 90)}`).slice(0, 12).join(" | ") || "nenhum";
 const maisLentas = () => travas.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([ms, onde]) => `${onde} ${ms} ms`).join("; ");
 
 async function largura(tam) { for (const g of GRUPOS.slice(G0, (G1 ?? G0) + 1)) await grupo(tam, g); }
@@ -243,6 +251,7 @@ async function grupo([w, h], telas) {
   p.setDefaultTimeout(8000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  seguir(p);
   await vigiar(p);
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
@@ -265,6 +274,7 @@ async function grupo([w, h], telas) {
     } catch (e) {
       ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160));
       // onde a página estava: sem isto, uma falha rara no GitHub não deixa pista
+      console.log("   no ar:", pedidosNoAr(p));
       console.log("   estava em:", p.url(), "|", await p.evaluate(() => (document.querySelector("dialog[open]") ?? document.body).innerText.replace(/\s+/g, " ").slice(0, 220)).catch((x) => String(x).slice(0, 120)));
       if (process.env.RITFER_FOTOS) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `ERRO-${w}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
     }
@@ -277,6 +287,7 @@ async function exercicios([w, h]) {
   p.setDefaultTimeout(12000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  seguir(p);
   await vigiar(p);
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });

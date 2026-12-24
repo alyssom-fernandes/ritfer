@@ -133,7 +133,7 @@ for (const [w, h] of LARGURAS) {
     const l = p.locator(".secoes > details:not(.larga) > summary"), n = await l.count(); if (n < 6) return `só ${n} assuntos`;
     for (let i = 0; i < n; i++) { await l.nth(i).focus(); await p.keyboard.press("Enter"); }
     await p.waitForTimeout(300); await foto(p, "prog-mais-aberto"); const x = await larga(p); if (x) return x;
-    if (await p.locator(".secoes table.so-leitor").count() < 3) return "gráfico sem tabela para o leitor de tela";
+    if (await p.locator(".secoes .so-leitor table").count() < 3) return "gráfico sem tabela para o leitor de tela";
     await p.locator(".v-voltar").click(); await p.waitForTimeout(200);
     return (await p.evaluate(() => document.activeElement?.tagName)) === "H1" ? "" : "o foco se perdeu na volta";
   }, MUITO);
@@ -155,7 +155,7 @@ for (const [w, h] of LARGURAS) {
   const endereco = (p) => p.evaluate(() => location.hash);
   const titulo = async (p) => (await p.locator(".titulo-secao").innerText()).trim();
   const lado = w >= 720;
-  const TODAS = ["estudo", "objetivo", "metas", "lembretes", "aparencia", "voz", "linguas", "conta", "dados", "privacidade", "ia", "ajuda"];
+  const TODAS = ["estudo", "objetivo", "metas", "lembretes", "aparencia", "voz", "linguas", "conta", "dados", "privacidade", "tipos", "ia", "ajuda", "fontes"];
   await item("ajustes: cada seção só com o teclado, com o próprio endereço", async (p) => {
     await ajustes(p); const o = [];
     let comControle = 0;
@@ -207,7 +207,7 @@ for (const [w, h] of LARGURAS) {
   }, MUITO);
   // as palavras com que se procura um ajuste, e onde ele está
   const PROCURAS = { "tema escuro": "aparencia", fonte: "aparencia", "aumentar letra": "aparencia", animação: "aparencia", "dois botões": "estudo", digitar: "estudo", "novos por dia": "estudo", barulho: "voz", microfone: "voz", velocidade: "voz", "baixar inglês": "linguas",
-    senha: "conta", "ankiweb": "conta", importar: "dados", planilha: "dados", "cópia de segurança": "dados", exportar: "dados", notificação: "lembretes", calendário: "lembretes", folga: "metas", prova: "metas", sequência: "metas", nível: "objetivo", groq: "ia", atalhos: "ajuda", privacidade: "privacidade" };
+    senha: "conta", "ankiweb": "conta", importar: "dados", planilha: "dados", "cópia de segurança": "dados", exportar: "dados", notificação: "lembretes", calendário: "lembretes", folga: "metas", prova: "ajuda", "tipo de cartão": "tipos", licença: "fontes", sequência: "metas", nível: "objetivo", groq: "ia", atalhos: "ajuda", privacidade: "privacidade" };
   await item("ajustes: a busca leva ao ajuste", async (p) => {
     await ajustes(p); const o = [];
     for (const [q, secao] of Object.entries(PROCURAS)) {
@@ -222,9 +222,9 @@ for (const [w, h] of LARGURAS) {
   }, MUITO);
   await item("ajustes: nada do que havia sumiu", async (p) => {
     const HA = { estudo: ["Quatro botões", "Dois botões", "Só revelar, sem digitar", "Abrir Matérias"], objetivo: ["Ler", "Ouvir", "Falar e escrever", "Um pouco de tudo", "Como quer ser chamado", "Minutos por dia", "Seu nível hoje", "Por que você está estudando", "Quando e onde"],
-      metas: ["Meta mínima do dia", "Meta da semana", "Mostrar a sequência no Hoje", "Quero chegar a", "Marcar uma data"], lembretes: ["Baixar o lembrete"], aparencia: ["Automático", "Escuro", "Claro", "Reduzido", "Completo", "Tamanho", "Usar a letra do Ritfer"],
+      metas: ["Meta mínima do dia", "Meta da semana", "Mostrar a sequência no Hoje", "Quero chegar a"], lembretes: ["Baixar o lembrete"], aparencia: ["Automático", "Escuro", "Claro", "Reduzido", "Completo", "Tamanho", "Usar a letra do Ritfer"],
       voz: ["Som na batida", "Sons da prática", "Voz do Google", "Línguas neste aparelho"], google: ["Chave da API do Google Cloud"], conta: ["Servidor", "E-mail da conta", "Senha", "Entrar"], dados: ["Criar backup agora", "Importar planilha ou baralho", "Importar backup do Anki"],
-      privacidade: ["Sincronizar", "O que a máquina entendeu", "Lembrete à noite", "Links"], ia: ["Guardar a chave"] };
+      privacidade: ["Sincronizar", "O que a máquina entendeu", "Lembrete à noite", "Links"], ia: ["Guardar a chave"], fontes: ["Tatoeba", "As matérias prontas"] };
     await p.waitForSelector(".titulo-secao:visible", { timeout: 40000 }); const o = [];
     for (const [id, l] of Object.entries(HA)) {
       await p.evaluate((x) => { location.hash = `ajustes/${x}`; }, id); await p.waitForTimeout(500);
