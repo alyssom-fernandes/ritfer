@@ -35,6 +35,7 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 | Numa matéria, selecionar vários com Shift e arrastar para outro baralho da lateral | os cartões mudam, e "Desfazer" traz de volta |
 | Janela pela metade da tela | a tabela e o cartão continuam usáveis |
 | Abrir o `ritfer.exe` e estudar | igual ao navegador, com as cinco línguas sem baixar nada |
+| No `ritfer.exe`, soltar um arquivo na janela e arrastar cartões para outro baralho | igual ao navegador. Só o mouse de verdade prova isto: até 24/12 o Windows segurava o arrastar |
 
 ## O que já foi conferido aqui
 

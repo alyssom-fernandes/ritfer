@@ -379,6 +379,12 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         .setup(|app| {
+            // a janela aparece antes da página: com o Windows no escuro, ela não pisca clara
+            if let Some(j) = app.get_webview_window("main") {
+                if matches!(j.theme(), Ok(tauri::Theme::Dark)) {
+                    let _ = j.set_background_color(Some(tauri::window::Color(11, 11, 12, 255)));
+                }
+            }
             let colecao = caminho_da_colecao(app);
             let dados = std::env::var("RITFER_DADOS").map(PathBuf::from).unwrap_or_else(|_| {
                 app.path()
@@ -462,6 +468,14 @@ fn main() {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    /// Ligado (o padrão do Tauri), o arrastar do Windows fica com a casca: soltar um arquivo na janela e levar
+    /// cartões para outro baralho não chegam à página.
+    #[test]
+    fn o_arrastar_e_da_pagina() {
+        let conf = include_str!("../tauri.conf.json");
+        assert!(conf.contains("\"dragDropEnabled\": false"));
+    }
 
     #[test]
     fn a_tela_do_anki_so_pega_fonte() {
