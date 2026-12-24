@@ -10,9 +10,10 @@
   import type { LicaoDeAgora } from "../lib/pratica/licaoDeAgora";
   import type { Dias } from "../lib/dias";
   /** Como a tela estava quando a pessoa saiu dela. Se nada mudou, ela volta inteira na hora, e a leitura de sempre confere por baixo.
-      Lida só na volta: o que ainda carregava na saída (a semana, a lição) chega depois e também entra. */
-  let antes: { mudancas: number; ler: () => Guardada } | null = null;
+      Lida só na volta: o que ainda carregava na saída (a conta, a semana, a lição) chega depois e também entra. */
+  let antes: (() => Guardada) | null = null;
   interface Guardada {
+    mudancas: number | undefined; pronta: boolean; praticaLida: boolean;
     saude: Saude | null; habito: Habito; finais: FinalDeHoje[]; novosRapido: { novos: number; antigos: number } | null;
     recomendada: { ex: string; titulo: string; min: number; motivo: string } | null; licao: LicaoDeAgora | null; destaquesHoje: number; diasEst: Dias | null;
     proximos: { nome: string; n: number }[]; feitosDe: Record<string, number>; primeiroCartao: Cartao | null; assunto: string; deAmanha: string;
@@ -78,7 +79,11 @@
 
   let hoje = $state.raw<Hoje | null>(contaGuardada());
   /** o resto da tela de antes, se nada mudou */
-  const g = untrack(() => hoje) && antes?.mudancas === colecao.mudancas ? antes.ler() : null;
+  const g = untrack(() => { const a = hoje && antes?.(); return a && a.mudancas === colecao.mudancas ? a : null; });
+  /** A tela aparece de uma vez: a semana ou um recado que entrasse depois do número empurraria a lista debaixo do dedo. */
+  let pronta = $state(g?.pronta ?? false);
+  /** a linha da lição tem o lugar guardado enquanto não se sabe qual é */
+  let praticaLida = $state(g?.praticaLida ?? false);
   const resumo = $derived(hoje?.resumo ?? null);
   const conta = $derived(hoje?.conta ?? null);
   const feitasHoje = $derived(hoje?.feitasHoje ?? 0);
@@ -183,20 +188,19 @@
 
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
   let proximos = $state<{ nome: string; n: number }[]>(g?.proximos ?? []);
-  async function verProximos() {
+  async function verProximos(paraHoje: number) {
     if (!matchMedia("(min-width: 68.75em)").matches) return;
     const nomes = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
-    const lista: { nome: string; n: number }[] = [];
-    for (let i = 0; i < 7; i++) {
-      const r = await nucleo.buscar(i ? `prop:due=${i} -is:suspended` : "is:due -is:suspended -is:buried", 1);
-      if (r.por !== "cartao") return;
-      // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
-      lista.push({ nome: i ? nomes.format(dataDoDia(i)).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.total });
-    }
+    const r = await Promise.all([1, 2, 3, 4, 5, 6].map((i) => nucleo.buscar(`prop:due=${i} -is:suspended`, 1)));
+    if (r.some((x) => x.por !== "cartao")) return;
+    // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
+    const lista = [{ nome: "hoje", n: paraHoje }, ...r.map((x, i) => ({ nome: nomes.format(dataDoDia(i + 1)).replace(".", ""), n: x.total }))];
     // só com alguma coisa marcada: sete zeros não dizem nada
     proximos = lista.slice(1).some((x) => x.n) ? lista : [];
   }
-  onMount(async () => {
+  let daPratica: Promise<void> = Promise.resolve();
+  onMount(() => { daPratica = verPratica(); });
+  async function verPratica() {
     try {
       // quem não estuda língua nenhuma não recebe exercício de língua
       const [l, r, d] = await Promise.all([licaoDeAgora().catch(() => null), lingua.escolhida ? recomendacaoAgora(!temChaveIa()) : null, destaquesVencidos()]);
@@ -204,7 +208,8 @@
       recomendada = r ? { ex: r.c.ex, titulo: r.c.titulo, min: r.c.min, motivo: r.motivo } : null;
       destaquesHoje = d.length;
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
-  });
+    praticaLida = true;
+  }
   onMount(carregar);
   // criar um cartão, sincronizar ou desfazer não remonta a tela: só os números mudam
   let visto = untrack(() => mudou);
@@ -228,30 +233,37 @@
       hoje = l;
       const r = l.resumo;
       void verPrimeiro().catch(() => {});
-      if (l.feitasHoje) void Promise.all(ms.filter((m) => !m.n && m.total).map(async (m) => [m.id, (await nucleo.buscar(`rated:1 ${buscaDaMateria(m)}`, 1)).total] as const))
-        .then((x) => (feitosDe = Object.fromEntries(x))).catch(() => {});
-      void verProximos().catch(() => {});
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
-      lerHabito().then((x) => { habito = x; }).catch(() => {});
-      void lerProvas().then(finaisDeHoje).then((f) => (finais = f)).catch(() => {});
-      // os dias de estudo (cartões e prática) para a semana e a sequência; depois, o lembrete da
-      // noite fica sabendo se hoje já teve estudo
-      Promise.all([lerDias(r, { dia_do_anki: r.dia_do_anki, dias: l.dias }), lerHabito()]).then(([d, x]) => {
-        diasEst = d;
-        void atualizarLembrete({ dias: d, seq: sequenciaDe(d, x), habito: x });
-      }).catch(() => {});
+      // o que muda o arranjo: a tela espera por estas leituras para aparecer
+      const arranjo: Promise<unknown>[] = [
+        daPratica, verProximos(l.conta.total),
+        // os dias de estudo (cartões e prática) para a semana e a sequência; depois, o lembrete da
+        // noite fica sabendo se hoje já teve estudo
+        Promise.all([lerDias(r, { dia_do_anki: r.dia_do_anki, dias: l.dias }), lerHabito()]).then(([d, x]) => {
+          habito = x; diasEst = d;
+          void atualizarLembrete({ dias: d, seq: sequenciaDe(d, x), habito: x });
+        }),
+        lerHabito().then((x) => { habito = x; }),
+        lerProvas().then(finaisDeHoje).then((f) => (finais = f)),
+      ];
+      if (l.conta.feito) arranjo.push(verAmanha());
+      if (l.feitasHoje) arranjo.push(Promise.all(ms.filter((m) => !m.n && m.total).map(async (m) => [m.id, (await nucleo.buscar(`rated:1 ${buscaDaMateria(m)}`, 1)).total] as const))
+        .then((x) => (feitosDe = Object.fromEntries(x))));
       // novos rápido demais: a regra é de lib/conta.ts
       Promise.all([nucleo.buscar("introduced:7", 1), nucleo.buscar("rated:7 -introduced:7", 1)]).then(([a, b]) => {
         novosRapido = avisaNovosDemais({ novos7: a.total, antigos7: b.total, diasComEstudo: l.dias.filter((d) => d.revisoes > 0).length, atrasados: l.conta.atrasados, mediaPorDia: l.mediaPorDia })
           ? { novos: a.total, antigos: b.total } : null;
       }).catch(() => {});
       if (!l.conta.feito || !l.feitasHoje) erradosHoje = 0;
-      else nucleo.buscar("rated:1:1 -is:suspended", 1).then((x) => (erradosHoje = x.total)).catch(() => {});
-      if (sincroniza) nucleo.historicoSync().then((h) => {
+      else arranjo.push(nucleo.buscar("rated:1:1 -is:suspended", 1).then((x) => (erradosHoje = x.total)));
+      if (sincroniza) arranjo.push(nucleo.historicoSync().then((h) => {
         ultimaSync = h.find((i) => i.resultado === "feita")?.quando_ms ?? null;
         falhou = h[0]?.resultado === "erro";
-      }).catch(() => {});
-      if (comecarJa && r.cartoes > 0) { await tick(); document.querySelector<HTMLButtonElement>(".comecar")?.click(); }
+      }));
+      if (comecarJa && r.cartoes > 0) { pronta = true; await tick(); document.querySelector<HTMLButtonElement>(".comecar")?.click(); }
+      // uma leitura presa não segura a tela
+      await Promise.race([Promise.allSettled(arranjo), new Promise((ok) => setTimeout(ok, 1000))]);
+      pronta = true;
     } catch (e) {
       erro = String(e instanceof Error ? e.message : e);
     }
@@ -296,7 +308,7 @@
   let vez = 0;
   async function verPrimeiro() {
     const minha = ++vez, m = daVez, p = m && parteDe(m);
-    if (!m || !p || conta?.plano) { primeiroCartao = null; assunto = ""; return; }
+    if (!m || !p || hoje?.conta.plano) { primeiroCartao = null; assunto = ""; return; }
     if (hoje!.atual !== p.id) await nucleo.escolherBaralho(p.id);
     const c = (await nucleo.fila()).cartao;
     if (minha !== vez) return;
@@ -306,14 +318,16 @@
     // o mesmo cartão já desenhado não se desenha de novo
     if (!c || c.id !== primeiroCartao?.id || c.frente !== primeiroCartao.frente || c.css !== primeiroCartao.css) primeiroCartao = c;
   }
-  /** a pergunta de um dos cartões que voltam amanhã, quando hoje já acabou */
-  let deAmanha = $state(g?.deAmanha ?? "");
-  $effect(() => {
-    if (!conta?.feito || deAmanha) return;
-    navegador.buscarPagina("prop:due=1 -is:suspended", 0, 6, { coluna: "vencimento" }).then((r) => {
-      deAmanha = r.itens.map((i) => textoDaPergunta(i.pergunta)).find((t) => t.length > 3) ?? "";
-    }).catch(() => {});
-  });
+  /** quando hoje já acabou: quantos cartões voltam amanhã e a pergunta de um deles */
+  let deAmanha = $state(g?.deAmanha ?? ""), voltamAmanha = $state<number | null>(g?.voltamAmanha ?? null);
+  let amanha: Promise<void> | null = null;
+  const verAmanha = () => (amanha ??= (async () => {
+    const busca = "prop:due=1 -is:suspended";
+    const [n, r] = await Promise.all([nucleo.buscar(busca, 1), navegador.buscarPagina(busca, 0, 6, { coluna: "vencimento" })]);
+    voltamAmanha = n.por === "cartao" ? n.total : null;
+    deAmanha = r.itens.map((i) => textoDaPergunta(i.pergunta)).find((t) => t.length > 3) ?? "";
+  })());
+  $effect(() => { if (conta?.feito && voltamAmanha === null) verAmanha().catch(() => {}); });
   const contar = (n: number, s1: string, sn: string) => `${numero.format(n)} ${n === 1 ? s1 : sn}`;
   type Dia = { titulo: string; sub: string; botao?: string; meta: number; tempo?: { meta: number; antes: number } };
   /** o cartão do dia: o que ele diz e o que o botão faz */
@@ -381,11 +395,6 @@
   }
   const quando = (dias: number) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(dataDoDia(dias - 1));
 
-  let voltamAmanha = $state<number | null>(g?.voltamAmanha ?? null);
-  $effect(() => {
-    if (!conta?.feito || voltamAmanha !== null) return;
-    nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
-  });
   let ritmoAberto = $state(false);
 
   let comecando = $state(false);
@@ -448,11 +457,9 @@
     }
   }
 
-  // com a conta ainda valendo, a tela se guarda inteira para a volta
+  // a tela se guarda inteira para a volta, que confere se a conta ainda vale
   onDestroy(() => {
-    antes = hoje?.mudancas === colecao.mudancas
-      ? { mudancas: colecao.mudancas, ler: () => ({ saude, habito: $state.snapshot(habito), finais, novosRapido, recomendada, licao, destaquesHoje, diasEst, proximos, feitosDe, primeiroCartao, assunto, deAmanha, ultimaSync, falhou, erradosHoje, voltamAmanha }) }
-      : null;
+    antes = () => ({ mudancas: hoje?.mudancas, pronta, praticaLida, saude, habito: $state.snapshot(habito), finais, novosRapido, recomendada, licao, destaquesHoje, diasEst, proximos, feitosDe, primeiroCartao, assunto, deAmanha, ultimaSync, falhou, erradosHoje, voltamAmanha });
   });
 
   // Enter começa; Espaço começa já com a resposta, porque a pergunta está à vista. O foco no título (onde
@@ -493,7 +500,7 @@
       {#if onler}<button class="quieto" onclick={onler}>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</button>{/if}
     </div>
   </div>
-{:else if resumo}
+{:else if resumo && pronta}
   {#snippet recados()}
     {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
       <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
@@ -598,13 +605,6 @@
         {#if conta?.plano}
           <div class="atraso"><span>{#if conta.plano.diasRestantes}Sem atrasados por volta de <b>{quando(conta.plano.diasRestantes)}</b>{:else}Neste ritmo os atrasados não diminuem{/if}</span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
         {/if}
-        {#if novosRapido}
-          <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
-            Você começou {numero.format(novosRapido.novos)} novos em 7 dias. Se o tempo for curto, diminua os novos por dia.</aside>
-        {:else if saude?.aviso}
-          <aside class="conselho"><strong>O “Difícil” parece fazer o papel do “De novo”</strong>
-            Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)}; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Se não lembrou, use “De novo”.</aside>
-        {/if}
         <h2>Depois dos cartões</h2>
         <ul class="linhas">
           {#if erradosHoje && onbuscar}
@@ -614,6 +614,8 @@
             <li><button onclick={() => onpraticar("pronta")}><span>{licao.capacidade.titulo}<em>{licao.passo ? `Lição de ${lingua.nome}. Você parou no ${licao.passo} de ${licao.total}` : `Lição de ${lingua.nome}: ouvir, montar e falar`}</em></span><small>uns {licao.minutos ?? 5} min</small></button></li>
           {:else if recomendada && onpraticar}
             <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
+          {:else if !praticaLida && lingua.escolhida && onpraticar}
+            <li class="vaga" aria-hidden="true"></li>
           {/if}
           {#if destaquesHoje && onpraticar}
             <li><button onclick={() => onpraticar("destaques")}><span>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</span><Icone nome="seta" tamanho={18} /></button></li>
@@ -621,6 +623,14 @@
           {#if onouvir}<li><button onclick={onouvir}><span>Ouvir as revisões em voz alta</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
           {#if onler}<li><button onclick={onler}><span>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
         </ul>
+        <!-- lê a história toda e pode chegar depois da tela: no fim da coluna, não empurra nada -->
+        {#if novosRapido}
+          <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
+            Você começou {numero.format(novosRapido.novos)} novos em 7 dias. Se o tempo for curto, diminua os novos por dia.</aside>
+        {:else if saude?.aviso}
+          <aside class="conselho"><strong>O “Difícil” parece fazer o papel do “De novo”</strong>
+            Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)}; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Se não lembrou, use “De novo”.</aside>
+        {/if}
         {#if !sincroniza}
           <p class="so-aqui">Os cartões estão só neste aparelho. <button class="elo" onclick={ondados}>Ligar a sincronização</button></p>
         {/if}
@@ -728,6 +738,7 @@
   .linhas em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
   .linhas small { font-size: 0.875rem; color: var(--grafite); text-align: right; }
   .linhas :global(.icone) { color: var(--grafite); }
+  .linhas .vaga { height: calc(2.6rem + 23px); border-bottom: 1px solid var(--linha); }
   @media (hover: hover) { .linhas button:hover { background: var(--ritmo-suave); box-shadow: -8px 0 0 var(--ritmo-suave), 8px 0 0 var(--ritmo-suave); } }
   .conselho { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); font-size: 0.90625rem; line-height: 1.45; color: var(--grafite); }
   .conselho strong { display: block; margin-bottom: 4px; color: var(--tinta); font-size: 1rem; }

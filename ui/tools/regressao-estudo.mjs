@@ -63,6 +63,12 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.waitForSelector(".hoje h1, .inteira h1", { timeout: 40000 });
   };
   const espera = (ms) => p.waitForTimeout(ms);
+  /** atrasa leituras do núcleo: `quanto(pedido)` diz quantos ms cada uma espera. A página pode fechar no meio da espera. */
+  const atrasar = (q, quanto) => q.route("**/ritfer", async (r) => {
+    const ms = quanto(JSON.parse(r.request().postData() ?? "{}"));
+    if (ms) await new Promise((ok) => setTimeout(ok, ms));
+    await r.continue().catch(() => {});
+  });
   const item = async (nome, fn) => {
     if (SO.length && !SO.some((s) => nome.includes(s))) return;
     const sem = MOTOR === "webkit" && SEM_NO_WEBKIT.find(([n]) => nome.includes(n));
@@ -162,16 +168,56 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   // pela metade, e a semana entrava no meio dela. Aqui a primeira leitura da semana demora 3 s.
   await item("sair do Hoje antes de a semana chegar: na volta ela já está lá", async () => {
     let lentas = 0;
-    await abrir(undefined, {}, (q) => q.route("**/ritfer", async (r) => {
-      const x = JSON.parse(r.request().postData() ?? "{}");
-      if (x.m === "config_ler" && /dias/i.test(JSON.stringify(x)) && !lentas++) await espera(3000);
-      await r.continue();
-    }));
+    await abrir(undefined, {}, (q) => atrasar(q, (x) => (x.m === "config_ler" && /dias/i.test(JSON.stringify(x)) && !lentas++ ? 3000 : 0)));
     await ir("relatorios", PROGRESSO); await espera(3000);
     const r = await ir("inicio", HOJE);
     if (!lentas) return "a leitura da semana não passou pelo atraso: o teste não mede nada";
     if (!(await p.$$(".semana li")).length) return "o Hoje voltou sem a semana";
     return r.troca && "o Hoje mudou depois de voltar: " + r.troca;
+  });
+  // O que entrava depois do número (a semana, um recado, a lição) empurrava a lista, e o toque caía noutra linha: no
+  // GitHub, "Ouvir as revisões" não abria a 375 px. Aqui as leituras chegam uma depois da outra, como num celular lento.
+  await item("o Hoje aparece inteiro: depois do título, nada entra nem sai do lugar", async () => {
+    let n = 0;
+    await abrir(() => {
+      const PARTES = "main .hoje :is(h1, h2, .sub, .recado, .semana li, .montes li, .comecar, .atraso, .linhas li, .so-aqui)";
+      window.__partes = () => [...document.querySelectorAll(PARTES)].filter((e) => e.offsetParent).map((e) => [Math.round(e.getBoundingClientRect().top + scrollY), e.innerText.replace(/\s+/g, " ").trim().slice(0, 48)]);
+      const olha = () => { if (document.querySelector("main .hoje h1")?.offsetParent) window.__logo = window.__partes(); else requestAnimationFrame(olha); };
+      requestAnimationFrame(olha);
+    }, {}, (q) => atrasar(q, (x) => (/^(config_ler|buscar|prova_contas|historico_sync)$/.test(x.m) ? 40 * (1 + (n++ % 6)) : 0)));
+    await espera(3000);
+    const [logo, depois] = await p.evaluate(() => [window.__logo, window.__partes()]);
+    if (!n) return "nenhuma leitura passou pelo atraso: o teste não mede nada";
+    if (!logo.some(([, t]) => /Ouvir as revisões/.test(t))) return "a tela apareceu sem a lista de baixo";
+    if (logo.length !== depois.length) return `a tela apareceu com ${logo.length} partes e ficou com ${depois.length}: ${depois.filter(([, t]) => !logo.some(([, x]) => x === t)).map(([, t]) => t).join(" / ")}`;
+    // a lição pode demorar o que o pacote da língua demora: o lugar dela já está lá, vazio
+    const i = logo.findIndex(([y, t], k) => Math.abs(y - depois[k][0]) > 1 || (t && t !== depois[k][1]));
+    return i < 0 ? "" : `"${logo[i][1]}" em ${logo[i][0]} px virou "${depois[i][1]}" em ${depois[i][0]} px`;
+  });
+  await item("sair do Hoje antes de a conta chegar: na volta ele aparece inteiro", async () => {
+    await abrir();
+    await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(600);
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700);
+    let lentas = 0;
+    await atrasar(p, () => (lentas++ < 12 ? 900 : 0));
+    await p.click(".estudo .cab .voltar"); await espera(250);
+    if (await p.$(".hoje h1")) return "a conta não passou pelo atraso: o teste não mede nada";
+    await ir("relatorios", PROGRESSO); await espera(1500);
+    const r = await ir("inicio", HOJE);
+    if (!(await p.$$(".semana li")).length) return "o Hoje voltou sem a semana";
+    return r.troca && "o Hoje mudou depois de voltar: " + r.troca;
+  });
+  await item("voltar ao Hoje com a conta demorando: o foco espera o título", async () => {
+    await abrir();
+    await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(600);
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700);
+    let lentas = 0;
+    await atrasar(p, () => (lentas++ < 12 ? 400 : 0));
+    await p.click(".estudo .cab .voltar"); await espera(150);
+    if (await p.$(".hoje h1")) return "a conta não passou pelo atraso: o teste não mede nada";
+    await p.waitForSelector(".hoje h1"); await espera(120);
+    const foco = await p.evaluate(() => document.activeElement?.tagName);
+    return foco === "H1" ? "" : `o foco ficou em ${foco}`;
   });
   await item("toque duplo em Mostrar resposta não responde", async () => {
     await abrir();

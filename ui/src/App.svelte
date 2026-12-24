@@ -112,7 +112,16 @@
     void atualizarEstado();
     // a área nova começa do alto, e o foco vai para o título dela (leitor de tela e teclado)
     scrollTo(0, 0);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
+    focarTitulo(versao, document.activeElement, performance.now() + 1500);
+  }
+  /** O título pode vir um instante depois da tela (o Hoje espera as leituras dele). O foco o espera, a não ser que a
+   *  pessoa já tenha ido para outro lugar. */
+  function focarTitulo(minha: number, foco: Element | null, ate: number) {
+    requestAnimationFrame(() => {
+      const h = document.querySelector<HTMLElement>("main h1");
+      if (h) h.focus({ preventScroll: true });
+      else if (minha === versao && performance.now() < ate && (document.activeElement === foco || document.activeElement === document.body)) focarTitulo(minha, foco, ate);
+    });
   }
   let estado = $state<Estado | null>(null);
   // no PWA: leitura inicial que falhou, coleção que não abriu ou gravação que não deu certo
