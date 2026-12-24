@@ -18,6 +18,9 @@
     /** já com o arquivo (quem o abriu foi a tela de criar cartões): sem botão, começa sozinho */
     arquivoInicial?: File; onfim?: () => void } = $props();
   onMount(() => { if (arquivoInicial) void comecar(arquivoInicial); });
+  // com o baralho lido, só falta o sim: no teclado, Enter importa
+  let botaoImportar = $state<HTMLButtonElement>();
+  $effect(() => { if (etapa === "apkg" && !lendo && botaoImportar && matchMedia("(hover: hover)").matches) botaoImportar.focus(); });
 
   let seletor = $state<HTMLInputElement>();
   let aberta = $state(false);
@@ -378,7 +381,7 @@
 
   {#snippet rodape()}
     {#if etapa === "feito"}<button type="button" class="v-grande" data-foco onclick={fechar}>Pronto</button><button type="button" class="v-quieto" onclick={voltarAtras}>Desfazer</button>
-    {:else if etapa === "apkg" || etapa === "csv"}<button type="button" class="v-grande" onclick={importar} disabled={lendo || !nome}>{etapa === "csv" && linhas !== null && porLinha ? `Importar ${plural(linhas * porLinha, "cartão", "cartões")}` : "Importar"}</button>{/if}
+    {:else if etapa === "apkg" || etapa === "csv"}<button type="button" class="v-grande" bind:this={botaoImportar} onclick={importar} disabled={lendo || !nome}>{etapa === "csv" && linhas !== null && porLinha ? `Importar ${plural(linhas * porLinha, "cartão", "cartões")}` : "Importar"}</button>{/if}
   {/snippet}
 </Folha>
 {/if}

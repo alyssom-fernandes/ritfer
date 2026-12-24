@@ -26,6 +26,7 @@
   import Escuta from "./telas/Escuta.svelte";
   import Relatorios from "./telas/Relatorios.svelte";
   import Oclusao from "./lib/Oclusao.svelte";
+  import Importar from "./lib/Importar.svelte";
   import NovoCartao from "./lib/NovoCartao.svelte";
   import Paleta, { type Acao } from "./lib/Paleta.svelte";
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
@@ -206,6 +207,27 @@
   });
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
+  // um arquivo escolhido pela busca ou solto em qualquer tela: o baralho do Anki vai ao importador, o resto vira cartões
+  let arquivoParaCriar = $state<File | null>(null), arquivoDoAnki = $state<File | null>(null), sobreAJanela = $state(false);
+  let seletorDeArquivo = $state<HTMLInputElement>();
+  function abrirArquivo(f: File | undefined) {
+    if (!f) return;
+    if (/\.apkg$/i.test(f.name)) arquivoDoAnki = f; else { arquivoParaCriar = f; novoAberto = true; }
+  }
+  const aceitaArquivo = () => comNavegacao && !document.querySelector("dialog[open]");
+  let saiu: ReturnType<typeof setTimeout> | undefined;
+  /** sem isto, soltar um arquivo na janela tirava a pessoa do app para o navegador abrir o arquivo */
+  function arrastouArquivo(e: DragEvent) {
+    if (e.defaultPrevented || !e.dataTransfer?.types.includes("Files")) return;
+    e.preventDefault();
+    const pode = aceitaArquivo(); e.dataTransfer.dropEffect = pode ? "copy" : "none"; sobreAJanela = pode;
+    clearTimeout(saiu); saiu = setTimeout(() => (sobreAJanela = false), 250);
+  }
+  function soltouArquivo(e: DragEvent) {
+    clearTimeout(saiu); sobreAJanela = false;
+    if (e.defaultPrevented || !e.dataTransfer?.types.includes("Files")) return;
+    e.preventDefault(); if (aceitaArquivo()) abrirArquivo(e.dataTransfer.files[0]);
+  }
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
   let objetivoAberto = $state(perguntarObjetivo() && !(import.meta.env.DEV && location.hash === "#sem-guia"));
   let paletaAberta = $state(false);
@@ -219,12 +241,13 @@
   const ACOES_PALETA: Acao[] = $derived([
     { id: "estudar", rotulo: "Estudar agora", grupo: "Hoje", fazer: () => estudarAgora() },
     { id: "novo", rotulo: "Novo cartão", grupo: "Cartões", fazer: () => (novoAberto = true) },
+    { id: "importar", rotulo: "Importar um arquivo", grupo: "Cartões", chaves: "anki apkg planilha csv texto pdf foto abrir trazer baralho", fazer: () => seletorDeArquivo?.click() },
     { id: "escuta", rotulo: "Ouvir as revisões em voz alta", grupo: "Hoje", fazer: () => irPara("escuta") },
     { id: "hoje", rotulo: "Hoje", grupo: "Ir para", fazer: () => irPara("inicio") },
     ...materias.lista.map((m) => ({ id: `materia:${m.id}`, rotulo: m.lingua ? `${m.nome}: trilha, ler, praticar e cartões` : m.nome, grupo: "Matérias", fazer: () => abrirMateria(m) })),
     { id: "baralhos", rotulo: "Matérias e baralhos", grupo: "Ir para", fazer: () => irPara("baralhos") },
     { id: "nova-materia", rotulo: "Nova matéria ou nova língua", grupo: "Matérias", fazer: () => (materiaNova = true) },
-    { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
+    { id: "oclusao", rotulo: "Imagem com partes escondidas", grupo: "Cartões", chaves: "oclusão cartão de imagem", fazer: () => irPara("oclusao") },
     { id: "relatorios", rotulo: "Progresso: quanto você lembra, próximos dias e números", grupo: "Ir para", fazer: () => irPara("relatorios") },
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
     { id: "ajuda", rotulo: "Ajuda: dúvidas comuns e atalhos", grupo: "Ajuda", fazer: () => irPara("ajuda") },
@@ -523,7 +546,9 @@
 
 </script>
 
-<svelte:window onkeydown={tecla} />
+<svelte:window onkeydown={tecla} ondragover={arrastouArquivo} ondrop={soltouArquivo} />
+<input bind:this={seletorDeArquivo} type="file" hidden accept=".apkg,.colpkg,.csv,.tsv,.txt,.md,.pdf,image/*" onchange={(e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ""; abrirArquivo(f); }} />
+{#if sobreAJanela}<div class="soltar" aria-hidden="true"><p>Solte para criar cartões</p></div>{/if}
 
 <div class="app" class:com-navegacao={comBarras} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comBarras}
@@ -692,8 +717,9 @@
 {/if}
 {#if materiaNova}<NovaMateria pronta={materiaNova === true ? null : materiaNova} onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
 {#if novoAberto}
-  <NovoCartao materia={materiaAberta} onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
+  <NovoCartao materia={materiaAberta} arquivo={arquivoParaCriar} onfechar={(criou) => { novoAberto = false; arquivoParaCriar = null; if (criou) mudancas++; }} />
 {/if}
+{#if arquivoDoAnki}<Importar arquivoInicial={arquivoDoAnki} onmudou={() => mudancas++} onfim={() => (arquivoDoAnki = null)} />{/if}
 {#if recibo}
   <Folha titulo="Seus cartões chegaram" onfechar={() => (recibo = null)}>
     <ul class="v-linhas recibo">
@@ -710,6 +736,8 @@
 {/if}
 
 <style>
+  .soltar { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: var(--veu); pointer-events: none; }
+  .soltar p { margin: 0; padding: 22px 30px; border-radius: 16px; background: var(--superficie); color: var(--tinta); font-size: 1.375rem; font-weight: 720; font-stretch: 104%; }
   .app { min-height: 100dvh; }
   /* a região viva única: fixa, para não somar altura à página */
   .vivo { position: fixed; top: 0; left: 0; }

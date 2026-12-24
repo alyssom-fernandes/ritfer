@@ -392,6 +392,30 @@ try {
     const pintado = () => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
     const verTexto = async () => { if (w < 1100) await p.click(".lados button:has-text('Texto')"); await p.waitForSelector(".fonte"); await pintado(); };
     const verCartoes = async () => { if (w < 1100) await p.click(".lados button:has-text('Cartões')"); };
+    if (w >= 720) await item("buscar: o que tem o nome digitado vem primeiro, e o resto procura cartões", async () => {
+      await p.evaluate(() => (document.activeElement?.blur(), null)); await p.keyboard.press("/"); await p.waitForSelector("dialog.paleta input"); await p.keyboard.type("ouvir");
+      const linha = async (n) => (await p.locator("#paleta-lista .rot").nth(n).innerText()).trim();
+      if (!/^Ouvir as revisões/.test(await linha(0))) return `"ouvir" oferece primeiro: ${await linha(0)}`;
+      if (!/^Buscar cartões/.test(await linha(1))) return `a busca de cartões não ficou logo abaixo: ${await linha(1)}`;
+      await p.fill("dialog.paleta input", "senado"); if (!/^Buscar cartões/.test(await linha(0))) return `"senado" oferece primeiro: ${await linha(0)}`;
+      await p.keyboard.press("Escape");
+    });
+    if (w >= 720) await item("arquivo solto em qualquer tela: vira cartões, e nunca tira a pessoa do app", async () => {
+      const solta = (nome, texto) => p.evaluate(([nome, texto]) => { const d = new DataTransfer(); d.items.add(new File([texto], nome, { type: "text/plain" })); const alvo = document.querySelector("main") ?? document.body;
+        const faz = (tipo) => { const e = new DragEvent(tipo, { dataTransfer: d, bubbles: true, cancelable: true }); alvo.dispatchEvent(e); return e.defaultPrevented; };
+        return [faz("dragover"), faz("drop")]; }, [nome, texto]);
+      const x = await solta("resumo.txt", `Proa ${m}: frente do barco\nPopa ${m}: parte de trás`);
+      if (!x.every(Boolean)) return "o navegador abriria o arquivo no lugar do app";
+      await p.waitForSelector(PROPOSTO); const n = igual(await p.locator(PROPOSTO).count(), 2, "propostos"); if (n) return n;
+      if ((await solta("outro.txt", "a: b"))[1] !== true) return "com uma janela aberta, soltar fora dela sai do app";
+      await p.keyboard.press("Escape"); await espera(500);
+      for (const b of await p.locator("dialog button:has-text('Descartar'):visible").all()) await b.click();
+      // pela busca: "importar" abre a escolha do arquivo
+      await p.keyboard.press("Escape"); await espera(300); await p.evaluate(() => (document.activeElement?.blur(), null)); await p.click("[data-tela=inicio]:visible"); await espera(700); await p.keyboard.press("/"); await p.waitForSelector("dialog.paleta input"); await p.keyboard.type("imp");
+      const [escolha] = await Promise.all([p.waitForEvent("filechooser", { timeout: 4000 }), p.keyboard.press("Enter")]);
+      await espera(600); if (await p.locator(".estudo").count()) return "o Enter da busca também começou o estudo no Hoje";
+      return escolha ? "" : "a busca não abriu a escolha do arquivo";
+    });
     await item("vários: colar logo depois de escolher a aba já vale, sem clicar no campo", async () => {
       await varios(); await p.click("#aba-varios"); await espera(150);
       await colar("#aba-varios", `Remo ${m}: barco sem vela\nQuilha ${m}: base do casco`); await espera(500);

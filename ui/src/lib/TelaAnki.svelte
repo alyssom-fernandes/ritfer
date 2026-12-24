@@ -126,6 +126,6 @@
   }
   iframe.pronto { opacity: 1; }
   .aviso { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .falha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); border-left: 3px solid var(--nota-1); padding-left: var(--e3); }
+  .falha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); }
   .falha p { margin: 0; }
 </style>

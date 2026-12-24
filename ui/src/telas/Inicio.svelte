@@ -467,7 +467,7 @@
   // Enter começa; Espaço começa já com a resposta, porque a pergunta está à vista. O foco no título (onde
   // ele fica ao chegar na tela) também conta como nenhum botão em foco
   function tecla(e: KeyboardEvent) {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (document.activeElement !== document.body && document.activeElement?.tagName !== "H1")) return;
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]") || (document.activeElement !== document.body && document.activeElement?.tagName !== "H1")) return;
     if (e.key === "Enter") { e.preventDefault(); (document.querySelector(".comecar") as HTMLButtonElement | null)?.click(); }
     else if (e.key === " " && daVez && primeiroCartao && !ritmoAberto) { e.preventDefault(); void estudarMateria(daVez, true); }
   }

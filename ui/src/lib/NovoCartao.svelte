@@ -33,11 +33,16 @@
   import { cartoesDaNota, tipoPadrao, type TipoPrevia } from "./criar/previa";
   import { propor } from "./criar/propor";
 
-  let { onfechar, materia = null }: {
+  let { onfechar, materia = null, arquivo = null }: {
     onfechar: (criou: boolean) => void;
     /** a matéria aberta na tela: o cartão nasce nela (ou no assunto escolhido dentro dela) */
     materia?: string | null;
+    /** um arquivo solto na janela do app: abre já em Vários, com ele lido */
+    arquivo?: File | null;
   } = $props();
+  let entregue = false;
+  onMount(() => { if (arquivo) irPara("varios"); });
+  $effect(() => { if (arquivo && varios && !entregue) { entregue = true; void varios.abrir(arquivo); } });
 
   let opcoes = $state<OpcoesNovoCartao | null>(null);
   let aba = $state<"um" | "varios">("um");
