@@ -19,7 +19,7 @@ export function limpaPt(p) {
   let x = p.trim();
   if (AQUI[x]) return AQUI[x];
   if (/^\(?(?:eu|você|ele|ela|nós|eles|elas)(?:\/\p{L}+)?\)/u.test(x)) return x; // "(eu) sou" ensina quem fala
-  if (/^[^(]*\)/.test(x) || /^(?:etc\.?|por exemplo)$/i.test(x)) return "";
+  if (/^[^(]*\)/.test(x) || /^etc\.?$/i.test(x)) return "";
   x = x.replace(/\((-se|para)\)/g, "$1");
   while (/\([^()]*\)/.test(x)) x = x.replace(/\([^()]*\)/g, " ");
   x = x.replace(/\(.*$/, " ").replace(/["“”]/g, "").replace(/[!…]+$/, "").replace(/\s*\.\.\.\s*/g, " … ");
@@ -28,7 +28,7 @@ export function limpaPt(p) {
   x = x.replace(/\s+/g, " ").trim();
   return AQUI[x] ?? x;
 }
-/** A lista de um sentido: limpa e sem repetir. */
-export const limpaLista = (l) => [...new Set(l.map(limpaPt).filter(Boolean))];
+/** A lista de um sentido: limpa e sem repetir. "Por exemplo" só vale abrindo a lista (例えば); no meio, é sobra de corte. */
+export const limpaLista = (l) => [...new Set(l.map(limpaPt).filter(Boolean))].filter((p, i) => !i || !/^por exemplo$/i.test(p));
 /** O que não pode aparecer numa tradução pronta (a prova dos pacotes cobra). */
 export const ptEstranho = (p) => p !== limpaPt(p) || /[()[\]<>=*]/.test(p) && !/^\((?:eu|você|ele|ela|nós|eles|elas)/.test(p);
