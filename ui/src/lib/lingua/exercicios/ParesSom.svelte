@@ -39,7 +39,7 @@
     i = 0; resposta = null; treino = { n: 0, ok: 0 }; teste = { n: 0, ok: 0 };
     void ouvir();
   }
-  const dizer = (w: string) => ouvirFala(g?.sons?.[w]?.[atual?.voz ?? 0], w, 1, ap.l);
+  const dizer = (w: string) => ouvirFala(g?.sons?.[w]?.[atual?.voz ?? 0] ?? g?.sons?.[w]?.find(Boolean) ?? undefined, w, 1, ap.l);
   async function ouvir() {
     if (!atual) return;
     const minha = ++turno;

@@ -10,7 +10,7 @@
 
 import type { Capacidade, Contraste, Dialogo, ItemEscolha, ItemEscrita, Nivel, Pergunta, PerguntaLida, Proprio, Situacao, Texto } from "../lingua/conteudo";
 import { completar, NADA } from "../lingua/conteudo";
-import { escolherItens, itensDe, misturar, sorteio, type GrupoPares, type Item, type ItemEscolhaP, type Visto } from "../lingua/exercicios/rodada";
+import { escolherItens, itensDe, misturar, sorteio, vozesDoPar, type GrupoPares, type Item, type ItemEscolhaP, type Visto } from "../lingua/exercicios/rodada";
 import { letrasDaVez, type Le } from "../lingua/letras";
 import type { Evento, TipoPratica } from "./armazem";
 import { chaveContraste } from "./conteudo";
@@ -274,7 +274,7 @@ function doProprio(m: Material, c: Capacidade, vistos: Map<string, Visto & { ult
       const grupos = itens.filter((x): x is GrupoPares => x.motor === "pares"), g = grupos[Math.floor(acaso() * grupos.length)];
       const pares = misturar(g?.pares.filter((x) => x[2] !== "controle") ?? [], acaso).slice(0, 3);
       return pares.map((x) => {
-        const o = [x[0], x[1]], k = acaso() < 0.5 ? 0 : 1, sons = g.sons?.[o[k]] ?? [], item = `${g.id}:${o[k]}`;
+        const o = [x[0], x[1]], k = acaso() < 0.5 ? 0 : 1, sons = vozesDoPar(g, o[k], o[1 - k]).map((i) => g.sons![o[k]][i]!), item = `${g.id}:${o[k]}`;
         return { id: `notar:${item}`, bloco: "notar", tela: "item", como: "Qual palavra você ouviu?", reg: reg(item), x: { id: item, motor: "escolha", ouvido: true, o, c: k, pt: "", e: g.dica, a: sons[Math.floor(acaso() * sons.length)] } as ItemEscolhaP };
       });
     }

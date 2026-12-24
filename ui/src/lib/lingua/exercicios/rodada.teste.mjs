@@ -43,6 +43,14 @@ for (let s = 1; s <= 40; s++) {
   if (t.some((x, i) => i && i < 16 && x.par[0] === t[i - 1].par[0])) igual("o mesmo par nunca em seguida, semente " + s, false, true);
 }
 igual("na lição, mais curta", R.rodadaDePares(g, 2, a(1), { treino: 6, teste: 2 }).map((x) => x.teste), [false, false, false, false, false, false, true, true]);
+// a voz sai só de onde as duas palavras têm som: "th-t" tem quatro vozes de seis, e uma delas não separa "thin" de "tin"
+const gs = { ...g, pares: [["thin", "tin"], ["thank", "tank"], ["three", "tree", "controle"]], sons: { thin: ["a0", "a1", null, "a3"], tin: ["b0", "b1", "b2", "b3"], thank: ["c0", null, null, null], tank: [null, "d1", "d2", "d3"], three: ["e0", "e1", "e2", "e3"], tree: ["f0", "f1", "f2", "f3"] } };
+for (let s = 1; s <= 40; s++) {
+  const t = R.rodadaDePares(gs, 6, a(s));
+  if (t.some((x) => !gs.sons[x.certa][x.voz])) igual("toda pergunta tem som, semente " + s, false, true);
+  if (t.some((x) => x.certa.startsWith("t") && x.certa !== "tank" && x.certa !== "thank" && !x.par.every((w) => gs.sons[w][x.voz]))) igual("as duas palavras na mesma voz, semente " + s, false, true);
+}
+igual("vozes do par", [R.vozesDoPar(gs, "thin", "tin"), R.vozesDoPar(gs, "thank", "tank"), R.vozesDoPar(gs, "tank", "thank")], [[0, 1, 3], [0], [1, 2, 3]]);
 igual("sem pares de treino não trava", R.rodadaDePares({ ...g, pares: [] }, 2, a(1)), []);
 
 // ---- frases e peças

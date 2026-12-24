@@ -44,6 +44,8 @@ export function falar(d) {
   const lidas = analisador([...pedidos.values()], "--voz"), onde = new Map([...pedidos.keys()].map((k, i) => [k, lidas[i]]));
   return porFalas(d, (t, corte, mao) => onde.get(nome(t, corte, mao)));
 }
+/** pares-fora.json: { palavra: [vozes] } em que a palavra soa como a outra do par (medido pelo sotaque.py). */
+const comPares = (lingua, d) => { const a = join(RAIZ, "conteudo", lingua, "pares-fora.json"); return existsSync(a) ? { ...d, paresFora: JSON.parse(readFileSync(a, "utf8")) } : d; };
 const KANA = (t) => t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 /** `lida(texto, corte, à mão)`: a leitura para a voz, no japonês */
 function porFalas(d, lida) {
@@ -97,7 +99,7 @@ function porFalas(d, lida) {
     for (const x of p.itens) {
       item = x;
       const v = escolhe(todas, p.ex + x.id), rap = VELOCIDADE[x.nivel];
-      if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = (x.vozes ?? p.vozes).filter((z) => vozes[z]).map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
+      if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = (x.vozes ?? p.vozes).filter((z) => vozes[z]).map((z) => (d.paresFora?.[w]?.includes(z) ? null : poe("sons " + p.ex, "o:" + x.id, z, w, 0.9))); continue; }
       const motor = x.motor ?? p.motor;
       const f = motor === "lacunas" ? x.f.replace(/[[\]]/g, "") : motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
       x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
@@ -276,7 +278,7 @@ export function conteudoDoPacote(lingua, d) {
 }
 
 export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
-  const d = ler(lingua);
+  const d = comPares(lingua, ler(lingua));
   const pacote = saida ?? join(RAIZ, "ui", "public", "pacotes", lingua);
   const { erros } = conferir(d);
   if (erros.length && !parcial) throw new Error(`${erros.length} erros no conteúdo; rode conferir.mjs ${lingua}`);
@@ -392,7 +394,7 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("montar-lingua.mjs")) {
   const levas = op("--levas").map((p) => resolve(p));
   const mb = (n) => (n / 1048576).toFixed(2).replace(".", ",") + " MB";
   if (que === "falas") {
-    const d = ler(lingua), falas = falar(d), fonte = fontesDeAudio(levas, join(RAIZ, "ui", "public", "pacotes", lingua));
+    const d = comPares(lingua, ler(lingua)), falas = falar(d), fonte = fontesDeAudio(levas, join(RAIZ, "ui", "public", "pacotes", lingua));
     const novas = falas.filter((f) => !fonte.tem(f.k));
     mkdirSync(join(d.base, "audio"), { recursive: true });
     writeFileSync(join(d.base, "audio", "lista.jsonl"), novas.map(({ caixa, ...f }) => JSON.stringify(f)).join("\n") + "\n");

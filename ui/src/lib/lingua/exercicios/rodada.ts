@@ -19,7 +19,7 @@ export interface ItemEscolhaP extends Base { motor: "escolha"; f?: string; palav
 export interface ItemDuplo extends Base { motor: "duplo"; f: string; o: string[]; c: number; o2: string[]; c2: number; pt: string; e: string }
 export interface ItemTocar extends Base { motor: "tocar"; palavra?: string; f?: string; partes: string[]; certas: number[]; pt: string; e: string; /** o áudio da palavra sozinha */ ap?: string }
 export interface ItemMontar extends Base { motor: "montar"; pt: string; f?: string; pecas: string[]; r: string[]; /** a gravação de cada resposta aceita */ ar?: string[]; e: string; /** lugares marcados na frase, a partir de 0; -1 é o último */ casas?: number[] }
-export interface GrupoPares extends Base { motor: "pares"; titulo: string; dica: string; pares: string[][]; /** as chaves do áudio de cada palavra, uma por voz */ sons?: Record<string, string[]> }
+export interface GrupoPares extends Base { motor: "pares"; titulo: string; dica: string; pares: string[][]; /** as chaves do áudio de cada palavra, uma por voz; vazio onde aquela voz não separa bem o som */ sons?: Record<string, (string | null)[]> }
 export type Item = ItemEscolhaP | ItemDuplo | ItemTocar | ItemMontar;
 export type Visto = { n: number; certas: number; em: number };
 
@@ -85,15 +85,26 @@ export function progresso<T>(r: Rodada<T>): string {
 
 // ---------------------------------------------------------------- sons parecidos
 export interface Tentativa { par: [string, string]; certa: string; voz: number; teste: boolean }
+/** As vozes que dizem bem as duas palavras do par: a resposta compara as duas na mesma voz. Sem nenhuma, as da palavra certa. */
+export function vozesDoPar(g: GrupoPares, a: string, b: string): number[] {
+  const [x, y] = [g.sons?.[a] ?? [], g.sons?.[b] ?? []], tem = (l: (string | null)[]) => l.flatMap((k, i) => (k ? [i] : []));
+  const duas = tem(x).filter((i) => y[i]);
+  return duas.length ? duas : tem(x);
+}
 /** 16 de treino e 4 com o par de controle, que nunca se treina; na lição, menos. Duas vozes ou mais, quando há. */
 export function rodadaDePares(g: GrupoPares, vozes: number, acaso: () => number = Math.random, { treino = 16, teste = 4 } = {}): Tentativa[] {
-  const nTotal = Math.max(1, vozes), dois = (p: string[]): [string, string] => [p[0], p[1]];
+  const dois = (p: string[]): [string, string] => [p[0], p[1]];
   const treinaveis = g.pares.filter((p) => p[2] !== "controle"), controles = g.pares.filter((p) => p[2] === "controle");
-  // as vozes passam em roda, em ordem sorteada: nenhuma rodada fica numa voz só
+  // as vozes passam em roda, em ordem sorteada, só entre as que servem ao par: nenhuma rodada fica numa voz só
   let roda: number[] = [];
-  const voz = () => { if (!roda.length) roda = misturar([...Array(nTotal).keys()], acaso); return roda.pop()!; };
+  const voz = (certa: string, outra: string) => {
+    const servem = g.sons ? vozesDoPar(g, certa, outra) : [...Array(Math.max(1, vozes)).keys()];
+    let k = roda.findIndex((v) => servem.includes(v));
+    if (k < 0) { roda = [...misturar(servem, acaso), ...roda]; k = 0; }
+    return roda.splice(k, 1)[0] ?? 0;
+  };
   // em cada par, metade das vezes é a primeira palavra; nunca dá para adivinhar pela conta
-  const tentativa = (p: string[], t: boolean): Tentativa => ({ par: dois(p), certa: p[acaso() < 0.5 ? 0 : 1], voz: voz(), teste: t });
+  const tentativa = (p: string[], t: boolean): Tentativa => { const c = acaso() < 0.5 ? 0 : 1; return { par: dois(p), certa: p[c], voz: voz(p[c], p[1 - c]), teste: t }; };
   const out: Tentativa[] = [];
   while (treinaveis.length && out.length < treino) {
     const l = misturar(treinaveis, acaso);
