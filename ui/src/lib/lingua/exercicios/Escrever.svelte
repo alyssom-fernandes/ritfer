@@ -92,7 +92,7 @@
 </div>
 
 <style>
-  .escrever { --lado: clamp(190px, calc(var(--alto, 100dvh) - 350px), 330px); width: 100%; display: grid; justify-items: center; gap: 10px; }
+  .escrever { --lado: clamp(190px, calc(var(--alto, 100dvh) - 350px - var(--aviso, 0px)), 330px); width: 100%; display: grid; justify-items: center; gap: 10px; }
   svg { width: min(100%, var(--lado)); height: auto; display: block; border-radius: 16px; background: var(--superficie); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .dupla svg { width: min(100%, calc(var(--lado) * 1.7)); }
   path { fill: none; stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
@@ -107,5 +107,5 @@
   @keyframes tracar { 0% { opacity: 1; stroke-dashoffset: 1; } 100% { opacity: 1; stroke-dashoffset: 0; } }
   /* no computador o cartão tem altura certa (Mesa.svelte): o quadro fica dentro dela, com o recado */
   @media (min-width: 68.75em) { .escrever.escrever { --lado: calc(min(clamp(300px, 56dvh, 900px), 620px) - 116px); } }
-  @media (max-height: 43.75em) { .escrever { --lado: clamp(180px, calc(var(--alto, 100dvh) - 330px), 330px); gap: 6px; } }
+  @media (max-height: 43.75em) { .escrever { --lado: clamp(180px, calc(var(--alto, 100dvh) - 330px - var(--aviso, 0px)), 330px); gap: 6px; } }
 </style>

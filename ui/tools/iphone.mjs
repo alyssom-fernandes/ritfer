@@ -48,7 +48,7 @@ try {
   const S = `/session/${s}`;
   const js = (f, ...args) => req("POST", `${S}/execute/sync`, { script: `return (${f}).apply(null, arguments)`, args });
   const foto = (n) => { try { execFileSync("xcrun", ["simctl", "io", ap.udid, "screenshot", join(FOTOS, `${n}.png`)], { stdio: "ignore", timeout: 60000 }); } catch { /* segue sem a foto */ } };
-  const achar = async (texto, seg = 40) => { for (let k = 0; k < seg * 2; k++) { const e = await js((t) => [...document.querySelectorAll("button,a,summary,[role=tab],[data-tela]")].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.height && ((x.getAttribute("aria-label") || x.innerText || "").replace(/\s+/g, " ").trim().startsWith(t) || x.dataset.tela === t); }) ?? null, texto); if (e) return e; await esperar(500); } throw new Error(`não apareceu "${texto}"`); };
+  const achar = async (texto, seg = 40) => { for (let k = 0; k < seg * 2; k++) { const e = await js((t) => [...document.querySelectorAll("button,a,summary,label,[role=tab],[data-tela]")].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.height && ((x.getAttribute("aria-label") || x.innerText || "").replace(/\s+/g, " ").trim().startsWith(t) || x.dataset.tela === t); }) ?? null, texto); if (e) return e; await esperar(500); } throw new Error(`não apareceu "${texto}"`); };
   // o toque é o do sistema; no simulador lento ele pode durar o bastante para virar "segurar", e aí o clique não sai
   const tocar = async (t, seg) => {
     let e;
@@ -68,8 +68,8 @@ try {
   const medir = () => js(() => { const r = []; if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) r.push(`página larga ${document.documentElement.scrollWidth} em ${document.documentElement.clientWidth}`); for (const e of document.querySelectorAll("button,input:not([type=checkbox],[type=radio],[type=range]),select,summary")) { const b = e.getBoundingClientRect(); if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight || !e.checkVisibility?.() || getComputedStyle(e).display.startsWith("inline") && e.matches(".palavra,.frase,.tok")) continue; const a = getComputedStyle(e, "::after"); const x = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0; if (b.width + x < 43.5 || b.height + x < 43.5) r.push(`alvo "${(e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24)}" ${Math.round(b.width)}x${Math.round(b.height)}`); } return r; });
   const conferir = async (nome) => { foto(nome); const r = await medir(); if (r.length) throw new Error(r.slice(0, 6).join("; ")); };
   await req("POST", `${S}/timeouts`, { pageLoad: 120000, script: 60000, implicit: 0 });
-  await item("abre do zero", async () => { await req("POST", `${S}/url`, { url: URL0 }); await achar("Começar do zero", 90); await conferir("01-boas-vindas"); });
-  await item("primeiras perguntas", async () => { await tocar("Começar do zero"); await conferir("02-comeco"); });
+  await item("abre do zero", async () => { await req("POST", `${S}/url`, { url: URL0 }); await achar("Já uso o Anki", 90); await conferir("01-boas-vindas"); });
+  await item("primeiras perguntas", async () => { await tocar("Outra matéria"); await esperar(400); await tocar("Continuar"); await conferir("02-comeco"); });
   for (const [t, n] of [["inicio", "03-hoje"], ["baralhos", "05-materias"], ["relatorios", "06-progresso"]]) await item(`tela ${t}`, async () => { await tocar(t); await esperar(1500); await conferir(n); });
   // quem começa do zero ainda não tem língua: ela se escolhe em "Nova matéria"
   await item("nova matéria", async () => { await tocar("baralhos"); await tocar("Nova matéria"); await esperar(800); await conferir("04-nova-materia"); await tocar("Fechar"); });

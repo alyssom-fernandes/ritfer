@@ -173,7 +173,7 @@
 <style>
   /* quem estica a mesa é a grade de Exercicio.svelte: com altura em porcentagem, o Safari guardava a de antes do aviso de som e a tela rolava */
   .mesa { display: flex; flex-direction: column; gap: 14px; }
-  .cartao { flex: 1 0 auto; min-height: 190px; position: relative; isolation: isolate; display: grid; overflow: hidden; border-radius: 22px; background: var(--frente); box-shadow: var(--sombra-cartao); }
+  .cartao { flex: 1 0 auto; min-height: 190px; position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(max-content, 1fr); overflow: hidden; border-radius: 22px; background: var(--frente); box-shadow: var(--sombra-cartao); }
   .cartao > * { grid-area: 1 / 1; min-width: 0; }
   .lado { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
   /* dentro do cartão as peças comuns (texto, campo, botão) usam as cores da face */

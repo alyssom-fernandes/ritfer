@@ -153,7 +153,7 @@
 
 <style>
   /* a conversa cresce de baixo para cima, e o que dizer fica no polegar */
-  .cena { min-height: calc(var(--alto, 100dvh) - 110px); display: flex; flex-direction: column; gap: 18px; }
+  .cena { min-height: calc(var(--alto, 100dvh) - 110px - var(--aviso, 0px)); display: flex; flex-direction: column; gap: 18px; }
   .conversa { flex: 1; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
   .conversa li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
   .conversa .meu { align-self: flex-end; justify-items: end; }

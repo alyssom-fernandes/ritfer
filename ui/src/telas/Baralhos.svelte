@@ -1260,7 +1260,8 @@
   .arvore li { display: flex; align-items: center; border-bottom: 1px solid var(--linha); }
   /* os assuntos, em fita: passam da borda da tela e rolam. (relative: o texto só para leitor de tela é absoluto e,
      sem isto, escaparia do recorte e alargaria a página) */
-  .fita { position: relative; display: flex; gap: 8px; margin: 0 calc(-1 * var(--beira)) 14px; padding: 2px var(--beira); overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
+  .fita { position: relative; display: flex; gap: 8px; margin: 0 calc(-1 * var(--beira)) 14px; padding: 2px var(--beira); overflow-x: auto; scrollbar-width: none; scroll-padding: 22px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5 * var(--beira)), transparent); }
   .fita::-webkit-scrollbar { display: none; }
   .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   .fita em { font-style: normal; font-weight: 560; color: var(--grafite); }
@@ -1368,7 +1369,7 @@
   .mesa .primeiro { min-height: 300px; padding: 44px 72px 36px 44px; }
   .mesa .primeiro strong { max-width: 14ch; font-size: min(2.5rem, 12.5vw); }
   .mesa .primeiro .v-grande { display: inline-flex; }
-  .mesa .primeiro .v-quieto { width: auto; margin: 0 0 0 10px; }
+  .mesa .primeiro .v-quieto { display: inline-flex; width: auto; margin: 0 0 0 10px; }
   .barra.nada :is(.v-busca, .quantos) { display: none; }
   .barra.nada { justify-content: flex-end; }
 

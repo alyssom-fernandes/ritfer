@@ -19,6 +19,7 @@
   import { dizer } from "../lib/lingua/baralhos";
   import { ehLingua, LINGUAS, type IdLingua } from "../lib/lingua/linguas";
   import { baixar, disponiveis, ErroPacote, type Disponivel } from "../lib/lingua/pacotes";
+  import { ensinarNotas } from "../lib/notasNovas";
   import { achar, tamanho, trazer, vitrine, type Pronto } from "../lib/prontos/prontos";
 
   let { onimportou, onpronta }: {
@@ -49,8 +50,8 @@
     erro = "";
     ritmos = { ...ritmos, [p.id]: novos };
     escolhas = [...escolhas.filter((x) => x !== `pronta:${p.id}`), `pronta:${p.id}`];
-    // quem escreveu "bandeiras" e achou a pronta queria ela, e não uma vazia com o mesmo nome
-    if (folha?.em) { escolhas = escolhas.filter((x) => x !== "outra"); nome = ""; }
+    // quem escreveu "bandeiras" e achou a pronta queria ela, e não uma vazia com o mesmo nome; sem nome, também
+    if (folha?.em || !nome.trim()) { escolhas = escolhas.filter((x) => x !== "outra"); nome = ""; }
     folha = null;
   }
   function tirarPronta(p: Pronto) {
@@ -73,7 +74,8 @@
 
   const deCima = $derived(escolhas.at(-1));
   const nomeDe = (e: Escolha) => (e === "outra" ? nome.trim() || "Outra matéria" : ehLingua(e) ? titulo(e) : prontaDe(e)?.nome ?? "");
-  const falta = $derived(escolhas.includes("outra") && !nome.trim());
+  /** o que vai ser baixado: aparece uma vez, embaixo do botão, e não em cada linha */
+  const pesa = $derived(escolhas.reduce((s, e) => s + (prontaDe(e)?.bytes ?? 0) + (linguas?.filter((d) => d.lingua === e).reduce((b, d) => b + d.bytes.base + d.bytes.frases, 0) ?? 0), 0));
   /** o nome escrito já existe pronto */
   const parecida = $derived(nome.trim().length > 2 ? achar(prontas, nome).find((p) => !(p.id in ritmos)) : undefined);
   const cartaoDe = (e: Escolha) => { const p = prontaDe(e); return p ? daPronta(p) : ehLingua(e) ? DE_LINGUA[e] : daMateria(nome.trim()); };
@@ -91,7 +93,8 @@
   async function continuar(ev: Event) {
     ev.preventDefault();
     if (ocupado || !escolhas.length) return;
-    if (falta) { campo?.focus(); return; }
+    // "Outra matéria" sem nome é começar do zero: a coleção nasce vazia
+    if (escolhas.length === 1 && escolhas[0] === "outra" && !nome.trim()) { void criar(); return; }
     erro = "";
     ocupado = "criar";
     const ls = escolhas.filter((x): x is IdLingua => ehLingua(x)), primeira = ls[0];
@@ -106,7 +109,7 @@
       for (const p of ps) { arquivos.push(await trazer(p, (x) => (andar = { feitos: antes + x * p.bytes, total }), meu.signal)); antes += p.bytes; }
       if (primeira) await baixar(primeira, ["base"], (feitos, t) => (andar = { feitos: antes + feitos, total: antes + t }), meu.signal);
       parar = null;
-      if (!criada) { await criarColecao(); criada = true; }
+      if (!criada) { await criarColecao(); criada = true; ensinarNotas(); }
       let pronta: number | undefined;
       for (const [i, p] of ps.entries()) {
         const r = await navegador.baralhoPronto(p.id, p.nome, arquivos[i].cartoes, arquivos[i].midia, ritmos[p.id] ?? 10);
@@ -114,7 +117,7 @@
         await dizer(r.deck_id, "outra");
         pronta ??= r.deck_id;
       }
-      const materia = escolhas.includes("outra") ? (await navegador.criarBaralho(nome.trim())).id : undefined;
+      const materia = escolhas.includes("outra") && nome.trim() ? (await navegador.criarBaralho(nome.trim())).id : undefined;
       if (primeira) lingua.trocar(primeira);
       void (async () => { for (const l of ls) await baixar(l, ["base", "frases"]).catch(() => {}); })();
       await onpronta({ lingua: primeira, materia, pronta });
@@ -141,29 +144,37 @@
     ocupado = depois ? "sincronizar" : "criar";
     try {
       await criarColecao();
+      if (!depois) ensinarNotas();
       onimportou(depois);
     } catch (e) { erro = e instanceof Error ? e.message : String(e); } finally { ocupado = ""; }
   }
   const travado = $derived(!!ocupado || !podeImportar);
 </script>
 
-{#snippet linha(e: Escolha, rotulo: string, lado: string, tag?: string)}
+{#snippet linha(e: Escolha, rotulo: string)}
   <li>
     <label class="linha" class:comprida={e.startsWith("pronta:")}>
       <input type="checkbox" checked={escolhas.includes(e)} disabled={!!ocupado} onchange={() => alternar(e)} />
       <span class="peca" aria-hidden="true"></span>
       <span class="nome">{rotulo}</span>
-      <span class="lado" lang={tag}>{lado}</span>
     </label>
   </li>
   {#if e === "outra" && escolhas.includes("outra")}
     <li class="larga">
-      <input class="qual" bind:this={campo} bind:value={nome} disabled={!!ocupado} maxlength="80" placeholder="Direito, Anatomia…" aria-label="Nome da matéria" autocomplete="off" enterkeyhint="go" />
+      <input class="qual" bind:this={campo} bind:value={nome} disabled={!!ocupado} maxlength="80" placeholder="Direito, Anatomia…" aria-label="Nome da matéria, se quiser" autocomplete="off" enterkeyhint="go" />
       {#if parecida}
         {@const p = parecida}
         <p class="v-apoio ja" use:aVista>Já existe pronta: <button type="button" class="v-elo" disabled={!!ocupado} onclick={() => (folha = { em: p })}>{p.nome}</button></p>
       {/if}
     </li>
+  {/if}
+  {#if e === "outra" && prontas.length && (escolhas.includes("outra") || Object.keys(ritmos).length)}
+    <li class="larga"><button type="button" class="linha abrir" disabled={!!ocupado} onclick={() => (folha = {})}>
+      <span class="pecas" aria-hidden="true"></span>
+      <span class="nome">Matérias prontas</span>
+      <span class="lado">{prontas.length - Object.keys(ritmos).length} para ver</span>
+      <Icone nome="seta" tamanho={18} />
+    </button></li>
   {/if}
 {/snippet}
 
@@ -189,17 +200,9 @@
   {:else}
     <form onsubmit={continuar}>
       <ul aria-label="Matérias">
-        {#each linguas ?? [] as d (d.lingua)}{@render linha(d.lingua, titulo(d.lingua), mb(d.bytes.base + d.bytes.frases))}{/each}
-        {@render linha("outra", "Outra matéria", "")}
-        {#each escolhas.filter((e) => e.startsWith("pronta:")) as e (e)}{@const p = prontaDe(e)}{#if p}{@render linha(e, p.nome, tamanho(p.bytes))}{/if}{/each}
-        {#if prontas.length}
-          <li class="larga"><button type="button" class="linha abrir" disabled={!!ocupado} onclick={() => (folha = {})}>
-            <span class="pecas" aria-hidden="true"></span>
-            <span class="nome">Matérias prontas</span>
-            <span class="lado">{prontas.length - Object.keys(ritmos).length} para ver</span>
-            <Icone nome="seta" tamanho={18} />
-          </button></li>
-        {/if}
+        {#each linguas ?? [] as d (d.lingua)}{@render linha(d.lingua, titulo(d.lingua))}{/each}
+        {@render linha("outra", "Outra matéria")}
+        {#each escolhas.filter((e) => e.startsWith("pronta:")) as e (e)}{@const p = prontaDe(e)}{#if p}{@render linha(e, p.nome)}{/if}{/each}
       </ul>
       {#if linguas && !linguas.length}<p class="v-apoio">Sem internet, as línguas não aparecem. <button type="button" class="v-elo" onclick={lerLinguas}>Tentar de novo</button></p>{/if}
       {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
@@ -209,7 +212,7 @@
           <div class="vindo"><progress max={andar.total || 1} value={andar.feitos} aria-label="Baixando"></progress><span role="status">{andar.total < 1e6 ? tamanho(andar.total) : `${mb(andar.feitos)} de ${mb(andar.total)}`}</span><button type="button" class="v-elo" onclick={() => parar?.abort()}>Parar</button></div>
         {:else}
           <button class="v-grande" type="submit" disabled={travado || !escolhas.length}>{ocupado ? "Preparando…" : erro ? "Tentar de novo" : "Continuar"}{#if !ocupado && escolhas.length}<Icone nome="seta" tamanho={20} />{/if}</button>
-          <button class="v-quieto" type="button" onclick={() => criar()} disabled={travado}>Começar do zero</button>
+          <p class="v-apoio pesa" aria-live="polite">{#if pesa}Baixa {pesa < 1e6 ? tamanho(pesa) : mb(pesa)} e abre sem internet.{/if}</p>
         {/if}
       </div>
     </form>
@@ -230,7 +233,7 @@
   h1 { margin: 0; font-size: min(1.9375rem, 9.69vw); line-height: 1.08; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
   h1:focus { outline: none; }
   header p { margin: 7px 0 0; font-size: 1rem; color: var(--grafite); }
-  .mesa { --alto: clamp(150px, 23dvh, 230px); padding: 4px 8px 12px; }
+  .mesa { --alto: clamp(150px, 30dvh, 280px); padding: 4px 8px 12px; }
   form { flex: 1; display: flex; flex-direction: column; gap: 12px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { border-bottom: 1px solid var(--linha); }
@@ -262,24 +265,25 @@
   .vindo progress::-webkit-progress-bar { background: var(--superficie-2); }
   .vindo progress::-webkit-progress-value { background: var(--marca); transition: width 140ms linear; }
   .vindo progress::-moz-progress-bar { background: var(--marca); }
+  /* a linha guarda o lugar: escolher uma língua não empurra o botão */
+  .pesa { min-height: 44px; margin: 0; display: grid; place-items: center; text-align: center; }
   .caminhos { display: grid; gap: 10px; }
   .caminhos .v-erro { margin-top: 6px; }
   /* no celular as línguas ficam lado a lado, e a lista inteira aparece de uma vez, até no navegador com as barras à vista:
      em fila, as matérias prontas ficavam escondidas embaixo do botão */
   @media (max-width: 56.24em) {
-    .mesa { --alto: clamp(6.25rem, calc(100dvh - 35.5rem), min(23dvh, 230px)); }
+    .mesa { --alto: clamp(6.25rem, calc(100dvh - 32rem), min(30dvh, 280px)); }
     :global(:root:not([data-letra-grande])) ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
     .larga, li:has(.comprida) { grid-column: 1 / -1; }
     .linha { min-height: 54px; }
-    .linha:not(.abrir, .comprida) { display: grid; grid-template: 1fr 1fr / auto minmax(0, 1fr); gap: 0 13px; }
-    .linha:not(.abrir, .comprida) .peca { grid-row: 1 / 3; }
-    .linha:not(.abrir, .comprida) .nome { align-self: end; line-height: 1.15; }
-    .linha:not(.abrir, .comprida) .lado { align-self: start; line-height: 1.2; }
-    .linha:has(.lado:empty) .nome { grid-row: 1 / 3; align-self: center; }
+    .linha:not(.abrir, .comprida) { gap: 13px; }
+    .linha .nome { line-height: 1.15; }
   }
-  @media (max-width: 56.24em) and (max-height: 46em) { .mesa { --letra: 1.3125rem; padding-bottom: 8px; } .mesa :global(.folha) { padding: 14px 48px 12px 18px; gap: 8px; } .boas-vindas { gap: 14px; padding-top: 14px; } .pe > .v-quieto { min-height: 44px; } .caminhos { gap: 8px; } }
+  @media (max-width: 56.24em) and (max-height: 46em) { .mesa { --letra: 1.3125rem; padding-bottom: 8px; } .mesa :global(.folha) { padding: 14px 48px 12px 18px; gap: 8px; } .boas-vindas { gap: 14px; padding-top: 14px; } .caminhos { gap: 8px; } }
   /* aparelho baixo: a lista vale mais que o exemplo */
   @media (max-width: 56.24em) and (max-height: 40.5em) { .mesa { display: none; } }
+  /* janela baixa no computador: a lista em duas colunas, para o título não encostar na marca */
+  @media (min-width: 56.25em) and (max-height: 50em) { ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } .larga, li:has(.comprida) { grid-column: 1 / -1; } }
   @media (min-width: 56.25em) {
     .boas-vindas { max-width: 1240px; min-height: calc(100dvh - 90px); padding: 0 var(--margem) 40px; display: grid; grid-template: "titulo mesa" auto "lista mesa" auto / minmax(0, 430px) minmax(0, 1fr); align-content: center; gap: 30px clamp(56px, 7vw, 120px); }
     .do-anki { position: fixed; top: 13px; right: 22px; }
@@ -294,7 +298,7 @@
     .linha:hover .peca, .abrir:hover .pecas::before, .abrir:hover .pecas::after { border-color: var(--tinta); }
     .linha:hover input:checked + .peca { border-color: var(--marca); }
     .pe { position: static; margin: 12px 0 0; padding: 0; display: flex; align-items: center; gap: 10px; }
-    .pe > .v-quieto { width: auto; white-space: nowrap; }
+    .pe > .pesa { white-space: nowrap; }
     .vindo { flex: 1; }
   }
 </style>

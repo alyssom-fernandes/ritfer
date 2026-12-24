@@ -61,7 +61,7 @@
 <Mesa outro={ate >= 0}>
   {#snippet topo()}<p class="px-como">{fonte.tipo === "dialogo" ? "Ouça a conversa" : "Ouça o trecho"}</p>{/snippet}
   {#snippet frente()}
-    <div class="px-frente" tabindex="-1">
+    <div class="px-frente alto" tabindex="-1">
       <p class="v-frase" lang={fonte.naLingua ? tag : undefined}>{fonte.titulo}</p>
       {#if quem.length > 1}<p class="v-traducao">{quem.slice(0, -1).join(", ")} e {quem.at(-1)}</p>{/if}
     </div>
@@ -92,8 +92,10 @@
 </Mesa>
 
 <style>
+  /* como o cartão do estudo: o título no alto, quem fala no pé */
+  .alto { flex: 1; align-content: space-between; }
   /* a conversa comprida rola dentro do cartão: o botão continua no lugar */
-  .conversa { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: max(200px, calc(var(--alto, 100dvh) - 330px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .conversa { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: max(200px, calc(var(--alto, 100dvh) - 330px - var(--aviso, 0px))); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .conversa li { display: grid; justify-items: start; gap: 1px; scroll-margin: 40px; transition: opacity 180ms; }
   .conversa .troca:not(:first-child) { margin-top: 4px; }
   /* a fala que ainda não foi dita guarda o lugar: nada pula quando ela chega */

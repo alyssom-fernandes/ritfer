@@ -296,7 +296,7 @@ export async function entregarArquivo(dados: Uint8Array, nome: string): Promise<
   return "salvo";
 }
 
-/** "Começar do zero": cria uma coleção vazia neste aparelho e a abre. No PWA, o Anki cria o
+/** Quem começa sem trazer nada: cria uma coleção vazia neste aparelho e a abre. No PWA, o Anki cria o
  *  arquivo ao abrir o caminho de sempre; no app, a casca faz o mesmo no lugar de sempre. */
 export async function criarColecao(): Promise<void> {
   let r: { erro?: string };

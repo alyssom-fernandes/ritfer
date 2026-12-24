@@ -486,7 +486,7 @@
       <ul class="semana" aria-label="Sua semana">
         {#each semana as d (d.dia)}
           <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
-            <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span><span class="qual">{d.nome}</span><span class="so-leitor">{rotuloDia[d.estado]}</span>
+            <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span><span class="qual">{d.nome[0]}<span class="resto">{d.nome.slice(1)}</span></span><span class="so-leitor">{rotuloDia[d.estado]}</span>
           </li>
         {/each}
       </ul>
@@ -588,7 +588,6 @@
             {:else}<div class="liso"><p>{conta?.plano ? "Os atrasados, um pouco por dia" : !daVez && finais.length ? "Tudo mais uma vez, sem mudar datas" : ""}</p></div>{/if}
           </div>
           <button class="tocar" tabindex="-1" aria-hidden="true" disabled={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}></button>
-          {#if primeiroCartao && !conta?.plano}<p class="vira-ja" aria-hidden="true">Mostrar resposta <kbd>Espaço</kbd></p>{/if}
         </div>
       {:else if deAmanha}
         <div class="amanha"><p>{(voltamAmanha ?? 0) > 1 ? `Amanhã voltam ${numero.format(voltamAmanha!)}. Um deles:` : "Volta amanhã"}</p><div class="vazado">{deAmanha}</div></div>
@@ -697,7 +696,6 @@
   .liso p { margin: 0; padding: 26px 48px 0 24px; font-size: min(2rem, 10vw); line-height: 1.1; font-weight: 620; letter-spacing: -0.018em; text-wrap: balance; }
   .tocar { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: 16px; background: none; cursor: pointer; }
   .mesa:has(.tocar:active) .torto { transform: rotate(-1deg); transition-duration: 90ms; }
-  .vira-ja { display: none; }
 
   .montes { grid-area: 3 / 1; list-style: none; margin: 0; padding: 0; }
   .linha { --fio: var(--campo); width: 100%; min-height: 44px; margin-top: 12px; padding: 0; display: flex; flex-direction: column; border: 0; background: none; color: var(--tinta); font-size: 0.9375rem; text-align: left; }
@@ -730,10 +728,10 @@
   .vazado { position: relative; overflow: hidden; min-height: 112px; padding: 20px 46px 20px 22px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
   .vazado::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
 
-  /* a semana: no celular, sete peças ao lado do tempo; os nomes ficam para o leitor de tela e o computador */
+  /* a semana: no celular, sete peças ao lado do tempo, cada uma com a letra do dia; o nome inteiro fica para o leitor de tela e o computador */
   .ritmo { grid-area: 1 / 1; justify-self: end; align-self: end; }
   .semana-linha { display: flex; align-items: center; gap: 10px; }
-  .semana { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .semana { display: flex; gap: clamp(3px, 1.5vw, 6px); margin: 0; padding: 0; list-style: none; }
   .semana li { display: grid; place-items: center; min-height: 22px; font-size: 0.8125rem; color: var(--grafite); }
   .semana .peca { width: 11px; height: 15px; border-radius: 2.5px; border: 1.5px solid var(--campo); }
   .semana .cheia { background: var(--peca); border-color: var(--peca); }
@@ -747,7 +745,9 @@
   .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 1.125rem; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; }
   .seguidos :global(.chama) { width: 0.95em; height: 0.95em; }
   @media (max-width: 59.99em) {
-    .qual, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .semana li { grid-template-rows: 15px auto; gap: 3px; }
+    .qual { min-width: 11px; font-size: 0.75rem; line-height: 1; text-align: center; text-transform: uppercase; }
+    .resto, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .semana-diz { display: none; }
   }
   /* o tempo e a semana dividem a mesma linha: o texto não passa por baixo das peças */
@@ -815,8 +815,6 @@
     .sub, .sub:has(.elo) { margin-top: 16px; padding: 0; font-size: 1.0625rem; line-height: 1.5; }
     .mesa { grid-area: 1 / 2 / 5 / 3; min-height: 292px; margin: 8px 6px 0 10px; }
     .torto { transform: rotate(-1.4deg); }
-    .vira-ja { position: absolute; right: 56px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.9375rem; transform: rotate(-1.4deg); color: var(--frente-texto); font-weight: 600; pointer-events: none; }
-    .vira-ja kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
     .ir { grid-area: 4 / 1; position: static; margin: 0; padding: 0 0 22px; background: none; }
     .ritmo { grid-area: 3 / 1; justify-self: start; margin-bottom: 26px; }
     /* feito: sem o botão, a semana é o pé da coluna */

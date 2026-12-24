@@ -45,7 +45,7 @@ for (const l of linguas) {
     p.on("pageerror", (e) => erros.push(String(e.message).slice(0, 160)));
     p.on("console", (m) => { if (m.type() === "error" && !/favicon|net::ERR/.test(m.text())) erros.push(m.text().slice(0, 160)); });
     await p.goto(URL0 + "/");
-    await p.getByRole("button", { name: "Começar do zero" }).click({ timeout: 60000 });
+    await p.locator(".linha", { hasText: "Outra matéria" }).click({ timeout: 60000 }); await p.getByRole("button", { name: "Continuar" }).click();
     // quem começa do zero escolhe a língua pelo Hoje (a área Línguas virou uma matéria, 23/12/2026)
     await p.getByRole("button", { name: "Estudar uma língua" }).click();
     // dois toques em menos de 350 ms no mesmo lugar contam como um (lib/toqueDuplo.ts), e a língua abre onde estava o botão

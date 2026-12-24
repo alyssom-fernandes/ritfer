@@ -241,6 +241,19 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const r = await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 });
     return r.total ? "o segundo toque respondeu" : "";
   });
+  await item("as primeiras respostas explicam as notas", async () => {
+    await abrir(() => { if (!sessionStorage.getItem("ja")) { sessionStorage.setItem("ja", "1"); localStorage.setItem("ritfer:notas-novas", "2"); } });
+    await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"], ["Quatro", "4"]]);
+    const dizem = async () => { await revelar(); return (await p.locator(".nota .intervalo").allInnerTexts()).join(", "); };
+    const EXPLICA = "Não lembrei, Com esforço, Lembrei, Sem pensar";
+    for (let k = 0; k < 2; k++) {
+      const d = await dizem(); if (d !== EXPLICA) return `na ${k + 1}ª, as notas dizem "${d}"`;
+      if (await p.evaluate(() => [...document.querySelectorAll(".nota")].some((n) => n.scrollWidth > n.clientWidth + 1))) return "o que a nota diz não cabe no botão";
+      if (!k && process.env.RITFER_FOTOS) await p.screenshot({ path: `${process.env.RITFER_FOTOS}/notas-novas-${p.viewportSize().width}-claro.png` });
+      await espera(400); await p.click(".nota[data-nota='3']"); await espera(700);
+    }
+    const d = await dizem(); return /esforço|lembrei/i.test(d) ? "na terceira, ainda explicam no lugar de quando volta" : "";
+  });
   await item("toque duplo numa nota responde uma vez só", async () => {
     await abrir();
     const nome = await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);

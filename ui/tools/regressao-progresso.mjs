@@ -295,7 +295,12 @@ for (const [w, h] of LARGURAS) {
     if (await p.locator("dialog[open]").count()) return "uma pergunta tapou a lição";
     await foto(p, "ab-licao", false); const s0 = ((Date.now() - t0) / 1000).toFixed(1), n0 = toques;
     const opcoes = p.locator(".v-ex .v-ops button:visible:enabled");
-    for (let i = 0; i < 6 && !(await opcoes.count()); i++) { const m = p.getByRole("button", { name: "Mostrar tudo" }); await tocar(await m.count() ? m : p.locator(".v-ex .v-grande:visible:enabled").first()); await p.waitForTimeout(350); }
+    for (let i = 0; i < 6 && !(await opcoes.count()); i++) { const m = p.getByRole("button", { name: "Mostrar tudo" });
+      // "Mostrar tudo" some sozinho quando a conversa acaba: se sumiu no meio do toque, a volta seguinte toca no botão que ficou
+      if (await m.count()) await m.click({ timeout: 1500 }).then(() => toques++, () => {}); else await tocar(p.locator(".v-ex .v-grande:visible:enabled").first());
+      await p.waitForTimeout(350);
+      const fora = await p.evaluate(() => { const b = [...document.querySelectorAll(".v-ex .v-grande")].filter((e) => e.offsetWidth).at(-1)?.getBoundingClientRect(); return b && b.bottom > innerHeight + 1 ? Math.round(b.bottom - innerHeight) : 0; });
+      if (fora) return `o botão principal sai ${fora} px da tela`; }
     await tocar(opcoes.first()); await p.waitForTimeout(300);
     console.log(`       à lição: ${n0} toques, ${s0} s; à primeira resposta: ${toques} toques`);
     return toques <= 7 ? "" : `${toques} toques até a primeira resposta`;
@@ -310,7 +315,9 @@ for (const [w, h] of LARGURAS) {
     if (/ingl|língua/i.test(await p.locator("dialog[open]").innerText())) return "fala de língua a quem quer Direito";
   }, { ...POUCO, baralho_criar: { id: 77, existia: false }, escolher_baralho: { ok: true }, baralhos: { atual: 77, baralhos: [baralho(77, "Direito Civil", 0, 0, 0)] } }, novo);
   await item("abertura: matéria pronta, da folha ao estudo dela", async (p, s) => {
-    await inicio(p); const porta = p.getByRole("button", { name: /Matérias prontas/ }); await porta.waitFor(); await p.waitForTimeout(300); await foto(p, "ab-pronta-0"); let x = await larga(p); if (x) return x;
+    // as prontas moram em "Outra matéria" (as seis IAs, 24/12/2026: escolhas demais na primeira tela)
+    await inicio(p); const porta = p.getByRole("button", { name: /Matérias prontas/ }); if (await porta.count()) return "as prontas disputam a primeira tela";
+    await p.locator(".linha", { hasText: "Outra matéria" }).click(); await porta.waitFor(); await p.waitForTimeout(300); await foto(p, "ab-pronta-0"); let x = await larga(p); if (x) return x;
     await porta.click(); await p.waitForSelector("dialog[open] [data-pronto=capitais]"); await foto(p, "ab-pronta-1", false);
     if (await p.locator("dialog[open] [data-pronto]").count() < 12) return "faltam matérias na folha";
     // a amostra cabe na capa, da tela mais estreita à folha do computador; e lá as doze enchem a folha
@@ -320,12 +327,16 @@ for (const [w, h] of LARGURAS) {
     await p.click("dialog[open] [data-pronto=capitais]"); const escolher = p.getByRole("button", { name: /^Escolher/ }); await escolher.waitFor(); await p.getByRole("radio", { name: "20", exact: true }).click(); await foto(p, "ab-pronta-2", false);
     await escolher.click(); await p.waitForSelector("dialog[open]", { state: "detached" }); await foto(p, "ab-pronta-3");
     if (!/Brasil/.test(await p.locator(".monte .frente").innerText())) return "o cartão não mostra a matéria escolhida";
+    if (await p.locator(".qual").count()) return "ficou também a matéria sem nome";
+    if (!/^Baixa [\d,]+ [KM]B e abre sem internet\.$/.test(await p.locator(".pesa").innerText())) return "não diz quanto vai baixar";
     if (!(await p.locator(".linha", { hasText: "Capitais do mundo" }).locator("input").isChecked())) return "a escolhida não entrou na lista";
     x = await larga(p); if (x) return x;
     await p.waitForTimeout(400); await p.getByRole("button", { name: "Continuar" }).click(); await p.waitForSelector(".estudo", { timeout: 20000 });
     const q = s.pedidos.find((y) => y.m === "baralho_pronto"); if (!q) return "não pôs os cartões na coleção";
     if (q.id !== "capitais" || q.novos !== 20 || q.cartoes.length < 200) return `pôs ${q.id}, ${q.novos} por dia e ${q.cartoes.length} cartões`;
     if (!s.pedidos.some((y) => y.m === "escolher_baralho" && y.deck_id === 88)) return "não abriu no baralho dela";
+    // quem começou aqui lê, nas primeiras respostas, o que cada nota quer dizer (a tela é do regressao-estudo)
+    if (await p.evaluate(() => localStorage.getItem("ritfer:notas-novas")) !== "8") return "as primeiras respostas não vão explicar as notas";
     return await p.locator("dialog[open]").count() ? "uma pergunta tapou o estudo" : "";
   }, { ...POUCO, baralho_pronto: { deck_id: 88, criadas: 385, cartoes: 385, ja_tinha: 0 }, escolher_baralho: { ok: true }, baralhos: { atual: 88, baralhos: [baralho(88, "Capitais do mundo", 20, 0, 385)] } }, novo);
   await item("abertura: o nome escrito que já existe pronto", async (p, s) => {

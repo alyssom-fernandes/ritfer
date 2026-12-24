@@ -413,7 +413,7 @@
 </div>
 {#if largo && !foto && !pdf && !andamento}
   <div class="barra">
-    <p class="criado" role="status">{#if feito && !vazia}<span><b>{feito.texto}</b></span> <button type="button" class="v-elo" onclick={voltarAtras}>Desfazer</button>{:else if !vazia && itens.length}<span>Nada é criado antes do seu sim.</span>{/if}</p>
+    <p class="criado" role="status">{#if feito && !vazia}<span><b>{feito.texto}</b></span> <button type="button" class="v-elo" onclick={voltarAtras}>Desfazer</button>{/if}</p>
     <button type="button" class="acima" disabled={!quantos} onclick={criar}>{ocupado ? "Criando…" : quantos ? `Criar ${quantos} ${quantos === 1 ? "cartão" : "cartões"}` : "Criar"}<kbd>Ctrl Enter</kbd></button>
   </div>
 {/if}

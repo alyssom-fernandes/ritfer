@@ -19,6 +19,8 @@
 
   // com o teclado do celular aberto, a altura útil é a da parte à vista, e não a da tela
   let alto = $state(0);
+  /** a altura do aviso de som, que a mesa e a conversa descontam da delas */
+  let altoAviso = $state(0);
   onMount(() => {
     const v = window.visualViewport;
     if (!v) return;
@@ -87,7 +89,7 @@
 <svelte:window onkeydown={tecla} />
 
 {#if naLicao}{@render children()}{:else}
-<div class="v-ex" bind:this={caixa} style:--alto={alto ? `${alto}px` : undefined}>
+<div class="v-ex" bind:this={caixa} style:--alto={alto ? `${alto}px` : undefined} style:--aviso={semSom.motivo && altoAviso ? `${altoAviso + 16}px` : undefined}>
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
     <h1 tabindex="-1"><span>{titulo}</span>{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>
@@ -105,7 +107,7 @@
     </div>
   {/if}
   {#if semSom.motivo}
-    <div class="sem-som" class:curto role="alert">
+    <div class="sem-som" class:curto role="alert" bind:offsetHeight={altoAviso}>
       <p>{curto ? (semSom.motivo === "rede" ? "Sem internet." : semSom.motivo === "voz" ? `Sem voz em ${lingua.nome.toLowerCase()}.` : "Falta este áudio.")
         : semSom.motivo === "rede" ? "Sem internet: o áudio não chegou."
         : semSom.motivo === "voz" ? `Este aparelho não tem voz em ${lingua.nome}. ${ondeInstalarVoz()}` : "Falta o áudio desta frase."}{#if pular}{" "}Esta pergunta não conta.{/if}</p>
@@ -181,7 +183,5 @@
     .sem-som { width: calc(100% - 44px); max-width: clamp(720px, 37.5vw, 1040px); margin: 14px auto 0; padding: 4px 18px; display: flex; align-items: center; gap: 0 26px; }
     .sem-som p { flex: 1; }
     .sem-som div { flex-wrap: nowrap; white-space: nowrap; }
-    /* a mesa desconta a linha do aviso da altura dela */
-    .v-ex:has(> .sem-som) { --aviso: 68px; }
   }
 </style>

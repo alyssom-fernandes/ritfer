@@ -267,7 +267,7 @@ async function testeC3() {
       await pg.goto(`${PWA}/?r2#sem-guia`);
       await espera(6000);
       const texto = (await pg.locator("body").innerText()).replace(/\s+/g, " ");
-      if (/Começar do zero/i.test(texto)) return "mostrou as boas-vindas (\"Começar do zero\")";
+      if (/O que você quer estudar/i.test(texto)) return "mostrou as boas-vindas";
       if (!/Não deu para ler|não (abriu|conseguiu|foi possível)|falha|erro|problema/i.test(texto)) return `não achei a tela de falha; a tela diz: "${texto.slice(0, 100)}"`;
       await espera(1500);
       const d = contar(await pg.evaluate(() => window.__idb()));

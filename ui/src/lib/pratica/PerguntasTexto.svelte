@@ -96,7 +96,7 @@
 
 <style>
   .perguntas { margin: 8px 0 0; }
-  .perguntas :global(.cartao) { min-height: max(260px, calc(var(--alto, 100dvh) - 480px)); }
+  .perguntas :global(.cartao) { min-height: max(260px, calc(var(--alto, 100dvh) - 480px - var(--aviso, 0px))); }
   .lacuna { display: inline-block; min-width: 3em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
   .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .montadas { margin: 0; padding: 0 0 0 1.4em; font-size: 1.125rem; line-height: 1.4; font-weight: 580; }

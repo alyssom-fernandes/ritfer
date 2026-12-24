@@ -1,6 +1,6 @@
 <!--
   O fim de uma sessão, em três formas:
-  - pausa: uma matéria acabou e há outras hoje. O monte dela está batido; os das outras esperam ao lado;
+  - pausa: uma matéria acabou e há outras hoje. O cartão dela está cheio; os das outras, vazados, esperam ao lado;
   - dia: não falta nada em matéria nenhuma. A imagem é o dia: um cartão por resposta, torto conforme a nota;
   - sessao: acabou esta (o plano de atrasados, um baralho só) e o dia continua, sem outra matéria à espera.
   Copyright (C) 2026 Alyssom Fernandes
@@ -8,7 +8,6 @@
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Monte from "./Monte.svelte";
   import { caber } from "./caber";
   import type { Bloco } from "./respostas";
   let { forma, titulo, sub = "", montes = [], blocos = [], amanha = "", amanhaDiz = "Volta amanhã", children, botoes }: {
@@ -35,7 +34,6 @@
     return blocos.map((b) => ({ id: b.id, l: Array.from({ length: Math.ceil(b.notas.length / cada) }, (_, i) => ({ k: k++, nota: Math.min(...b.notas.slice(i * cada, (i + 1) * cada)) })) }));
   });
   const quantas = $derived(tiras.reduce((s, b) => s + b.l.length, 0));
-  const alto = $derived(Math.max(1, ...montes.map((m) => m.n)));
 </script>
 
 <section class="fim {forma}" class:poucas={quantas < 12}>
@@ -58,8 +56,8 @@
     <div class="chao" aria-hidden="true">
       {#each montes as m, i (m.id)}
         <div class:pronto={m.feito} class:seguinte={i === 1}>
-          <Monte n={Math.max(1, Math.round((m.n / alto) * 24))} max={24} semente={i + 3} feito={m.feito} />
-          <b>{m.nome}</b><span>{m.feito ? `${m.n.toLocaleString("pt-BR")} ${m.n === 1 ? "feito" : "feitos"}` : `${m.n.toLocaleString("pt-BR")} ${m.n === 1 ? "cartão" : "cartões"}`}</span>
+          <div class="face"><strong class:largo={m.n > 99} class:maior={m.n > 999}>{m.n.toLocaleString("pt-BR")}</strong><span>{m.feito ? (m.n === 1 ? "feito" : "feitos") : m.n === 1 ? "cartão" : "cartões"}</span></div>
+          <b>{m.nome}</b>
         </div>
       {/each}
     </div>
@@ -81,15 +79,21 @@
   /* poucas respostas: cada uma é um cartão grosso, e o título vem logo abaixo, sem vão */
   .poucas .o-dia { flex-basis: min(24dvh, var(--quantas) * 32px); min-height: 0; }
 
-  /* os montes assentam na mesma linha, tenha o nome uma linha ou duas */
-  .chao { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 0 16px; padding: 24px 20px 20px; min-height: 150px; }
-  .chao > div { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; align-items: start; }
-  .chao > div > :global(.monte) { align-self: end; }
-  .chao :global(.monte) { --e: clamp(3px, 0.62dvh, 6px); --v: 2.5px; --jog: 4px; margin-bottom: 14px; }
-  .chao .seguinte :global(.monte) { --fio: var(--grafite); }
+  /* cheio é o que já foi, vazado é o que falta: a mesma peça da semana, da lição e do Progresso */
+  .chao { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 3); align-content: end; gap: 0 14px; padding: 24px 20px 14px; }
+  .chao > div { display: grid; align-content: start; gap: 9px; }
+  .face { position: relative; overflow: hidden; aspect-ratio: 5 / 7; max-height: 26dvh; display: flex; flex-direction: column; justify-content: space-between; padding: 11px 10px 10px 12px; border: 1.75px solid var(--campo); border-radius: 14px; }
+  .face::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 9px; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
+  .face strong { font-size: min(2.75rem, 13.75vw); line-height: 0.95; font-weight: 740; letter-spacing: -0.035em; }
+  .face strong.largo { font-size: min(2.125rem, 10.6vw); }
+  .face strong.maior { font-size: min(1.625rem, 8.1vw); }
+  .face span { font-size: 0.9375rem; color: var(--grafite); }
+  .seguinte .face { border-color: var(--tinta); }
+  .seguinte .face::after { background: var(--tinta); }
+  .pronto .face { border-color: var(--frente); background: var(--frente); color: var(--frente-texto); }
+  .pronto .face span { color: inherit; }
+  .pronto .face::after { top: 0; bottom: 0; right: 0; width: 15px; background: var(--dobra); transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%); }
   .chao b { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 1.03125rem; line-height: 1.15; font-weight: 680; font-stretch: 88%; -webkit-hyphens: auto; hyphens: auto; }
-  .chao span { margin-top: 3px; }
-  .chao span { color: var(--grafite); font-size: 0.875rem; }
 
   .amanha { margin-top: 26px; }
   .amanha p { margin: 0 0 8px; font-size: 0.9375rem; color: var(--grafite); }
@@ -100,8 +104,10 @@
     /* o dia se monta de uma vez: os cartões caem no lugar, em menos de meio segundo */
     .leva i { animation: cai 260ms calc(var(--k) * var(--passo)) cubic-bezier(0.2, 0, 0, 1) backwards; }
     @keyframes cai { from { transform: translateY(-18px) rotate(calc(var(--g) * 3)); opacity: 0; } }
-    .pronto :global(.monte i) { animation: bate 380ms cubic-bezier(0.2, 0, 0, 1) backwards; }
-    @keyframes bate { from { transform: translateX(calc(var(--j) * 16px)); background: var(--campo); } }
+    .pronto .face { animation: enche 320ms 80ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+    @keyframes enche { from { background: transparent; border-color: var(--campo); color: var(--tinta); transform: translateY(6px); } }
+    .pronto .face::after { animation: dobra 260ms 160ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+    @keyframes dobra { from { transform: translateX(100%); } }
   }
   /* tela baixa: a imagem cede antes do texto e do botão */
   @media (max-height: 41em) and (max-width: 59.99em) { .o-dia { flex-basis: 22dvh; } .corpo-fim { padding-top: 16px; } h1 { font-size: min(2.625rem, 13.13vw); } .vazado { min-height: 0; -webkit-line-clamp: 2; line-clamp: 2; } }
@@ -113,10 +119,16 @@
     h1 { font-size: clamp(3.5rem, min(6.4vw, 12vh), 6.5rem); }
     .sub { margin-top: 20px; font-size: 1.3125rem; }
     .pausa .acoes, .sessao .acoes { grid-row: 2; margin-top: 30px; }
-    .chao { grid-row: 3; gap: 0 56px; padding: 32px 0 0; }
-    .chao :global(.monte) { --e: clamp(3px, 0.8vh, 9px); --v: 3px; --jog: 9px; margin-bottom: 16px; }
+    .chao { grid-row: 3; grid-auto-columns: min(calc((100% - 56px) / 3), 22.8vh); gap: 0 28px; padding: 32px 0 0; }
+    .chao > div { gap: 14px; }
+    .face { max-height: none; padding: 20px 26px 18px 22px; border-width: 2px; border-radius: 20px; }
+    .face::after { right: 16px; width: 2px; }
+    .pronto .face::after { width: 26px; }
+    .face strong { font-size: min(4.5rem, 9vh); }
+    .face strong.largo { font-size: min(3.5rem, 7vh); }
+    .face strong.maior { font-size: min(2.5rem, 5vh); }
+    .face span { font-size: 1.0625rem; }
     .chao b { font-size: 1.25rem; font-stretch: 100%; }
-    .chao span { font-size: 0.9375rem; }
     .vazado { min-height: 110px; padding: 22px 50px 26px 26px; font-size: 1.5625rem; }
     .amanha { max-width: 440px; margin-top: 44px; }
     /* o dia ocupa a metade direita da tela, de cima a baixo */

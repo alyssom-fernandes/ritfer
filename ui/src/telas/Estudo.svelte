@@ -44,6 +44,7 @@
   import { acompanharGravacao, persistir } from "../lib/wasm";
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
   import { aceitasDe, explicar } from "../lib/idioma/producao";
+  import { notaEnsinada, notasPorEnsinar } from "../lib/notasNovas";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
   import { linguaDe } from "../lib/lingua/baralhos";
   import { emQualLado } from "../lib/lingua/adivinhar";
@@ -108,6 +109,9 @@
   const avisados = new Set<string>();
   let pressionado = $state<number | null>(null);
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
+  /** nas primeiras respostas de quem começou aqui, o botão diz o que a nota quer dizer */
+  let ensina = $state(notasPorEnsinar());
+  const EM_CURTO = ["Não lembrei", "Com esforço", "Lembrei", "Sem pensar"] as const;
   const SIGNIFICA = ["Não lembrei", "Lembrei, com esforço", "Lembrei", "Lembrei sem pensar"] as const;
   // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
   // as teclas 1 a 4 continuam valendo todas
@@ -760,7 +764,7 @@
       feitos.push("resposta");
       vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
       guardarResposta(ultimoDia(), donoDaResposta(c), nota);
-      const contar = () => { batidas = [...batidas, nota]; tempos = [...tempos, Math.min(ms, 60_000)]; };
+      const contar = () => { batidas = [...batidas, nota]; tempos = [...tempos, Math.min(ms, 60_000)]; if (ensina) ensina = notaEnsinada(); };
       let f: Fila;
       try {
         f = resposta.proximo ?? await nucleo.fila();
@@ -1047,7 +1051,7 @@
       {#snippet botoes()}
         {@render recado()}
         {#if seguinte}
-          <button class="primario" onclick={() => seguinte?.ir()}>Continuar <kbd>Enter</kbd></button>
+          <button class="primario" onclick={() => seguinte?.ir()}><span class="para">Estudar {seguinte.nome}</span> <kbd>Enter</kbd></button>
         {:else}
           <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : paraOnde} <kbd>Enter</kbd></button>
         {/if}
@@ -1179,7 +1183,7 @@
                 <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Criar uma dica para este cartão</button>
               {/if}
             {/if}
-            <div class="notas" class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
+            <div class="notas" class:duas={notasVisiveis.length === 2} class:ensina={!!ensina} role="group" aria-label="Quão bem você lembrou">
               {#each notasVisiveis as n (n)}
                 {@const i = n - 1}
                 {@const nome = NOMES[i]}
@@ -1193,7 +1197,7 @@
                   title="{SIGNIFICA[i]}. {intervalo(cartao, i) === PRONTO ? 'A data não muda' : `Volta em ${cartao.rotulos[i] ?? ''}`}."
                 >
                   <span class="nome">{notasVisiveis.length === 2 ? (i > 1 ? "Lembrei" : "Não lembrei") : nome}</span>
-                  <span class="intervalo">{intervalo(cartao, i)}</span>
+                  <span class="intervalo">{ensina && notasVisiveis.length > 2 ? EM_CURTO[i] : intervalo(cartao, i)}</span>
                   <kbd>{i + 1}</kbd>
                 </button>
               {/each}
@@ -1320,6 +1324,7 @@
   .mostrar { min-height: 64px; }
   .mostrar:active, .primario:active { transform: scale(0.98); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
+  .primario .para { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .controles.dificil { min-height: 148px; }
   .controles.clinico { min-height: 170px; }
@@ -1335,6 +1340,8 @@
   .nome { font-size: 1rem; font-weight: 720; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--cor) 74%, var(--tinta)); }
   .duas .nome { font-size: 1.0625rem; }
   .intervalo { font-size: 0.8125rem; font-weight: 560; line-height: 1.1; white-space: nowrap; }
+  .ensina .intervalo { font-stretch: 92%; }
+  @container (max-width: 22.9rem) { .ensina .intervalo { font-size: 0.75rem; font-stretch: 80%; } }
   .nota kbd { display: none; }
 
   .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
