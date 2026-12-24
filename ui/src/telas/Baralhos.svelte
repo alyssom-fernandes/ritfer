@@ -18,6 +18,8 @@
   import { imersao } from "../lib/imersao.svelte";
   import { onMount, tick, untrack } from "svelte";
   import { MediaQuery } from "svelte/reactivity";
+  import ParaComecar from "../lib/prontos/ParaComecar.svelte";
+  import type { Pronto } from "../lib/prontos/prontos";
   import EditarNota from "../lib/EditarNota.svelte";
   import EscolherBaralho from "../lib/EscolherBaralho.svelte";
   import Icone from "../lib/Icone.svelte";
@@ -48,7 +50,7 @@
     /** rever a parte do dia da revisão final (App.svelte monta a sessão) */
     onprova?: (r: { materia: string; baralho: number; desde: number; cota: number; aquecer?: boolean }) => void;
     onmateria?: (m: Materia) => void;
-    onnovamateria?: () => void;
+    onnovamateria?: (pronta?: Pronto) => void;
     /** cresce quando algo muda por fora (cartão criado, sincronização, desfazer): relê no lugar */
     mudou?: number;
     focarBusca?: boolean;
@@ -1043,6 +1045,7 @@
             </button></li>
           {/each}
         </ul>
+        {#if TABELA.current && onnovamateria && materias.lista.length <= 6}<ParaComecar onver={(p) => onnovamateria(p)} />{/if}
       {:else if busca?.total}
         <div class="contagem"><span role="status">{plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}</span>
           <button class="v-elo" onclick={() => void abrirBusca(undefined, false).then(entrarSelecao)}>Selecionar</button></div>
@@ -1052,7 +1055,7 @@
       {/if}
       {#if !materia || !atual?.partes.length}
         <div class="pe">
-          {#if !materia && onnovamateria}<button class="v-contorno" onclick={onnovamateria}>Nova matéria</button>{/if}
+          {#if !materia && onnovamateria}<button class="v-contorno" onclick={() => onnovamateria()}>Nova matéria</button>{/if}
           {@render trazer()}
         </div>
       {/if}
@@ -1360,7 +1363,7 @@
     .raiz .quieta em { color: var(--grafite); }
     @media (hover: hover) { .raiz .baralho:hover { background: var(--frente); } .raiz .quieta:hover { background: none; } .raiz .baralho:hover::after { transform: scaleX(1.5); } }
     .baralhos > :global(*) { grid-column: 1; max-width: none; }
-    .baralhos > .pe { grid-column: 2; grid-row: 2 / span 2; }
+    .baralhos > .pe { grid-column: 2; grid-row: 2 / span 3; }
     .falsa { max-width: none; }
     .da-prova > :global(*) { max-width: 1760px; }
     .da-prova .abas-materia { margin-bottom: 34px; }

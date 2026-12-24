@@ -12,6 +12,7 @@
   import Icone from "./lib/Icone.svelte";
   import Lateral from "./lib/Lateral.svelte";
   import NovaMateria from "./lib/NovaMateria.svelte";
+  import type { Pronto } from "./lib/prontos/prontos";
   import { lerMaterias, materias } from "./lib/materias.svelte";
   import type { DepoisDaqui, Materia, Parte, ProximoPasso } from "./lib/materias";
   import { comVoo } from "./lib/voo";
@@ -289,7 +290,8 @@
       : tela.nome === "dados" || tela.nome === "ajuda" ? (secaoAjustes === "ajuda" ? "ajuda" : "dados") : ["inicio", "baralhos", "relatorios"].includes(tela.nome) ? tela.nome : null,
   );
   const materiaAberta = $derived(tela.nome === "ler" ? lingua.id : tela.nome === "baralhos" ? tela.materia ?? null : null);
-  let materiaNova = $state(false);
+  /** a folha "Nova matéria"; com uma pronta, já na prévia dela */
+  let materiaNova = $state.raw<boolean | Pronto>(false);
   // a barra de baixo volta à matéria em que a pessoa estava, como as abas do iPhone; outro toque mostra a lista
   const ULTIMA = "ritfer:ultima-materia";
   const guardarUltima = (id: string) => { try { localStorage.setItem(ULTIMA, id); } catch { /* vale só agora */ } };
@@ -642,7 +644,7 @@
       {/key}
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} materia={tela.materia} prova={tela.prova} onprova={(r) => void reverFinal(r, "prova")} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} materia={tela.materia} prova={tela.prova} onprova={(r) => void reverFinal(r, "prova")} onmateria={abrirMateria} onnovamateria={(p) => (materiaNova = p ?? true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
@@ -688,7 +690,7 @@
     onbuscar={(t) => (t ? buscarCartoes(t) : irPara("baralhos", { buscar: true }))}
     onexercicio={(ex) => irPara("ler", { ex })} />
 {/if}
-{#if materiaNova}<NovaMateria onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
+{#if materiaNova}<NovaMateria pronta={materiaNova === true ? null : materiaNova} onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
 {#if novoAberto}
   <NovoCartao materia={materiaAberta} onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
 {/if}

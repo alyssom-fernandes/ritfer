@@ -5,7 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import Folha from "./Folha.svelte";
   import Linguas from "./lingua/Linguas.svelte";
   import PreviaPronta from "./prontos/PreviaPronta.svelte";
@@ -17,7 +17,7 @@
   import { tamanho, trazer, vitrine, type Pronto } from "./prontos/prontos";
   import { camada } from "./voltar";
   import type { Materia } from "./materias";
-  let { onfechar, onpronta }: { onfechar: () => void; onpronta: (m: Materia) => void } = $props();
+  let { onfechar, onpronta, pronta = null }: { onfechar: () => void; onpronta: (m: Materia) => void; /** já na prévia desta */ pronta?: Pronto | null } = $props();
   const mensagem = (x: unknown) => (x instanceof Error ? x.message : String(x));
   let nome = $state("");
   let erro = $state("");
@@ -44,7 +44,7 @@
   let prontas = $state.raw<Pronto[] | null>(null);
   let semProntas = $state("");
   let tem = $state.raw<Record<string, { notas: number; deck_id: number }>>({});
-  let vendo = $state.raw<Pronto | null>(null);
+  let vendo = $state.raw<Pronto | null>(untrack(() => pronta));
   let novos = $state(10);
   /** de 0 a 1, enquanto uma pronta entra */
   let andou = $state<number | null>(null);

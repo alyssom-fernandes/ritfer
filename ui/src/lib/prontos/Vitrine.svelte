@@ -7,7 +7,7 @@
 <script lang="ts">
   import { achar, type Pronto } from "./prontos";
 
-  let { lista, tem, jaTem = "Já está nas suas matérias", procura = "", sozinha = false, onver }: {
+  let { lista, tem, jaTem = "Já está nas suas matérias", procura = "", sozinha = false, titulo, vazadas = false, onver }: {
     /** nulo enquanto a lista não chega: o lugar dela já fica guardado, para nada embaixo pular */
     lista: Pronto[] | null;
     /** as que já estão na coleção */
@@ -17,6 +17,10 @@
     procura?: string;
     /** a folha é só delas, com o título por cima: fica em grade também no celular */
     sozinha?: boolean;
+    /** no lugar de "Ou uma pronta" */
+    titulo?: string;
+    /** só o contorno: ao lado das matérias da pessoa, que são cheias */
+    vazadas?: boolean;
     onver: (p: Pronto) => void;
   } = $props();
   const achadas = $derived(lista ? achar(lista, procura) : []);
@@ -29,9 +33,9 @@
   };
 </script>
 
-{#if !sozinha}<h2 class="v-h2" id="t-prontas">{achadas.length ? "Prontas sobre isso" : "Ou uma pronta"}</h2>{/if}
+{#if !sozinha}<h2 class="v-h2" id="t-prontas">{titulo ?? (achadas.length && procura ? "Prontas sobre isso" : "Ou uma pronta")}</h2>{/if}
 {#if !lista}<p class="so-leitor" role="status">Vendo as matérias prontas…</p>{/if}
-<ul class="prontas" class:sozinha aria-labelledby={sozinha ? undefined : "t-prontas"} aria-label={sozinha ? "Matérias prontas" : undefined}>
+<ul class="prontas" class:sozinha class:vazadas aria-labelledby={sozinha ? undefined : "t-prontas"} aria-label={sozinha ? "Matérias prontas" : undefined}>
   {#if !lista}{#each { length: 12 } as _, i (i)}<li class="espera" aria-hidden="true"><span class="cartao"></span><i></i><i></i></li>{/each}{/if}
   {#each mostradas as p (p.id)}
     <li><button data-pronto={p.id} onclick={() => onver(p)}>
@@ -54,6 +58,9 @@
   .figura img { max-width: 100%; max-height: 100%; border-radius: 4px; }
   .nome { font-size: 0.96875rem; font-weight: 680; line-height: 1.25; text-wrap: balance; }
   small { font-size: 0.875rem; line-height: 1.35; color: var(--grafite); }
+  .vazadas .cartao { background: none; box-shadow: inset 0 0 0 2px var(--campo); }
+  .vazadas .dentro { color: var(--tinta); }
+  .vazadas .cartao::after { background: var(--superficie-2); }
   .espera .cartao { display: block; background: var(--superficie-2); }
   .espera .cartao::after { display: none; }
   .espera i { display: block; width: 72%; height: 13px; margin: 3px 0 8px; border-radius: 4px; background: var(--superficie-2); }

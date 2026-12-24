@@ -54,6 +54,18 @@ const folha = async (pg) => {
 };
 
 for (const larg of LARGURAS) {
+  await item("no computador, as prontas ficam embaixo das matérias e abrem na prévia", larg, async (pg) => {
+    const meus = await pg.locator(".baralhos.raiz .baralho").count(), ha = pg.locator(".para-comecar [data-pronto]");
+    if (larg < 1100 || meus > 6) { await espera(600); conferir(!(await ha.count()), "a vitrine aparece onde não devia"); return; }
+    await ha.first().waitFor(); await espera(400); await foto(pg, `para-comecar-${larg}`);
+    conferir(!(await capasCortadas(pg)).length, "capa cortada");
+    conferir(!(await pg.locator('.para-comecar [data-pronto="capitais"]').count()) === !!(await pedir({ m: "prontos_tem" })).tem.capitais, "mostra uma que a pessoa já tem, ou esconde uma que ela não tem");
+    const p = pg.locator(".para-comecar [data-pronto]").first(), nome = await p.locator(".nome").innerText();
+    await p.focus(); await pg.keyboard.press("Enter"); await pg.locator("dialog.folha[open]").waitFor(); await espera(500);
+    conferir((await pg.locator("dialog.folha[open]").innerText()).includes(nome), "a folha não abriu na prévia da escolhida");
+    await pg.keyboard.press("Escape"); await espera(500);
+    conferir(await pg.locator("dialog.folha[open] [data-pronto]").count() || !(await pg.locator("dialog.folha[open]").count()), "o Esc não voltou");
+  });
   await item("o que se digita deixa só as prontas sobre isso, e o resto volta ao apagar", larg, async (pg) => {
     await folha(pg);
     const todas = await pg.locator("[data-pronto]").count();
