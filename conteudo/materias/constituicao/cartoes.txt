@@ -90,7 +90,7 @@
 ?5|LXXIII|Que ação o cidadão propõe para anular ato lesivo ao patrimônio público?|Ação popular
 ?5|LXXI|Que remédio cabe quando falta norma regulamentadora de um direito constitucional?|Mandado de injunção
 # Direitos sociais
-6|caput|São direitos sociais a educação, a saúde, a alimentação, o trabalho, a [[moradia]], o transporte, o lazer
+6|caput|São direitos sociais a educação, a saúde, a alimentação, o trabalho, a [[moradia]], o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados
 7|I|São direitos dos trabalhadores urbanos e rurais»relação de emprego protegida contra despedida arbitrária ou sem justa causa, nos termos de [[lei complementar]]
 7|VI|São direitos dos trabalhadores urbanos e rurais»irredutibilidade do salário, salvo o disposto em [[convenção ou acordo coletivo]]
 7|XIII|São direitos dos trabalhadores urbanos e rurais»duração do trabalho normal não superior a [[8 (oito) horas]] diárias
@@ -181,9 +181,9 @@
 37|VI|é garantido ao servidor público civil o direito à livre [[associação sindical]]
 37|VII|o direito de greve será exercido nos termos e nos limites definidos em [[lei específica]]
 37|IX|a lei estabelecerá os casos de contratação [[por tempo determinado]] para atender a necessidade temporária de excepcional interesse público
-37|XVI.a|é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários»a de [[dois cargos de professor]]
-37|XVI.b|é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários»a de um cargo de professor com outro de [[qualquer natureza]]
-37|XVI.c|é vedada a acumulação remunerada de cargos públicos, exceto»a de dois cargos ou empregos privativos de profissionais de [[saúde]]
+37|XVI.a|é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários»a de [[dois cargos de professor]]|XVI.a,XVI.b,XVI.c
+37|XVI.b|é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários»a de um cargo de professor com outro de [[qualquer natureza]]|XVI.a,XVI.b,XVI.c
+37|XVI.c|é vedada a acumulação remunerada de cargos públicos, exceto»a de dois cargos ou empregos privativos de profissionais de [[saúde]]|XVI.a,XVI.b,XVI.c
 37|§4|Os atos de improbidade administrativa importarão a [[suspensão dos direitos políticos]], a perda da função pública
 37|§6|As pessoas jurídicas de direito público»responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o [[direito de regresso]] contra o responsável
 38|I|Ao servidor público da administração direta, autárquica e fundacional, no exercício de mandato eletivo»tratando-se de mandato eletivo federal, estadual ou distrital, ficará [[afastado]] de seu cargo, emprego ou função

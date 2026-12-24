@@ -644,7 +644,7 @@
    "k": "cf-6-caput-moradia",
    "a": "Direitos sociais",
    "tipo": "lacuna",
-   "texto": "São direitos sociais a educação, a saúde, a alimentação, o trabalho, a {{c1::moradia}}, o transporte, o lazer…",
+   "texto": "São direitos sociais a educação, a saúde, a alimentação, o trabalho, a {{c1::moradia}}, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados…",
    "extra": "CF, art. 6º"
   },
   {
@@ -1260,21 +1260,21 @@
    "k": "cf-37-xvi-a-dois-cargos-de-professor",
    "a": "Administração pública",
    "tipo": "lacuna",
-   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários… a de {{c1::dois cargos de professor}}.",
+   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários… a de {{c1::dois cargos de professor}}; a de um cargo de professor com outro de qualquer natureza; a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas.",
    "extra": "CF, art. 37, XVI, a"
   },
   {
    "k": "cf-37-xvi-b-qualquer-natureza",
    "a": "Administração pública",
    "tipo": "lacuna",
-   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários… a de um cargo de professor com outro de {{c1::qualquer natureza}}.",
+   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários… a de dois cargos de professor; a de um cargo de professor com outro de {{c1::qualquer natureza}}; a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas.",
    "extra": "CF, art. 37, XVI, b"
   },
   {
    "k": "cf-37-xvi-c-saude",
    "a": "Administração pública",
    "tipo": "lacuna",
-   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto… a de dois cargos ou empregos privativos de profissionais de {{c1::saúde}}…",
+   "texto": "É vedada a acumulação remunerada de cargos públicos, exceto… a de dois cargos de professor; a de um cargo de professor com outro de qualquer natureza; a de dois cargos ou empregos privativos de profissionais de {{c1::saúde}}.",
    "extra": "CF, art. 37, XVI, c"
   },
   {
