@@ -29,6 +29,9 @@
   });
   const carregarPraticar = sobDemanda(() => import("../lib/pratica/Praticar.svelte"));
   const carregarTrilha = sobDemanda(() => import("../lib/pratica/Trilha.svelte"));
+  // com a página já aberta, as outras abas vêm antes do toque; se não vierem, o toque tenta de novo
+  const adianta = setTimeout(() => { void import("../lib/pratica/Praticar.svelte").catch(() => {}); void import("../lib/pratica/Trilha.svelte").catch(() => {}); }, 1200);
+  onDestroy(() => clearTimeout(adianta));
 
   type Aba = "ler" | "praticar" | "trilha" | "cartoes";
   const ABAS: { id: Aba; rotulo: string }[] = [
