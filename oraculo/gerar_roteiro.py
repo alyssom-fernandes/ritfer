@@ -27,6 +27,17 @@ def tem_novo_na_frente(col) -> bool:
     return bool(fila.cards) and fila.cards[0].queue == 0
 
 
+def afastar_virada(caminho: Path, respostas: int) -> None:
+    """O dia do Anki não pode virar no meio do roteiro: o cartão em aprendizado iria para o dia seguinte, e a
+    resposta seria recusada ("not at top of queue"). Cada resposta avança até 20 s; perto da virada, ela muda de hora."""
+    col = abrir(caminho)
+    falta = col.sched.day_cutoff - time.time()
+    if falta < respostas * 20 + 1800:
+        col.set_config("rollover", (time.localtime().tm_hour + 12) % 24)
+        print(f"o dia do Anki viraria em {falta / 60:.0f} min: na cópia, ele vira 12 horas depois")
+    col.close()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("saida", type=Path)
@@ -50,6 +61,7 @@ def main() -> None:
     # dela. Assim as linhas que o preparo grava com a hora real (o "esquecer"
     # grava uma linha manual no revlog) são iguais nos dois lados.
     base = nova_copia(args.saida / "base")
+    afastar_virada(base, args.respostas)
     col = abrir(base)
     preparo = {"fsrs": args.fsrs, "esquecer": [], "novos_extra_hoje": args.novos}
     if args.novos:
