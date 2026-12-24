@@ -46,6 +46,10 @@ ver("até 8 s", all(b - a <= 8 * T for a, b in p), True)
 ver("em quadros", all((b - a) % 320 == 0 for a, b in p[:-1]), True)
 ver("o corte cai na pausa", [5 <= p[0][1] / T <= 5.4, 10.9 <= p[1][1] / T <= 11.3], [True, True])
 ver("a curta fica inteira", partes(som((7, 1))), [(0, 7 * T)])
+# duas frases com quase 1 s entre elas: o reconhecedor perdia a primeira
+x = som((0.4, 0), (1.2, 1), (0.9, 0), (1.5, 1), (0.6, 0))
+ver("a pausa comprida parte no meio", [(round(a / T, 1), round(b / T, 1)) for a, b in partes(x)], [(0.0, 2.0), (2.0, 4.6)])
+ver("a pausa curta não parte", len(partes(som((1.2, 1), (0.4, 0), (1.5, 1)))), 1)
 
 for r in ruins:
     print("RUIM", r)

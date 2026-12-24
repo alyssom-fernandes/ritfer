@@ -249,8 +249,13 @@ def conferir_ja(a, taxa, le):
     """O que se ouviu, fonema por fonema, e quanto difere da leitura pedida (de 0 a 1)."""
     from kana_sons import diferenca, fonemas
     from ouvir_ja import fones
-    ouviu = fones(a, taxa)
-    return diferenca(fonemas(le), ouviu), " ".join(ouviu)
+    ouviu, pedido = fones(a, taxa), fonemas(le)
+    # a palavra solta acaba num corte seco da garganta, e a sílaba sozinha se diz comprida: nada disso é erro
+    while ouviu and ouviu[-1] == "cl":
+        ouviu.pop()
+    while len(pedido) <= 2 and len(ouviu) > 1 and ouviu[-1] == ouviu[-2]:
+        ouviu.pop()
+    return diferenca(pedido, ouviu), " ".join(ouviu)
 
 
 def limite_ja(le):
@@ -517,16 +522,18 @@ def main():
             lingua = x.get("l") or lingua_da_voz(x["voz"])
             base, melhor = float(x.get("v", 1.0)), None
             # quem sorteia já sai diferente a cada vez; os outros mudam com a velocidade
-            fatores = [1.0] * tentativas if x["voz"].startswith(("pocket:", "irodori:")) else FATORES[:tentativas]
-            jeitos = [(x["voz"], f) for f in fatores] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
+            # o som solto, que o aluno imita, ganha o dobro de sorteios
             le = (x.get("le") or leitura(x["t"])) if lingua == "ja" else None
+            vezes = tentativas * 2 if le and len(le.replace(" ", "")) <= 4 else tentativas
+            fatores = [1.0] * vezes if x["voz"].startswith(("pocket:", "irodori:")) else FATORES[:tentativas]
+            jeitos = [(x["voz"], f) for f in fatores] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
             dito = x["t"] if lingua == "ja" else x.get("le") or x["t"]
             limite = limite_ja(le) if lingua == "ja" else 0.12
             for tentativa, (voz, fator) in enumerate(jeitos):
                 t = time.time()
                 if voz.startswith("irodori:") and tentativa and melhor:
                     # primeiro só as palavras que saíram trocadas; na última vez, a frase toda em kana
-                    dito = com_kana(x["t"], le, melhor[1] if tentativa < tentativas - 1 else None)
+                    dito = com_kana(x["t"], le, melhor[1] if tentativa < vezes - 1 else None)
                 a, taxa = sintetizar(voz, dito, base * fator, le=le, vez=tentativa)
                 a = aparar(np.asarray(a, dtype=np.float32), taxa)
                 seg_voz += time.time() - t

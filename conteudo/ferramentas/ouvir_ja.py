@@ -42,9 +42,23 @@ def em16k(a, taxa):
     return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
 
+def pausas(x, taxa=16000, minima=0.5):
+    """O meio de cada silêncio de `minima` segundos ou mais entre duas falas, em quadros de 20 ms."""
+    q = taxa // 50
+    e = np.sqrt(np.square(x[:len(x) // q * q].astype(np.float64)).reshape(-1, q).mean(1)) if len(x) >= q else np.zeros(0)
+    fala = np.flatnonzero(e > 0.02 * e.max()) if len(e) and e.max() > 0 else []
+    return [int(a + b + 1) // 2 * q for a, b in zip(fala[:-1], fala[1:]) if b - a - 1 >= minima * 50]
+
+
 def partes(x, taxa=16000, minimo=4.0, maximo=8.0):
     """O áudio partido nas pausas, em pedaços de até `maximo` segundos: (início, fim), sempre em quadros de 20 ms.
-    Medido em 24/12: até 7,5 s o reconhecedor ouve bem; numa fala de 15 s ele perdia a metade da frente."""
+    Medido em 24/12: até 7,5 s o reconhecedor ouve bem; numa fala de 15 s ele perdia a metade da frente. E, com uma pausa
+    de quase 1 s entre duas frases, não escrevia a primeira: toda pausa comprida também parte."""
+    cortes = [0, *pausas(x, taxa), len(x)]
+    return [(de + i, de + f) for de, ate in zip(cortes[:-1], cortes[1:]) for i, f in _curtas(x[de:ate], taxa, minimo, maximo)]
+
+
+def _curtas(x, taxa, minimo, maximo):
     q, saida, i = taxa // 50, [], 0
     while len(x) - i > maximo * taxa:
         de, ate = i + int(minimo * taxa), i + int(maximo * taxa)
