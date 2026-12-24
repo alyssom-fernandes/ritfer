@@ -231,7 +231,12 @@
     .pousa { animation: pousa 220ms cubic-bezier(0.2, 0.8, 0.25, 1); }
     @keyframes pousa { from { transform: translateY(-6px) scale(0.985); opacity: 0.4; } }
   }
-  @media (max-width: 22.5em) { .licao { padding: 20px 42px 20px 18px; } .licao h4 { font-size: min(1.75rem, 8.75vw); } .partes { gap: 8px 13px; } .partes li { font-size: 0.875rem; } .fita { gap: 3px; } .fita .peca { width: 7px; height: 10px; } }
+  :global(:root[data-apertada]) .licao { padding: 20px 42px 20px 18px; }
+  :global(:root[data-apertada]) .licao h4 { font-size: min(1.75rem, 8.75vw); }
+  :global(:root[data-apertada]) .partes { gap: 8px 13px; }
+  :global(:root[data-apertada]) .partes li { font-size: 0.875rem; }
+  :global(:root[data-apertada]) .fita { gap: 3px; }
+  :global(:root[data-apertada]) .fita .peca { width: 7px; height: 10px; }
 
   /* no computador: o caminho à esquerda e, ao lado, o que a capacidade escolhida tem dentro */
   @media (min-width: 68.75em) {

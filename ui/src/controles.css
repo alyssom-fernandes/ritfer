@@ -5,7 +5,7 @@
    Licença: GNU AGPL-3.0-or-later */
 
 /* página: uma coluna no celular; no computador, a mesma coluna mais larga */
-.v-pagina { max-width: var(--coluna); margin: 0 auto; padding: 14px 22px 32px; }
+.v-pagina { max-width: var(--coluna); margin: 0 auto; padding: 14px var(--beira) 32px; }
 .v-pagina > h1, .v-titulo { margin: 6px 0 16px; font-size: min(1.9375rem, 9.69vw); line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; text-wrap: balance; overflow-wrap: anywhere; }
 .v-pagina h2, .v-h2 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
 .v-pagina h2.solto { margin-top: 34px; margin-bottom: 8px; }
@@ -40,7 +40,10 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-linhas { list-style: none; margin: 0 0 26px; padding: 0; }
 .v-linhas > li > button, .v-linha { width: 100%; min-height: 62px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
 .v-linhas > li > button > span:first-of-type { flex: 1; min-width: 0; font-weight: 620; overflow-wrap: anywhere; }
-.v-linhas em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+/* a linha que leva a outra coisa (Importar, Cartão com imagem), na página e na folha */
+.v-linha.acao { justify-content: space-between; font-weight: 640; }
+.v-linha.acao .icone { flex: none; color: var(--grafite); }
+.v-linhas em, .v-linha.acao em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
 .v-linhas small { font-size: 0.875rem; color: var(--grafite); text-align: right; }
 .v-linhas .icone { color: var(--grafite); }
 .v-linhas .v-marca .icone { color: inherit; }
@@ -63,7 +66,8 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-seg button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font: inherit; font-weight: 620; line-height: 1.2; cursor: pointer; }
 .v-seg :is([aria-checked="true"], [aria-selected="true"]) { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
 /* a 320 px, "Automático, Reduzido, Completo" passava 6 px da tela */
-@media (max-width: 22.5em) { .v-seg { font-size: min(0.9375rem, 4.4vw); } .v-seg button { padding-inline: 3px; } }
+:root[data-apertada] .v-seg { font-size: min(0.9375rem, 4.4vw); }
+:root[data-apertada] .v-seg button { padding-inline: 3px; }
 
 /* chave: a peça vazada anda e enche */
 .v-op { width: 100%; min-height: 62px; padding: 11px 0; display: flex; align-items: center; gap: 18px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
@@ -227,7 +231,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-ex .cartao .v-frase { --maior: min(2.625rem, 13.13vw); font-size: min(clamp(1.5rem, calc(var(--maior) + 0.1875rem - var(--n, 60) * var(--cede, 0.01312rem)), var(--maior)), max(1.5rem, calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
 /* com as peças para montar no mesmo cartão, a frase cede espaço a elas */
 .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { --maior: min(1.9375rem, 9.69vw); --cede: 0.0125rem; }
-@media (max-width: 22.5em) { .v-ex .cartao .v-frase { --maior: min(2.125rem, 10.63vw); } }
+:root[data-apertada] .v-ex .cartao .v-frase { --maior: min(2.125rem, 10.63vw); }
 @media (max-height: 38.75em) { .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { font-size: 1.25rem; line-height: 1.2; } }
 /* tela baixa: se as peças passam da tela, o botão fica preso embaixo, sempre ao alcance */
 @media (max-height: 38.75em) and (max-width: 44.99em) {

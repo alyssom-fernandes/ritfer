@@ -50,6 +50,15 @@ function examina(toque) {
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
     if (!rola && (q.right > document.documentElement.clientWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
   }
+  // página larga sem ninguém à vista para culpar: some-se com um de cada vez, e quem a faz caber é o culpado
+  if (/^página larga/.test(o[0] ?? "") && !o.some((x) => x.startsWith("fora da tela"))) {
+    const D = document.documentElement; let quem = null;
+    for (let e = M, n = 0; e && n < 20; n++) {
+      const f = [...e.children].find((x) => { const d = x.style.display; x.style.display = "none"; const cabe = D.scrollWidth <= D.clientWidth + 1; x.style.display = d; return cabe; });
+      if (f) quem = f; e = f;
+    }
+    if (quem) o.push(`quem alarga: <${quem.tagName.toLowerCase()}> ${String(quem.className.baseVal ?? quem.className).slice(0, 24)} "${(quem.textContent ?? "").trim().slice(0, 24)}"`);
+  }
   // texto por cima de texto: linhas de dois blocos diferentes que se cruzam (o que é preso à tela passa por cima de propósito)
   {
     const bloco = (e) => { while (e && /^(inline|contents)$/.test(getComputedStyle(e).display)) e = e.parentElement; return e; };

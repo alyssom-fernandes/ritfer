@@ -154,5 +154,9 @@
   @media (hover: hover) { .exemplo:hover { background: var(--superficie-2); } }
   @media (min-width: 68.75em) { .fala { font-size: 2.5rem; row-gap: 8px; } .vao { min-height: 66px; } .vao i { height: 60px; padding-bottom: 12px; } .vao i:has(.corte) { padding-bottom: 6px; place-items: end center; } }
   @media (max-width: 25.9375em) { .fala { font-size: min(1.6875rem, 8.44vw); } .partes button { padding-inline: 6px; font-size: min(2rem, 10vw); } .longa button { font-size: 1.375rem; } }
-  @media (max-width: 22.5em) { .fala { font-size: 1.375rem; row-gap: 2px; } .vao { min-height: 44px; margin-inline: -4px; } .vao i { height: 40px; } .partes button { padding-inline: 4px; font-size: min(1.6875rem, 8.44vw); min-height: 68px; } .longa button { font-size: 1.25rem; min-height: 48px; } }
+  :global(:root[data-apertada]) .fala { font-size: 1.375rem; row-gap: 2px; }
+  :global(:root[data-apertada]) .vao { min-height: 44px; margin-inline: -4px; }
+  :global(:root[data-apertada]) .vao i { height: 40px; }
+  :global(:root[data-apertada]) .partes button { padding-inline: 4px; font-size: min(1.6875rem, 8.44vw); min-height: 68px; }
+  :global(:root[data-apertada]) .longa button { font-size: 1.25rem; min-height: 48px; }
 </style>

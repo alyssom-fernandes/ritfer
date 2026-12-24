@@ -70,7 +70,7 @@
   @media (max-width: 44.9375em) {
     .rodape { display: contents; }
     .extra { display: flex; flex-wrap: wrap; gap: 8px; }
-    .retorno .acoes { order: 0; position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
+    .retorno .acoes { order: 0; position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--beira)); padding: 12px var(--beira) calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
     .acoes .principal { width: 100%; }
     .acoes kbd { display: none; }
   }

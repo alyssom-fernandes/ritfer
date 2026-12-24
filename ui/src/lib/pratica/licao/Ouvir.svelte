@@ -107,6 +107,6 @@
   @media (min-width: 68.75em) { .conversa { gap: 4px; } li button { font-size: 1.5rem; } }
   li span { font-size: 0.96875rem; line-height: 1.38; color: var(--grafite); }
   @media (hover: hover) { li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--grifo); } }
-  @media (max-width: 22.5em) { li button { font-size: 1.125rem; } }
+  :global(:root[data-apertada]) li button { font-size: 1.125rem; }
   @media (prefers-reduced-motion: reduce) { .conversa li { transition: none; } }
 </style>

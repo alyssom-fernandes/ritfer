@@ -174,7 +174,8 @@ jobs:
 
   iphone:
     needs: nucleo
-    runs-on: macos-15
+    # Intel de propósito: as máquinas arm64 do macOS faltaram três vezes seguidas em 23/12/2026 e o trabalho nem começava
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

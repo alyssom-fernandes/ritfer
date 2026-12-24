@@ -249,7 +249,7 @@
   .qual::placeholder { color: var(--grafite); opacity: 1; }
   .v-erro { margin: 0; }
   /* o botão fica no polegar, com a lista rolando por trás */
-  .pe { position: sticky; bottom: 0; z-index: 2; margin: auto -22px 0; padding: 10px 22px calc(10px + env(safe-area-inset-bottom)); background: var(--papel); }
+  .pe { position: sticky; bottom: 0; z-index: 2; margin: auto calc(-1 * var(--beira)) 0; padding: 10px var(--beira) calc(10px + env(safe-area-inset-bottom)); background: var(--papel); }
   .vindo { min-height: 62px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; font-size: 0.9375rem; color: var(--grafite); }
   .vindo progress { grid-column: 1 / -1; width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--superficie-2); }
   .vindo progress::-webkit-progress-bar { background: var(--superficie-2); }

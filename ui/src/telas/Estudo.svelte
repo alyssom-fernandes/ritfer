@@ -1300,7 +1300,7 @@
   .info dt { color: var(--grafite); }
   .info dd { margin: 0; text-align: right; font-weight: 620; }
   .bandeiras { display: flex; justify-content: space-between; padding: 8px 0 4px; }
-  @media (max-width: 22.5em) { .bandeiras { margin-inline: -16px; } }
+  :global(:root[data-apertada]) .bandeiras { margin-inline: -16px; }
   .bandeiras button { min-width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
   .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 min(0.875rem, 5vw)/1 inherit; font-style: normal; }
   .bandeiras [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }

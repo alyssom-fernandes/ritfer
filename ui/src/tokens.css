@@ -9,7 +9,8 @@
 
 /* a largura da coluna no celular e no tablet; no computador, cada tela tem o próprio arranjo */
 /* a coluna das telas de leitura; no computador, a margem de toda página: o título, as abas e a tabela começam na mesma linha */
-:root { --coluna: 480px; --margem: clamp(32px, 3.2vw, 60px); }
+/* --beira: a margem de cada lado no celular; o que vai de ponta a ponta desconta a mesma */
+:root { --coluna: 480px; --margem: clamp(32px, 3.2vw, 60px); --beira: 22px; }
 @media (min-width: 45em) { :root { --coluna: 620px; } }
 
 :root {

@@ -139,8 +139,8 @@
     <section class="esq">
       <header>
         <h2 tabindex="-1" bind:this={titulo}>{quando.fase === "passou" ? "Passou" : quando.fase === "hoje" ? "É hoje" : quando.dias === 1 ? "Amanhã" : `${num(quando.dias)} dias`}</h2>
-        <p>{quando.fase === "passou" ? `A prova foi ${noDia(marcada.data)}` : quando.fase === "hoje" ? "Boa prova" : `Prova ${noDia(marcada.data)}`}</p>
-        <div class="elos">{#if quando.fase !== "passou"}<button class="v-elo" onclick={abrirData}>Mudar a data</button>{/if}<button class="v-elo" onclick={tirarData}>{quando.fase === "passou" ? "Tirar a data" : "Tirar"}</button></div>
+        <div class="qual"><p>{quando.fase === "passou" ? `A prova foi ${noDia(marcada.data)}` : quando.fase === "hoje" ? "Boa prova" : `Prova ${noDia(marcada.data)}`}</p>
+        <div class="elos">{#if quando.fase !== "passou"}<button class="v-elo" onclick={abrirData}>Mudar a data</button>{/if}<button class="v-elo" onclick={tirarData}>{quando.fase === "passou" ? "Tirar a data" : "Tirar"}</button></div></div>
       </header>
       {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
       {#if contas && dias.length}<Faixa {dias} data={marcada.data} />{/if}
@@ -224,7 +224,7 @@
   .esq { min-width: 0; display: grid; gap: 26px; align-content: start; }
   header h2 { margin: 0; font-size: clamp(min(3.125rem, 15.63vw), 15vw, 4rem); line-height: 0.98; font-weight: 760; font-stretch: 112%; letter-spacing: -0.035em; outline: 0; }
   header p { margin: 10px 0 0; font-size: 1.125rem; line-height: 1.35; font-weight: 560; }
-  .elos { display: flex; gap: 22px; margin-top: 2px; }
+  .elos { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 2px; }
   .acoes { display: grid; gap: 8px; }
   .acoes .v-grande { margin: 0; }
   .feito { margin: 0; font-size: 1.125rem; font-weight: 640; }
@@ -292,10 +292,12 @@
     .cartao label { font-size: 3.125rem; }
     .prova { grid-template-columns: minmax(0, 1fr) clamp(300px, 25vw, 460px); gap: 0 clamp(40px, 5vw, 110px); align-items: start; }
     .esq { gap: 34px; }
-    header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 0 26px; }
-    header h2 { grid-row: 1 / 3; font-size: clamp(4.5rem, 6.4vw, 7.75rem); }
-    header p { margin: 0; align-self: end; }
-    .elos { align-self: start; margin-bottom: 6px; }
+    /* a data fica ao lado do número; com a letra do aparelho grande, desce para baixo dele */
+    header { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 26px; }
+    .qual { flex: 1 1 12.5rem; min-width: 0; }
+    header h2 { flex: none; max-width: 100%; font-size: clamp(4.5rem, 6.4vw, 7.75rem); }
+    header p { margin: 0; }
+    .elos { margin-bottom: 6px; }
     .dir { padding-top: 6px; }
     .assuntos { grid-column: 1 / -1; margin-top: 52px; }
     .assuntos li { min-height: 46px; padding-inline: 10px; }

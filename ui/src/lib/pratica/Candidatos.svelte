@@ -103,7 +103,7 @@
   .topo { display: grid; gap: 6px; justify-items: start; }
   .v-linhas .frase { font-size: 1rem; color: var(--tinta); }
   b { font-weight: 740; }
-  .lote { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
+  .lote { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--beira)); padding: 12px var(--beira) calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
   .tres { display: grid; grid-template-columns: repeat(3, 1fr); }
   .tres .v-quieto { padding: 0 4px; }
   @media (min-width: 45em) { .tres { max-width: 360px; } }

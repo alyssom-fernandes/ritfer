@@ -153,7 +153,7 @@
   .conversa { flex: 1; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
   .conversa li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
   .conversa .meu { align-self: flex-end; justify-items: end; }
-  .fixo { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 14px 22px calc(4px + env(safe-area-inset-bottom)); display: grid; gap: 8px; background: var(--papel); }
+  .fixo { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(-1 * var(--beira)); padding: 14px var(--beira) calc(4px + env(safe-area-inset-bottom)); display: grid; gap: 8px; background: var(--papel); }
   .correcao { display: grid; gap: 6px; padding: 12px 16px 13px; border-left: 0; border-radius: 15px; background: var(--superficie); text-align: left; }
   .correcao p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--grafite); }
   .correcao .diga { font-size: 1.125rem; line-height: 1.35; }

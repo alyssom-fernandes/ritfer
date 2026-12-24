@@ -43,7 +43,7 @@
 </ul>
 
 <style>
-  .prontas { list-style: none; display: flex; gap: 14px; margin: 0 -22px; padding: 10px 22px 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 22px; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .prontas { list-style: none; display: flex; gap: 14px; margin: 0 calc(-1 * var(--beira)); padding: 10px var(--beira) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 22px; overscroll-behavior-x: contain; scrollbar-width: none; }
   .prontas::-webkit-scrollbar { display: none; }
   li { flex: 0 0 164px; scroll-snap-align: start; }
   button { width: 100%; display: grid; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }

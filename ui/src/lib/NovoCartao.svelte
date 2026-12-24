@@ -499,7 +499,9 @@
   .abas { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: var(--superficie-2); }
   .abas button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 0.96875rem; font-weight: 640; white-space: nowrap; cursor: pointer; }
   .abas [aria-selected="true"] { background: var(--folha); color: var(--tinta); font-weight: 700; }
-  @media (max-width: 23em) { .abas button { padding: 0 8px; font-size: 0.90625rem; } .acima { padding: 0 12px; font-size: 0.9375rem; } .texto { width: 44px; margin-left: -6px; } }
+  :global(:root[data-apertada]) .abas button { padding: 0 8px; font-size: 0.90625rem; }
+  :global(:root[data-apertada]) .acima { padding: 0 12px; font-size: 0.9375rem; }
+  :global(:root[data-apertada]) .texto { width: 44px; margin-left: -6px; }
   .so { padding: 20px 22px; }
   .um, .lote { flex: 1; min-height: 0; }
   .um[hidden], .lote[hidden] { display: none; }
@@ -507,7 +509,7 @@
   .um { overflow: auto; overscroll-behavior: contain; }
   .lote { display: flex; flex-direction: column; }
 
-  .formas { display: flex; gap: 6px; margin: 0 -22px 14px; padding: 0 22px; overflow-x: auto; scrollbar-width: none; }
+  .formas { display: flex; gap: 6px; margin: 0 calc(-1 * var(--beira)) 14px; padding: 0 var(--beira); overflow-x: auto; scrollbar-width: none; }
   .formas::-webkit-scrollbar { display: none; }
   .formas > :is(button, label) { flex: none; min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font-size: 0.9375rem; font-weight: 640; cursor: pointer; }
   .formas > [aria-pressed="true"], .formas > .ligado { background: var(--marca); color: var(--marca-tinta); }

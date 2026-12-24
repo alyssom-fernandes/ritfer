@@ -5,6 +5,9 @@
 // E um {@const x = estado} acompanha o estado: num clique que faz "estado = null" e depois lê "x.algo", x já é
 // nulo, e o botão não faz nada (o "Excluir o tipo" dos Ajustes, 23/12/2026). Conserto: ler antes de limpar.
 // E letra em px não acompanha a letra maior escolhida no aparelho (eram 666 medidas, 23/12/2026): use rem.
+// E o que vai de ponta a ponta desconta a margem da página pela variável dela: escrito à mão (-22px), passava 8 px da
+// tela onde a margem encolhe (Diálogos e Situações com a letra a 130%, 23/12/2026).
+// E a @media de tela estreita não vê a letra maior do iPhone, que só muda a raiz: use :root[data-apertada].
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
@@ -41,6 +44,11 @@ export function tituloSemTeto(s) {
 }
 const prova4 = tituloSemTeto("h1 { font-size: 2rem; }\nh2 { font-size: min(2rem, 10vw) }\nh3 { --maior: clamp(1.9rem, 9vw, 3rem) }\n@media (min-width: 60em) { h1 { font-size: 3rem } }\np { font-size: 1.5rem }");
 if (prova4.map((x) => x[0]).join() !== "1,3") { console.log("FALHOU o próprio detector:", JSON.stringify(prova4)); process.exit(1); }
+/** margem da página escrita à mão, e tela estreita medida só pela @media: [linha, conserto] */
+export const larguraNaMao = (s) => [[/\b(?:janela|innerWidth)\s*[<>]=?\s*1\d{3}\b/g, "a moldura do app mede em letras: use new MediaQuery(\"(min-width: Nem)\")"], [/margin[a-z-]*:[^;{}]*-22px/g, "use calc(-1 * var(--beira))"], [/@media \(max-width: 2[23](?:\.5)?em\)/g, "o iPhone não passa a letra à @media: use :root[data-apertada]"]]
+  .flatMap(([re, x]) => [...s.matchAll(re)].map((m) => [s.slice(0, m.index).split("\n").length, x]));
+const prova5 = larguraNaMao(".a { margin: 0 -22px; }\n.b { margin: 0 calc(-1 * var(--beira)); }\n@media (max-width: 22.5em) { .c { gap: 0 } }\n@media (max-height: 38.75em), (max-width: 22.5em) { .d { gap: 0 } }\nconst larga = $derived(janela >= 1100);\nconst x = innerWidth - 24;");
+if (prova5.map((x) => x[0]).sort().join() !== "1,3,5") { console.log("FALHOU o próprio detector:", JSON.stringify(prova5)); process.exit(1); }
 const prova3 = letraEmPx("a { font-size: 14px; }\nb { font: 600 1rem/1 x; font-size: max(1rem, 16px); }\nc { --maior: 30px }");
 if (prova3.map((x) => x[0]).join() !== "1,3") { console.log("FALHOU o próprio detector:", JSON.stringify(prova3)); process.exit(1); }
 const prova2 = lidosDepoisDeLimpar('{@const q = pergunta}\n<b onclick={() => { pergunta = null; q.fazer(); }}></b>\n<b onclick={() => { const { fazer } = q; pergunta = null; fazer(); }}>{q.botao}</b>');
@@ -55,6 +63,7 @@ for (const f of readdirSync(raiz, { recursive: true }).map(String).filter((f) =>
   const s = readFileSync(join(raiz, f), "utf8"), estilo = f.endsWith(".css") ? 0 : s.lastIndexOf("<style");
   if (estilo >= 0) for (const [linha, qual] of letraEmPx(s.slice(estilo))) ruins.push(`${f.replaceAll("\\", "/")}:${s.slice(0, estilo).split("\n").length + linha - 1} ${qual}: letra em px não acompanha a do aparelho, use rem`);
   if (estilo >= 0) for (const [linha, qual] of tituloSemTeto(s.slice(estilo))) ruins.push(`${f.replaceAll("\\", "/")}:${s.slice(0, estilo).split("\n").length + linha - 1} ${qual}: título sem teto de largura, a palavra não cabe com a letra grande: use min(Nrem, 5N vw)`);
+  for (const [linha, x] of larguraNaMao(s)) ruins.push(`${f.replaceAll("\\", "/")}:${linha} ${x}`);
   if (f.endsWith(".css")) continue;
   for (const [linha, x] of lidosDepoisDeLimpar(s)) ruins.push(`${f.replaceAll("\\", "/")}:${linha} lê ${x} depois de limpar o estado dele: guarde antes o que vai usar`);
   for (const [linha, qual] of tabelasEscondidas(s)) ruins.push(`${f.replaceAll("\\", "/")}:${linha} <${qual}> com .so-leitor: ponha a classe numa <div> em volta`);

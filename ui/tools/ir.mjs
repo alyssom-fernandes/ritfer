@@ -1,6 +1,7 @@
 // Ir de uma área a outra pelo caminho de quem usa. Desde a navegação de três áreas (Hoje, Matérias, Progresso),
 // a língua é uma matéria: no computador ela está na lateral; no celular, em Matérias, na lista. E o baralho de
 // primeiro nível também é uma matéria: as ações dele ficam no botão de opções da página dela.
+import { LETRA, MOTOR } from "./motor.mjs";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const MATERIAS = "[data-tela=baralhos]:visible";
 
@@ -51,7 +52,9 @@ export async function folhaDoBaralho(p, nome, dentroDe) {
 }
 
 // ---- os cartões: no computador (1100 px ou mais), uma tabela com o escolhido ao lado; abaixo disso, uma lista
-export const naMesa = (p) => p.viewportSize().width >= 1100;
+// a largura conta em letras: com a do aparelho a 150%, o Chromium mostra o arranjo estreito numa janela de 1280 px
+// (o em das @media cresce junto); no WebKit só a raiz da página muda, e as @media ficam como estavam
+export const naMesa = (p) => p.viewportSize().width / (MOTOR === "webkit" ? 1 : LETRA) >= 1100;
 export const LINHA = ":is(.achado, .fila)";
 export const MARCADA = ":is(.achado[aria-pressed=true], .fila[aria-selected=true])";
 export const SALVAR = "[form=form-editar]";

@@ -5,6 +5,7 @@
 <script lang="ts">
   import { lingua } from "../lib/lingua/atual.svelte";
   import { onMount, tick, untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import Plano from "../lib/Plano.svelte";
   import { avisaNovosDemais, minutosDe, type PlanoDeAtrasados } from "../lib/conta";
   import { desfazerPlanoSozinho, gravarPlanoDeAtrasados, quantoHoje, type Hoje } from "../lib/hoje";
@@ -268,10 +269,9 @@
   let primeiroCartao = $state.raw<Cartao | null>(null);
   let assunto = $state("");
   /** quanto a janela passa de um notebook: o cartão cresce junto, e a letra dele também */
-  let janela = $state(typeof innerWidth === "number" ? innerWidth : 0);
+  const ENORME = new MediaQuery("(min-width: 137.5em)"), GRANDE = new MediaQuery("(min-width: 112.5em)");
   /** a tela larga, em que o cartão fica ao lado do dia e mostra a tecla que vira */
-  let largo = $state(false);
-  $effect(() => { const m = matchMedia("(min-width: 60em)"), ver = () => (largo = m.matches); ver(); m.addEventListener("change", ver); return () => m.removeEventListener("change", ver); });
+  const LARGA = new MediaQuery("(min-width: 60em)"), largo = $derived(LARGA.current);
   let vez = 0;
   async function verPrimeiro() {
     const minha = ++vez, m = daVez, p = m && parteDe(m);
@@ -435,7 +435,7 @@
   }
 </script>
 
-<svelte:window onkeydown={tecla} bind:innerWidth={janela} />
+<svelte:window onkeydown={tecla} />
 
 {#if erro}
   <div class="inteira" role="alert">
@@ -520,7 +520,7 @@
       {#if dia?.botao}
         <div class="mesa">
           <div class="torto cartao-que-voa">
-            {#if primeiroCartao}<PalcoCartao cartao={primeiroCartao} revelado={false} cheio soFrente teto={largo ? (janela >= 2200 ? 76 : janela >= 1800 ? 62 : 54) : 38} rodape={largo ? 52 : 26} pe={assunto} />
+            {#if primeiroCartao}<PalcoCartao cartao={primeiroCartao} revelado={false} cheio soFrente teto={largo ? (ENORME.current ? 76 : GRANDE.current ? 62 : 54) : 38} rodape={largo ? 52 : 26} pe={assunto} />
             {:else}<div class="liso"><p>{conta?.plano ? "Os atrasados, um pouco por dia" : !daVez && finais.length ? "Tudo mais uma vez, sem mudar datas" : ""}</p></div>{/if}
           </div>
           <button class="tocar" tabindex="-1" aria-hidden="true" disabled={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}></button>

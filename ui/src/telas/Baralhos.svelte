@@ -17,6 +17,7 @@
   import Importar from "../lib/Importar.svelte";
   import { imersao } from "../lib/imersao.svelte";
   import { onMount, tick, untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import EditarNota from "../lib/EditarNota.svelte";
   import EscolherBaralho from "../lib/EscolherBaralho.svelte";
   import Icone from "../lib/Icone.svelte";
@@ -61,8 +62,9 @@
   let baralhos = $state<Baralho[]>([]);
   const atual = $derived(materias.achar(materia));
   // ---- no computador, os cartões da matéria (e os da busca) ficam numa tabela, com o escolhido ao lado
-  let janela = $state(typeof innerWidth === "number" ? innerWidth : 0);
-  const larga = $derived(janela >= 1100);
+  // a mesma medida da moldura do app, em letras: com a letra do aparelho maior, as duas trocam de arranjo juntas
+  const TABELA = new MediaQuery("(min-width: 68.75em)"), COM_RESPOSTA = new MediaQuery("(min-width: 106.25em)");
+  const larga = $derived(TABELA.current);
   /** o assunto escolhido na lateral */
   const assunto = $derived(atual && recorte.assunto ? assuntosDe(atual).find((x) => x.b.id === recorte.assunto)?.b ?? null : null);
   const escopo = $derived.by(() => (assunto ? `did:${idsDe(assunto).join(",")}` : atual?.partes.length ? buscaDaMateria(atual) : ""));
@@ -641,7 +643,7 @@
   const comErros = $derived(!!busca?.itens.some((i) => Number(i.lapsos) > 0));
   const COLUNAS = $derived([
     { id: "p", nome: "Pergunta", coluna: "frente" as Coluna, largura: "minmax(0, 1.25fr)" },
-    ...(janela >= 1700 ? [{ id: "r", nome: "Resposta", coluna: "verso" as Coluna, largura: "minmax(0, 1fr)" }] : []),
+    ...(COM_RESPOSTA.current ? [{ id: "r", nome: "Resposta", coluna: "verso" as Coluna, largura: "minmax(0, 1fr)" }] : []),
     ...(temAssunto ? [{ id: "a", nome: "Assunto", coluna: "baralho" as Coluna, largura: "clamp(130px, 19%, 220px)" }] : []),
     { id: "v", nome: "Volta", coluna: "vencimento" as Coluna, largura: "104px" },
     // sem nenhum erro na matéria, a coluna seria só espaço em branco
@@ -850,7 +852,7 @@
   function abrirOpcoes(b: Baralho) { opcoes = b; aberto = null; scrollTo(0, 0); }
 </script>
 
-<svelte:window onkeydown={tecla} bind:innerWidth={janela} />
+<svelte:window onkeydown={tecla} />
 
 {#if consultando}
   <Consultar baralho={consultando.nome} dids={consultando.dids} onsair={() => (consultando = null)} />
@@ -1237,7 +1239,7 @@
   .arvore li { display: flex; align-items: center; border-bottom: 1px solid var(--linha); }
   /* os assuntos, em fita: passam da borda da tela e rolam. (relative: o texto só para leitor de tela é absoluto e,
      sem isto, escaparia do recorte e alargaria a página) */
-  .fita { position: relative; display: flex; gap: 8px; margin: 0 -22px 14px; padding: 2px 22px; overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
+  .fita { position: relative; display: flex; gap: 8px; margin: 0 calc(-1 * var(--beira)) 14px; padding: 2px var(--beira); overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
   .fita::-webkit-scrollbar { display: none; }
   .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   .fita em { font-style: normal; font-weight: 560; color: var(--grafite); font-variant-numeric: tabular-nums; }
@@ -1261,10 +1263,7 @@
   .vazio-hoje i:first-child { display: none; }
   @media (hover: hover) { .baralho:hover { background: var(--ritmo-suave); } }
   .pe { display: grid; }
-  .pe :global(.acao) { justify-content: space-between; font-weight: 640; }
   .pe .v-contorno { margin-bottom: 8px; }
-  .pe :global(.acao em) { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
-  .pe :global(.acao .icone) { flex: none; color: var(--grafite); }
   .carregando { height: 40vh; }
   .intro-folha + .v-grande { margin-bottom: 8px; }
   .intro-folha { margin: 0 0 16px; color: var(--grafite); font-size: 1rem; }

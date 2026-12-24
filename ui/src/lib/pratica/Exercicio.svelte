@@ -114,7 +114,7 @@
   .cab .volta { justify-self: start; white-space: nowrap; }
   .cab .som { justify-self: end; }
   h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 0.9375rem; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
-  .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
+  .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px var(--beira) 0; }
   .pecas { flex: 0 1 auto; min-width: 0; display: flex; gap: 7px; }
   .pecas .peca { flex: 0 1 11px; min-width: 0; }
   .muitas { flex: 1; gap: 4px; }
@@ -123,15 +123,19 @@
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
   .n { margin-left: auto; padding-left: 8px; font-size: 0.875rem; color: var(--grafite); white-space: nowrap; }
-  .sem-som { margin: 12px 22px 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 1rem; line-height: 1.4; }
+  .sem-som { margin: 12px var(--beira) 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 1rem; line-height: 1.4; }
   .sem-som p { margin: 0; }
   .sem-som div { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  .corpo-ex { flex: 1; padding: 26px 22px 0; }
+  .corpo-ex { flex: 1; padding: 26px var(--beira) 0; }
   .coluna-ex { display: grid; gap: 22px; align-content: start; min-width: 0; }
   /* a mesa e o fim da rodada ocupam a tela inteira */
   .coluna-ex:has(> :global(:is(.mesa, .fim):only-child)) { align-content: stretch; grid-template-rows: 1fr; }
-  .corpo-ex:has(> :global(.mesa)) { padding: 14px 22px 0; }
-  @media (max-width: 22.5em) { .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-inline: 14px; } .trilho { padding-inline: 14px; } .sem-som { margin-inline: 14px; } }
+  .corpo-ex:has(> :global(.mesa)) { padding: 14px var(--beira) 0; }
+  :global(:root[data-apertada]) .v-ex { --beira: 14px; }
+  /* com a letra do aparelho bem maior, o título fica com a linha: voltar vira só o ícone, com o nome para o leitor de tela */
+  :global(:root[data-letra-grande]) .cab { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+  :global(:root[data-letra-grande]) .volta > span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(:root[data-letra-grande]) h1 > span { min-width: 0; }
   /* tela baixa (celular pequeno, ou com a barra do navegador): o andamento sobe para a linha do alto, no lugar do título */
   @media (max-height: 38.75em) and (max-width: 44.99em) {
     .v-ex:has(> .trilho) { position: relative; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }

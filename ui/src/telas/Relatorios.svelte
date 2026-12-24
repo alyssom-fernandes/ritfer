@@ -630,7 +630,8 @@
   .linha-grafico svg { display: block; width: 100%; height: 90px; border-bottom: 1px solid var(--linha-forte); }
   figcaption { margin-top: 8px; font-size: 0.90625rem; color: var(--grafite); }
   .marcos { list-style: none; margin: 0; padding: 0; }
-  .marcos li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 0.96875rem; }
+  .marcos li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 0.96875rem; }
+  .marcos span { flex: 1 1 9rem; min-width: 0; }
   .marcos time { flex: none; font-size: 0.875rem; color: var(--grafite); }
   @media (min-width: 68.75em) {
     .secoes:has(> .larga[open]) { max-width: none; }
