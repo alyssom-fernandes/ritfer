@@ -133,7 +133,8 @@ try {
     const problemas = [];
     if (ex !== "sons" || l !== "ja") { for (const y of await medir(w < 720)) if (!y.startsWith("altura")) problemas.push("lista: " + y); await p.locator(".v-linhas button").first().click(); await p.waitForTimeout(400); }
     for (let i = 0; i < 20; i++) {
-      await p.waitForFunction(() => window.falas.length > 0, null, { timeout: 3000 });
+      // a fala e o par mudam em momentos diferentes: só vale responder com a tela já no par da fala
+      await p.waitForFunction(() => { const d = window.falas.at(-1)?.split("|")[1]; return !!d && [...document.querySelectorAll(".v-ops > button")].some((x) => (x.querySelector(".tl") ?? x).textContent.trim() === d); }, null, { timeout: 5000 });
       const dita = (await p.evaluate(() => window.falas.splice(0).at(-1))).split("|")[1];
       const ops = await p.locator(".v-ops > button").evaluateAll((b) => b.map((x) => (x.querySelector(".tl") ?? x).textContent.trim()));
       const k = ops.indexOf(dita), alvo = i % 5 === 0 ? 1 - k : k;
