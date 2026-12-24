@@ -54,6 +54,7 @@ for (const [w, h] of LARGURAS) {
   }), [L === "en" ? "ritfer-pratica" : `ritfer-pratica-${L}`, loja, chave]);
   const licao = async () => { const x = await doBanco("kv", "licao"); return x?.licao ? x : x?.valor ?? null; };
   const clicar = async (l) => { await espera(360); if (celular) await l.tap(); else await l.click(); };
+  const licaoDaTela = async () => { await p.waitForSelector(".inteira"); const t = await p.locator(".inteira").innerText(); return /lição/i.test(t) ? "" : `o Hoje mostra "${t.slice(0, 60)}"`; };
   const grande = () => p.locator(".v-ex .pe .v-grande:visible").last();
   /** o que não cabe: a página larga, o botão fora da tela, a mesa que rola */
   const medir = (rola) => p.evaluate((rola) => {
@@ -236,6 +237,25 @@ for (const [w, h] of LARGURAS) {
       for (const x of await medir()) ruim.push(`${som ? "com" : "sem"} som: ${x}`);
     }
     return ruim.join(" | ");
+  });
+  await item("só a língua, sem cartões: o Hoje abre a lição, e nada pisca no caminho", async () => {
+    await abrir(); await trilha();
+    // a coleção de quem ainda não criou nada
+    await p.route("**/ritfer", async (r) => {
+      if (r.request().postDataJSON?.()?.m !== "resumo") return r.continue();
+      const x = await r.fetch(), j = await x.json(), alvo = "cartoes" in j ? j : (j.ok ?? j.resumo ?? j); alvo.cartoes = 0; await r.fulfill({ response: x, json: j });
+    });
+    await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible");
+    await clicar(p.locator("[data-tela=inicio]:visible").first());
+    const nome = await licaoDaTela(); if (nome) return nome;
+    await espera(1800); if (FOTOS) await p.screenshot({ path: join(FOTOS, `hoje-so-lingua-${w}.png`) });
+    for (const x of await medir(true)) return x;
+    await p.evaluate(() => { const v = (window.__visto = []); (function olha() { const f = document.querySelector(".faixa"), s = f && getComputedStyle(f); if (f && s.display !== "none" && s.visibility === "visible") v.push(f.innerText.replace(/\s+/g, " ")); if (!document.querySelector(".v-ex .cartao")) requestAnimationFrame(olha); })(); });
+    if (celular) await clicar(p.locator(".comecar")); else await p.keyboard.press("Enter");
+    await p.waitForSelector(".v-ex .cartao"); const visto = await p.evaluate(() => window.__visto);
+    if (visto.length) return `antes da lição, ${visto.length} quadros com "${visto[0]}"`;
+    // fechada a lição, a volta é ao Hoje, que diz onde ela parou
+    await clicar(p.locator(".v-ex .volta")); await p.waitForSelector(".da-licao"); return "";
   });
   await item("escolher outra capacidade põe o cartão no lugar dela", async () => {
     await abrir(); await trilha();

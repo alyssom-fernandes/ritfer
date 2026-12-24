@@ -205,6 +205,8 @@
       // quem não estuda língua nenhuma não recebe exercício de língua
       const [l, r, d] = await Promise.all([licaoDeAgora().catch(() => null), lingua.escolhida ? recomendacaoAgora(!temChaveIa()) : null, destaquesVencidos()]);
       licao = l;
+      // a lição abre no toque: o código dela já vem enquanto a tela está parada
+      if (l) setTimeout(() => void import("../lib/pratica/Praticar.svelte").catch(() => {}), 1500);
       recomendada = r ? { ex: r.c.ex, titulo: r.c.titulo, min: r.c.min, motivo: r.motivo } : null;
       destaquesHoje = d.length;
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
@@ -473,6 +475,25 @@
 
 <svelte:window onkeydown={tecla} />
 
+{#snippet ritmo()}
+  <div class="ritmo">
+    <div class="semana-linha">
+      <ul class="semana" aria-label="Sua semana">
+        {#each semana as d (d.dia)}
+          <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
+            <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span><span class="qual">{d.nome}</span><span class="so-leitor">{rotuloDia[d.estado]}</span>
+          </li>
+        {/each}
+      </ul>
+      {#if mostrarSeq && seq && seq.dias > 0}
+        <p class="seguidos"><b><Chama acesa={seq.hojeFeito} />{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}{seq.hojeFeito ? "" : ", hoje ainda sem estudo"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+      {/if}
+    </div>
+    <!-- o que pede algo hoje (a sequência à espera) ou a meta da semana, que as peças não dizem -->
+    <p class="semana-diz">{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
+  </div>
+{/snippet}
+
 {#if erro}
   <div class="inteira" role="alert">
     <h1 tabindex="-1">Não deu para abrir os seus cartões.</h1>
@@ -484,6 +505,23 @@
     <div class="pe">
       <button class="grande" onclick={tentarDeNovo} disabled={tentando}>{tentando ? "Tentando…" : "Tentar de novo"}</button>
       {#if onbackups}<button class="quieto" onclick={onbackups}>Restaurar um backup</button>{:else}<button class="quieto" onclick={ondados}>Abrir Ajustes</button>{/if}
+    </div>
+  </div>
+{:else if resumo && resumo.cartoes === 0 && lingua.escolhida && !pronta}
+  <!-- ainda não se sabe qual é a lição: nada que depois troque de lugar -->
+{:else if resumo && resumo.cartoes === 0 && lingua.escolhida && (licao || !praticaLida) && onpraticar}
+  <!-- só a língua, sem cartões: a sessão de hoje é a lição -->
+  <div class="inteira">
+    {#if diasSemana}{@render ritmo()}{/if}
+    <div class="em-branco da-licao">
+      <h1 tabindex="-1">{licao?.capacidade.titulo ?? "Sua lição"}</h1>
+      <p>Lição de {lingua.nome}. {licao?.passo ? `Você parou no ${licao.passo} de ${licao.total}` : `Cerca de ${licao?.minutos ?? 5} min`}</p>
+    </div>
+    <div class="pe">
+      <button class="grande comecar" onclick={() => onpraticar("pronta")}>{licao?.passo ? "Continuar a lição" : "Começar a lição"} <kbd>Enter</kbd></button>
+      {#if onler}<button class="quieto" onclick={onler}>Ler um texto</button>{/if}
+      {#if onnovo}<button class="quieto" onclick={onnovo}>Criar cartão</button>{/if}
+      <button class="quieto" onclick={ondados}>Importar ou sincronizar</button>
     </div>
   </div>
 {:else if resumo && resumo.cartoes === 0}
@@ -532,22 +570,7 @@
 
       <!-- a semana e, na mesma linha, os dias seguidos. Com a sequência em zero, nada aparece (a quebra
            não se destaca); o recorde, as folgas e o total ficam em Progresso. No celular, só as peças -->
-      <div class="ritmo">
-        <div class="semana-linha">
-          <ul class="semana" aria-label="Sua semana">
-            {#each semana as d (d.dia)}
-              <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
-                <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span><span class="qual">{d.nome}</span><span class="so-leitor">{rotuloDia[d.estado]}</span>
-              </li>
-            {/each}
-          </ul>
-          {#if mostrarSeq && seq && seq.dias > 0}
-            <p class="seguidos"><b><Chama acesa={seq.hojeFeito} />{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}{seq.hojeFeito ? "" : ", hoje ainda sem estudo"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
-          {/if}
-        </div>
-        <!-- o que pede algo hoje (a sequência à espera) ou a meta da semana, que as peças não dizem -->
-        <p class="semana-diz">{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
-      </div>
+      {@render ritmo()}
 
       <!-- no celular, o que a tela tem a dizer vem depois da linha do tempo e da semana -->
       {#if !largo}<div class="recados">{@render recados()}</div>{/if}
@@ -750,6 +773,10 @@
   .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 1.75px solid var(--campo); border-radius: 16px; overflow: hidden; }
   .em-branco::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-1.4deg); }
   .em-branco + .pe { margin-top: 18px; }
+  .da-licao { border: 0; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .da-licao::after { inset: 0; width: auto; background: var(--dobra); transform: none; clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
+  .inteira .da-licao p { color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
+  .inteira .ritmo { align-self: flex-start; margin: 0 0 22px; }
   .inteira h1 { font-size: min(2.1875rem, 10.94vw); line-height: 1.05; }
   .inteira p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }

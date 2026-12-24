@@ -7,7 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { onDestroy, untrack } from "svelte";
   import Ler from "./Ler.svelte";
   import Baralhos from "./Baralhos.svelte";
   import Abas from "../lib/Abas.svelte";
@@ -82,7 +82,13 @@
     aba = a;
     try { localStorage.setItem(chave(), a); } catch { /* vale só agora */ }
   }
+  /** indo direto a um exercício, o título e as abas não piscam antes dele. Se ele não abrir logo, voltam: a pessoa precisa de uma saída */
+  let abrindo = $state(!!pedidoFora), prazo: ReturnType<typeof setTimeout> | undefined;
+  function vaiAbrir() { abrindo = true; clearTimeout(prazo); prazo = setTimeout(() => (abrindo = false), 900); }
+  if (pedidoFora) vaiAbrir();
+  onDestroy(() => clearTimeout(prazo));
   function abrirExercicio(ex: string, arg?: string) {
+    vaiAbrir();
     pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "trilha" };
     escolher("praticar");
   }
@@ -95,7 +101,7 @@
   </div>
 {/snippet}
 
-<div class="ingles">
+<div class="ingles" class:abrindo={abrindo && aba === "praticar" && (pacote === "vendo" || pacote === "aqui")}>
   <header class="faixa">
     <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}{#if nivel && !escolhendo}{" "}<span>{nivel}</span>{/if}</h1>
     {#if !escolhendo && pacote !== "nenhum"}<Abas abas={ABAS} {aba} rotulo={lingua.titulo} prefixo="aba-ingles" painel="painel-ingles" onescolher={(a) => { textoDoLer = null; escolher(a); }} />{/if}
@@ -127,6 +133,8 @@
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */
   :global(.app.imersivo) .faixa { display: none; }
+  .abrindo > * { visibility: hidden; }
+  :global(.app.imersivo) .abrindo > * { visibility: visible; }
   .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {
