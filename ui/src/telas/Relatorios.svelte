@@ -564,7 +564,9 @@
     </div>
   {:else if !r.total_revisoes && !feitos.n && !estante.length && soHoje}
     <!-- nada feito ainda: em vez de seções vazias, o que faz o progresso começar -->
-    <div class="v-vazio"><i></i>
+    <div class="v-vazio estreia">
+      <!-- a semana que vai se encher, a partir de hoje: as mesmas peças da semana do Hoje -->
+      <div class="sete" aria-hidden="true">{#each [0, 1, 2, 3, 4, 5, 6] as i (i)}<span class:e-hoje={!i}><i></i>{i ? nomesDia.format(dataDoDia(i)).replace(".", "") : "hoje"}</span>{/each}</div>
       <h1 class="v-pergunta" tabindex="-1">Seu progresso começa {!fraseHoje && lingua.escolhida ? "na primeira lição" : "no primeiro cartão"}</h1>
       {#if fraseHoje}<p class="v-apoio">{fraseHoje}</p>
         {#if onestudar}<button class="v-grande" onclick={onestudar}>Começar</button>{/if}
@@ -653,6 +655,14 @@
 {/if}
 
 <style>
+  .estreia { padding-top: 5vh; }
+  .sete { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 20px); width: 100%; margin-bottom: 36px; font-size: 0.8125rem; text-align: center; color: var(--grafite); }
+  .sete i { position: relative; display: block; overflow: hidden; aspect-ratio: 5 / 7; margin-bottom: 8px; border: 1.75px solid var(--campo); border-radius: clamp(7px, 1.1vw, 16px); }
+  .sete i::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 11%; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
+  .sete .e-hoje { font-weight: 680; color: var(--tinta); }
+  .sete .e-hoje i { border-width: 2.5px; border-color: var(--marca); }
+  .sete .e-hoje i::after { width: 2.5px; background: var(--marca); }
+  @media (min-width: 60em) { .estreia.v-vazio { max-width: 76rem; padding-top: 12px; } .estreia > .v-pergunta { font-size: 2.6875rem; } .sete { font-size: 0.9375rem; } .sete i { margin-bottom: 12px; } }
   .progresso header { max-width: none; }
   .progresso header h1 { margin: 0; font-size: clamp(min(2.375rem, 11.88vw), 11.4vw, 2.875rem); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
   .quanto { white-space: nowrap; }

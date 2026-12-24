@@ -1366,7 +1366,7 @@
   .sugestoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 460px)); gap: 8px 56px; align-items: start; }
   .mesa .vazio .v-grande { width: auto; padding: 0 26px; }
   .mesa .primeiro { min-height: 300px; padding: 44px 72px 36px 44px; }
-  .mesa .primeiro strong { max-width: 14ch; font-size: 2.5rem; }
+  .mesa .primeiro strong { max-width: 14ch; font-size: min(2.5rem, 12.5vw); }
   .mesa .primeiro .v-grande { display: inline-flex; }
   .mesa .primeiro .v-quieto { width: auto; margin: 0 0 0 10px; }
   .barra.nada :is(.v-busca, .quantos) { display: none; }

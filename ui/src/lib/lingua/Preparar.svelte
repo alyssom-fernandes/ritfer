@@ -133,7 +133,7 @@
   .vem .v-destaque strong { font-size: min(2.5rem, 11.5vw); font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; }
   .vem .v-destaque strong:lang(ja) { font-size: min(2.25rem, 9vw); letter-spacing: 0; }
   .vem .v-destaque span { font-size: 1.125rem; opacity: 0.86; }
-  .vem h2 { font-size: 1.625rem; text-wrap: balance; }
+  .vem h2 { font-size: min(1.625rem, 8.1vw); text-wrap: balance; }
   .vem li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding: 13px 0; }
   .vem li strong { font-weight: 680; }
   .vem li span { color: var(--grafite); }
