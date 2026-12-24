@@ -529,6 +529,14 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.setViewportSize({ width: w, height: h });
     return ruins.length ? `partidas em ${ruins.join("; ")}` : "";
   });
+  await item("o cartão que veio voando não entra de novo", async () => {
+    await abrir(); await p.emulateMedia({ reducedMotion: "no-preference" }); await espera(300);
+    await p.evaluate(() => { window.__sobe = 0; addEventListener("animationstart", (e) => { if (/sobe/.test(e.animationName)) window.__sobe++; }, true); });
+    await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(1200);
+    if (await p.evaluate(() => window.__sobe)) return "o primeiro cartão entrou duas vezes";
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(900);
+    return (await p.evaluate(() => window.__sobe)) ? "" : "o segundo não subiu do monte: o teste não mede nada";
+  });
   await item("movimento: Completo vale com o sistema pedindo menos; Reduzido não tem atraso", async () => {
     await abrir(() => localStorage.setItem("ritfer:movimento", "completo"));
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);

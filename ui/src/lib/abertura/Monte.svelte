@@ -17,7 +17,7 @@
     <div class="folha atras" style:--n={Math.min(atras.length, 3) - i} aria-hidden="true"><span class="pe">{n}</span></div>
   {:else}<div class="folha atras" style:--n={1} aria-hidden="true"></div>{/each}
   {#key rotulo}
-    <button class="folha frente" class:virado aria-label={virado ? "Ver a pergunta" : "Ver a resposta"} onclick={() => (virado = !virado)} in:fly={{ y: 46, duration: 300, easing: quintOut }}>
+    <button class="folha frente cartao-que-voa" class:virado aria-label={virado ? "Ver a pergunta" : "Ver a resposta"} onclick={() => (virado = !virado)} in:fly={{ y: 46, duration: 300, easing: quintOut }}>
       {#if virado}<strong>{cartao.verso}</strong><span class="pe">Volta quando você estiver para esquecer.</span>
       {:else}{#if cartao.capa}<img src={cartao.capa} alt={cartao.frente} />{:else}<strong lang={cartao.tag}>{cartao.frente}</strong>{/if}<span class="pe">{rotulo}</span>{/if}
     </button>

@@ -396,10 +396,10 @@
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }, mais: { materia?: string; parte?: number; virado?: boolean; volta?: "prova" } = {}) {
     aoEstudo({ nome: "estudo", meta, baralho, origem, antes, tempo, ...mais });
   }
-  /** Do Hoje, o cartão que já está na mesa voa até o lugar dele no estudo (lib/voo.ts). */
+  /** Do Hoje e da primeira abertura, o cartão que já está na mesa voa até o lugar dele no estudo (lib/voo.ts). */
   function aoEstudo(nova: Tela) {
     const ir = () => { mostrar(nova); versao++; };
-    if (tela.nome === "inicio" && document.querySelector(".cartao-que-voa")) comVoo(ir, () => !!document.querySelector(".estudo .cartao")); else ir();
+    if ((tela.nome === "inicio" || tela.nome === "boas-vindas") && document.querySelector(".cartao-que-voa")) comVoo(ir, () => !!document.querySelector(".estudo .cartao")); else ir();
   }
   /** Um baralho, dentro da matéria dele. */
   function estudarParte(m: Materia, p: Parte, virado = false) {

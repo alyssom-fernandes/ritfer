@@ -15,7 +15,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { dur, fly, fade } from "../lib/movimento.svelte";
-  import { cubicInOut } from "svelte/easing";
+  import { quadOut } from "svelte/easing";
   import Fecho from "../lib/Fecho.svelte";
   import Monte from "../lib/Monte.svelte";
   import { materias, nomeDoBaralho } from "../lib/materias.svelte";
@@ -387,7 +387,8 @@
   /** o cartão respondido sai do monte pela esquerda; o próximo sobe por baixo dele */
   function sai(_no: Element) {
     if (voltando) return { duration: dur(160), css: (t: number) => `opacity: ${t}` };
-    return { duration: dur(380), easing: cubicInOut, css: (t: number, u: number) =>
+    // parte na hora: com começo lento, o cartão ficava uns 100 ms parado depois do toque
+    return { duration: dur(340), easing: quadOut, css: (t: number, u: number) =>
       `z-index: 3; transform: translate3d(${-u * 86}%, ${u * 10}px, 0) rotate(${-u * 9}deg); opacity: ${Math.min(1, t * 3)}` };
   }
 
@@ -1233,7 +1234,8 @@
     /* do alto do monte até a frente */
     @keyframes sobe { from { transform: translate3d(0, 14px, 0) scale(0.975); opacity: 0.35; } }
     @keyframes volta { from { transform: translate3d(-86%, 10px, 0) rotate(-9deg); opacity: 0; } 40% { opacity: 1; } }
-    :global(.voando) .cartao { animation: none; }
+    /* o primeiro veio voando (lib/voo.ts) e já está no lugar: tirar a classe do voo não pode fazê-lo entrar de novo */
+    .cartao.cartao-que-voa:not(.volta) { animation: none; }
   }
 
   :global(.app.foco) { overflow-x: clip; }

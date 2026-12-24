@@ -25,7 +25,7 @@
     /** `recibo`: veio um backup do Anki, e a tela seguinte diz o que chegou */
     onimportou: (destino?: "dados", recibo?: boolean) => void;
     /** a língua já está no aparelho, ou a matéria (a própria e a pronta) já existe na coleção */
-    onpronta: (x: { lingua?: IdLingua; materia?: number; pronta?: number }) => void;
+    onpronta: (x: { lingua?: IdLingua; materia?: number; pronta?: number }) => void | Promise<void>;
   } = $props();
   // só no celular o arquivo com a mídia pesa
   const noCelular = emPwa && matchMedia("(pointer: coarse)").matches;
@@ -117,10 +117,12 @@
       const materia = escolhas.includes("outra") ? (await navegador.criarBaralho(nome.trim())).id : undefined;
       if (primeira) lingua.trocar(primeira);
       void (async () => { for (const l of ls) await baixar(l, ["base", "frases"]).catch(() => {}); })();
-      onpronta({ lingua: primeira, materia, pronta });
+      await onpronta({ lingua: primeira, materia, pronta });
     } catch (e) {
       if (!meu.signal.aborted && !(e instanceof ErroPacote && e.motivo === "parou")) erro = e instanceof Error ? e.message : String(e);
-    } finally { ocupado = ""; andar = null; parar = null; }
+      // só quando não deu: dando certo, esta tela sai do jeito que está, sem o botão voltar por uns quadros
+      ocupado = ""; andar = null;
+    } finally { parar = null; }
   }
 
   let seletor: HTMLInputElement;
@@ -204,7 +206,7 @@
       {#if !podeImportar}<p class="v-apoio">Funciona no app instalado ou no navegador (PWA).</p>{/if}
       <div class="pe">
         {#if andar}
-          <div class="vindo"><progress max={andar.total || 1} value={andar.feitos} aria-label="Baixando"></progress><span role="status">{mb(andar.feitos)} de {mb(andar.total)}</span><button type="button" class="v-elo" onclick={() => parar?.abort()}>Parar</button></div>
+          <div class="vindo"><progress max={andar.total || 1} value={andar.feitos} aria-label="Baixando"></progress><span role="status">{andar.total < 1e6 ? tamanho(andar.total) : `${mb(andar.feitos)} de ${mb(andar.total)}`}</span><button type="button" class="v-elo" onclick={() => parar?.abort()}>Parar</button></div>
         {:else}
           <button class="v-grande" type="submit" disabled={travado || !escolhas.length}>{ocupado ? "Preparando…" : erro ? "Tentar de novo" : "Continuar"}{#if !ocupado && escolhas.length}<Icone nome="seta" tamanho={20} />{/if}</button>
           <button class="v-quieto" type="button" onclick={() => criar()} disabled={travado}>Começar do zero</button>
