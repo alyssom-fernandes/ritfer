@@ -5,34 +5,14 @@
   "vozes": "gente:de_de piper:de_DE-thorsten-high piper:de_DE-karlsson-low piper:de_DE-kerstin-low piper:de_DE-ramona-low"
  },
  {
-  "lingua": "de",
-  "nome": "de kikiri",
-  "vozes": "kikiri:victoria kikiri:martin kikiri:kerstin"
- },
- {
-  "lingua": "de",
-  "nome": "de pocket a",
-  "vozes": "pocket:german_24l#juergen pocket:german_24l#estelle pocket:german_24l#anna pocket:german_24l#vera pocket:german_24l#mary"
- },
- {
-  "lingua": "de",
-  "nome": "de pocket b",
-  "vozes": "pocket:german_24l#eponine pocket:german_24l#jane pocket:german_24l#fantine pocket:german_24l#eve pocket:german_24l#azelma"
- },
- {
-  "lingua": "de",
-  "nome": "de pocket c",
-  "vozes": "pocket:german_24l#caro_davy pocket:german_24l#george pocket:german_24l#paul pocket:german_24l#michael pocket:german_24l#charles"
- },
- {
-  "lingua": "de",
-  "nome": "de pocket d",
-  "vozes": "pocket:german_24l#peter_yearsley pocket:german_24l#stuart_bell pocket:german_24l#marius pocket:german_24l#javert pocket:german_24l#alba"
- },
- {
   "lingua": "fr",
   "nome": "fr piper",
   "vozes": "gente:fr_fr ff_siwis piper:fr_FR-tom-medium piper:fr_FR-upmc-medium#0 piper:fr_FR-upmc-medium#1"
+ },
+ {
+  "lingua": "de",
+  "nome": "de kikiri",
+  "vozes": "kikiri:victoria kikiri:martin kikiri:kerstin"
  },
  {
   "lingua": "fr",
@@ -40,9 +20,19 @@
   "vozes": "pocket:french_24l#estelle pocket:french_24l#anna pocket:french_24l#vera pocket:french_24l#mary pocket:french_24l#juergen"
  },
  {
+  "lingua": "de",
+  "nome": "de pocket a",
+  "vozes": "pocket:german_24l#juergen pocket:german_24l#estelle pocket:german_24l#anna pocket:german_24l#vera pocket:german_24l#mary"
+ },
+ {
   "lingua": "fr",
   "nome": "fr pocket b",
   "vozes": "pocket:french_24l#eponine pocket:french_24l#jane pocket:french_24l#fantine pocket:french_24l#eve pocket:french_24l#azelma"
+ },
+ {
+  "lingua": "de",
+  "nome": "de pocket b",
+  "vozes": "pocket:german_24l#eponine pocket:german_24l#jane pocket:german_24l#fantine pocket:german_24l#eve pocket:german_24l#azelma"
  },
  {
   "lingua": "fr",
@@ -50,8 +40,18 @@
   "vozes": "pocket:french_24l#caro_davy pocket:french_24l#george pocket:french_24l#paul pocket:french_24l#michael pocket:french_24l#charles"
  },
  {
+  "lingua": "de",
+  "nome": "de pocket c",
+  "vozes": "pocket:german_24l#caro_davy pocket:german_24l#george pocket:german_24l#paul pocket:german_24l#michael pocket:german_24l#charles"
+ },
+ {
   "lingua": "fr",
   "nome": "fr pocket d",
   "vozes": "pocket:french_24l#peter_yearsley pocket:french_24l#stuart_bell pocket:french_24l#marius pocket:french_24l#javert pocket:french_24l#alba"
+ },
+ {
+  "lingua": "de",
+  "nome": "de pocket d",
+  "vozes": "pocket:german_24l#peter_yearsley pocket:german_24l#stuart_bell pocket:german_24l#marius pocket:german_24l#javert pocket:german_24l#alba"
  }
 ]

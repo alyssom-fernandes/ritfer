@@ -34,6 +34,8 @@ jobs:
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
       RITFER_WHISPER: large-v3-turbo
       PYTHONUTF8: "1"
+      # o torch.hub pergunta à API do GitHub de quem é o repositório; sem a chave da execução, o limite por endereço acaba
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
