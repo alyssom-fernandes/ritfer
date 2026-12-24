@@ -195,7 +195,9 @@
     // com `teto` é a amostra do Hoje, que não rola: com a letra do aparelho no máximo, ela ainda cabe inteira
     const min = Math.round(20 * (teto ? Math.min(escala, 1) : escala)), max = Math.round((teto || (largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
     // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
+    const hifen = (v: string) => { for (const p of ["hyphens", "-webkit-hyphens"]) corpo.style.setProperty(p, v); };
     corpo.style.overflowWrap = "normal";
+    hifen("manual");
     const cabe = (px: number) => {
       corpo.style.fontSize = `${px}px`;
       // contra a largura do cartão, e não a do conteúdo: ele cresce junto com a palavra que não coube
@@ -216,8 +218,13 @@
       if (px >= max * 0.86) break;
     }
     corpo.style.fontStretch = `${melhor.largura}%`;
+    // com a letra do aparelho no dobro, a palavra pode não caber na linha nem no menor tamanho: ela cede até o menor
+    // de sempre, em vez de passar por baixo da dobra (o que sobra na altura rola)
+    for (cabe(melhor.px); melhor.px > 20 && conteudo.scrollWidth > largo + 1; cabe(melhor.px)) melhor.px = Math.max(20, melhor.px - 2);
     // coube com até 1 px de sobra: a quebra fica desligada, senão a última letra (ou o "?") cai sozinha na linha de baixo
-    corpo.style.overflowWrap = cabe(melhor.px) ? "normal" : "";
+    const coube = cabe(melhor.px) || conteudo.scrollWidth <= largo + 1;
+    corpo.style.overflowWrap = coube ? "normal" : "";
+    hifen(coube ? "manual" : "");
   }
   /** A imagem com partes inteira no que o título e o nome deixam livre. Num cartão deitado, a prancha em pé vai para
    *  o lado do texto, na altura toda. Onde ela ainda ficaria miúda, cresce até o dobro com a parte perguntada no

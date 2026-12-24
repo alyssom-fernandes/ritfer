@@ -552,7 +552,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (criados < 1) return "não criou";
     const sobra = await p.locator(".v-fichas button").allInnerTexts();
     if (sobra.length >= fichas.length) return "a palavra criada continua nova";
-    await p.click("button:has-text('Desfazer')"); await p.waitForSelector("text=Os cartões saíram", { timeout: 20000 });
+    await p.click(".v-ex button:has-text('Desfazer')"); await p.waitForSelector("text=Os cartões saíram", { timeout: 20000 });
     return (await total()) === antes ? "" : "o desfazer não tirou todos";
   });
   await item("revisão por tema tem fim", async () => {

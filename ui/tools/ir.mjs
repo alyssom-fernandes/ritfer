@@ -96,3 +96,23 @@ export const capasCortadas = (p) => p.evaluate(() => {
   return partida || e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 ? [no.data.trim()] : [];
   }).join("; ");
 });
+/** Em cada cartão com dobra (os da página e o do estudo, que mora num quadro): a palavra que passa da borda útil, por
+ *  baixo da dobra, e a que se parte no meio. Só escrita latina: no japonês a linha quebra em qualquer sílaba. */
+const DO_CARTAO = (sel) => [...document.querySelectorAll(sel)].flatMap((c) => {
+  const q = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  if (!q.width || !q.height || cs.visibility === "hidden") return [];
+  const borda = Math.min(q.right, document.documentElement.clientWidth) - parseFloat(cs.paddingRight), r = document.createRange(), ruins = [];
+  const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, (n) => (n.parentElement.closest(".so-leitor, .ritfer-io, pre, code, mjx-container, svg, [lang=ja]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+  for (let n; (n = w.nextNode()); ) for (const m of n.data.matchAll(/[A-Za-zÀ-ÿ]+[?!.,;:]?/g)) {
+    r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+    const rs = [...r.getClientRects()].filter((x) => x.width > 0.5);
+    if (rs.some((x) => x.right > borda + 1.5)) ruins.push(`"${m[0]}" passa da borda do cartão`);
+    else if (new Set(rs.map((x) => Math.round(x.top / 4))).size > 1 && m[0].length < 16) ruins.push(`"${m[0]}" partida no cartão`);
+  }
+  return ruins;
+});
+export async function palavrasDoCartao(p) {
+  const o = await p.evaluate(DO_CARTAO, ".amostra, .v-ex .cartao, .vazado, .trilha .licao").catch(() => []);
+  for (const f of p.frames()) if (f !== p.mainFrame()) o.push(...(await f.evaluate(DO_CARTAO, "body.card").catch(() => [])));
+  return [...new Set(o)].slice(0, 4);
+}

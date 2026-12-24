@@ -228,7 +228,7 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* a frase dentro do cartão, no tamanho da do estudo */
 /* --n é o tamanho da frase (Mesa.svelte): "Good morning!" enche o cartão, a comprida cabe inteira */
-.v-ex .cartao .v-frase { --maior: min(2.625rem, 13.13vw); font-size: min(clamp(1.5rem, calc(var(--maior) + 0.1875rem - var(--n, 60) * var(--cede, 0.01312rem)), var(--maior)), max(1.5rem, calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
+.v-ex .cartao .v-frase { --maior: min(2.625rem, 13.13vw); font-size: min(clamp(min(1.5rem, 10vw), calc(var(--maior) + 0.1875rem - var(--n, 60) * var(--cede, 0.01312rem)), var(--maior)), max(min(1.5rem, 10vw), calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
 /* com as peças para montar no mesmo cartão, a frase cede espaço a elas */
 .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { --maior: min(1.9375rem, 9.69vw); --cede: 0.0125rem; }
 :root[data-apertada] .v-ex .cartao .v-frase { --maior: min(2.125rem, 10.63vw); }

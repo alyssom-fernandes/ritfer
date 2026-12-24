@@ -9,7 +9,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { agirNosCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irPara, irParaMaterias, LINHA, naMesa, sairDaBusca } from "./ir.mjs";
+import { agirNosCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irPara, irParaMaterias, LINHA, naMesa, palavrasDoCartao, sairDaBusca } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
 
@@ -259,7 +259,7 @@ async function grupo([w, h], telas) {
         vistas++;
         if (process.env.RITFER_FOTOS && (!SO || nome.includes(SO))) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `${w}-${tema}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) });
         if (SO && !nome.includes(SO)) continue;
-        const r = await p.evaluate(examina, w < 720);
+        const r = [...(await p.evaluate(examina, w < 720)), ...(await palavrasDoCartao(p))];
         if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
       }
     } catch (e) {
@@ -290,7 +290,7 @@ async function exercicios([w, h]) {
       await p.emulateMedia({ colorScheme: tema });
       await p.waitForTimeout(200);
       vistas++;
-      const r = await p.evaluate(examina, w < 720);
+      const r = [...(await p.evaluate(examina, w < 720)), ...(await palavrasDoCartao(p))];
       if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
     }
     await p.emulateMedia({ colorScheme: "dark" });
