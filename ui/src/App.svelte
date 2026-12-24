@@ -738,7 +738,14 @@
 
 <style>
   .soltar { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: var(--veu); pointer-events: none; }
-  .soltar p { margin: 0; padding: 22px 30px; border-radius: 16px; background: var(--superficie); color: var(--tinta); font-size: 1.375rem; font-weight: 720; font-stretch: 104%; }
+  .soltar p { position: relative; overflow: hidden; margin: 0; padding: 46px 84px 46px 36px; border-radius: 18px; rotate: -1.5deg; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); font-size: 1.75rem; line-height: 1.1; font-weight: 720; font-stretch: 108%; letter-spacing: -0.02em; }
+  .soltar p::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 28px) 0, 100% 0, 100% 100%, calc(100% - 14px) 100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .soltar { animation: soltar 140ms ease-out; }
+    .soltar p { animation: sobe-cartao 220ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes soltar { from { opacity: 0; } }
+    @keyframes sobe-cartao { from { transform: translateY(18px) scale(0.96); } }
+  }
   .app { min-height: 100dvh; }
   /* a região viva única: fixa, para não somar altura à página */
   .vivo { position: fixed; top: 0; left: 0; }

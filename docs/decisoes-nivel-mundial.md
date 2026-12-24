@@ -233,8 +233,16 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Exercícios de falar no teclado | Espaço grava e para, Enter segue, à vista no computador | só no mouse | a lição travava no teclado no passo de repetir | 25d4c49 |
 | Hífen com letra grande | só em palavra de 15 letras ou mais, e nunca em título nem menu | em qualquer palavra | saía "Consti-tucional" com lugar para a palavra inteira | faeb2ee |
 | Link dentro de texto | cor do texto com o traço da marca | azul do navegador | o azul não é do app e some no escuro | faeb2ee |
-| Primeira abertura no celular | as línguas em duas colunas, "Matérias prontas" numa linha inteira, e o cartão de exemplo cede altura | lista em fila | a 390×844 "Matérias prontas" e "Outra matéria" ficavam atrás do botão, sem sinal de que a lista seguia | depois de faeb2ee |
-| "Já existe pronta" ao escrever o nome | palavra ampla (direito, história, química) só vale se o resto também combinar | qualquer palavra igual | "Direito Civil" sugeria a Constituição Federal | depois de faeb2ee |
+| Primeira abertura no celular | as línguas em duas colunas, "Matérias prontas" numa linha inteira, e o cartão de exemplo cede altura | lista em fila | a 390×844 "Matérias prontas" e "Outra matéria" ficavam atrás do botão, sem sinal de que a lista seguia | 02470d8 |
+| "Já existe pronta" ao escrever o nome | palavra ampla (direito, história, química) só vale se o resto também combinar | qualquer palavra igual | "Direito Civil" sugeria a Constituição Federal | 02470d8 |
+| Data da prova ainda por marcar, no computador | a linha dos dias aparece vazia, no lugar em que os montes vão cair | só a pergunta, com meia tela vazia | a pessoa vê o que a data vai preencher | 9c37b04 |
+| Nível dos textos no Ler | o nome do nível ("iniciante") fica no filtro, e a linha diz só "A1, 42 palavras" | repetir "A1 (iniciante)" em cada linha | cada fato uma vez por tela; no celular o filtro só tem lugar para a sigla, e o nome fica na linha | 54df24e |
+| Voltar das opções de um baralho | diz para onde leva ("Cartões" ou o nome da matéria) | sempre "Matérias" | na página da língua havia dois "Matérias" que levavam a lugares diferentes | 54df24e |
+| Pergunta do objetivo | espera o Hoje estar na tela | aparecer assim que a tela abre | por um quadro ela ficava sozinha e depois era empurrada | 54df24e |
+| Da primeira abertura para o estudo | o cartão escolhido voa e cresce até o lugar dele | tela vazia e cartão entrando de novo | cinco quadros quase vazios em 25 por segundo | 807db13 |
+| Continuar nos exercícios | o cartão respondido sai pela esquerda e o próximo sobe, como no estudo | troca seca | o mesmo gesto em todo o app; quem sai é uma cópia, então o toque seguinte já vale | depois de 807db13 |
+| Último cartão da sessão | fica na mesa até a conta do fim chegar e sai como os outros | mesa vazia enquanto a conta é feita | com a conta atrasada de propósito eram 33 quadros vazios | depois de 807db13 |
+| Título novo da sequência | um cartão com o título de antes, que vira para o novo | uma linha de texto | é raro, e o pedido dá capricho dobrado a este momento; nesse dia ele toma o lugar da pergunta que volta amanhã | depois de 807db13 |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
 
 ### Testes mudados nesta parte, e por quê

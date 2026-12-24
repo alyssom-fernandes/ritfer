@@ -31,9 +31,9 @@ for (const [w, h] of LARGURAS) {
   let jaRepetiu = 0;
   let ctx, p, erros;
   const espera = (ms) => p.waitForTimeout(ms);
-  async function abrir({ som = true, tema = process.env.RITFER_TEMA } = {}) {
+  async function abrir({ som = true, tema = process.env.RITFER_TEMA, movimento = false } = {}) {
     await ctx?.close();
-    ctx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS && celular ? 2 : 1 }), hasTouch: celular, reducedMotion: "reduce", colorScheme: tema === "escuro" ? "dark" : "light" });
+    ctx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS && celular ? 2 : 1 }), hasTouch: celular, reducedMotion: movimento ? "no-preference" : "reduce", colorScheme: tema === "escuro" ? "dark" : "light" });
     p = await ctx.newPage(); p.setDefaultTimeout(+(process.env.RITFER_ESPERA ?? 15000)); erros = [];
     p.on("pageerror", (e) => erros.push(e.message));
     if (!som) await p.route(/\/audio-[0-9a-f]+\.bin|\.mp3(\?|$)/, (r) => r.abort());
@@ -165,6 +165,22 @@ for (const [w, h] of LARGURAS) {
   const semCartoes = () => p.route("**/ritfer", async (r) => {
     if (r.request().postDataJSON?.()?.m !== "resumo") return r.continue();
     const x = await r.fetch(), j = await x.json(), alvo = "cartoes" in j ? j : (j.ok ?? j.resumo ?? j); alvo.cartoes = 0; await r.fulfill({ response: x, json: j });
+  });
+  await item("o movimento: a pergunta fica parada ao virar, e o respondido sai do monte", async () => {
+    await abrir({ movimento: true }); await trilha(); await comecar();
+    for (let k = 0; k < 8 && passoDe(await licao()).x?.motor !== "montar"; k++) await passo();
+    if (passoDe(await licao()).x?.motor !== "montar") return "não achou uma frase de montar: o teste não mede nada";
+    // olha a cada quadro onde está a frase da frente enquanto o verso cobre, e se a cópia que sai passou e foi embora
+    await p.evaluate(() => { window.__y = []; window.__saiu = 0; const olha = () => {
+      const f = document.querySelector(".mesa:not(.partida) .cartao.virado .frente .v-frase, .mesa:not(.partida) .cartao.virado .frente p"); if (f && getComputedStyle(f).visibility === "visible") window.__y.push(Math.round(f.getBoundingClientRect().y));
+      if (document.querySelector(".mesa.partida")) window.__saiu++; requestAnimationFrame(olha); }; requestAnimationFrame(olha); });
+    const antes = await p.evaluate(() => Math.round(document.querySelector(".cartao .frente .v-frase, .cartao .frente p").getBoundingClientRect().y));
+    // as peças postas aumentam a linha: a medida de antes é a do instante em que vira
+    await p.evaluate(() => { const c = document.querySelector(".mesa .cartao"); new MutationObserver((l) => { for (const m of l) if (m.attributeName === "class" && !window.__antes) window.__antes = window.__ultimo; }).observe(c, { attributes: true });
+      const g = () => { if (!c.classList.contains("virado")) { window.__ultimo = Math.round(c.querySelector(".frente .v-frase, .frente p").getBoundingClientRect().y); requestAnimationFrame(g); } }; g(); });
+    await passo(); await espera(900);
+    const r = await p.evaluate(() => ({ y: window.__y, antes: window.__antes, saiu: window.__saiu, resta: !!document.querySelector(".mesa.partida") })), a = r.antes ?? antes, pior = Math.max(0, ...r.y.map((y) => Math.abs(y - a)));
+    return [!r.y.length && "a frente não foi vista virando: o teste não mede nada", pior > 2 && `a pergunta andou ${pior} px ao virar`, !r.saiu && "o cartão respondido sumiu sem sair", r.resta && "a cópia que sai ficou na tela"].filter(Boolean).join(" | ");
   });
   await item("a lição inteira, do começo ao fim", async () => {
     await abrir(); await trilha();

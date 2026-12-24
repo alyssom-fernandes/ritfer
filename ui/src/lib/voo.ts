@@ -6,15 +6,16 @@
 import { tick } from "svelte";
 import { movimento } from "./movimento.svelte";
 
-interface Voo { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void }
+interface Voo { updateCallbackDone: Promise<void>; ready: Promise<void>; finished: Promise<void>; skipTransition: () => void }
 type ComVoo = Document & { startViewTransition?: (f: () => Promise<void>) => Voo };
 
-/** `pronto`: o cartão já está na tela nova. A tela antiga fica parada até lá, no máximo 260 ms. */
-export function comVoo(trocar: () => void, pronto: () => boolean = () => true): void {
+/** `pronto`: o cartão já está na tela nova. A tela antiga fica parada até lá, no máximo 260 ms.
+ *  `classe`: qual das passagens de tokens.css vale ("voando", ou "despedindo" para o último cartão da sessão). Devolve quando a tela nova está posta. */
+export function comVoo(trocar: () => void, pronto: () => boolean = () => true, classe = "voando"): Promise<unknown> {
   const d = document as ComVoo;
-  if (movimento.reduzido || !d.startViewTransition || document.visibilityState !== "visible") { trocar(); return; }
+  if (movimento.reduzido || !d.startViewTransition || document.visibilityState !== "visible") { trocar(); return Promise.resolve(); }
   const raiz = document.documentElement;
-  raiz.classList.add("voando");
+  raiz.classList.add(classe);
   const v = d.startViewTransition(async () => {
     trocar();
     await tick();
@@ -27,8 +28,9 @@ export function comVoo(trocar: () => void, pronto: () => boolean = () => true): 
   addEventListener("pointerdown", pular, { once: true });
   addEventListener("keydown", pular, { once: true });
   void v.finished.catch(() => {}).finally(() => {
-    raiz.classList.remove("voando");
+    raiz.classList.remove(classe);
     removeEventListener("pointerdown", pular);
     removeEventListener("keydown", pular);
   });
+  return v.updateCallbackDone;
 }

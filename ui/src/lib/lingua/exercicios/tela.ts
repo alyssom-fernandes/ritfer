@@ -28,7 +28,7 @@ export function teclado(e: KeyboardEvent, f: { numero?: (n: number) => void; esp
   const faz = (g?: () => void) => { if (g) { e.preventDefault(); g(); } };
   if (/^[1-9]$/.test(e.key)) { if (!e.repeat) faz(f.numero && (() => f.numero!(Number(e.key) - 1))); }
   else if (e.key === " ") { if (!botao || pe) faz(e.repeat ? undefined : f.espaco); }
-  else if (e.key === "Enter") { if (!botao || pe || parte) faz(e.repeat ? undefined : f.enter); }
+  else if (e.key === "Enter") { if (!botao || pe || parte) faz(e.repeat ? undefined : f.enter && (() => { const segue = document.querySelector<HTMLElement>(".mesa [data-segue]"); if (segue) segue.click(); else f.enter!(); })); }
   else if (e.key === "Backspace") faz(f.apagar);
 }
 

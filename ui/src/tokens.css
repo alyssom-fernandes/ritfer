@@ -433,6 +433,11 @@ button.errada::after { content: "✕"; color: var(--quase-texto); }
 ::view-transition-new(cartao) { mix-blend-mode: normal; animation: none; }
 ::view-transition-old(cartao-texto) { mix-blend-mode: normal; animation: cartao-sai 70ms ease-out both; }
 ::view-transition-new(cartao-texto) { mix-blend-mode: normal; animation: cartao-entra 150ms 70ms ease-out both; }
+/* o último cartão da sessão sai para a esquerda, como os outros, e o fim já está embaixo */
+.despedindo .estudo .cena > .cartao { view-transition-name: ultimo; }
+::view-transition-group(ultimo) { animation: none; z-index: 2; }
+::view-transition-old(ultimo) { mix-blend-mode: normal; animation: ultimo-sai 340ms cubic-bezier(0.5, 1, 0.89, 1) both; }
+@keyframes ultimo-sai { 67% { opacity: 1; } to { transform: translate3d(-86%, 10px, 0) rotate(-9deg); opacity: 0; } }
 @keyframes cartao-sai { to { opacity: 0; } }
 @keyframes cartao-entra { from { opacity: 0; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }

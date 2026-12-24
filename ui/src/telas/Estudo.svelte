@@ -15,6 +15,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import { dur, fly, fade } from "../lib/movimento.svelte";
+  import { comVoo } from "../lib/voo";
   import { quadOut } from "svelte/easing";
   import Fecho from "../lib/Fecho.svelte";
   import Monte from "../lib/Monte.svelte";
@@ -50,6 +51,7 @@
   import { lerDias, nDias, sequenciaDe } from "../lib/dias";
   import { lerHabito } from "../lib/habito";
   import { MARCOS_SEQUENCIA, tituloDe } from "../lib/sequencia";
+  import CartaoTitulo from "../lib/CartaoTitulo.svelte";
   import Chama from "../lib/Chama.svelte";
   import { somRetorno } from "../lib/sons";
   import { atualizarLembrete } from "../lib/lembrete";
@@ -211,16 +213,20 @@
   const seguinte = $derived<ProximoPasso | null>(depois?.passo ?? null);
   let pedido = false;
   $effect(() => {
-    if (!acabou || pedido) return;
+    if (acabou) void verDepois();
+  });
+  async function verDepois() {
+    if (pedido) return;
     pedido = true;
     const nada: DepoisDaqui = { passo: null, maisTarde: 0, feitasHoje: 0, msHoje: 0 };
     if (!proximo) { depois = nada; return; }
-    proximo().then((p) => {
+    try {
+      const p = await proximo();
       if (!vivo) return;
       // outro baralho da mesma matéria: segue sem parar
       if (p.passo?.mesma) p.passo.ir(); else depois = p;
-    }).catch(() => (depois = nada));
-  });
+    } catch { depois = nada; }
+  }
   const noFim = $derived(metaFeita || (acabou && !!depois));
   // ---- o fim: a pausa entre matérias, o dia completo ou só esta sessão
   const forma = $derived<"pausa" | "dia" | "sessao">(seguinte ? "pausa" : acabou && origem !== "plano" && !volta && !aquecer && depois && !depois.maisTarde && depois.feitasHoje > 0 ? "dia" : "sessao");
@@ -262,7 +268,7 @@
   // o fim da sessão que fez o dia contar: "O dia contou: 48 dias seguidos" (e o som de marco nos
   // marcos, se os sons estiverem ligados). Uma sessão a mais no mesmo dia não repete a linha.
   // titulo: o título que o recorde ganhou nesta sessão (Faísca, Chama...), se ganhou
-  let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null; titulo: string | null } | null>(null);
+  let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null; titulo: string | null; antes: string | null } | null>(null);
   let fimDiaPedido = false;
   /** quantos dias seguidos, com o de hoje: na pausa, só quando foi esta sessão que fez o dia contar */
   let sequencia = $state(0);
@@ -288,8 +294,8 @@
       const marco = MARCOS_SEQUENCIA.includes(depois.dias);
       // a volta guardou um dia: ontem, ou um anterior (com descanso no meio)
       const guardou = antes.espera && !depois.espera ? [...antes.estados].find(([, e]) => e === "espera")?.[0] : undefined;
-      const titulo = tituloDe(depois.recorde).atual;
-      fimDia = { dias: depois.dias, marco, volta: guardou === undefined ? null : guardou === d.hoje - 1 ? "ontem" : "antes", titulo: titulo !== tituloDe(antes.recorde).atual ? titulo : null };
+      const titulo = tituloDe(depois.recorde).atual, tinha = tituloDe(antes.recorde).atual;
+      fimDia = { dias: depois.dias, marco, volta: guardou === undefined ? null : guardou === d.hoje - 1 ? "ontem" : "antes", titulo: titulo !== tinha ? titulo : null, antes: tinha };
       if (marco && !somDoEstudo.mudo) somRetorno("marco");
     } catch { /* sem a linha: o resto do fim continua */ }
   }
@@ -711,14 +717,21 @@
       ultimaNota = nota;
       feitos.push("resposta");
       vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
-      batidas = [...batidas, nota];
       guardarResposta(ultimoDia(), donoDaResposta(c), nota);
-      tempos = [...tempos, Math.min(ms, 60_000)];
+      const contar = () => { batidas = [...batidas, nota]; tempos = [...tempos, Math.min(ms, 60_000)]; };
+      let f: Fila;
       try {
-        novoCartao(resposta.proximo ?? await nucleo.fila());
+        f = resposta.proximo ?? await nucleo.fila();
       } catch (e) {
+        contar();
         semProximo = e instanceof Error ? e.message : String(e);
+        return;
       }
+      // o último cartão, ou o que fecha a cota: fica na mesa até o fim estar pronto, e então sai como os outros
+      const fecha = origem === "plano" && !continuar && (tempo ? tempo.antes + msSessao + Math.min(ms, 60_000) >= tempo.meta : meta > 0 && batidas.length + 1 >= meta);
+      if (!f.cartao) await Promise.race([verDepois(), new Promise((ok) => setTimeout(ok, 600))]);
+      const passar = () => { contar(); novoCartao(f); };
+      if ((fecha || !f.cartao) && vivo) await comVoo(passar, undefined, "despedindo"); else passar();
     } finally {
       ocupado = false;
     }
@@ -949,7 +962,7 @@
       </div>
     </section>
   {:else if noFim}
-    <Fecho {forma} titulo={tituloFim} sub={subFim} blocos={blocosFim} amanha={forma === "dia" ? perguntaAmanha : ""}
+    <Fecho {forma} titulo={tituloFim} sub={subFim} blocos={blocosFim} amanha={forma === "dia" && !fimDia?.titulo ? perguntaAmanha : ""}
       amanhaDiz={(voltamAmanha ?? 0) > 1 ? `Amanhã voltam ${voltamAmanha!.toLocaleString("pt-BR")}. Um deles:` : "Volta amanhã"}
       montes={forma === "pausa" ? [{ id: "feita", nome: baralho, n: feitosAqui, feito: true }, ...(seguinte?.outras ?? []).slice(0, 2).map((m) => ({ ...m, feito: false }))] : []}>
       <!-- o placar: cada fato é um número com o rótulo embaixo, como os dias seguidos do Hoje. No dia de
@@ -968,7 +981,7 @@
            O dia salvo pelo estudo de hoje não ganha frase à vista: o número dos seguidos já diz -->
       {#if fimDia?.volta}<p class="so-leitor">{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}</p>{/if}
       {#if fimDia?.titulo}
-        <p class="extra">Novo título: <b>{fimDia.titulo}</b></p>
+        <CartaoTitulo antes={fimDia.antes} novo={fimDia.titulo} />
       {:else if venceu}
         <p class="lembranca">Você esqueceu {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
       {/if}
@@ -1284,8 +1297,6 @@
   .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 1.5625rem; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; white-space: nowrap; }
   /* o foguinho aceso antes dos dias seguidos: o dia contou */
   .placar .com-chama :global(.chama) { width: 0.85em; height: 0.85em; }
-  .extra { margin: 20px 0 0; font-size: 1.0625rem; color: var(--grafite); }
-  .extra b { color: var(--tinta); font-weight: 680; }
   .elos-fim { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 0; }
   .elos-fim .v-elo { font-size: 0.96875rem; }
   .gravacao { margin: 14px 0 0; font-size: 0.875rem; color: var(--grafite); }

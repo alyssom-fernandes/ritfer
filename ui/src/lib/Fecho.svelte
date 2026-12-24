@@ -40,7 +40,7 @@
 
 <section class="fim {forma}" class:poucas={quantas < 12}>
   {#if tiras.length && forma !== "pausa"}
-    <div class="o-dia" role="img" aria-label="{total} {total === 1 ? "cartão respondido" : "cartões respondidos"} hoje" style:--passo="{Math.min(12, 360 / Math.max(1, quantas))}ms">
+    <div class="o-dia" role="img" aria-label="{total} {total === 1 ? "cartão respondido" : "cartões respondidos"} hoje" style:--passo="{Math.min(12, 360 / Math.max(1, quantas))}ms" style:--quantas={quantas}>
       {#each tiras as b, i (b.id)}
         <div class="leva" style:--tom={i % 3} style:flex-grow={b.l.length}>
           {#each b.l as t (t.k)}<i style:--k={t.k} style:--g="{(t.k % 2 ? 1 : -1) * TORTO[t.nota]}deg"></i>{/each}
@@ -78,8 +78,8 @@
   .o-dia { flex: 0 1 38dvh; min-height: 120px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top)); }
   .leva { flex-basis: 0; min-height: 4px; display: flex; flex-direction: column; gap: 2px; }
   .leva i { flex: 1 1 4px; min-height: 1px; background: color-mix(in srgb, var(--peca) calc(100% - var(--tom) * 22%), var(--dobra)); transform: rotate(var(--g)); }
-  .poucas .o-dia { flex-basis: 24dvh; }
-  .poucas .leva i { max-height: 14px; }
+  /* poucas respostas: cada uma é um cartão grosso, e o título vem logo abaixo, sem vão */
+  .poucas .o-dia { flex-basis: min(24dvh, var(--quantas) * 32px); min-height: 0; }
 
   /* os montes assentam na mesma linha, tenha o nome uma linha ou duas */
   .chao { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 0 16px; padding: 24px 20px 20px; min-height: 150px; }

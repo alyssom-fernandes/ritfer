@@ -23,6 +23,7 @@
   import Sinal from "./Sinal.svelte";
   import { somRetorno } from "../sons";
   import { anunciar } from "../anuncio.svelte";
+  import { movimento } from "../movimento.svelte";
 
   let { retorno = null, outro = false, frente, verso, pe, extra, topo, depois, tempo = null }: {
     retorno?: RetornoMesa | null;
@@ -64,8 +65,10 @@
         // coube (ou passou menos de um pixel): sem a quebra, para a última letra não ir sozinha à linha de baixo
         if (!f.clientWidth || f.scrollWidth > f.clientWidth + 1) f.style.overflowWrap = "";
       }
-      ceder();
+      ceder(); guardar();
     };
+    /** a altura da frente fica: ao virar, as peças saem do pé, o cartão cresce e a pergunta não pode descer */
+    const guardar = () => { if (!el.classList.contains("virado")) el.style.setProperty("--alta", `${el.offsetHeight}px`); };
     /** A frase em japonês tem a linha alta, por causa da leitura em cima, e a letra muda de largura de um aparelho para
      *  outro: se a página passou da tela, ela diminui até caber, sem descer de 20 px. */
     const passa = () => document.documentElement.scrollHeight > innerHeight + 1;
@@ -84,7 +87,7 @@
       if (passa()) el.dataset.justa = "";
     }
     ajustar();
-    const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); else ceder(); });
+    const o = new MutationObserver(ajustar), r = new ResizeObserver(() => { if (el.clientWidth !== largura) ajustar(); else { ceder(); guardar(); } });
     o.observe(el, { childList: true, subtree: true, characterData: true }); r.observe(el);
     // um aviso que entra em cima do cartão empurra a mesa: a página cresce, e o cartão não
     r.observe(document.body);
@@ -95,6 +98,28 @@
     const tela = el.closest(".v-ex"); if (tela) fora.observe(tela, { childList: true, subtree: true });
     void document.fonts?.ready.then(ajustar);
     return { destroy() { o.disconnect(); r.disconnect(); fora.disconnect(); } };
+  }
+
+  let mesa: HTMLElement;
+  /** O cartão respondido sai pela esquerda e o próximo sobe, como no estudo. Quem sai é uma cópia: o exercício troca
+   *  na hora, a cópia não recebe toque e o leitor de tela não a vê. */
+  function seguir(acao: () => void) {
+    const cartao = mesa.querySelector<HTMLElement>(":scope > .cartao"), tela = mesa.closest<HTMLElement>(".v-ex") ?? document.body;
+    if (movimento.reduzido || !cartao) { acao(); return; }
+    tela.querySelector(".mesa.partida")?.remove();
+    const r = cartao.getBoundingClientRect(), copia = mesa.cloneNode(false) as HTMLElement;
+    copia.classList.add("partida"); copia.inert = true; copia.setAttribute("aria-hidden", "true");
+    Object.assign(copia.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    copia.append(cartao.cloneNode(true));
+    acao();
+    void tick().then(() => {
+      const nova = tela.querySelector<HTMLElement>(".mesa:not(.partida) > .cartao");
+      // a rodada acabou, ou a mesma pergunta continua: não há próximo para subir
+      if (!nova || nova.classList.contains("virado")) return;
+      tela.append(copia);
+      copia.animate([{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.67 }, { transform: "translate3d(-86%, 10px, 0) rotate(-9deg)", opacity: 0 }], { duration: 340, easing: "cubic-bezier(0.5, 1, 0.89, 1)" }).finished.catch(() => {}).finally(() => copia.remove());
+      nova.animate([{ transform: "translate3d(0, 14px, 0) scale(0.975)", opacity: 0.35 }, {}], { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+    });
   }
 
   let botao = $state<HTMLButtonElement>();
@@ -110,7 +135,7 @@
   });
 </script>
 
-<div class="mesa">
+<div class="mesa" bind:this={mesa}>
   {#if topo}{@render topo()}{/if}
   <div class="cartao" class:virado={!!retorno || outro} use:medida>
     <div class="lado frente" inert={!!retorno || outro}>{@render frente()}</div>
@@ -128,7 +153,8 @@
   <div class="pe">
     {#if retorno}
       {#if extra}<div class="extra">{@render extra()}</div>{/if}
-      <button class="v-grande" bind:this={botao} onclick={retorno.acao}>{retorno.rotulo ?? "Continuar"} <kbd>Enter</kbd></button>
+      <!-- data-segue: o Enter solto (exercicios/tela.ts) passa por aqui, para o cartão sair do mesmo jeito -->
+      <button class="v-grande" data-segue bind:this={botao} onclick={() => seguir(retorno.acao)}>{retorno.rotulo ?? "Continuar"} <kbd>Enter</kbd></button>
     {:else if pe}{@render pe()}{/if}
   </div>
   {#if depois}<div class="depois">{@render depois()}</div>{/if}
@@ -156,7 +182,8 @@
   }
   :global(.mesa .cartao[data-justa]) { min-height: 130px; }
   :global(.mesa .cartao[data-justa] .lado:is(.frente, .verso)) { padding-block: 6px; gap: 6px; }
-  .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
+  .virado .frente { position: absolute; inset: 0 0 auto; height: var(--alta, 100%); visibility: hidden; transition: visibility 0s 360ms; }
+  .mesa:global(.partida) { position: fixed; z-index: 3; display: grid; margin: 0; max-width: none; max-height: none; pointer-events: none; }
   .folha { display: grid; position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
   /* coberta a frente, o fundo passa a ser o do verso: com a tela a 125%, o roxo de baixo vazava num fio em volta */
   .cartao { background-image: linear-gradient(var(--lombada), var(--lombada)); background-repeat: no-repeat; background-size: 0 100%; }

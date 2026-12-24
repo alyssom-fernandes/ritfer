@@ -360,6 +360,20 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     }));
     return d < 250 ? "" : `o verso ficou pronto ${d} ms depois da frente`;
   });
+  await item("o último cartão fica na mesa até o fim estar pronto, e sai como os outros", async () => {
+    await abrir(); await p.emulateMedia({ reducedMotion: "no-preference" });
+    await estudar([["Só um", "1"]]); await revelar(); await espera(500);
+    // a conta do fim demora: no meio, a mesa não pode ficar vazia
+    await atrasar(p, (q) => (q.m === "responder" ? 0 : 250));
+    await p.evaluate(() => { window.__vazio = 0; window.__despediu = 0; const olha = () => {
+      if (!document.querySelector(".estudo .cena > .cartao, .estudo .fim, .estudo .vazia")) window.__vazio++;
+      if (document.documentElement.classList.contains("despedindo")) window.__despediu++; requestAnimationFrame(olha); }; requestAnimationFrame(olha); });
+    await p.click(".nota[data-nota='4']"); await p.waitForSelector(".estudo .fim"); await espera(700);
+    const r = await p.evaluate(() => ({ vazio: window.__vazio, despediu: window.__despediu, resta: document.documentElement.className }));
+    if (r.vazio) return `${r.vazio} quadros com a mesa vazia`;
+    if (/despedindo/.test(r.resta)) return "a passagem não terminou";
+    return r.despediu || !(await p.evaluate(() => !!document.startViewTransition)) ? "" : "o cartão sumiu sem sair";
+  });
   await item("fim: diz o que errei e deixa rever agora", async () => {
     await abrir();
     const nome = await estudar([["Capital da França", "Paris"], ["Capital da Itália", "Roma"]]);
