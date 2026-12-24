@@ -42,13 +42,31 @@ def em16k(a, taxa):
     return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
 
+def partes(x, taxa=16000, minimo=4.0, maximo=8.0):
+    """O áudio partido nas pausas, em pedaços de até `maximo` segundos: (início, fim), sempre em quadros de 20 ms.
+    Medido em 24/12: até 7,5 s o reconhecedor ouve bem; numa fala de 15 s ele perdia a metade da frente."""
+    q, saida, i = taxa // 50, [], 0
+    while len(x) - i > maximo * taxa:
+        de, ate = i + int(minimo * taxa), i + int(maximo * taxa)
+        e = np.convolve(np.square(x[de:ate].astype(np.float64)), np.ones(taxa // 5), "same")
+        fim = i + (de + int(np.argmin(e)) - i) // q * q
+        saida.append((i, fim))
+        i = fim
+    return saida + [(i, len(x))]
+
+
 def quadros(a, taxa):
     """A probabilidade (log) de cada fonema a cada 20 ms."""
     import torch
     fe, m, _, _ = modelo()
     x = np.concatenate([np.zeros(3200, np.float32), em16k(a, taxa), np.zeros(3200, np.float32)])
-    with torch.no_grad():
-        return torch.log_softmax(m(fe(x, sampling_rate=16000, return_tensors="pt").input_values).logits[0], -1).numpy()
+    saida = []
+    for de, ate in partes(x):
+        # 80 amostras a mais: cada quadro olha 400 e anda 320, e sem elas faltaria um quadro em cada emenda
+        y = np.concatenate([x[de:ate + 80], np.zeros(max(0, 80 - (len(x) - ate)), np.float32)])
+        with torch.no_grad():
+            saida.append(torch.log_softmax(m(fe(y, sampling_rate=16000, return_tensors="pt").input_values).logits[0], -1).numpy())
+    return np.concatenate(saida)
 
 
 def fones(a, taxa, p=None):

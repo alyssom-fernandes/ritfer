@@ -329,7 +329,10 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
     for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) { cata(d[k], k); completa(d[k]); }
     // e as frases de exemplo, que chegam sem corte nenhum
     for (const l of readFileSync(join(dados, "frases.tsv"), "utf8").split("\n")) if (l) ts.add(l.split("\t")[0]);
-    grava("base", "leituras", json(analisador([...ts])));
+    const cortes = analisador([...ts]);
+    // um par de sons é uma palavra só, em kana: o analisador partia さっか em さっ|か
+    for (const p of d.proprios.filter((x) => x.motor === "pares")) for (const w of p.itens.flatMap((x) => x.pares.flatMap((y) => y.slice(0, 2)))) if (/^[ぁ-ゖァ-ヶー]+$/.test(w)) cortes[w] = w;
+    grava("base", "leituras", json(cortes));
   }
   if (falas.length) grava("base", "falas", json(indice));
 

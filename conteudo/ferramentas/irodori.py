@@ -22,6 +22,8 @@ AMOSTRAS = os.environ.get("RITFER_AMOSTRAS", os.path.join(os.path.dirname(os.pat
 VOZES = {
     "aoi": "明るく澄んだ響きを持つ、やや高めの若い女性の声。濁りのない、なめらかでクリアな質感。",
     "haruka": "落ち着いた中音域の大人の女性の声。温かみのある響きで、なめらかで聞き取りやすい質感。",
+    "yui": "はっきりとして親しみやすい、中音域の若い女性の声。澄んだ響きで、雑音のない、なめらかな質感。",
+    "naomi": "ニュースを読むような、明瞭で落ち着いた、やや低めの大人の女性の声。厚みのある響きで、雑音のない質感。",
     "sota": "明るく若々しい、中音域の若い男性の声。よく通る響きで、なめらかでクリアな質感。",
     "kenji": "低めの音域を持つ大人の男性の声。温かみのある落ち着いた響きで、なめらかで聞き取りやすい質感。",
 }
@@ -29,7 +31,28 @@ ESTILO = "はっきりした発音で、自然な抑揚をつけて、落ち着�
 AMOSTRA = ("今日は、日本の町を歩きながら、よく使う言葉を一緒に練習しましょう。駅の近くには、小さなパン屋さんと、古い本屋さんがあります。"
            "朝の空気は少し冷たいですが、歩いていると、だんだん体が温かくなってきます。次の角を右に曲がると、大きな公園が見えますよ。"
            "ゆっくりで大丈夫ですから、声に出して言ってみてください。")
+# Palavra solta e letra: sozinhas, o modelo estica o fim (箸 saía "hashii", あ saía "awa"). Ditas depois de uma frase, saem
+# como numa conversa; a frase sai no corte, feito na pausa entre as duas. "@solto" pede sem o apoio (a banca compara).
+CURTA = 5  # moras
+ANTES = "次の言葉を聞いてください。"
 _motor = {}
+
+
+def moras(le):
+    return sum(c not in "ぁぃぅぇぉゃゅょゎ" and ("ぁ" <= c <= "ゔ" or c in "ーヴ") for c in le)
+
+
+def depois_da_pausa(a, taxa):
+    """O que vem depois da maior pausa; None se não houver pausa que separe as duas frases."""
+    n = int(taxa * 0.01)
+    forca = np.sqrt(np.square(a[:len(a) // n * n].astype(np.float64)).reshape(-1, n).mean(1))
+    com_voz = np.flatnonzero(forca > max(0.004, 0.04 * forca.max()))
+    if len(com_voz) < 2:
+        return None
+    vaos = np.diff(com_voz)
+    k = int(np.argmax(vaos))
+    # menos de 150 ms é a parada de uma consoante, e não a pausa
+    return a[(com_voz[k] + vaos[k] // 2) * n:] if vaos[k] >= 15 else None
 
 
 def abrir(caminho, *_a, **_k):
@@ -71,8 +94,14 @@ def desenhar(voz):
     return len(a) / taxa
 
 
-def falar(voz, texto, velocidade=1.0, semente=1):
-    return pedir(FALA, texto, ref_wavs=[arquivo(voz)], duration_scale=1.0 / velocidade, seed=int(semente))
+def falar(voz, texto, velocidade=1.0, semente=1, le=None, solto=False):
+    resto = dict(ref_wavs=[arquivo(voz)], duration_scale=1.0 / velocidade, seed=int(semente))
+    if le and not solto and moras(le) <= CURTA:
+        a, taxa = pedir(FALA, ANTES + texto.rstrip("。") + ("" if texto[-1] in "？！?!" else "。"), **resto)
+        a = depois_da_pausa(a, taxa)
+        if a is not None:
+            return a, taxa
+    return pedir(FALA, texto, **resto)
 
 
 if __name__ == "__main__":

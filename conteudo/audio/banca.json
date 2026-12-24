@@ -1,6 +1,5 @@
 [
-  {"nome":"ja irodori aoi","lingua":"ja","vozes":"irodori:aoi#1 irodori:aoi#2 irodori:aoi#3"},
-  {"nome":"ja irodori haruka","lingua":"ja","vozes":"irodori:haruka#1 irodori:haruka#2 irodori:haruka#3"},
-  {"nome":"ja irodori sota","lingua":"ja","vozes":"irodori:sota#1 irodori:sota#2 irodori:sota#3"},
-  {"nome":"ja irodori kenji","lingua":"ja","vozes":"irodori:kenji#1 irodori:kenji#2 irodori:kenji#3"}
+  {"nome":"ja curtas haruka","lingua":"ja-curtas","vozes":"irodori:haruka#1 irodori:haruka#1@solto"},
+  {"nome":"ja irodori yui","lingua":"ja","vozes":"irodori:yui#1 irodori:yui#2 irodori:yui#3 irodori:yui#4"},
+  {"nome":"ja irodori naomi","lingua":"ja","vozes":"irodori:naomi#1 irodori:naomi#2 irodori:naomi#3 irodori:naomi#4"}
 ]

@@ -72,7 +72,8 @@ TEMPO = "(?:今日|昨日|明日|今朝|今年|去年|毎日|毎朝|毎晩|先�
 def pelo_lugar(s, le, p1, base, frase, ini):
     """O que só o resto da frase decide: 窓が開く あく e 本を開く ひらく, 道を通って とおって e 学校に通って かよって."""
     antes, depois = re.split("[。、？！「」]", frase[:ini])[-1], frase[ini + len(s):]
-    if base == "開く" and le.startswith("ひら") and "を" not in antes and not depois.startswith("れ"):
+    # o que abre numa estação do ano ou num ano inaugura: 来年の春に開く é ひらく
+    if base == "開く" and le.startswith("ひら") and "を" not in antes and not depois.startswith("れ") and not re.search("[春夏秋冬年]に$", antes):
         return "あ" + le[2:]
     if s.startswith("通っ") and le[:2] in ("かよ", "とお"):
         return ("かよ" if re.search("[にへ]$|(?:年|か月|ヶ月|週間?|毎日|毎週|毎朝)(?:も|近く|ほど|くらい|ぐらい|以上|間)*$", antes) else "とお") + le[2:]
@@ -189,6 +190,9 @@ def contado(num, c):
     # 300個 さんびゃっこ, 100本 ひゃっぽん
     if n % 100 == 0 and n % 1000 and CONT.get(c) and CONT[c][1].get(0) and CONT[c][1][0][1][0] in "かけこぱぴぷぺぽ" and c not in ("箱", "キロ", "ページ", "パーセント", "ポイント"):
         return numero(n)[:-1] + "っ" + CONT[c][1][0][1]
+    # o quarto 302 se diz algarismo por algarismo, com まる no zero
+    if c == "号室" and re.fullmatch("[1-9]0[1-9]", str(n)):
+        return "".join(NUM[x] or "まる" for x in str(n)) + CONT[c][0]
     if c == "人" and n in (1, 2):
         return {1: "ひとり", 2: "ふたり"}[n]
     base, exc = CONT[c]
@@ -223,7 +227,7 @@ def alinhar(forma, leitura):
 
 # os contadores escritos em kana, que o analisador parte ao meio: 本がいっさつあります, はっぴゃく
 EM_KANA = sorted({x for x in [*DIAS.values(), *TSU.values(), "さんびゃく", "ろっぴゃく", "はっぴゃく", *(contado(str(n), c) for c in CONT for n in range(1, 11))] if x and re.fullmatch("[ぁ-ゖー]{3,}", x)}, key=len, reverse=True)
-RE_KANA = re.compile("(?:^|(?<=[がをはにも、。]))(?:" + "|".join(EM_KANA) + ")(?=$|[のをとがだで。、い]|あり|くだ|[食飲買借読])")
+RE_KANA = re.compile("(?:^|(?<=[がをはにも、。]))(?:" + "|".join(EM_KANA) + ")(?=$|[のをとがだで。、い]|あり|くだ|[食飲買借読電乗行来会見聞言使試練確変])")
 
 tagger = fugashi.Tagger()
 # conjunções que o analisador parte em pedaços; "でも" só no começo da frase (nem 私でも, nem 日本でも)
@@ -267,18 +271,29 @@ def chata(t):
     return out
 
 
+PEQUENA = re.compile("[ぁぃぅぇぉゃゅょ]")
+
+
 def pronuncia(frase, corte=None, mao=None):
     """O que a voz fala, palavra por palavra. O corte feito à mão manda onde é diferente do analisador. `mao` é a leitura
     escrita com o item (telefone algarismo por algarismo): só vale onde diz outra coisa, porque em kana não se vê onde a
     palavra acaba (え|き|から|わ|っぷん)."""
     if mao:
+        # a leitura à mão também passa pelo analisador, que em kana solto troca a palavra (かう vira こう): vale a comparação
+        # com o que está escrito nela, e só depois com o que o analisador fez dela
         nossa, dela = pronuncia(frase, corte), pronuncia(mao)
-        return nossa if chata(nossa) == chata(dela) else dela
+        if chata(nossa) in (chata(mao), chata(dela)):
+            return nossa
+        return dela if RE_KANJI.search(mao) or chata(dela) == chata(mao) else falada(hira(mao))
     frase = re.sub("[①-⑳]", lambda m: f"{ord(m.group()) - 0x245F}、", re.sub("[【】]", "", frase.replace("___", "")).replace("○", "まる"))
     fala, onde = [], 0
     for s, le, _, _, pr in cortar(frase):
         onde = frase.index(s, onde)
-        fala.append((onde, onde + len(s), hira(le or s), "".join(pr) or s))
+        dito = "".join(pr) or s
+        # はっぴゃくえん partido em はっぴ|ゃ|くえん: o analisador lê a letra pequena sozinha como a grande
+        if PEQUENA.search(hira(s)) and re.fullmatch("[ぁ-ゖァ-ヶー]+", s) and not PEQUENA.search(hira(dito)):
+            dito = falada(hira(s))
+        fala.append((onde, onde + len(s), hira(le or s), dito))
         onde += len(s)
     if len(fala) > 1 and re.fullmatch("[ぁ-ゖァ-ヶー]{2,9}", frase) and not re.search("を|[はへ]$", frase) and not any(x[3] in ("ワ", "エ", "わ", "え") for x in fala):
         return falada(hira(frase))

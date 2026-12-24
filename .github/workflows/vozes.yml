@@ -52,7 +52,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
       - name: Desenhar as vozes que nascem de uma descrição
         run: |
-          d=$(printf '%s\n' ${{ matrix.grupo.vozes }} | sed -n 's/^irodori://p')
+          d=$(printf '%s\n' ${{ matrix.grupo.vozes }} | sed -n 's/^irodori://p' | sed 's/@.*//' | sort -u)
           [ -z "$d" ] || python conteudo/ferramentas/irodori.py "$RITFER_AMOSTRAS" $d
       - name: Banca
         run: python conteudo/ferramentas/banca-vozes.py ${{ matrix.grupo.lingua }} banca ${{ matrix.grupo.vozes }}

@@ -281,7 +281,7 @@ def sintetizar(voz, texto, velocidade, jeito="", le=None, vez=0):
         return kikiri(voz[7:], texto, velocidade)
     if voz.startswith("irodori:"):
         import irodori
-        return irodori.falar(voz[8:], texto, velocidade, vez + 1)
+        return irodori.falar(voz[8:], texto, velocidade, vez + 1, le=le, solto="solto" in (pedido or jeito))
     if voz.startswith("j"):
         from kana_sons import sons as sinais
         return kokoro().create(sinais(le or leitura(texto)), voice=estilo(voz), speed=velocidade, is_phonemes=True)

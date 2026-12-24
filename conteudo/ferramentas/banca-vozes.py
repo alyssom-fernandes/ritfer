@@ -8,7 +8,7 @@
   python conteudo/ferramentas/banca-vozes.py LINGUA SAIDA VOZ...
 
 As frases estão em conteudo/audio/banca-<língua>.jsonl; "de-curtas" lê banca-de-curtas.jsonl, só com falas de frase curta,
-onde o Piper tropeça. Numa voz do Piper, "@solto" pede a fala sem o apoio, e "@calmo" com menos sorteio (falar.py).
+onde o Piper e a Irodori tropeçam. Numa voz deles, "@solto" pede a fala sem o apoio, e "@calmo" com menos sorteio (falar.py).
 Serve para escolher o elenco de uma língua (lingua.json) e o jeito de falar de cada voz.
 Copyright (C) 2026 Alyssom Fernandes
 Licença: GNU AGPL-3.0-or-later
