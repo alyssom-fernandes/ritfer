@@ -244,10 +244,10 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Último cartão da sessão | fica na mesa até a conta do fim chegar e sai como os outros | mesa vazia enquanto a conta é feita | com a conta atrasada de propósito eram 33 quadros vazios | 368c053 |
 | Título novo da sequência | um cartão com o título de antes, que vira para o novo | uma linha de texto | é raro, e o pedido dá capricho dobrado a este momento; nesse dia ele toma o lugar da pergunta que volta amanhã | 368c053 |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
-| Cronômetro do Anki | aparece junto dos botões do alto quando a opção do baralho pede, e para no teto dela | sempre à vista, ou só nas informações do cartão | é o que a predefinição da pessoa já diz; de fábrica vem desligado | (este commit) |
-| Avanço automático | Shift+A ou "Mais ações", com os segundos e as ações das opções do baralho; uma janela por cima para a conta | tela própria de ajustes no Ritfer | as opções já existem no Anki e valem nos dois; no celular a linha só aparece se houver segundos marcados | (este commit) |
-| Nota inteira | `=` adia e `!` suspende a nota, como no Anki | só o cartão | quem vem do Anki usa os quatro atalhos | (este commit) |
-| Bandeira do cartão | vem com o cartão da fila | guardada só na tela | a bandeira posta no Anki não aparecia no estudo | (este commit) |
+| Cronômetro do Anki | aparece junto dos botões do alto quando a opção do baralho pede, e para no teto dela | sempre à vista, ou só nas informações do cartão | é o que a predefinição da pessoa já diz; de fábrica vem desligado | 9ca2c3d |
+| Avanço automático | Shift+A ou "Mais ações", com os segundos e as ações das opções do baralho; uma janela por cima para a conta | tela própria de ajustes no Ritfer | as opções já existem no Anki e valem nos dois; no celular a linha só aparece se houver segundos marcados | 9ca2c3d |
+| Nota inteira | `=` adia e `!` suspende a nota, como no Anki | só o cartão | quem vem do Anki usa os quatro atalhos | 9ca2c3d |
+| Bandeira do cartão | vem com o cartão da fila | guardada só na tela | a bandeira posta no Anki não aparecia no estudo | 9ca2c3d |
 
 ### Testes mudados nesta parte, e por quê
 - `motor.mjs`, `KANA_INTEIRO`: no Windows os testes medem com Meiryo, de largura cheia, como iPhone e Android; a letra que o Windows escolhia escondia o estouro.
