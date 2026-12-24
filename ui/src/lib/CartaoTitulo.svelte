@@ -31,7 +31,7 @@
   .verso { padding: 18px 30px 18px 46px; background: var(--verso); color: var(--verso-texto); }
   .verso small { color: var(--verso-sec); }
   small { font-size: 0.9375rem; line-height: 1.3; font-weight: 600; }
-  b { display: flex; align-items: center; gap: 0.18em; font-size: 2rem; line-height: 1.05; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; }
+  b { display: flex; align-items: center; gap: 0.18em; font-size: min(2rem, 10vw); line-height: 1.05; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; }
   b :global(.chama) { width: 0.85em; height: 0.85em; }
   .folha { display: grid; position: relative; z-index: 1; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 36px), 0, 0); }
   .folha > .verso { grid-area: 1 / 1; }
