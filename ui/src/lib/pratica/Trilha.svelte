@@ -84,7 +84,8 @@
     e.preventDefault(); l[Math.min(l.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
   }
 
-  const PARTES: { nome: string; blocos: Bloco[] }[] = [{ nome: "Ouvir", blocos: ["aquecer", "ouvir"] }, { nome: "Montar", blocos: ["montar"] }, { nome: "Completar", blocos: ["notar"] }, { nome: "Falar", blocos: ["falar", "fechar"] }];
+  // no japonês, enquanto houver letra nova, a lição começa por elas
+  const PARTES: { nome: string; blocos: Bloco[] }[] = $derived([...(agora?.letras ? [{ nome: "Letras", blocos: ["aquecer", "letras"] as Bloco[] }, { nome: "Ouvir", blocos: ["ouvir"] as Bloco[] }] : [{ nome: "Ouvir", blocos: ["aquecer", "ouvir"] as Bloco[] }]), { nome: "Montar", blocos: ["montar"] }, { nome: "Completar", blocos: ["notar"] }, { nome: "Falar", blocos: ["falar", "fechar"] }]);
   /** a lição que ficou pela metade hoje, se for a desta capacidade */
   const meia = $derived(agora?.passo && agora.capacidade.id === aberta ? agora : null);
   const parteDeAgora = $derived(meia ? PARTES.findIndex((p) => p.blocos.includes(meia.bloco!)) : -1);
@@ -200,6 +201,7 @@
   .licao h4 { font-size: min(2.0625rem, 10.31vw); line-height: 1.06; font-weight: 750; font-stretch: 110%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
   .licao p { margin: 10px 0 0; font-size: 1rem; line-height: 1.35; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .partes { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  @media (max-width: 68.74em) { .partes:has(> li:nth-child(5)) { display: grid; grid-template-columns: repeat(3, max-content); gap: 12px 26px; } }
   .partes li { display: grid; gap: 9px; font-size: 0.9375rem; font-weight: 600; }
   .partes .peca { width: 20px; height: 28px; border-radius: 5px; border-color: var(--dobra); }
   .partes .cheia { background: var(--dobra); }

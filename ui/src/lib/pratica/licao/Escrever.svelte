@@ -9,6 +9,8 @@
   import Frase from "../../lingua/exercicios/Frase.svelte";
   import Som from "../../lingua/exercicios/Som.svelte";
   import type { PropsTela } from "../../lingua/exercicios/tela";
+  import EmKana from "../../lingua/EmKana.svelte";
+  import TextoLingua from "../../lingua/TextoLingua.svelte";
   import { LINGUAS } from "../../lingua/linguas";
   import { tremer } from "../../movimento.svelte";
   import BotaoOuvir from "../BotaoOuvir.svelte";
@@ -50,7 +52,7 @@
   {#snippet frente()}
     <div class="px-frente">
       {#if lendo}
-        {#if !escrito || rever}<p class="v-frase" lang={LINGUAS[ap.l].tag}>{x.t}</p>
+        {#if !escrito || rever}<p class="v-frase" lang={LINGUAS[ap.l].tag}><TextoLingua a={ap} t={x.t} /></p>
         {:else}<button type="button" class="px-ouve" onclick={() => { rever = true; campo?.focus({ preventScroll: true }); }}><Icone nome="olho" tamanho={22} />Ver de novo</button>{/if}
       {:else if ditado}<BotaoOuvir ontocar={() => tocar()} />
       {:else}<Frase {ap} f={x.f!} aberta resposta={x.r[0]} /><p class="v-traducao">{x.pt}</p>{/if}
@@ -67,6 +69,7 @@
     <form class="escreve" onsubmit={(e) => { e.preventDefault(); void conferir(); }}>
       <label class="v-campo"><span>{lendo ? "A frase, de memória" : ditado ? "O que você ouviu" : "O que falta"}</span>
         <input bind:this={campo} bind:value={escrito} oninput={() => (rever = false)} lang={LINGUAS[ap.l].tag} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+      <EmKana l={ap.l} t={escrito} />
       <button class="v-grande" disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
     </form>
   {/snippet}

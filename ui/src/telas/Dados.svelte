@@ -37,6 +37,7 @@
   import Aparencia from "../lib/ajustes/Aparencia.svelte";
   import Estudo from "../lib/ajustes/Estudo.svelte";
   import Fontes from "../lib/ajustes/Fontes.svelte";
+  import LeituraJa from "../lib/ajustes/LeituraJa.svelte";
   import Privacidade from "../lib/ajustes/Privacidade.svelte";
   import Voz from "../lib/ajustes/Voz.svelte";
   import Ajuda from "./Ajuda.svelte";
@@ -745,6 +746,7 @@
       <p class="linha-estado">Baixada, a língua abre sem internet. O áudio vem à parte.</p>
       <Linguas escolher={false} />
     </section>
+    <LeituraJa />
   {:else if secao === "privacidade"}<Privacidade />
   {:else if secao === "fontes"}<Fontes />
   {:else if secao === "ia"}<ChaveIa />

@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
   import { lingua } from "../lingua/atual.svelte";
+  import EmKana from "../lingua/EmKana.svelte";
   import NaLingua from "../lingua/NaLingua.svelte";
   import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
@@ -168,6 +169,7 @@
         {:else}
           <label class="v-campo"><span>Em {lingua.nome}</span>
             <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+          <EmKana l={lingua.id} t={escrito} />
           <button class="v-grande" onclick={conferirDigitado} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
         {/if}
       {/snippet}

@@ -10,7 +10,8 @@
   import Fim from "../../pratica/Fim.svelte";
   import { parar } from "../../pratica/audio";
   import { semSom } from "../../pratica/semSom.svelte";
-  import type { ApoioLingua, ItemEscrita, ModosJapones, Nivel, Proprio } from "../conteudo";
+  import type { ApoioLingua, ItemEscrita, Nivel, Proprio } from "../conteudo";
+  import { letrasJa } from "../letrasJa.svelte";
   import { ouvirFala } from "../tocador";
   import TextoLingua from "../TextoLingua.svelte";
   import Duplo from "./Duplo.svelte";
@@ -20,6 +21,7 @@
   import Montar from "./Montar.svelte";
   import ParesSom from "./ParesSom.svelte";
   import Tocar from "./Tocar.svelte";
+  import { apoioDoItem } from "./apoio";
   import { avancar, comecar, escolherItens, fraseDe, itensDe, progresso, responder, sorteio, vezDe, type Item, type Rodada, type Visto } from "./rodada";
   import { proximas, sabidas } from "./escrita";
   import type { RespostaTela } from "./tela";
@@ -50,14 +52,6 @@
   // na última, o errado ainda pode voltar: o rótulo olha a fila depois da resposta
   const rotulo = $derived(r.i + 1 < r.fila.length || aoTerminar ? "Continuar" : "Ver o resultado");
 
-  /** Os cortes que o item traz; a leitura das palavras já conhecidas some até a resposta (furigana que some aos poucos). */
-  function apoioDe(x: Item | ItemEscrita, aberta: boolean): ApoioLingua {
-    const { cortes, semLeitura = [] } = x as ModosJapones, seus = { ...cortes };
-    if (x.motor === "escrita") for (const w of [x.palavra, x.outra]) if (w?.corte) seus[w.t] = w.corte;
-    const f = fala(x), corte = seus[f] ?? ap.cortes?.[f];
-    if (aberta && corte && semLeitura.length) seus[f] = corte.split("|").map((k) => (semLeitura.includes(k.replace(/\[[^\]]*\]|>.*$/g, "")) ? k.replace(/\[[^\]]*\]/g, "") : k)).join("|");
-    return Object.keys(seus).length ? { ...ap, cortes: { ...ap.cortes, ...seus } } : ap;
-  }
   function sairDoGrupo() { parar(); grupo = null; r = comecar([]); }
   function nova() {
     aberta = true;
@@ -73,6 +67,7 @@
     const v = vez;
     if (!v) return;
     r = responder(r, x.ok); aberta = false;
+    if (letras.length && !v.volta) letrasJa.respondeu(v.item.id, x.ok);
     if (!v.volta) {
       const antes = novo[v.item.id] ?? vistos[v.item.id] ?? { n: 0, certas: 0, em: 0 };
       novo[v.item.id] = { n: antes.n + 1, certas: antes.certas + (x.ok ? 1 : 0), em: Date.now() };
@@ -112,7 +107,7 @@
       </div>
     {:else if vez}
       {@const x = vez.item}
-      {@const deste = { ...comum, ap: apoioDe(x, aberta) }}
+      {@const deste = { ...comum, ap: apoioDoItem(ap, x, aberta) }}
       {@const como = extra.comoPor?.[x.motor] ?? p.como}
       {#key r.i}
         {#if x.motor === "escrita"}{#if x.leituras}<Kanji {...deste} {x} {como} nova={!vistos[x.id]?.n && !novo[x.id]} />{:else}<Kana {...deste} {x} {como} nova={!vistos[x.id]?.n && !novo[x.id]} volta={vez.volta} />{/if}
@@ -190,7 +185,7 @@
     :global(.v-ex .cartao .px-frase), :global(.v-ex .cartao .px-frente .v-frase) { font-size: 1.3125rem; }
     :global(.v-ex .cartao .px .v-traducao), :global(.px-porque) { font-size: 0.9375rem; line-height: 1.36; }
     :global(.px-como) { font-size: 1rem; }
-    :global(.px .px-ja) { padding-top: 0; line-height: 1.75; }
+    :global(.px .px-ja) { padding-top: 0; line-height: 1.75; --linha-lida: 1.75; }
     /* o que a pessoa montou fica; as outras respostas aceitas só aparecem onde há altura */
     :global(.px .v-credito ~ .v-credito) { display: none; }
   }

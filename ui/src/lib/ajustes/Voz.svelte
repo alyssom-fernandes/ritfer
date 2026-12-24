@@ -46,7 +46,7 @@
   const amostra = (lang: string) =>
     lang.startsWith("pt") ? "É assim que o cartão vai soar." : lang.startsWith("es") ? "Así va a sonar la tarjeta."
     : lang.startsWith("fr") ? "Voici comment la carte va sonner." : lang.startsWith("de") ? "So wird die Karte klingen."
-    : "This is how the card will sound.";
+    : lang.startsWith("ja") ? "カードはこのように聞こえます。" : "This is how the card will sound.";
   function ouvirVoz(uri: string) {
     const v = vozes.find((x) => x.voiceURI === uri);
     if (v) void falar([{ texto: amostra(v.lang), voz: uri }], voz.velocidade);

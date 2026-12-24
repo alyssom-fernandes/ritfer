@@ -8,15 +8,16 @@
 // agora digitado. De uma lição para a outra a fonte muda (o diálogo, um texto, a situação, o outro contraste),
 // e cada resposta fica gravada como no exercício de origem: a trilha anda sem regra nova.
 
-import type { Capacidade, Contraste, Dialogo, ItemEscolha, Nivel, Pergunta, PerguntaLida, Proprio, Situacao, Texto } from "../lingua/conteudo";
+import type { Capacidade, Contraste, Dialogo, ItemEscolha, ItemEscrita, Nivel, Pergunta, PerguntaLida, Proprio, Situacao, Texto } from "../lingua/conteudo";
 import { completar, NADA } from "../lingua/conteudo";
 import { escolherItens, itensDe, misturar, sorteio, type GrupoPares, type Item, type ItemEscolhaP, type Visto } from "../lingua/exercicios/rodada";
+import { letrasDaVez, type Le } from "../lingua/letras";
 import type { Evento, TipoPratica } from "./armazem";
 import { chaveContraste } from "./conteudo";
 import { feito, type EstadoPasso } from "./dominio";
 import { itemDoProprio, tipoDoProprio } from "./proprios";
 
-export type Bloco = "aquecer" | "ouvir" | "montar" | "notar" | "falar" | "fechar";
+export type Bloco = "aquecer" | "letras" | "ouvir" | "montar" | "notar" | "falar" | "fechar";
 export interface FalaLicao { t: string; pt: string; a?: string; q?: string }
 /** O que se digita: a palavra que falta na frase, ou a frase inteira que se ouviu. */
 export interface ItemEscrever { id: string; modo: "lacuna" | "ditado"; f?: string; t: string; pt: string; r: string[]; e?: string; a?: string }
@@ -27,6 +28,8 @@ export type PassoLicao = Base & (
   | { tela: "ouvir"; falas: FalaLicao[] }
   | { tela: "item"; x: Item }
   | { tela: "escrever"; x: ItemEscrever }
+  /** uma letra do japonês (Kana.svelte) ou um kanji (Kanji.svelte) */
+  | { tela: "letra"; x: ItemEscrita; nova: boolean }
   | { tela: "repetir"; x: FalaLicao }
   | { tela: "responder"; pergunta: string }
   | { tela: "situacao"; situacao: string }
@@ -36,7 +39,7 @@ export interface Fonte { tipo: "dialogo" | "texto"; id: string; titulo: string; 
 export interface Licao { id: string; dia: string; capacidade: string; nivel: Nivel; titulo: string; consigo: string; /** qual lição desta capacidade, a partir de 1 */ vez: number; fonte: Fonte; passos: PassoLicao[] }
 
 export interface Material { capacidades: Capacidade[]; contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; perguntas: Pergunta[]; proprios: Proprio[]; textos: Texto[] }
-export interface Passado { /** em ordem de data */ eventos: Evento[]; estados: Map<string, EstadoPasso[]>; nivel?: Nivel }
+export interface Passado { /** em ordem de data */ eventos: Evento[]; estados: Map<string, EstadoPasso[]>; nivel?: Nivel; /** japonês: o que a pessoa já lê */ le?: Le | null }
 export interface Pedido {
   lingua: string; /** o dia do app, AAAA-MM-DD */ dia: string; capacidade?: string;
   /** a frase em palavras, com a pontuação presa a elas */ cortar?: (t: string) => string[];
@@ -165,9 +168,12 @@ export function montarLicao(m: Material, h: Passado, p: Pedido): Licao | null {
   const aquecer = [...doContraste.filter((y) => !y.v!.ultimo).sort(antigo), ...doContraste.filter((y) => y.v!.ultimo && agora - y.v!.em >= 2 * DIA).sort(antigo)]
     .slice(0, 2).map((y) => passoDoContraste(y.c, y.x, "aquecer", "Complete a frase"));
 
+  // ---- letras: só no japonês, até a pessoa ler sozinha; o resto da lição encolhe para caber nos mesmos minutos
+  const letras = letrasDe(m, h, p, vistos, antes.length, t.falas.map((y) => y.t).join(""));
+
   // ---- ouvir e entender: as perguntas do próprio diálogo ou texto; se faltarem, o sentido de uma fala
-  const quantas = aquecer.length ? 2 : 3;
-  const entender: PassoLicao[] = t.perguntas.map((q, k) => {
+  const quantas = aquecer.length || letras.length ? 2 : 3;
+  const entender: PassoLicao[] = t.perguntas.slice(0, quantas).map((q, k) => {
     const prova = t.falas[q.onde!];
     return { id: `ouvir:p${k}`, bloco: "ouvir", tela: "item", como: "O que você entendeu?", reg: { tipo: "radio", item: `${f.id}:p${prova.k}` },
       x: { id: `p${k}`, motor: "escolha", pergunta: q.q, o: q.o, c: q.c, pt: prova.pt, e: "", a: prova.a, prova: prova.t, emPt: ORDEM.indexOf(c.nivel) < 2 } as ItemEscolhaP };
@@ -186,7 +192,7 @@ export function montarLicao(m: Material, h: Passado, p: Pedido): Licao | null {
   const ate = (n: number) => t.falas.filter((y) => inteira(y.t)).map((y) => ({ y, w: cortar(y.t) })).filter(({ w }) => w.length >= 3 && w.length <= n), curtas = ate(c.nivel === "A1" ? 10 : 15);
   const cabem = curtas.length >= 3 ? curtas : ate(18);
   const novas = cabem.filter(({ y }) => !visto({ tipo: "escada", item: chaveFala(y.k) })?.ultimo);
-  const escolhidas = misturar(novas.length >= 3 ? novas : cabem, acaso).slice(0, 3).sort((a, b) => a.w.length - b.w.length);
+  const escolhidas = misturar(novas.length >= 3 ? novas : cabem, acaso).slice(0, letras.length ? 2 : 3).sort((a, b) => a.w.length - b.w.length);
   const soltas = t.falas.flatMap((y) => cortar(y.t).slice(1).map(limpa)).filter((w) => w && w.length <= 8 && w === w.toLowerCase());
   const montar: PassoLicao[] = escolhidas.map(({ y, w }, n): PassoLicao => {
     const reg: Registro = { tipo: "escada", item: chaveFala(y.k) };
@@ -214,13 +220,22 @@ export function montarLicao(m: Material, h: Passado, p: Pedido): Licao | null {
     for (const y of minhas) falar.push({ id: `falar:f${y.k}`, bloco: "falar", tela: "repetir", reg: { tipo: "shadowing", item: chaveFala(y.k) }, x: { t: y.t, pt: y.pt, a: y.a, q: y.q } });
     const ps = [...passo("fala").map((x) => m.perguntas.find((y) => y.id === x.id)), ...m.perguntas.filter((y) => y.capacidade === c.id)].filter((x): x is Pergunta => !!x);
     const q = ps.find((x) => !vistos.get(`fala|${x.id}`)?.ultimo) ?? ps[0];
-    if (q) falar.push({ id: `falar:${q.id}`, bloco: "falar", tela: "responder", pergunta: q.id });
+    if (q) falar.push({ id: `falar:q:${q.id}`, bloco: "falar", tela: "responder", pergunta: q.id });
   }
 
   return {
     id, dia: p.dia, capacidade: c.id, nivel: c.nivel, titulo: c.titulo, consigo: c.consigo, vez, fonte: f,
-    passos: [...aquecer, { id: "ouvir", bloco: "ouvir", tela: "ouvir", falas: t.falas.map(({ k: _k, ...y }) => y) }, ...entender, ...montar, ...nota, ...falar, { id: "fechar", bloco: "fechar", tela: "fechar" }],
+    passos: [...aquecer, ...letras, { id: "ouvir", bloco: "ouvir", tela: "ouvir", falas: t.falas.map(({ k: _k, ...y }) => y) }, ...entender, ...montar, ...nota.slice(0, letras.length ? 2 : 3), ...falar, { id: "fechar", bloco: "fechar", tela: "fechar" }],
   };
+}
+
+function letrasDe(m: Material, h: Passado, p: Pedido, vistos: Map<string, Visto & { ultimo: boolean }>, licoes: number, texto: string): PassoLicao[] {
+  if (p.lingua !== "ja") return [];
+  const de = (ex: string) => (m.proprios.find((x) => x.ex === ex)?.itens ?? []) as unknown as ItemEscrita[], kana = de("kana"), kanji = de("kanji"), ehKanji = new Set(kanji);
+  const reg = (x: ItemEscrita): Registro => { const ex = ehKanji.has(x) ? "kanji" : "kana"; return { tipo: tipoDoProprio(ex), item: itemDoProprio(ex, x.id), nivel: x.nivel }; };
+  const visto = (x: ItemEscrita) => { const r = reg(x); return vistos.get(`${r.tipo}|${r.item}`); };
+  return letrasDaVez(kana, kanji, visto, { le: h.le ?? null, antes: Date.parse(`${p.dia}T00:00`), licoes, texto })
+    .map(({ x, nova }) => ({ id: `letras:${x.id}`, bloco: "letras", tela: "letra", reg: reg(x), x, nova }));
 }
 
 /** As primeiras frases da regra, até umas duas linhas. */
@@ -289,7 +304,7 @@ export function passoDe(a: Andamento): PassoLicao | null {
   return !p ? null : p.tela === "fechar" ? a.fim ?? fechamento(a) : p;
 }
 /** as perguntas de sentido não voltam: a resposta já mostrou a fala que prova */
-const podeVoltar = (p: PassoLicao) => (p.tela === "item" || p.tela === "escrever") && p.bloco !== "ouvir" && p.bloco !== "fechar";
+const podeVoltar = (p: PassoLicao) => (p.tela === "item" || p.tela === "escrever" || p.tela === "letra") && p.bloco !== "ouvir" && p.bloco !== "fechar";
 
 /** Anota a resposta da vez. O errado volta depois de três, uma vez só e sempre antes do fechamento. */
 export function responderLicao(a: Andamento, ok: boolean): Andamento {
@@ -334,7 +349,8 @@ export function fechamento(a: Andamento): PassoLicao | null {
     return { ...base, como: "Agora sem as opções: escreva o que falta", reg: lacuna.reg, x: { id: x.id, modo: "lacuna", f: x.f, t: completar(x.f!, certa), pt: x.pt, r: [certa], e: x.e, a: x.a } };
   }
   const montadas = ps.filter((p) => p.bloco === "montar" && p.tela === "item" && p.x.motor === "montar");
-  const frase = montadas.find((p) => erradas.includes(p)) ?? montadas.at(-1);
+  // com letras ainda por aprender, escreve-se de ouvido a mais curta
+  const frase = ps.some((p) => p.tela === "letra") ? montadas[0] : montadas.find((p) => erradas.includes(p)) ?? montadas.at(-1);
   if (frase?.tela === "item" && frase.x.motor === "montar") {
     const x = frase.x;
     return { ...base, como: "Para fechar, escreva o que ouvir", reg: frase.reg, x: { id: x.id, modo: "ditado", t: x.r[0], pt: x.pt, r: [x.r[0]], a: x.a } };

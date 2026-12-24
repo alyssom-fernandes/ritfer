@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
   import { lingua } from "../lingua/atual.svelte";
+  import EmKana from "../lingua/EmKana.svelte";
   import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import Correcao from "./Correcao.svelte";
@@ -70,6 +71,7 @@
       {#snippet pe()}
         <label class="v-campo"><span>Em {lingua.nome}, antes de ver a original</span>
           <textarea class="curto" bind:this={campo} bind:value={escrito} lang={lingua.id} rows="2" autocapitalize="off" spellcheck="false" enterkeyhint="done" onkeydown={tecla}></textarea></label>
+        <EmKana l={lingua.id} t={escrito} />
         <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}<button class="botao" onclick={() => ouvirFala(atual.a, atual.t)}>Ouvir a original</button>{/snippet}

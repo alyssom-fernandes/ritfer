@@ -7,9 +7,10 @@
 // - "grafia": soa igual ou quase (parler × parlé, ss × ß) ou é um erro de digitação;
 // - "escuta": é outra palavra.
 // No japonês não há palavras separadas: a resposta vale em kana ou em kanji (あした = 明日), e o que
-// se compara é a leitura. O inglês tem regras próprias (contrações): lib/pratica/comparar.ts.
+// se compara é a leitura. Quem não tem teclado japonês escreve em letras latinas (ashita). O inglês tem regras próprias (contrações): lib/pratica/comparar.ts.
 
 import type { IdLingua } from "./linguas";
+import { comoSoa, paraKana, soar } from "./romaji";
 import { lerCorte, paraHiragana, semSinais, type Token } from "./texto";
 
 export type Op =
@@ -130,9 +131,9 @@ function emKana(s: string, leituraDe?: Apoio["leituraDe"]): string {
 function compararJa(esperado: string, digitado: string, { cortes, leituraDe }: Apoio): Resultado {
   const corte = cortes?.[esperado];
   const ts: Token[] = (corte ? lerCorte(corte) : [...new Intl.Segmenter("ja", { granularity: "word" }).segment(esperado)].map((s): Token => ({ t: s.segment, palavra: !!s.isWordLike, leitura: leituraDe?.(s.segment) ? [[s.segment, leituraDe(s.segment)!]] : undefined }))).filter((t) => limpoJa(t.t));
-  const d = limpoJa(digitado), n = ts.length, m = d.length;
+  const d = limpoJa(paraKana(digitado)), n = ts.length, m = d.length;
   // cada palavra vale escrita como na frase, em kana, ou com outros kanji de mesma leitura
-  const formas = ts.map((t) => [limpoJa(t.t), lido(t)]);
+  const formas = ts.map((t) => [limpoJa(t.t), lido(t)]), sons = ts.map((t, i) => [soar(formas[i][1]), soar(comoSoa(formas[i][1]))]);
   const guardado = new Map<string, string>();
   const kana = (s: string) => guardado.get(s) ?? (guardado.set(s, emKana(s, leituraDe)), guardado.get(s)!);
   const INF = 1e9, c = Array.from({ length: n + 1 }, () => Array<number>(m + 1).fill(INF)), de: ([number, number, Op | null] | null)[][] = Array.from({ length: n + 1 }, () => Array(m + 1).fill(null));
@@ -147,7 +148,8 @@ function compararJa(esperado: string, digitado: string, { cortes, leituraDe }: A
     poe(i + 1, j, v + 1, i, j, { tipo: "falta", esperado: t.t, mostra: t.t });
     for (let k = 1; k <= Math.min(m - j, alvo.length + 4); k++) {
       const s = d.slice(j, j + k);
-      if (formas[i].includes(s) || paraHiragana(s) === alvo || kana(s) === alvo) poe(i + 1, j + k, v, i, j, { tipo: "ok", esperado: t.t, digitado: s, mostra: t.t });
+      // pelo som também vale: "wa" para a partícula は, こおひい para コーヒー
+      if (formas[i].includes(s) || paraHiragana(s) === alvo || kana(s) === alvo || sons[i].includes(soar(s))) poe(i + 1, j + k, v, i, j, { tipo: "ok", esperado: t.t, digitado: s, mostra: t.t });
       else {
         const x = kana(s), dist = distancia(alvo, x) / Math.max(alvo.length, x.length);
         // outra partícula no lugar (が por と) não tem nada em comum e ainda é uma troca

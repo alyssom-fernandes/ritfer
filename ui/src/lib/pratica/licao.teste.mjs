@@ -8,8 +8,11 @@ import { PACOTES, pacote } from "../../../tools/pacote-no-teste.mjs";
 const L = await import("./licao.ts");
 const { estadosDosPassos } = await import("./dominio.ts");
 const { juntar } = await import("../lingua/exercicios/rodada.ts");
+const { tokens } = await import("../lingua/texto.ts");
 let n = 0, ruins = 0;
 const certo = (nome, ok, extra = "") => { n++; if (!ok) { ruins++; if (ruins <= 25) console.log(`ERRO ${nome} ${extra}`); } };
+/** as palavras da frase no japonês, como a tela as corta (LicaoPronta.svelte) */
+const cortarJa = (cortes) => (t) => tokens("ja", t, cortes).reduce((l, k) => { if (k.palavra || !l.length) l.push(k.t); else l[l.length - 1] += k.t; return l; }, []);
 const limpo = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const estados = async (caps, eventos) => new Map(await Promise.all(caps.map(async (c) => [c.id, await estadosDosPassos(c.passos, eventos, c.nivel)])));
 
@@ -33,25 +36,49 @@ function fazer(licao, em, acertar = () => true) {
   return { evs, em, r, voltas };
 }
 
+/** japonês: quem faz só a lição pronta aprende o hiragana inteiro, depois katakana e kanji, sem letra nova repetida */
+async function letrasNaTrilha(m, caps) {
+  let eventos = [], em = Date.UTC(2026, 11, 1, 12), hira = 0; const novas = new Map(), n = { hira: 46 + 25 + 34, kata: 81 };
+  for (let k = 0; k < 135; k++) {
+    const dia = new Date(em).toLocaleDateString("sv"), x = L.montarLicao(m, { eventos, estados: new Map(), le: "nada" }, { lingua: "ja", dia, capacidade: caps[k % caps.length].id });
+    const ls = x.passos.filter((p) => p.tela === "letra");
+    certo(`ja lição ${k + 1}: no máximo cinco letras`, ls.length <= 5, String(ls.length));
+    if (!k) certo("ja: a primeira ensina あ, い, う, え", ls.map((p) => p.x.sinal).join("") === "あいうえ", ls.map((p) => p.x.sinal).join(""));
+    for (const p of ls) { if (p.nova) { certo(`ja: ${p.x.sinal} é nova uma vez só`, !novas.has(p.x.id)); novas.set(p.x.id, k + 1); } else certo(`ja: ${p.x.sinal} volta em outro dia`, novas.get(p.x.id) < k + 1); }
+    if (!hira && [...novas.keys()].filter((i) => /^ka-/.test(i) && +i.slice(3) <= n.hira).length === n.hira) hira = k + 1;
+    const f = fazer(x, em); eventos = [...eventos, ...f.evs]; em = f.em + 86_400_000;
+  }
+  const kanji = [...novas.keys()].filter((i) => i.startsWith("kj-")).length;
+  certo("ja: o hiragana inteiro em até 36 lições", hira > 0 && hira <= 36, String(hira));
+  certo("ja: o katakana inteiro na trilha", [...novas.keys()].filter((i) => /^ka-/.test(i)).length === n.hira + n.kata, String(novas.size));
+  certo("ja: cem kanji ou mais na trilha", kanji >= 100, String(kanji));
+  for (const [le, sinal] of [["hiragana", /[ァ-ヶ一-鿿]/], ["kana", /[一-鿿]/]]) {
+    const x = L.montarLicao(m, { eventos: [], estados: new Map(), le }, { lingua: "ja", dia: "2026-12-01" });
+    certo(`ja: quem lê ${le} começa adiante`, x.passos.filter((p) => p.tela === "letra").every((p) => sinal.test(p.x.sinal)) && x.passos.some((p) => p.tela === "letra"));
+  }
+  console.log(`ja: hiragana inteiro na lição ${hira}, katakana e hiragana ${[...novas.keys()].filter((i) => /^ka-/.test(i)).length}, kanji ${kanji} em 135 lições`);
+}
+
 for (const l of readdirSync(PACOTES).filter((x) => existsSync(join(PACOTES, x, "manifesto.json")))) {
   const P = pacote(l), pr = P.ler("pratica"), m = { ...pr, textos: P.ler("textos") }, caps = pr.capacidades;
-  const tamanhos = [], telas = {};
+  const tamanhos = [], telas = {}, cortar = l === "ja" ? cortarJa(P.ler("leituras")) : undefined;
   for (const c of caps) {
     let eventos = [], em = Date.UTC(2026, 11, 1), fontes = [];
     for (let v = 1; v <= 3; v++) {
-      const h = { eventos, estados: await estados(caps, eventos), nivel: c.nivel }, pedido = { lingua: l, dia: `2026-12-0${v}`, capacidade: c.id };
+      const h = { eventos, estados: await estados(caps, eventos), nivel: c.nivel }, pedido = { lingua: l, dia: `2026-12-0${v}`, capacidade: c.id, cortar };
       const x = L.montarLicao(m, h, pedido), onde = `${l} ${c.id} lição ${v}`;
       certo(`${onde}: existe`, !!x); if (!x) continue;
       certo(`${onde}: a mesma ao reabrir`, JSON.stringify(x) === JSON.stringify(L.montarLicao(m, h, pedido)));
       const por = (b) => x.passos.filter((p) => p.bloco === b);
       for (const p of x.passos) telas[p.tela === "item" ? p.x.motor : p.tela] = (telas[p.tela === "item" ? p.x.motor : p.tela] ?? 0) + 1;
-      certo(`${onde}: ordem dos blocos`, x.passos.map((p) => "aquecer ouvir montar notar falar fechar".split(" ").indexOf(p.bloco)).every((b, k, t) => !k || b >= t[k - 1]));
+      certo(`${onde}: ordem dos blocos`, x.passos.map((p) => "aquecer letras ouvir montar notar falar fechar".split(" ").indexOf(p.bloco)).every((b, k, t) => !k || b >= t[k - 1]));
       certo(`${onde}: ids sem repetir`, new Set(x.passos.map((p) => p.id)).size === x.passos.length, x.passos.map((p) => p.id).join(" "));
       const falas = por("ouvir")[0]?.falas ?? [];
       certo(`${onde}: trecho de 4 a 10 falas`, falas.length >= 4 && falas.length <= 10, `${x.fonte.tipo} ${x.fonte.id} ${falas.length}`);
       certo(`${onde}: toda fala com som e português`, falas.every((f) => f.a && f.pt && f.t));
-      certo(`${onde}: ouvir com perguntas`, por("ouvir").length === (por("aquecer").length ? 3 : 4), `${por("ouvir").length - 1}`);
-      certo(`${onde}: três para montar`, por("montar").length === 3, `${por("montar").length} ${x.fonte.id}`);
+      certo(`${onde}: ouvir com perguntas`, por("ouvir").length === (por("aquecer").length || por("letras").length ? 3 : 4), `${por("ouvir").length - 1}`);
+      // com letras para aprender, a lição encolhe para caber nos mesmos minutos
+      certo(`${onde}: três para montar`, por("montar").length === (por("letras").length ? 2 : 3), `${por("montar").length} ${x.fonte.id}`);
       certo(`${onde}: de dois a três para notar`, por("notar").length >= 2 && por("notar").length <= 3, `${por("notar").length}`);
       certo(`${onde}: falar`, por("falar").length === 3 || por("falar")[0]?.tela === "situacao", `${por("falar").length}`);
       certo(`${onde}: sem aquecer na primeira`, v > 1 || !por("aquecer").length);
@@ -83,9 +110,10 @@ for (const l of readdirSync(PACOTES).filter((x) => existsSync(join(PACOTES, x, "
   // a trilha: quem faz as lições na ordem passa por todas as capacidades, sem mais de duas seguidas na mesma
   let eventos = [], em = Date.UTC(2026, 11, 1); const ordem = [];
   for (let k = 0; k < 24; k++) {
-    const x = L.montarLicao(m, { eventos, estados: await estados(caps, eventos) }, { lingua: l, dia: "2026-12-01" });
+    const x = L.montarLicao(m, { eventos, estados: await estados(caps, eventos) }, { lingua: l, dia: "2026-12-01", cortar });
     ordem.push(x.capacidade); const f = fazer(x, em); eventos = [...eventos, ...f.evs]; em = f.em + 86_400_000;
   }
+  if (l === "ja") await letrasNaTrilha(m, caps);
   certo(`${l}: começa na primeira do A1`, ordem[0] === caps[0].id);
   certo(`${l}: nunca três seguidas na mesma`, ordem.every((c, k) => k < 2 || !(c === ordem[k - 1] && c === ordem[k - 2])), ordem.join(" "));
   certo(`${l}: a trilha anda`, new Set(ordem).size >= 7, ordem.join(" "));

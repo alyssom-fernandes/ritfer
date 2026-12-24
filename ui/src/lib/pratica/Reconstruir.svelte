@@ -9,6 +9,7 @@
 -->
 <script lang="ts">
   import { lingua } from "../lingua/atual.svelte";
+  import EmKana from "../lingua/EmKana.svelte";
   import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
@@ -129,6 +130,7 @@
         {:else}
           <label class="folha"><span>{notas.trim() ? `Você anotou: ${notas.trim()}` : "Reescreva o trecho inteiro"}</span>
             <textarea bind:this={campo} lang={lingua.id} rows="6" bind:value={escrito} spellcheck="false" placeholder="Escreva aqui, em {lingua.nome}"></textarea></label>
+          <EmKana l={lingua.id} t={escrito} />
         {/if}
       {/snippet}
       {#snippet verso()}

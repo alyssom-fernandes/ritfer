@@ -84,6 +84,10 @@ export function grupos(l: IdLingua, ts: Token[]): Token[][] {
 }
 
 const larguraDe = (s: string) => [...s].reduce((n, c) => n + (c.charCodeAt(0) < 0x250 ? 0.55 : 1), 0);
+/** letras latinas, medidas na letra do sistema: "m" e "w" valem três "i" */
+const larguraLatina = (s: string) => [...s].reduce((n, c) => n + ("mw".includes(c) ? 0.88 : "ijl'".includes(c) ? 0.28 : "frt".includes(c) ? 0.38 : 0.57), 0);
+/** letras latinas em cima da palavra, para quem ainda não lê kana */
+export const EM_LATINAS = /[a-z]/;
 /** A leitura tem metade do tamanho da letra: três kana em cima de um kanji (私, わたし) passam dele. Por cima de um
  *  kana ela pode avançar um quarto de letra; por cima de outro kanji, nada, senão as duas leituras se encostam.
  *  Devolve, para cada pedaço de cada palavra, o vão que falta à esquerda e à direita, em letras. */
@@ -92,7 +96,8 @@ export function vaos(ts: Token[]): [number, number][][] {
   const cede = (p?: { base: string; leitura: string | null }) => (p && !p.leitura && !temKanji(p.base) ? 0.25 : 0);
   const out: [number, number][][] = ts.map(() => []);
   pedacos.forEach((p, n) => {
-    const passa = p.leitura ? Math.max(0, larguraDe(p.leitura) / 2 - larguraDe(p.base)) / 2 : 0;
+    // letras latinas vêm em cima de toda palavra: sem uma folga, "watashi" e "wa" viram uma só
+    const latina = !!p.leitura && EM_LATINAS.test(p.leitura), passa = p.leitura ? Math.max(0, (latina ? larguraLatina(p.leitura) * 0.58 + 0.3 : larguraDe(p.leitura) / 2) - larguraDe(p.base)) / 2 : 0;
     const falta = (v?: typeof p) => Math.round(Math.max(0, passa - cede(v)) * 100) / 100;
     out[p.i].push([falta(pedacos[n - 1]), falta(pedacos[n + 1])]);
   });

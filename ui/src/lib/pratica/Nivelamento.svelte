@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
   import { lingua } from "../lingua/atual.svelte";
+  import EmKana from "../lingua/EmKana.svelte";
   import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
@@ -150,6 +151,7 @@
       {#snippet pe()}
         <label class="v-campo"><span>O que você ouviu, mesmo que só um pedaço</span>
           <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onkeydown={(e) => e.key === "Enter" && proximoOuvir()} /></label>
+        <EmKana l={lingua.id} t={escrito} />
         <button class="v-grande" onclick={proximoOuvir}>Próxima</button>
       {/snippet}
     </Mesa>

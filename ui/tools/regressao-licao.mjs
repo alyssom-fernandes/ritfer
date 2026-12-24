@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { irPara, irParaMaterias } from "./ir.mjs";
 import { motor, MOTOR, pagina } from "./motor.mjs";
 import "./ts-no-node.mjs";
+import { pacote } from "./pacote-no-teste.mjs";
 const { passoDe, semPecasAMais } = await import("../src/lib/pratica/licao.ts");
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, ""), FOTOS = process.env.RITFER_FOTOS, SO = process.env.RITFER_SO, L = process.env.RITFER_LINGUA ?? "en";
@@ -80,6 +81,25 @@ for (const [w, h] of LARGURAS) {
       if (await tudo.count()) { if (modo === "teclas") await p.keyboard.press("Space"); else await clicar(tudo); }
       await p.waitForSelector(".conversa li.falta", { state: "detached" }); await ver("verso", true);
       await adiante();
+    } else if (x.tela === "letra") {
+      // a letra nova passa por conhecer, ouvir, reconhecer e escrever; escrever se pula, e a opção sai do que está na tela
+      const y = x.x, como = () => p.locator(".v-ex .px-como").first().innerText(), certas = new Set([y.mostra ?? y.sinal, y.som, y.pt, y.palavra.k ?? y.som]);
+      let errei = certo;
+      for (let k = 0; k < 9 && !(await p.locator(".cartao.virado").count()); k++) {
+        const t = await como();
+        if (k) await ver(`letra${k}`);
+        const pula = p.getByRole("button", { name: "Pular a escrita" }), segue = p.locator(".v-ex .pe .v-grande", { hasText: "Continuar" }), ops = p.locator(".v-ex .pe .v-ops > button"), partes = p.locator("[data-parte]");
+        if (await pula.count()) { if (modo === "teclas") await p.keyboard.press("Enter"); else await clicar(pula); }
+        else if (await partes.count()) await (modo === "teclas" ? p.keyboard.press(String(y.certa + 1)) : clicar(partes.nth(y.certa)));
+        else if (await ops.count()) {
+          const ts = (await ops.allInnerTexts()).map((o) => o.replace(/^\s*\d\s*\n?/, "").split("\n")[0].trim()), n = ts.findIndex((o) => certas.has(o));
+          if (n < 0) throw new Error(`nenhuma opção é a certa: ${JSON.stringify([ts, [...certas]])}`);
+          if (!errei) { errei = true; const m = (n + 1) % ts.length; await (modo === "teclas" ? p.keyboard.press(String(m + 1)) : clicar(ops.nth(m))); await espera(400); }
+          await (modo === "teclas" ? p.keyboard.press(String(n + 1)) : clicar(ops.nth(n)));
+        } else if (await segue.count()) await adiante();
+        for (let j = 0; j < 20 && !(await p.locator(".cartao.virado").count()) && (await como()) === t; j++) await espera(100);
+      }
+      await virou(); await adiante();
     } else if (x.tela === "item") {
       const y = x.x, m = y.motor, opcao = async (k) => { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await clicar(p.locator(".v-ops > button").nth(k)); };
       if (m === "escolha") await opcao(certo ? y.c : (y.c + 1) % y.o.length);
@@ -119,7 +139,10 @@ for (const [w, h] of LARGURAS) {
     for (let k = 0; k < 40; k++) { const b = await licao(); if (!b || b.i !== a.i) return ruim; await espera(100); }
     throw new Error(`parou em ${x.id} (${x.tela}): ${onde.replace(/\s+/g, " ")}`);
   }
-  const comecar = async () => { if (celular) await clicar(p.locator(".licao .v-ir")); else { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press("Enter"); } await p.waitForSelector(".v-ex .pe"); await espera(300); };
+  const comecar = async () => { if (celular) await clicar(p.locator(".licao .v-ir")); else { await p.evaluate(() => document.activeElement?.blur()); await p.keyboard.press("Enter"); }
+    // japonês, primeira vez: a pergunta das letras vem antes da lição
+    if (L === "ja") { const q = p.getByRole("button", { name: /^Ainda não/ }); if (await Promise.race([q.waitFor().then(() => true), p.waitForSelector(".v-ex .pe").then(() => false)])) { if (FOTOS) await p.screenshot({ path: join(FOTOS, `${w}-00-letras.png`) }); await clicar(q); } }
+    await p.waitForSelector(".v-ex .pe"); await espera(300); };
   const item = async (nome, fn) => {
     if (SO && !nome.includes(SO)) return;
     feitos++; let r = "";
@@ -196,7 +219,9 @@ for (const [w, h] of LARGURAS) {
   await item("a fala mais comprida de repetir cabe na tela, sem som e com som", async () => {
     // 18 palavras é o teto que a lição aceita: a maior fala dos diálogos entra no passo de repetir
     const dialogos = JSON.parse(readFileSync(new URL(`../../conteudo/${L}/pratica/dialogos.json`, import.meta.url), "utf8"));
-    const f = (dialogos.itens ?? dialogos).flatMap((d) => d.falas).filter((x) => x.t.split(/\s+/).length <= 18).sort((a, b) => b.t.length + b.pt.length - a.t.length - a.pt.length)[0], ruim = [];
+    // no japonês, sem espaço, a palavra é a do corte guardado no pacote, como na lição
+    const cortes = L === "ja" ? pacote("ja").ler("leituras") : null, conta = (t) => (cortes ? (cortes[t] ?? "|".repeat(99)).split("|").filter((y) => /[\p{L}\p{N}]/u.test(y)).length : t.split(/\s+/).length);
+    const f = (dialogos.itens ?? dialogos).flatMap((d) => d.falas).filter((x) => conta(x.t) <= 18).sort((a, b) => b.t.length + b.pt.length - a.t.length - a.pt.length)[0], ruim = [];
     for (const som of [false, true]) {
       await abrir({ som }); await trilha(); await comecar();
       const pos = await p.evaluate(([nome, f, som]) => new Promise((ok) => { const r = indexedDB.open(nome); r.onsuccess = () => { const db = r.result, s = db.transaction("kv", "readwrite").objectStore("kv"), q = s.get("licao"); q.onsuccess = () => {
@@ -205,7 +230,8 @@ for (const [w, h] of LARGURAS) {
       }; }; }), [L === "en" ? "ritfer-pratica" : `ritfer-pratica-${L}`, f, som]);
       if (pos < 0) return "a lição não tem passo de repetir";
       await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible"); await trilha(); await comecar(); await p.waitForSelector(".v-ex .v-grava, .v-ex .pe .v-grande"); await espera(1200);
-      if (!(await p.locator(".v-ex .cartao .v-frase").innerText()).includes(f.t.slice(0, 12))) return "a fala trocada não apareceu";
+      // sem a leitura que vai em cima das palavras
+      if (!(await p.locator(".v-ex .cartao .v-frase").evaluate((e) => { const c = e.cloneNode(true); for (const x of c.querySelectorAll(".leitura")) x.remove(); return c.textContent; })).includes(f.t.slice(0, 12))) return "a fala trocada não apareceu";
       if (FOTOS) await p.screenshot({ path: join(FOTOS, `fala-comprida-${w}-${som ? "com" : "sem"}-som.png`) });
       for (const x of await medir()) ruim.push(`${som ? "com" : "sem"} som: ${x}`);
     }

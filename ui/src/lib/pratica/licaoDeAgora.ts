@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 import { lingua } from "../lingua/atual.svelte";
+import { letrasJa } from "../lingua/letrasJa.svelte";
 import { dia, gravarKv, lerKv, mudarKv, type Evento } from "./armazem";
 import { capacidades, nivelDe, type Capacidade } from "./conteudo";
 import { estadosDosPassos, eventosEmOrdem } from "./dominio";
@@ -19,9 +20,9 @@ export const largarLicao = (l = lingua.id) => mudarKv<Andamento>(CHAVE, () => un
 
 /** O histórico como a escolha dos itens precisa dele. */
 export async function passadoDe(caps: Capacidade[]): Promise<Passado> {
-  const [eventos, n] = await Promise.all([eventosEmOrdem(), nivelGuardado()]);
+  const [eventos, n] = await Promise.all([eventosEmOrdem(), nivelGuardado(), lingua.id === "ja" ? letrasJa.carregar() : undefined]);
   const estados = new Map(await Promise.all(caps.map(async (c) => [c.id, await estadosDosPassos(c.passos, eventos, c.nivel)] as const)));
-  return { eventos, estados, nivel: n ? nivelDe(n) : undefined };
+  return { eventos, estados, nivel: n ? nivelDe(n) : undefined, ...(lingua.id === "ja" ? { le: letrasJa.le } : {}) };
 }
 /** Quanto as últimas lições levaram, em minutos: a do meio das cinco mais novas; nulo sem três medidas. */
 export function minutosPorLicao(eventos: Evento[]): number | null {
@@ -29,12 +30,12 @@ export function minutosPorLicao(eventos: Evento[]): number | null {
   return ms.length < 3 ? null : Math.max(1, Math.round(ms[ms.length >> 1] / 60_000));
 }
 
-export interface LicaoDeAgora { capacidade: Capacidade; vez: number; /** o passo em que parou, se começou hoje */ passo: number; bloco?: Bloco; total: number; minutos: number | null }
+export interface LicaoDeAgora { capacidade: Capacidade; vez: number; /** o passo em que parou, se começou hoje */ passo: number; bloco?: Bloco; total: number; minutos: number | null; /** japonês: a lição ensina ou revê letras */ letras?: boolean }
 export async function licaoDeAgora(h?: Passado): Promise<LicaoDeAgora | null> {
   const [caps, meia] = await Promise.all([capacidades(), licaoPelaMetade()]);
   const p = h ?? await passadoDe(caps), minutos = minutosPorLicao(p.eventos);
   const c = (meia && caps.find((x) => x.id === meia.licao.capacidade)) || capacidadeDaVez(caps, p);
   if (!c) return null;
-  if (meia && c.id === meia.licao.capacidade) return { capacidade: c, vez: meia.licao.vez, passo: meia.fila[meia.i].k + 1, bloco: passoDe(meia)?.bloco, total: meia.licao.passos.length, minutos };
-  return { capacidade: c, vez: licoesDe(p.eventos).filter((e) => e.item === c.id).length + 1, passo: 0, total: 0, minutos };
+  if (meia && c.id === meia.licao.capacidade) return { capacidade: c, vez: meia.licao.vez, passo: meia.fila[meia.i].k + 1, bloco: passoDe(meia)?.bloco, total: meia.licao.passos.length, minutos, letras: meia.licao.passos.some((x) => x.tela === "letra") };
+  return { capacidade: c, vez: licoesDe(p.eventos).filter((e) => e.item === c.id).length + 1, passo: 0, total: 0, minutos, letras: lingua.id === "ja" && letrasJa.faltam };
 }

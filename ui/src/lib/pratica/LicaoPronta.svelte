@@ -9,12 +9,16 @@
   import { onMount, setContext, tick } from "svelte";
   import { lingua } from "../lingua/atual.svelte";
   import { apoio, textos, tokensDe, type ApoioLingua } from "../lingua/conteudo";
+  import { apoioDoItem } from "../lingua/exercicios/apoio";
   import Duplo from "../lingua/exercicios/Duplo.svelte";
   import Escolha from "../lingua/exercicios/Escolha.svelte";
+  import Kana from "../lingua/exercicios/Kana.svelte";
+  import Kanji from "../lingua/exercicios/Kanji.svelte";
+  import Letras from "../lingua/exercicios/Letras.svelte";
   import Montar from "../lingua/exercicios/Montar.svelte";
   import type { RespostaTela } from "../lingua/exercicios/tela";
   import Tocar from "../lingua/exercicios/Tocar.svelte";
-  import TextoLingua from "../lingua/TextoLingua.svelte";
+  import { letrasJa } from "../lingua/letrasJa.svelte";
   import { ouvirFala } from "../lingua/tocador";
   import { acertoNoPadrao, dia, registrar, somarTempo } from "./armazem";
   import { parar } from "./audio";
@@ -36,7 +40,7 @@
   setContext("ritfer:licao", true);
 
   let m = $state.raw<Material | null>(null);
-  let a = $state.raw<Andamento | null>(null), ap = $state.raw<ApoioLingua | null>(null), erro = $state(""), mudo = $state(false);
+  let a = $state.raw<Andamento | null>(null), ap = $state.raw<ApoioLingua | null>(null), erro = $state(""), mudo = $state(false), aberta = $state(true), perguntando = $state(false);
   let guardadas = $state<Set<string>>(new Set());
   const p = $derived(a && semPecasAMais(a, passoDe(a) ?? a.licao.passos[0])), acabou = $derived(!!a && !passoDe(a));
   const fim = $derived(a && acabou ? resultadoDe(a) : null);
@@ -54,7 +58,8 @@
     try {
       const [cs, ct, dl, st, pg, pr, tx, x, meia] = await Promise.all([capacidades(), contrastes(), dialogos(), situacoes(), perguntas(), proprios(), textos(lingua.id), apoio(lingua.id), licaoPelaMetade()]);
       m = { capacidades: cs, contrastes: ct, dialogos: dl, situacoes: st, perguntas: pg, proprios: pr, textos: tx }; ap = x;
-      if (meia && (!capacidade || meia.licao.capacidade === capacidade)) { a = meia; conta(); } else await nova(capacidade);
+      if (meia && (!capacidade || meia.licao.capacidade === capacidade)) { a = meia; conta(); } else if (lingua.id === "ja" && (await letrasJa.carregar(), letrasJa.perguntar)) perguntando = true;
+      else await nova(capacidade);
     } catch (e) { erro = (e as Error).message; }
   }
   async function nova(qual?: string) {
@@ -74,6 +79,8 @@
   function respondeu(r: RespostaTela) {
     if (!a || !p) return;
     const primeira = !a.fila[a.i].volta;
+    aberta = false;
+    if (p.tela === "letra" && primeira) letrasJa.respondeu(p.x.id, r.ok);
     if (p.reg && !r.semSom) void registrar({ tipo: p.reg.tipo, item: p.reg.item, ok: r.ok, detalhe: { ...r.detalhe, licao: a.licao.id, ...(p.reg.nivel ? { nivel: p.reg.nivel } : {}), ...(primeira ? {} : { volta: true }), ...(r.ok ? {} : { escolhida: r.escolhida, certa: r.certa }) } });
     if (r.ok && p.reg?.tipo === "contraste") void acertoNoPadrao(p.reg.item.slice(0, p.reg.item.indexOf(":")));
     a = responderLicao(a, r.ok);
@@ -84,7 +91,7 @@
     parar(); semSom.limpar();
     const gasto = conta(), bloco = p?.bloco;
     if (bloco === "falar") void somarTempo("fala", gasto);
-    a = avancarLicao(a, a.gasto + gasto);
+    a = avancarLicao(a, a.gasto + gasto); aberta = true;
     if (passoDe(a)) {
       void guardarLicao(a);
       // a pergunta nova recebe o foco: o leitor de tela a lê, e o Tab parte dela
@@ -108,7 +115,7 @@
   }
   function calado() { if (!a) return; mudo = true; parar(); a = semFalar(a); void guardarLicao(a); }
 
-  const comum = $derived({ ap: ap!, rotulo: "Continuar", ouvir, aoResponder: respondeu, seguir: () => void seguir() });
+  const base = $derived({ ap: ap!, rotulo: "Continuar", ouvir, aoResponder: respondeu, seguir: () => void seguir() });
   const pergunta = $derived(p?.tela === "responder" ? m?.perguntas.find((x) => x.id === p.pergunta) : undefined);
   /** a pergunta de agora só existe com o som */
   const soOuvindo = $derived(p?.tela === "item" && p.x.motor === "escolha" && !!p.x.ouvido);
@@ -122,11 +129,12 @@
   async function levar(x: FraseDaLicao) { if (!guardadas.has(x.t)) { guardadas = new Set([...guardadas, x.t]); await destacar(x.t, `Lição: ${a!.licao.titulo}`, x.a); } }
 </script>
 
-<Exercicio raiz titulo={a?.licao.titulo ?? ""} {onvoltar} progresso={a && !acabou ? progressoLicao(a) : ""} pular={soOuvindo ? () => void seguir() : undefined}
+<Exercicio raiz titulo={a?.licao.titulo ?? (perguntando ? "Antes de começar" : "")} {onvoltar} progresso={a && !acabou ? progressoLicao(a) : ""} pular={soOuvindo ? () => void seguir() : undefined}
   dica="Uma lição de uns cinco minutos: ouvir, entender, montar, notar e falar. O que você errar volta depois de três passos, e só a primeira resposta conta. Dá para sair no meio: hoje, ela volta no mesmo passo.">
   {#if erro}
     <p class="v-explica" role="alert">{erro}</p>
     <button class="v-grande" onclick={onvoltar}>Voltar</button>
+  {:else if perguntando}<Letras seguir={() => { perguntando = false; void nova(capacidade); }} />
   {:else if !a || !ap || !p}
     <p class="v-traducao" aria-busy="true">Preparando a lição…</p>
   {:else if fim}
@@ -141,12 +149,16 @@
   {:else}
     {#key `${a.licao.id}/${a.i}/${p.tela}`}
       {#if p.tela === "ouvir"}<Ouvir {ap} fonte={a.licao.fonte} falas={p.falas} seguir={() => void seguir()} />
+      {:else if p.tela === "letra"}
+        {@const deste = { ...base, ap: apoioDoItem(ap, p.x, aberta), como: "" }}
+        {#if p.x.leituras}<Kanji {...deste} x={p.x} nova={p.nova} />{:else}<Kana {...deste} x={p.x} nova={p.nova} volta={a.fila[a.i].volta} />{/if}
       {:else if p.tela === "item"}
+        {@const comum = { ...base, ap: apoioDoItem(ap, p.x, aberta) }}
         {#if p.x.motor === "escolha"}<Escolha {...comum} x={p.x} como={p.como ?? ""} />
         {:else if p.x.motor === "duplo"}<Duplo {...comum} x={p.x} como={p.como ?? ""} />
         {:else if p.x.motor === "tocar"}<Tocar {...comum} x={p.x} como={p.como ?? ""} />
         {:else}<Montar {...comum} x={p.x} como={p.como ?? ""} />{/if}
-      {:else if p.tela === "escrever"}<Escrever {...comum} x={p.x} como={p.como ?? ""} />
+      {:else if p.tela === "escrever"}<Escrever {...base} x={p.x} como={p.como ?? ""} />
       {:else if p.tela === "repetir"}
         <Repetir {ap} x={p.x} chave={p.reg!.item} semFalar={calado} seguir={() => void seguir()} aoDizer={(gravou) => void registrar({ tipo: "shadowing", item: p.reg!.item, ok: true, detalhe: { licao: a!.licao.id, gravou } })} />
       {:else if p.tela === "responder"}

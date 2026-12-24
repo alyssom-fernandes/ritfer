@@ -9,7 +9,9 @@
   import Icone from "../../Icone.svelte";
   import type { ApoioLingua } from "../../lingua/conteudo";
   import { teclado } from "../../lingua/exercicios/tela";
+  import EmKana from "../../lingua/EmKana.svelte";
   import { LINGUAS } from "../../lingua/linguas";
+  import { paraKana } from "../../lingua/romaji";
   import TextoLingua from "../../lingua/TextoLingua.svelte";
   import { ouvirFala } from "../../lingua/tocador";
   import { MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao } from "../../voz";
@@ -62,7 +64,7 @@
   {#snippet verso()}
     <div class="px">
       <p class="v-frase" lang={tag}><TextoLingua a={ap} t={p.modelo} /></p>
-      {#if escrito.trim()}<p class="v-traducao">Você escreveu: <span lang={tag}>{escrito.trim()}</span></p>{/if}
+      {#if escrito.trim()}<p class="v-traducao">Você escreveu: <span lang={tag}>{ap.l === "ja" ? paraKana(escrito.trim()) : escrito.trim()}</span></p>{/if}
     </div>
   {/snippet}
   {#snippet pe()}
@@ -70,6 +72,7 @@
       <form class="escreve" onsubmit={(e) => { e.preventDefault(); if (escrito.trim()) virar(true); }}>
         <!-- svelte-ignore a11y_autofocus -->
         <label class="v-campo"><span>A sua resposta</span><input bind:value={escrito} lang={tag} autocomplete="off" spellcheck="false" enterkeyhint="done" autofocus /></label>
+        <EmKana l={ap.l} t={escrito} />
         <div class="v-par"><button type="button" class="v-contorno" onclick={() => virar(false)}>Travei</button><button class="v-grande" disabled={!escrito.trim()}>Comparar</button></div>
       </form>
     {:else}
