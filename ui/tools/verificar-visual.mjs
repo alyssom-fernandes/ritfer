@@ -293,7 +293,8 @@ async function exercicios([w, h]) {
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   await aba("Praticar")(p);
   await p.waitForSelector(".praticar .ex", { state: "attached" });
-  const abrirGrupos = () => p.evaluate(() => document.querySelectorAll(".praticar details").forEach((d) => (d.open = true)));
+  // uma gaveta por vez, como o dedo: a tela guarda cada uma quando ela abre, e as cinco juntas se fechavam umas às outras
+  const abrirGrupos = () => p.evaluate(async () => { for (const d of document.querySelectorAll(".praticar details:not([open])")) { const abriu = new Promise((r) => d.addEventListener("toggle", r, { once: true })); d.open = true; await abriu; await new Promise(requestAnimationFrame); } });
   await abrirGrupos();
   const nomes = await p.locator(".praticar .ex > span").evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim()));
   const ver = async (nome) => {

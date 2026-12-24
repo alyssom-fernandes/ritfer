@@ -19,6 +19,11 @@ export type Op =
   | { tipo: "falta"; esperado: string; mostra?: string; fim?: string }
   | { tipo: "sobra"; digitado: string };
 export interface Resultado { certo: boolean; ops: Op[]; acertos: number; total: number; escuta: number; grafia: number }
+/** Quase nada bateu: marcar cada palavra só confunde, e a tela mostra as duas frases inteiras (Correcao.svelte). */
+export const longe = (ops: Op[]) => {
+  const pedidas = ops.filter((o) => o.tipo !== "sobra").length;
+  return pedidas > 2 && ops.filter((o) => o.tipo === "ok").length / pedidas < 0.4;
+};
 export interface Apoio { cortes?: Record<string, string> | null; leituraDe?: (w: string) => string | null | undefined; conhece?: (w: string) => boolean }
 
 export function distancia(a: string, b: string): number {

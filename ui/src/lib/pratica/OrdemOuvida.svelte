@@ -132,7 +132,7 @@
         </div>
       {/snippet}
       {#snippet verso()}
-        {#if resultado}<Correcao ops={resultado.ops} />{:else}<p class="v-frase" lang={lingua.id}><NaLingua t={atual.t} /></p>{/if}
+        {#if resultado}<Correcao ops={resultado.ops} certa={atual.t} escrito={juntarBlocos(montada.map((m) => m.w))} />{:else}<p class="v-frase" lang={lingua.id}><NaLingua t={atual.t} /></p>{/if}
         <p class="v-traducao">{atual.pt}</p>
         {#if resultado}<p class="v-credito">Embaixo de cada palavra, a que você pôs no lugar dela.</p>{/if}
       {/snippet}

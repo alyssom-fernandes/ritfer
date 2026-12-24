@@ -4,7 +4,7 @@
 import "../../../tools/ts-no-node.mjs";
 import { readFileSync } from "node:fs";
 const { tokens, palavras, lerCorte, buscas, grupos, vaos } = await import("./texto.ts");
-const { comparar, compararVarias, porExtenso, normalizar } = await import("./comparar.ts");
+const { comparar, compararVarias, longe, porExtenso, normalizar } = await import("./comparar.ts");
 const { linguaDaMarca } = await import("./linguas.ts");
 let ruins = 0, n = 0;
 const igual = (nome, veio, esperado) => { n++; const a = JSON.stringify(veio), b = JSON.stringify(esperado); if (a !== b) { ruins++; console.log(`ERRO ${nome}\n  veio     ${a}\n  esperado ${b}`); } };
@@ -135,6 +135,14 @@ igual("palpite: francês de verdade", linguaDosCampos([["Il n'est pas dans la ma
 igual("palpite: vocabulário alemão, só artigo e nome", linguaDosCampos([["der Hund", "o cachorro"], ["die Katze", "a gata"], ["das Haus", "a casa"]]), "de");
 igual("palpite: japonês com número grudado", linguaDosCampos([["3時に起きます", "Acordo às três."], ["5時です", "São cinco horas."]]), "ja");
 igual("palpite: inglês de verdade", linguaDosCampos([["The cat is on the table", "O gato está na mesa"]]), "en");
+
+// ---- quase nada bate: a tela mostra as duas frases inteiras em vez de "faltou, faltou, faltou"
+const perto = (nome, l, a, b, x) => igual("longe: " + nome, longe(comparar(l, a, b, ap).ops), x);
+perto("outra frase", "es", "Vivo en la calle del Río.", "yo tengo hambre", true);
+perto("uma palavra trocada", "es", "Vivo en la calle del Río.", "vivo en la calle del rio", false);
+perto("faltou o fim", "es", "Vivo en la calle del Río.", "vivo en la", false);
+perto("frase de duas palavras", "de", "Guten Tag!", "ja", false);
+perto("sobrou muito, mas disse tudo", "de", "Ich trinke Kaffee.", "ja also ich trinke immer gern Kaffee", false);
 
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
 for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);

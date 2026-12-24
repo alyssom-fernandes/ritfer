@@ -22,7 +22,7 @@
   import { ouvirFala } from "../lingua/tocador";
   import { creditoDe } from "./credito";
   import { ditado, embaralhar, nivelDe, proprio, type FraseDitado } from "./conteudo";
-  import { compararVarias, type Resultado } from "./comparar";
+  import { compararVarias, longe, type Resultado } from "./comparar";
   import { eventos, registrar } from "./armazem";
   import { parar } from "./audio";
   import { guardarNivel, NIVEIS, nivelGuardado } from "./nivel";
@@ -127,10 +127,10 @@
     <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: tituloDo(resultado), anuncio: resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" } : null}>
       {#snippet frente()}<BotaoOuvir ontocar={() => tocarAtual()} ondevagar={() => tocarAtual(0.75)} />{/snippet}
       {#snippet verso()}
-        <Correcao ops={resultado!.ops} />
+        <Correcao ops={resultado!.ops} certa={resultado!.resposta} {escrito} />
         {#if atual.pt}<p class="v-traducao">{atual.pt}</p>{/if}
         {#if atual.aviso}<p class="porque">{atual.aviso}</p>{/if}
-        {#if !resultado!.certo}<p class="v-credito">Embaixo de cada palavra, o que você escreveu.{#if resultado!.grafia}{" "}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{/if}</p>{/if}
+        {#if !resultado!.certo && !longe(resultado!.ops)}<p class="v-credito">Embaixo de cada palavra, o que você escreveu.{#if resultado!.grafia}{" "}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{/if}</p>{/if}
       {/snippet}
       {#snippet pe()}
         <label class="v-campo"><span>O que você ouviu</span>

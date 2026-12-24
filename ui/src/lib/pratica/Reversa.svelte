@@ -65,7 +65,7 @@
       {/snippet}
       {#snippet frente()}<p class="v-frase">{atual.pt}</p>{/snippet}
       {#snippet verso()}
-        <Correcao ops={resultado!.ops} />
+        <Correcao ops={resultado!.ops} certa={atual.t} {escrito} />
         {#if !resultado!.certo}<p class="v-traducao">Se a sua diz a mesma coisa com outras palavras, ela também serve.</p>{/if}
       {/snippet}
       {#snippet pe()}

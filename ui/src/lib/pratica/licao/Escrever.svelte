@@ -60,7 +60,7 @@
   {/snippet}
   {#snippet verso()}
     <div class="px">
-      {#if ditado}<Correcao ops={r!.ops} />{:else}<Frase {ap} f={x.f!} resposta={x.r[0]} />{/if}
+      {#if ditado}<Correcao ops={r!.ops} certa={r!.resposta} {escrito} />{:else}<Frase {ap} f={x.f!} resposta={x.r[0]} />{/if}
       <p class="v-traducao">{x.pt}</p>
       {#if x.e}<p class="px-porque">{x.e}</p>{/if}
     </div>

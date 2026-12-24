@@ -17,6 +17,8 @@ import { spawnSync } from "node:child_process";
 import { ler, conferir, contar, completar, palavrasDe, RAIZ, REGUA } from "./conferir.mjs";
 import { ANTES, depoisDe } from "../../ui/src/lib/lingua/contexto.ts";
 import { leituraDaVoz } from "./leitura-voz.mjs";
+import "../../ui/tools/ts-no-node.mjs";
+const { paraRomaji } = await import("../../ui/src/lib/lingua/romaji.ts");
 
 const TETO = 2 * 1024 * 1024;
 const sha = (b) => createHash("sha256").update(b).digest("hex");
@@ -130,7 +132,7 @@ export function fontesDeAudio(levas, pacote) {
   return { tem: (k) => mapa.has(k), ms: (k) => mapa.get(k).ms, mp3: (k) => { const x = mapa.get(k); return ler(x.arq).subarray(x.ini, x.ini + x.tam); } };
 }
 
-const CLASSE = { s: "noun", np: "name", v: "verb", interj: "intj", part: "particle", loc: "phrase", contr: "contraction", art: "article" };
+const CLASSE = { s: "noun", np: "name", v: "verb", interj: "intj", part: "particle", loc: "phrase", contr: "contraction", art: "article", pref: "prefix", suf: "suffix" };
 /** O dicionário no formato do app: por cima das fontes, a revisão linha por linha (revisao.txt); por cima de tudo, as correções à mão. */
 export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) {
   const out = {};
@@ -165,6 +167,22 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) 
     if (!v.sentidos.length) delete out[w];
   }
   return out;
+}
+
+/** Japonês: a leitura de cada verbete, do JMdict (jmdict.py), e as palavras do nosso conteúdo que não são verbete de
+ *  ninguém. 買える e お城 levam a 買う e 城 pelas formas; o nome de gente ou de lugar vira um verbete com as letras latinas. */
+export function completarJapones(dic, formas, alvo, nossas) {
+  const kanji = /[一-鿿々]/, vale = (w) => dic[w]?.sentidos.some((s) => s.pt.length);
+  for (const x of alvo) if (dic[x.w] && kanji.test(x.w)) dic[x.w].leitura = x.le;
+  // Ōno e Yūta se escrevem Ono e Yuta por aqui; em Inoue o "ou" é de duas palavras (い の う え)
+  const nome = (le) => { const r = paraRomaji(le).replace(/ou(?!e)/g, "o").replace(/uu/g, "u").replace(/oo/g, "o").replace(/'/g, ""); return r[0].toUpperCase() + r.slice(1); };
+  for (const [w, [le]] of Object.entries(nossas.nomes)) {
+    if (vale(w)) continue;
+    const nu = w.replace(/(さんさん|さん|ちゃん|くん|君|様|氏)$/, ""), dele = dic[nu]?.sentidos.find((s) => s.classe === "name" && s.pt.length);
+    if (!dele && !kanji.test(nu) && !/^[ぁ-ゖー]+$/.test(nu)) continue;
+    dic[w] = { ...(kanji.test(w) ? { leitura: le + w.slice(nu.length).replace("君", "くん").replace("様", "さま").replace("氏", "し") } : {}), ipa: null, sentidos: [{ classe: "name", pt: dele ? dele.pt : [nome(le)] }] };
+  }
+  for (const [w, b] of Object.entries(nossas.formas)) if (!vale(w) && vale(b)) { delete dic[w]; formas[w] = b; }
 }
 
 /** Cortes e leituras do japonês (leituras.py): furigana para a tela e, com "--voz", a leitura para a voz. */
@@ -313,11 +331,13 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   let palavrasDic = 0, nFrases = 0;
   if (existsSync(join(dados, "dicionario.json"))) {
     const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao, lingua === "en");
+    const formas = formasDoApp(lingua, JSON.parse(readFileSync(join(dados, "formas.json"), "utf8")), dic, readFileSync(join(dados, "frases.tsv"), "utf8"), new Map(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).map((w, i) => [w, i])));
+    if (lingua === "ja") completarJapones(dic, formas, ...["alvo", "nossas"].map((f) => JSON.parse(readFileSync(join(dados, f + ".json"), "utf8"))));
     palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
     grava("base", "dicionario", json(dic));
     grava("base", "frequencia", json(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).slice(0, 25000)));
     const tsv = readFileSync(join(dados, "frases.tsv"));
-    grava("base", "formas", json(formasDoApp(lingua, JSON.parse(readFileSync(join(dados, "formas.json"), "utf8")), dic, tsv.toString("utf8"), new Map(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).map((w, i) => [w, i])))));
+    grava("base", "formas", json(formas));
     nFrases = tsv.toString("utf8").split("\n").length - 1;
     grava("frases", "frases", tsv);
   } else if (!parcial) throw new Error(`faltam os dados: rode lingua.mjs ${lingua} frases dicionario`);

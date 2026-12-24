@@ -379,6 +379,9 @@
     nova: "Palavra nova para você",
   };
 
+  /** Kenta, Lisboa: nome de gente ou de lugar não é "palavra nova", e o cartão deixa de ser o passo principal. */
+  const soNome = $derived(!!escolhida?.verbete?.sentidos.length && escolhida.verbete.sentidos.every((s) => s.classe === "name"));
+
   // ---------------------------------------------------------------- colar
   let colado = $state("");
   // o que foi colado e ainda não virou leitura volta ao reabrir (lib/rascunho.ts)
@@ -594,11 +597,11 @@
             {:else}
               <p class="v-apoio">Esta palavra não está no dicionário do app.</p>
             {/if}
-            <p class="v-apoio estado-palavra">{ROTULO[e]}{k?.alvos.get(escolhida.lema) ? `, em ${k.alvos.get(escolhida.lema)} ${k.alvos.get(escolhida.lema)! > 1 ? "cartões" : "cartão"}` : ""}.</p>
+            <p class="v-apoio estado-palavra">{e === "nova" && soNome ? "Nome próprio" : ROTULO[e]}{k?.alvos.get(escolhida.lema) ? `, em ${k.alvos.get(escolhida.lema)} ${k.alvos.get(escolhida.lema)! > 1 ? "cartões" : "cartão"}` : ""}.</p>
 
             {#if criadasJa.has(escolhida.lema)}<p class="feito" role="status">{criadasJa.get(escolhida.lema)}</p>
             {:else if escolhida.frase !== null && escolhida.verbete?.sentidos[0]}
-              <button class="v-grande" onclick={cartaoJa} disabled={criandoJa} title="Com esta frase do texto, o significado do dicionário e o áudio">{criandoJa ? "Criando…" : "Criar o cartão"}</button>
+              <button class={soNome ? "v-contorno" : "v-grande"} onclick={cartaoJa} disabled={criandoJa} title="Com esta frase do texto, o significado do dicionário e o áudio">{criandoJa ? "Criando…" : "Criar o cartão"}</button>
             {/if}
             <div class="par">
               {#if e === "sei"}<button class="v-quieto" onclick={() => jaSei(escolhida!.lema, false)}>Não sei ainda</button>

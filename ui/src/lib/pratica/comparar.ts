@@ -16,6 +16,7 @@ import { cortes, dicionario } from "../lingua/conteudo";
 import type { IdLingua } from "../lingua/linguas";
 
 export type { Op, Resultado } from "../lingua/comparar";
+export { longe } from "../lingua/comparar";
 type Op = L.Op;
 type Resultado = L.Resultado;
 

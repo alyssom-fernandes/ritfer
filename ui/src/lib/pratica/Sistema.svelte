@@ -21,7 +21,7 @@
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import { chaveSistema, embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
-  import { compararVarias, type Resultado } from "./comparar";
+  import { compararVarias, longe, type Resultado } from "./comparar";
   import { acertoNoPadrao, eventos, registrar, registrarErro } from "./armazem";
   import { ROTULOS_PADRAO } from "./regras";
 
@@ -141,7 +141,7 @@
         {#snippet extra()}<Som ontocar={() => tocar()} rotulo="Ouvir a frase" />{/snippet}
       </Mesa>
     {:else}
-      <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: resultado.certo ? "Certo" : "Quase: veja a diferença", anuncio: resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
+      <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: resultado.certo ? "Certo" : longe(resultado.ops) ? "A frase era esta" : "Quase: veja a diferença", anuncio: resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
         {#snippet frente()}
             <p class="pede">{atual.modo === "transformar" ? atual.x.pede : "Corrija a frase"}</p>
             <p class="v-frase" lang={lingua.id}><NaLingua t={atual.x.f} /></p>
@@ -149,8 +149,8 @@
         {/snippet}
         {#snippet verso()}
           {#if resultado}
-            <Correcao ops={resultado.ops} />
-            {#if !resultado.certo}<p class="v-traducao">Uma resposta certa: <b lang={lingua.id}><NaLingua t={atual.x.r[0]} /></b></p>{/if}
+            <Correcao ops={resultado.ops} certa={atual.x.r[0]} {escrito} />
+            {#if !resultado.certo && !longe(resultado.ops)}<p class="v-traducao">Uma resposta certa: <b lang={lingua.id}><NaLingua t={atual.x.r[0]} /></b></p>{/if}
             {#if atual.modo === "corrigir"}<p class="porque">{atual.x.e}</p>{/if}
           {/if}
         {/snippet}

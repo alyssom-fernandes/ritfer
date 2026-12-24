@@ -240,6 +240,8 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 .v-ex .cartao .v-frase.longa { font-size: 1.3125rem; line-height: 1.5; }
 .v-ex .cartao .v-apoio, .v-ex .cartao .v-traducao { font-size: 1rem; }
+/* "Em português" mora na coluna da frase, e não no meio do cartão */
+.v-ex .cartao .v-elo { justify-self: start; align-self: start; text-align: left; }
 /* escrever no pé: o campo e o conferir formam um bloco só */
 .v-ex .pe .v-campo > span:first-child { margin-bottom: 7px; }
 .v-ex .pe .v-campo input { min-height: 58px; }
