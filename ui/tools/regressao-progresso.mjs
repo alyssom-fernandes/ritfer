@@ -282,6 +282,9 @@ for (const [w, h] of LARGURAS) {
       const n = await p.evaluate(() => { scrollTo(0, 0); const pe = document.querySelector(".boas-vindas form .pe").getBoundingClientRect(); return [...document.querySelectorAll(".boas-vindas .linha")].filter((l) => l.getBoundingClientRect().bottom > pe.top + 1).length; });
       if (n) ruim.push(`${w}×${h}: ${n} escondidas`);
     }
+    // no iPhone, o toque um pouco mais longo selecionava "Outra matéria" em vez de marcar (simulador do GitHub, 24/12/2026)
+    const sel = await p.evaluate(() => [...document.querySelectorAll(".boas-vindas .linha")].filter((l) => { const s = getComputedStyle(l); return (s.webkitUserSelect || s.userSelect) !== "none"; }).length);
+    if (sel) ruim.push(`segurar seleciona o texto de ${sel} linhas`);
     await p.setViewportSize(era); return ruim.join(", ");
   }, POUCO, novo);
   await item("abertura: uma língua, até a primeira resposta", async (p) => {

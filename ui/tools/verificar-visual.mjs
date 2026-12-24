@@ -36,6 +36,13 @@ function examina(toque) {
     const a = getComputedStyle(e, "::after"), extra = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0;
     if (q.width + extra < 43.5 || q.height + extra < 43.5) o.push(`alvo "${nome(e)}" ${Math.round(q.width)}x${Math.round(q.height)}`);
   }
+  // a linha de marcar é um botão com outro nome: o toque vale na linha inteira, e segurar não seleciona
+  if (toque) for (const e of M.querySelectorAll("label:has(input:is([type=checkbox], [type=radio]))")) {
+    if (!vis(e) || e.closest(".so-leitor")) continue;
+    const s = getComputedStyle(e), q = e.getBoundingClientRect();
+    if ((s.webkitUserSelect || s.userSelect) !== "none") o.push(`segurar seleciona o texto de "${nome(e)}"`);
+    if (q.width < 43.5 || q.height < 43.5) o.push(`alvo da linha "${nome(e)}" ${Math.round(q.width)}x${Math.round(q.height)}`);
+  }
   // tela que ainda carrega passaria por boa: só as abas e o título não bastam
   if (!modal && (document.querySelector("main") ?? M).innerText.trim().length < 40) o.push("tela quase vazia: ainda carregando?");
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${document.documentElement.scrollWidth}`);
