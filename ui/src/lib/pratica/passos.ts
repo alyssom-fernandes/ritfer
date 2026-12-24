@@ -10,6 +10,7 @@ import { estadosDosPassos, eventosEmOrdem, feito, type EstadoPasso } from "./dom
 
 export const TIPO: Record<Passo["tipo"], string> = { dialogo: "Diálogo", situacao: "Situação", contraste: "Gramática", fala: "Falar", texto: "Ler", proprio: "Exercício" };
 
+const igual = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 export async function nomesDosPassos(): Promise<Map<string, string>> {
   const [ct, dl, st, pg, pr, tx] = await Promise.all([contrastes(), dialogos(), situacoes(), perguntas(), proprios(), textos(lingua.id)]);
   return new Map([
@@ -17,7 +18,8 @@ export async function nomesDosPassos(): Promise<Map<string, string>> {
     ...dl.map((x) => [`dialogo:${x.id}`, x.titulo] as [string, string]),
     ...st.map((x) => [`situacao:${x.id}`, x.titulo] as [string, string]),
     ...pg.map((x) => [`fala:${x.id}`, x.t] as [string, string]),
-    ...pr.map((x) => [`proprio:${x.ex}`, x.titulo] as [string, string]),
+    // o exercício pode ter o nome da explicação ao lado dele ("Tú, usted, ustedes"): ele é o de treinar
+    ...pr.map((x) => [`proprio:${x.ex}`, ct.some((y) => igual(y.titulo) === igual(x.titulo)) ? `Treinar ${x.titulo.charAt(0).toLowerCase()}${x.titulo.slice(1)}` : x.titulo] as [string, string]),
     ...tx.map((x) => [`texto:${x.id}`, x.titulo] as [string, string]),
   ]);
 }

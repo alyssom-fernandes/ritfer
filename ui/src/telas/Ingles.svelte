@@ -46,7 +46,7 @@
     /** um texto que chegou de fora (#ler=): abre direto no leitor */
     deFora?: TextoDeFora | null; onrecebido?: () => void;
     /** volta ao Hoje, quando foi ele que abriu o exercício */ onhoje?: () => void;
-    onestudar: import("svelte").ComponentProps<typeof Baralhos>["onestudar"]; onnovo?: () => void; onoclusao?: () => void; mudou?: number;
+    onestudar: import("svelte").ComponentProps<typeof Baralhos>["onestudar"]; onnovo?: (varios?: boolean) => void; onoclusao?: () => void; mudou?: number;
   } = $props();
   let escolhendo = $state(false);
   // a língua recém-escolhida entra na lista das matérias
@@ -142,6 +142,6 @@
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {
     .faixa { max-width: none; margin: 0; padding: 40px var(--margem) 0; }
-    .faixa h1 { font-size: 2.375rem; }
+    .faixa h1 { margin: 0 0 10px; font-size: 2.375rem; }
   }
 </style>

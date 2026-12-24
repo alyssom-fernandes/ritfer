@@ -59,7 +59,8 @@
     /** abre direto as opções deste baralho (o "Aliviar" dos Relatórios) */
     opcoesDe?: number;
     onoclusao?: () => void;
-    onnovo?: () => void;
+    /** cria cartões; `varios` abre já na aba de colar um texto ou abrir um arquivo */
+    onnovo?: (varios?: boolean) => void;
   } = $props();
 
   let baralhos = $state<Baralho[]>([]);
@@ -877,7 +878,8 @@
   <div class="mesa" class:dentro={embutido} use:ateOFim onkeydown={teclaDaMesa}>
     {#if !embutido}<h1 tabindex="-1" use:caber>{assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "Buscar"}</h1>{/if}
     {#if comAbas}{@render abas()}{/if}
-    <div class="barra" role="search">
+    <!-- sem nenhum cartão não há o que buscar: a barra fica só com as opções -->
+    <div class="barra" class:nada={!!atual && !assunto && !atual.total && !consulta.trim()} role="search">
       <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos cartões, com a sintaxe do Anki"
         placeholder="Buscar em {assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "todos os cartões"}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown={teclaBusca} />
       <span class="quantos" role="status">{!busca ? "" : selecionados.size > 1 ? `${numero.format(selecionados.size)} de ${numero.format(busca.total)}` : plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}</span>
@@ -900,10 +902,11 @@
       </div>
     {:else if busca?.total === 0}
       <div class="vazio" role="status">
-        <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
-        <p>{consulta.trim() ? "Confira a escrita ou crie o cartão agora." : "Crie um ou traga uma lista pronta."}</p>
-        {#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}
-        {#if !consulta.trim()}<div class="trazer"><Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); void buscar(); contarAtalhos(); }} /></div>{/if}
+        {#if consulta.trim() || !onnovo}
+          <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
+          <p>Confira a escrita ou crie o cartão agora.</p>
+          {#if onnovo}<button class="v-grande" onclick={() => onnovo()}>Criar cartão</button>{/if}
+        {:else}{@render primeiro()}{/if}
       </div>
     {:else if busca}
       <div class="duas">
@@ -972,9 +975,11 @@
       {:else if busca}
         {#if busca.total === 0}
           <div class="vazio" role="status">
-            <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
-            <p>{consulta.trim() ? "Confira a escrita ou crie o cartão agora." : "Crie o primeiro agora."}</p>
-            {#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}
+            {#if consulta.trim() || !onnovo}
+              <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
+              <p>Confira a escrita ou crie o cartão agora.</p>
+              {#if onnovo}<button class="v-grande" onclick={() => onnovo()}>Criar cartão</button>{/if}
+            {:else}{@render primeiro()}{/if}
           </div>
         {:else}
           <div class="contagem">
@@ -1031,7 +1036,7 @@
         </div>
       {/if}
     {/if}
-    {#if !materia || atual?.partes.length}<button class="v-busca falsa" onclick={() => abrirBusca()}>{aqui ? `Buscar em ${aqui}` : "Buscar nos seus cartões"} <kbd>B</kbd></button>{/if}
+    {#if !materia || (atual?.partes.length && atual.total)}<button class="v-busca falsa" onclick={() => abrirBusca()}>{aqui ? `Buscar em ${aqui}` : "Buscar nos seus cartões"} <kbd>B</kbd></button>{/if}
     {#if peloPlano !== null}<p class="v-apoio">O plano de hoje pede {plural(peloPlano, "cartão", "cartões")}, somando as matérias.</p>{/if}
     {#if erroBaralhos}
       <p class="v-erro" role="alert"><strong>Os baralhos não abriram</strong> {erroBaralhos}</p>
@@ -1053,7 +1058,7 @@
           <button class="v-elo" onclick={() => void abrirBusca(undefined, false).then(entrarSelecao)}>Selecionar</button></div>
         {@render listaDeCartoes()}
       {:else if busca || !atual?.partes.length}
-        <div class="vazio" role="status"><strong>Nenhum cartão ainda</strong><p>Crie um ou traga uma lista pronta.</p>{#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}</div>
+        <div class="vazio" role="status">{@render primeiro()}</div>
       {/if}
       {#if !materia || !atual?.partes.length}
         <div class="pe">
@@ -1069,6 +1074,16 @@
 
 {#snippet abas()}
   <div class="abas-materia"><Abas abas={ABAS} aba={naProva === null ? "cartoes" : "prova"} rotulo={atual?.nome ?? ""} prefixo="aba-materia" painel="painel-materia" onescolher={trocarAba} /></div>
+{/snippet}
+
+<!-- sem nenhum cartão: o lugar do primeiro, em contorno, como as peças que ainda não foram feitas no Hoje e na Trilha -->
+{#snippet primeiro()}
+  <div class="primeiro">
+    <strong>O primeiro cartão sai daqui</strong>
+    <p>Cole um texto, uma lista ou uma tabela.</p>
+    {#if onnovo}<button class="v-grande" onclick={() => onnovo(true)}>Colar ou abrir um arquivo</button>
+      <button class="v-quieto" onclick={() => onnovo()}>Escrever um cartão</button>{/if}
+  </div>
 {/snippet}
 
 {#snippet trazer()}
@@ -1308,6 +1323,12 @@
   .vazio { padding: 26px 0; }
   .vazio strong { display: block; margin-bottom: 8px; font-size: 1.375rem; line-height: 1.2; font-weight: 740; font-stretch: 108%; overflow-wrap: anywhere; }
   .vazio p { margin: 0 0 20px; color: var(--grafite); }
+  .primeiro { position: relative; overflow: hidden; max-width: 45rem; padding: 34px 48px 26px 24px; border: 1.75px solid var(--campo); border-radius: 22px; }
+  .primeiro::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 17px; width: 1.75px; background: var(--campo); transform: rotate(-2deg); }
+  .primeiro strong { font-size: min(1.875rem, 9.4vw); line-height: 1.08; font-weight: 740; font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
+  .primeiro p { margin-bottom: 28px; font-size: 1.0625rem; }
+  .primeiro .v-grande { width: 100%; }
+  .primeiro .v-quieto { width: 100%; margin-top: 6px; }
   code { padding: 2px 6px; border-radius: 6px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 0.94em; font-weight: 600; }
   .exemplos { list-style: none; margin: 4px 0 0; padding: 0; }
   .exemplos button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--grafite); font-size: 0.9375rem; text-align: left; cursor: pointer; }
@@ -1343,8 +1364,13 @@
   .fila:focus-visible { outline: 2.5px solid var(--foco, var(--marca)); outline-offset: -2.5px; border-radius: 8px; }
   @media (hover: hover) { .fila:not([aria-selected="true"]):hover { background: var(--ritmo-suave); } }
   .sugestoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 460px)); gap: 8px 56px; align-items: start; }
-  .trazer { max-width: 460px; margin-top: 18px; }
   .mesa .vazio .v-grande { width: auto; padding: 0 26px; }
+  .mesa .primeiro { min-height: 300px; padding: 44px 72px 36px 44px; }
+  .mesa .primeiro strong { max-width: 14ch; font-size: 2.5rem; }
+  .mesa .primeiro .v-grande { display: inline-flex; }
+  .mesa .primeiro .v-quieto { width: auto; margin: 0 0 0 10px; }
+  .barra.nada :is(.v-busca, .quantos) { display: none; }
+  .barra.nada { justify-content: flex-end; }
 
   @media (min-width: 68.75em) {
     /* a lista à esquerda, o que cria e traz cartões à direita */

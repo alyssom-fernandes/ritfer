@@ -119,7 +119,7 @@
 {/snippet}
 {#snippet comoConta()}<Dica rotulo="Quando um exercício fica firme" texto="A peça enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais e inteira quando isso se repete em outro dia. A capacidade fica firme quando todos os exercícios dela ficam." />{/snippet}
 
-<div class="v-pagina trilha">
+<div class="v-pagina trilha" aria-busy={!niveis.length && !erro}>
   <h2 class="so-leitor">Trilha</h2>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
   <div class="lados">

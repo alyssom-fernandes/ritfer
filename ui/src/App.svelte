@@ -207,6 +207,8 @@
   });
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
+  /** a criação abre na aba de colar um texto ou abrir um arquivo */
+  let novoVarios = $state(false);
   // um arquivo escolhido pela busca ou solto em qualquer tela: o baralho do Anki vai ao importador, o resto vira cartões
   let arquivoParaCriar = $state<File | null>(null), arquivoDoAnki = $state<File | null>(null), sobreAJanela = $state(false);
   let seletorDeArquivo = $state<HTMLInputElement>();
@@ -671,7 +673,7 @@
     {:else if tela.nome === "baralhos"}
       {#key versao}
         <Baralhos onestudar={estudar} materia={tela.materia} prova={tela.prova} onprova={(r) => void reverFinal(r, "prova")} onmateria={abrirMateria} onnovamateria={(p) => (materiaNova = p ?? true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
-          onnovo={() => (novoAberto = true)} />
+          onnovo={(varios) => { novoVarios = !!varios; novoAberto = true; }} />
       {/key}
     {:else if tela.nome === "oclusao"}
       <Oclusao onvoltar={() => irPara("baralhos")} />
@@ -683,7 +685,7 @@
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} prova={tela.prova ?? null} onprova={(r) => void reverFinal(r, "prova")} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
+        <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} prova={tela.prova ?? null} onprova={(r) => void reverFinal(r, "prova")} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={(varios) => { novoVarios = !!varios; novoAberto = true; }} onoclusao={() => irPara("oclusao")} />
       {/key}
     {:else if tela.nome === "dados" || tela.nome === "ajuda"}
       <!-- (tela: tocar em Ajustes de novo volta ao menu, e um atalho para uma seção abre nela mesmo já estando aqui) -->
@@ -718,7 +720,7 @@
 {/if}
 {#if materiaNova}<NovaMateria pronta={materiaNova === true ? null : materiaNova} onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
 {#if novoAberto}
-  <NovoCartao materia={materiaAberta} arquivo={arquivoParaCriar} onfechar={(criou) => { novoAberto = false; arquivoParaCriar = null; if (criou) mudancas++; }} />
+  <NovoCartao materia={materiaAberta} arquivo={arquivoParaCriar} varios={novoVarios} onfechar={(criou) => { novoAberto = false; novoVarios = false; arquivoParaCriar = null; if (criou) mudancas++; }} />
 {/if}
 {#if arquivoDoAnki}<Importar arquivoInicial={arquivoDoAnki} onmudou={() => mudancas++} onfim={() => (arquivoDoAnki = null)} />{/if}
 {#if recibo}

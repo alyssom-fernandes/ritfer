@@ -147,6 +147,33 @@ for (const larg of LARGURAS) {
     conferir(await pg.locator("dialog.folha input").isEnabled(), "o campo ficou preso");
   });
 
+  await item("matéria sem cartões: um toque abre a criação já em colar, e não há busca que não acha nada", larg, async (pg) => {
+    const nome = `Vazia ${Date.now().toString(36)} ${larg}`;
+    try {
+      await folha(pg); await pg.locator("dialog[open] input").first().fill(nome); await pg.keyboard.press("Enter");
+      await pg.locator(".primeiro").waitFor(); await foto(pg, `${larg}-materia-vazia`);
+      conferir(!(await pg.locator("main .v-busca:visible").count()), "a matéria sem cartões mostra a busca");
+      await pg.locator(".primeiro .v-grande").click();
+      await pg.locator("dialog[open] textarea").waitFor();
+      conferir((await pg.locator("#aba-varios").getAttribute("aria-selected")) === "true", "a criação não abriu em Vários");
+    } finally {
+      const b = (await pedir({ m: "baralhos" })).baralhos.find((x) => x.nome === nome); if (b) await pedir({ m: "baralho_excluir", deck_ids: [b.id] });
+    }
+  });
+  await item("língua sem o pacote: diz o que vem, e de um toque até a Trilha nunca há tela vazia", larg, async (pg) => {
+    const achar = async () => (await pedir({ m: "baralhos" })).baralhos.find((x) => x.nome === "Francês"), tinha = await achar();
+    if (!tinha) { await pedir({ m: "baralho_criar", nome: "Francês" }); await pg.reload({ waitUntil: "load" }); await pg.waitForSelector("[data-tela=baralhos]:visible"); await irParaMaterias(pg); }
+    try {
+      await pg.locator("[data-materia=fr]:visible").first().click();
+      await pg.locator("#aba-ingles-trilha").click(); await pg.locator(".porta.vem li").nth(2).waitFor();
+      conferir(/^Baixar, [\d,]+ MB$/.test((await pg.locator(".vem .v-grande").innerText()).trim()), "o botão não diz o tamanho");
+      await foto(pg, `${larg}-lingua-sem-pacote`);
+      await pg.evaluate(() => { window.__vazios = 0; const olha = () => { const t = document.querySelector("#painel-ingles")?.innerText.trim() ?? ""; if (t.length < 20) window.__vazios++; requestAnimationFrame(olha); }; requestAnimationFrame(olha); });
+      await pg.locator(".vem .v-grande").click(); await pg.locator(".licao .v-ir").waitFor({ timeout: 30_000 }); await espera(300);
+      const vazios = await pg.evaluate(() => window.__vazios);
+      conferir(vazios <= 2, `${vazios} quadros sem nada entre o Baixar e a Trilha`);
+    } finally { if (!tinha) { const b = await achar(); if (b) await pedir({ m: "baralho_excluir", deck_ids: [b.id] }); } }
+  });
   await item("fontes e licenças: o aplicativo, as línguas e cada matéria, com o crédito de cada imagem", larg, async (pg) => {
     await pg.goto(`${URL0}/#ajustes/fontes`, { waitUntil: "load" });
     await pg.getByRole("heading", { name: "As matérias prontas" }).waitFor();

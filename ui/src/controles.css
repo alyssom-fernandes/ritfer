@@ -130,7 +130,7 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 68.75em) {
   .v-pagina { max-width: none; margin: 0; padding: 40px var(--margem) 60px; }
   .v-pagina > * { max-width: 760px; }
-  .v-pagina > h1, .v-titulo { margin-bottom: 22px; font-size: 2.375rem; }
+  .v-pagina > h1, .v-titulo { margin: 0 0 22px; font-size: 2.375rem; }
   .v-pagina .v-grande, .v-pagina .v-contorno { max-width: 360px; }
   .v-aviso { left: calc(50% + 122px); bottom: 34px; }
 }
