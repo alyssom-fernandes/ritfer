@@ -72,3 +72,41 @@ Média de quem viu, por quesito:
 ### O que não entra
 Meta diária em barra no Hoje (o total já é a meta); legenda ensinando a tocar (o botão diz "Mostrar resposta"); esconder a coluna de acertos e limitar a tabela a seis linhas (é a tabela que o computador precisa); tirar as cores das notas (são as do estudo de hoje, e quem vem do Anki as conhece); nomes na vertical; o padrão de peças no alto do Hoje.
 
+
+## Rodada 3, 24/12/2026: o produto inteiro
+**Material:** duas pranchas com vinte telas numeradas (doze do celular, oito do computador) da coleção de demonstração, já com as cinco línguas e as matérias prontas, e a lista do que o app faz. Seis notas de 0 a 10, o que falta para o 10 em cada quesito, o que tirar e uma pergunta direta: "você lançaria?".
+
+**Quem votou:** as seis. Gemini, Grok, DeepSeek e Muse viram as imagens e acertaram a pergunta de controle ("43 cartões para hoje", na tela 8). ChatGPT (sem anexos até 25/12) e Perplexity (não aceita imagem) só leram a descrição.
+
+| | Fácil | Completa | Voltar | Moderna | Celular | Computador | Média | Lançaria? |
+|---|---|---|---|---|---|---|---|---|
+| Gemini | 7,2 | 6,8 | 7,4 | 8,3 | 7,3 | 7,6 | 7,4 | não |
+| Grok | 6,5 | 8,0 | 7,5 | 8,5 | 7,0 | 8,0 | 7,6 | não |
+| DeepSeek | 7,5 | 6,5 | 7,0 | 8,0 | 7,5 | 7,0 | 7,3 | sim |
+| Muse | 7,6 | 8,0 | 6,8 | 8,3 | 7,7 | 8,0 | 7,7 | não |
+| **Média de quem viu** | **7,2** | **7,3** | **7,2** | **8,3** | **7,4** | **7,7** | **7,5** | |
+| ChatGPT (só leu) | 7,8 | 8,2 | 8,5 | 8,7 | 8,4 | 8,8 | 8,4 | sim |
+| Perplexity (só leu) | 7,0 | 6,5 | 7,5 | 7,5 | 7,5 | 7,0 | 7,2 | não |
+
+As notas são de antes das mudanças abaixo e não se comparam com as da rodada 2, que julgava três desenhos com nove telas cada. A descrição em texto trazia uma medida errada: "lateral de 180 px" (a medida da prancha reduzida; no app são 236).
+
+### O que entrou
+| Ideia | Quem | Como ficou |
+|---|---|---|
+| A primeira tela pede escolhas demais | as seis | Seis linhas só com o nome. O tamanho aparece uma vez, embaixo do botão, depois da escolha; as matérias prontas moram dentro de "Outra matéria"; "Começar do zero" saiu, porque "Outra matéria" sem nome faz o mesmo |
+| O fim de uma matéria é frio ("código de barras") | Muse, Grok, Gemini, DeepSeek | Cartões no lugar dos riscos: cheio o que já foi, vazado o que falta, com o número dentro; o botão diz para onde vai ("Estudar Espanhol") |
+| As quatro notas não se explicam a quem nunca usou o Anki | Grok; o ChatGPT pediu teste disso | Nas oito primeiras respostas de quem começou aqui, o botão diz o que a nota significa ("Com esforço") no lugar de quando o cartão volta |
+| Cartão da lição com muito roxo e o texto perdido no meio | Muse | Título no alto e quem fala no pé, como no cartão do estudo |
+| Assuntos cortados na borda | Gemini, Muse | A fita some aos poucos na borda |
+| A semana sem rótulo no celular | Muse | A letra do dia embaixo de cada peça |
+| "Mostrar resposta" no Hoje do computador disputa com "Começar" | Muse | Saiu do cartão; a tecla continua |
+| Aviso repetido ao criar no computador | Gemini | Saiu |
+
+### O que não entrou, e por quê
+- Lembrete, sequência e backup: já existem. O lembrete só funciona no endereço oficial, que tem o servidor dele.
+- Biblioteca pública de baralhos: é função social, para o futuro.
+- Juntar Praticar à Trilha, tirar a Prova ou os 300 textos: contraria o pedido e as rodadas anteriores.
+- Esconder a coluna do assunto: é por ela que se organiza no computador.
+- Refazer as miniaturas das matérias prontas num estilo só: a imagem é o conteúdo do cartão.
+- Tirar os apoios do estudo no computador: as rodadas anteriores os pediram, e a tecla `E` à vista ensina.
+- Testar com pessoas de verdade antes de divulgar (ChatGPT, Muse): é uma boa condição, mas só o dono pode cumprir. Está no relatório.

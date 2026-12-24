@@ -18,7 +18,7 @@ Decisões tomadas por delegação, no pedido de 22/12/2026: o que ficou, o que f
 - Mais ações numa folha só, com as teclas do Anki. A bandeira aparece como marca pequena com nome para o leitor de tela e não esconde a suspensão.
 - O aviso com Desfazer é preso ao número do passo no Anki: 30 s com botão, 8 s sem; espera com o dedo ou o foco nele; com outra ação por cima, sai; confere o lugar a cada toque, tecla, voltar ou mudança de janela, e só se mexe se passou a tapar o que se toca.
 - "Liberar hoje" sobe só por hoje o limite do assunto e dos de cima, num passo só do desfazer.
-- Do pacote E3: a Ajuda mora nos Ajustes também no celular; "Começar do zero" continua; a coleção só nasce depois de baixar o começo da língua; objetivo e meta perguntados em linha no fim do Hoje, depois de 5 respostas ou 5 exercícios; seções dos Ajustes com endereço próprio.
+- Do pacote E3: a Ajuda mora nos Ajustes também no celular; "Começar do zero" continua (saiu depois, na rodada final das IAs); a coleção só nasce depois de baixar o começo da língua; objetivo e meta perguntados em linha no fim do Hoje, depois de 5 respostas ou 5 exercícios; seções dos Ajustes com endereço próprio.
 - Matérias prontas também na primeira abertura, numa linha da mesma lista; quem escolhe só uma pronta cai direto no estudo dela; quem escreveu o nome e escolheu a pronta fica com a pronta; os downloads vêm antes de a coleção nascer.
 - Tipos de cartão: campos mudam na hora com Desfazer; frente, verso e estilo com "Salvar"; o rascunho espera a pessoa voltar; tipos em uso primeiro; com um tipo aberto em janela de até ~1520 px a lista de seções sai para o cartão ficar ao lado. Recusado: prévia embaixo no notebook. A pergunta sobre sincronização completa só aparece com servidor ligado e uma vez por visita.
 - Verificar a coleção num botão só, no lugar dos três menus do Anki, com o achado e a ação lado a lado, na própria tela.
@@ -248,6 +248,13 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Avanço automático | Shift+A ou "Mais ações", com os segundos e as ações das opções do baralho; uma janela por cima para a conta | tela própria de ajustes no Ritfer | as opções já existem no Anki e valem nos dois; no celular a linha só aparece se houver segundos marcados | 9ca2c3d |
 | Nota inteira | `=` adia e `!` suspende a nota, como no Anki | só o cartão | quem vem do Anki usa os quatro atalhos | 9ca2c3d |
 | Bandeira do cartão | vem com o cartão da fila | guardada só na tela | a bandeira posta no Anki não aparecia no estudo | 9ca2c3d |
+| Matéria sem cartões | um cartão vazado que abre direto a criação em "Vários" | a busca e os botões de sempre, sem nada a mostrar | o primeiro passo é colar um texto | 3651e38 |
+| Língua sem o pacote | a porta diz o que vem e fica na tela até a Trilha ter o que mostrar | trocar para a Trilha ao fim do download | eram até 21 quadros só com o título, num aparelho lento | 3651e38 |
+| Progresso de quem ainda não estudou | a semana em peças vazadas, de hoje em diante | gráficos zerados | mostra o que o estudo vai preencher | c263786 |
+| Primeira abertura (rodada final das IAs) | seis linhas só com o nome; o tamanho uma vez, embaixo do botão; as prontas dentro de "Outra matéria" | tamanho em cada linha, "Matérias prontas" e "Começar do zero" à vista | as seis IAs apontaram escolhas demais; "Outra matéria" sem nome já é começar do zero | 2b52e96 |
+| Fim de uma matéria | cartões com o número dentro, cheio o que foi e vazado o que falta; "Estudar Espanhol" | montes de riscos e "Continuar" | quatro das seis acharam frio; a peça é a mesma da semana e da lição | 2b52e96 |
+| As quatro notas, para quem começou aqui | nas oito primeiras respostas, o botão diz o que a nota significa | tela de explicação; texto a mais | ensina no lugar em que se decide, sem acrescentar palavra | 2b52e96 |
+| Semana do Hoje no celular | a letra do dia embaixo de cada peça | sem rótulo | sem ela, a peça de hoje não dizia que dia era | 2b52e96 |
 
 ### Testes mudados nesta parte, e por quê
 - `motor.mjs`, `KANA_INTEIRO`: no Windows os testes medem com Meiryo, de largura cheia, como iPhone e Android; a letra que o Windows escolhia escondia o estouro.
@@ -262,4 +269,6 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 - `regressao-licao.mjs`: mede depois do quadro pintado; antes media entre o botão nascer e a frase ceder.
 - `regressao-criacao.mjs`, `regressao-cartoes.mjs` e `regressao-estudo.mjs`: escolhem o campo de arquivo pela tela; o app ganhou um campo global, que os seletores soltos pegavam primeiro.
 - `regressao-licao.mjs`: no teclado, a segunda fala segue com Enter, sem gravar.
+- `regressao-progresso.mjs`, abertura: as prontas são procuradas dentro de "Outra matéria", onde passaram a morar, e o teste falha se voltarem à primeira tela. "Mostrar tudo" some sozinho quando a conversa acaba: o toque tem prazo curto e a volta seguinte segue. Detector novo: o botão principal fora da tela (falhava em 42 px no WebKit, com o aviso de áudio).
+- `varredura-exercicios.mjs` e `iphone.mjs`: começam por "Outra matéria" e "Continuar", já que "Começar do zero" saiu.
 - `regressao.mjs`, "C1 controle": nos dois lados só vale a gravação segurada; antes, outra gravação do app às vezes salvava a revisão e o controle falhava por sorte. A ordem do app passa sozinha, e a antiga perde.
