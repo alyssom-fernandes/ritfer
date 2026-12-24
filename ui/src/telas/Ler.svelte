@@ -9,6 +9,7 @@
   import { lingua } from "../lib/lingua/atual.svelte";
   import NaLingua from "../lib/lingua/NaLingua.svelte";
   import { onMount, tick, untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import Fabrica from "../lib/idioma/Fabrica.svelte";
   import Semente from "../lib/idioma/Semente.svelte";
   import Producao from "../lib/idioma/Producao.svelte";
@@ -84,6 +85,8 @@
   let fonte = $state("todas");
   let busca = $state("");
   let filtrando = $state(false);
+  /** na tela larga os dois filtros cabem ao lado da busca, sempre à vista */
+  const LARGA = new MediaQuery("(min-width: 68.75em)");
   let pagina = $state(1);
   const FONTES: Record<string, { nome: string; e: (t: Texto) => boolean }> = {
     todas: { nome: "Todos os tipos", e: () => true },
@@ -94,6 +97,8 @@
   /** só os tipos que a língua tem */
   const tipos = $derived(Object.entries(FONTES).filter(([, f]) => lista.some(f.e)));
   let ordem = $state<"facil" | "nivel">("facil");
+  /** quantos filtros estão ligados, para dizer no botão do celular */
+  const escolhas = $derived(Number(fonte !== "todas") + Number(ordem !== "facil"));
   const NIVEIS = ["A1", "A2", "B1", "B2"];
   const nivelDito = (n: string) => (NOME_NIVEL[n] ? `${n} (${NOME_NIVEL[n]})` : n);
   /** sem o teste e sem cartões que bastem, "17% conhecido" fala do app, não da pessoa: vale o nível */
@@ -518,14 +523,16 @@
         <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
       {/each}
     </div>
-    <div class="procura"><input class="v-busca" type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" autocomplete="off" />
-      <button class="v-elo" onclick={() => (filtrando = !filtrando)} aria-expanded={filtrando}>Filtrar{fonte !== "todas" || ordem !== "facil" ? " (1)" : ""}</button></div>
-    {#if filtrando}<div class="dois">
+    {#snippet filtros()}
       <label class="v-campo"><span class="so-leitor">Tipo de texto</span><select bind:value={fonte}>
         {#each tipos as [id, f] (id)}<option value={id}>{f.nome}</option>{/each}
       </select></label>
       <label class="v-campo"><span class="so-leitor">Ordem</span><select bind:value={ordem}><option value="facil">Mais fáceis</option><option value="nivel">Por nível</option></select></label>
-    </div>{/if}
+    {/snippet}
+    <div class="procura" class:larga={LARGA.current}><input class="v-busca" type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" autocomplete="off" />
+      {#if LARGA.current}{@render filtros()}
+      {:else}<button class="v-elo" onclick={() => (filtrando = !filtrando)} aria-expanded={filtrando}>Filtrar{escolhas ? ` (${escolhas})` : ""}</button>{/if}</div>
+    {#if filtrando && !LARGA.current}<div class="dois">{@render filtros()}</div>{/if}
 
     <ul class="v-linhas textos">
       {#each visiveis as t (t.id)}
@@ -735,7 +742,7 @@
     .convite > * { grid-column: 1; }
     .ler .convite p { margin-bottom: 0; }
     .convite .acoes { grid-column: 2; grid-row: 1 / span 2; }
-    .procura { max-width: 720px; margin: -62px 0 14px auto; }
+    .procura.larga { max-width: 1000px; margin: -62px 0 14px auto; }
   }
   .convite strong { display: block; font-size: min(1.8125rem, 9.06vw); line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
   .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
@@ -744,8 +751,9 @@
   .ler .v-busca { min-height: 48px; }
   .procura { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; margin-bottom: 8px; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
-  .dois .v-campo { margin: 0; }
-  .dois select { min-height: 48px; padding-block: 8px; }
+  .procura.larga { grid-template-columns: minmax(0, 1fr) 13.5rem 10.5rem; gap: 10px; margin-bottom: 14px; }
+  :is(.dois, .procura) .v-campo { margin: 0; }
+  :is(.dois, .procura) select { min-height: 48px; padding-block: 8px; }
   .textos { margin-bottom: 6px; }
   .conhece { margin: -4px 0 18px; font-size: 0.9375rem; }
   .conhece b { color: var(--tinta); }

@@ -334,9 +334,9 @@
   @media (min-width: 68.75em) {
     .escuta { max-width: min(90rem, 100% - 96px); height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 28vw, 420px); column-gap: clamp(40px, 5vw, 88px); padding-top: 16px; }
     .cab { grid-column: 1 / -1; padding: 8px 0 0; }
-    .corpo { width: 100%; max-width: 45rem; justify-self: center; padding: 20px 0 0; min-height: 0; overflow-y: auto; }
+    .corpo { width: 100%; max-width: clamp(720px, 37.5vw, 1040px); justify-self: center; padding: 20px 0 0; min-height: 0; overflow-y: auto; }
     .corpo :global(> .mesa > .cartao) { min-height: min(360px, 46dvh); }
-    .ao-lado { min-height: 0; margin-left: -10px; padding: 20px 0 0 10px; display: grid; grid-template-rows: minmax(12rem, 1fr) auto; gap: 16px; overflow-y: auto; }
+    .ao-lado { min-height: 0; margin-left: -10px; padding: 20px 0 0 10px; display: grid; grid-template: minmax(12rem, 1fr) auto / minmax(0, 1fr); gap: 16px; overflow-y: auto; }
     .ao-lado h2 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 700; }
     .na-fila { min-height: 0; display: flex; flex-direction: column; }
     .na-fila ol { flex: 1; min-height: 0; margin: 0 0 0 -10px; padding: 0 6px 0 0; overflow: hidden auto; list-style: none; position: relative; }

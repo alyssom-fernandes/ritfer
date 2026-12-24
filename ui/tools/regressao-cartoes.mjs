@@ -53,6 +53,8 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     } catch (e) {
       falhas++; console.log(`FALHOU ${w} ${nome}: ${String(e.message ?? e).split("\n").slice(0, 3).join(" ").slice(0, 300)}`);
       if (FOTOS) await p.screenshot({ path: join(FOTOS, `falha-${w}-${nome.replace(/[^\p{L}\d]+/gu, "-").slice(0, 60)}.png`) }).catch(() => {});
+      // uma falha não pode derrubar as seguintes: fecha o que ficou aberto e volta ao começo
+      await p.goto(`${URL0}/#sem-guia`).catch(() => {}); await p.reload().catch(() => {}); await espera(800);
     }
   };
   const igual = (tem, quer, oque) => (tem === quer ? "" : `${oque}: ${tem}, esperava ${quer}`);
@@ -146,6 +148,8 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("mover só pelo teclado: o foco nasce no primeiro destino, a letra pula e Enter move", async () => {
     await buscar(palavra); await escolherCartoes(p, 0); await agirNosCartoes(p, "Mover"); await p.waitForSelector("dialog .v-linhas button"); await espera(150);
     const nomes = (await p.locator("dialog .v-linhas button span").allInnerTexts()).map((x) => x.trim()), emFoco = () => p.evaluate(() => document.activeElement?.querySelector("span")?.textContent?.trim() ?? document.activeElement?.tagName);
+    // no toque o foco não nasce na lista (o anel só confundiria): quem liga um teclado chega com o Tab
+    if (w < 720) await p.locator("dialog .v-linhas button").first().focus();
     const f = igual(await emFoco(), nomes[0], "o foco ao abrir"); if (f) return f;
     await p.keyboard.press("End"); const u = igual(await emFoco(), nomes.at(-1), "End"); if (u) return u;
     await p.keyboard.press("Home"); const letra = nomes.at(-1)[0].toLowerCase(); await p.keyboard.press(letra);
