@@ -141,7 +141,8 @@ const TELAS = [
   ["frase nova", async (p) => { const b = p.locator("dialog button:has-text('Frase nova')"); if (!(await b.count())) { await p.keyboard.press("Escape"); return false; } await b.click(); await p.waitForTimeout(1500); }],
   ["progresso", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".mais-numeros"); await p.waitForTimeout(500); }],
   ["progresso, mais números", async (p) => { await p.click(".mais-numeros button"); await p.waitForSelector(".secoes"); await p.waitForTimeout(400); }],
-  ["progresso, tudo aberto", async (p) => { await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
+  // no computador só um assunto fica aberto, ao lado da lista: mede-se o mais cheio deles
+  ["progresso, tudo aberto", async (p) => { if (p.viewportSize().width >= 1100) { await p.locator(".secoes summary", { hasText: "Próximos 30 dias" }).click(); await p.waitForTimeout(500); return; } await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
   ["baralhos", async (p) => { await irParaMaterias(p); await p.waitForSelector(".baralho"); }],
   ["nova matéria", async (p) => { await p.click(".baralhos button:has-text('Nova matéria')"); await p.waitForSelector("dialog .linguas"); }],
   // (a coleção de teste pode só ter línguas: aí não há esta tela)

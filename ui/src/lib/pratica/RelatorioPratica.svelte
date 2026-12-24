@@ -114,11 +114,14 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
+  /** seção só de zeros não ajuda ninguém: cada uma aparece quando tem o que mostrar */
+  const temTempo = $derived(!!tempoTudo && Object.keys(NOMES).some((t) => tempoTudo![t as TipoTempo] >= 60_000));
 </script>
 
 <SuaSemana />
 
 <div class="grade">
+  {#if temTempo}
   <section class="bloco" aria-labelledby="t-horas">
     <h2 id="t-horas" class="com-dica">Tempo com o {lingua.nome} <Dica rotulo="Como o tempo é contado" texto="Leitura conta com um texto aberto no leitor; escuta, com áudio tocando na prática; vídeo, com o vídeo tocando; fala, com o gravador ligado. Só neste aparelho, e só com a janela à vista." /></h2>
     {#if input}
@@ -137,6 +140,7 @@
       </table>
     {/if}
   </section>
+  {/if}
 
   <section class="bloco" aria-labelledby="t-vocab">
     <h2 id="t-vocab" class="com-dica">Palavras conhecidas <Dica rotulo="Como se conta" texto="Lemas (go, went e gone contam como go) aprendidos em cartões, marcados como sabidos no leitor, que aparecem nos seus cartões ou que o teste de vocabulário indicou. As do teste são uma estimativa; as outras, marcas suas." /></h2>
@@ -161,6 +165,7 @@
     {/if}
   </section>
 
+  {#if dominio.some((d) => d.total)}
   <section class="bloco" aria-labelledby="t-dom">
     <h2 id="t-dom" class="com-dica">Acerto por habilidade <Dica rotulo="O que é a coluna de itens novos" texto="Nas últimas 4 semanas. Itens novos são frases, sons ou textos que você ainda não tinha visto naquele exercício: o acerto neles mostra se o treino passou para o novo. Entre parênteses, a faixa provável do acerto de verdade (95%); com menos de 20 tentativas, o app não arrisca um número e mostra quantas já foram (um traço quando nenhuma). Não é um nível do Quadro Europeu: para isso, o Nivelamento." /></h2>
     <table class="tabela">
@@ -172,21 +177,24 @@
       </tbody>
     </table>
   </section>
+  {/if}
 
+  {#if transf.total}
   <section class="bloco" aria-labelledby="t-transf">
     <h2 id="t-transf" class="com-dica">Palavras em frases novas <Dica rotulo="De onde vem" texto="No estudo, depois da resposta, F mostra a palavra do cartão numa frase que você nunca viu. Aqui, quantas vezes você disse que entendeu." /></h2>
     <p class="grande"><strong>{pct(transf.ok, transf.total)}</strong></p>
-    <p>{transf.total ? `${transf.ok} de ${transf.total} entendidas.` : "Ainda nenhuma: no estudo, depois da resposta, aperte F."}</p>
+    <p>{transf.ok} de {transf.total} entendidas.</p>
   </section>
+  {/if}
 
+  {#if erros.length}
   <section class="bloco" aria-labelledby="t-erros">
     <h2 id="t-erros">Erros que mais voltam</h2>
-    {#if erros.length}
       <ol class="erros">{#each erros.slice(0, 5) as e (e.padrao)}<li>{e.rotulo} <small>({e.vezes} {e.vezes === 1 ? "vez" : "vezes"})</small></li>{/each}</ol>
       {#if onpraticar}<button class="botao" onclick={() => onpraticar("erros")}>Treinar esses erros</button>
       {/if}
-    {:else}<p>Nenhum erro esperando reparo.</p>{/if}
   </section>
+  {/if}
 
   {#if exp}
     <section class="bloco" aria-labelledby="t-exp">
@@ -202,7 +210,7 @@
 </div>
 
 <style>
-  .grade { columns: 4 340px; column-gap: var(--e4); }
+  .grade { columns: 4 340px; column-gap: var(--e4); margin-top: var(--e4); }
   .grade > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
   .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .tabela th, .tabela td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--linha); }
