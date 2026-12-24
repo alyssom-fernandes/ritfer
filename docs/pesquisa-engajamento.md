@@ -120,7 +120,8 @@ O que entrou (22/12/2026):
 - **Nove títulos**, um em cada marco: Faísca (3 dias seguidos), Chama (7), Labareda (14), Fogueira (30), Forja (100),
   Farol (180), Sol (365), Estrela (500) e Constelação (1.000). Saem do recorde, então não caem quando a sequência
   recomeça (o passado nunca some). Aparecem em Progresso ("Título: Farol; o próximo, Sol, aos 365 dias seguidos"),
-  na lista de Marcos e no fim da sessão em que um título novo chega ("Novo título: Fogueira.").
+  na lista de Marcos e no fim da sessão em que um título novo chega (desde 24/12, um cartão com o título de antes, que
+  vira para o novo).
 
 O que fica como opção, para o dono decidir:
 - O halo da "sequência perfeita" no foguinho (dias seguidos sem folga nem volta).

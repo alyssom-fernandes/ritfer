@@ -4,6 +4,8 @@ O que foi construído em 15/12/2026 a partir do plano de produto (`docs/plano-de
 
 ## Pacote de dados (`ui/public/pacotes/en`)
 
+> Retrato de 15/12/2026, quando só havia inglês. Desde a rodada nível mundial, cada língua é um pacote no formato de [pacote-de-lingua.md](pacote-de-lingua.md), montado por `conteudo/ferramentas/montar-lingua.mjs`. As contagens de hoje estão em [relatorio-nivel-mundial.md](relatorio-nivel-mundial.md).
+
 O pacote é gerado por `conteudo/ferramentas/pacote.mjs` a partir de `dados/acervo`, que é baixado à parte e fica fora do git. As licenças estão em `pacotes/en/LEIA-ME.md`.
 
 | Arquivo | Conteúdo | Tamanho |
