@@ -51,7 +51,8 @@
         f.style.setProperty("--n", String((f.textContent ?? "").trim().length));
         f.style.fontSize = ""; f.style.overflowWrap = "normal";
         if (f.clientWidth && f.scrollWidth > f.clientWidth + 1) f.style.fontSize = `${Math.max(20, Math.floor((parseFloat(getComputedStyle(f).fontSize) * f.clientWidth) / f.scrollWidth))}px`;
-        f.style.overflowWrap = "";
+        // coube (ou passou menos de um pixel): sem a quebra, para a última letra não ir sozinha à linha de baixo
+        if (!f.clientWidth || f.scrollWidth > f.clientWidth + 1) f.style.overflowWrap = "";
       }
     };
     ajustar();

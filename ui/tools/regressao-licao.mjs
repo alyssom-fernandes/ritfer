@@ -5,7 +5,7 @@
 //   RITFER_FOTOS=pasta guarda cada tela da primeira lição (RITFER_TEMA=claro|escuro); RITFER_LINGUA=es troca a língua.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { irPara, irParaMaterias } from "./ir.mjs";
 import { motor, MOTOR, pagina } from "./motor.mjs";
@@ -192,6 +192,24 @@ for (const [w, h] of LARGURAS) {
       ruim.push(...await passo());
     }
     return ruim.join(" | ") || (/de primeira/.test(await p.locator(".v-ex").innerText()) ? "" : "não chegou ao fim");
+  });
+  await item("a fala mais comprida de repetir cabe na tela, sem som e com som", async () => {
+    // 18 palavras é o teto que a lição aceita: a maior fala dos diálogos entra no passo de repetir
+    const dialogos = JSON.parse(readFileSync(new URL(`../../conteudo/${L}/pratica/dialogos.json`, import.meta.url), "utf8"));
+    const f = (dialogos.itens ?? dialogos).flatMap((d) => d.falas).filter((x) => x.t.split(/\s+/).length <= 18).sort((a, b) => b.t.length + b.pt.length - a.t.length - a.pt.length)[0], ruim = [];
+    for (const som of [false, true]) {
+      await abrir({ som }); await trilha(); await comecar();
+      const pos = await p.evaluate(([nome, f, som]) => new Promise((ok) => { const r = indexedDB.open(nome); r.onsuccess = () => { const db = r.result, s = db.transaction("kv", "readwrite").objectStore("kv"), q = s.get("licao"); q.onsuccess = () => {
+        const g = q.result, a = g?.licao ? g : g?.valor, k = a.licao.passos.findIndex((x) => x.tela === "repetir"); if (k < 0) { db.close(); return ok(-1); }
+        Object.assign(a.licao.passos[k].x, { t: f.t, pt: f.pt, a: som ? a.licao.passos[k].x.a : undefined }); a.i = a.fila.findIndex((y) => y.k === k); const z = s.put(g, s.keyPath ? undefined : "licao"); z.onsuccess = () => { db.close(); ok(k); };
+      }; }; }), [L === "en" ? "ritfer-pratica" : `ritfer-pratica-${L}`, f, som]);
+      if (pos < 0) return "a lição não tem passo de repetir";
+      await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible"); await trilha(); await comecar(); await p.waitForSelector(".v-ex .v-grava, .v-ex .pe .v-grande"); await espera(1200);
+      if (!(await p.locator(".v-ex .cartao .v-frase").innerText()).includes(f.t.slice(0, 12))) return "a fala trocada não apareceu";
+      if (FOTOS) await p.screenshot({ path: join(FOTOS, `fala-comprida-${w}-${som ? "com" : "sem"}-som.png`) });
+      for (const x of await medir()) ruim.push(`${som ? "com" : "sem"} som: ${x}`);
+    }
+    return ruim.join(" | ");
   });
   await item("escolher outra capacidade põe o cartão no lugar dela", async () => {
     await abrir(); await trilha();

@@ -82,7 +82,7 @@
     <div class="px">
       {#if x.vaos}
         <p class="v-frase dita" lang={tag}><span class="so-leitor">{alvo}</span><span aria-hidden="true">{#each cadeias as c, k (k)}{#if k && partes[c[0]].espaco && !temElo(c[0] - 1)}{" "}{:else if k}<wbr />{/if}<span class="junta">{#each c as n (n)}{partes[n].t}{#if n < partes.length - 1 && temElo(n)}{@render elo(n)}{/if}{/each}</span>{/each}</span></p>
-      {:else}<p class="v-frase px-palavra" class:media={longa} lang={tag}><span class="so-leitor">{alvo}</span><span aria-hidden="true">{#each partes as p, n (n)}{p.espaco ? " " : ""}<span class:forte={x.certas.includes(n)}>{p.t}</span>{/each}</span></p>{/if}
+      {:else}<p class="v-frase px-palavra" class:media={longa} lang={tag}><span class="so-leitor">{alvo}</span><span aria-hidden="true">{#each partes as p, n (n)}{#if p.espaco}{" "}{:else if n}<wbr />{/if}<span class:forte={x.certas.includes(n)}>{p.t}</span>{/each}</span></p>{/if}
       <p class="v-traducao">{x.pt}</p>
       <p class="px-porque">{x.e}</p>
       {#if x.vaos && (livres.length || sobrou)}<p class="legenda" aria-hidden="true">{#if sobrou}<span><span class="elo sobra">{@render traco(cortes)}</span>{cortes ? "não se corta" : "não se liga"}</span>{/if}{#if livres.length}<span><span class="elo livre">{@render traco(cortes)}</span>tanto faz</span>{/if}</p>{/if}
@@ -154,6 +154,8 @@
   @media (hover: hover) { .exemplo:hover { background: var(--superficie-2); } }
   @media (min-width: 68.75em) { .fala { font-size: 2.5rem; row-gap: 8px; } .vao { min-height: 66px; } .vao i { height: 60px; padding-bottom: 12px; } .vao i:has(.corte) { padding-bottom: 6px; place-items: end center; } }
   @media (max-width: 25.9375em) { .fala { font-size: min(1.6875rem, 8.44vw); } .partes button { padding-inline: 6px; font-size: min(2rem, 10vw); } .longa button { font-size: 1.375rem; } }
+  /* tela baixa: errando uma composta comprida, a palavra, a explicação e a frase ainda cabem com o botão */
+  @media (max-height: 38.75em) and (max-width: 44.99em) { .v-frase.dita.dita { line-height: 1.34; } .exemplo { min-height: 44px; padding: 8px 12px; gap: 9px; font-size: 0.9375rem; line-height: 1.3; } }
   :global(:root[data-apertada]) .fala { font-size: 1.375rem; row-gap: 2px; }
   :global(:root[data-apertada]) .vao { min-height: 44px; margin-inline: -4px; }
   :global(:root[data-apertada]) .vao i { height: 40px; }

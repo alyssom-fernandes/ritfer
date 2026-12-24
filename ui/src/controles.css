@@ -262,6 +262,14 @@ button.v-fala { cursor: pointer; }
 .v-grava-rotulo { justify-self: center; margin: -2px 0 0; text-align: center; font-size: 0.9375rem; font-weight: 640; color: var(--grafite); }
 /* já gravou: o próximo passo é outro, e o microfone deixa de ser o botão cheio */
 .v-grava.feita { background: var(--superficie-2); color: var(--tinta); }
+/* tela baixa: o nome vai para o lado do botão, e o cartão fica com a altura */
+@media (max-height: 38.75em) and (max-width: 44.99em) {
+  .mesa .pe:has(> .v-grava) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; }
+  .mesa .pe:has(> .v-grava) > :not(.v-grava, .v-grava-rotulo) { flex: 0 0 100%; }
+  .mesa .pe > .v-grava { width: 60px; height: 60px; }
+  .mesa .pe > .v-grava-rotulo { margin: 0; justify-self: start; text-align: left; }
+  .v-ex .cartao .v-traducao { font-size: 0.9375rem; line-height: 1.32; }
+}
 /* vazio: uma peça grande, vazada como tudo que falta fazer, uma frase e uma ação */
 .v-vazio { display: grid; justify-items: start; gap: 0; padding-top: 8vh; }
 .v-vazio > i { width: 74px; height: 104px; margin-bottom: 28px; border: 3px solid var(--campo); border-radius: 14px; }
@@ -292,12 +300,27 @@ button.v-fala { cursor: pointer; }
   .v-ex .mesa .v-ops.curtas.tres > button { min-height: 72px; }
   .v-ex .mesa .v-ops.curtas.tres > button:first-child { border-radius: 20px 6px 6px 20px; }
   .v-ex .mesa .v-ops.curtas.tres > button:last-child { border-radius: 6px 20px 20px 6px; }
-  .v-pagina.ler > *, .v-pagina.praticar > * { max-width: 1040px; }
+  .v-pagina.ler > *, .v-pagina.praticar > * { max-width: none; }
   .v-pagina.ler .textos, .v-pagina.praticar .v-secoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
+  /* a quinta área (o progresso da prática) atravessa a página, com a lista dela em colunas */
+  .v-pagina.praticar .v-secoes > details:nth-child(5) { grid-column: 1 / -1; }
+  .v-pagina.praticar .v-secoes > details:nth-child(5) > .v-linhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
   .v-destaque { min-height: 190px; padding: 28px 80px 28px 32px; }
   .v-destaque strong { font-size: 2.25rem; }
   .v-destaque::after { clip-path: polygon(calc(100% - 42px) 0, 100% 0, 100% 100%, calc(100% - 24px) 100%); }
   .v-destaque span { max-width: 56ch; font-size: 1.03125rem; }
 }
+/* tela grande: a lista de textos em três colunas (quatro na muito larga), as quatro áreas da prática lado a lado, e a ação
+   do cartão do alto na ponta direita, para o cartão largo não ficar vazio */
+@media (min-width: 112.5em) {
+  .v-pagina.ler .textos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v-pagina.ler .textos ~ .v-linhas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; }
+  .v-pagina.praticar .v-secoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 48px; }
+  .v-pagina.praticar > .v-linhas, .v-pagina.praticar .v-secoes > details:nth-child(5) > .v-linhas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+  .v-pagina:is(.ler, .praticar) > .v-destaque { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 48px; min-height: 156px; padding-right: 96px; }
+  .v-pagina:is(.ler, .praticar) > .v-destaque > * { grid-column: 1; }
+  .v-pagina:is(.ler, .praticar) > .v-destaque > .ir { grid-column: 2; grid-row: 1 / span 3; margin: 0; min-height: 54px; padding: 0 28px; font-size: 1.0625rem; }
+}
+@media (min-width: 146em) { .v-pagina.ler .textos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .v-destaque q { display: block; margin-top: 10px; quotes: none; font-size: 1.125rem; line-height: 1.38; font-weight: 560; }
 .v-destaque q + span { margin-top: 12px; font-size: 0.90625rem; }

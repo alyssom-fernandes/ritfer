@@ -144,9 +144,9 @@
 <style>
   /* O que as cinco telas têm em comum. O cartão e o pé são da casa (Mesa.svelte); aqui só o que é destas telas. */
   :global(.px-como) { margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 660; font-stretch: 103%; text-wrap: balance; }
-  :global(.px-frente) { display: grid; gap: 16px; justify-items: start; outline: none; --px-grifo: var(--dobra); }
+  :global(.px-frente) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start; outline: none; --px-grifo: var(--dobra); }
   :global(.px-frente > :is(.mesa-frase, .partes)) { width: 100%; }
-  :global(.px) { display: grid; gap: 12px; }
+  :global(.px) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   :global(.px-porque) { margin: 0; font-size: 1.0625rem; line-height: 1.42; font-weight: 560; text-wrap: pretty; }
   :global(.v-ex .cartao .px-palavra) { font-size: clamp(min(2.375rem, 11.88vw), 12vw, 3.75rem); line-height: 1.12; font-weight: 760; font-stretch: 110%; letter-spacing: -0.03em; }
   :global(.v-ex .cartao .px-palavra.media) { font-size: min(1.75rem, 8.75vw); line-height: 1.3; }

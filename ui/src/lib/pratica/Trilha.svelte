@@ -266,9 +266,9 @@
     .partes { grid-row: 3; grid-column: 2; margin-top: 26px; gap: 8px 16px; }
     .v-ir { grid-row: 3; grid-column: 1; margin-top: 26px; }
   }
-  /* com folga de sobra, o texto ganha a coluna dele */
-  @media (min-width: 118em) {
-    .trilha > .lados { grid-template-columns: minmax(0, 820px) minmax(720px, 1100px); }
+  /* com folga de sobra, o texto ganha a coluna dele. Os dois mínimos são zero: o caminho enche primeiro, e o resto é do lado */
+  @media (min-width: 146em) {
+    .trilha > .lados { grid-template-columns: minmax(0, 860px) minmax(0, 1180px); }
     aside { grid-template-columns: minmax(320px, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
     .texto span { font-size: 1.75rem; }
   }

@@ -16,6 +16,7 @@
   import { guardarGravacao } from "../armazem";
   import { esperar, parar } from "../audio";
   import Mesa from "../Mesa.svelte";
+  import { semSom } from "../semSom.svelte";
   import type { FalaLicao } from "../licao";
 
   let { ap, x, chave, aoDizer, seguir, semFalar }: {
@@ -23,6 +24,8 @@
     aoDizer: (gravou: boolean) => void; seguir: () => void; /** agora não dá para falar: o bloco vira escrever */ semFalar: () => void;
   } = $props();
   const mic = microfone(), grava = temGravador();
+  /** sem o modelo para ouvir, a pessoa lê em voz alta, e os botões de ouvir não têm o que fazer */
+  const mudo = $derived(!!semSom.motivo);
   let rec = $state.raw<Gravacao | null>(null), minha = $state.raw<Blob | null>(null), soando = $state<"" | "modelo" | "minha">(""), aviso = $state(""), vez = 0, contou = false;
 
   onMount(() => void modelo());
@@ -57,21 +60,23 @@
 <svelte:window onkeydown={tecla} />
 
 <Mesa>
-  {#snippet topo()}<p class="px-como">Ouça e repita em voz alta</p>{/snippet}
+  {#snippet topo()}<p class="px-como">{mudo ? "Leia em voz alta" : "Ouça e repita em voz alta"}</p>{/snippet}
   {#snippet frente()}
     <div class="px-frente" tabindex="-1">
       <p class="v-frase" lang={LINGUAS[ap.l].tag}><TextoLingua a={ap} t={x.t} /></p>
       <p class="v-traducao">{x.pt}</p>
-      <div class="ouvir">
-        <button class="px-ouve" onclick={() => void modelo()}><Icone nome="som" tamanho={22} />Ouvir</button>
-        <button class="v-elo" onclick={() => void modelo(0.75)}>Devagar</button>
-      </div>
+      {#if !mudo}
+        <div class="ouvir">
+          <button class="px-ouve" onclick={() => void modelo()}><Icone nome="som" tamanho={22} />Ouvir</button>
+          <button class="v-elo" onclick={() => void modelo(0.75)}>Devagar</button>
+        </div>
+      {/if}
     </div>
   {/snippet}
   {#snippet pe()}
     {#if grava}
       <button class="v-grava" class:feita={!!minha && !rec} onclick={() => void gravar()} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a sua voz"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
-      <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : soando === "minha" ? "A sua voz" : soando === "modelo" && minha ? "O modelo" : minha ? "Gravar de novo" : "Toque e repita"}</p>
+      <p class="v-grava-rotulo" role="status">{rec ? "Gravando. Toque para parar" : soando === "minha" ? "A sua voz" : soando === "modelo" && minha ? "O modelo" : minha ? "Gravar de novo" : mudo ? "Toque e leia" : "Toque e repita"}</p>
       {#if aviso}<p class="v-traducao" role="alert">{aviso}</p>{/if}
     {/if}
     {#if minha && !rec}

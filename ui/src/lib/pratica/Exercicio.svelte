@@ -29,6 +29,10 @@
 
   onMount(() => { if (naLicao) return; semSom.limpar(); return () => semSom.limpar(); });
   let tentando = $state(false);
+  // o aviso inteiro sai uma vez por exercício; nos passos seguintes, com o mesmo motivo, basta uma linha
+  let dito = $state<string | null>(null), mostrado: string | null = null;
+  $effect(() => { const m = semSom.motivo; if (m) mostrado = m; else if (mostrado) { dito = mostrado; mostrado = null; } });
+  const curto = $derived(!!semSom.motivo && semSom.motivo === dito);
   async function tentarSom() { tentando = true; await semSom.tentar().catch(() => {}); tentando = false; }
 
   let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", pular, raiz = false, children, lado }: {
@@ -88,8 +92,9 @@
     </div>
   {/if}
   {#if semSom.motivo}
-    <div class="sem-som" role="alert">
-      <p>{semSom.motivo === "rede" ? "Sem internet: o áudio não chegou."
+    <div class="sem-som" class:curto role="alert">
+      <p>{curto ? (semSom.motivo === "rede" ? "Sem internet." : semSom.motivo === "voz" ? `Sem voz em ${lingua.nome.toLowerCase()}.` : "Falta este áudio.")
+        : semSom.motivo === "rede" ? "Sem internet: o áudio não chegou."
         : semSom.motivo === "voz" ? `Este aparelho não tem voz em ${lingua.nome}. ${ondeInstalarVoz()}` : "Falta o áudio desta frase."}{#if pular}{" "}Esta pergunta não conta.{/if}</p>
       <div><button class="v-elo" onclick={tentarSom} disabled={tentando}>Tentar de novo</button>
         {#if pular}<button class="v-elo" onclick={() => { semSom.limpar(); pular!(); }}>Pular sem contar</button>{/if}</div>
@@ -126,6 +131,7 @@
   .sem-som { margin: 12px var(--beira) 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 1rem; line-height: 1.4; }
   .sem-som p { margin: 0; }
   .sem-som div { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .sem-som.curto { padding-block: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; }
   .corpo-ex { flex: 1; padding: 26px var(--beira) 0; }
   .coluna-ex { display: grid; gap: 22px; align-content: start; min-width: 0; }
   /* a mesa e o fim da rodada ocupam a tela inteira */
@@ -146,6 +152,7 @@
     .pecas { gap: 4px; }
     .corpo-ex:has(> :global(.mesa)) { padding-top: 8px; }
     .sem-som { margin-top: 6px; padding: 6px 14px 0; font-size: 0.9375rem; line-height: 1.3; }
+    .sem-som.curto { margin-top: 2px; padding-block: 0; }
   }
   /* no computador, a tela inteira é do exercício: o topo vai de ponta a ponta, com o andamento à direita */
   @media (min-width: 68.75em) {

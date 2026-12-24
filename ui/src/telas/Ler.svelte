@@ -689,6 +689,14 @@
   .convite .acoes .v-grande { padding: 0 20px; border-radius: 13px; font-weight: 720; }
   @media (max-width: 21.9em) { .convite { padding-inline: 20px 40px; } .convite .acoes { flex-wrap: wrap; } }
   @media (min-width: 45em) { .convite { padding: 28px 80px 28px 32px; } }
+  /* tela grande: os níveis e a busca na mesma linha, e as ações do convite na ponta */
+  @media (min-width: 112.5em) {
+    .convite { min-height: 156px; padding-right: 96px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 48px; }
+    .convite > * { grid-column: 1; }
+    .ler .convite p { margin-bottom: 0; }
+    .convite .acoes { grid-column: 2; grid-row: 1 / span 2; }
+    .procura { max-width: 720px; margin: -62px 0 14px auto; }
+  }
   .convite strong { display: block; font-size: min(1.8125rem, 9.06vw); line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
   .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .resultado { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 18px; margin: 0 0 18px; color: var(--grafite); }
