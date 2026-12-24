@@ -272,6 +272,18 @@ for (const [w, h] of LARGURAS) {
   } }; };
   const novo = { fragmento: "", antes: casca, guardado: { "ritfer:objetivo-dispensado": "", "ritfer:guia-visto": "1" } };
   const inicio = (p) => p.waitForSelector(".boas-vindas .linha", { timeout: 40000 });
+  // com a letra a 200% rolar é esperado: a lista fica numa coluna só
+  if (Number(process.env.RITFER_LETRA ?? 100) <= 130)
+  // as matérias prontas ficavam embaixo do botão, sem sinal de que a lista continuava
+  await item("abertura: a lista inteira aparece sem rolar", async (p) => {
+    await inicio(p); await p.getByText("Espanhol", { exact: true }).first().waitFor(); const era = p.viewportSize(), ruim = [];
+    for (const [w, h] of era.width < 700 ? [[390, 844], [390, 664], [375, 667], [360, 640], [320, 568]] : [[1280, 720], [1536, 864]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); await foto(p, `ab-lista-${w}x${h}`, false);
+      const n = await p.evaluate(() => { scrollTo(0, 0); const pe = document.querySelector(".boas-vindas form .pe").getBoundingClientRect(); return [...document.querySelectorAll(".boas-vindas .linha")].filter((l) => l.getBoundingClientRect().bottom > pe.top + 1).length; });
+      if (n) ruim.push(`${w}×${h}: ${n} escondidas`);
+    }
+    await p.setViewportSize(era); return ruim.join(", ");
+  }, POUCO, novo);
   await item("abertura: uma língua, até a primeira resposta", async (p) => {
     await inicio(p); await p.getByText("Espanhol", { exact: true }).first().waitFor(); await p.waitForTimeout(300); await foto(p, "ab-0"); let x = await larga(p); if (x) return x;
     const t0 = Date.now(); let toques = 0; const tocar = async (l) => { toques++; await l.click(); };

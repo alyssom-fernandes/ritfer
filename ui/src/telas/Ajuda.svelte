@@ -111,7 +111,7 @@
 
 <style>
   .v-busca { max-width: 460px; }
-  .grupos { display: grid; gap: 32px; margin-top: 28px; }
+  .grupos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
   .ajuda h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; }
   details { padding: 0; }
   summary { text-wrap: balance; }
@@ -121,9 +121,11 @@
   /* no toque as teclas somem do app todo (tokens.css); aqui a pessoa pediu por elas */
   .teclas :global(kbd) { display: inline-block !important; }
   @media (min-width: 90em) {
-    .grupos { grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; }
+    .grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; align-items: start; }
     /* a lista de teclas pede a largura toda */
     section:last-child:has(.teclas) { grid-column: 1 / -1; }
     .teclas :global(.atalhos) { grid-template-columns: 1fr 1fr; gap: 26px 56px; }
+    /* letra bem maior: uma coluna só, como no celular */
+    :global(:root[data-letra-grande]) .grupos, :global(:root[data-letra-grande]) .teclas :global(.atalhos) { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

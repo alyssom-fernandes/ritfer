@@ -231,8 +231,10 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Quem erra a frase inteira | "A frase era esta" | "14 palavras passaram despercebidas" | contar tudo como distração soa a deboche | 25d4c49 |
 | Hoje depois da lição | "1 lição feita hoje" e "Fazer mais uma lição" | o mesmo cartão de antes | parecia que a lição não tinha contado | 25d4c49 |
 | Exercícios de falar no teclado | Espaço grava e para, Enter segue, à vista no computador | só no mouse | a lição travava no teclado no passo de repetir | 25d4c49 |
-| Hífen com letra grande | só em palavra de 15 letras ou mais, e nunca em título nem menu | em qualquer palavra | saía "Consti-tucional" com lugar para a palavra inteira | depois de 25d4c49 |
-| Link dentro de texto | cor do texto com o traço da marca | azul do navegador | o azul não é do app e some no escuro | depois de 25d4c49 |
+| Hífen com letra grande | só em palavra de 15 letras ou mais, e nunca em título nem menu | em qualquer palavra | saía "Consti-tucional" com lugar para a palavra inteira | faeb2ee |
+| Link dentro de texto | cor do texto com o traço da marca | azul do navegador | o azul não é do app e some no escuro | faeb2ee |
+| Primeira abertura no celular | as línguas em duas colunas, "Matérias prontas" numa linha inteira, e o cartão de exemplo cede altura | lista em fila | a 390×844 "Matérias prontas" e "Outra matéria" ficavam atrás do botão, sem sinal de que a lista seguia | depois de faeb2ee |
+| "Já existe pronta" ao escrever o nome | palavra ampla (direito, história, química) só vale se o resto também combinar | qualquer palavra igual | "Direito Civil" sugeria a Constituição Federal | depois de faeb2ee |
 | Arquivo solto na janela | vira cartões em qualquer tela | só na tela de criar | o navegador abria o arquivo e tirava a pessoa do app | 4796f62 |
 
 ### Testes mudados nesta parte, e por quê

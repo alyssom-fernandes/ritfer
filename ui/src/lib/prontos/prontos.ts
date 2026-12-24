@@ -66,6 +66,8 @@ export async function trazer(p: Pronto, andou: (parte: number) => void, sinal?: 
 const liso = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** palavras que não dizem de que matéria se trata */
 const VAZIAS = new Set("a as o os e de da das do dos em na nas no nos para por com um uma prova curso estudo estudar materia aula basico basica geral".split(" "));
+/** áreas inteiras: sozinhas dizem algo, mas "Direito Civil" não é a Constituição, nem "Química Orgânica" os elementos */
+const AMPLAS = new Set("direito lei leis historia geografia biologia quimica matematica fisica exatas humanas teoria musica arte medicina enfermagem saude ciencias enem concurso oab vestibular mundo brasil paises cidades".split(" "));
 /** Os prontos sobre o que a pessoa escreveu, do que mais combina para o que menos. */
 export function achar(lista: Pronto[], texto: string): Pronto[] {
   const procura = liso(texto).split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !VAZIAS.has(t));
@@ -73,7 +75,11 @@ export function achar(lista: Pronto[], texto: string): Pronto[] {
   const pontos = (p: Pronto) => {
     const onde: [string, number][] = [[p.nome, 4], [p.area, 3], [p.busca, 3], [p.assuntos.map((a) => a.nome).join(" "), 1]];
     // o começo da palavra basta ("constitu"), nos dois sentidos: "bandeiras" acha "bandeira"
-    return procura.reduce((s, q) => s + Math.max(0, ...onde.map(([t, v]) => (liso(t).split(/[^a-z0-9]+/).some((x) => x.startsWith(q) || (x.length > 4 && q.startsWith(x))) ? v : 0))), 0);
+    const cada = procura.map((q) => Math.max(0, ...onde.map(([t, v]) => (liso(t).split(/[^a-z0-9]+/).some((x) => x.startsWith(q) || (x.length > 4 && q.startsWith(x))) ? v : 0))))
+      // "História do Brasil" não são os quadros do Brasil: palavra ampla não vale pelo nome de um assunto
+      .map((n, i) => (n === 1 && AMPLAS.has(procura[i]) ? 0 : n));
+    if (cada.includes(0) && !cada.some((n, i) => n > 0 && !AMPLAS.has(procura[i]))) return 0;
+    return cada.reduce((s, n) => s + n, 0);
   };
   return lista.map((p) => [p, pontos(p)] as const).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([p]) => p);
 }

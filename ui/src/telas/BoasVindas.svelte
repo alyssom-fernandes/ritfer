@@ -147,20 +147,22 @@
 
 {#snippet linha(e: Escolha, rotulo: string, lado: string, tag?: string)}
   <li>
-    <label class="linha">
+    <label class="linha" class:comprida={e.startsWith("pronta:")}>
       <input type="checkbox" checked={escolhas.includes(e)} disabled={!!ocupado} onchange={() => alternar(e)} />
       <span class="peca" aria-hidden="true"></span>
       <span class="nome">{rotulo}</span>
       <span class="lado" lang={tag}>{lado}</span>
     </label>
-    {#if e === "outra" && escolhas.includes("outra")}
+  </li>
+  {#if e === "outra" && escolhas.includes("outra")}
+    <li class="larga">
       <input class="qual" bind:this={campo} bind:value={nome} disabled={!!ocupado} maxlength="80" placeholder="Direito, Anatomia…" aria-label="Nome da matéria" autocomplete="off" enterkeyhint="go" />
       {#if parecida}
         {@const p = parecida}
         <p class="v-apoio ja" use:aVista>Já existe pronta: <button type="button" class="v-elo" disabled={!!ocupado} onclick={() => (folha = { em: p })}>{p.nome}</button></p>
       {/if}
-    {/if}
-  </li>
+    </li>
+  {/if}
 {/snippet}
 
 <div class="boas-vindas">
@@ -186,16 +188,16 @@
     <form onsubmit={continuar}>
       <ul aria-label="Matérias">
         {#each linguas ?? [] as d (d.lingua)}{@render linha(d.lingua, titulo(d.lingua), mb(d.bytes.base + d.bytes.frases))}{/each}
+        {@render linha("outra", "Outra matéria", "")}
         {#each escolhas.filter((e) => e.startsWith("pronta:")) as e (e)}{@const p = prontaDe(e)}{#if p}{@render linha(e, p.nome, tamanho(p.bytes))}{/if}{/each}
         {#if prontas.length}
-          <li><button type="button" class="linha abrir" disabled={!!ocupado} onclick={() => (folha = {})}>
+          <li class="larga"><button type="button" class="linha abrir" disabled={!!ocupado} onclick={() => (folha = {})}>
             <span class="pecas" aria-hidden="true"></span>
             <span class="nome">Matérias prontas</span>
             <span class="lado">{prontas.length - Object.keys(ritmos).length} para ver</span>
             <Icone nome="seta" tamanho={18} />
           </button></li>
         {/if}
-        {@render linha("outra", "Outra matéria", "")}
       </ul>
       {#if linguas && !linguas.length}<p class="v-apoio">Sem internet, as línguas não aparecem. <button type="button" class="v-elo" onclick={lerLinguas}>Tentar de novo</button></p>{/if}
       {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
@@ -260,7 +262,22 @@
   .vindo progress::-moz-progress-bar { background: var(--marca); }
   .caminhos { display: grid; gap: 10px; }
   .caminhos .v-erro { margin-top: 6px; }
-  @media (max-width: 56.24em) and (max-height: 40em) { .mesa { --alto: 128px; --letra: 1.3125rem; } .boas-vindas { gap: 14px; } }
+  /* no celular as línguas ficam lado a lado, e a lista inteira aparece de uma vez, até no navegador com as barras à vista:
+     em fila, as matérias prontas ficavam escondidas embaixo do botão */
+  @media (max-width: 56.24em) {
+    .mesa { --alto: clamp(6.25rem, calc(100dvh - 35.5rem), min(23dvh, 230px)); }
+    :global(:root:not([data-letra-grande])) ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+    .larga, li:has(.comprida) { grid-column: 1 / -1; }
+    .linha { min-height: 54px; }
+    .linha:not(.abrir, .comprida) { display: grid; grid-template: 1fr 1fr / auto minmax(0, 1fr); gap: 0 13px; }
+    .linha:not(.abrir, .comprida) .peca { grid-row: 1 / 3; }
+    .linha:not(.abrir, .comprida) .nome { align-self: end; line-height: 1.15; }
+    .linha:not(.abrir, .comprida) .lado { align-self: start; line-height: 1.2; }
+    .linha:has(.lado:empty) .nome { grid-row: 1 / 3; align-self: center; }
+  }
+  @media (max-width: 56.24em) and (max-height: 46em) { .mesa { --letra: 1.3125rem; padding-bottom: 8px; } .mesa :global(.folha) { padding: 14px 48px 12px 18px; gap: 8px; } .boas-vindas { gap: 14px; padding-top: 14px; } .pe > .v-quieto { min-height: 44px; } .caminhos { gap: 8px; } }
+  /* aparelho baixo: a lista vale mais que o exemplo */
+  @media (max-width: 56.24em) and (max-height: 40.5em) { .mesa { display: none; } }
   @media (min-width: 56.25em) {
     .boas-vindas { max-width: 1240px; min-height: calc(100dvh - 90px); padding: 0 var(--margem) 40px; display: grid; grid-template: "titulo mesa" auto "lista mesa" auto / minmax(0, 430px) minmax(0, 1fr); align-content: center; gap: 30px clamp(56px, 7vw, 120px); }
     .do-anki { position: fixed; top: 13px; right: 22px; }

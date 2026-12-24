@@ -34,9 +34,12 @@ for (const p of lista) {
 
 // a busca: o que se digita ao criar uma matéria
 for (const [texto, id] of [["Direito Constitucional", "constituicao"], ["direito", "constituicao"], ["anatomia", "corpo-humano"], ["Química", "elementos"], ["cnh", "codigo-de-transito"], ["placas", "placas-de-transito"], ["bandeira", "bandeiras"],
-  ["geografia", "capitais"], ["matematica", "formulas"], ["Física", "formulas"], ["história da arte", "quadros-famosos"], ["musica", "notas-musicais"], ["genética", "celula"], ["estados", "estados-do-brasil"], ["constitu", "constituicao"]])
+  ["geografia", "capitais"], ["matematica", "formulas"], ["Física", "formulas"], ["história da arte", "quadros-famosos"], ["musica", "notas-musicais"], ["genética", "celula"], ["estados", "estados-do-brasil"], ["constitu", "constituicao"],
+  ["Direito Constitucional II", "constituicao"], ["Capitais da Europa", "capitais"], ["Anatomia humana", "corpo-humano"], ["mapa do Brasil", "estados-do-brasil"], ["Tabela periódica", "elementos"], ["Teoria musical", "notas-musicais"], ["Genética médica", "celula"]])
   t(`"${texto}" acha ${id}`, achar(lista, texto).slice(0, 2).some((p) => p.id === id), achar(lista, texto).map((p) => p.id).join(", "));
-for (const texto of ["", "a", "Contabilidade", "Programação em Python", "Estudo para a prova", "Informática"])
+for (const texto of ["", "a", "Contabilidade", "Programação em Python", "Estudo para a prova", "Informática",
+  // a palavra ampla sozinha não basta: a matéria é outra
+  "Direito Civil", "Direito Penal", "História do Brasil", "Química Orgânica", "Matemática financeira", "Medicina veterinária", "Lei Maria da Penha"])
   t(`"${texto}" não acha nada`, achar(lista, texto).length === 0, achar(lista, texto).map((p) => p.id).join(", "));
 
 t("dias até o último novo", diasDe(318, 10) === 32 && diasDe(5, 10) === 1 && diasDe(20, 10) === 2);
