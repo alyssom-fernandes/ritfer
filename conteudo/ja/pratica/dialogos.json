@@ -159,7 +159,7 @@
    {
     "q": "A",
     "t": "はい。でも、日本の料理は初めてです。",
-    "pt": "Pois é. Mas comida japonesa é a primeira vez.",
+    "pt": "Pois é. Mas é a primeira vez que faço comida japonesa.",
     "le": "はい。でも、にほんの料理は初めてです。"
    },
    {
@@ -920,7 +920,7 @@
    {
     "q": "B",
     "t": "いらっしゃいませ。お一人ですか。",
-    "pt": "Boa tarde. É só uma pessoa?",
+    "pt": "Boas-vindas! É só uma pessoa?",
     "le": "いらっしゃいませ。おひとりですか。"
    },
    {
@@ -1546,7 +1546,7 @@
    {
     "q": "B",
     "t": "いらっしゃいませ。お名前をお願いします。",
-    "pt": "Boa noite. O seu nome, por favor."
+    "pt": "Boas-vindas! O seu nome, por favor."
    },
    {
     "q": "A",

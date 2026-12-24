@@ -3063,3 +3063,73 @@ genuß: -
 obergeschoß: s andar superior
 schloßen: v fecharam
 weisswurst: -
+der: art o | pron que, quem, esse
+das: art o, a | pron que, isso, esse
+den: art o, os | pron que, o qual
+es: pron ele, ela, isso
+mir: pron me, mim
+aus: prep de, para fora de | adj acabado, desligado
+nach: prep para, depois de, segundo
+werden: v ficar, tornar-se, virar
+um: prep em volta de, às, por | conj para
+ihr: pron vocês, lhe | det dela, deles, seu, sua
+dir: pron te, ti, a você
+dein: det teu, tua, seu, sua
+muss: -
+denen: pron que, os quais, eles
+selbst: pron mesmo, próprio | adv até mesmo
+ihn: pron o, ele
+erst: adv só, primeiro
+hast: -
+weiter: adv adiante, em frente
+wollen: v querer | adj de lã
+weg: s caminho, estrada, via | adv embora
+stehen: v estar em pé, ficar
+liegen: v estar deitado, ficar
+gar: adv absolutamente | adj cozido, no ponto
+einige: det alguns, algumas | pron alguns
+lange: adv muito tempo
+pro: prep por, a favor de
+rede: s discurso, fala
+it: s TI
+gelten: v valer, ser considerado
+sage: s lenda, saga
+reichen: v bastar, alcançar, passar
+auftrag: s encomenda, tarefa, missão
+strom: s eletricidade, corrente, rio
+treten: v pisar, chutar
+stimmung: s clima, humor
+stecken: v enfiar, estar enfiado | s pau
+aufnahme: s gravação, admissão, foto
+termin: s compromisso, hora marcada, data
+einstellung: s atitude, configuração
+auflösung: s dissolução, resolução
+uni: s universidade
+umgang: s trato, convívio
+weißen: -
+hahn: s galo, torneira
+packen: v embrulhar, fazer a mala, agarrar
+platte: s placa, disco, travessa
+abnehmen: v emagrecer, tirar, diminuir
+anmelden: v inscrever, registrar
+aufbauen: v montar, construir
+bedienen: v atender, servir, operar
+ber: -
+esse: -
+my: -
+lokal: adj local | s bar, restaurante
+spruch: s ditado, frase, lema
+überlegen: v pensar, refletir | adj superior
+klage: s queixa, ação judicial
+grundschule: s escola primária
+vorlage: s modelo, molde
+schätzen: v estimar, apreciar
+einig: adj de acordo, unido
+träger: s portador, alça
+halten: v segurar, manter, parar, considerar
+steuer: s imposto | s volante
+welche: pron qual, quais | det qual, quais
+jeder: det cada, todo | pron cada um, todos
+kein: det nenhum, nenhuma
+sein: v ser, estar | det seu, sua, dele | s ser, existência
+zu: prep para, a | adv demais | adj fechado

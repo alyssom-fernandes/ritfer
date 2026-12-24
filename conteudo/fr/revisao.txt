@@ -323,7 +323,7 @@ ed: -
 fi: interj eca, credo
 gérard: -
 nu: adj nu | s nudez
-préfecture: s sede da administração regional
+préfecture: s sede do governo do departamento, capital do departamento
 préfet: s representante do governo, autoridade regional
 rené: -
 dominique: -
@@ -1715,3 +1715,164 @@ building: s edifício
 chiottes: s vaso sanitário
 esther: -
 infantile: adj infantil
+équipage: s tripulação
+double: adj duplo | s dobro, cópia
+moitié: s metade
+sur: prep sobre, em, em cima de
+une: art uma | num uma | s primeira página
+un: art um | num um
+ne: adv não
+se: pron se
+ça: pron isso, isto
+la: art a | pron a
+lui: pron ele, lhe
+leur: pron lhes | det seu, sua, deles, delas
+temps: s tempo
+te: pron te
+fois: s vez
+quoi: pron o que, quê
+toi: pron você, ti, tu
+premier: adj primeiro | s primeiro
+première: adj primeira | s estreia, primeira classe
+personne: s pessoa | pron ninguém
+partie: s parte, partida
+car: conj pois, porque | s ônibus de viagem
+bonne: adj boa | s empregada
+pendant: prep durante | adj pendente | s pingente
+cet: det este, esse, aquele
+plusieurs: det vários, várias
+lors: loc por ocasião de (em "lors de")
+chaque: det cada
+quelque: det algum, alguma
+celle: pron aquela, a
+celui: pron aquele, o
+devant: prep em frente a, diante de | adv na frente | s frente
+nombre: s número, quantidade
+ensemble: adv juntos, junto | s conjunto
+quelqu'un: pron alguém
+tes: det teus, tuas
+bas: adj baixo, grave | adv baixo | s parte de baixo, meia feminina
+or: s ouro | conj ora, acontece que
+plutôt: adv de preferência, antes, bastante
+mise: s aposta, colocação
+étant: -
+manière: s maneira, jeito, modo
+mars: s março | np Marte
+sujet: s assunto, sujeito
+truc: s coisa, truque
+rue: s rua
+compris: adj incluído, entendido | interj entendi
+longtemps: adv muito tempo, por muito tempo
+trouvé: -
+laisse: s guia, coleira
+marche: s degrau, caminhada, marcha
+tel: det tal
+dix: num dez
+bout: s ponta, fim, pedaço
+cadre: s moldura, quadro, executivo
+lequel: pron qual, o qual
+carte: s cartão, mapa, carta, cardápio
+ben: interj bem, ué
+and: -
+armes: s armas, brasão
+frais: adj fresco | s despesas, custos
+outre: prep além de | s odre
+instant: s instante, momento
+dur: adj duro, difícil
+fête: s festa
+con: adj idiota, burro | s idiota, babaca
+membre: s membro
+fonds: s fundo, capital
+course: s corrida, compra
+gestion: s gestão, administração
+suivant: adj seguinte | prep segundo, conforme | s seguinte
+soi: pron si
+vouloir: v querer
+bah: interj ora, bem
+internationale: adj internacional
+gueule: s boca, focinho, cara
+retraite: s aposentadoria, retirada, retiro
+mets: -
+rappeler: v lembrar, ligar de volta
+oublie: -
+van: s van, furgão
+marc: s borra, bagaço
+complet: adj completo, lotado | s terno
+bar: s bar, robalo
+fiche: s ficha, formulário
+net: adj limpo, nítido, líquido
+amoureux: adj apaixonado | s namorado, apaixonado
+for: -
+travaillé: -
+pote: s amigo, camarada
+enceinte: adj grávida | s recinto
+lille: np Lille
+couche: s camada, fralda
+issue: s saída, desfecho
+engagement: s compromisso, engajamento
+portée: s alcance, âmbito, ninhada
+jean: s jeans | np João
+poste: s correio, posto, cargo
+quitter: v deixar, sair de, abandonar
+dès: prep desde, a partir de
+belle: adj bela, bonita
+petite: adj pequena | s menina
+gars: s cara, rapaz
+concurrence: s concorrência
+logement: s moradia, alojamento
+sein: s seio
+langage: s linguagem
+étendue: s extensão, alcance
+sportive: adj esportiva
+liège: s cortiça | np Liège
+filière: s setor, área de estudos
+fur: loc à medida que (em "au fur et à mesure")
+solde: s saldo, liquidação
+cannabis: s maconha
+rater: v perder, errar
+servant: -
+nana: s garota, mulher
+rattraper: v alcançar, recuperar
+filet: s rede, filé
+arrivant: -
+havre: s porto, refúgio
+renvoyer: v devolver, demitir
+extrémité: s extremidade, ponta
+grade: s patente, posto
+char: s tanque de guerra, carro alegórico
+crever: v morrer, furar
+passionné: adj apaixonado
+chaussée: s pista, rua
+décharge: s descarga, lixão
+flou: adj desfocado, vago
+bis: adv bis, de novo | s bis
+routier: s caminhoneiro | adj rodoviário
+virage: s curva
+toilette: s banheiro, higiene
+puce: s pulga, chip
+noyau: s núcleo, caroço
+décrocher: v atender, conseguir
+richelieu: np Richelieu
+besançon: np Besançon
+avignon: np Avignon
+hormis: prep exceto, fora
+mannequin: s modelo, manequim
+hôte: s anfitrião, hóspede
+répertoire: s repertório, diretório
+compteur: s contador, medidor
+pouce: s polegar, polegada
+pente: s ladeira, inclinação
+soulever: v levantar, erguer
+dégager: v liberar, livrar
+poignée: s maçaneta, punhado
+rejet: s rejeição
+notice: s manual, instruções
+métrage: s metragem
+brevet: s patente, diploma
+lente: adj lenta | s lêndea
+ravi: adj encantado, muito contente
+éloigner: v afastar
+regretter: v lamentar, arrepender-se de
+coque: s casca, casco, capinha
+tien: pron teu, seu
+tienne: pron tua, sua

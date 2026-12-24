@@ -6718,7 +6718,7 @@
 ライフ: s vida
 一致: s acordo, concordância, união | v concordar, coincidir
 不正: s injustiça, irregularidade, fraude | adj injusto, irregular
-優: s nota máxima | adj gentil
+優: s nota máxima, conceito A
 出力: s saída, potência de saída | v emitir, produzir saída
 多様: adj diverso, variado
 形成: s formação, modelagem | v formar, modelar

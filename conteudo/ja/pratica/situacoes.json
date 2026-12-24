@@ -10,7 +10,7 @@
   "nos": {
    "a": {
     "t": "いらっしゃいませ。ご入学ですか、お問い合わせですか。",
-    "pt": "Boa tarde. É matrícula ou informação?",
+    "pt": "Boas-vindas! É matrícula ou informação?",
     "opcoes": [
      {
       "t": "すみません、もう一度お願いします。",
@@ -150,7 +150,7 @@
   "nos": {
    "a": {
     "t": "いらっしゃいませ。ご注文は？",
-    "pt": "Boa tarde. O que vai pedir?",
+    "pt": "Boas-vindas! O que vai pedir?",
     "opcoes": [
      {
       "t": "私はカフェラテが欲しいです。",
@@ -1417,7 +1417,7 @@
   "nos": {
    "a": {
     "t": "いらっしゃいませ。",
-    "pt": "Boa tarde.",
+    "pt": "Boas-vindas!",
     "opcoes": [
      {
       "t": "すみません、この上着を返品したいんですが。",
@@ -1693,7 +1693,7 @@
   "nos": {
    "a": {
     "t": "いらっしゃいませ。どんなお部屋をお探しですか。",
-    "pt": "Boa tarde. Que tipo de apartamento procura?",
+    "pt": "Boas-vindas! Que tipo de apartamento procura?",
     "opcoes": [
      {
       "t": "家賃が6万円ぐらいの部屋を探しているんですが。",

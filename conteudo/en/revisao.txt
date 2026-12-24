@@ -1,0 +1,211 @@
+# Dicionário revisto linha por linha. palavra: classe tradução, tradução | classe tradução. "-" tira o verbete.
+the: art o, a, os, as
+to: prep para, a, até
+a: art um, uma
+of: prep de
+in: prep em, dentro de | adv dentro | adj na moda
+i: pron eu
+for: prep para, por, durante | conj pois
+that: det esse, aquele | pron isso, aquilo, que | conj que | adv tão
+you: pron você, vocês
+it: pron isso, ele, ela
+on: prep em, sobre, em cima de | adj ligado
+with: prep com
+this: det este, esse | pron isto, isso | adv tão
+be: v ser, estar
+as: conj como, enquanto | prep como | adv tão, tanto
+at: prep em, a
+not: adv não
+by: prep por, de, até, perto de
+but: conj mas, porém | prep exceto
+from: prep de, desde
+my: det meu, minha
+or: conj ou
+an: art um, uma
+all: det todo, todos | pron tudo, todos | adv totalmente
+so: adv tão, assim | conj então, para que | interj então
+his: det dele, seu | pron dele
+they: pron eles, elas
+me: pron me, mim
+if: conj se
+will: s vontade, testamento | v ir
+just: adv só, apenas, simplesmente | adj justo
+like: v gostar | prep como, tipo
+about: prep sobre, a respeito de | adv cerca de, mais ou menos
+up: adv para cima, acima | adj acordado, de pé
+out: adv fora, para fora
+what: pron o que, que, qual | det que, qual
+do: v fazer
+no: adv não | det nenhum, nenhuma | s não
+were: -
+been: -
+said: -
+went: -
+who: pron quem, que
+their: det deles, delas, seu
+there: adv lá, ali, aí
+her: pron ela, a, lhe | det dela, seu
+which: pron qual, que | det qual, que
+get: v ficar, receber, pegar, conseguir
+would: v ia, costumava
+could: v poderia, podia, conseguia
+some: det algum, alguns, um pouco de | pron alguns, um pouco
+them: pron eles, os, lhes
+now: adv agora | conj agora que
+other: adj outro | pron outro
+its: det seu, sua, dele
+our: det nosso, nossa
+him: pron ele, o, lhe
+into: prep em, para dentro de
+know: v saber, conhecer
+see: v ver, entender
+make: v fazer, deixar, ganhar | s marca
+over: prep sobre, acima de, por cima de | adj acabado, terminado | adv por cima, de novo
+think: v achar, pensar
+any: det qualquer, algum, nenhum | pron algum, nenhum | adv mais
+then: adv então, depois
+these: det estes, esses | pron estes, esses
+those: det aqueles, esses | pron aqueles, esses
+us: pron nós, nos
+go: v ir, sair | s vez, tentativa
+well: adv bem | interj bem, bom | adj bem | s poço
+most: det a maioria, mais | adv mais, muito | s maioria
+very: adv muito
+where: adv onde, aonde | conj onde
+even: adv até, mesmo, ainda | adj par, plano
+should: v dever, deveria
+here: adv aqui, cá
+off: adv embora, fora | adj desligado, de folga | prep fora de
+why: adv por que | interj ora
+say: v dizer
+down: adv para baixo, abaixo | adj triste, desanimado | prep abaixo
+great: adj ótimo, grande, excelente
+last: adj último, passado | v durar | adv por último
+while: conj enquanto, embora | s tempo
+best: adj melhor | adv melhor | s melhor
+such: det tal, tão
+love: v amar, adorar | s amor
+man: s homem | interj cara
+home: s casa, lar | adv em casa, para casa
+long: adj longo, comprido | adv muito tempo
+both: det ambos, os dois | pron ambos, os dois | conj tanto
+every: det todo, cada
+game: s jogo, partida, caça
+little: adj pequeno, pouco | adv pouco | det pouco
+since: conj desde que, já que | prep desde | adv desde então
+place: s lugar, local | v colocar, pôr
+found: v encontrar, achar, fundar
+must: v dever, ter que
+might: v poder | s poder, força
+sure: adj certo, seguro | interj claro
+ever: adv alguma vez, já, nunca
+please: interj por favor | v agradar
+put: v colocar, pôr
+left: adj esquerdo, restante | adv à esquerda | s esquerda
+let: v deixar, permitir
+lot: s monte, lote, terreno
+away: adv embora, longe | adj ausente
+doing: -
+getting: -
+god: s deus | np Deus
+anything: pron qualquer coisa, alguma coisa, nada
+nothing: pron nada
+full: adj cheio, completo, satisfeito
+read: v ler
+bad: adj ruim, mau
+mean: v significar, querer dizer | adj malvado, mesquinho | s média
+tell: v dizer, contar
+head: s cabeça, chefe | v ir, liderar
+whole: adj inteiro, todo | s todo
+least: adv menos | det mínimo, menor | s mínimo
+given: adj dado, determinado | prep dado
+become: v tornar-se, virar, ficar
+guy: s cara, sujeito
+true: adj verdadeiro
+along: prep ao longo de | adv junto
+anyone: pron alguém, qualquer um, ninguém
+girl: s menina, garota, moça
+john: -
+friend: s amigo, amiga
+nice: adj legal, bom, simpático
+yeah: interj sim, é
+due: adj devido, previsto
+saw: v ver, serrar | s serra
+late: adj atrasado, tarde | adv tarde
+rather: adv bastante, um tanto, de preferência
+minutes: s minutos, ata
+myself: pron me, eu mesmo, mim mesmo
+yourself: pron se, você mesmo, si mesmo
+gonna: v vou, vai, vão
+former: adj antigo, anterior
+front: s frente | adj da frente
+across: prep através de, do outro lado de | adv de um lado a outro
+himself: pron se, ele mesmo, si mesmo
+self: s eu, personalidade
+running: s corrida | adj consecutivo
+re: -
+site: s site, local, lugar
+sorry: interj desculpa, perdão | adj triste, arrependido
+themselves: pron se, eles mesmos, si mesmos
+ground: s chão, terra, solo
+amazing: adj incrível, maravilhoso, surpreendente
+august: s agosto
+itself: pron se, si mesmo, próprio
+washington: -
+parts: -
+earth: s terra | np Terra
+towards: prep em direção a, para
+writing: s escrita, redação
+created: -
+designed: -
+build: v construir | s porte físico
+mine: pron meu, minha | s mina
+wanna: v querer
+excited: adj animado, empolgado, ansioso
+engaged: adj noivo, ocupado, envolvido
+rings: -
+crown: s coroa | v coroar
+anymore: adv mais, não mais
+grand: adj grandioso, magnífico
+largest: -
+greatest: -
+latest: adj último, mais recente
+learning: s aprendizagem, aprendizado
+cast: v lançar, escalar | s elenco, gesso, molde
+peter: -
+william: -
+richard: -
+charles: -
+george: -
+joe: -
+smith: s ferreiro
+jack: s macaco, valete
+tom: -
+fell: v cair, derrubar
+felt: v sentir | s feltro
+broke: adj sem dinheiro, falido
+setting: s ambiente, cenário, configuração
+appeared: -
+placed: -
+raised: -
+stopped: -
+eating: -
+hearing: s audição, audiência
+becoming: -
+happening: s acontecimento
+selling: s venda
+onto: prep em, sobre, para cima de
+weird: adj estranho, esquisito, bizarro
+till: prep até | conj até | s caixa
+yesterday: adv ontem
+wonder: v perguntar-se, imaginar | s maravilha
+stand: v ficar de pé, aguentar, suportar | s posição, barraca
+shooting: s tiroteio, tiro, filmagem
+brand: s marca
+band: s banda, faixa
+catch: v pegar, apanhar, capturar
+safe: adj seguro, salvo | s cofre
+die: v morrer | s dado
+career: s carreira
+christ: np Cristo
+anti: prep contra
