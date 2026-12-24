@@ -520,7 +520,7 @@
 
     <div class="v-niveis" role="radiogroup" aria-label="Nível">
       {#each ["todos", ...NIVEIS] as n (n)}
-        <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
+        <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}{#if LARGA.current && NOME_NIVEL[n]}{" "}<small>{NOME_NIVEL[n]}</small>{/if}</button>
       {/each}
     </div>
     {#snippet filtros()}
@@ -537,7 +537,7 @@
     <ul class="v-linhas textos">
       {#each visiveis as t (t.id)}
         {@const pct = coberturaDe(t)}
-        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{t.titulo_pt ? `${t.titulo_pt}${/[.!?…]$/.test(t.titulo_pt) ? "" : "."} ` : ""}{nivelDito(t.nivel)}, {tamanhoDe(t)}{!t.fonte && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if conhece && pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
+        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{t.titulo_pt ? `${t.titulo_pt}${/[.!?…]$/.test(t.titulo_pt) ? "" : "."} ` : ""}{nivel !== "todos" ? "" : LARGA.current ? `${t.nivel}, ` : `${nivelDito(t.nivel)}, `}{tamanhoDe(t)}{!t.fonte && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if conhece && pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
       {/each}
     </ul>
     {#if !filtrados.length}<p class="v-apoio">Nenhum texto com esse filtro.</p>{/if}

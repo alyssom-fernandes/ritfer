@@ -53,7 +53,7 @@
   import { sequenciaQueAcabou } from "../lib/sequencia";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, onfinal, onbuscar, mudou = 0, comecarJa = false, sincroniza = false, online = true }: {
+  let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, onfinal, onbuscar, mudou = 0, comecarJa = false, sincroniza = false, online = true, naTela = $bindable(false) }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: { meta: number; antes: number }, mais?: { materia?: string; parte?: number; virado?: boolean }) => void;
     onbaralhos: () => void;
     ondados: () => void;
@@ -75,7 +75,10 @@
     /** a sincronização está ligada: o Hoje diz, numa linha, quando foi a última */
     sincroniza?: boolean;
     online?: boolean;
+    /** o Hoje já se desenhou: o que vem embaixo dele só aparece depois */
+    naTela?: boolean;
   } = $props();
+  $effect(() => { naTela = !!erro || !!resumo && (pronta || resumo.cartoes === 0); });
 
   let hoje = $state.raw<Hoje | null>(contaGuardada());
   /** o resto da tela de antes, se nada mudou */

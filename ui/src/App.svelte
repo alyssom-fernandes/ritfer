@@ -229,6 +229,7 @@
     e.preventDefault(); if (aceitaArquivo()) abrirArquivo(e.dataTransfer.files[0]);
   }
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
+  let hojeNaTela = $state(false);
   let objetivoAberto = $state(perguntarObjetivo() && !(import.meta.env.DEV && location.hash === "#sem-guia"));
   let paletaAberta = $state(false);
   let teclasAbertas = $state(false);
@@ -659,9 +660,9 @@
           onouvir={() => irPara("escuta")} onler={() => (lingua.escolhida ? irPara("ler", { aba: "ler" }) : (materiaNova = true))} onbuscar={buscarCartoes} mudou={mexeu} onnovo={() => (novoAberto = true)}
           onpraticar={(ex) => irPara("ler", { ex })} onfinal={(r) => void reverFinal(r)}
           sincroniza={!!estado?.servidor} {online}
-          comecarJa={tela.comecar} />
+          comecarJa={tela.comecar} bind:naTela={hojeNaTela} />
       {/key}
-      {#if objetivoAberto}<PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />{/if}
+      {#if objetivoAberto && hojeNaTela}<PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />{/if}
     {:else if tela.nome === "estudo"}
       {#key versao}
         <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} volta={tela.volta} aquecer={tela.aquecer} onsair={sairDoEstudo}

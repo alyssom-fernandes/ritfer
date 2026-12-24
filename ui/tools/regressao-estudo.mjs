@@ -207,6 +207,20 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (!(await p.$$(".semana li")).length) return "o Hoje voltou sem a semana";
     return r.troca && "o Hoje mudou depois de voltar: " + r.troca;
   });
+  await item("voltar ao Hoje: a pergunta do objetivo espera a conta, e não é empurrada", async () => {
+    await abrir();
+    await p.evaluate(() => { localStorage.setItem("ritfer:objetivo-dispensado", ""); localStorage.removeItem("ritfer:objetivo"); history.replaceState(null, "", "/"); });
+    await p.reload(); await p.waitForSelector(".hoje h1"); await p.waitForSelector(".primeira h2", { timeout: 8000 });
+    await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(600);
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700);
+    let lentas = 0;
+    await atrasar(p, () => (lentas++ < 12 ? 500 : 0));
+    await p.click(".estudo .cab .voltar"); await espera(200);
+    if (await p.$(".hoje h1")) return "a conta não passou pelo atraso: o teste não mede nada";
+    if (await p.$(".primeira")) return "a pergunta apareceu sozinha, antes do Hoje";
+    await p.waitForSelector(".hoje h1"); await espera(400);
+    return (await p.$(".primeira")) ? "" : "a pergunta não voltou";
+  });
   await item("voltar ao Hoje com a conta demorando: o foco espera o título", async () => {
     await abrir();
     await p.click(".comecar"); await p.waitForSelector(".mostrar"); await espera(600);

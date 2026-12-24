@@ -862,7 +862,7 @@
 {#if consultando}
   <Consultar baralho={consultando.nome} dids={consultando.dids} onsair={() => (consultando = null)} />
 {:else if opcoes}
-  <OpcoesBaralho id={opcoes.id} nome={nomeCurto(opcoes.nome)} onsair={() => { opcoes = null; void lerBaralhos().catch(() => {}); }} />
+  <OpcoesBaralho id={opcoes.id} nome={nomeCurto(opcoes.nome)} de={embutido ? "Cartões" : atual?.nome} onsair={() => { opcoes = null; void lerBaralhos().catch(() => {}); }} />
 {:else if daProva && atual}
   {@const b = daProva}
   <div class="v-pagina da-prova" class:embutido>

@@ -8,7 +8,7 @@
   import TelaAnki from "./TelaAnki.svelte";
   import { navegador, nucleo, type LimitesHoje, type Opcoes } from "./nucleo";
 
-  let { id, nome, onsair }: { id: number; nome: string; onsair: () => void } = $props();
+  let { id, nome, de = "Matérias", onsair }: { id: number; nome: string; /** para onde o voltar leva */ de?: string; onsair: () => void } = $props();
 
   let o = $state<Opcoes | null>(null);
   let erro = $state("");
@@ -84,7 +84,7 @@
   </div>
 {:else}
   <div class="v-pagina">
-    <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Matérias</button>
+    <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />{de}</button>
     <h1 tabindex="-1">Opções de {nome}</h1>
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if o}
