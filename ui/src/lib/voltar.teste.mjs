@@ -12,7 +12,9 @@ globalThis.history = {
   get state() { return pilha.estados[pilha.onde]; },
   replaceState(s) { pilha.estados[pilha.onde] = s; },
   pushState(s) { pilha.estados.length = pilha.onde + 1; pilha.estados.push(s); pilha.onde++; },
-  go(n) { pilha.pedidos++; if (pilha.surdo) return; setTimeout(() => { if (pilha.onde + n < 0) { pilha.saiu = true; return; } pilha.onde += n; pilha.ouvintes.forEach((f) => f()); }, pilha.demora); },
+  go(n) { pilha.pedidos++; if (pilha.surdo) return;
+    // o Safari junta num popstate só os voltares pedidos quase ao mesmo tempo
+    if (pilha.junta) { pilha.soma = (pilha.soma ?? 0) + n; if (pilha.soma === n) setTimeout(() => { pilha.onde += pilha.soma; pilha.soma = 0; pilha.ouvintes.forEach((f) => f()); }, pilha.demora); return; } setTimeout(() => { if (pilha.onde + n < 0) { pilha.saiu = true; return; } pilha.onde += n; pilha.ouvintes.forEach((f) => f()); }, pilha.demora); },
   scrollRestoration: "auto",
 };
 globalThis.addEventListener = (tipo, f) => { if (tipo === "popstate") pilha.ouvintes.push(f); };
@@ -72,6 +74,13 @@ quer("quem ignora não recebe pedido atrás de pedido", pilha.pedidos, 1);
 pilha.surdo = false; pilha.demora = 5;
 const h = abrir("h"); await espera(30); h(); await espera(60);
 quer("e a próxima acerta a conta", pilha.onde, 1);
+
+// uma folha se fecha e abre o estudo; a pessoa volta antes de o nosso voltar chegar, e o Safari junta os dois
+pilha.junta = true; pilha.demora = 40; fechou.length = 0;
+const folha = abrir("folha"); await espera(30);
+folha(); await espera(10); abrir("estudo"); history.go(-1); await espera(120);
+quer("o voltar da pessoa não se perde no nosso", fechou.join(), "estudo");
+quer("e a conta do histórico fica certa", pilha.onde, 1);
 
 console.log(`${certas} de ${certas + erradas} certas`);
 process.exit(erradas ? 1 : 0);

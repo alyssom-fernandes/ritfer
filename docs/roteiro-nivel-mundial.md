@@ -7,7 +7,7 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 ## Antes
 
 1. No iPhone, abra o endereço no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Abra pelo ícone.
-2. Escolha uma língua que você não estuda (francês, por exemplo) e uma matéria pronta, para ter o que testar.
+2. Escolha uma língua que você não estuda (francês, por exemplo) e, em "Outra matéria", uma das prontas, para ter o que testar.
 
 ## No iPhone
 
@@ -23,7 +23,7 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 | Nova matéria, Abrir arquivo, e escolher um `.apkg` nos Arquivos | o app mostra os cartões antes de gravar |
 | Tirar foto de uma página de livro em Nova matéria | o texto aparece para corrigir antes de virar cartão |
 | Modo avião, fechar e abrir o app | abre, estuda e toca o áudio do que já baixou |
-| VoiceOver ligado (três toques no botão lateral), estudar dois cartões | ele lê a pergunta, "Mostrar resposta", a resposta e as quatro notas com o prazo |
+| VoiceOver ligado (três toques no botão lateral), estudar dois cartões | ele lê a pergunta, "Mostrar resposta", a resposta e as quatro notas; nas oito primeiras respostas, com o que cada uma quer dizer, e depois com o prazo |
 | Fechar o app no meio da sessão, puxando para cima | ao abrir, nenhuma resposta se perdeu |
 
 ## No computador

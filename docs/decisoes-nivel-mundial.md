@@ -254,6 +254,7 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | Primeira abertura (rodada final das IAs) | seis linhas só com o nome; o tamanho uma vez, embaixo do botão; as prontas dentro de "Outra matéria" | tamanho em cada linha, "Matérias prontas" e "Começar do zero" à vista | as seis IAs apontaram escolhas demais; "Outra matéria" sem nome já é começar do zero | 2b52e96 |
 | Fim de uma matéria | cartões com o número dentro, cheio o que foi e vazado o que falta; "Estudar Espanhol" | montes de riscos e "Continuar" | quatro das seis acharam frio; a peça é a mesma da semana e da lição | 2b52e96 |
 | As quatro notas, para quem começou aqui | nas oito primeiras respostas, o botão diz o que a nota significa | tela de explicação; texto a mais | ensina no lugar em que se decide, sem acrescentar palavra | 2b52e96 |
+| Texto nos cartões dos exercícios | no alto, como no estudo; no meio só o que se toca, a letra e o botão de ouvir | sempre centrado | o estudo e os exercícios pareciam dois apps; e a pergunta deixa de andar ao virar | 82e63ad |
 | Semana do Hoje no celular | a letra do dia embaixo de cada peça | sem rótulo | sem ela, a peça de hoje não dizia que dia era | 2b52e96 |
 
 ### Testes mudados nesta parte, e por quê

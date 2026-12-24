@@ -16,6 +16,8 @@ const camadas: Camada[] = [];
 let real = 0;
 /** um history.go pedido por nós, ainda a caminho */
 let indo = false;
+/** até onde ele leva: o Safari junta dois voltares seguidos num popstate só, e passar daqui é a pessoa que voltou */
+let alvo = 0;
 let espera: ReturnType<typeof setTimeout> | undefined;
 let marcado = false;
 let ligado = false;
@@ -45,7 +47,8 @@ function acertar() {
   if (indo) return;
   if (real > camadas.length) {
     indo = true;
-    history.go(camadas.length - real);
+    alvo = camadas.length;
+    history.go(alvo - real);
     clearTimeout(espera);
     espera = setTimeout(conferir, CONFERE, 1);
     return;
@@ -63,7 +66,13 @@ function aoVoltar() {
   // um endereço com # novo (#ler=…) cria uma entrada sem altura: ela passa a valer a de agora
   if (n === null) { real = camadas.length; history.replaceState({ ritfer: real }, ""); return; }
   real = n;
-  if (indo) { indo = false; clearTimeout(espera); marcar(); return; }
+  if (indo) {
+    indo = false;
+    clearTimeout(espera);
+    for (let k = n; k < alvo && camadas.length; k++) { const c = camadas.pop()!; if (c.voltar() === false) { camadas.push(c); break; } }
+    marcar();
+    return;
+  }
   while (camadas.length > n) {
     const c = camadas.pop()!;
     if (c.voltar() === false) { camadas.push(c); break; }
