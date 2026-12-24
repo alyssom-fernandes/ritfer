@@ -454,7 +454,7 @@
       </details>
 
       <details>
-        <summary><span>Tempo de estudo<em>{minutos(tempoMedia)} min por dia, em média</em></span></summary>
+        <summary><span>Tempo de estudo<em>{minutos(tempoMedia) ? `${minutos(tempoMedia)} min` : "menos de 1 min"} por dia, em média</em></span></summary>
         <div class="barras" role="img" aria-label="Minutos por dia nos últimos 30 dias; média de {minutos(tempoMedia)}">{#each tempoDias as ms, i (i)}<span class:hoje={i === 29} style:height="{(ms / tempoMax) * 100}%" title="{minutos(ms)} min"></span>{/each}</div>
         <p class="eixo" aria-hidden="true"><span>30 dias atrás</span><span>hoje</span></p>
         {@render tabela("Minutos de estudo nos últimos 30 dias", "Minutos", tempoDias.map((ms, i) => [i === 29 ? "Hoje" : `${29 - i} ${i === 28 ? "dia" : "dias"} atrás`, String(minutos(ms))]))}
