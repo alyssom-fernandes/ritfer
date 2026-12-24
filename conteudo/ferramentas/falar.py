@@ -112,16 +112,125 @@ def kikiri(nome, texto, velocidade):
     return np.concatenate([r.audio.detach().cpu().numpy() for r in p(texto, voice=voz, speed=velocidade)]), 24000
 
 
-def sintetizar(voz, texto, velocidade):
+# ------------------------------------------------------------------ Piper
+# As vozes do Piper aprenderam com frase comprida e falam uma frase por vez: a curta ("Ja.", "Bitte!", "Ça va ?") saía
+# embolada, e o reconhecedor não a entendia (medido em 23/12: Kerstin, 67% de erro nas curtas e 2% nas outras). Agora a
+# frase curta é dita na mesma respiração da vizinha ou, quando está sozinha, de uma frase de apoio, que depois sai: o
+# modelo diz quanto dura cada som, e o corte cai no silêncio entre as duas.
+CURTA = 20  # sons: abaixo disso a frase não se sustenta sozinha
+ANTES = {"de": "Guten Tag, Frau Weber, wie geht es Ihnen heute?", "fr": "Bonjour, madame Martin, comment allez-vous ?",
+         "es": "Buenos días, señora Gómez, ¿cómo está hoy?", "en": "Good morning, Mrs. Baker, how are you today?"}
+PAUSA = 0.32  # segundos entre duas frases ditas juntas; dentro de uma inferência só, o Piper quase não para
+
+
+def piper(nome):
+    if nome not in _piper:
+        import onnx
+        from piper_tts import PiperVoice
+        from piper_tts.patch_voice_with_alignment import add_alignment_output
+        origem = os.path.join(MODELOS, nome + ".onnx")
+        # o mesmo modelo com mais uma saída, a duração de cada som
+        medido = os.path.join(MODELOS, nome + ".tempos.onnx")
+        if not os.path.exists(medido):
+            m = onnx.load(origem)
+            add_alignment_output(m)
+            onnx.save(m, medido + ".parte")
+            os.replace(medido + ".parte", medido)
+        _piper[nome] = PiperVoice.load(medido, config_path=origem + ".json")
+    return _piper[nome]
+
+
+def e_som(c):
+    """As marcas de acento e de duração contam como letra para o Python, mas não são som."""
+    return c.isalpha() and c not in "ˈˌː"
+
+
+def sons(frase):
+    return sum(e_som(c) for c in "".join(frase))
+
+
+def silencio(a, taxa, de, ate):
+    """O ponto mais quieto entre duas amostras: o meio dos 20 ms de menor energia."""
+    n = max(1, int(taxa * 0.02))
+    de, ate = max(0, de), min(len(a), max(ate, de + n + 1))
+    e = np.convolve(np.square(a[de:ate].astype(np.float64)), np.ones(n), "same")
+    return de + int(np.argmin(e))
+
+
+def piper_juntas(v, frases, cfg, taxa, velocidade):
+    """Várias frases (listas de fonemas) numa fala só; devolve o som de cada uma, cortado nas emendas."""
+    todas = []
+    for i, f in enumerate(frases):
+        todas += ([" "] if i else []) + f
+    ids = v.phonemes_to_ids(todas)
+    a, tempos = v.phoneme_ids_to_audio(ids, cfg, include_alignments=True)
+    ate = np.cumsum(tempos)
+    # cada fonema ocupa os ids dele mais o do intervalo que vem depois
+    pos, n = [], 2
+    mapa = v.config.phoneme_id_map
+    for f in todas:
+        pos.append(n)
+        n += len(mapa.get(f, [])) + (1 if f in mapa else 0)
+    pos.append(n)
+    cortes, k = [0], 0
+    for f in frases[:-1]:
+        k += len(f)
+        # do fim do último som da frase até o começo do primeiro da seguinte
+        ultimo = max(j for j in range(k) if e_som(todas[j]) or todas[j] == "ː")
+        primeiro = next(j for j in range(k, len(todas)) if e_som(todas[j]) or todas[j] in "ˈˌ")
+        cortes.append(silencio(a, taxa, int(ate[pos[ultimo + 1] - 2]), int(ate[pos[primeiro] - 1])))
+        k += 1
+    cortes.append(len(a))
+    return [a[x:y] for x, y in zip(cortes, cortes[1:])]
+
+
+def falar_piper(voz, texto, velocidade, jeito):
+    from piper_tts import SynthesisConfig
+    nome, _, falante = voz.partition("#")
+    v = piper(nome)
+    taxa = v.config.sample_rate
+    calma = {"noise_scale": 0.4, "noise_w_scale": 0.5} if "calmo" in jeito else {}
+    cfg = SynthesisConfig(length_scale=1.0 / velocidade, speaker_id=int(falante) if falante else None, **calma)
+    frases = [f for f in v.phonemize(texto) if sons(f)]
+    if "solto" in jeito or not frases or all(sons(f) >= CURTA for f in frases):
+        return np.concatenate([c.audio_float_array for c in v.synthesize(texto, syn_config=cfg)]), taxa
+    # a curta vai com a de antes, ou com a de depois quando abre a fala
+    grupos = []
+    for f in frases:
+        if grupos and (sons(f) < CURTA or sum(map(sons, grupos[-1])) < CURTA):
+            grupos[-1].append(f)
+        else:
+            grupos.append([f])
+    saida = []
+    for g in grupos:
+        apoio = []
+        if sum(map(sons, g)) < CURTA:
+            apoio = [x for x in v.phonemize(ANTES[nome[:2]]) if sons(x)]
+        partes = piper_juntas(v, apoio + g, cfg, taxa, velocidade) if len(apoio + g) > 1 else [v.phoneme_ids_to_audio(v.phonemes_to_ids(g[0]), cfg)]
+        saida += partes[len(apoio):]
+    vazio = np.zeros(int(taxa * PAUSA / velocidade), np.float32)
+    return np.concatenate([y for i, p in enumerate(saida) for y in ([vazio] if i else []) + [enxuta(p, taxa)]]), taxa
+
+
+def enxuta(a, taxa, folga=0.03):
+    """Sem o silêncio das pontas e com 8 ms de subida e descida, para a emenda não estalar."""
+    lim = max(0.006, 0.02 * float(np.max(np.abs(a))) if len(a) else 0.006)
+    fortes = np.flatnonzero(np.abs(a) > lim)
+    if not len(fortes):
+        return a
+    n, r = int(folga * taxa), int(0.008 * taxa)
+    a = np.array(a[max(0, fortes[0] - n): fortes[-1] + n], dtype=np.float32)
+    if len(a) > 2 * r:
+        a[:r] *= np.linspace(0, 1, r, dtype=np.float32)
+        a[-r:] *= np.linspace(1, 0, r, dtype=np.float32)
+    return a
+
+
+def sintetizar(voz, texto, velocidade, jeito=""):
+    # "piper:de_DE-kerstin-low@solto" pede um jeito pelo nome da voz: é como a banca compara os jeitos
+    voz, _, pedido = voz.partition("@")
     if voz.startswith("piper:"):
-        from piper import PiperVoice, SynthesisConfig
-        nome = voz[6:]
-        nome, _, falante = nome.partition("#")
-        if nome not in _piper:
-            _piper[nome] = PiperVoice.load(os.path.join(MODELOS, nome + ".onnx"))
-        cfg = SynthesisConfig(length_scale=1.0 / velocidade, speaker_id=int(falante) if falante else None)
-        partes = [c.audio_float_array for c in _piper[nome].synthesize(texto, syn_config=cfg)]
-        return np.concatenate(partes), _piper[nome].config.sample_rate
+        return falar_piper(voz[6:], texto, velocidade, pedido or jeito)
     if voz.startswith("pocket:"):
         return pocket(voz[7:], texto, velocidade)
     if voz.startswith("kikiri:"):

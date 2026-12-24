@@ -4,6 +4,8 @@ Uso: python conteudo/ferramentas/falar.teste.py"""
 import os
 import sys
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import falar  # noqa: E402
 
@@ -40,5 +42,14 @@ for lingua, texto, ouviu in ERRADAS:
     e = falar.quanto_errou(texto, ouviu, lingua)
     if e <= 0.12:
         falhas.append(f"deixou passar a errada ({e:.2f}): {texto} | {ouviu}")
-print("\n".join(falhas) or f"voz: {len(CERTAS) + len(ERRADAS)} casos certos")
+# a frase curta do Piper: o que conta como som, e onde o corte cai
+if [falar.sons(list("bˈɪtə!")), falar.sons(list("jˈaː."))] != [4, 2]:
+    falhas.append("a conta dos sons mudou")
+taxa = 1000
+fala = np.concatenate([np.full(300, 0.5), np.full(80, 0.001), np.full(300, -0.5)]).astype(np.float32)
+if not 300 <= falar.silencio(fala, taxa, 280, 400) <= 380:
+    falhas.append(f"o corte saiu do silêncio: {falar.silencio(fala, taxa, 280, 400)}")
+if not 300 <= len(falar.enxuta(fala[:380], taxa)) <= 340:
+    falhas.append("sobrou silêncio na ponta")
+print("\n".join(falhas) or f"voz: {len(CERTAS) + len(ERRADAS) + 3} casos certos")
 sys.exit(1 if falhas else 0)

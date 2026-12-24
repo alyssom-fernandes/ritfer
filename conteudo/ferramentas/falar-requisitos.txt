@@ -2,6 +2,7 @@ kokoro-onnx==0.4.7
 soundfile==0.14.0
 faster-whisper
 num2words
-piper-tts
+piper-tts==1.9.2
+onnx
 misaki[ja]
 pyopenjtalk-plus

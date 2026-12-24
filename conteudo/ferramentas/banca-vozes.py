@@ -5,7 +5,9 @@
 
   python conteudo/ferramentas/banca-vozes.py LINGUA SAIDA VOZ...
 
-As frases estão em conteudo/audio/banca-<língua>.jsonl. Serve para escolher o elenco de uma língua (lingua.json).
+As frases estão em conteudo/audio/banca-<língua>.jsonl; "de-curtas" lê banca-de-curtas.jsonl, só com falas de frase curta,
+onde o Piper tropeça. Numa voz do Piper, "@solto" pede a fala sem o apoio, e "@calmo" com menos sorteio (falar.py).
+Serve para escolher o elenco de uma língua (lingua.json) e o jeito de falar de cada voz.
 Copyright (C) 2026 Alyssom Fernandes
 Licença: GNU AGPL-3.0-or-later
 """
@@ -39,10 +41,11 @@ def gente(quais, n=40):
 
 
 def main():
-    lingua, saida, *vozes = sys.argv[1:]
+    lista, saida, *vozes = sys.argv[1:]
+    lingua = lista[:2]
     import torch
     nota = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
-    with open(f"conteudo/audio/banca-{lingua}.jsonl", encoding="utf-8") as f:
+    with open(f"conteudo/audio/banca-{lista}.jsonl", encoding="utf-8") as f:
         frases = [json.loads(x)["t"] for x in f if x.strip()]
     os.makedirs(saida, exist_ok=True)
     for voz in vozes:
@@ -57,11 +60,16 @@ def main():
             for i, (t, a, taxa) in enumerate(gente(voz[6:]) if voz.startswith("gente:") else falas()):
                 seg += len(a) / taxa
                 ouviu = falar.ouvir(a, taxa, lingua)
+                erro = falar.quanto_errou(t, ouviu, lingua)
+                # palavra solta: a mesma segunda escuta da gravação de verdade
+                if erro > 0.12 and len(falar.normal(t, lingua)) <= 12 and not voz.startswith("gente:"):
+                    com, outra = falar.ouvir_curta(a, taxa, lingua, voz, t)
+                    erro, ouviu = min((erro, ouviu), (com, outra))
                 x = np.interp(np.linspace(0, len(a) - 1, int(len(a) * 16000 / taxa)), np.arange(len(a)), a).astype(np.float32)
                 _, _, todas = falar._whisper.detect_language(x)
                 with torch.no_grad():
                     mos = float(nota(torch.from_numpy(x).unsqueeze(0), 16000))
-                linhas.append({"voz": voz, "t": t, "ouviu": ouviu, "erro": round(falar.quanto_errou(t, ouviu, lingua), 3),
+                linhas.append({"voz": voz, "t": t, "ouviu": ouviu, "erro": round(erro, 3),
                                "mos": round(mos, 3), "lingua": round(dict(todas).get(lingua, 0), 3), "ms": round(1000 * len(a) / taxa)})
                 if not voz.startswith("gente:"):
                     falar.gravar_mp3(a, taxa, os.path.join(saida, f"{nome}-{i:02d}.mp3"), 48)
