@@ -253,6 +253,13 @@ def conferir_ja(a, taxa, le):
     return diferenca(fonemas(le), ouviu), " ".join(ouviu)
 
 
+def limite_ja(le):
+    """Quanto se aceita de diferença. Gente falando fica em 2,5% (medido em gravações do FLEURS): numa frase, 6% já é uma
+    palavra lida de outro jeito. Numa palavra de poucos sons, um só que o reconhecedor troque passa disso."""
+    from kana_sons import fonemas
+    return 0.06 if len(fonemas(le)) >= 16 else 0.12
+
+
 def dentro(parte, todo):
     return any(todo[i:i + len(parte)] == parte for i in range(len(todo) - len(parte) + 1))
 
@@ -514,6 +521,7 @@ def main():
             jeitos = [(x["voz"], f) for f in fatores] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
             le = (x.get("le") or leitura(x["t"])) if lingua == "ja" else None
             dito = x["t"] if lingua == "ja" else x.get("le") or x["t"]
+            limite = limite_ja(le) if lingua == "ja" else 0.12
             for tentativa, (voz, fator) in enumerate(jeitos):
                 t = time.time()
                 if voz.startswith("irodori:") and tentativa and melhor:
@@ -538,15 +546,15 @@ def main():
                             erro, ouviu = com, outra
                 if melhor is None or erro < melhor[0]:
                     melhor = (erro, ouviu, a, taxa, tentativa, voz)
-                if erro <= 0.12:
+                if erro <= limite:
                     break
             erro, ouviu, a, taxa, tentativa, voz = melhor
             refeitas += tentativa > 0
-            ruins += erro > 0.12
+            ruins += erro > limite
             novas += 1
             seg_audio += len(a) / taxa
             gravar_mp3(a, taxa, destino, int(x.get("kbps", 32)))
-            rel.write(json.dumps({"k": x["k"], "voz": voz, "t": x["t"], "ouviu": ouviu, "erro": round(erro, 3), "ms": round(1000 * len(a) / taxa)}, ensure_ascii=False) + "\n")
+            rel.write(json.dumps({"k": x["k"], "voz": voz, "t": x["t"], "ouviu": ouviu, "erro": round(erro, 3), "limite": limite, "ms": round(1000 * len(a) / taxa)}, ensure_ascii=False) + "\n")
             if i % 50 == 0:
                 print(f"{i}/{len(falas)} em {time.time() - t0:.0f} s", flush=True)
     print(f"pronto: {novas} falas, {seg_audio / 60:.1f} min de áudio, voz {seg_voz:.0f} s, conferência {seg_ouvir:.0f} s, total {time.time() - t0:.0f} s; {refeitas} melhoraram na segunda ou terceira tentativa, {ruins} acima de 12% de erro", flush=True)

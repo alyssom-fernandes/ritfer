@@ -265,7 +265,8 @@
     .licao { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 28px; }
     .licao h4, .licao p { grid-column: 1 / -1; }
     .licao h4 { font-size: 2.75rem; }
-    .partes { grid-row: 3; grid-column: 2; margin-top: 26px; gap: 8px 16px; }
+    .partes, .partes:has(> li:nth-child(5)) { grid-row: 3; grid-column: 2; margin-top: 26px; display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 22px; }
+    .partes:has(> li:nth-child(5)) { grid-template-columns: repeat(3, max-content); }
     .v-ir { grid-row: 3; grid-column: 1; margin-top: 26px; }
   }
   /* com folga de sobra, o texto ganha a coluna dele. Os dois mínimos são zero: o caminho enche primeiro, e o resto é do lado */

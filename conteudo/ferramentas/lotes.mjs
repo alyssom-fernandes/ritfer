@@ -27,7 +27,7 @@ for (const f of falas) {
 }
 fechar();
 writeFileSync(join(saida, "indice.json"), JSON.stringify(indice));
-const ruins = [...rel.values()].filter((r) => r.erro > 0.12).sort((a, b) => b.erro - a.erro);
+const ruins = [...rel.values()].filter((r) => r.erro > (r.limite ?? 0.12)).sort((a, b) => b.erro - a.erro);
 writeFileSync(join(saida, "relatorio.json"), JSON.stringify({ falas: Object.keys(indice).length, faltam, min: [...rel.values()].reduce((s, r) => s + r.ms, 0) / 60000, ruins }, null, 1));
-console.log(`${Object.keys(indice).length} falas em ${n} lotes; ${faltam.length} sem áudio; ${ruins.length} acima de 12% de erro`);
+console.log(`${Object.keys(indice).length} falas em ${n} lotes; ${faltam.length} sem áudio; ${ruins.length} acima do erro aceito`);
 for (const r of ruins.slice(0, 40)) console.log(`${r.erro} | ${r.voz} | ${r.t} | ${r.ouviu}`);

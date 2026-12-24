@@ -6,10 +6,10 @@
   "escrita": "japonesa",
   "vozSistema": ["ja-JP", "ja"],
   "vozes": {
-    "jf_alpha": { "nome": "Alpha", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
-    "jm_kumo": { "nome": "Kumo", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
-    "jf_gongitsune": { "nome": "Gongitsune", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
-    "jf_tebukuro": { "nome": "Tebukuro", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" }
+    "irodori:haruka#1": { "nome": "Haruka", "genero": "f", "motor": "Irodori-TTS v5", "licenca": "MIT" },
+    "irodori:kenji#1": { "nome": "Kenji", "genero": "m", "motor": "Irodori-TTS v5", "licenca": "MIT" },
+    "irodori:yui#1": { "nome": "Yui", "genero": "f", "motor": "Irodori-TTS v5", "licenca": "MIT" },
+    "irodori:ren#8": { "nome": "Ren", "genero": "m", "motor": "Irodori-TTS v5", "licenca": "MIT" }
   },
   "fontes": [
     { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
@@ -18,6 +18,6 @@
     { "nome": "KanjiVG, de Ulrich Apel", "url": "https://kanjivg.tagaini.net", "licenca": "CC BY-SA 3.0", "usa": "a ordem e a forma dos traços; só os sinais usados, com curvas simplificadas", "versao": "r20260714" },
     { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
     { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
-    { "nome": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licenca": "Apache-2.0", "usa": "vozes" }
+    { "nome": "Irodori-TTS, de Aratako", "url": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small", "licenca": "MIT", "usa": "vozes, desenhadas a partir de uma descrição: não copiam ninguém" }
   ]
 }
