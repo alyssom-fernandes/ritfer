@@ -79,7 +79,8 @@ for (const [w, h] of LARGURAS) {
     if (x.tela === "ouvir") {
       await adiante(); await p.waitForSelector(".conversa li:not(.falta)"); await espera(300);
       const tudo = p.getByRole("button", { name: "Mostrar tudo" });
-      if (await tudo.count()) { if (modo === "teclas") await p.keyboard.press("Space"); else await clicar(tudo); }
+      // o motor que não toca MP3 mostra a conversa inteira sozinho, e o botão pode sair antes do toque: o que vale é a linha seguinte
+      if (await tudo.count()) { if (modo === "teclas") await p.keyboard.press("Space"); else { await espera(360); await (celular ? tudo.tap({ timeout: 3000 }) : tudo.click({ timeout: 3000 })).catch(async (e) => { if (await tudo.count()) throw e; }); } }
       await p.waitForSelector(".conversa li.falta", { state: "detached" }); await ver("verso", true);
       await adiante();
     } else if (x.tela === "letra") {
@@ -205,17 +206,23 @@ for (const [w, h] of LARGURAS) {
     for (let k = 0; k < 20 && passoDe(await licao()).tela !== "repetir"; k++) await passo();
     await clicar(p.getByRole("button", { name: "Agora não posso falar" })); await p.waitForSelector(".escreve input");
     const ruim = []; for (let k = 0; k < 6 && await licao(); k++) ruim.push(...await passo());
-    return ruim.join(" | ") || (/de primeira/.test(await p.locator(".v-ex").innerText()) ? "" : "não chegou ao fim");
+    // tudo foi acertado: se algo voltou como erro, uma pergunta trocou debaixo do dedo (era o caso da letra que não se ouve)
+    const fim = await p.locator(".v-ex").innerText();
+    if (!/de primeira/.test(fim)) ruim.push("não chegou ao fim"); else if (!/tudo certo de primeira/.test(fim)) ruim.push(`acertou tudo e o fim diz ${fim.match(/\d+ de \d+/)?.[0]}`);
+    return ruim.join(" | ");
   });
   await item("sem som, a lição segue até o fim", async () => {
     await abrir({ som: false }); await trilha(); await comecar();
-    const ruim = []; for (let k = 0; k < 20 && await licao(); k++) {
+    const ruim = []; for (let k = 0; k < 30 && await licao(); k++) {
       const x = passoDe(await licao());
       // o ditado sem som não se responde: pula-se
       if (x.tela === "escrever" && x.x.modo === "ditado") { const pula = p.getByRole("button", { name: /Pular|Seguir sem/ }); if (await pula.count()) { await clicar(pula.first()); await espera(400); continue; } }
       ruim.push(...await passo());
     }
-    return ruim.join(" | ") || (/de primeira/.test(await p.locator(".v-ex").innerText()) ? "" : "não chegou ao fim");
+    // tudo foi acertado: se algo voltou como erro, uma pergunta trocou debaixo do dedo (era o caso da letra que não se ouve)
+    const fim = await p.locator(".v-ex").innerText();
+    if (!/de primeira/.test(fim)) ruim.push("não chegou ao fim"); else if (!/tudo certo de primeira/.test(fim)) ruim.push(`acertou tudo e o fim diz ${fim.match(/\d+ de \d+/)?.[0]}`);
+    return ruim.join(" | ");
   });
   await item("a fala mais comprida de repetir cabe na tela, sem som e com som", async () => {
     // 18 palavras é o teto que a lição aceita: a maior fala dos diálogos entra no passo de repetir

@@ -13,12 +13,13 @@
   import { LINGUAS } from "../linguas";
   import type { ApoioLingua } from "../conteudo";
 
-  let { o, ap, naLingua = false, rotulo, escolher }: { o: Opcao[]; ap: ApoioLingua; naLingua?: boolean; rotulo: string; escolher: (x: Opcao) => void } = $props();
+  let { o, ap, naLingua = false, calma = false, rotulo, escolher }: { o: Opcao[]; ap: ApoioLingua; naLingua?: boolean; /** as opções apareceram sozinhas: o toque dos primeiros 500 ms era para as de antes */ calma?: boolean; rotulo: string; escolher: (x: Opcao) => void } = $props();
+  const nasceu = performance.now();
   let tentadas = $state<number[]>([]);
   const maior = $derived(Math.max(...o.map((x) => x.t.length * (naLingua ? 1.8 : 1))));
   export function tocar(n: number) {
     const x = o[n];
-    if (!x || tentadas.includes(n)) return;
+    if (!x || tentadas.includes(n) || (calma && performance.now() - nasceu < 500)) return;
     if (!x.certa) { tentadas = [...tentadas, n]; somRetorno("quase"); anunciar(`${x.nota ? `Essa é ${x.nota}` : "Não é essa"}. Tente outra`); }
     escolher(x);
   }
