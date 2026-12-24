@@ -122,11 +122,12 @@ if (etapas.includes("dicionario") && lingua !== "en") {
   const origens = new Map();
   for await (const l of gz(join(fontes, "wiktionary", `en-${L.nome}.jsonl.gz`))) {
     const m = l.match(cabeca);
-    if (!m || !(l.includes('"form_of"') || m[1].includes("ß"))) continue;
+    if (!m || !(l.includes('"form_of"') || /ß|ss/.test(m[1]))) continue;
     const w = baixa(JSON.parse(m[1])), a = origens.get(w) ?? origens.set(w, []).get(w);
-    for (const s of JSON.parse(l).senses ?? []) {
+    const e = JSON.parse(l);
+    for (const s of e.senses ?? []) {
       const de = origem(s.form_of?.[0]?.word), outra = origem(s.alt_of?.[0]?.word), t = s.tags ?? [];
-      a.push({ de: de === w ? null : de, velha: t.some((x) => ["archaic", "obsolete", "misspelling"].includes(x)) || /deprecated|superseded|former/i.test(`${s.alt_of?.[0]?.word ?? ""} ${s.glosses?.at(-1) ?? ""}`) || (!!outra && outra === w.replace(/ß/g, "ss")) });
+      a.push({ de: de === w ? null : de, nome: e.pos === "name", verbete: !de && !outra && e.pos !== "name", suica: !!outra && outra !== w && outra.replace(/ß/g, "ss") === w, velha: t.some((x) => ["archaic", "obsolete", "misspelling"].includes(x)) || /deprecated|superseded|former/i.test(`${s.alt_of?.[0]?.word ?? ""} ${s.glosses?.at(-1) ?? ""}`) || (!!outra && outra === w.replace(/ß/g, "ss")) });
     }
   }
   if (lingua === "de") freq = comEszett(freq);
@@ -134,7 +135,9 @@ if (etapas.includes("dicionario") && lingua !== "en") {
   const posto = new Map(freq.map(([w], i) => [w, i + 1]));
   const vocab = new Set(posto.keys());
   for (const f of frases) for (const w of palavras(f[0])) vocab.add(w);
-  // a palavra de origem entra junto: "heutigen" só se explica por "heutig", que a lista não traz
+  // a palavra de origem entra junto: "heutigen" só se explica por "heutig", que a lista não traz. Ela só responde por
+  // quem não tem outra saída: "mesa" também é forma de "mesar" (arrancar o cabelo), e isso não ajuda ninguém
+  const daLista = new Set(vocab);
   for (let borda = [...vocab]; borda.length;) borda = borda.flatMap((w) => (origens.get(w) ?? []).filter((x) => x.de && !x.velha && !vocab.has(x.de)).map((x) => (vocab.add(x.de), x.de)));
   /** A lista de frequência escreve todo ß como ss ("strasse", "heisst"). A grafia de verdade sai do Wiktionary e das
    *  frases: "Straße" toma o lugar de "strasse", e quando as duas existem ("Masse" e "Maße") o uso nas frases decide.
@@ -142,14 +145,18 @@ if (etapas.includes("dicionario") && lingua !== "en") {
   function comEszett(lista) {
     const deSs = new Map(), vezes = new Map();
     for (const f of frases) for (const w of palavras(f[0])) if (/ß|ss/.test(w)) vezes.set(w, (vezes.get(w) ?? 0) + 1);
-    const velha = (w, n = 0) => { const a = origens.get(w); return !!a?.length && n < 4 && a.every((x) => x.velha || (x.de?.includes("ß") && velha(x.de, n + 1))); };
+    // nome próprio não conta: "Riß" é um rio, e nem por isso "riß" (rasgou) voltou a se escrever assim
+    const velha = (w, n = 0) => { const a = origens.get(w)?.filter((x) => !x.nome || x.velha); return !!a?.length && n < 4 && a.every((x) => x.velha || (x.de?.includes("ß") && velha(x.de, n + 1))); };
     for (const w of new Set([...origens.keys(), ...vezes.keys()])) if (w.includes("ß") && !velha(w)) { const k = w.replace(/ß/g, "ss"); (deSs.get(k) ?? deSs.set(k, new Set()).get(k)).add(w); }
+    // "Masse" é palavra por si, e fica mesmo que as frases só tragam "Maße"; "Strasse" é só o jeito suíço de escrever
+    const suico = (w, n = 0) => { const a = origens.get(w)?.filter((x) => !x.nome); return !a?.length || (n < 4 && a.every((x) => x.suica || (x.de && suico(x.de, n + 1)))); };
     const nova = [], tem = new Set();
     let trocadas = 0;
     for (const [w, v] of lista) {
       const outras = [...(deSs.get(w) ?? [])].filter((x) => x !== w), n = (x) => vezes.get(x) ?? 0;
       const total = n(w) + outras.reduce((s, x) => s + n(x), 0);
-      const ficam = !outras.length ? [w] : total >= 3 ? [...outras, w].filter((x) => n(x) / total >= 0.1).sort((a, b) => n(b) - n(a)) : outras;
+      const ficam = !outras.length ? [w] : total >= 3 ? [...outras, w].filter((x) => n(x) / total >= 0.1).sort((a, b) => n(b) - n(a)) : [...outras];
+      if (outras.length && !ficam.includes(w) && (total < 3 ? !suico(w) : origens.get(w)?.some((x) => x.verbete && !x.velha))) ficam.push(w);
       if (!ficam.includes(w)) trocadas++;
       for (const x of ficam) if (!tem.has(x)) { tem.add(x); nova.push([x, v]); }
     }
@@ -164,6 +171,7 @@ if (etapas.includes("dicionario") && lingua !== "en") {
     const a = formas.get(f) ?? formas.set(f, new Map()).get(f);
     if (!a.has(lema)) a.set(lema, m ?? "");
   };
+  const fracas = new Map(), fraca = (f, lema) => { if (f !== lema) (fracas.get(f) ?? fracas.set(f, new Set()).get(f)).add(lema); };
   // 1ª leitura: verbetes (sentidos em inglês, som, gênero) e formas flexionadas
   let lidas = 0;
   for await (const l of gz(join(fontes, "wiktionary", `en-${L.nome}.jsonl.gz`))) {
@@ -183,10 +191,15 @@ if (etapas.includes("dicionario") && lingua !== "en") {
     const daCabeca = new Set([...RUIM].filter((t) => cabecalho.includes(`(${t})`) && e.senses.every((s) => (s.tags ?? []).includes(t))));
     for (const s of e.senses ?? []) {
       const alvo = origem(s.form_of?.[0]?.word) ?? null;
-      if (alvo) { if (!(s.tags ?? []).some((t) => ["obsolete", "archaic", "misspelling"].includes(t))) somaForma(k, alvo, (s.tags ?? []).filter((t) => t !== "form-of").join(" ")); continue; }
+      if (alvo) { if (!(s.tags ?? []).some((t) => ["obsolete", "archaic", "misspelling"].includes(t))) somaForma(k, alvo, (s.tags ?? []).filter((t) => t !== "form-of").join(" ")); else fraca(k, alvo); continue; }
       const alt = origem(s.alt_of?.[0]?.word);
-      // sigla não é forma de palavra: "no" não é "noroeste", "eu" não é "États-Unis"
-      if (alt) { if (!(s.tags ?? []).some((t) => ["abbreviation", "initialism", "acronym", "misspelling", "obsolete", "archaic"].includes(t))) somaForma(k, alt, "variante"); continue; }
+      // sigla não é forma de palavra: "no" não é "noroeste", "eu" não é "États-Unis". Já "buen" e "peli" são a própria
+      // palavra encurtada, e o Wiktionary também as marca como abreviatura
+      if (alt) {
+        const t = new Set(s.tags ?? []), curta = t.has("apocopic") || t.has("clipping");
+        if ((!curta && ["abbreviation", "initialism", "acronym"].some((x) => t.has(x))) || ["misspelling", "obsolete", "archaic"].some((x) => t.has(x))) fraca(k, alt); else somaForma(k, alt, "variante");
+        continue;
+      }
       if ((s.tags ?? []).some((t) => RUIM.has(t) && !daCabeca.has(t)) || !s.glosses?.length) continue;
       const g = s.glosses.at(-1);
       if (g.length < 160) proprios.push({ en: g, r: (s.tags ?? []).filter((t) => ["colloquial", "slang", "vulgar", "formal", "Spain", "Mexico", "Argentina", "Latin-America", "Switzerland", "Austria", "Canada", "Quebec", "Belgium", "figuratively", "reflexive", "transitive", "intransitive"].includes(t)) });
@@ -378,25 +391,40 @@ if (etapas.includes("dicionario") && lingua !== "en") {
       if (!obj[w] || !formas.has(w)) continue;
       const x = pesa.get(w) ?? pesa.set(w, [0, 0]).get(w);
       if ([...de(w)].some((y) => tem.has(y))) x[0]++;
-      if ([...formas.get(w).keys()].some((o) => o !== w && [...de(o)].some((y) => tem.has(y)))) x[1]++;
+      if ([...formas.get(w).keys()].some((o) => o !== w && daLista.has(o) && [...de(o)].some((y) => tem.has(y)))) x[1]++;
     }
   }
   for (const [f, m] of formas) {
     const v = obj[f]; if (!v) continue;
     const [meu, dela] = pesa.get(f) ?? [0, 0];
-    if (![...m.keys()].some((l) => l !== f && obj[l]?.s.some((s) => s.pt.length)) || meu > dela) continue;
+    if (![...m.keys()].some((l) => l !== f && daLista.has(l) && obj[l]?.s.some((s) => s.pt.length)) || meu > dela) continue;
     const vale = v.s.filter((s) => s.en.some((x) => !(x.r ?? []).some((r) => r === "slang" || r === "vulgar" || r === "colloquial")));
     if (vale.length) { v.s = vale; v.d = 1; } else { delete obj[f]; dic.delete(f); saiu++; }
   }
   console.log(`${saiu} verbetes que só escondiam a palavra de origem; ${Object.values(obj).filter((v) => v.d).length} ficam depois dela`);
   const fo = {};
-  // "étrangères" vem de "étrangère", que vem de "étranger": a que não tem verbete passa adiante
-  const ate = (f, n = 0) => [...new Set([...(formas.get(f)?.keys() ?? [])].flatMap((x) => (dic.has(x) ? [x] : n < 3 ? ate(x, n + 1) : [])))].filter((x) => x !== f);
-  for (const f of formas.keys()) if (vocab.has(f)) { const ls = ate(f); if (ls.length) fo[f] = ls.length === 1 ? ls[0] : ls; }
-  // escrita sem acento, como em mensagem ("tambien", "tres"): responde a palavra com acento, se for uma só
+  // "étrangères" vem de "étrangère", que vem de "étranger": a que não tem verbete passa adiante. A que tem não passa:
+  // "weist" é de "weisen" (mostrar), que também é plural de "Weise" (jeito), e o caminho acabava em "jeito"
+  const ate = (f, serve, n = 0) => [...new Set([...(formas.get(f)?.keys() ?? [])].flatMap((x) => (dic.has(x) ? (serve(x) ? [x] : []) : n < 3 ? ate(x, serve, n + 1) : [])))].filter((x) => x !== f);
+  const temPt = (w) => !!dic.get(w)?.s.some((x) => x.pt.length), leva = (w) => temPt(w) || [].concat(fo[w] ?? []).some(temPt);
+  const guarda = (f, ls) => { const l = ls.some(temPt) ? ls.filter(temPt) : ls; if (l.length) fo[f] = l.length === 1 ? l[0] : l; };
+  for (const f of formas.keys()) if (vocab.has(f)) guarda(f, ate(f, (x) => daLista.has(x)));
+  // o que segue é a segunda chance de quem não chega a português nenhum; o verbete vazio que houver sai da frente
+  const segunda = (w, ls) => { guarda(w, ls); delete obj[w]; };
+  // abreviatura, grafia antiga e erro comum respondem pela palavra inteira: "aprox", "click", "razon"
+  for (const [f, m] of fracas) if (vocab.has(f) && !leva(f)) { const ls = [...m].flatMap((x) => (temPt(x) ? [x] : [].concat(fo[x] ?? []).filter(temPt))); if (ls.length) segunda(f, [...new Set(ls)]); }
+  // escrita sem acento, como em mensagem ("tambien", "tres", "fuer"): responde a palavra com acento, se for uma só
   const semSinal = (w) => w.normalize("NFD").replace(/\p{M}/gu, ""), comSinal = new Map();
-  if (lingua !== "ja") for (const [w] of freq) if (semSinal(w) !== w && (dic.has(w) || fo[w])) (comSinal.get(semSinal(w)) ?? comSinal.set(semSinal(w), []).get(semSinal(w))).push(w);
-  for (const [w] of freq) { const l = !dic.has(w) && !fo[w] ? comSinal.get(w) : null; if (l?.length === 1) fo[w] = dic.has(l[0]) ? l[0] : fo[l[0]]; }
+  const escritas = (w) => [semSinal(w), ...(lingua === "de" ? [w.replace(/[äöü]/g, (x) => ({ ä: "ae", ö: "oe", ü: "ue" })[x])] : [])].filter((x) => x !== w);
+  if (lingua !== "ja") for (const [w] of freq) if (leva(w)) for (const x of escritas(w)) (comSinal.get(x) ?? comSinal.set(x, []).get(x)).push(w);
+  // com verbete próprio, ainda que só em inglês, é outra palavra ("aise" não é "aisé"); em alemão, também com origem
+  // própria: o trema muda a palavra ("Forderung" é exigência, "Förderung" é incentivo)
+  const outra = (w) => !!dic.get(w)?.s.length || (lingua === "de" && !!(fo[w] || formas.has(w)));
+  for (const [w] of freq) { const l = !leva(w) && !outra(w) ? comSinal.get(w) : null; if (l?.length === 1) segunda(w, temPt(l[0]) ? [l[0]] : [].concat(fo[l[0]])); }
+  // por último, a origem que nem a lista nem as frases trazem; a que ninguém usou sai do dicionário
+  const deFora = new Set();
+  for (const f of formas.keys()) if (vocab.has(f) && !leva(f)) { const ls = ate(f, temPt); if (ls.length) { segunda(f, ls); for (const x of ls) deFora.add(x); } }
+  for (const w of Object.keys(obj)) if (!daLista.has(w) && !deFora.has(w)) delete obj[w];
   writeFileSync(join(saida, "dicionario.json"), JSON.stringify(obj));
   writeFileSync(join(saida, "formas.json"), JSON.stringify(fo));
   // a régua: as 15.000 mais comuns achadas (direto ou pela forma) e com português

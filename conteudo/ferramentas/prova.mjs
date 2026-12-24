@@ -58,9 +58,10 @@ for (const x of lista) {
   }
   certo(comPt >= 15000, `${l}: ${comPt} palavras com português`);
   certo(comPt === m.contagens.palavras, `${l}: o manifesto diz ${m.contagens.palavras} palavras, são ${comPt}`);
-  const semNada = fr.slice(0, 2000).filter((w) => ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
-  // nome de gente e de lugar, sigla, letra solta e palavra inglesa da internet não têm verbete em português
-  certo(semNada.length <= 45, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
+  // letra solta fica fora do dicionário de propósito (era "m: frade"), então não entra na conta
+  const semNada = fr.slice(0, 2000).filter((w) => [...w].length > 1 && ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
+  // nome de gente e de lugar, sigla e palavra inglesa da internet não têm verbete em português
+  certo(semNada.length <= 32, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
   // ---- item da prática com fala e sem a chave do som ficaria mudo no app
   const comSom = abre("pratica"), mudos = [...["transformar", "corrigir", "natural"].flatMap((k) => comSom.sistema[k]), ...comSom.perguntas, ...comSom.ditado, ...comSom.contrastes.flatMap((x) => x.itens), ...comSom.dialogos.flatMap((x) => x.falas)].filter((x) => !x.a);
   certo(!mudos.length, `${l}: ${mudos.length} itens da prática sem a chave do som (ex.: ${JSON.stringify(mudos[0])?.slice(0, 80)})`);
