@@ -61,7 +61,7 @@
       </li>
     {/each}
   </ul>
-  <p class="dicas"><kbd>↑</kbd> <kbd>↓</kbd> escolher · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> fechar</p>
+  <p class="dicas"><span><kbd>↑</kbd> <kbd>↓</kbd> escolher</span> <span><kbd>Enter</kbd> abrir</span> <span><kbd>Esc</kbd> fechar</span></p>
 </dialog>
 
 <style>
@@ -72,5 +72,5 @@
   button { width: 100%; display: flex; justify-content: space-between; gap: var(--e3); align-items: baseline; font: inherit; text-align: left; border: 0; background: none; color: var(--tinta); padding: 10px var(--e3); border-radius: var(--r-controle); cursor: pointer; min-height: 44px; }
   button.ativa { background: var(--ritmo-suave); box-shadow: inset 3px 0 0 var(--ritmo); }
   .grupo { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; }
-  .dicas { margin: 0; padding: var(--e2) var(--e4) var(--e3); color: var(--grafite); font-size: var(--t-1); border-top: 1px solid var(--linha); }
+  .dicas { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: var(--e2) var(--e4) var(--e3); color: var(--grafite); font-size: var(--t-1); border-top: 1px solid var(--linha); }
 </style>
