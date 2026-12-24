@@ -51,9 +51,14 @@ try {
   const achar = async (texto, seg = 40) => { for (let k = 0; k < seg * 2; k++) { const e = await js((t) => [...document.querySelectorAll("button,a,summary,[role=tab],[data-tela]")].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.height && ((x.getAttribute("aria-label") || x.innerText || "").replace(/\s+/g, " ").trim().startsWith(t) || x.dataset.tela === t); }) ?? null, texto); if (e) return e; await esperar(500); } throw new Error(`não apareceu "${texto}"`); };
   // o toque é o do sistema; no simulador lento ele pode durar o bastante para virar "segurar", e aí o clique não sai
   const tocar = async (t, seg) => {
-    const e = await achar(t, seg);
-    await js((el) => { window.__tocou = false; el.addEventListener("click", () => (window.__tocou = true), { once: true, capture: true }); }, e);
-    await req("POST", `${S}/element/${Object.values(e)[0]}/click`);
+    let e;
+    for (let vez = 1; ; vez++) {
+      e = await achar(t, seg);
+      await js((el) => { window.__tocou = false; el.addEventListener("click", () => (window.__tocou = true), { once: true, capture: true }); }, e);
+      try { await req("POST", `${S}/element/${Object.values(e)[0]}/click`); break; }
+      // logo depois de a letra do sistema mudar, o Safari ainda refaz a página e recusa o toque (visto no GitHub em 24/12/2026)
+      catch (x) { if (vez === 5 || !/not interactable/.test(String(x.message))) throw x; console.log(`aviso  "${t}" ainda não aceita toque, tentativa ${vez}`); await esperar(1500); }
+    }
     for (let k = 0; k < 8; k++) { if (await js(() => window.__tocou).catch(() => true)) return esperar(900); await esperar(400); }
     const sel = await js(() => String(getSelection()));
     console.log(`aviso  o toque em "${t}" não virou clique${sel ? `, e selecionou "${sel}"` : ""}`);

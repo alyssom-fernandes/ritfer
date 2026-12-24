@@ -1,9 +1,6 @@
 [
-  {"nome":"ja kokoro","lingua":"ja","vozes":"gente:ja_jp jf_alpha jm_kumo jf_gongitsune jf_tebukuro jf_nezumi"},
   {"nome":"ja irodori aoi","lingua":"ja","vozes":"irodori:aoi#1 irodori:aoi#2 irodori:aoi#3"},
   {"nome":"ja irodori haruka","lingua":"ja","vozes":"irodori:haruka#1 irodori:haruka#2 irodori:haruka#3"},
   {"nome":"ja irodori sota","lingua":"ja","vozes":"irodori:sota#1 irodori:sota#2 irodori:sota#3"},
-  {"nome":"ja irodori kenji","lingua":"ja","vozes":"irodori:kenji#1 irodori:kenji#2 irodori:kenji#3"},
-  {"nome":"de curtas mulheres","lingua":"de-curtas","vozes":"pocket:german_24l#anna pocket:german_24l#alba pocket:german_24l#fantine pocket:german_24l#jane"},
-  {"nome":"de curtas homens","lingua":"de-curtas","vozes":"pocket:german_24l#paul pocket:german_24l#michael pocket:german_24l#charles pocket:german_24l#george piper:de_DE-thorsten-high"}
+  {"nome":"ja irodori kenji","lingua":"ja","vozes":"irodori:kenji#1 irodori:kenji#2 irodori:kenji#3"}
 ]

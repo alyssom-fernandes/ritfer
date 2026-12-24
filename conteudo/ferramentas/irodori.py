@@ -32,9 +32,19 @@ AMOSTRA = ("今日は、日本の町を歩きながら、よく使う言葉を�
 _motor = {}
 
 
+def abrir(caminho, *_a, **_k):
+    """A amostra, lida pelo soundfile: o torchaudio novo só abre arquivo com o torchcodec, que não instalamos."""
+    import soundfile
+    import torch
+    a, taxa = soundfile.read(str(caminho), dtype="float32", always_2d=True)
+    return torch.from_numpy(a.T.copy()), taxa
+
+
 def motor(qual):
     if qual not in _motor:
         import torch
+        import torchaudio
+        torchaudio.load = abrir
         from irodori_tts.inference_runtime import InferenceRuntime, RuntimeKey, download_hf_checkpoint
         torch.set_num_threads(os.cpu_count() or 4)
         _motor[qual] = InferenceRuntime.from_key(RuntimeKey(checkpoint=download_hf_checkpoint(qual), model_device="cpu", codec_repo=SOM, codec_device="cpu"))
