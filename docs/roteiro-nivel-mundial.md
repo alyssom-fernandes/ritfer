@@ -13,6 +13,7 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 
 | O que fazer | Passa se |
 |---|---|
+| Tocar nos botões das telas principais, sem pressa e depressa | cada toque responde na primeira vez e nenhum texto fica selecionado |
 | Estudar os primeiros cartões | o cartão vira sem piscar, as notas respondem na hora e o último sai sobre o dia já montado |
 | Ajustes, letra maior do próprio iPhone (Tela e Brilho, Tamanho do Texto) no máximo; voltar ao app | a letra cresce, nada fica cortado e todo botão ainda se toca |
 | Um cartão de escrever, com o teclado aberto | o campo, o que você digita e o botão de conferir ficam à vista |
@@ -39,6 +40,6 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 
 ## O que já foi conferido aqui
 
-O layout e o toque passaram no WebKit, que é o motor do iPhone, e no simulador do GitHub. Microfone, lembrete, tela bloqueada, VoiceOver e app instalado, não: por isso este roteiro.
+O layout e o toque passaram no WebKit do Playwright, parente do Safari. No simulador do iPhone as telas abriram, mas o toque dele não virou clique e o teste clicou por código. Toque de verdade, microfone, lembrete, tela bloqueada, VoiceOver e app instalado, não: por isso este roteiro.
 
 Se algo falhar, anote a linha e o que apareceu. Uma foto da tela ajuda.
