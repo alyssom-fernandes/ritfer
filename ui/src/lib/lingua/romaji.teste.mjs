@@ -57,10 +57,10 @@ if (f && existsSync(f)) {
   const som = (ws) => ws.map(longa).join("").replace(/[^ぁ-ゔ]/g, "").replace(/なぁ/g, "なあ").replaceAll("ゆう", "いう");
   let fora = 0, frases = 0;
   for (const [t, [corte, le]] of Object.entries(JSON.parse(readFileSync(f, "utf8")))) {
-    const ks = lerCorte(corte).filter((k) => k.palavra);
+    const todos = lerCorte(corte), ks = todos.filter((k) => k.palavra);
     // fora da conta: a letra ou o par de sons soltos (は, さっか), que a tela mostra sem letras latinas ou letra por letra,
-    // e a marca ○○, que a voz diz まるまる e não tem o que escrever em cima
-    if (/^[ぁ-ゖァ-ヶー]{1,2}$/.test(t) || kana.some((x) => x.palavra.t === t) || t.includes("○") || ks.some((k) => R.romajiDe(k) === null)) { fora++; continue; }
+    // a marca ○○, que a voz diz まるまる e não tem o que escrever em cima, e a letra ou o número soltos (o tamanho M, ①), que a voz lê e a tela mostra como é
+    if (/^[ぁ-ゖァ-ヶー]{1,2}$/.test(t) || kana.some((x) => x.palavra.t === t) || t.includes("○") || todos.some((k) => !k.palavra && /[\p{L}\p{N}]/u.test(k.t)) || ks.some((k) => R.romajiDe(k) === null)) { fora++; continue; }
     frases++;
     igual(`${t} ${ks.map((k) => R.romajiDe(k)).join(" ")}`, som(ks.map((k) => R.paraKana(R.romajiDe(k)))), som(le.split(/[^ぁ-ゔー]+/)));
   }

@@ -1,6 +1,6 @@
 <!--
-  Primeira abertura: as matérias prontas, numa folha. Cada uma se vê antes de escolher; o que se escolhe aqui só se baixa
-  no Continuar (telas/BoasVindas.svelte).
+  Primeira abertura: as matérias prontas, numa folha. Cada uma se vê antes de escolher. Com nada mais escolhido, dali
+  mesmo se começa; senão, ela entra na lista e só se baixa no Continuar (telas/BoasVindas.svelte).
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
@@ -11,7 +11,7 @@
   import { tamanho, type Pronto } from "../prontos/prontos";
   import { camada } from "../voltar";
 
-  let { lista, escolhidas, inicial, onfechar, onescolher, ontirar }: {
+  let { lista, escolhidas, inicial, onfechar, onescolher, oncomecar, ontirar }: {
     lista: Pronto[];
     /** as que já estão na lista da abertura, com os novos por dia de cada uma */
     escolhidas: Record<string, number>;
@@ -19,6 +19,8 @@
     inicial?: Pronto;
     onfechar: () => void;
     onescolher: (p: Pronto, novos: number) => void;
+    /** nada mais está escolhido: dá para começar por ela, sem voltar à lista */
+    oncomecar?: (p: Pronto, novos: number) => void;
     ontirar: (p: Pronto) => void;
   } = $props();
   // svelte-ignore state_referenced_locally
@@ -43,15 +45,23 @@
     {@const p = vendo}
     <div class="acoes">
       {#if minha}<button class="v-contorno" onclick={() => ontirar(p)}>Tirar</button>{/if}
-      <button class="v-grande" data-foco onclick={() => onescolher(p, novos)}>{minha ? "Manter" : `Escolher, ${tamanho(p.bytes)}`}</button>
+      {#if oncomecar && !minha}
+        <button class="v-contorno" onclick={() => onescolher(p, novos)}>Escolher mais</button>
+        <button class="v-grande" data-foco onclick={() => oncomecar(p, novos)}>Começar, {tamanho(p.bytes)}</button>
+      {:else}
+        <button class="v-grande" data-foco onclick={() => onescolher(p, novos)}>{minha ? "Manter" : `Escolher, ${tamanho(p.bytes)}`}</button>
+      {/if}
     </div>
   {/if}
 {/snippet}
 
 <style>
-  .acoes { display: grid; gap: 8px; }
+  /* lado a lado, para os cartões por dia não ficarem embaixo deles; com letra grande, um em cima do outro */
+  .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .acoes button { flex: 1 1 auto; min-height: 56px; width: auto; }
+  .acoes .v-grande { flex-grow: 3; }
   @media (min-width: 45em) {
-    .acoes { grid-auto-flow: column; justify-content: end; }
-    .acoes button { min-width: 240px; min-height: 56px; }
+    .acoes { justify-content: end; }
+    .acoes button, .acoes .v-grande { flex: none; min-width: 240px; }
   }
 </style>

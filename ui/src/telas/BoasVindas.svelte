@@ -54,6 +54,7 @@
     if (folha?.em || !nome.trim()) { escolhas = escolhas.filter((x) => x !== "outra"); nome = ""; }
     folha = null;
   }
+  function comecarPronta(p: Pronto, novos: number) { escolherPronta(p, novos); void continuar(); }
   function tirarPronta(p: Pronto) {
     const { [p.id]: _, ...resto } = ritmos;
     ritmos = resto; escolhas = escolhas.filter((x) => x !== `pronta:${p.id}`); folha = null;
@@ -79,6 +80,8 @@
   /** o nome escrito já existe pronto */
   const parecida = $derived(nome.trim().length > 2 ? achar(prontas, nome).find((p) => !(p.id in ritmos)) : undefined);
   const cartaoDe = (e: Escolha) => { const p = prontaDe(e); return p ? daPronta(p) : ehLingua(e) ? DE_LINGUA[e] : daMateria(nome.trim()); };
+  /** só ela: nenhuma língua, outra pronta nem matéria com nome escrito (a que veio do nome conta como ela mesma) */
+  const soEla = $derived(!ocupado && escolhas.every((e) => e === "outra") && (!!folha?.em || !nome.trim()));
   function alternar(e: Escolha) {
     erro = "";
     const p = prontaDe(e);
@@ -90,8 +93,8 @@
   /** a sugestão chega depois do campo: sem rolar até ela, num aparelho lento ela nascia atrás do Continuar */
   const aVista = (e: HTMLElement) => { requestAnimationFrame(() => e.scrollIntoView({ block: "nearest" })); };
 
-  async function continuar(ev: Event) {
-    ev.preventDefault();
+  async function continuar(ev?: Event) {
+    ev?.preventDefault();
     if (ocupado || !escolhas.length) return;
     // "Outra matéria" sem nome é começar do zero: a coleção nasce vazia
     if (escolhas.length === 1 && escolhas[0] === "outra" && !nome.trim()) { void criar(); return; }
@@ -221,7 +224,7 @@
     onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) void importar(f); e.currentTarget.value = ""; }} />
 </div>
 {#if folha}
-  <EscolherPronta lista={prontas} escolhidas={ritmos} inicial={folha.em} onfechar={() => (folha = null)} onescolher={escolherPronta} ontirar={tirarPronta} />
+  <EscolherPronta lista={prontas} escolhidas={ritmos} inicial={folha.em} onfechar={() => (folha = null)} onescolher={escolherPronta} oncomecar={soEla ? comecarPronta : undefined} ontirar={tirarPronta} />
 {/if}
 
 <style>
