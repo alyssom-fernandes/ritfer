@@ -2,7 +2,7 @@
 
 O que o Ritfer mostra, o que só preserva e o que ainda não suporta (escopo, seção 9). A coleção é a do próprio Anki, aberta pelo rslib 26.11. Por isso, o que o Ritfer não mostra continua guardado e intacto, e volta a aparecer no Anki original.
 
-Estado em 24/12/2026, no ramo `nivel-mundial` (o endereço oficial ainda é o de 22/12). Os códigos 06-n são os achados da [auditoria 11](auditoria-r11/06-fidelidade-ao-anki.md). **"Conferido"** quer dizer testado nos experimentos (ver [fase-0.md](fase-0.md)) ou nas rodadas de auditoria.
+Estado em 25/12/2026, já no endereço oficial. Os códigos 06-n são os achados da [auditoria 11](auditoria-r11/06-fidelidade-ao-anki.md). **"Conferido"** quer dizer testado nos experimentos (ver [fase-0.md](fase-0.md)) ou nas rodadas de auditoria.
 
 Legenda: **Mostra** (funciona no Ritfer), **Em parte** (funciona com limites), **Preserva** (não aparece, mas fica intacto na coleção), **Não suporta**.
 

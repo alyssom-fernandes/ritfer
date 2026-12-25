@@ -1,6 +1,6 @@
 # Relatório da rodada nível mundial (22 a 24/12/2026)
 
-Pedido de 22/12/2026: computador tão bom quanto o celular, cinco línguas, cartões para qualquer matéria, acervo maior e acabamento de estúdio grande. Ramo `nivel-mundial`; o `main` e o endereço oficial não mudaram.
+Pedido de 22/12/2026: computador tão bom quanto o celular, cinco línguas, cartões para qualquer matéria, acervo maior e acabamento de estúdio grande. Feito no ramo `nivel-mundial`; publicado no endereço oficial em 25/12/2026, com o ok do dono.
 
 ## 1. Antes e depois, por gravidade
 
@@ -182,7 +182,7 @@ Limite de 5 horas, por janela, do primeiro ao último valor que anotei: em 22/12
 
 | Assunto | Recomendação |
 |---|---|
-| Publicar no endereço oficial | publicar depois de ver a prancha e passar o roteiro. O oficial ainda tem dois defeitos que o ramo conserta: a preferência que volta com relógio atrasado e os pares de sons mudos |
+| Publicar no endereço oficial | feito em 25/12/2026, com o ok do dono. O [roteiro](roteiro-nivel-mundial.md) no iPhone continua valendo: é o que falta provar. A volta está em `docs/plano-virada.md` |
 | Conserto da sincronização (`fbc16ff`) | aceitar: é conserto da regra já aprovada (vence a mudança mais nova), sem mudar o protocolo |
 | Mídia em banco próprio (D3) | fazer em outra rodada, medindo antes num iPhone: 60 MB de imagens viram 63,8 MB de memória |
 | Leitor de foto no app do Windows | liberar `'wasm-unsafe-eval'` na regra de segurança. Sem isso, abrir foto não reconhece o texto só ali |
