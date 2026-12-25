@@ -20,8 +20,8 @@ Endereço: https://ritfer-virada.retransmissor.workers.dev
 | Na lição, gravar a voz em "Ouça e repita" | o iPhone pede o microfone uma vez; você ouve a sua gravação e depois o modelo |
 | Ouvir as revisões e bloquear a tela | a voz continua, e a tela bloqueada mostra tocar e pausar |
 | No app oficial, que já tem o lembrete: ligar para dali a meia hora, sem estudar no dia, e fechar o app | a notificação chega em até 15 minutos da hora e abre o app. O endereço de teste não tem lembrete por notificação |
-| Nova matéria, Abrir arquivo, e escolher um `.apkg` nos Arquivos | o app mostra os cartões antes de gravar |
-| Tirar foto de uma página de livro em Nova matéria | o texto aparece para corrigir antes de virar cartão |
+| No +, aba Vários, tocar em "Baralho do Anki" e escolher um `.apkg` nos Arquivos | o app mostra os cartões antes de gravar |
+| No +, aba Vários, tocar em "Foto" e fotografar uma página de livro | o texto aparece para corrigir antes de virar cartão |
 | Modo avião, fechar e abrir o app | abre, estuda e toca o áudio do que já baixou |
 | VoiceOver ligado (três toques no botão lateral), estudar dois cartões | ele lê a pergunta, "Mostrar resposta", a resposta e as quatro notas; nas oito primeiras respostas, com o que cada uma quer dizer, e depois com o prazo |
 | Fechar o app no meio da sessão, puxando para cima | ao abrir, nenhuma resposta se perdeu |

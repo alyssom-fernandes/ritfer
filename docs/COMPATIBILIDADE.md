@@ -51,7 +51,7 @@ Legenda: **Mostra** (funciona no Ritfer), **Em parte** (funciona com limites), *
 
 | Recurso | No Ritfer | Difere do Anki |
 |---|---|---|
-| Adicionar notas | Mostra | Qualquer tipo de nota da coleção, com todos os campos, mais os padrão do Anki que faltarem (Básico, e invertido, invertido opcional, digitar a resposta, Cloze), criados no primeiro uso. Tipo e baralho iniciais como no Anki (`defaults_for_adding`; cada tipo lembra o último baralho). Avisa nota duplicada; recusa a vazia e o cloze sem lacuna (`note_fields_check`). O editor é texto, sem negrito nem mídia (06-11) |
+| Adicionar notas | Mostra | Qualquer tipo de nota da coleção, com todos os campos, mais os padrão do Anki que faltarem (Básico, e invertido, invertido opcional, digitar a resposta, Cloze), criados no primeiro uso. Tipo e baralho iniciais como no Anki (`defaults_for_adding`; cada tipo lembra o último baralho). Avisa nota duplicada; recusa a vazia e o cloze sem lacuna (`note_fields_check`). O editor tem negrito, itálico, lista, fórmula e mídia, como em "Editar notas" |
 | Editar notas | Mostra | Negrito, itálico, listas, código, lacuna, fórmula, imagem, som e gravação no próprio campo, ou o HTML cru. Avisa nota repetida |
 | Buscar cartões | Mostra | Toda a sintaxe do Anki (é o rslib); respeita o modo de notas do navegador |
 | Ações do navegador | Mostra | Tabela que ordena pela coluna; seleção com Shift, Ctrl e Ctrl+A; mudar de baralho (também arrastando), etiqueta, bandeira, data de volta, voltar a novo, trocar texto, suspender, reativar e excluir, tudo com desfazer. O cartão aparece ao lado, com as informações. Não há colunas à escolha |

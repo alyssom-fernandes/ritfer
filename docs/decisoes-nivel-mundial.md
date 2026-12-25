@@ -256,6 +256,7 @@ pip em 24/12: pyopenjtalk-plus 0.4.1.post11, pydantic 2.14.4 (com annotated-type
 | As quatro notas, para quem começou aqui | nas oito primeiras respostas, o botão diz o que a nota significa | tela de explicação; texto a mais | ensina no lugar em que se decide, sem acrescentar palavra | 2b52e96 |
 | Texto nos cartões dos exercícios | no alto, como no estudo; no meio só o que se toca, a letra e o botão de ouvir | sempre centrado | o estudo e os exercícios pareciam dois apps; e a pergunta deixa de andar ao virar | 82e63ad |
 | Pedidos de áudio (`conteudo/audio`, 5,5 MB) | ficam no repositório | apagar no fechamento | é com eles que o áudio se gera de novo, frase por frase | já estavam |
+| Matéria pronta na primeira abertura | "Começar" direto na folha dela; "Escolher mais" volta à lista | sempre voltar à lista e tocar em Continuar | a tarefa 1 no celular estava 3 s acima da melhor medida do app antigo | `c1ccca0` |
 | Semana do Hoje no celular | a letra do dia embaixo de cada peça | sem rótulo | sem ela, a peça de hoje não dizia que dia era | 2b52e96 |
 
 ### Testes mudados nesta parte, e por quê
